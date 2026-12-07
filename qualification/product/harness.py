@@ -93,7 +93,7 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "CTRL01:PB-N07", "CTRL01:PB-N08",
         "CTRL01:BX04", "CTRL01:BX05", "CTRL01:BX10",
         "SRC05:T11", "SRC05:T21", "SRC05:T18", "SRC05:T14",
-        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08", "SRC05:T13", "SRC05:T16", "SRC04:T27", "SRC04:T28"]
+        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08", "SRC05:T13", "SRC05:T16", "SRC04:T27", "SRC04:T28", "CTRL01:PB-G06"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -610,6 +610,68 @@ print(json.dumps({
     "diff_run": comparison(a, dict(b, run_id="r2")),
     "hard": comparison(a, dict(b, hard_gates=False)),
 }))
+"""
+
+
+PBGDRV = r"""
+import json, re, shutil, subprocess, sys
+from pathlib import Path
+from pa_ases.deliver import build_dist, install, rollback, verify_install
+from pa_ases.util import canonical_json, read_json, sha256_bytes, write_json
+
+subject = Path(sys.argv[1]); base = Path(sys.argv[2])
+if base.exists():
+    shutil.rmtree(base)
+base.mkdir(parents=True)
+ign = shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache")
+a = base / "a"; b = base / "b"
+shutil.copytree(subject, a, ignore=ign)
+shutil.copytree(subject, b, ignore=ign)
+init = b / "src/pa_ases/__init__.py"
+init.write_text(re.sub(r'__version__ = "[^"]+"', '__version__ = "0.2.0"',
+                       init.read_text(encoding="utf-8")), encoding="utf-8")
+
+m1 = build_dist(a, base / "dist-a")
+r1 = install(base / "dist-a", base / "dest")
+m2 = build_dist(b, base / "dist-b")
+manifest = read_json(base / "dist-b/dist-manifest.json")
+manifest["version"] = "0.2.0"
+body = {k: v for k, v in manifest.items() if k != "dist_digest"}
+manifest["dist_digest"] = sha256_bytes(canonical_json(body).encode("utf-8"))
+write_json(base / "dist-b/dist-manifest.json", manifest)
+r2 = install(base / "dist-b", base / "dest")
+v2 = verify_install(base / "dest")
+
+def run_version():
+    p = subprocess.run([sys.executable, "-c", "import pa_ases; print(pa_ases.__version__)"],
+                       env={"PYTHONPATH": str(base / "dest/src"), "PYTHONUTF8": "1"},
+                       capture_output=True, text=True)
+    return p.returncode == 0, p.stdout.strip()
+
+ok2, ver2 = run_version()
+target = base / "dest/src/pa_ases/util.py"
+target.write_bytes(target.read_bytes() + b"\nCORRUPT\n")
+vbad = verify_install(base / "dest")
+rb = rollback(base / "dest")
+vr = verify_install(base / "dest")
+okr, verr = run_version()
+install(base / "dist-b", base / "dest")
+vf = verify_install(base / "dest")
+okf, verf = run_version()
+
+print(json.dumps({
+    "v1": m1["version"], "v2": manifest["version"],
+    "install1": all(x["ok"] for x in r1["readback"]),
+    "install2_version": r2["version"], "lkg": bool(r2["previous_lkg"]),
+    "verify2": {"ok": v2["ok"], "version": v2["version"], "problem": v2["problem"]},
+    "functional2": ok2 and ver2 == manifest["version"],
+    "bad": {"ok": vbad["ok"], "problem": vbad["problem"], "bad": vbad["bad"]},
+    "rollback_version": rb["restored_version"],
+    "after": {"ok": vr["ok"], "version": vr["version"]},
+    "rollback_functional": okr and verr == rb["restored_version"],
+    "fixed": {"ok": vf["ok"], "version": vf["version"]},
+    "fixed_functional": okf and verf == manifest["version"],
+}, ensure_ascii=False))
 """
 
 OPS = r"""
@@ -4435,6 +4497,43 @@ class Harness:
                      "not_measured": same.get("not_measured")},
                     "a soft metric without a real baseline stays NOT_MEASURED")
 
+
+    def pbgdrv(self):
+        script = self.work / "pbgdrv.py"
+        if not script.exists():
+            script.write_text(PBGDRV, encoding="utf-8")
+        rc, out, err = self.py(str(script), str(self.subject), str(self.work / "pbg"))
+        data = None
+        if out.strip():
+            try:
+                data = json.loads(out.strip().splitlines()[-1])
+            except Exception:
+                data = None
+        return rc, data or {}, err
+
+    def case_pbg06(self):
+        rc, d, _ = self.pbgdrv()
+        v2 = (d.get("verify2") or {})
+        bad = (d.get("bad") or {})
+        after = (d.get("after") or {})
+        fixed = (d.get("fixed") or {})
+        ok = (rc == 0
+              and d.get("install1") is True
+              and d.get("install2_version") == d.get("v2")
+              and d.get("lkg") is True
+              and v2.get("ok") is True and v2.get("version") == d.get("v2")
+              and d.get("functional2") is True
+              and bad.get("ok") is False and bad.get("problem") == "FILE_DIGEST"
+              and len(bad.get("bad") or []) == 1
+              and d.get("rollback_version") == d.get("v1")
+              and after.get("ok") is True and after.get("version") == d.get("v1")
+              and d.get("rollback_functional") is True
+              and fixed.get("ok") is True and fixed.get("version") == d.get("v2")
+              and d.get("fixed_functional") is True)
+        self.record("CTRL01:PB-G06", ok, d,
+                    "build/install version readback, functional import, corruption detection, "
+                    "rollback recovery and reinstall repair")
+
     def run(self):
         rows = self.case_p0_01_04()
         self.case_p0_24(rows)
@@ -4467,6 +4566,7 @@ class Harness:
         self.case_t13()
         self.case_t16()
         self.case_t27_t28()
+        self.case_pbg06()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()

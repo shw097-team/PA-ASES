@@ -1654,6 +1654,37 @@
       "not_measured": [
         "latency"
       ]
+    },
+    "CTRL01:PB-G06": {
+      "v1": "0.1.0",
+      "v2": "0.2.0",
+      "install1": true,
+      "install2_version": "0.2.0",
+      "lkg": true,
+      "verify2": {
+        "ok": true,
+        "version": "0.2.0",
+        "problem": null
+      },
+      "functional2": true,
+      "bad": {
+        "ok": false,
+        "problem": "FILE_DIGEST",
+        "bad": [
+          "src/pa_ases/util.py"
+        ]
+      },
+      "rollback_version": "0.1.0",
+      "after": {
+        "ok": true,
+        "version": "0.1.0"
+      },
+      "rollback_functional": true,
+      "fixed": {
+        "ok": true,
+        "version": "0.2.0"
+      },
+      "fixed_functional": true
     }
   }
 }
