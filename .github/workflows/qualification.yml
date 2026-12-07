@@ -1,0 +1,48 @@
+name: protected-qualification
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Candidate commit SHA to qualify
+        required: true
+        type: string
+      scope:
+        description: Qualification scope
+        required: false
+        default: public-candidate
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    environment: qualification
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Resolve candidate
+        id: candidate
+        run: |
+          git fetch --no-tags origin "${{ inputs.candidate_sha }}"
+          SHA=$(git rev-parse FETCH_HEAD)
+          test "$SHA" = "${{ inputs.candidate_sha }}"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+      - name: Materialize candidate data only
+        run: |
+          mkdir candidate
+          git archive "${{ steps.candidate.outputs.sha }}" | tar -x -C candidate
+      - name: Run trusted runner from default branch
+        env:
+          CANDIDATE_SHA: ${{ steps.candidate.outputs.sha }}
+          AMBP_TRUST_CONTEXT: github-hosted-protected
+        run: |
+          python -B b2/runner/protected_qualify.py --candidate candidate --receipt protected-receipt.json
+      - name: Upload protected receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: protected-receipt
+          path: protected-receipt.json
+          retention-days: 90
+          if-no-files-found: error
