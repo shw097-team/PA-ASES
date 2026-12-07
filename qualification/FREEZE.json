@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "B2_FROZEN_ATTESTED_STRUCTURAL",
+  "repository": "shw097-team/PA-ASES",
+  "ruleset_id": "28904758",
+  "environment": "qualification",
+  "run_id": "47739564906",
+  "run_attempt": "1",
+  "candidate_sha": "2949d492e695d627087a99e2c7df6a5191d62153",
+  "workflow_ref": "shw097-team/PA-ASES/.github/workflows/qualification.yml@refs/heads/main",
+  "attestation_subject_sha256": "a3a822cfed8102c7e5ad07dbac6a23e5052cf42efb1c0df08757b6ef49373eb0",
+  "receipt_sha256": "a3a822cfed8102c7e5ad07dbac6a23e5052cf42efb1c0df08757b6ef49373eb0",
+  "attestation": {
+    "certificate_environment_binding": "repo:shw097-team@261346351/PA-ASES@1486440514:environment:qualification",
+    "workflow_ref": "refs/heads/main",
+    "commit": "2949d492e695d627087a99e2c7df6a5191d62153",
+    "event": "workflow_dispatch",
+    "runner_environment": "github-hosted",
+    "readback_status": 200
+  },
+  "frozen_inputs": {
+    "b2/exact-set.tsv": "759138f1614c69feba1f0a0a29f0b6a52516f73f4f3dff35d7ce7eea8a6a9e12",
+    "b2/oracle/expected.json": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+    "b2/runner/run_acceptance.py": "ca7d5b4248765dba84b1abb34414fac1fe927547a1bcffe55745497860d724da",
+    "acceptance/cases.tsv": "d28a04a46a1c3dcecd71ba392705c4c3eb2fcaec23380851c523fba4ce450b91",
+    "b2/fixtures/fixture-manifest.json": "61228db09b61978002baeb4e82b57ba9d0c2c155038d1f2a02138b67a823b6fe",
+    "b2/manifest.json": "49b7dca258aefcb9ad3a51e4ee4d61b139424cd56ba5f3020d6a4d71fecfaec8",
+    "b2/synthetic/known-good.json": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+    "b2/synthetic/known-bad.json": "6c028c03c4a3426287c09885814989ec5539baa9af5b51dd82b2956edcfa3539"
+  },
+  "case_count": 291,
+  "receipt_status": "HOSTED_STRUCTURAL_CHECK",
+  "structural_errors": [],
+  "known_bad_rejected": true,
+  "mutants_all_rejected": true,
+  "candidate_self_declaration": "b2/manifest.json intentionally stays PUBLIC_CANDIDATE_UNTRUSTED and b2/b2-freeze.json is the attested input; a candidate never self-declares trust. This file is the external freeze authority.",
+  "trust_basis": "GitHub build provenance attestation bound to environment qualification plus the protected main ruleset; not any flag inside the workflow or receipt.",
+  "product_claim": null,
+  "b3_started": false
+}
