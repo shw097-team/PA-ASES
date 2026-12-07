@@ -1280,10 +1280,11 @@
         "COMPLETE",
         "COMPLETE"
       ],
-      "files": [
-        214,
-        214
-      ]
+      "nonempty": [
+        true,
+        true
+      ],
+      "same_file_set": false
     },
     "CTRL01:PB-N02": {
       "tampered_import": 2,

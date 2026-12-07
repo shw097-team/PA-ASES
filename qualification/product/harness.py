@@ -3338,7 +3338,8 @@ class Harness:
                     and a_files and b_files,
                     {"exit": [p1.returncode, p2.returncode],
                      "status": [c1.get("status"), c2.get("status")],
-                     "files": [len(a_files), len(b_files)]})
+                     "nonempty": [bool(a_files), bool(b_files)],
+                     "same_file_set": a_files == b_files})
 
         # ---------- CTRL01:PB-N02 independent comparison detects a modified pack
         b7a = self.work / "ac01-bundle"

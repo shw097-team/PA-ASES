@@ -122,7 +122,7 @@ def check_trusted_files(target: str, manifest: dict) -> dict:
 def check_cr(cr_path: Path, manifest: dict, target: str) -> None:
     if not cr_path.is_file():
         fail("CR_MISSING", str(cr_path))
-    data = cr_path.read_bytes()
+    data = cr_path.read_bytes().replace(b"\r\n", b"\n")
     if sha_bytes(data) != manifest["cr_sha256"]:
         fail("CR_DIGEST_MISMATCH")
     text = data.decode("utf-8", "replace")
