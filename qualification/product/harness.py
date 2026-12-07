@@ -38,7 +38,14 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC04:P0-12", "SRC04:P0-14", "SRC04:P0-18",
         "SRC04:P0-19", "SRC04:P0-21", "SRC04:P0-23",
         "SRC04:P0-25", "SRC04:P0-27", "SRC04:P0-28",
-        "SRC04:P0-29", "SRC04:P0-30"]
+        "SRC04:P0-29", "SRC04:P0-30",
+        "SRC04:P0-20", "SRC04:P0-26", "SRC04:P0-33",
+        "SRC04:P0-34", "SRC04:P0-35", "SRC04:P0-36",
+        "SRC04:P0-37", "SRC04:P0-38", "SRC04:P0-39",
+        "SRC04:P0-40", "SRC04:P0-41", "SRC04:P0-42",
+        "SRC04:P0-43", "SRC04:P0-44", "SRC04:P0-45",
+        "SRC04:P0-46", "SRC04:P0-47", "SRC04:P0-49",
+        "SRC04:P0-50"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -100,6 +107,18 @@ elif op == "backup":
 elif op == "restore":
     from pa_ases.poc0 import maint
     out(maint.restore_to_new(sys.argv[3], sys.argv[4]))
+elif op == "txfail":
+    try:
+        with st.transaction() as cur:
+            cur.execute("INSERT INTO documents(file_name,title,source_ref,content,content_sha256,"
+                        "revision,state,created_at,updated_at) VALUES('x.txt','t','',X'41','h',1,"
+                        "'active','t','t')")
+            raise RuntimeError("simulated crash before commit")
+    except RuntimeError:
+        raise SystemExit(9)
+elif op == "setcat":
+    out(st.patch_document(int(sys.argv[3]), expected_revision=int(sys.argv[4]),
+                          category_id=int(sys.argv[5]), set_category=True))
 """
 
 SOURCES = {
@@ -470,6 +489,169 @@ class Harness:
                     rc30 == 0 and ids_after > ids_before and ids_restored == ids_before,
                     {"before": len(ids_before), "after": len(ids_after), "restored": len(ids_restored)})
 
+    def cli(self, *args):
+        rc, out, err = self.py("-m", "pa_ases", *args)
+        data = None
+        if out.strip():
+            try:
+                data = json.loads(out)
+            except Exception:
+                for line in reversed(out.strip().splitlines()):
+                    try:
+                        data = json.loads(line)
+                        break
+                    except Exception:
+                        continue
+        return rc, data, out + err
+
+    def case_p0_batch3(self):
+        db = self.work / "batch3.db"
+        a_bin = self.work / "a.bin"
+        b_bin = self.work / "b.bin"
+        _, doc_a, _ = self.ops("create", str(db), str(a_bin), "a.txt", "臺北", "")
+        _, doc_b, _ = self.ops("create", str(db), str(b_bin), "b.txt", "行程", "")
+
+        rc20, hits, _ = self.ops("list", str(db), "不存在", "", "")
+        self.record("SRC04:P0-20", rc20 == 0 and hits == [], {"hits": len(hits or [])})
+
+        rows_before = len(db_docs(db))
+        rc26, _, _ = self.ops("txfail", str(db))
+        self.record("SRC04:P0-26", rc26 != 0 and len(db_docs(db)) == rows_before,
+                    {"exit": rc26, "rows": len(db_docs(db))})
+
+        self.ops("patch", str(db), str(doc_a["doc_id"]), "1", "更新")
+        rc33, listing33, _ = self.ops("list", str(db), "", "", "")
+        titles = {d["title"] for d in (listing33 or [])}
+        self.record("SRC04:P0-33", rc33 == 0 and "更新" in titles, {"titles": sorted(titles)})
+
+        rc34a, ex_a, _ = self.ops("export", str(db), str(doc_a["doc_id"]))
+        rc34b, ex_b, _ = self.ops("export", str(db), str(doc_b["doc_id"]))
+        self.record("SRC04:P0-34",
+                    rc34a == rc34b == 0 and ex_a["title"] == "更新"
+                    and ex_a["content"] == "臺北" and ex_b["content"] == "行程",
+                    {"a": ex_a.get("title"), "b": ex_b.get("title")})
+
+        out_file = self.work / "export-a.json"
+        out_file.write_text(json.dumps(ex_a, ensure_ascii=False), encoding="utf-8")
+        reopened = json.loads(out_file.read_text(encoding="utf-8"))
+        self.record("SRC04:P0-35",
+                    reopened["content"] == ex_a["content"]
+                    and reopened["content_sha256"] == ex_a["content_sha256"],
+                    {"bytes": len(reopened["content"].encode("utf-8"))})
+
+        secret = "SYNTHETIC-SECRET-MARKER-123"
+        secret_bin = self.work / "secret.bin"
+        secret_bin.write_bytes(secret.encode("utf-8"))
+        rc36, _, text36 = self.ops("create", str(db), str(secret_bin), "s.txt", "s", "424242")
+        self.record("SRC04:P0-36", rc36 != 0 and secret not in text36,
+                    {"exit": rc36, "leaked": secret in text36})
+
+        bad_bin = self.work / "bad.bin"
+        bad_bin.write_bytes(b"\xc3\x28")
+        rows_before = len(db_docs(db))
+        rc37, _, _ = self.ops("create", str(db), str(bad_bin), "broken.txt", "壞", "")
+        self.record("SRC04:P0-37", rc37 != 0 and len(db_docs(db)) == rows_before,
+                    {"exit": rc37})
+
+        exact_bin = self.work / "exact.bin"
+        over_bin = self.work / "over.bin"
+        exact_bin.write_bytes(b"a" * 1048576)
+        over_bin.write_bytes(b"a" * 1048577)
+        rc38a, _, _ = self.ops("create", str(db), str(exact_bin), "limit.txt", "limit", "")
+        rows_before = len(db_docs(db))
+        rc38b, _, _ = self.ops("create", str(db), str(over_bin), "over.txt", "over", "")
+        self.record("SRC04:P0-38",
+                    rc38a == 0 and rc38b != 0 and len(db_docs(db)) == rows_before,
+                    {"exact": rc38a, "over": rc38b})
+
+        empty_bin = self.work / "empty.bin"
+        ws_bin = self.work / "ws.bin"
+        empty_bin.write_bytes(b"")
+        ws_bin.write_bytes(b"  \n\t ")
+        rc39a, _, _ = self.ops("create", str(db), str(empty_bin), "e.txt", "e", "")
+        rc39b, _, _ = self.ops("create", str(db), str(ws_bin), "w.txt", "w", "")
+        self.record("SRC04:P0-39", rc39a != 0 and rc39b != 0, {"empty": rc39a, "ws": rc39b})
+
+        rows_before = len(db_docs(db))
+        os.chmod(db, 0o444)
+        try:
+            rc40, _, _ = self.ops("create", str(db), str(a_bin), "r.txt", "r", "")
+        finally:
+            os.chmod(db, 0o644)
+        self.record("SRC04:P0-40", rc40 != 0 and len(db_docs(db)) == rows_before,
+                    {"exit": rc40})
+
+        rc41a, _, _ = self.ops("attach", str(db), "999999", "999999")
+        rc41b, _, _ = self.ops("delete", str(db), "999999")
+        self.record("SRC04:P0-41", rc41a != 0 and rc41b != 0, {"attach": rc41a, "delete": rc41b})
+
+        rows_before = len(db_docs(db))
+        bad_names = ["../x.txt", "C:\\x.txt", "a/b.txt", "..\\x.txt"]
+        rc42 = [self.ops("create", str(db), str(a_bin), n, "t", "")[0] for n in bad_names]
+        self.record("SRC04:P0-42", all(r != 0 for r in rc42) and len(db_docs(db)) == rows_before,
+                    {"exits": rc42})
+
+        patchdir = self.work / "netblock"
+        patchdir.mkdir(exist_ok=True)
+        (patchdir / "sitecustomize.py").write_text(
+            "import socket\n"
+            "class _B(socket.socket):\n"
+            "    def __init__(self, *a, **k):\n"
+            "        raise RuntimeError('network attempted')\n"
+            "socket.socket = _B\n", encoding="utf-8")
+        script = self.work / "ops.py"
+        rc43, _, _ = run([sys.executable, str(script), "create", str(self.work / "net.db"),
+                          str(a_bin), "n.txt", "n", ""],
+                         env={**self.env, "PYTHONPATH": str(patchdir) + os.pathsep + self.env["PYTHONPATH"]})
+        self.record("SRC04:P0-43", rc43 == 0, {"exit": rc43})
+
+        rows_before = len(db_docs(db))
+        rc44 = [self.ops("create", str(db), str(a_bin), n, "t", "")[0]
+                for n in ("CON", "a\x01b.txt", "  x.txt", "x:y.txt")]
+        self.record("SRC04:P0-44", all(r != 0 for r in rc44) and len(db_docs(db)) == rows_before,
+                    {"exits": rc44})
+
+        rc45a, secret_doc, _ = self.ops("create", str(db), str(secret_bin), "s2.txt", "s2", "")
+        rc45b, _, text45 = self.ops("patch", str(db), str(secret_doc["doc_id"]), "999", "x")
+        self.record("SRC04:P0-45",
+                    rc45a == 0 and rc45b != 0 and secret not in text45,
+                    {"exit": rc45b, "leaked": secret in text45})
+
+        rows_before = len(db_docs(db))
+        rc46, _, _ = self.ops("delete", str(db), "777")
+        self.record("SRC04:P0-46", rc46 != 0 and len(db_docs(db)) == rows_before, {"exit": rc46})
+
+        start = self.subject / "delivery" / "START-HERE.md"
+        text47 = start.read_text(encoding="utf-8") if start.is_file() else ""
+        self.record("SRC04:P0-47",
+                    start.is_file() and "start-poc0.ps1" in text47 and "127.0.0.1" in text47,
+                    {"bytes": len(text47)})
+
+        _, cat49, _ = self.ops("category", str(db), "歸檔")
+        current = {d["id"]: d for d in db_docs(db)}[doc_a["doc_id"]]
+        rc49, patched49, _ = self.ops("setcat", str(db), str(doc_a["doc_id"]),
+                                      str(current["revision"]), str(cat49["id"]))
+        rc49e, ex49, _ = self.ops("export", str(db), str(doc_a["doc_id"]))
+        self.record("SRC04:P0-49",
+                    rc49 == 0 and rc49e == 0 and ex49["category"]["label"] == "歸檔"
+                    and ex49["title"] == "更新"
+                    and ex49["content"] == "臺北"
+                    and ex49["content_sha256"] == ex_a["content_sha256"],
+                    {"revision": (patched49 or {}).get("revision")})
+
+        dist = self.work / "d50"
+        dest = self.work / "i50"
+        rc50a, _, _ = self.cli("deliver", "build", "--root", str(self.subject), "--out", str(dist))
+        rc50b, receipt, _ = self.cli("deliver", "install", "--dist", str(dist), "--dest", str(dest))
+        rc50b2, _, _ = self.cli("deliver", "install", "--dist", str(dist), "--dest", str(dest))
+        rc50c, back, _ = self.cli("deliver", "rollback", "--dest", str(dest))
+        ok50 = (rc50a == rc50b == rc50b2 == rc50c == 0 and receipt
+                and all(x["ok"] for x in receipt.get("readback", []))
+                and back and back.get("restored_version") == receipt.get("version"))
+        self.record("SRC04:P0-50", ok50,
+                    {"build": rc50a, "install": rc50b, "rollback": rc50c,
+                     "version": (receipt or {}).get("version")})
+
     def serve(self, subject: Path, db: Path, patch: bool = False, port: int | None = None):
         port = port or free_port()
         env = {"PYTHONPATH": str(subject / "src")}
@@ -640,6 +822,7 @@ class Harness:
         self.case_p0_24(rows)
         self.case_p0_batch()
         self.case_p0_batch2()
+        self.case_p0_batch3()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()
