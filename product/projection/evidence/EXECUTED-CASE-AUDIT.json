@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "EXECUTED_CASE_SEMANTIC_AUDIT",
+  "cases": [
+    {
+      "case_id": "CTRL01:AC10",
+      "observed_basis": "oracle inside subject is refused by readiness (ORACLE_WRITABLE_BY_SUBJECT)",
+      "verification_routing": "product policy + trust-root branch separation",
+      "verdict": "supported; OS-level maker separation is enforced by the protected ref, not OS ACLs"
+    },
+    {
+      "case_id": "CTRL01:AC14",
+      "observed_basis": "vN->vN+1 revise/import/execute with v1 preserved and affected cases recorded",
+      "verification_routing": "harness execution + protected raw adjudication",
+      "verdict": "jointly supported; independent qualification of the revised bundle is the protected run of this candidate"
+    },
+    {
+      "case_id": "CTRL01:AC15",
+      "observed_basis": "clean install from dist runs (import pa_ases from dest/src)",
+      "verification_routing": "harness",
+      "verdict": "supported; scaffolding removal is evidenced by AC-008 (stdlib only) and BX05"
+    },
+    {
+      "case_id": "CTRL01:AC16",
+      "observed_basis": "installed candidate serves and accepts an upload",
+      "verification_routing": "harness",
+      "verdict": "supported"
+    },
+    {
+      "case_id": "CTRL01:AC17",
+      "observed_basis": "Chinese guide with no code reading + synthetic create/export",
+      "verification_routing": "harness",
+      "verdict": "supported"
+    },
+    {
+      "case_id": "CTRL01:G08",
+      "observed_basis": "PoC1 aggregate incl. time/risk/idem/recon/kill/paper",
+      "verification_routing": "harness aggregate",
+      "verdict": "supported; live trading excluded by scope"
+    },
+    {
+      "case_id": "CTRL01:G09",
+      "observed_basis": "PoC2 semantic aggregate incl. identity/policy/provenance/migration",
+      "verification_routing": "harness aggregate",
+      "verdict": "supported"
+    }
+  ],
+  "note": "Audit of the specific cases named in R9. No expected text was relaxed; routing states where each obligation is actually adjudicated."
+}
