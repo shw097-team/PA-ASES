@@ -8,6 +8,7 @@
 
 ## 1. JQ J5 獨立簽署（唯一不可自核項）
 簽署者需與 Maker 分離。輸入：
+- 簽署包：`delivery/JQ-J5-PACKET.md`（固定值、gh 讀取指令、簽署模板）
 1. `evidence/QUALIFICATION-B7-FORMAL-214-R3.json`（run 47882943051）
 2. `evidence/PROMOTION-RECEIPT-214-R3.json`（old 2695eb8 → new c44da83；ruleset active）
 3. `evidence/promotion-214-r3/RESULT-MANIFEST.json`（required_checks、jq、negatives）
