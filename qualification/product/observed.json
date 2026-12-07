@@ -1527,6 +1527,22 @@
       "chain_exit": 0,
       "status": "COMPLETE",
       "copy_unchanged": true
+    },
+    "SRC05:AC-018": {
+      "pair_verdict": "COMPARED",
+      "metrics": 12,
+      "families": [
+        "cost",
+        "quality",
+        "subjective",
+        "time"
+      ],
+      "deterministic": true,
+      "subjective_default": null,
+      "deltas": 8,
+      "mismatch_verdict": "NOT_MEASURED",
+      "mismatch_conditions_matched": false,
+      "subjective_supplied": 4
     }
   }
 }

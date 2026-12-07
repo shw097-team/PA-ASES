@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "CALIBRATION_LOCAL",
+  "generated_at": "2026-12-08T02:36:00+08:00",
+  "scope": "product-thin",
+  "candidate_sha": "e39a75075d00d658ce7556fcb6f51b0843467366",
+  "harness_cases": 215,
+  "verdict": "PASS",
+  "cases_passed": 215,
+  "new_case": {
+    "case_id": "SRC05:AC-018",
+    "exit": 0,
+    "observed": {
+      "pair_verdict": "COMPARED",
+      "metrics": 12,
+      "families": [
+        "cost",
+        "quality",
+        "subjective",
+        "time"
+      ],
+      "deterministic": true,
+      "subjective_default": null,
+      "deltas": 8,
+      "mismatch_verdict": "NOT_MEASURED",
+      "mismatch_conditions_matched": false,
+      "subjective_supplied": 4
+    }
+  },
+  "environment": {
+    "os": "Windows",
+    "line_endings": "candidate materialised with LF normalisation",
+    "note": "SRC05:T14 depends on the LF-normalised tree, as in CI"
+  },
+  "readjudication": {
+    "by": "b2/runner/protected_qualify.py::verify_product_subject",
+    "ok": true,
+    "checks": 217
+  }
+}

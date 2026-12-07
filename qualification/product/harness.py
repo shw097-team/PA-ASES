@@ -93,7 +93,7 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "CTRL01:PB-N07", "CTRL01:PB-N08",
         "CTRL01:BX04", "CTRL01:BX05", "CTRL01:BX10",
         "SRC05:T11", "SRC05:T21", "SRC05:T18", "SRC05:T14",
-        "SRC05:G2", "CTRL01:BX06"]
+        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -487,6 +487,33 @@ elif op == "s09m":
     out = {"backup_facts": len(w2.query("works_at")),
            "tombstones": w2.state["tombstones"], "version": w2.state["version"]}
 print(json.dumps(out, ensure_ascii=False))
+"""
+
+
+BDRV = r"""
+import json, sys
+from pathlib import Path
+from pa_ases import bench
+op = sys.argv[1]
+out = {}
+if op == "pair":
+    r = bench.run_pair(Path(sys.argv[2]), seed=7, steps=6)
+    m1 = r["pocs"]["poc1"]["metrics"]
+    m2 = r["pocs"]["poc2"]["metrics"]
+    out = {"verdict": r["verdict"], "matched": r["conditions"]["matched"],
+           "metrics1": sorted(m1), "metrics2": sorted(m2),
+           "families": sorted(set(bench.METRICS.values())),
+           "deterministic": bool(m1["deterministic"] and m2["deterministic"]),
+           "subjective": m1["subjective_rating"],
+           "deltas": sorted(r["deltas"])}
+elif op == "mismatch":
+    r = bench.run_pair(Path(sys.argv[2]), seed=7, steps=6, second_seed=8)
+    out = {"verdict": r["verdict"], "matched": r["conditions"]["matched"],
+           "reason": r["reason"]}
+elif op == "subjective":
+    r = bench.run_pair(Path(sys.argv[2]), seed=7, steps=6, subjective=4)
+    out = {"verdict": r["verdict"], "rating": r["pocs"]["poc1"]["metrics"]["subjective_rating"]}
+print(json.dumps(out))
 """
 
 OPS = r"""
@@ -4134,6 +4161,48 @@ class Harness:
         self.record("SRC06:T-RAW", rejected, {"problems": problems},
                     "summary PASS with raw exit 3 must be rejected")
 
+
+    def bdrv(self, op, sub="bench"):
+        script = self.work / "bdrv.py"
+        if not script.exists():
+            script.write_text(BDRV, encoding="utf-8")
+        rc, out, err = self.py(str(script), op, str(self.work / sub))
+        data = None
+        if out.strip():
+            try:
+                data = json.loads(out.strip().splitlines()[-1])
+            except Exception:
+                data = None
+        return rc, data or {}, err
+
+    def case_ac018(self):
+        rc, d, _ = self.bdrv("pair")
+        rc_m, d_m, _ = self.bdrv("mismatch")
+        rc_s, d_s, _ = self.bdrv("subjective", "bench2")
+        pair_ok = (rc == 0 and d.get("verdict") == "COMPARED" and d.get("matched") is True
+                   and len(d.get("metrics1") or []) == 12
+                   and len(d.get("metrics2") or []) == 12
+                   and d.get("metrics1") == d.get("metrics2")
+                   and d.get("families") == ["cost", "quality", "subjective", "time"]
+                   and d.get("deterministic") is True
+                   and d.get("subjective") is None
+                   and len(d.get("deltas") or []) >= 6)
+        mismatch_ok = (rc_m == 0 and d_m.get("verdict") == "NOT_MEASURED"
+                       and d_m.get("matched") is False)
+        subjective_ok = (rc_s == 0 and d_s.get("verdict") == "COMPARED"
+                         and d_s.get("rating") == 4)
+        self.record("SRC05:AC-018", pair_ok and mismatch_ok and subjective_ok,
+                    {"pair_verdict": d.get("verdict"),
+                     "metrics": len(d.get("metrics1") or []),
+                     "families": d.get("families"),
+                     "deterministic": d.get("deterministic"),
+                     "subjective_default": d.get("subjective"),
+                     "deltas": len(d.get("deltas") or []),
+                     "mismatch_verdict": d_m.get("verdict"),
+                     "mismatch_conditions_matched": d_m.get("matched"),
+                     "subjective_supplied": d_s.get("rating")},
+                    "paired two-PoC trial, twelve metrics, NOT_MEASURED on mismatched conditions")
+
     def run(self):
         rows = self.case_p0_01_04()
         self.case_p0_24(rows)
@@ -4161,6 +4230,7 @@ class Harness:
         self.case_batch15()
         self.case_batch16()
         self.case_aggregates()
+        self.case_ac018()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()
