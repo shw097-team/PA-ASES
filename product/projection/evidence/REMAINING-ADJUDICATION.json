@@ -2,12 +2,12 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 203,
-  "remaining": 88,
+  "executed": 205,
+  "remaining": 86,
   "counts": {
     "HUMAN_REQUIRED": 18,
     "PARTIAL_EVIDENCE": 26,
-    "EVIDENCE_AVAILABLE": 26,
+    "EVIDENCE_AVAILABLE": 24,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
     "UNRESOLVED": 3,
@@ -702,22 +702,6 @@
       "status": "EVIDENCE_AVAILABLE",
       "evidence": "SRC06:T-NEG",
       "blocker": "RCA narrative pending"
-    },
-    {
-      "case_id": "CTRL01:PB-N07",
-      "expected": "拒絕正式 PASS",
-      "class": "NEGATIVE",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "forged PASS rejected (T-RAW)",
-      "blocker": "formal adjudication pending"
-    },
-    {
-      "case_id": "CTRL01:PB-N08",
-      "expected": "阻斷、保留原分母/歷史，須合法獨立 CR",
-      "class": "NEGATIVE",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "T-RERUN/T23",
-      "blocker": "formal adjudication pending"
     }
   ],
   "note": "Status is an adjudication of the remaining responsibility, not a PASS."
