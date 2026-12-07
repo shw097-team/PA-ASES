@@ -32,6 +32,62 @@ def jload_bytes(b):
     try: return json.loads(b.decode("utf-8"))
     except Exception: return None
 
+
+PRODUCT_THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
+                "SRC04:P0-01", "SRC04:P0-04", "SRC04:P0-24",
+                "SRC04:P0-31", "SRC04:P0-32", "SRC04:P0-48"]
+
+
+def verify_product_subject(base, cand, scope):
+    """Re-adjudicate the unprivileged product-subject artifact.
+
+    The artifact is data: every case must carry a raw file whose digest,
+    subject binding, frozen expected text and exit code are re-checked here.
+    """
+    required = str(scope).startswith("product")
+    out = {"required": required, "ok": False, "checks": {}, "reason": ""}
+    summary_path = Path(base) / "summary.json"
+    if not summary_path.is_file():
+        out["reason"] = "SUMMARY_MISSING"
+        return out
+    try:
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        oracle = json.loads((ROOT / "qualification/product/oracle.json").read_text(encoding="utf-8"))
+    except Exception as exc:
+        out["reason"] = "SUMMARY_UNREADABLE: " + str(exc)
+        return out
+    cases = summary.get("cases") or []
+    identity = (summary.get("exact_set") == PRODUCT_THIN
+                and summary.get("subject_sha") == cand
+                and summary.get("verdict") == "PASS"
+                and len(cases) == len(PRODUCT_THIN))
+    out["checks"]["identity"] = identity
+    ok = identity
+    for case in cases:
+        cid = case.get("case_id")
+        rel = str(case.get("raw") or "")
+        parts = Path(rel).parts
+        good = False
+        if cid in oracle and rel and not Path(rel).is_absolute() and ".." not in parts:
+            raw = Path(base) / rel
+            if raw.is_file():
+                data = raw.read_bytes()
+                if dsha(data) == case.get("raw_sha256") and case.get("exit") == 0:
+                    try:
+                        doc = json.loads(data.decode("utf-8"))
+                    except Exception:
+                        doc = {}
+                    good = (doc.get("case_id") == cid
+                            and doc.get("expected") == oracle[cid]
+                            and doc.get("exit") == 0
+                            and doc.get("subject_sha") == cand)
+        out["checks"][cid or "?"] = good
+        ok = ok and good
+    out["ok"] = ok
+    if not ok:
+        out["reason"] = "PRODUCT_SUBJECT_FAILED"
+    return out
+
 def verify_map(files):
     """files: dict relpath -> bytes|None. Returns (ok, checks)."""
     checks, ok = {}, True
@@ -152,11 +208,15 @@ def main():
     ext_path = Path("CALIBRATION-EXTENDED.json")
     ext = run_json([sys.executable, "-B", str(B2/"calibrate-extended.py"), "--receipt", str(ext_path)], "extended_calibration")
 
+    scope = os.environ.get("AMBP_SCOPE", "public-candidate")
+    product = verify_product_subject(Path("product-subject"), cand, scope)
+
     ok = (cand_ok and neg_ok
           and structural["exit"] == 0 and not receipt.get("structural_errors")
           and bool(receipt.get("known_bad_errors")) and all(receipt.get("mutants", {}).values())
           and behaviour["exit"] == 0 and (behaviour["json"] or {}).get("verdict") == "PASS"
-          and ext["exit"] == 0 and (ext["json"] or {}).get("passed") is True)
+          and ext["exit"] == 0 and (ext["json"] or {}).get("passed") is True
+          and (product["ok"] if product["required"] else True))
 
     out = dict(receipt)
     out.update({
@@ -177,7 +237,7 @@ def main():
         "schema_version": 1, "kind": "QUALIFICATION_RESULT_MANIFEST",
         "repository": os.environ.get("GITHUB_REPOSITORY", ""),
         "run_id": run_id, "run_attempt": run_attempt, "candidate_sha": cand,
-        "scope": os.environ.get("AMBP_SCOPE", "public-candidate"),
+        "scope": scope,
         "trusted_ref": os.environ.get("GITHUB_WORKFLOW_REF", ""),
         "trusted_entry_sha256": sha(Path(__file__)),
         "trusted_runner_sha256": sha(B2/"runner/run_acceptance.py"),
@@ -194,6 +254,7 @@ def main():
                       "total": (behaviour["json"] or {}).get("total")},
         "extended_calibration": {"exit": ext["exit"], "passed": (ext["json"] or {}).get("passed"),
                                  "sha256": sha(ext_path) if ext_path.exists() else None},
+        "product_subject": product,
         "raw_evidence": {"receipt": a.receipt, "extended": str(ext_path)},
         "verdict": "PASS" if ok else "FAIL",
         "product_claim": None, "b3_started": False,
@@ -201,7 +262,8 @@ def main():
     Path(a.result_manifest).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"verdict": manifest["verdict"], "candidate_ok": cand_ok, "negatives_ok": neg_ok,
                       "structural": structural["exit"], "behaviour": (behaviour["json"] or {}).get("verdict"),
-                      "extended": (ext["json"] or {}).get("passed")}, ensure_ascii=False))
+                      "extended": (ext["json"] or {}).get("passed"),
+                      "product_subject": product["ok"]}, ensure_ascii=False))
     return 0 if ok else 1
 
 if __name__ == "__main__":
