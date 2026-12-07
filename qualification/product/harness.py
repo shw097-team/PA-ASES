@@ -91,7 +91,8 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC04:T19", "SRC05:T12", "CTRL01:PB-N03", "CTRL01:PB-N06",
         "SRC06:T-ROUTE", "SRC06:T-REVIEW", "SRC06:T-ASSET", "SRC06:T-TRACE",
         "CTRL01:PB-N07", "CTRL01:PB-N08",
-        "CTRL01:BX04", "CTRL01:BX05", "CTRL01:BX10"]
+        "CTRL01:BX04", "CTRL01:BX05", "CTRL01:BX10",
+        "SRC05:T11", "SRC05:T21"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -517,6 +518,45 @@ elif op == "txfail":
 elif op == "setcat":
     out(st.patch_document(int(sys.argv[3]), expected_revision=int(sys.argv[4]),
                           category_id=int(sys.argv[5]), set_category=True))
+"""
+
+DDRV = r"""
+import json, sys
+from pathlib import Path
+from pa_ases import controller, docparse
+op, work = sys.argv[1], Path(sys.argv[2])
+work.mkdir(parents=True, exist_ok=True)
+out = {}
+if op == "ctrl":
+    a = controller.claim(work, "openspec")
+    b = controller.claim(work, "openspec")
+    dual = None
+    try:
+        controller.claim(work, "spec-kit")
+    except Exception as exc:
+        dual = getattr(exc, "code", type(exc).__name__)
+    rel = controller.release(work)
+    c = controller.claim(work, "spec-kit")
+    out = {"first": a["code"], "second": b["code"], "dual": dual,
+           "release": rel["code"], "after": c["code"],
+           "current": controller.current(work)["kind"]}
+elif op == "doc":
+    text = (work / "doc.md").read_text(encoding="utf-8")
+    r1 = docparse.parse_markdown(text)
+    r2 = docparse.parse_markdown(text)
+    r3 = docparse.parse_markdown(text.replace('"a": 1', '"a": 2'))
+    bad = None
+    try:
+        docparse.parse_markdown("```yaml\n- orphan\n```")
+    except Exception as exc:
+        bad = getattr(exc, "code", type(exc).__name__)
+    out = {"blocks": r1["manifest"]["block_count"], "parsed": r1["manifest"]["parsed"],
+           "stable": r1["manifest"]["digest"] == r2["manifest"]["digest"],
+           "changed": r1["manifest"]["digest"] != r3["manifest"]["digest"],
+           "langs": [b["lang"] for b in r1["blocks"]],
+           "json": r1["blocks"][0].get("data"),
+           "bad_yaml": bad}
+print(json.dumps(out, ensure_ascii=False))
 """
 
 SOURCES = {
@@ -3731,6 +3771,47 @@ class Harness:
                     hidden12.append(f"{py.name}:{token}")
         self.record("CTRL01:BX10", not hidden12, {"hits": hidden12})
 
+    def ddrv(self, op):
+        script = self.work / "ddrv.py"
+        if not script.exists():
+            script.write_text(DDRV, encoding="utf-8")
+        rc, out, err = self.py(str(script), op, str(self.work / "b13"))
+        data = {}
+        if out.strip():
+            try:
+                data = json.loads(out.strip().splitlines()[-1])
+            except Exception:
+                data = {}
+        return rc, data, err
+
+    def case_batch13(self):
+        """Single-controller guard and fenced document parser."""
+        rc, d, _ = self.ddrv("ctrl")
+        self.record("SRC05:T11",
+                    rc == 0 and d.get("first") == "CLAIMED" and d.get("second") == "ALREADY_HELD"
+                    and d.get("dual") == "DUAL_CONTROLLER" and d.get("release") == "RELEASED"
+                    and d.get("after") == "CLAIMED" and d.get("current") == "spec-kit",
+                    d)
+
+        fixture = (
+            "# doc\n\n"
+            "```json\n{\"a\": 1}\n```\n\n"
+            "```tsv\nk\tv\n1\tx\n```\n\n"
+            "```toml\ntitle = \"t\"\n```\n\n"
+            "```yaml\nname: demo\nitems:\n  - one\n  - two\n```\n\n"
+            "```text\nplain\n```\n"
+        )
+        b13 = self.work / "b13"
+        b13.mkdir(parents=True, exist_ok=True)
+        (b13 / "doc.md").write_text(fixture, encoding="utf-8")
+        rc, d, _ = self.ddrv("doc")
+        self.record("SRC05:T21",
+                    rc == 0 and d.get("blocks") == 5 and d.get("parsed") == 4
+                    and d.get("stable") is True and d.get("changed") is True
+                    and d.get("langs") == ["json", "tsv", "toml", "yaml", "text"]
+                    and d.get("json") == {"a": 1}
+                    and d.get("bad_yaml") == "SCHEMA_UNSUPPORTED", d)
+
     def case_aggregates(self):
         """Gate roll-ups recorded after every domain case has executed."""
         q_ids = ["SRC05:AC-Q01", "SRC05:AC-Q02", "SRC05:AC-Q03", "SRC05:AC-Q04",
@@ -3950,6 +4031,7 @@ class Harness:
         self.case_batch10()
         self.case_batch11()
         self.case_batch12()
+        self.case_batch13()
         self.case_aggregates()
         self.case_p0_31_32()
         self.case_p0_48()

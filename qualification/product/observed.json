@@ -1464,6 +1464,31 @@
     },
     "CTRL01:BX10": {
       "hits": []
+    },
+    "SRC05:T11": {
+      "first": "CLAIMED",
+      "second": "ALREADY_HELD",
+      "dual": "DUAL_CONTROLLER",
+      "release": "RELEASED",
+      "after": "CLAIMED",
+      "current": "spec-kit"
+    },
+    "SRC05:T21": {
+      "blocks": 5,
+      "parsed": 4,
+      "stable": true,
+      "changed": true,
+      "langs": [
+        "json",
+        "tsv",
+        "toml",
+        "yaml",
+        "text"
+      ],
+      "json": {
+        "a": 1
+      },
+      "bad_yaml": "SCHEMA_UNSUPPORTED"
     }
   }
 }

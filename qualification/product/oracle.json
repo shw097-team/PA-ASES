@@ -207,4 +207,6 @@
   ,"CTRL01:BX04": "永久 runtime/providers/信任根完整 pin 與重建清冊"
   ,"CTRL01:BX05": "移除臨時 Seed Prompt、ad hoc 工件轉換及人工工程接線"
   ,"CTRL01:BX10": "無隱藏 workspace 狀態、未記錄人工工程步驟或未授權效果"
+  ,"SRC05:T11": "同時 OpenSpec/Spec Kit 或 Goal/GSD 雙外圈→拒絕或先終止舊 controller"
+  ,"SRC05:T21": "單一 MD 解析 fenced JSON/TSV/YAML/TOML、文件 manifest、變更/checkrun 一致"
 }

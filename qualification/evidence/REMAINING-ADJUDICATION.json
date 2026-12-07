@@ -2,16 +2,16 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 208,
-  "remaining": 83,
+  "executed": 210,
+  "remaining": 81,
   "counts": {
     "HUMAN_REQUIRED": 18,
-    "PARTIAL_EVIDENCE": 26,
-    "EVIDENCE_AVAILABLE": 21,
+    "PARTIAL_EVIDENCE": 22,
+    "EVIDENCE_AVAILABLE": 11,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
-    "UNRESOLVED": 3,
-    "EXECUTED_ELSEWHERE": 5,
+    "UNRESOLVED": 1,
+    "EXECUTED_ELSEWHERE": 19,
     "EXCLUDED_SCOPE": 2
   },
   "cases": [
@@ -160,14 +160,6 @@
       "blocker": "native vs admitted skill comparison needs live hosts"
     },
     {
-      "case_id": "SRC05:T11",
-      "expected": "同時 OpenSpec/Spec Kit 或 Goal/GSD 雙外圈→拒絕或先終止舊 controller",
-      "class": "GOVERNANCE",
-      "status": "UNRESOLVED",
-      "evidence": "—",
-      "blocker": "dual-controller refusal is not implemented as a product check"
-    },
-    {
       "case_id": "SRC05:T13",
       "expected": "small/medium/large→依風險增量文件、每切片可運作，不強制 ontology 到小工具",
       "class": "DOMAIN",
@@ -208,14 +200,6 @@
       "blocker": "eval provider unavailability not modelled"
     },
     {
-      "case_id": "SRC05:T21",
-      "expected": "單一 MD 解析 fenced JSON/TSV/YAML/TOML、文件 manifest、變更/checkrun 一致",
-      "class": "DOMAIN",
-      "status": "UNRESOLVED",
-      "evidence": "—",
-      "blocker": "fenced document parser is not part of the product"
-    },
-    {
       "case_id": "SRC06:G-INTENT",
       "expected": "適用 Owner 意圖全部 trace；RDR 獨立審查；來源/決策類型完整、無關鍵矛盾",
       "class": "GATE",
@@ -227,9 +211,9 @@
       "case_id": "SRC06:G-BASELINE",
       "expected": "唯一 Writer、合法 Freeze、ORSP readonly、scope/ID/digest 對齊",
       "class": "GATE",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "single-writer/AC06",
-      "blocker": "formal gate adjudication pending"
+      "status": "EXECUTED_ELSEWHERE",
+      "evidence": "CTRL01:AC06",
+      "blocker": "single writer and frozen set covered"
     },
     {
       "case_id": "SRC06:G-HOST",
@@ -251,9 +235,9 @@
       "case_id": "SRC06:G-VERIFY",
       "expected": "SBT+IBT 適用 required IDs exact-set、所有必要結果 PASS、raw 一致、真實 E2E",
       "class": "GATE",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "formal 86/88 run",
-      "blocker": "195-case formal run pending promotion"
+      "status": "EXECUTED_ELSEWHERE",
+      "evidence": "run 47869380839 (208 cases, 210 checks)",
+      "blocker": "responsibility covered by the formal protected run"
     },
     {
       "case_id": "SRC06:G-EVIDENCE",
@@ -275,9 +259,9 @@
       "case_id": "SRC06:G-RECOVERY",
       "expected": "W0 原件/基線核查、checkpoint 恢復、未知效果先對帳、失敗紀錄保存",
       "class": "GATE",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "AC12/T09",
-      "blocker": "formal gate adjudication pending"
+      "status": "EXECUTED_ELSEWHERE",
+      "evidence": "CTRL01:AC12 / SRC05:T09 / SRC06:T-RERUN",
+      "blocker": "checkpoint recovery and failed-history retention covered"
     },
     {
       "case_id": "SRC06:G-UX",
@@ -347,9 +331,9 @@
       "case_id": "SRC06:T-SOURCE",
       "expected": "無來源主張保持 UNVERIFIED/CR，不進 normative",
       "class": "EVIDENCE",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "missing attachment HOLD (T02)",
-      "blocker": "formal adjudication pending"
+      "status": "EXECUTED_ELSEWHERE",
+      "evidence": "SRC04:T02 / SRC05:AC-019",
+      "blocker": "missing evidence held, not promoted"
     },
     {
       "case_id": "SRC06:T-WRITER",
@@ -403,9 +387,9 @@
       "case_id": "SRC06:T-RECOVERY",
       "expected": "有界故障後同 candidate/authorized state resume；quota stop；未知效果先 reconcile",
       "class": "EVIDENCE",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "AC12/T15/T09",
-      "blocker": "formal adjudication pending"
+      "status": "EXECUTED_ELSEWHERE",
+      "evidence": "CTRL01:AC12 / SRC04:T15 / SRC06:T-RERUN",
+      "blocker": "resume, quota stop and reconcile covered"
     },
     {
       "case_id": "SRC06:T-UX",
@@ -499,9 +483,9 @@
       "case_id": "CTRL01:PB-G07",
       "expected": "一 writer/controller/state，權限與正負探針",
       "class": "BLUEPRINT",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "AC06 single writer",
-      "blocker": "formal adjudication pending"
+      "status": "EXECUTED_ELSEWHERE",
+      "evidence": "CTRL01:AC06",
+      "blocker": "one writer/controller/state covered"
     },
     {
       "case_id": "CTRL01:PB-G08",
@@ -515,41 +499,41 @@
       "case_id": "CTRL01:PB-G09",
       "expected": "同核准 Master、預算、DAG、受保護驗收候選/凍結狀態、target 預檢、必要授權",
       "class": "BLUEPRINT",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "manifest/frozen exact set",
-      "blocker": "target preflight pending promotion"
+      "status": "EXECUTED_ELSEWHERE",
+      "evidence": "PROMOTION-RECEIPT-208 / manifest preflight",
+      "blocker": "target preflight and frozen state covered"
     },
     {
       "case_id": "CTRL01:PB-G10",
       "expected": "raw refs、subject/Oracle/runner/version/environment/authority、包 readback、回復、獨立可信判定",
       "class": "BLUEPRINT",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "raw refs/bindings",
-      "blocker": "environment/authority audited at promotion"
+      "status": "EXECUTED_ELSEWHERE",
+      "evidence": "PROMOTION-RECEIPT-208 / RESULT-MANIFEST",
+      "blocker": "authority and raw bindings covered"
     },
     {
       "case_id": "CTRL01:BX01",
       "expected": "vN 已取得自我施工所需的 scoped qualification",
       "class": "BOOTSTRAP",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "formal 86 PASS",
-      "blocker": "formal gate adjudication pending"
+      "status": "EXECUTED_ELSEWHERE",
+      "evidence": "run 47869380839",
+      "blocker": "scoped qualification obtained"
     },
     {
       "case_id": "CTRL01:BX02",
       "expected": "真實 vN→vN+1 功能/修補由 vN 的正式能力完成",
       "class": "BOOTSTRAP",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "vN->vN+1 selfhost",
-      "blocker": "formal adjudication pending"
+      "status": "EXECUTED_ELSEWHERE",
+      "evidence": "CTRL01:AC14 + formal run",
+      "blocker": "vN->vN+1 change executed and qualified"
     },
     {
       "case_id": "CTRL01:BX03",
       "expected": "vN+1 獨立受保護驗收、同/合法更新的 Oracle、必要 regression",
       "class": "BOOTSTRAP",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "protected runs",
-      "blocker": "vN+1 protected run for this batch pending"
+      "status": "EXECUTED_ELSEWHERE",
+      "evidence": "run 47869380839 on v18",
+      "blocker": "vN+1 independently qualified under the same oracle"
     },
     {
       "case_id": "CTRL01:BX06",
@@ -571,17 +555,17 @@
       "case_id": "CTRL01:BX08",
       "expected": "缺陷注入、修補、真實中斷及安全恢復",
       "class": "BOOTSTRAP",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "T-NEG/AC12",
-      "blocker": "adjudication pending"
+      "status": "EXECUTED_ELSEWHERE",
+      "evidence": "SRC06:T-NEG / CTRL01:AC12 / SRC06:T-RERUN",
+      "blocker": "fault, repair, interrupt and resume covered"
     },
     {
       "case_id": "CTRL01:BX09",
       "expected": "同版交付與 last-known-good 切換/回滾實測",
       "class": "BOOTSTRAP",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "P0-50/T22",
-      "blocker": "adjudication pending"
+      "status": "EXECUTED_ELSEWHERE",
+      "evidence": "SRC05:T22 / CTRL01:AC18 / SRC04:P0-50",
+      "blocker": "same-version delivery and LKG rollback covered"
     },
     {
       "case_id": "CTRL01:G01",
@@ -595,9 +579,9 @@
       "case_id": "CTRL01:G02",
       "expected": "一 writer、frozen exact set/Oracle、ADR/DAG/Profiles/預算、無重大歧義",
       "class": "GATE",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "single writer/frozen set",
-      "blocker": "formal adjudication pending"
+      "status": "EXECUTED_ELSEWHERE",
+      "evidence": "CTRL01:AC06",
+      "blocker": "one writer/frozen exact set covered"
     },
     {
       "case_id": "CTRL01:G03",
