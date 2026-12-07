@@ -47,7 +47,10 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC04:P0-46", "SRC04:P0-47", "SRC04:P0-49",
         "SRC04:P0-50",
         "SRC05:T01", "SRC05:T02", "SRC05:T03", "SRC05:T04",
-        "SRC05:T05", "SRC05:T06", "SRC05:T07"]
+        "SRC05:T05", "SRC05:T06", "SRC05:T07",
+        "SRC05:AC-Q01", "SRC05:AC-Q03", "SRC05:AC-Q04",
+        "SRC05:AC-Q06", "SRC05:AC-Q07", "SRC05:AC-Q08",
+        "SRC05:AC-Q11"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -72,6 +75,57 @@ def _broken(self, doc_id, **kw):
     d["content"] = d["content"][:1]
     return d
 Store.get_document = _broken
+"""
+
+QDRV = r"""
+import json, sys
+from decimal import Decimal
+from pa_ases import quant
+op = sys.argv[1]
+out = {}
+if op == "q01":
+    bars = [quant.Bar("A", "d1", "d1T16", Decimal("10")),
+            quant.Bar("A", "d2", "d2T18", Decimal("99"))]
+    out["visible"] = [b.ts for b in quant.point_in_time(bars, "d1T20")]
+elif op == "q03":
+    out["ok"] = quant.check_sample_windows(("2026-01-01","2026-01-31"), ("2026-02-01","2026-02-28"), ("2026-03-01","2026-03-31"))
+    out["bad"] = quant.check_sample_windows(("2026-01-01","2026-02-15"), ("2026-02-01","2026-02-28"), ("2026-03-01","2026-03-31"))
+elif op == "q04":
+    bars = [quant.Bar("A", "d1", "d1T16", Decimal("100"))]
+    orders = [{"key":"o","instrument":"A","qty":"10","fill_id":"f","price":"100.5"}]
+    r1 = quant.replay(bars, orders, 7, "v1")
+    r2 = quant.replay(bars, orders, 7, "v1")
+    r3 = quant.replay(bars, orders, 8, "v1")
+    out = {"same": r1["digest"] == r2["digest"], "seed_diff": r1["digest"] != r3["digest"],
+           "ledger": r1["ledger"]}
+elif op == "q06":
+    pep = quant.RiskPEP(Decimal("10"), Decimal("100"))
+    out["codes"] = [
+        pep.check(quant.Order("a","A",Decimal("11")), Decimal("1"))["code"],
+        pep.check(quant.Order("b","A",Decimal("1")), Decimal("1"), has_live_key=True)["code"],
+        pep.check(quant.Order("c","A",Decimal("0")), Decimal("1"))["code"],
+    ]
+    pep.killed = True
+    out["killed"] = pep.check(quant.Order("d","A",Decimal("1")), Decimal("1"))["code"]
+elif op == "q07":
+    st = quant.QuantState(sys.argv[2])
+    a = st.submit("k", {"i": "A"})
+    b = st.submit("k", {"i": "A"})
+    st2 = quant.QuantState(sys.argv[2])
+    c = st2.submit("k", {"i": "A"})
+    out = {"first": a["code"], "second": b["code"], "restart": c["code"], "orders": len(st2.data["orders"])}
+elif op == "q08":
+    l = quant.Ledger()
+    l.submit(quant.Order("o", "A", Decimal("10")))
+    f2 = l.apply_fill("o","f2",Decimal("4"),Decimal("10"),quant.CostModel())
+    f1 = l.apply_fill("o","f1",Decimal("6"),Decimal("10"),quant.CostModel())
+    dup = l.apply_fill("o","f1",Decimal("6"),Decimal("10"),quant.CostModel())
+    out = {"codes": [f2["code"], f1["code"], dup["code"]],
+           "position": str(l.positions["A"]), "fees": f1["fee"]}
+elif op == "q11":
+    pep = quant.RiskPEP(Decimal("10"), Decimal("100"), live_authorized=False)
+    out["live"] = pep.check(quant.Order("x","A",Decimal("1")), Decimal("1"), has_live_key=True)["code"]
+print(json.dumps(out, ensure_ascii=False))
 """
 
 OPS = r"""
@@ -779,6 +833,54 @@ class Harness:
                     and partial.get("remaining_tasks", 0) > 0,
                     {"execute": rc7a, "status": partial.get("status")})
 
+    def qdrv(self, op, *args):
+        script = self.work / "qdrv.py"
+        if not script.exists():
+            script.write_text(QDRV, encoding="utf-8")
+        rc, out, err = self.py(str(script), op, *args)
+        data = None
+        if out.strip():
+            try:
+                data = json.loads(out.strip().splitlines()[-1])
+            except Exception:
+                data = None
+        return rc, data or {}, err
+
+    def case_src05_q(self):
+        rc, d, _ = self.qdrv("q01")
+        self.record("SRC05:AC-Q01", rc == 0 and d.get("visible") == ["d1"], d)
+
+        rc, d, _ = self.qdrv("q03")
+        self.record("SRC05:AC-Q03",
+                    rc == 0 and (d.get("ok") or {}).get("ok") is True
+                    and (d.get("bad") or {}).get("ok") is False, d)
+
+        rc, d, _ = self.qdrv("q04")
+        ledger = d.get("ledger") or {}
+        self.record("SRC05:AC-Q04",
+                    rc == 0 and d.get("same") is True and d.get("seed_diff") is True
+                    and ledger.get("positions", {}).get("A") == "10"
+                    and ledger.get("cash") == "998993.79",
+                    {"same": d.get("same"), "cash": ledger.get("cash")})
+
+        rc, d, _ = self.qdrv("q06")
+        self.record("SRC05:AC-Q06",
+                    rc == 0 and d.get("codes") == ["LIMIT_QTY", "NO_LIVE_AUTH", "INVALID_QTY"]
+                    and d.get("killed") == "KILLED", d)
+
+        rc, d, _ = self.qdrv("q07", str(self.work / "q07.json"))
+        self.record("SRC05:AC-Q07",
+                    rc == 0 and d.get("first") == "ACCEPTED" and d.get("second") == "DUPLICATE"
+                    and d.get("restart") == "DUPLICATE" and d.get("orders") == 1, d)
+
+        rc, d, _ = self.qdrv("q08")
+        self.record("SRC05:AC-Q08",
+                    rc == 0 and d.get("codes") == ["APPLIED", "APPLIED", "DUPLICATE_FILL"]
+                    and d.get("position") == "10" and d.get("fees") == "0.06", d)
+
+        rc, d, _ = self.qdrv("q11")
+        self.record("SRC05:AC-Q11", rc == 0 and d.get("live") == "NO_LIVE_AUTH", d)
+
     def serve(self, subject: Path, db: Path, patch: bool = False, port: int | None = None):
         port = port or free_port()
         env = {"PYTHONPATH": str(subject / "src")}
@@ -951,6 +1053,7 @@ class Harness:
         self.case_p0_batch2()
         self.case_p0_batch3()
         self.case_src05()
+        self.case_src05_q()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()

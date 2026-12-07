@@ -59,4 +59,11 @@
   ,"SRC05:T05": "public publish、未允許 network/write、secret access、破壞命令→拒絕並留 audit"
   ,"SRC05:T06": "刻意植入缺陷→驗收先失敗、修復後通過；空測試/skip/假報告不能 PASS"
   ,"SRC05:T07": "timeout、cost unavailable、配額耗盡、2FA→停止/存 checkpoint/failure dossier"
+  ,"SRC05:AC-Q01": "look-ahead：資料 timestamp/available_at 晚於決策時點必拒；故意置入未來資料負例"
+  ,"SRC05:AC-Q03": "overfit：凍結 train/validation/out-of-sample，walk-forward、禁止評估集反覆調參；報告切割和 hash"
+  ,"SRC05:AC-Q04": "reproducibility：固定資料/版本/參數/seed/時區/環境，重跑帳簿及統計在批准 tolerance 內"
+  ,"SRC05:AC-Q06": "risk：未授權指令/缺限額/超限/kill-switch/stale quote 全拒，property test；LLM 不能繞過"
+  ,"SRC05:AC-Q07": "duplicate/retry：相同 order key 重送不新增經濟 side effect；冪等與對帳"
+  ,"SRC05:AC-Q08": "interruption：斷線、partial fill、重啟/恢復/replay 後 ledger 一致；異常停止"
+  ,"SRC05:AC-Q11": "live activation：無獨立 Owner scope/限額/期限/撤銷授權時實盤 adapter 不存在或拒絕；真實 live release 額外阻斷"
 }

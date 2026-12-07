@@ -53,7 +53,10 @@ PRODUCT_THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
                 "SRC04:P0-46", "SRC04:P0-47", "SRC04:P0-49",
                 "SRC04:P0-50",
                 "SRC05:T01", "SRC05:T02", "SRC05:T03", "SRC05:T04",
-                "SRC05:T05", "SRC05:T06", "SRC05:T07"]
+                "SRC05:T05", "SRC05:T06", "SRC05:T07",
+                "SRC05:AC-Q01", "SRC05:AC-Q03", "SRC05:AC-Q04",
+                "SRC05:AC-Q06", "SRC05:AC-Q07", "SRC05:AC-Q08",
+                "SRC05:AC-Q11"]
 
 
 def verify_product_subject(base, cand, scope):
