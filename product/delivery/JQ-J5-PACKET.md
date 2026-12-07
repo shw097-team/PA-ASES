@@ -8,14 +8,14 @@
 |---|---|
 | Repository | `shw097-team/PA-ASES` |
 | Protected ref | `refs/heads/trust-root` |
-| Trust-root commit | `c44da8395d055b1d5aa92746b08c91c1600512b8` |
-| Protected run | `47882943051`（conclusion `success`） |
+| Trust-root commit | `564762952bb6c2ff047d714eec3ac83450e87acf` |
+| Protected run | `47885819212`（conclusion `success`） |
 | Ruleset | `28907936`（`active`） |
 | Product candidate | `8aedcdd6cb448d77f48daf88a4ca855aaaed2819` |
 | Harness cases（exact set） | 214（分母 291，未縮減） |
 | product_subject checks | 216/216 true |
-| RESULT-MANIFEST sha256 | `976176d7271409fff218fbc81a232d4098c51efbf0c6a16c4ef8f0869ca21759` |
-| Trusted workflow sha256 | `1e61fac1d4787f8cc028d676f502d180c100ec20ac99531323daee9abbcf16f0` |
+| RESULT-MANIFEST sha256 | `e9c55046eb0592d5ffae5b4f5875a5139a56e75302d9da874b06cb62b694f00a` |
+| Trusted workflow sha256 | `83307b26e4eac7921a4f1c094c425bebb95f0e7cb0bd2b99637ec178e0a36a91` |
 
 ## 2. 需獨立確認的五項（J5）
 
@@ -32,14 +32,14 @@
 ## 3. 取得證據（唯讀）
 
 ```bash
-gh run view 47882943051 --repo shw097-team/PA-ASES --json conclusion,jobs
-gh run download 47882943051 --repo shw097-team/PA-ASES -n result-manifest -D ./j5
+gh run view 47885819212 --repo shw097-team/PA-ASES --json conclusion,jobs
+gh run download 47885819212 --repo shw097-team/PA-ASES -n candidate-result -D ./j5
 sha256sum ./j5/RESULT-MANIFEST.json     # 應為 976176d7…21759
 gh api repos/shw097-team/PA-ASES/rulesets/28907936 --jq .enforcement   # active
 gh api repos/shw097-team/PA-ASES/commits/trust-root --jq .sha          # c44da83…
 ```
 
-離線副本：`evidence/promotion-214-r3/RESULT-MANIFEST.json`、`evidence/promotion-214-r3/protected-receipt.json`、`evidence/QUALIFICATION-B7-FORMAL-214-R3.json`、`evidence/PROMOTION-RECEIPT-214-R3.json`、`evidence/ADMIN-BYPASS-PROBE.json`。
+離線副本：`evidence/promotion-214-r4/RESULT-MANIFEST.json`、`evidence/promotion-214-r4/protected-receipt.json`、`evidence/QUALIFICATION-B7-FORMAL-214-R4.json`、`evidence/PROMOTION-RECEIPT-214-R4.json`、`evidence/ADMIN-BYPASS-PROBE.json`。
 
 ## 4. 簽署模板
 
@@ -47,8 +47,8 @@ gh api repos/shw097-team/PA-ASES/commits/trust-root --jq .sha          # c44da83
 JQ J5 SIGN-OFF
 簽署者：____________________（角色：Owner / IV&V，與 Maker 分離）
 日期：______________________
-受驗 run：47882943051   trust-root：c44da8395d055b1d5aa92746b08c91c1600512b8
-RESULT-MANIFEST sha256：976176d7271409fff218fbc81a232d4098c51efbf0c6a16c4ef8f0869ca21759
+受驗 run：47885819212   trust-root：564762952bb6c2ff047d714eec3ac83450e87acf
+RESULT-MANIFEST sha256：e9c55046eb0592d5ffae5b4f5875a5139a56e75302d9da874b06cb62b694f00a
 
 [ ] 1 exact set = 214，與 THIN 一致
 [ ] 2 八個 metamorphic 負測全拒

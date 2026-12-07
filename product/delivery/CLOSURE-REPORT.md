@@ -2,9 +2,9 @@
 
 **未達 CLOSED（PARTIAL）。**
 
-- 正式受保護 verdict：**214/291**（run 47882943051，216/216 checks，jobs 全 success）
+- 正式受保護 verdict：**214/291**（run 47885819212，216/216 checks，jobs 全 success）
 - 產品候選：`session-2026-12-07-flat-v22` @ `8aedcdd`
-- trust-root：`c44da83`（ruleset 28907936 active，受控升格後已讀回）
+- trust-root：`5647629`（ruleset 28907936 active，受控升格後已讀回）
 - 剩餘：**77 案**（0 UNRESOLVED）
 - JQ：J1–J4 true；**J5 待獨立簽署**
 
