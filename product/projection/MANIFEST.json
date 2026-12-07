@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-07T20:39:29+0800",
+  "created_at": "2026-12-07T20:42:26+0800",
   "files": [
     {
       "path": "evidence/ac08-chain/assurance/index.jsonl",
@@ -18540,7 +18540,7 @@
     },
     {
       "path": "evidence/CANDIDATE-PUSH.json",
-      "sha256": "0a7626c86604e1235120e709c3f311fdfec03b6a10a2a6e1669bd1b49cbb17fe",
+      "sha256": "6a6dd64fa586fe209d46b742799913ca68b4e4e42acb3530a8fc8c962b76de3c",
       "bytes": 151
     },
     {
@@ -20065,8 +20065,8 @@
     },
     {
       "path": "evidence/GAP-MATRIX.json",
-      "sha256": "e53cacf7e1b11f889fb3ad9ffab05cf911f93092a3776ece70bb854ea7dc2abc",
-      "bytes": 46130
+      "sha256": "efd8e66ad9c920befc806b180436d99ac250ef96c52791d8eece2aeb4c8bb5ee",
+      "bytes": 45488
     },
     {
       "path": "evidence/gap-output.txt",
@@ -20355,7 +20355,7 @@
     },
     {
       "path": "evidence/JQ-BOUND.json",
-      "sha256": "3a08878a530fced8f591e276fe6d10dfebdac82650a82bbccf16e44d7dab4d9d",
+      "sha256": "00d54e8ce92f35bfe775b51fc3c99b33d896ee1e4c9d3e4ffe562abd5fbade8b",
       "bytes": 1605
     },
     {
@@ -20365,12 +20365,12 @@
     },
     {
       "path": "evidence/JQ-MAPPING.json",
-      "sha256": "750693cce24e9d5c759b81bd663231c59f144abc683cc089a4d35428e1d6a2bc",
-      "bytes": 4677
+      "sha256": "70945eeb3cdcc66d0c2a54173e6f7e4fbb75a056596572279cbead0945d3d0bc",
+      "bytes": 4694
     },
     {
       "path": "evidence/jq-output.txt",
-      "sha256": "d6852e7b7b6f944bf501d5592c1d91b46d6b812fb97a208533db9b6705e501ad",
+      "sha256": "590e2e9b891bf4873b05ecdc03fd526889f8af19a049e460fdd775fe06e0c136",
       "bytes": 85
     },
     {
@@ -20665,13 +20665,13 @@
     },
     {
       "path": "evidence/T-CASES.json",
-      "sha256": "21abd7b5bc9b63f6d67162ee194d7413bce0e9a0d848a0faa4efc52a260d82b9",
-      "bytes": 7127
+      "sha256": "9627e8e5188b833894beadd4beba4a2ba212b4eb91c8cb0f262e485d6cf5620a",
+      "bytes": 7288
     },
     {
       "path": "evidence/tcase-output.txt",
-      "sha256": "728f810cb5e379828c43c00c4663c620a0b6d8f7174b1438d1a1cf6d5b64167d",
-      "bytes": 52
+      "sha256": "8596aa5bbe6e360f939dc504f6ed7b035651aa103be1c70dba10081857e16743",
+      "bytes": 41
     },
     {
       "path": "evidence/TR-SEAM-CANDIDATE.json",
@@ -20782,6 +20782,11 @@
       "path": "session/read-qualification.ps1",
       "sha256": "f2bac6416629252c3a297b88ef00846c70fc4484d5379de41733144f4794575c",
       "bytes": 2578
+    },
+    {
+      "path": "session/refresh-matrices.ps1",
+      "sha256": "8e9f2ca97e19b55ac4f27d2e6faa97b0eaa9902d07213ca8c57c5454ea8c9fb3",
+      "bytes": 595
     },
     {
       "path": "session/refresh-projection.ps1",

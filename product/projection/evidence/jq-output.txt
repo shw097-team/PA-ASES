@@ -1,1 +1,1 @@
-{"verdict": "HOLD", "coverage": 0.4742, "blocking": ["OVE", "RCV", "GACA", "EIFS"]}
+{"verdict": "HOLD", "coverage": 0.4777, "blocking": ["OVE", "RCV", "GACA", "EIFS"]}

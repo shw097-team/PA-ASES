@@ -2,17 +2,10 @@
   "schema_version": 1,
   "kind": "ACCEPTANCE_GAP_MATRIX",
   "total_cases": 291,
-  "covered": 137,
-  "uncovered": 154,
-  "coverage_ratio": 0.4708,
+  "covered": 139,
+  "uncovered": 152,
+  "coverage_ratio": 0.4777,
   "by_class": {
-    "ENGINEERING_T_NOT_IMPLEMENTED": {
-      "count": 2,
-      "cases": [
-        "SRC04:T07",
-        "SRC04:T29"
-      ]
-    },
     "EVIDENCE_PIPELINE_GATE": {
       "count": 19,
       "cases": [
@@ -177,22 +170,6 @@
     }
   },
   "gaps": [
-    {
-      "case_id": "SRC04:T07",
-      "source": "SRC04:L745",
-      "req": "REQ-006",
-      "scope": "工程核心",
-      "expected": "量測真正 owner interventions；技術委派不停止",
-      "class": "ENGINEERING_T_NOT_IMPLEMENTED"
-    },
-    {
-      "case_id": "SRC04:T29",
-      "source": "SRC04:L767",
-      "req": "REQ-012",
-      "scope": "工程核心",
-      "expected": "實際 required check exact SHA/source/aggregate，缺即 HOLD",
-      "class": "ENGINEERING_T_NOT_IMPLEMENTED"
-    },
     {
       "case_id": "SRC05:AC-001",
       "source": "SRC05:L39",

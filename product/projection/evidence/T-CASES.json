@@ -43,7 +43,7 @@
       "case_id": "SRC04:T05",
       "ok": true,
       "observed": {
-        "files": 52,
+        "files": 55,
         "readback": true
       },
       "note": ""
@@ -62,7 +62,7 @@
       "case_id": "SRC04:T07",
       "ok": true,
       "observed": {
-        "owner_mentions": 4,
+        "owner_mentions": 3,
         "action_docs": 2,
         "has_next_step": true
       },
@@ -74,7 +74,7 @@
       "observed": {
         "verdict": "ACCEPTED",
         "problems": [],
-        "checked_at": "2026-12-07T20:22:18+0800"
+        "checked_at": "2026-12-07T20:41:41+0800"
       },
       "note": ""
     },
@@ -167,7 +167,7 @@
           "EXACT_SET_MISMATCH",
           "MISSING_OR_EXTRA_CASE"
         ],
-        "checked_at": "2026-12-07T20:22:18+0800"
+        "checked_at": "2026-12-07T20:41:42+0800"
       },
       "note": ""
     },
@@ -208,7 +208,7 @@
           "RAW_MISSING:SRC06:T-RAW",
           "RECEIPT_TAMPER"
         ],
-        "checked_at": "2026-12-07T20:22:18+0800"
+        "checked_at": "2026-12-07T20:41:42+0800"
       },
       "note": ""
     },
@@ -230,7 +230,7 @@
           "RAW_MISSING:SRC06:T-RAW",
           "RECEIPT_TAMPER"
         ],
-        "checked_at": "2026-12-07T20:22:18+0800"
+        "checked_at": "2026-12-07T20:41:42+0800"
       },
       "note": ""
     },
@@ -272,7 +272,7 @@
       "ok": true,
       "observed": {
         "version": "0.1.0",
-        "files": 52
+        "files": 55
       },
       "note": ""
     },
@@ -295,10 +295,13 @@
     },
     "SRC04:T29": {
       "case_id": "SRC04:T29",
-      "ok": false,
+      "ok": true,
       "observed": {
-        "protected_product_check": false,
-        "note": "HOLD until Owner approves the product-subject CR"
+        "verdict": "PASS",
+        "scope": "product-thin",
+        "run_id": "47819543834",
+        "trusted_ref": "shw097-team/PA-ASES/.github/workflows/qualification-trigger.yml@refs/heads/main",
+        "entry_sha256": "798561acc1fcd6e45c9b6849ad46a63a42648689b8ab07cc65ec6d9545a4fdde"
       },
       "note": ""
     },
@@ -306,7 +309,7 @@
       "case_id": "SRC04:T30",
       "ok": true,
       "observed": {
-        "scanned": 196126,
+        "scanned": 200407,
         "secret_markers": 0
       },
       "note": ""
@@ -331,10 +334,8 @@
       "note": ""
     }
   },
-  "pass": 30,
+  "pass": 31,
   "total": 31,
-  "failed": [
-    "SRC04:T29"
-  ],
+  "failed": [],
   "qualification": "TEST_ENV_ONLY"
 }

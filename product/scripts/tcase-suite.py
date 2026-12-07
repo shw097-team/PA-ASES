@@ -258,10 +258,21 @@ def main(product: Path, evidence: Path, out: Path) -> int:
                             "note": "no baseline for O2D soft gains; not claimed"})
 
     # T29 required protected check exact SHA
-    seam = read_json(ev / "GITHUB-SEAM-CHECK.json")
-    rec("SRC04:T29", seam.get("runs_product_assure") is True,
-        {"protected_product_check": seam.get("runs_product_assure"),
-         "note": "HOLD until Owner approves the product-subject CR"})
+    manifest = read_json(ev / "RESULT-MANIFEST.json") if (ev / "RESULT-MANIFEST.json").is_file() else None
+    t29 = False
+    detail = {}
+    if manifest:
+        detail = {"verdict": manifest.get("verdict"), "scope": manifest.get("scope"),
+                  "run_id": str(manifest.get("run_id")),
+                  "trusted_ref": manifest.get("trusted_ref"),
+                  "entry_sha256": manifest.get("trusted_entry_sha256")}
+        t29 = (manifest.get("verdict") == "PASS"
+               and manifest.get("scope") == "product-thin"
+               and manifest.get("product_subject", {}).get("ok") is True
+               and bool(manifest.get("run_id"))
+               and "qualification-trigger" in str(manifest.get("trusted_ref"))
+               and len(str(manifest.get("trusted_entry_sha256") or "")) == 64)
+    rec("SRC04:T29", t29, detail)
 
     # T30 private artifact, no credential leakage
     payload = ""

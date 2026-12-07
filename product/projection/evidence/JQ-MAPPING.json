@@ -94,6 +94,7 @@
     "SRC04:T26",
     "SRC04:T27",
     "SRC04:T28",
+    "SRC04:T29",
     "SRC04:T30",
     "SRC04:semantic:S01",
     "SRC04:semantic:S02",
@@ -142,7 +143,7 @@
     "SRC06:T-UX",
     "SRC06:T-WRITER"
   ],
-  "coverage_ratio": 0.4742,
+  "coverage_ratio": 0.4777,
   "dimensions": {
     "OVE": {
       "dimension": "OVE 價值/成果",
@@ -156,7 +157,7 @@
     "RCV": {
       "dimension": "RCV 需求覆蓋",
       "status": "HOLD",
-      "reason": "已覆蓋 138/291 案（47.4%）；291 案其餘未執行，且缺受保護 oracle 判定",
+      "reason": "已覆蓋 139/291 案（47.8%）；291 案其餘未執行，且缺受保護 oracle 判定",
       "evidence": [
         "acceptance/cases.tsv",
         "B3-EVIDENCE.json",
