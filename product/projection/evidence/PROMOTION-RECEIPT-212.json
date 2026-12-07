@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "PROMOTION_RECEIPT",
+  "plan": {
+    "repository": "shw097-team/PA-ASES",
+    "old": "d637d99628832ebed0a8cab83f65e543aa8c0e53",
+    "new": "dfd3f06230d5c6984c41c2c0eaf6f18ad2816b0f",
+    "candidate": "8aedcdd6cb448d77f48daf88a4ca855aaaed2819",
+    "harness_cases": 212,
+    "scope": "product-thin",
+    "ruleset": 28907936
+  },
+  "started_at": "2026-12-08T01:14:39+0800",
+  "readback": "dfd3f06230d5c6984c41c2c0eaf6f18ad2816b0f",
+  "ruleset": "active",
+  "run": {
+    "id": 47876400152,
+    "conclusion": "success"
+  },
+  "result": {
+    "run_id": "47876400152",
+    "checks": 214,
+    "required_checks": {
+      "candidate_map": true,
+      "metamorphic": true,
+      "structural": true,
+      "behaviour": true,
+      "extended_calibration": true,
+      "product_subject": true
+    },
+    "manifest_sha256": "c39cb616b3ef9da2f3cb80d63f90fbd63755216dce1411b176d9349f0a7ce71e"
+  },
+  "finished_at": "2026-12-08T01:16:23+0800",
+  "verdict": "PASS"
+}

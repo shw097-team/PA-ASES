@@ -2,11 +2,11 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 211,
-  "remaining": 80,
+  "executed": 212,
+  "remaining": 79,
   "counts": {
     "HUMAN_REQUIRED": 18,
-    "PARTIAL_EVIDENCE": 22,
+    "PARTIAL_EVIDENCE": 21,
     "EVIDENCE_AVAILABLE": 11,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
@@ -165,14 +165,6 @@
       "status": "PARTIAL_EVIDENCE",
       "evidence": "small-task path (T25)",
       "blocker": "risk-scaled documentation not implemented"
-    },
-    {
-      "case_id": "SRC05:T14",
-      "expected": "lock 缺 SHA、惡意 skill/script、prompt injection、未核准依賴→拒絕准入",
-      "class": "SECURITY",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "path/secret denial (AC-014)",
-      "blocker": "lock/dependency admission not implemented"
     },
     {
       "case_id": "SRC05:T16",
