@@ -22,7 +22,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: qualification-${{ github.workflow }}-${{ github.ref }}
+  group: qualification-${{ github.workflow }}-${{ github.ref }}-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
   product-subject:

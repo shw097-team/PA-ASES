@@ -7,7 +7,7 @@
   "observed_sha256": "39cd77a223ceaf971b97a514e5274696ef669a29848152bced49b795d6f90fb1",
   "oracle_sha256": "bb2de04c5d2b5c74aee4d7390a2096a0271f53fbee4c759a0e07ed03e4a79a36",
   "harness_sha256": "be2723d46215ae4f5ea006bdc813a859dd93deffeea92a8a725255da8480caf5",
-  "cr_sha256": "110bd21828f782617a881cbb38febb75e72941f4f9525ab970edd1bc59db96d5",
+  "cr_sha256": "9e5e49461bb7171e1cb1e63666e010cb78f2d3ce1064ca1f246c9c3e8d559c27",
   "calibration": "PASS_LOCAL",
   "evidence": "qualification/evidence/QUALIFICATION-B7-FORMAL-215.json",
   "evidence_files": {
