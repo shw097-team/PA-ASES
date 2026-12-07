@@ -7,10 +7,17 @@ This repository contains only public engineering material for the PA-ASES AMBP d
 - `openspec/` — canonical AMBP requirements/design/tasks candidate.
 - `acceptance/cases.tsv` — public case/expected index (derived).
 - `b2/` — exact set, candidate oracle, fixture plan, synthetic known-good/bad, structural runner.
+- `qualification/` — the attested freeze record and per-run receipts.
 - `.github/workflows/qualification.yml` — trusted GitHub-hosted qualification workflow.
 
 ## Protected workflow
 
-The workflow is designed to run from the default branch, treat the candidate commit as data, and invoke the trusted runner from the default branch. It does not execute candidate-provided scripts, use secrets, or run in `pull_request_target`/privileged `workflow_run` context. **Environment/ruleset protection is currently PENDING** (the bootstrap credential lacks administration/environment scopes); the artifact must not be called a protected receipt until that boundary is established.
+The workflow runs from the default branch, treats the candidate commit as data only (`git archive`), and invokes the trusted runner from the default branch. It does not execute candidate-provided scripts, uses no secrets, and never runs in `pull_request_target`/privileged `workflow_run` context.
 
-`b2/b2-freeze.json` is `PUBLIC_CANDIDATE_UNTRUSTED` until a protected receipt is bound. Do not change it to FROZEN based on local self-check.
+The `main` ruleset blocks deletion and force-push and requires a pull request; the `qualification` environment deploys only from `main`. Runs are attested with `actions/attest-build-provenance`, so the receipt is bound to the environment and workflow ref by the platform itself.
+
+## Freeze state
+
+`qualification/FREEZE.json` is the external freeze authority and records `B2_FROZEN_ATTESTED_STRUCTURAL` for run `47739564906`. `b2/manifest.json` deliberately stays `PUBLIC_CANDIDATE_UNTRUSTED`: a candidate never self-declares trust. Do not change candidate files to claim FROZEN; the freeze lives in the attested record.
+
+This is a **structural** baseline, not a product qualification. All 291 cases remain `NOT_EXECUTED`.
