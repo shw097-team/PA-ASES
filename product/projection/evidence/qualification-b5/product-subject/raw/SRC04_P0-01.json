@@ -1,0 +1,14 @@
+{
+  "case_id": "SRC04:P0-01",
+  "subject_sha": "dff28599c7e3352108b8c9537c40131e428a863c",
+  "exit": 0,
+  "expected": "保存內容、檔名及可追溯 ID",
+  "observed": {
+    "driver_exit": 0,
+    "rows": 1,
+    "file_name": "note.txt",
+    "content_sha256": "241439da9ae639ddebd1ec2050169fff1f7bad5ad91046bc24e68b88e54e3005"
+  },
+  "detail": "",
+  "at": "2026-12-07T13:49:57+0000"
+}

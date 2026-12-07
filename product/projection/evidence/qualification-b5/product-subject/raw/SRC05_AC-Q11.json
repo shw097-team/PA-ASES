@@ -1,0 +1,11 @@
+{
+  "case_id": "SRC05:AC-Q11",
+  "subject_sha": "dff28599c7e3352108b8c9537c40131e428a863c",
+  "exit": 0,
+  "expected": "live activation：無獨立 Owner scope/限額/期限/撤銷授權時實盤 adapter 不存在或拒絕；真實 live release 額外阻斷",
+  "observed": {
+    "live": "NO_LIVE_AUTH"
+  },
+  "detail": "",
+  "at": "2026-12-07T13:50:04+0000"
+}

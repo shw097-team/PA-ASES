@@ -1,0 +1,44 @@
+{
+  "case_id": "SRC05:AC-Q03",
+  "subject_sha": "dff28599c7e3352108b8c9537c40131e428a863c",
+  "exit": 0,
+  "expected": "overfit：凍結 train/validation/out-of-sample，walk-forward、禁止評估集反覆調參；報告切割和 hash",
+  "observed": {
+    "ok": {
+      "ok": true,
+      "train": [
+        "2026-01-01",
+        "2026-01-31"
+      ],
+      "valid": [
+        "2026-02-01",
+        "2026-02-28"
+      ],
+      "holdout": [
+        "2026-03-01",
+        "2026-03-31"
+      ],
+      "disjoint": true,
+      "note": "holdout is sealed; cross-tuning is refused"
+    },
+    "bad": {
+      "ok": false,
+      "train": [
+        "2026-01-01",
+        "2026-02-15"
+      ],
+      "valid": [
+        "2026-02-01",
+        "2026-02-28"
+      ],
+      "holdout": [
+        "2026-03-01",
+        "2026-03-31"
+      ],
+      "disjoint": false,
+      "note": "holdout is sealed; cross-tuning is refused"
+    }
+  },
+  "detail": "",
+  "at": "2026-12-07T13:50:04+0000"
+}

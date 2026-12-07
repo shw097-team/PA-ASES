@@ -1,0 +1,11 @@
+{
+  "case_id": "SRC04:P0-20",
+  "subject_sha": "dff28599c7e3352108b8c9537c40131e428a863c",
+  "exit": 0,
+  "expected": "空集合不造結果",
+  "observed": {
+    "hits": 0
+  },
+  "detail": "",
+  "at": "2026-12-07T13:50:00+0000"
+}

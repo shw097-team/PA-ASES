@@ -1,0 +1,12 @@
+{
+  "case_id": "SRC04:P0-29",
+  "subject_sha": "dff28599c7e3352108b8c9537c40131e428a863c",
+  "exit": 0,
+  "expected": "拒絕且不覆寫有效 DB",
+  "observed": {
+    "exit": 1,
+    "live_ok": true
+  },
+  "detail": "",
+  "at": "2026-12-07T13:49:59+0000"
+}

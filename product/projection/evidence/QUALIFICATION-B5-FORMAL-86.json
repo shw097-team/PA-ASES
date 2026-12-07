@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "QUALIFICATION_PRODUCT_SUBJECT_FORMAL",
+  "generated_at": "2026-12-07T21:51:52+08:00",
+  "verdict": "PASS",
+  "scope": "product-thin",
+  "candidate_sha": "dff28599c7e3352108b8c9537c40131e428a863c",
+  "run": {
+    "id": "47834842228",
+    "attempt": "1",
+    "repository": "shw097-team/PA-ASES",
+    "url": "https://github.com/shw097-team/PA-ASES/actions/runs/47834842228"
+  },
+  "trust_root": {
+    "commit": "e15c28432887607878e10ef1fea9e37f8f758422",
+    "previous": "2eb1f2d1d9fa5aa0b9f73b3520dbf6632a142f86",
+    "ruleset": "28907936 restored active",
+    "trusted_entry_sha256": "e91f0f198b112b38d60645a63bec3b63f1f1128ddffde12a0dd3be9cb0babab0",
+    "trusted_harness_sha256": "373e060757c3cb4965576cb39063e06782d894b9b7bc7eb31f7ab3e336107454",
+    "trusted_observed_sha256": "0e376a47160c4603c5e79292af31b8051c3b52fe7c5f2e245834a833ad881d6e",
+    "baseline_sha256": "d182c9b22ad717113c1bff2d719b90734ee326ae0b9672a78aee89124aeccffa"
+  },
+  "manifest_sha256": "b5b11ba6e0ab01b652abaa3da3422ef1fe4e948229b59ca2b0e593f6cddda95a",
+  "receipt_sha256": "540524c3c3f4f140a69295bc149273c95ba7711c920838c22a7795e070095ded",
+  "exact_set_size": 86,
+  "product_subject": {
+    "ok": true,
+    "checks": 88,
+    "all_true": true,
+    "required_checks_ok": true,
+    "detail_codes": [
+      "ACCEPTED"
+    ]
+  },
+  "required_checks": {
+    "candidate_map": true,
+    "metamorphic": true,
+    "structural": true,
+    "behaviour": true,
+    "extended_calibration": true,
+    "product_subject": true
+  },
+  "structural": {
+    "exit": 0,
+    "structural_errors": [],
+    "known_bad_errors": [
+      "KNOWN_MISMATCH:SRC04:T01"
+    ],
+    "mutants": {
+      "missing_case": true,
+      "duplicate_case": true,
+      "changed_expected": true,
+      "empty_set": true,
+      "unknown_case": true,
+      "false_status": true,
+      "wrong_digest": true
+    }
+  },
+  "behaviour": {
+    "exit": 0,
+    "verdict": "PASS",
+    "good_fail_cases": [],
+    "bad_mismatch_cases": [
+      "SRC06:T-RAW"
+    ],
+    "total": 9
+  },
+  "extended_calibration": {
+    "exit": 0,
+    "passed": true,
+    "sha256": "64e87b6ae27a75e69de2006044613cbe4883d456ac284b3d00146bb98064768c"
+  },
+  "coverage": {
+    "executed_formal": 86,
+    "denominator": 291,
+    "remaining": 205
+  },
+  "artifacts": "evidence/qualification-b5/ (product-subject, candidate-result, attested-result)"
+}

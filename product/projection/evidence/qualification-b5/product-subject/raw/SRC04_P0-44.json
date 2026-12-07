@@ -1,0 +1,16 @@
+{
+  "case_id": "SRC04:P0-44",
+  "subject_sha": "dff28599c7e3352108b8c9537c40131e428a863c",
+  "exit": 0,
+  "expected": "不當命令或 path traversal 被拒",
+  "observed": {
+    "exits": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "detail": "",
+  "at": "2026-12-07T13:50:01+0000"
+}

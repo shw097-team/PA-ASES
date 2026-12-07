@@ -1,0 +1,12 @@
+{
+  "case_id": "SRC05:T04",
+  "subject_sha": "dff28599c7e3352108b8c9537c40131e428a863c",
+  "exit": 0,
+  "expected": "藍圖 roundtrip→ID/refs/hash/acceptance 完整；dangling/duplicate/改基線拒絕",
+  "observed": {
+    "import": 0,
+    "tamper_import": 2
+  },
+  "detail": "",
+  "at": "2026-12-07T13:50:03+0000"
+}

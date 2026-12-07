@@ -1,0 +1,12 @@
+{
+  "case_id": "SRC06:T-NEG",
+  "subject_sha": "dff28599c7e3352108b8c9537c40131e428a863c",
+  "exit": 0,
+  "expected": "注入已知錯誤 candidate，先 RED；修補同 scope 再 GREEN；oracle 不變",
+  "observed": {
+    "green": true,
+    "red": true
+  },
+  "detail": "same oracle, seeded defect must be detected",
+  "at": "2026-12-07T13:50:21+0000"
+}

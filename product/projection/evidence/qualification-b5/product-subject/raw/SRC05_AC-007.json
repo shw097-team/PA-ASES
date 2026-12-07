@@ -1,0 +1,26 @@
+{
+  "case_id": "SRC05:AC-007",
+  "subject_sha": "dff28599c7e3352108b8c9537c40131e428a863c",
+  "exit": 0,
+  "expected": "AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8",
+  "observed": {
+    "stop": "STOP_REQUESTED",
+    "timeout": "STOPPED",
+    "zero_budget": "STOPPED",
+    "restart": "COMPLETE",
+    "applied": 10,
+    "hosts_unverified": true,
+    "rc": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "applied_after_stop": 0,
+    "applied_no_new": true,
+    "remaining_positive": true,
+    "status_all_applied": true
+  },
+  "detail": "",
+  "at": "2026-12-07T13:50:12+0000"
+}

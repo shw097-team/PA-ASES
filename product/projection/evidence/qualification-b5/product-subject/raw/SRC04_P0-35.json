@@ -1,0 +1,11 @@
+{
+  "case_id": "SRC04:P0-35",
+  "subject_sha": "dff28599c7e3352108b8c9537c40131e428a863c",
+  "exit": 0,
+  "expected": "實際檔案可開啟且契約正確",
+  "observed": {
+    "bytes": 6
+  },
+  "detail": "",
+  "at": "2026-12-07T13:50:00+0000"
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "SRC05:T07",
+  "subject_sha": "dff28599c7e3352108b8c9537c40131e428a863c",
+  "exit": 0,
+  "expected": "timeout、cost unavailable、配額耗盡、2FA→停止/存 checkpoint/failure dossier",
+  "observed": {
+    "execute": 0,
+    "status": "STOP_REQUESTED"
+  },
+  "detail": "",
+  "at": "2026-12-07T13:50:04+0000"
+}

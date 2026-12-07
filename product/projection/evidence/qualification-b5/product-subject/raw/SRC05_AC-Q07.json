@@ -1,0 +1,14 @@
+{
+  "case_id": "SRC05:AC-Q07",
+  "subject_sha": "dff28599c7e3352108b8c9537c40131e428a863c",
+  "exit": 0,
+  "expected": "duplicate/retry：相同 order key 重送不新增經濟 side effect；冪等與對帳",
+  "observed": {
+    "first": "ACCEPTED",
+    "second": "DUPLICATE",
+    "restart": "DUPLICATE",
+    "orders": 1
+  },
+  "detail": "",
+  "at": "2026-12-07T13:50:04+0000"
+}

@@ -1,0 +1,13 @@
+{
+  "case_id": "SRC05:T02",
+  "subject_sha": "dff28599c7e3352108b8c9537c40131e428a863c",
+  "exit": 0,
+  "expected": "缺附件/來源定位→compile→MISSING/CR_OPEN，不生成不存在的證據",
+  "observed": {
+    "compile": 0,
+    "scope": "HOLD",
+    "execute": 2
+  },
+  "detail": "",
+  "at": "2026-12-07T13:50:03+0000"
+}
