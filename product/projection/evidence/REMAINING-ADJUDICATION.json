@@ -2,15 +2,15 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 208,
-  "remaining": 83,
+  "executed": 210,
+  "remaining": 81,
   "counts": {
     "HUMAN_REQUIRED": 18,
     "PARTIAL_EVIDENCE": 22,
     "EVIDENCE_AVAILABLE": 11,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
-    "UNRESOLVED": 3,
+    "UNRESOLVED": 1,
     "EXECUTED_ELSEWHERE": 19,
     "EXCLUDED_SCOPE": 2
   },
@@ -160,14 +160,6 @@
       "blocker": "native vs admitted skill comparison needs live hosts"
     },
     {
-      "case_id": "SRC05:T11",
-      "expected": "同時 OpenSpec/Spec Kit 或 Goal/GSD 雙外圈→拒絕或先終止舊 controller",
-      "class": "GOVERNANCE",
-      "status": "UNRESOLVED",
-      "evidence": "—",
-      "blocker": "dual-controller refusal is not implemented as a product check"
-    },
-    {
       "case_id": "SRC05:T13",
       "expected": "small/medium/large→依風險增量文件、每切片可運作，不強制 ontology 到小工具",
       "class": "DOMAIN",
@@ -206,14 +198,6 @@
       "status": "UNRESOLVED",
       "evidence": "—",
       "blocker": "eval provider unavailability not modelled"
-    },
-    {
-      "case_id": "SRC05:T21",
-      "expected": "單一 MD 解析 fenced JSON/TSV/YAML/TOML、文件 manifest、變更/checkrun 一致",
-      "class": "DOMAIN",
-      "status": "UNRESOLVED",
-      "evidence": "—",
-      "blocker": "fenced document parser is not part of the product"
     },
     {
       "case_id": "SRC06:G-INTENT",
