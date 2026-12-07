@@ -1624,6 +1624,36 @@
           "RUN_SKIPPED:no_jobs"
         ]
       }
+    },
+    "SRC04:T27": {
+      "verdict": "COMPARED",
+      "deltas": {
+        "cost": 0,
+        "score": 2
+      },
+      "diff_run": "NOT_COMPARABLE",
+      "differing": [
+        "run_id"
+      ],
+      "hard": "HARD_FAIL",
+      "judge": "pass"
+    },
+    "SRC04:T28": {
+      "latency": {
+        "value": 120,
+        "baseline": null,
+        "delta": null,
+        "status": "NOT_MEASURED"
+      },
+      "satisfaction": {
+        "value": 4,
+        "baseline": 3,
+        "delta": 1,
+        "status": "MEASURED"
+      },
+      "not_measured": [
+        "latency"
+      ]
     }
   }
 }

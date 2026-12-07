@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "CALIBRATION_LOCAL",
+  "generated_at": "2026-12-08T03:18:00+08:00",
+  "scope": "product-thin",
+  "candidate_sha": "1e67c1995a615aa7b24f9ea88691a0c5a0f40979",
+  "harness_cases": 220,
+  "verdict": "PASS",
+  "cases_passed": 220,
+  "new_cases": {
+    "SRC04:T27": {
+      "verdict": "COMPARED",
+      "deltas": {
+        "cost": 0,
+        "score": 2
+      },
+      "diff_run": "NOT_COMPARABLE",
+      "differing": [
+        "run_id"
+      ],
+      "hard": "HARD_FAIL",
+      "judge": "pass"
+    },
+    "SRC04:T28": {
+      "latency": {
+        "value": 120,
+        "baseline": null,
+        "delta": null,
+        "status": "NOT_MEASURED"
+      },
+      "satisfaction": {
+        "value": 4,
+        "baseline": 3,
+        "delta": 1,
+        "status": "MEASURED"
+      },
+      "not_measured": [
+        "latency"
+      ]
+    }
+  },
+  "environment": {
+    "os": "Windows",
+    "line_endings": "candidate materialised with LF normalisation"
+  }
+}

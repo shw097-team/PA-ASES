@@ -93,7 +93,7 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "CTRL01:PB-N07", "CTRL01:PB-N08",
         "CTRL01:BX04", "CTRL01:BX05", "CTRL01:BX10",
         "SRC05:T11", "SRC05:T21", "SRC05:T18", "SRC05:T14",
-        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08", "SRC05:T13", "SRC05:T16"]
+        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08", "SRC05:T13", "SRC05:T16", "SRC04:T27", "SRC04:T28"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -595,6 +595,21 @@ cases = {
 }
 out = {k: gate_run(v, req) for k, v in cases.items()}
 print(json.dumps({k: {"verdict": v["verdict"], "blocked": v["blocked"]} for k, v in out.items()}))
+"""
+
+
+CDRV = r"""
+import json
+from pa_ases.compare import comparison
+a = {"dataset": "d1", "run_id": "r1", "version": "v1", "metrics": {"score": 10, "cost": 5}}
+b = {"dataset": "d1", "run_id": "r1", "version": "v1", "metrics": {"score": 12, "cost": 5},
+     "hard_gates": True, "judge": "pass",
+     "soft": {"satisfaction": 4, "latency": 120}, "baseline": {"satisfaction": 3}}
+print(json.dumps({
+    "same": comparison(a, b),
+    "diff_run": comparison(a, dict(b, run_id="r2")),
+    "hard": comparison(a, dict(b, hard_gates=False)),
+}))
 """
 
 OPS = r"""
@@ -4376,6 +4391,50 @@ class Harness:
         self.record("SRC05:T16", ok, d,
                     "skipped/cancelled/needs-fail/missing required check all block the run")
 
+
+    def cdrv(self):
+        script = self.work / "cdrv.py"
+        if not script.exists():
+            script.write_text(CDRV, encoding="utf-8")
+        rc, out, err = self.py(str(script))
+        data = None
+        if out.strip():
+            try:
+                data = json.loads(out.strip().splitlines()[-1])
+            except Exception:
+                data = None
+        return rc, data or {}, err
+
+    def case_t27_t28(self):
+        rc, d, _ = self.cdrv()
+        same = d.get("same") or {}
+        diff_run = d.get("diff_run") or {}
+        hard = d.get("hard") or {}
+        soft = same.get("soft") or {}
+        t27 = (rc == 0
+               and same.get("verdict") == "COMPARED"
+               and (same.get("deltas") or {}).get("score") == 2
+               and diff_run.get("verdict") == "NOT_COMPARABLE"
+               and diff_run.get("differing") == ["run_id"]
+               and hard.get("verdict") == "HARD_FAIL"
+               and hard.get("judge") == "pass")
+        t28 = (rc == 0
+               and (soft.get("latency") or {}).get("status") == "NOT_MEASURED"
+               and (soft.get("latency") or {}).get("delta") is None
+               and (soft.get("satisfaction") or {}).get("status") == "MEASURED"
+               and (soft.get("satisfaction") or {}).get("delta") == 1
+               and same.get("not_measured") == ["latency"])
+        self.record("SRC04:T27", t27,
+                    {"verdict": same.get("verdict"), "deltas": same.get("deltas"),
+                     "diff_run": diff_run.get("verdict"),
+                     "differing": diff_run.get("differing"),
+                     "hard": hard.get("verdict"), "judge": hard.get("judge")},
+                    "same dataset/run/version only; a judge cannot mask a hard fail")
+        self.record("SRC04:T28", t28,
+                    {"latency": soft.get("latency"), "satisfaction": soft.get("satisfaction"),
+                     "not_measured": same.get("not_measured")},
+                    "a soft metric without a real baseline stays NOT_MEASURED")
+
     def run(self):
         rows = self.case_p0_01_04()
         self.case_p0_24(rows)
@@ -4407,6 +4466,7 @@ class Harness:
         self.case_t08()
         self.case_t13()
         self.case_t16()
+        self.case_t27_t28()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()
