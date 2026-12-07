@@ -1,0 +1,6 @@
+﻿2026-12-07T12:57:12.7028817Z ##[group]Run set -eu
+2026-12-07T12:57:12.7029642Z [36;1mset -eu[0m
+2026-12-07T12:57:12.7030409Z [36;1mtest -f trusted/qualification/product/harness.py[0m
+2026-12-07T12:57:12.7031498Z [36;1mtest -f trusted/qualification/product/oracle.json[0m
+2026-12-07T12:57:12.7061958Z shell: /usr/bin/bash -e {0}
+2026-12-07T12:57:12.7062836Z ##[endgroup]

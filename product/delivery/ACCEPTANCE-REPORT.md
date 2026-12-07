@@ -163,3 +163,27 @@ vN+1 的 53 案涵蓋 PoC0 全 50 案與 SRC06 T-E2E/T-NEG/T-RAW，全部由同�
 `evidence/INSTALL-VERIFY.json`：從 `dist` 安裝到獨立目錄後，以該安裝啟動 UI、上傳文件、
 備份、還原到新庫、二次安裝與回滾，全部 PASS（install / ui_start / upload / backup /
 restore / rollback / version）。此為「私人可用性」的直接證據，不依賴原始 repo 目錄。
+
+## 17. 第二輪 vN+1 → vN+2（73 案）
+
+| 項目 | 值 |
+|---|---|
+| 受保護 run | `47824028026` |
+| 候選 | `9e97688`（SQLite busy_timeout、`poc0 check` 完整性命令） |
+| 受保護檢查 | **74/74**（identity ＋ 73 案） |
+| verdict | **PASS**（structural 0、behaviour PASS、extended true、attest 成立） |
+| 覆蓋 | 受保護 **73/291** |
+
+73 案包含 B3 薄鏈、PoC0 全 50、SRC06 T×3、SRC05 T01–T07 與 AC-Q／AC-S 各 7／6 案。
+
+## 18. Chat／Work 私人 SKILLS-PLUGIN（已安裝並觸發）
+
+| 表面 | Plugin | ID | 觸發證據 |
+|---|---|---|---|
+| Chat | PA-ASES Blueprint Compiler | `Plugin_b3dea8e0a438819199e3f89805784735` | https://chatgpt.com/c/6b16aee3-5ea0-83e8-a343-b039a33027c9 |
+| Chat | PA-ASES FDE Stack | `Plugin_650313b688448191aae95f0c809c4919` | https://chatgpt.com/c/6b16aeaf-c794-83ee-bcdc-8121d920b52d |
+| Work | PA-ASES FDE Stack | 同上（帳號層私人 plugin） | https://chatgpt.com/c/6b16af30-21c4-83ec-a2ab-63cccd8052fc |
+
+兩者以 Agent Plugins 1.0（`plugin.json`＋`skills/`）建立、私人安裝並實際掛載；
+回覆分別確認 `blueprint-compile` 與 `fde-execute`／`fde-assure`／`fde-deliver`。
+封裝與建置腳本：`scripts/build-plugins.py`、`plugin-dist/`；證據：`evidence/CHAT-WORK-INSTALL.json`。

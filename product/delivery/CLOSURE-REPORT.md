@@ -29,6 +29,8 @@
 19. B6：BX 6 PROVEN／1 PARTIAL；乾淨重建每次驗收皆通過。
 20. B7：D01–D18 11 PROVEN、3 PROVEN_LOCAL、4 PARTIAL（Chat/Work 私裝與跨宿主仍待 Owner）。
 21. 已安裝發行物實證：install / UI / upload / backup / restore / rollback 全 PASS。
+22. 第二輪受保護驗收：run 47824028026，73 案、74/74 檢查 PASS（覆蓋 73/291）。
+23. Chat／Work 私人 skills-plugin 已建立、安裝、掛載並各觸發一次（Blueprint Compiler／FDE Stack）。
 
 ## 未完成（阻斷）
 

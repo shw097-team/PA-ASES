@@ -1,0 +1,38 @@
+{
+  "kind": "CHAT_WORK_INSTALL",
+  "at": "2026-12-07T21:20:00+08:00",
+  "account": "shw097 (private, personal)",
+  "plugins": [
+    {
+      "name": "PA-ASES Blueprint Compiler",
+      "id": "Plugin_b3dea8e0a438819199e3f89805784735",
+      "url": "https://chatgpt.com/plugins/Plugin_b3dea8e0a438819199e3f89805784735",
+      "surface": "chat",
+      "installed": true,
+      "triggered": true,
+      "trigger_chat": "https://chatgpt.com/c/6b16aee3-5ea0-83e8-a343-b039a33027c9",
+      "reply": "已確認掛載 PA-ASES Blueprint Compiler，技能名稱為 blueprint-compile，且未生成任何 PACK。"
+    },
+    {
+      "name": "PA-ASES FDE Stack",
+      "id": "Plugin_650313b688448191aae95f0c809c4919",
+      "url": "https://chatgpt.com/plugins/Plugin_650313b688448191aae95f0c809c4919",
+      "surface": "chat",
+      "installed": true,
+      "triggered": true,
+      "trigger_chat": "https://chatgpt.com/c/6b16aeaf-c794-83ee-bcdc-8121d920b52d",
+      "reply": "已掛載 PA-ASES FDE Stack，三個可用技能為 fde-execute、fde-assure、fde-deliver，僅讀取技能定義，未執行任何本機動作。"
+    },
+    {
+      "name": "PA-ASES FDE Stack",
+      "id": "Plugin_650313b688448191aae95f0c809c4919",
+      "surface": "work",
+      "installed": true,
+      "triggered": true,
+      "trigger_chat": "https://chatgpt.com/c/6b16af30-21c4-83ec-a2ab-63cccd8052fc",
+      "reply": "已確認 PA-ASES FDE Stack 在目前的 Work 模式會話中已掛載，三個技能皆可讀取（fde-assure / fde-deliver / fde-execute）。"
+    }
+  ],
+  "screenshot": "outputs/work-plugin-mounted.png",
+  "note": "Installed as private cloud plugins; both surfaces triggered once with read-only verification prompts."
+}

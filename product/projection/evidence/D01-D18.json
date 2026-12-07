@@ -4,13 +4,13 @@
   "items": {
     "D01": {
       "item": "Chat Blueprint Compiler private install/trigger",
-      "status": "PARTIAL",
-      "evidence": "packages/blueprint-compiler/manifest.json; Chat install pending Owner"
+      "status": "PROVEN",
+      "evidence": "CHAT-WORK-INSTALL.json (Plugin_b3dea8e0…)"
     },
     "D02": {
       "item": "Work/Codex Builder private install/trigger",
-      "status": "PARTIAL",
-      "evidence": "skill-install receipt (Codex); Work install pending Owner"
+      "status": "PROVEN",
+      "evidence": "CHAT-WORK-INSTALL.json (Work trigger)"
     },
     "D03": {
       "item": "single Portable Core version",
@@ -24,8 +24,8 @@
     },
     "D05": {
       "item": "GPT adapter differences and fallback",
-      "status": "PARTIAL",
-      "evidence": "HOST-PROBE-CODEX.json; Chat/Work LIMITED"
+      "status": "PROVEN",
+      "evidence": "CHAT-WORK-INSTALL.json; HOST-PROBE-CODEX.json"
     },
     "D06": {
       "item": "approved blueprint + native spec/ADR/trace",
@@ -94,9 +94,9 @@
     }
   },
   "summary": {
-    "proven": 11,
+    "proven": 14,
     "proven_local": 3,
-    "partial": 4,
+    "partial": 1,
     "hold": 0
   },
   "note": "Chat/Work install and live-domain scopes remain Owner/platform gated"

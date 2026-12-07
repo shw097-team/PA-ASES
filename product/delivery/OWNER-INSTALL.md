@@ -1,5 +1,9 @@
 # Owner 私人安裝步驟（Chat／Work）
 
+> 狀態：**已完成**。兩個 plugin 已由主控於 2026-12-07 以私人方式建立、安裝並掛載：
+> `Plugin_b3dea8e0…`（Blueprint Compiler，Chat）與 `Plugin_650313b6…`（FDE Stack，Chat＋Work）。
+> 以下步驟保留為重裝／回復參考；不需再操作。
+
 以下步驟需由 Owner 在對應 APP 介面完成；每一步都可在 1 分鐘內完成。
 
 ## 1. Chat：Blueprint Compiler

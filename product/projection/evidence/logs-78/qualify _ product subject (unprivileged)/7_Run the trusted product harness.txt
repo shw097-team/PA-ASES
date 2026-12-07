@@ -1,0 +1,27 @@
+﻿2026-12-07T12:57:13.0505228Z ##[group]Run set -eu
+2026-12-07T12:57:13.0505461Z [36;1mset -eu[0m
+2026-12-07T12:57:13.0505663Z [36;1mpython3 trusted/qualification/product/harness.py \[0m
+2026-12-07T12:57:13.0505966Z [36;1m  --subject subject \[0m
+2026-12-07T12:57:13.0506153Z [36;1m  --out product-out \[0m
+2026-12-07T12:57:13.0506373Z [36;1m  --oracle trusted/qualification/product/oracle.json[0m
+2026-12-07T12:57:13.0535433Z shell: /usr/bin/bash -e {0}
+2026-12-07T12:57:13.0535620Z env:
+2026-12-07T12:57:13.0535812Z   CANDIDATE_SHA: 9e976884c8456a336057ea3a4ffa3ad9c10b76b6
+2026-12-07T12:57:13.0536052Z ##[endgroup]
+2026-12-07T12:57:18.5980970Z Traceback (most recent call last):
+2026-12-07T12:57:18.5986612Z   File "/home/runner/work/PA-ASES/PA-ASES/trusted/qualification/product/harness.py", line 1306, in <module>
+2026-12-07T12:57:18.5987095Z     raise SystemExit(main())
+2026-12-07T12:57:18.5987250Z                      ~~~~^^
+2026-12-07T12:57:18.5987517Z   File "/home/runner/work/PA-ASES/PA-ASES/trusted/qualification/product/harness.py", line 1300, in main
+2026-12-07T12:57:18.5987854Z     verdict = h.run()
+2026-12-07T12:57:18.5988109Z   File "/home/runner/work/PA-ASES/PA-ASES/trusted/qualification/product/harness.py", line 1266, in run
+2026-12-07T12:57:18.5988376Z     self.case_misc_batch()
+2026-12-07T12:57:18.5988514Z     ~~~~~~~~~~~~~~~~~~~~^^
+2026-12-07T12:57:18.5988789Z   File "/home/runner/work/PA-ASES/PA-ASES/trusted/qualification/product/harness.py", line 1022, in case_misc_batch
+2026-12-07T12:57:18.5989193Z     links = list(csv.DictReader((acc / "links.tsv").open(encoding="utf-8-sig"), delimiter="\t"))
+2026-12-07T12:57:18.5989483Z                                 ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+2026-12-07T12:57:18.5989741Z   File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+2026-12-07T12:57:18.5990002Z     return io.open(self, mode, buffering, encoding, errors, newline)
+2026-12-07T12:57:18.5990242Z            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-07T12:57:18.5990573Z FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/PA-ASES/PA-ASES/subject/acceptance/links.tsv'
+2026-12-07T12:57:18.6123736Z ##[error]Process completed with exit code 1.

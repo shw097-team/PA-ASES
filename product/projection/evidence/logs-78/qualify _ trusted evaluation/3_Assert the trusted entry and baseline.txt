@@ -1,0 +1,7 @@
+﻿2026-12-07T12:57:25.7164055Z ##[group]Run set -eu
+2026-12-07T12:57:25.7164767Z [36;1mset -eu[0m
+2026-12-07T12:57:25.7165436Z [36;1mtest -f b2/runner/protected_qualify.py[0m
+2026-12-07T12:57:25.7166496Z [36;1mtest -f b2/qualification-baseline.json[0m
+2026-12-07T12:57:25.7167324Z [36;1mtest -f b2/runner/behavior_probe.py[0m
+2026-12-07T12:57:25.7198500Z shell: /usr/bin/bash -e {0}
+2026-12-07T12:57:25.7199189Z ##[endgroup]

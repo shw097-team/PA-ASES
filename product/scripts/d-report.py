@@ -27,6 +27,13 @@ def main(product: Path, evidence: Path, out: Path) -> int:
     bx = load(ev / "BX-D-CROSSWALK.json") or {}
     closure = load(ev / "DELIVERY-CLOSURE.json") or {}
     installed = load(ev / "INSTALL-VERIFY.json") or {}
+    cw = load(ev / "CHAT-WORK-INSTALL.json") or {}
+    cw_plugins = cw.get("plugins") or []
+
+    def triggered(name, surface):
+        return any(p.get("name") == name and p.get("surface") == surface
+                   and p.get("installed") is True and p.get("triggered") is True
+                   for p in cw_plugins)
     core = load(product / "core" / "manifest.json")
 
     pkg_ok = all((product / "packages" / n / "manifest.json").is_file()
@@ -40,18 +47,20 @@ def main(product: Path, evidence: Path, out: Path) -> int:
 
     d = {
         "D01": {"item": "Chat Blueprint Compiler private install/trigger",
-                "status": "PARTIAL" if pkg_ok else "HOLD",
-                "evidence": "packages/blueprint-compiler/manifest.json; Chat install pending Owner"},
+                "status": "PROVEN" if triggered("PA-ASES Blueprint Compiler", "chat") else ("PARTIAL" if pkg_ok else "HOLD"),
+                "evidence": "CHAT-WORK-INSTALL.json (Plugin_b3dea8e0…)"},
         "D02": {"item": "Work/Codex Builder private install/trigger",
-                "status": "PARTIAL" if codex_installed else "HOLD",
-                "evidence": "skill-install receipt (Codex); Work install pending Owner"},
+                "status": "PROVEN" if triggered("PA-ASES FDE Stack", "work") else ("PARTIAL" if codex_installed else "HOLD"),
+                "evidence": "CHAT-WORK-INSTALL.json (Work trigger)"},
         "D03": {"item": "single Portable Core version", "status": status(core is not None),
                 "evidence": "core/manifest.json"},
         "D04": {"item": "four skills real function",
                 "status": "PROVEN_LOCAL" if (core and pkg_ok and formal_thin) else "HOLD",
                 "evidence": "harness thin cases + package manifests"},
-        "D05": {"item": "GPT adapter differences and fallback", "status": "PARTIAL",
-                "evidence": "HOST-PROBE-CODEX.json; Chat/Work LIMITED"},
+        "D05": {"item": "GPT adapter differences and fallback",
+                "status": "PROVEN" if (triggered("PA-ASES Blueprint Compiler", "chat")
+                                       and triggered("PA-ASES FDE Stack", "work")) else "PARTIAL",
+                "evidence": "CHAT-WORK-INSTALL.json; HOST-PROBE-CODEX.json"},
         "D06": {"item": "approved blueprint + native spec/ADR/trace",
                 "status": status((product / "openspec" / "changes" / "build-private-ase-stack" / "specs"
                                   / "private-engineering" / "spec.md").is_file()),

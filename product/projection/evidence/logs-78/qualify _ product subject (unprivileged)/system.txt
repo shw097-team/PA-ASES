@@ -1,0 +1,14 @@
+2026-12-07T12:57:08.8870000Z Requested labels: ubuntu-latest
+2026-12-07T12:57:08.8870000Z Job defined at: shw097-team/PA-ASES/.github/workflows/qualification.yml@refs/heads/trust-root
+2026-12-07T12:57:08.8870000Z Reusable workflow chain:
+2026-12-07T12:57:08.8870000Z shw097-team/PA-ASES/.github/workflows/qualification-trigger.yml@refs/heads/main (043be292a833b0a9cb4a89335d9ce877d0d5e6b6)
+2026-12-07T12:57:08.8870000Z -> shw097-team/PA-ASES/.github/workflows/qualification.yml@refs/heads/trust-root (2eb1f2d1d9fa5aa0b9f73b3520dbf6632a142f86)
+2026-12-07T12:57:08.8870000Z Waiting for a runner to pick up this job...
+2026-12-07T12:57:08.8910000Z Job is about to start running on the hosted runner: GitHub Actions 1000002767
+2026-12-07T12:57:08.8920000Z Job is waiting for a hosted runner to come online.
+2026-12-07T12:57:08.8860000Z Evaluating qualify.if
+2026-12-07T12:57:08.8860000Z Evaluating: success()
+2026-12-07T12:57:08.8860000Z Result: true
+2026-12-07T12:57:08.8860000Z Evaluating qualify.product-subject.if
+2026-12-07T12:57:08.8860000Z Evaluating: success()
+2026-12-07T12:57:08.8860000Z Result: true
