@@ -72,4 +72,9 @@
   ,"SRC05:AC-S07": "action/tool：正確 tool/args/approval、idempotency、回覆與實際狀態相符"
   ,"SRC05:AC-S08": "state：不變量、並發/事件順序、replay 後狀態一致"
   ,"SRC05:AC-S11": "provenance/recovery：來源、actor、時間、因果/版本鏈完整；備份、事件重播、復原驗證"
+  ,"SRC05:AC-019": "可解析 source ledger，未驗證不得釋出；G1/G8"
+  ,"SRC05:AC-020": "檔案 UTF-8、區塊可解析、三表一致；G1"
+  ,"SRC05:AC-022": "small/medium/large 三個 fixture；G1/G4"
+  ,"CTRL01:AC13": "預算/時間/配額/重試上限、禁止重設"
+  ,"CTRL01:AC06": "單一 Writer，非法修改與重複規格拒絕"
 }

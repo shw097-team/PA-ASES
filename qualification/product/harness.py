@@ -52,7 +52,9 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC05:AC-Q06", "SRC05:AC-Q07", "SRC05:AC-Q08",
         "SRC05:AC-Q11",
         "SRC05:AC-S01", "SRC05:AC-S02", "SRC05:AC-S04",
-        "SRC05:AC-S07", "SRC05:AC-S08", "SRC05:AC-S11"]
+        "SRC05:AC-S07", "SRC05:AC-S08", "SRC05:AC-S11",
+        "SRC05:AC-019", "SRC05:AC-020", "SRC05:AC-022",
+        "CTRL01:AC13", "CTRL01:AC06"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -995,6 +997,98 @@ class Harness:
                     rc == 0 and d.get("source") is True and len(d.get("times") or []) == 3
                     and d.get("visible_facts") == 0 and d.get("tombstones") == ["P1"], d)
 
+    def case_misc_batch(self):
+        # AC-019: source ledger parseable; unverified sources hold the scope
+        src = dict(SOURCES)
+        src["attachments"] = [{"id": "M1", "name": "missing.pdf"}]
+        p = self.work / "ac19.json"
+        p.write_text(json.dumps(src, ensure_ascii=False), encoding="utf-8")
+        rc, _, _ = self.cli("compile", "--sources", str(p), "--out", str(self.work / "ac19-b"))
+        disc = json.loads((self.work / "ac19-b" / "discovery.json").read_text(encoding="utf-8")) \
+            if (self.work / "ac19-b" / "discovery.json").is_file() else {}
+        meta = json.loads((self.work / "ac19-b" / "bundle.json").read_text(encoding="utf-8")) \
+            if (self.work / "ac19-b" / "bundle.json").is_file() else {}
+        ids = {t["id"] for t in src["turns"]}
+        mapped = all(i.get("turn") in ids for i in disc.get("items", []))
+        self.record("SRC05:AC-019",
+                    rc == 0 and mapped and disc.get("missing_attachments") == ["M1"]
+                    and meta.get("scope_state") == "HOLD",
+                    {"mapped": mapped, "scope": meta.get("scope_state")})
+
+        # AC-020: UTF-8 three-table consistency inside the shipped acceptance set
+        import csv
+        acc = self.subject / "acceptance"
+        cases = list(csv.DictReader((acc / "cases.tsv").open(encoding="utf-8-sig"), delimiter="\t"))
+        links = list(csv.DictReader((acc / "links.tsv").open(encoding="utf-8-sig"), delimiter="\t"))
+        phases = list(csv.DictReader((acc / "phase-case-bindings.tsv").open(encoding="utf-8-sig"),
+                                     delimiter="\t"))
+        ids = {c["case_id"] for c in cases}
+        dangling_links = [r["case_id"] for r in links if r.get("case_id") and r["case_id"] not in ids]
+        dangling_phase = [r["case_id"] for r in phases if r.get("case_id") and r["case_id"] not in ids]
+        self.record("SRC05:AC-020",
+                    len(cases) == 291 and not dangling_links and not dangling_phase,
+                    {"cases": len(cases), "links": len(links), "phases": len(phases),
+                     "dangling": len(dangling_links) + len(dangling_phase)})
+
+        # AC-022: small/medium/large fixtures accepted; one byte over rejected
+        db = self.work / "ac22.db"
+        sizes = {"small": 1024, "medium": 100 * 1024, "large": 1048576}
+        ok_sizes = []
+        for name, size in sizes.items():
+            f = self.work / f"ac22-{name}.bin"
+            f.write_bytes(b"a" * size)
+            rc, _, _ = self.ops("create", str(db), str(f), f"{name}.txt", name, "")
+            ok_sizes.append(rc == 0)
+        over = self.work / "ac22-over.bin"
+        over.write_bytes(b"a" * 1048577)
+        rc_over, _, _ = self.ops("create", str(db), str(over), "over.txt", "over", "")
+        self.record("SRC05:AC-022", all(ok_sizes) and rc_over != 0,
+                    {"sizes": ok_sizes, "over": rc_over})
+
+        # CTRL01:AC13 budget caps and persistence
+        root = self.work / "ac13"
+        src13 = self.work / "ac13.json"
+        src13.write_text(json.dumps(SOURCES, ensure_ascii=False), encoding="utf-8")
+        self.cli("compile", "--sources", str(src13), "--out", str(root / "bundle"))
+        self.cli("import", "--bundle", str(root / "bundle"), "--root", str(root / "exec"))
+        rc1, _, _ = self.cli("execute", "--root", str(root / "exec"), "--sources", str(src13),
+                             "--bundle", str(root / "bundle"), "--max-tasks", "1")
+        part = json.loads((root / "exec" / "state" / "partial.json").read_text(encoding="utf-8")) \
+            if (root / "exec" / "state" / "partial.json").is_file() else {}
+        rc2, _, _ = self.cli("execute", "--root", str(root / "exec"), "--sources", str(src13),
+                             "--bundle", str(root / "bundle"), "--max-tasks", "1")
+        budget = json.loads((root / "exec" / "state" / "budget.json").read_text(encoding="utf-8")) \
+            if (root / "exec" / "state" / "budget.json").is_file() else {}
+        self.record("CTRL01:AC13",
+                    rc1 == 0 and part.get("status") == "STOPPED"
+                    and rc2 == 0 and budget.get("used_tasks", 0) == 1
+                    and budget.get("max_tasks") == 1,
+                    {"first": part.get("status"), "used": budget.get("used_tasks")})
+
+        # CTRL01:AC06 single writer: one current pointer, old bundle preserved, tamper rejected
+        a = self.work / "ac06-a"
+        b = self.work / "ac06-b"
+        s = dict(SOURCES); s["revision"] = "vA"
+        pa = self.work / "ac06-a.json"; pa.write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
+        s = dict(SOURCES); s["revision"] = "vB"
+        pb = self.work / "ac06-b.json"; pb.write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
+        self.cli("compile", "--sources", str(pa), "--out", str(a))
+        self.cli("compile", "--sources", str(pb), "--out", str(b))
+        root6 = self.work / "ac06-root"
+        self.cli("import", "--bundle", str(a), "--root", str(root6))
+        self.cli("import", "--bundle", str(b), "--root", str(root6))
+        cur = json.loads((root6 / "current.json").read_text(encoding="utf-8"))
+        meta_b = json.loads((b / "bundle.json").read_text(encoding="utf-8"))
+        imports = list((root6 / "imports").iterdir())
+        pack = b / "packs" / "02-domain-requirements.md"
+        pack.write_text(pack.read_text(encoding="utf-8") + "x", encoding="utf-8")
+        rc_t, _, _ = self.cli("import", "--bundle", str(b), "--root", str(root6))
+        cur_after = json.loads((root6 / "current.json").read_text(encoding="utf-8"))
+        self.record("CTRL01:AC06",
+                    cur["bundle_digest"] == meta_b["bundle_digest"] and len(imports) >= 2
+                    and rc_t != 0 and cur_after["bundle_digest"] == cur["bundle_digest"],
+                    {"imports": len(imports), "tamper_import": rc_t})
+
     def serve(self, subject: Path, db: Path, patch: bool = False, port: int | None = None):
         port = port or free_port()
         env = {"PYTHONPATH": str(subject / "src")}
@@ -1169,6 +1263,7 @@ class Harness:
         self.case_src05()
         self.case_src05_q()
         self.case_src05_s()
+        self.case_misc_batch()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()
