@@ -2148,7 +2148,9 @@ class Harness:
                     and bool(rb5) and all(r.get("ok") for r in rb5)
                     and all((t5_dest / r["path"]).is_file() for r in rb5)
                     and (t5_dest / "src" / "pa_ases" / "cli.py").is_file(),
-                    {"version": (rec5 or {}).get("version"), "readback": len(rb5)})
+                    {"version": (rec5 or {}).get("version"),
+                     "readback_ok": bool(rb5) and all(r.get("ok") for r in rb5),
+                     "files_present": bool(rb5) and all((t5_dest / r["path"]).is_file() for r in rb5)})
 
         # ---------- SRC04:T06 per-surface proof, no native E2E overclaim
         p6 = self.work / "t06-probe.json"

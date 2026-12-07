@@ -788,7 +788,8 @@
     },
     "SRC04:T05": {
       "version": "0.1.0",
-      "readback": 55
+      "readback_ok": true,
+      "files_present": true
     },
     "SRC04:T06": {
       "status": "VERIFIED_LOCAL",
