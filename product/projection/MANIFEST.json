@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-08T00:04:42+0800",
+  "created_at": "2026-12-08T00:06:25+0800",
   "files": [
     {
       "path": "evidence/ac08-chain/assurance/index.jsonl",
@@ -19749,6 +19749,16 @@
       "bytes": 502
     },
     {
+      "path": "evidence/B7-CLOSING-PACKAGE.json",
+      "sha256": "807ea94804cbcaad155f14db96642bcbfdf82527ea3f558b003fe23877e47a63",
+      "bytes": 6309
+    },
+    {
+      "path": "evidence/B7-CLOSING-PACKAGE.md",
+      "sha256": "6ffd5deb812522aee9a066fddc209f93d7cdd229fd3e2c8e7e477cbafc804efd",
+      "bytes": 3672
+    },
+    {
       "path": "evidence/BX-D-CROSSWALK.json",
       "sha256": "b21d1c963c287c7bfc9178031f0b70fb4ad27f6db20636524add18eec9ce0ea9",
       "bytes": 5280
@@ -23407,6 +23417,11 @@
       "path": "session/audit_r9.py",
       "sha256": "b6c7c385461bb5e376bf909a7b4386eba106d1203eb98e2e7fc471546a346d2c",
       "bytes": 2285
+    },
+    {
+      "path": "session/b7pkg.py",
+      "sha256": "693171c8de9ae63481f32a497be88124174a9ca8024f8a9b47bb8a6ed2f13ce8",
+      "bytes": 5127
     },
     {
       "path": "session/build-flat-v10.ps1",
