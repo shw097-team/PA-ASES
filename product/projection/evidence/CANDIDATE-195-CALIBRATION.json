@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "kind": "CANDIDATE_COVERAGE_CALIBRATION",
+  "status": "LOCAL_CALIBRATED_PENDING_PROMOTION",
+  "trust_root_current": {
+    "commit": "e15c28432887607878e10ef1fea9e37f8f758422",
+    "exact_set": 86,
+    "formal_run": 47834842228,
+    "formal_verdict": "PASS"
+  },
+  "candidate_trust_root": {
+    "branch": "tr-product-subject-b5",
+    "commit": "e0f3cdcaff814e4a7ba49ed373badaa42f7305fc",
+    "exact_set": 195
+  },
+  "candidate_product": {
+    "branch": "session-2026-12-07-flat-v16",
+    "commit": "2128bed29531cb6a0a76ade2f60094d14c70267a"
+  },
+  "harness": {
+    "cases": 195,
+    "local_full_runs": 4,
+    "verdicts": [
+      "PASS 195/195"
+    ],
+    "observed_reproducibility": "0 differences"
+  },
+  "flat_candidate_preflight": {
+    "target": "be9e304fccfdb7ac95a107ec8b82893388a56cb7",
+    "harness": "PASS 195",
+    "protected": "PASS",
+    "required_checks_all_true": true
+  },
+  "promotion_seam": {
+    "entry": "b2/promotion/promote.py",
+    "workflow_template": "qualification/promotion/promotion.workflow.yml (copy to .github/workflows/promotion.yml once)",
+    "manifest": "qualification/promotion/MANIFEST.json",
+    "dry_run": "DRY_RUN_OK",
+    "negative_tests": {
+      "observed_tamper": "TRUSTED_FILE_MISMATCH",
+      "calibration": "CALIBRATION_NOT_PASSED",
+      "cr_digest": "CR_DIGEST_MISMATCH",
+      "expected_old": "CR_OLD_SHA_MISSING",
+      "target_current": "rejected"
+    },
+    "single_owner_action": "copy workflow to .github/workflows/, create environment promotion + PAASES_ADMIN_TOKEN, dispatch once",
+    "dry_run_target": "e0f3cdcaff814e4a7ba49ed373badaa42f7305fc"
+  },
+  "product_fixes": [
+    "consume rejects empty exact set",
+    "per-run raw evidence dirs",
+    "deliver rename retries",
+    "quant universe_asof and PaperSession"
+  ],
+  "coverage": {
+    "executed": 195,
+    "denominator": 291,
+    "remaining": 96
+  },
+  "limits": [
+    "96 cases remain unexecuted and are not claimed PASS",
+    "promotion not executed in this session (workflow file needs workflow-scope delivery)"
+  ]
+}

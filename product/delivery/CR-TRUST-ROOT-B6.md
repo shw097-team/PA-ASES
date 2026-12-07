@@ -1,11 +1,11 @@
-# CR · Trust-root 受控升格（e15c284 → ea7f9a9）｜185 案 + 產品修補
+# CR · Trust-root 受控升格（e15c284 → ea7f9a9）｜192 案 + 產品修補
 
 ## 1. 差量（固定 SHA）
 
 | 項 | 值 |
 |---|---|
 | 現行 trust-root | `e15c28432887607878e10ef1fea9e37f8f758422`（86 案，run 47834842228 PASS） |
-| 候選 trust-root | `ea7f9a9dec776bdfdcd20c8655ef00cd2d4609b6`（分支 `tr-product-subject-b5`） |
+| 候選 trust-root | `03035379407ed3d0504c76127ec7cbd9b026dfa0`（分支 `tr-product-subject-b5`） |
 | 父提交 | `e15c284…`（合法 fast-forward，無 merge） |
 | 對應產品候選 | dispatch 時以 flat 分支 head 指定（`session-2026-12-07-flat-*` 的 head；權威值見 dispatch payload 與 manifest）；權威值見 `RESULT-MANIFEST.candidate_sha` |
 | 變更 | `qualification/product/{harness.py,oracle.json,observed.json}`、`b2/runner/protected_qualify.py` 的 `PRODUCT_THIN` 由 86 擴至 185 |
@@ -16,7 +16,7 @@
 
 ## 2. 校準（本機，全部以新版程式）
 
-- Harness：**2 次全量 185/185 PASS**；獨立重跑 `observed` **0 差異**。
+- Harness：**2 次全量 192/192 PASS**；獨立重跑 `observed` **0 差異**。
 - Flat 候選模擬（LF、CI 結構）：harness PASS；受保護入口 verdict=PASS。
   - required_checks：candidate_map / metamorphic / structural / behaviour / extended_calibration / product_subject 全 True。
 - 驗收器負測（前批已建立）：control 接受、9/9 攻擊全拒。
@@ -25,7 +25,7 @@
 
 ## 3. 影響
 
-- 升格後正式覆蓋 **185 / 291**；其餘 **106** 案維持 NOT_EXECUTED（清冊 `delivery/REMAINING-COVERAGE.md`）。
+- 升格後正式覆蓋 **192 / 291**；其餘 **99** 案維持 NOT_EXECUTED（清冊 `delivery/REMAINING-COVERAGE.md`）。
 - 舊 86 案 summary 會被新 exact-set 正確拒絕（fail-closed）。
 
 ## 4. 回復

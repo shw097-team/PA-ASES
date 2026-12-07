@@ -18,7 +18,7 @@
 6. `repository_dispatch`（event `ambp-qualify`）：
    `candidate_sha=<CAND>`, `scope=product-thin`。
 7. 等 run 完成，下載 `candidate-result` / `product-subject` / `attested-result`。
-8. 驗證 `RESULT-MANIFEST.json`：verdict=PASS、product_subject.checks 共 **187**（identity+trusted_harness+185）全 true、required_checks 六項全 true。
+8. 驗證 `RESULT-MANIFEST.json`：verdict=PASS、product_subject.checks 共 **194**（identity+trusted_harness+192）全 true、required_checks 六項全 true。
 9. 若任何一步失敗：將 trust-root 回復 `e15c284…`，恢復 ruleset，保留證據並回報。
 
 ## 失敗保護

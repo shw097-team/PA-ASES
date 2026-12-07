@@ -11,13 +11,13 @@
   },
   "candidate_trust_root": {
     "branch": "tr-product-subject-b5",
-    "commit": "ea7f9a9dec776bdfdcd20c8655ef00cd2d4609b6",
-    "exact_set": 185,
-    "parent": "67a5b516c35ed0ab6a70d8c8d9ca1d1ad31384fa"
+    "commit": "03035379407ed3d0504c76127ec7cbd9b026dfa0",
+    "exact_set": 192,
+    "parent": "ea7f9a9dec776bdfdcd20c8655ef00cd2d4609b6"
   },
   "candidate_product": {
-    "branch": "session-2026-12-07-flat-v12",
-    "commit": "07cba32427e2c2d36cdb2efc0ebf5c809d260cbc"
+    "branch": "session-2026-12-07-flat-v13",
+    "commit": "HEAD recorded in run manifest"
   },
   "sha256_lf": {
     "qualification/product/harness.py": "e34a0117962a2204b93b11e5195098d65decce7a2324ddddbc7a36024e833ee8",
@@ -26,11 +26,11 @@
     "b2/runner/protected_qualify.py": "0623194d964fc2174c486ef5c53c9fc3e9701cb0674b203933b2b43e3121d2cb"
   },
   "harness": {
-    "cases": 185,
+    "cases": 192,
     "local_full_runs": 2,
     "verdicts": [
-      "PASS 185/185",
-      "PASS 185/185"
+      "PASS 192/192",
+      "PASS 192/192"
     ],
     "observed_reproducibility": "0 differences across the two full runs"
   },
@@ -57,9 +57,9 @@
   ],
   "product_tests": "pytest: 59 passed, 2 skipped",
   "coverage": {
-    "executed": 185,
+    "executed": 192,
     "denominator": 291,
-    "remaining": 106
+    "remaining": 99
   },
   "promotion": {
     "performed": false,

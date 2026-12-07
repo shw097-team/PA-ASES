@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-07T23:02:13+0800",
+  "created_at": "2026-12-07T23:37:59+0800",
   "files": [
     {
       "path": "evidence/ac08-chain/assurance/index.jsonl",
@@ -1980,7 +1980,7 @@
     },
     {
       "path": "evidence/ACTION-REQUIRED-trust-root-b6.md",
-      "sha256": "ac042c17faf206a5c5dcf7e24b7d8758d5c3f62ca31a6bf9a816f1859d2ec39d",
+      "sha256": "51c4db7adb171e422bd5f16067c20629040867db8c5526fa73af9c8365d9c648",
       "bytes": 1484
     },
     {
@@ -19759,9 +19759,14 @@
       "bytes": 509
     },
     {
-      "path": "evidence/CANDIDATE-185-CALIBRATION.json",
-      "sha256": "c16067e19c3aa9fb6c77285d62b3baaf0b372a933b0a0b4808145a78ec38f84b",
-      "bytes": 2794
+      "path": "evidence/CANDIDATE-192-CALIBRATION.json",
+      "sha256": "53209d23a275c9e8ef47accd84ed8aed1d2fcc2152827ec57a1c61c9f2494266",
+      "bytes": 2782
+    },
+    {
+      "path": "evidence/CANDIDATE-195-CALIBRATION.json",
+      "sha256": "6ccc5a3364fccb57859a17de6afa28efb27de98f0789c35f85018647d216bd98",
+      "bytes": 2125
     },
     {
       "path": "evidence/CANDIDATE-PUSH.json",
@@ -21330,8 +21335,8 @@
     },
     {
       "path": "evidence/CR-TRUST-ROOT-B6.md",
-      "sha256": "40d82f06e5bfeba717ccb1aafba6fe780e50a83a4b5385f354ef1e5d76244330",
-      "bytes": 2144
+      "sha256": "3dc638908c93b735fee09324f873c9efaf8db8218991caf3cb0fde004e0c6ff8",
+      "bytes": 2143
     },
     {
       "path": "evidence/d-output.txt",
@@ -22719,9 +22724,19 @@
       "bytes": 13923
     },
     {
+      "path": "evidence/REMAINING-ADJUDICATION.json",
+      "sha256": "d79f61ddf2c4e2c8d15ce10b1b180ec6385ee4b19e43e9b73bd42b3536346b72",
+      "bytes": 30383
+    },
+    {
+      "path": "evidence/REMAINING-ADJUDICATION.md",
+      "sha256": "be10a094e135d2e48e2b4e530b5298f86a36372dfd6fc52c343aed06e7d51ced",
+      "bytes": 8928
+    },
+    {
       "path": "evidence/REMAINING-COVERAGE.md",
-      "sha256": "4f84fb934be804dbb518dd96febe0f2adac6993a8ecba2897bb0134dda0e9da6",
-      "bytes": 11660
+      "sha256": "1201328b77a60cd733b9cb1c931f4f79a7edfd5a59698b71cc4cfe6f63f7bfec",
+      "bytes": 10926
     },
     {
       "path": "evidence/RESULT-MANIFEST-78.json",
@@ -22794,6 +22809,11 @@
       "bytes": 5554
     },
     {
+      "path": "session/adjudicate.py",
+      "sha256": "194cee22a5b203ce4b81165ca8b5ad77d79f5a5b93aeb1cdb813effbfdf680ee",
+      "bytes": 12195
+    },
+    {
       "path": "session/admin-check.ps1",
       "sha256": "6f000133c23a704e11ffb7e35701fde68850b7584aa526e7405a686ec7c9e05c",
       "bytes": 997
@@ -22822,6 +22842,26 @@
       "path": "session/build-flat-v12.ps1",
       "sha256": "65b227a86014e49adde655f5bcdf7ad1b08dfd62ed813fcd9be93bb26be49f2f",
       "bytes": 2202
+    },
+    {
+      "path": "session/build-flat-v13.ps1",
+      "sha256": "d01cd4b821f13eff551c77a3c89e7e6428a4b17f102ed10a9110a8858cf91c15",
+      "bytes": 2204
+    },
+    {
+      "path": "session/build-flat-v14.ps1",
+      "sha256": "7b408bf249e18e5031b53477bd5c4e7fd3d41dafd54d98fa5c0d5906b8980c5d",
+      "bytes": 2206
+    },
+    {
+      "path": "session/build-flat-v15.ps1",
+      "sha256": "0317c926161413f02707f68be984d58399b54b7360762bbe7c070ba2664b0ce2",
+      "bytes": 2208
+    },
+    {
+      "path": "session/build-flat-v16.ps1",
+      "sha256": "821cb4f3f419edafd49554d03949c572fbbdaf0d678bdb371655cbae8da31437",
+      "bytes": 2210
     },
     {
       "path": "session/build-flat-v6.ps1",
@@ -22854,6 +22894,11 @@
       "bytes": 548
     },
     {
+      "path": "session/cal195.py",
+      "sha256": "8808505956feaa0c39f0ad28966587da5136f8cbed49c78819b8b26403ec2235",
+      "bytes": 2131
+    },
+    {
       "path": "session/chk_base.py",
       "sha256": "9f3781210481b2e1b1de3361b5166524692f422a49c937ae0fc80a5723722d4d",
       "bytes": 815
@@ -22862,6 +22907,11 @@
       "path": "session/chk_base2.py",
       "sha256": "ada2d0d6fd1d521cb8a21d89b432d39051fdb35acd6c1103905ca9e341786954",
       "bytes": 803
+    },
+    {
+      "path": "session/chk_final.py",
+      "sha256": "2918485b5dab9cf86fd9e7ec7d4757707fce0416a110a1b803f2bf91696f48f1",
+      "bytes": 228
     },
     {
       "path": "session/chk_sim.py",
@@ -22892,6 +22942,16 @@
       "path": "session/cmp_lists4.py",
       "sha256": "d1a732d8d00bac62f2168bc31fb945311dc4470ef5478ff1d252d308efdc3f5d",
       "bytes": 635
+    },
+    {
+      "path": "session/cmp_lists5.py",
+      "sha256": "d370e95f4b5951fac8b15c59addd2e3dd93e0c633a7daaaa3e6319e0cac72c7a",
+      "bytes": 481
+    },
+    {
+      "path": "session/cmp_lists6.py",
+      "sha256": "d370e95f4b5951fac8b15c59addd2e3dd93e0c633a7daaaa3e6319e0cac72c7a",
+      "bytes": 481
     },
     {
       "path": "session/cmp_obs.py",
@@ -22934,6 +22994,11 @@
       "bytes": 936
     },
     {
+      "path": "session/dbg_v15.py",
+      "sha256": "b78f8dab302c58340f53bddaf9c6f99b3ecd934d753d70014798f142411427ab",
+      "bytes": 452
+    },
+    {
       "path": "session/dbg_v9.py",
       "sha256": "5d4c2f8676fb93b24d894db14afacb5d63816d83389cb6a4b27a4b8fb65e5d87",
       "bytes": 624
@@ -22974,6 +23039,11 @@
       "bytes": 1010
     },
     {
+      "path": "session/docs195.py",
+      "sha256": "1c4f9b909b40323e21cfbe63d5933e056b4d89b42661c6d145729d4d2d3260ae",
+      "bytes": 4453
+    },
+    {
       "path": "session/dump_obs.py",
       "sha256": "c4c952cf16754262200b18d3baeda18d8993a5ed3e05ad3124df0d3a039329c1",
       "bytes": 274
@@ -22994,6 +23064,11 @@
       "bytes": 934
     },
     {
+      "path": "session/fin195.py",
+      "sha256": "4d433caf0e1e27be44b45689aa5beb835f62d62975c324d2598a3f1045b2d288",
+      "bytes": 2479
+    },
+    {
       "path": "session/fin_v12.py",
       "sha256": "0239fc022062500e631d4200eccf025018f0b81f84549c2a6e9d9459b634c451",
       "bytes": 1313
@@ -23012,6 +23087,11 @@
       "path": "session/finalize185.py",
       "sha256": "bf6e487cd2d6a1b88d4d1b4143e4a48b68dfbc1dab14a74e9edc689e05181789",
       "bytes": 7051
+    },
+    {
+      "path": "session/finalize192.py",
+      "sha256": "1a0be7261487840fb689d94ee6544f789c6152c483971fb3f3749ab4ef6f94e4",
+      "bytes": 6215
     },
     {
       "path": "session/fix_b5.py",
@@ -23054,6 +23134,11 @@
       "bytes": 3752
     },
     {
+      "path": "session/gen_obs195.py",
+      "sha256": "d9d22d866eefd7571e02ec0fb4392fc1b06a67b09873b7a19e93b1fbe560fe32",
+      "bytes": 1180
+    },
+    {
       "path": "session/gen_observed.py",
       "sha256": "382ff453c9d6475d11467eabf32579e18494cfe7a9f5ad2729be653f19bffc48",
       "bytes": 969
@@ -23082,6 +23167,16 @@
       "path": "session/gen_observed185.py",
       "sha256": "69e6e7cc7428eaadfb64203b4ed8a15b2d1ac3b8f5cd5a9838ff8f3ad4e09088",
       "bytes": 1343
+    },
+    {
+      "path": "session/gen_observed192.py",
+      "sha256": "c38525b9bd0b098be84c05f3245ff05d9aeec104563b757eb1947f837978245c",
+      "bytes": 1344
+    },
+    {
+      "path": "session/gen_promotion.py",
+      "sha256": "9338923177dabb2d4a3abed385f8b0b1834951ba8c284b7197458af9f80016c0",
+      "bytes": 2216
     },
     {
       "path": "session/gen_remaining185.py",
@@ -23119,6 +23214,11 @@
       "bytes": 589
     },
     {
+      "path": "session/list_rem185.py",
+      "sha256": "e3b13131551cdf9f71be7431342607cd4d87685c0925c4aafe773c68cd6776c3",
+      "bytes": 529
+    },
+    {
       "path": "session/list_remaining.py",
       "sha256": "f355dfb642b89c0a19ec71749b6d363224febfa0fa68b63acbf878e3acbff637",
       "bytes": 878
@@ -23137,6 +23237,11 @@
       "path": "session/merge-native-ac08.ps1",
       "sha256": "e84483a365f192c54d925a16db25b281000a41555c5f18a915b973259ee8f602",
       "bytes": 3364
+    },
+    {
+      "path": "session/neg_promote.py",
+      "sha256": "a7e9a2c92c12953e59fc677a4607afec92d2030cabf13688da4638b92512e1b7",
+      "bytes": 1580
     },
     {
       "path": "session/poll-78-wrapper.ps1",
@@ -23189,6 +23294,16 @@
       "bytes": 1074
     },
     {
+      "path": "session/refactor_aggr.py",
+      "sha256": "f70b9ac25d564c52e284bcccd4a818ca2c366063b76e34fb1551cb80f9a8df75",
+      "bytes": 700
+    },
+    {
+      "path": "session/refactor_aggr2.py",
+      "sha256": "4dfbd870326ff883ad042753837ab473d8f21a9e6cd754d1473cc8bb054e09cd",
+      "bytes": 3171
+    },
+    {
       "path": "session/refresh-matrices.ps1",
       "sha256": "8e9f2ca97e19b55ac4f27d2e6faa97b0eaa9902d07213ca8c57c5454ea8c9fb3",
       "bytes": 595
@@ -23199,6 +23314,11 @@
       "bytes": 2297
     },
     {
+      "path": "session/regen_obs195.py",
+      "sha256": "e72db844c52ad8f8f58bb4f94a85313484ad9a68b10f89c233a28fff369fc343",
+      "bytes": 1183
+    },
+    {
       "path": "session/regen_obs_v9.py",
       "sha256": "7e0917a7327b80b8aa484eafcd2a46f278c85e58a47544fe80de094fa8991b7b",
       "bytes": 905
@@ -23207,6 +23327,11 @@
       "path": "session/reimport-openspec.ps1",
       "sha256": "3b263d68f30c49dbfb16354d20ab53a4e552b6bd565aa73af90e435b358a363c",
       "bytes": 1186
+    },
+    {
+      "path": "session/rem_ids.py",
+      "sha256": "c127c3753b45d7e931cabaae1ffd6d1952a1b91f891db9c3ebf339d3f2afe759",
+      "bytes": 416
     },
     {
       "path": "session/repair-git.ps1",
@@ -23369,6 +23494,31 @@
       "bytes": 2218
     },
     {
+      "path": "session/upd_cr192.py",
+      "sha256": "4583dcbf8e93799c4fbddbc2bc3efb03af3c2cf9224335e9f759d0bf68c5b407",
+      "bytes": 2514
+    },
+    {
+      "path": "session/upd_manifest15.py",
+      "sha256": "caea30743ca890028c64434201c1813c1939f65e5695517969459083c7f68700",
+      "bytes": 376
+    },
+    {
+      "path": "session/upd_manifest16.py",
+      "sha256": "2b45214043e121303720257bdbf4512eeb114ecef3836c4a27bbff83131279d4",
+      "bytes": 363
+    },
+    {
+      "path": "session/upd_manifest2.py",
+      "sha256": "05d43a7765c2f7a3384053fcd5a096ba4906821b562f9b32b989e6075c376bf7",
+      "bytes": 705
+    },
+    {
+      "path": "session/upd_promotion_doc.py",
+      "sha256": "ad3813cd0dd1aebb3b5367d34cb6f0c7178d66f94f7c5fe657475d8be37b2ac1",
+      "bytes": 2079
+    },
+    {
       "path": "session/update-candidate.ps1",
       "sha256": "51a3dcc1fdda6529358e04661ea3055ff41dd3ee4ec330903fdf49b9bfe19dd9",
       "bytes": 2129
@@ -23442,6 +23592,11 @@
       "path": "session/write_b6_docs.py",
       "sha256": "b3976cb1a6eccd5a9ccd99beb518a01155c4c4a6775906d2f1724efa880b19f1",
       "bytes": 5098
+    },
+    {
+      "path": "session/write_promotion_docs.py",
+      "sha256": "cdfc1cd99aa3160ba65e393a1977f308763c83a225e582a306418b54dbcb3aae",
+      "bytes": 2062
     }
   ]
 }

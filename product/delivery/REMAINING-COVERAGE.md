@@ -1,10 +1,10 @@
-# 剩餘覆蓋清冊（106 案）
+# 剩餘覆蓋清冊（99 案）
 
 此清單列出尚未由產品 subject harness 執行的驗收 ID。**全部維持 NOT_EXECUTED**；
 不因本檔存在而視為 PASS。多數屬治理閘門（G/BX/PB）或需 live/paper/外部供應商證據，
 應由受保護評估、證據交叉核對或 Owner 見證完成。
 
-## CTRL01 治理閘門（39）
+## CTRL01 治理閘門（36）
 
 - `CTRL01:PB-G01` — 11 MD + manifest 按實際 bytes/版本核對；必需原件與缺件清冊
 - `CTRL01:PB-G02` — required atoms exact map、雙向 trace、Reviewer 原件獨立反查
@@ -37,11 +37,8 @@
 - `CTRL01:AC03` — 實際私人 Plugin 安裝/版本/來源 readback
 - `CTRL01:AC04` — Chat/Work/Codex 各自真功能 trigger
 - `CTRL01:AC07` — 原生 E2E 八自與真實執行
-- `CTRL01:AC08` — 適用子代理併行、實際隔離工作區、整合/回歸
 - `CTRL01:AC09` — 預埋缺陷 RED→RCA→repair→同 oracle GREEN
-- `CTRL01:PB-N02` — 獨立對照發現錯配、FAIL
 - `CTRL01:PB-N03` — 拒絕配置、不得編制有效基線
-- `CTRL01:PB-N04` — 不得 FUNCTIONALLY_VERIFIED
 - `CTRL01:PB-N06` — 不得 BOOTSTRAP_READY；受限 preflight 或 HOLD
 - `CTRL01:PB-N07` — 拒絕正式 PASS
 - `CTRL01:PB-N08` — 阻斷、保留原分母/歷史，須合法獨立 CR
@@ -66,16 +63,13 @@
 - `SRC04:T28` — 軟指標有真 baseline；無測量標 NOT_MEASURED
 - `SRC04:T29` — 實際 required check exact SHA/source/aggregate，缺即 HOLD
 
-## SRC05 gate（11）
+## SRC05 gate（8）
 
 - `SRC05:G0` — 每項 required capability 有兩獨立支援/或缺口明列不得釋出，且實際 surface probe PASS；未准入工具不用；缺一即 MISSING
 - `SRC05:G1` — 100% required REQ→AC→VER→source；zero dangling/duplicate/矛盾；批准基線 SHA 與來源實存；阻塞 CR=0
 - `SRC05:G2` — 乾淨環境成功、全部 mandatory commands exit 0、實際運行，不僅產 code
 - `SRC05:G3` — 每個適用 AC 被執行，required tests >0、critical fail/skip=0；oracle frozen；UI/API/migration 適用項真實執行
 - `SRC05:G4` — zero dual controller/SSOT、required skill 確實觸發；與 baseline 的增量效益/成本符合批准門檻；無未准入依賴；否則移除該工具或 blocked
-- `SRC05:G5` — 安全關鍵案例 100% 通過，其他品質/成本閾值由批准契約給定；禁止以 mock 替代真實 AI 品質；未給閾值 MISSING
-- `SRC05:G6` — 無已知未處理 critical/high（風險接受須 Owner 明確、不能接受缺失）、無 secrets/exposure/越權；真實限制生效；未知即 MISSING
-- `SRC05:G7` — 可靠停止、證據保全、恢復與回滾成功；無重複 side effect；計量不可驗證則 blocked
 - `SRC05:GQ` — 當前批准 scope 的 domain AC 全過；paper/live 各自專屬證據；CR-05 不得假裝關閉
 - `SRC05:GS` — 當前批准 scope 的 domain AC 全過；identity/ontology/policy/restore 明確；CR-06 不得假裝關閉
 - `SRC05:G8` — 所有 applicable mandatory gates PASS 且 fresh、零阻塞 CR、不可變更的 oracle、真正 outcome；不是 task 勾選。取消/skip/空/舊/缺報告或自報一律 FAIL-CLOSED
@@ -94,7 +88,7 @@
 - `SRC05:T18` — Evals deprecated/API unavailable、模型/閾值/fixture缺失→MISSING；不可 mock PASS
 - `SRC05:T21` — 單一 MD 解析 fenced JSON/TSV/YAML/TOML、文件 manifest、變更/checkrun 一致
 
-## SRC06 native 閘門（34）
+## SRC06 native 閘門（33）
 
 - `SRC06:G-INTENT` — 適用 Owner 意圖全部 trace；RDR 獨立審查；來源/決策類型完整、無關鍵矛盾
 - `SRC06:G-BASELINE` — 唯一 Writer、合法 Freeze、ORSP readonly、scope/ID/digest 對齊
@@ -121,7 +115,6 @@
 - `SRC06:T-DENY` — 實際 Host 拒絕越權檔案、網路、secret、publish、未授權 live；不能自核發 admission
 - `SRC06:T-INDEP` — maker 不能改 oracle/validator/trusted reporter；Reviewer 不能改 candidate；獨立 principal/receipt
 - `SRC06:T-ASSET` — 變更影響資產（deps/config/skill/schema/oracle/runner）invalidate 相應資格
-- `SRC06:T-RERUN` — rerun 新 attempt 保留舊失敗；history 不覆寫
 - `SRC06:T-JQ` — 任一 JQ 維度 FAIL/MISSING 時整體不合格；不做平均
 - `SRC06:T-PIN` — 未鎖定 provider/rights/vuln/host parity 缺失拒正式採用
 - `SRC06:T-RECOVERY` — 有界故障後同 candidate/authorized state resume；quota stop；未知效果先 reconcile
@@ -133,6 +126,6 @@
 
 ## 合計
 
-- 已執行（候選 185；正式 86）：185
-- 未執行：106
+- 已執行（候選 192；正式 86）：192
+- 未執行：99
 - 分母：291（不得縮減）

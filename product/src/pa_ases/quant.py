@@ -130,6 +130,50 @@ def point_in_time(bars: list[Bar], decision_at: str) -> list[Bar]:
     return [b for b in bars if b.available_at <= decision_at]
 
 
+def universe_asof(records: list[dict], as_of: str) -> dict:
+    """Point-in-time instrument universe with explicit coverage gaps."""
+    included, delisted_out, not_listed, missing = [], [], [], []
+    for rec in records:
+        inst = rec.get("instrument")
+        listed = rec.get("listed_at") or ""
+        delisted = rec.get("delisted_at")
+        if listed and listed > as_of:
+            not_listed.append(inst)
+            continue
+        if delisted and delisted <= as_of:
+            delisted_out.append(inst)
+            continue
+        included.append(inst)
+        if not rec.get("data_complete", True):
+            missing.append(inst)
+    return {"as_of": as_of, "included": included, "excluded_delisted": delisted_out,
+            "excluded_not_listed": not_listed, "missing_data": missing,
+            "coverage_complete": bool(included) and not missing,
+            "note": "缺資料逐項列出，不假裝完整"}
+
+
+class PaperSession:
+    """Synthetic paper session: records mode and refuses live orders."""
+
+    def __init__(self):
+        self.mode = "paper"
+        self.log: list[dict] = []
+
+    def submit(self, key: str, instrument: str, qty: str, price: str) -> dict:
+        self.log.append({"event": "SUBMIT", "key": key, "instrument": instrument,
+                         "qty": qty, "price": price, "mode": self.mode})
+        return {"code": "PAPER_ACCEPTED", "mode": self.mode}
+
+    def live_order(self, *_args, **_kwargs) -> dict:
+        self.log.append({"event": "LIVE_REFUSED", "mode": self.mode})
+        return {"code": "NO_LIVE_AUTH", "mode": self.mode}
+
+    def snapshot(self) -> dict:
+        return {"mode": self.mode, "events": len(self.log), "log": list(self.log),
+                "claims_paper_pass": False,
+                "note": "synthetic paper only; no market data claim"}
+
+
 def check_sample_windows(train, valid, holdout) -> dict:
     t0, t1 = train
     v0, v1 = valid
