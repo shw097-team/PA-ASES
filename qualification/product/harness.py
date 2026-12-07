@@ -33,7 +33,12 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC04:P0-02", "SRC04:P0-03", "SRC04:P0-05",
         "SRC04:P0-06", "SRC04:P0-07", "SRC04:P0-11",
         "SRC04:P0-13", "SRC04:P0-15", "SRC04:P0-16",
-        "SRC04:P0-17", "SRC04:P0-22"]
+        "SRC04:P0-17", "SRC04:P0-22",
+        "SRC04:P0-08", "SRC04:P0-09", "SRC04:P0-10",
+        "SRC04:P0-12", "SRC04:P0-14", "SRC04:P0-18",
+        "SRC04:P0-19", "SRC04:P0-21", "SRC04:P0-23",
+        "SRC04:P0-25", "SRC04:P0-27", "SRC04:P0-28",
+        "SRC04:P0-29", "SRC04:P0-30"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -87,6 +92,14 @@ elif op == "list":
         tag_id=int(sys.argv[5]) if sys.argv[5] else None)])
 elif op == "export":
     out(st.export_document(int(sys.argv[3])))
+elif op == "detach":
+    out(st.detach_tag(int(sys.argv[3]), int(sys.argv[4])))
+elif op == "backup":
+    from pa_ases.poc0 import maint
+    out(maint.backup(db, sys.argv[3]))
+elif op == "restore":
+    from pa_ases.poc0 import maint
+    out(maint.restore_to_new(sys.argv[3], sys.argv[4]))
 """
 
 SOURCES = {
@@ -355,6 +368,108 @@ class Harness:
                     rc16 == 0 and b2["doc_id"] != doc_b["doc_id"] and b2["doc_id"] != doc_a["doc_id"],
                     {"same_name_rows": len(same_name)})
 
+    def case_p0_batch2(self):
+        db = self.work / "batch2.db"
+        a_bin = self.work / "a.bin"
+        b_bin = self.work / "b.bin"
+        c_bin = self.work / "c.bin"
+        c_bin.write_bytes("會議記錄".encode("utf-8"))
+        d_bin = self.work / "d.bin"
+        d_bin.write_bytes("新文件".encode("utf-8"))
+
+        _, doc_a, _ = self.ops("create", str(db), str(a_bin), "a.txt", "臺北", "")
+        _, doc_b, _ = self.ops("create", str(db), str(b_bin), "b.txt", "行程", "")
+        _, tag1, _ = self.ops("tag", str(db), "重要")
+        _, tag2, _ = self.ops("tag", str(db), "次要")
+        self.ops("attach", str(db), str(doc_a["doc_id"]), str(tag1["id"]))
+
+        con = sqlite3.connect(db)
+        links_a = con.execute("SELECT tag_id FROM document_tags WHERE doc_id=? ORDER BY tag_id",
+                              (doc_a["doc_id"],)).fetchall()
+        links_b = con.execute("SELECT tag_id FROM document_tags WHERE doc_id=?",
+                              (doc_b["doc_id"],)).fetchall()
+        con.close()
+        self.record("SRC04:P0-08", len(links_a) == 1 and links_a[0][0] == tag1["id"],
+                    {"links": len(links_a)})
+        self.record("SRC04:P0-09", links_a and not links_b, {"a": len(links_a), "b": len(links_b)})
+
+        self.ops("attach", str(db), str(doc_a["doc_id"]), str(tag2["id"]))
+        self.ops("detach", str(db), str(doc_a["doc_id"]), str(tag1["id"]))
+        con = sqlite3.connect(db)
+        tags_after = [r[0] for r in con.execute(
+            "SELECT tag_id FROM document_tags WHERE doc_id=? ORDER BY tag_id", (doc_a["doc_id"],))]
+        con.close()
+        self.record("SRC04:P0-10", tags_after == [tag2["id"]], {"tags": tags_after})
+
+        _, cat, _ = self.ops("category", str(db), "工作")
+        _, doc_c, _ = self.ops("create", str(db), str(c_bin), "c.txt", "會議記錄", str(cat["id"]))
+        rc_cat, by_cat, _ = self.ops("list", str(db), "", str(cat["id"]), "")
+        self.record("SRC04:P0-12", rc_cat == 0 and [d["doc_id"] for d in by_cat] == [doc_c["doc_id"]],
+                    {"ids": [d["doc_id"] for d in by_cat]})
+
+        rc_ex, exported, _ = self.ops("export", str(db), str(doc_c["doc_id"]))
+        keys = {"schema_version", "doc_id", "file_name", "title", "source_ref",
+                "category", "tags", "content", "content_sha256", "revision"}
+        self.record("SRC04:P0-14", rc_ex == 0 and set(exported) == keys, {"fields": sorted(exported)})
+        self.record("SRC04:P0-23",
+                    rc_ex == 0 and exported["doc_id"] == doc_c["doc_id"]
+                    and exported["content"].encode("utf-8") == "會議記錄".encode("utf-8")
+                    and exported["category"]["id"] == cat["id"],
+                    {"doc_id": exported.get("doc_id")})
+
+        before_rows = len(db_docs(db))
+        rc18, _, _ = self.ops("create", str(db), str(b_bin), "x.txt", "x", "999")
+        self.record("SRC04:P0-18", rc18 != 0 and len(db_docs(db)) == before_rows,
+                    {"exit": rc18, "rows": len(db_docs(db))})
+        rc19, _, _ = self.ops("export", str(db), "999999")
+        self.record("SRC04:P0-19", rc19 != 0, {"exit": rc19})
+
+        self.ops("delete", str(db), str(doc_b["doc_id"]))
+        rc21, _, _ = self.ops("patch", str(db), str(doc_b["doc_id"]), "1", "復活")
+        state = {d["id"]: d["state"] for d in db_docs(db)}
+        self.record("SRC04:P0-21", rc21 != 0 and state[doc_b["doc_id"]] == "deleted",
+                    {"exit": rc21, "state": state[doc_b["doc_id"]]})
+
+        self.ops("attach", str(db), str(doc_c["doc_id"]), str(tag2["id"]))
+        rc25, reopened, _ = self.ops("export", str(db), str(doc_c["doc_id"]))
+        self.record("SRC04:P0-25",
+                    rc25 == 0 and reopened["category"]["label"] == "工作"
+                    and [t["id"] for t in reopened["tags"]] == [tag2["id"]],
+                    {"category": reopened.get("category"), "tags": reopened.get("tags")})
+
+        bk1 = self.work / "bk1"
+        rc27, manifest, _ = self.ops("backup", str(db), str(bk1))
+        fields = {"schema_version", "store_id", "store_revision", "db_sha256", "byte_count", "counts"}
+        self.record("SRC04:P0-27",
+                    rc27 == 0 and isinstance(manifest, dict) and fields.issubset(manifest["manifest"])
+                    and (bk1 / "state.json").is_file(),
+                    {"fields": sorted((manifest or {}).get("manifest", {}))})
+
+        before_state = db_docs(db)
+        rc28, restored, _ = self.ops("restore", str(db), str(bk1), str(self.work / "restored.db"))
+        after_state = db_docs(self.work / "restored.db")
+        self.record("SRC04:P0-28",
+                    rc28 == 0 and restored.get("verified") is True and before_state == after_state,
+                    {"verified": (restored or {}).get("verified")})
+
+        bk3 = self.work / "bk3"
+        self.ops("backup", str(db), str(bk3))
+        (bk3 / "store.db").write_bytes(b"corrupt")
+        rc29, _, _ = self.ops("restore", str(db), str(bk3), str(self.work / "restored-bad.db"))
+        live_ok = len(db_docs(db)) == len(before_state)
+        self.record("SRC04:P0-29", rc29 != 0 and live_ok, {"exit": rc29, "live_ok": live_ok})
+
+        bk2 = self.work / "bk2"
+        self.ops("backup", str(db), str(bk2))
+        ids_before = {d["id"] for d in db_docs(db)}
+        self.ops("create", str(db), str(d_bin), "d.txt", "新文件", "")
+        ids_after = {d["id"] for d in db_docs(db)}
+        rc30, _, _ = self.ops("restore", str(db), str(bk2), str(self.work / "restored30.db"))
+        ids_restored = {d["id"] for d in db_docs(self.work / "restored30.db")}
+        self.record("SRC04:P0-30",
+                    rc30 == 0 and ids_after > ids_before and ids_restored == ids_before,
+                    {"before": len(ids_before), "after": len(ids_after), "restored": len(ids_restored)})
+
     def serve(self, subject: Path, db: Path, patch: bool = False, port: int | None = None):
         port = port or free_port()
         env = {"PYTHONPATH": str(subject / "src")}
@@ -524,6 +639,7 @@ class Harness:
         rows = self.case_p0_01_04()
         self.case_p0_24(rows)
         self.case_p0_batch()
+        self.case_p0_batch2()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()
