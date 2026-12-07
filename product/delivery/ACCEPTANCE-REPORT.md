@@ -4,12 +4,12 @@
 
 | 項 | 值 |
 |---|---|
-| 現行 trust-root | `2695eb896ccf010c77ca8e980302619e8587eae0`（**214 案＋spec 綁定**） |
-| 正式 verdict | run **47881821478** PASS，**216/216** checks（7 negatives，spec 綁定，jobs 全 success） |
+| 現行 trust-root | `c44da8395d055b1d5aa92746b08c91c1600512b8`（**214 案＋trace 完整性**） |
+| 正式 verdict | run **47882943051** PASS，**216/216** checks（7 required checks，trace 291×5 全 true） |
 | 候選 | 214 案（已升格） |
 | 剩餘 | **77**（0 unresolved） |
 
-## 2. Exact set（203，候選）
+## 2. Exact set（214，正式）
 
 - **AMBP**（1）：`AMBP:COMP-REVISE`
 - **CTRL01**（24）：`CTRL01:AC13`, `CTRL01:AC06`, `CTRL01:AC01`, `CTRL01:AC02`, `CTRL01:AC05`, `CTRL01:AC12`, `CTRL01:AC10`, `CTRL01:AC11`, `CTRL01:AC14`, `CTRL01:AC15`, `CTRL01:AC16`, `CTRL01:AC17`, `CTRL01:AC18`, `CTRL01:PB-N01`, `CTRL01:PB-N05`, `CTRL01:PB-N09`, `CTRL01:PB-N10`, `CTRL01:G08`, `CTRL01:G09`, `CTRL01:AC08`, `CTRL01:PB-N02`, `CTRL01:PB-N04`, `CTRL01:PB-N03`, `CTRL01:PB-N06`
@@ -18,7 +18,8 @@
 - **SRC06**（24）：`SRC06:T-E2E`, `SRC06:T-NEG`, `SRC06:T-RAW`, `SRC06:T-SET`, `SRC06:T-SKIP`, `SRC06:T-STALE`, `SRC06:T-EMPTY`, `SRC06:T-Q-TIME`, `SRC06:T-Q-SCI`, `SRC06:T-Q-RISK`, `SRC06:T-Q-IDEM`, `SRC06:T-Q-RECON`, `SRC06:T-S-FACT`, `SRC06:T-S-TIME`, `SRC06:T-S-INJECT`, `SRC06:T-S-POLICY`, `SRC06:T-S-RECEIPT`, `SRC06:T-CROSS`, `SRC06:T-OPS`, `SRC06:T-RERUN`, `SRC06:T-ROUTE`, `SRC06:T-REVIEW`, `SRC06:T-ASSET`, `SRC06:T-TRACE`
 
 ## 3. 升格能力
-三次受控升格已實跑（e15c284→032378e→f96456c→4044d54），ruleset 全程恢復。
+十六次受控升格已實跑（最新 2695eb8→c44da83），每次 fail-closed、ruleset 於 finally 恢復並權威讀回。
+另完成 admin-bypass probe：Maker 直推 verifier 竄改與 force-push 回捲皆被 GH013 拒絕（evidence/ADMIN-BYPASS-PROBE.json）。
 `promotion` environment 與 workflow 已就位；environment secret 需 Owner UI（憑證無 Secrets 權限）。
 
 ## 4. 聲明

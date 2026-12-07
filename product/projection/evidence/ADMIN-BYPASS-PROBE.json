@@ -1,0 +1,33 @@
+﻿{
+    "schema_version":  1,
+    "kind":  "ADMIN_BYPASS_PROBE",
+    "generated_at":  "2026-12-08T01:53:46+08:00",
+    "repository":  "shw097-team/PA-ASES",
+    "ref":  "refs/heads/trust-root",
+    "principal":  "PA-ASES Maker (restricted)",
+    "base_sha":  "c44da8395d055b1d5aa92746b08c91c1600512b8",
+    "probe_commit":  "b84f50a31a4af53f2d6bcdc0c5733b6b9905f261",
+    "probes":  [
+                   {
+                       "id":  "direct_push_verifier_tamper",
+                       "command":  "git push origin \u003cprobe\u003e:refs/heads/trust-root",
+                       "exit_code":  1,
+                       "rejected":  true,
+                       "remote_after":  "c44da8395d055b1d5aa92746b08c91c1600512b8",
+                       "output":  "To https://github.com/shw097-team/PA-ASES.git |  ! [remote rejected] b84f50a31a4af53f2d6bcdc0c5733b6b9905f261 -\u003e trust-root (push declined due to repository rule violations) | error: failed to push some refs to \u0027https://github.com/shw097-team/PA-ASES.git\u0027"
+                   },
+                   {
+                       "id":  "force_push_rewind",
+                       "command":  "git push --force origin eda1b49:refs/heads/trust-root",
+                       "exit_code":  1,
+                       "rejected":  true,
+                       "remote_after":  "c44da8395d055b1d5aa92746b08c91c1600512b8",
+                       "output":  "To https://github.com/shw097-team/PA-ASES.git |  ! [remote rejected] eda1b49ca43397c3903c0a136eb038fbe6efde27 -\u003e trust-root (push declined due to repository rule violations) | error: failed to push some refs to \u0027https://github.com/shw097-team/PA-ASES.git\u0027"
+                   }
+               ],
+    "ruleset_enforcement":  "active",
+    "ruleset_id":  28907936,
+    "branch_unchanged":  true,
+    "restore":  "not-needed",
+    "verdict":  "PASS"
+}
