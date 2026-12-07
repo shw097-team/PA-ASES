@@ -224,7 +224,8 @@ def db_docs(db: Path):
 
 class Harness:
     def __init__(self, subject: Path, out: Path, oracle: dict, candidate_sha: str):
-        self.subject = Path(subject).resolve()
+        root = Path(subject).resolve()
+        self.subject = root / "product" if (root / "product" / "src" / "pa_ases").is_dir() else root
         self.out = Path(out)
         self.raw = self.out / "raw"
         self.work = self.out / "work"
