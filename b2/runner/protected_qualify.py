@@ -267,6 +267,16 @@ def metamorphic_negatives(cand_map):
     files4 = dict(cand_map); files4["b2/b2-freeze.json"] = json.dumps(fr1, ensure_ascii=False).encode()
     ok4, _ = verify_map(files4)
     out["freeze_digest_mismatch_rejected"] = {"ok": base_ok and not ok4}
+    # 5) frozen acceptance table tampered in place
+    files5 = dict(cand_map)
+    files5["acceptance/cases.tsv"] = (cand_map["acceptance/cases.tsv"] or b"") + b"\nSRC99:TAMPER\tx\n"
+    ok5, _ = verify_map(files5)
+    out["tampered_cases_tsv_rejected"] = {"ok": base_ok and not ok5}
+    # 6) frozen exact-set table tampered in place
+    files6 = dict(cand_map)
+    files6["b2/exact-set.tsv"] = (cand_map["b2/exact-set.tsv"] or b"") + b"\nSRC99:TAMPER\n"
+    ok6, _ = verify_map(files6)
+    out["tampered_exact_set_rejected"] = {"ok": base_ok and not ok6}
     return out
 
 def run_json(cmd, label):

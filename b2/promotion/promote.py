@@ -316,6 +316,11 @@ def main() -> int:
     receipt["run"] = {"id": run.get("id"), "conclusion": run.get("conclusion")}
     if run.get("conclusion") != "success":
         fail("QUALIFICATION_FAILED", str(run.get("conclusion")))
+    status, jobs = api("GET", f"/repos/{args.repo}/actions/runs/{run['id']}/jobs?per_page=50", token)
+    job_conc = {j.get("name"): j.get("conclusion") for j in (jobs.get("jobs") or [])}
+    if status != 200 or not job_conc or any(c != "success" for c in job_conc.values()):
+        fail("JOB_NOT_SUCCESS", json.dumps(job_conc, ensure_ascii=False))
+    receipt["jobs"] = job_conc
 
     out = Path("promotion-out")
     download_artifact(token, args.repo, int(run["id"]), "candidate-result", out)

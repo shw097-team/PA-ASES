@@ -1,16 +1,17 @@
-# CR · Trust-root promotion (expected old d637d99628832ebed0a8cab83f65e543aa8c0e53)
+# CR · Trust-root verifier hardening (expected old dfd3f06230d5c6984c41c2c0eaf6f18ad2816b0f)
 
 This change request is a fast-forward of the protected `trust-root` branch.
 
 ## Batch
-- Product: `admission.check_plugin` enforces file locks (sha256), dependency
-  allowlist, prompt-injection scan and suspicious-script scan.
-- Acceptance 211 -> 212: `SRC05:T14` (lock/injection/unapproved-dependency refusal).
-- Evidence binding refreshed.
+- Two additional metamorphic negatives: in-place tamper of `acceptance/cases.tsv`
+  and of `b2/exact-set.tsv` must both be rejected by the same verifier.
+- Promotion entry now requires every qualification job to conclude `success`
+  (a skipped or cancelled job fails the promotion even if the run is "success").
+- No oracle, harness, observed or acceptance change (212 cases).
 
 ## Mechanism
 verify manifest + evidence files -> legal fast-forward -> disable ruleset -> push ->
-restore ruleset in `finally` -> readback -> dispatch -> verify result manifest.
+restore ruleset in `finally` -> readback -> dispatch -> verify jobs and result manifest.
 
 ## Rollback
-Restore `trust-root` to d637d99628832ebed0a8cab83f65e543aa8c0e53.
+Restore `trust-root` to dfd3f06230d5c6984c41c2c0eaf6f18ad2816b0f.
