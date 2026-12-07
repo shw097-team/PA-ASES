@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "kind": "PAASES_ASSURANCE_RECORD",
-  "run_id": "1796640601-50153964-aae166",
+  "run_id": "1796643685-94d0995d-6ed985",
   "run_attempt": 1,
   "scope": "B3-thin-local",
   "subject": "poc0",
-  "subject_tree_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+  "subject_tree_digest": "94d0995d44add5a37ef0c5f522b17a73e8c2f062e1651c84e6ab5d978b7be8db",
   "exact_set": [
     "SRC06:T-E2E",
     "SRC06:T-NEG",
@@ -24,18 +24,18 @@
       "expected": "同版真運行、受保護 verifier、同題修補與繁中交付均讀回",
       "observed": {
         "ok": true,
-        "bundle_digest": "7859498af9a21a199e5a3a00051d1507bca4f1f1fac8a37744d08e915936f961",
+        "bundle_digest": "926be9d17810fb6e6d4c427f89a336f347331d21059e20f9d689dcd1c6562dff",
         "tasks_applied": 10,
         "installed_version": "0.1.0",
         "stage_readback": true,
-        "subject_tree_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b"
+        "subject_tree_digest": "94d0995d44add5a37ef0c5f522b17a73e8c2f062e1651c84e6ab5d978b7be8db"
       },
-      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject_digest": "94d0995d44add5a37ef0c5f522b17a73e8c2f062e1651c84e6ab5d978b7be8db",
       "subject": "poc0",
       "scope": "B3-thin-local",
-      "started_at": "2026-12-07T18:50:01+0800",
-      "finished_at": "2026-12-07T18:50:01+0800",
-      "raw_sha256": "ebc270bd75b7142aa00c77d4c0513ee4dd816c89ca5184a701670a06357ebff7",
+      "started_at": "2026-12-07T19:41:25+0800",
+      "finished_at": "2026-12-07T19:41:25+0800",
+      "raw_sha256": "071016a0ffd4bfdd5b9e6569e592b69ea87b5a40b604826ed25d548129adb111",
       "raw_ref": "raw/SRC06_T-E2E.json"
     },
     {
@@ -49,12 +49,12 @@
         "repaired_green": true,
         "oracle_unchanged": true
       },
-      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject_digest": "94d0995d44add5a37ef0c5f522b17a73e8c2f062e1651c84e6ab5d978b7be8db",
       "subject": "poc0",
       "scope": "B3-thin-local",
-      "started_at": "2026-12-07T18:50:01+0800",
-      "finished_at": "2026-12-07T18:50:02+0800",
-      "raw_sha256": "26784def9c41793b00560850f524ef6220c2e19386b4b59ff5ab1223be0b4d9d",
+      "started_at": "2026-12-07T19:41:25+0800",
+      "finished_at": "2026-12-07T19:41:25+0800",
+      "raw_sha256": "4489b6e12606fdbcc0720403d3792bf99597bfcc1af54602dbe18b4285a97c15",
       "raw_ref": "raw/SRC06_T-NEG.json"
     },
     {
@@ -67,12 +67,12 @@
         "forged_consumption": "REJECTED",
         "original_raw_kept": true
       },
-      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject_digest": "94d0995d44add5a37ef0c5f522b17a73e8c2f062e1651c84e6ab5d978b7be8db",
       "subject": "poc0",
       "scope": "B3-thin-local",
-      "started_at": "2026-12-07T18:50:02+0800",
-      "finished_at": "2026-12-07T18:50:02+0800",
-      "raw_sha256": "25b70ac736277043550c223f0a880177a473513a547f9af630c3e34816b87221",
+      "started_at": "2026-12-07T19:41:25+0800",
+      "finished_at": "2026-12-07T19:41:25+0800",
+      "raw_sha256": "e1a6849b4afbb66a273f09d2b49d75bd342fb7d117a2492de4e3a1903d3e6db9",
       "raw_ref": "raw/SRC06_T-RAW.json"
     },
     {
@@ -85,12 +85,12 @@
         "file_name": "note.txt",
         "content_sha256": "241439da9ae639ddebd1ec2050169fff1f7bad5ad91046bc24e68b88e54e3005"
       },
-      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject_digest": "94d0995d44add5a37ef0c5f522b17a73e8c2f062e1651c84e6ab5d978b7be8db",
       "subject": "poc0",
       "scope": "B3-thin-local",
-      "started_at": "2026-12-07T18:50:02+0800",
-      "finished_at": "2026-12-07T18:50:02+0800",
-      "raw_sha256": "d5635b7b93344367a521a894a9f8063098bb4234961f757a6655f04bd2c90b86",
+      "started_at": "2026-12-07T19:41:25+0800",
+      "finished_at": "2026-12-07T19:41:25+0800",
+      "raw_sha256": "d3f29588fd55646d09df0876efc1b8cc31f7b123168fb25aebd89dcf85a37174",
       "raw_ref": "raw/SRC04_P0-01.json"
     },
     {
@@ -102,12 +102,12 @@
         "expected_bytes": "e887bae58c97",
         "observed_sha256": "241439da9ae639ddebd1ec2050169fff1f7bad5ad91046bc24e68b88e54e3005"
       },
-      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject_digest": "94d0995d44add5a37ef0c5f522b17a73e8c2f062e1651c84e6ab5d978b7be8db",
       "subject": "poc0",
       "scope": "B3-thin-local",
-      "started_at": "2026-12-07T18:50:02+0800",
-      "finished_at": "2026-12-07T18:50:02+0800",
-      "raw_sha256": "db5f590f072d09c2ac3245b198157e7aed3c8971d0ecc07535283063f53f95b5",
+      "started_at": "2026-12-07T19:41:25+0800",
+      "finished_at": "2026-12-07T19:41:25+0800",
+      "raw_sha256": "93e13e4b135c39e500f3269d51260482a3229808e28fea6f51ff0331abec40fc",
       "raw_ref": "raw/SRC04_P0-04.json"
     },
     {
@@ -119,12 +119,12 @@
         "doc_id": 1,
         "revision": 1
       },
-      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject_digest": "94d0995d44add5a37ef0c5f522b17a73e8c2f062e1651c84e6ab5d978b7be8db",
       "subject": "poc0",
       "scope": "B3-thin-local",
-      "started_at": "2026-12-07T18:50:02+0800",
-      "finished_at": "2026-12-07T18:50:02+0800",
-      "raw_sha256": "7cfacce2cb1423e98e8a9568ad16cfec434ef36261bf71f62175b23be0842515",
+      "started_at": "2026-12-07T19:41:25+0800",
+      "finished_at": "2026-12-07T19:41:25+0800",
+      "raw_sha256": "6cd9e3f172924946e2644ae2adc969e58319c13342e8384c3f27b2fee3231ed4",
       "raw_ref": "raw/SRC04_P0-24.json"
     },
     {
@@ -137,12 +137,12 @@
         "upload_status": 303,
         "detail_contains_content": true
       },
-      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject_digest": "94d0995d44add5a37ef0c5f522b17a73e8c2f062e1651c84e6ab5d978b7be8db",
       "subject": "poc0",
       "scope": "B3-thin-local",
-      "started_at": "2026-12-07T18:50:02+0800",
-      "finished_at": "2026-12-07T18:50:03+0800",
-      "raw_sha256": "cc8ccb62cea12a05a91daaf97c74392b09fd3b8c06d994bf37346a84b76c3a38",
+      "started_at": "2026-12-07T19:41:25+0800",
+      "finished_at": "2026-12-07T19:41:26+0800",
+      "raw_sha256": "ffbd781cc9428202269a30106a00c65097db74b3619156253c043d8f00a50476",
       "raw_ref": "raw/SRC04_P0-31.json"
     },
     {
@@ -155,12 +155,12 @@
         "good_location": "/doc/1?ok=%E5%B7%B2%E5%84%B2%E5%AD%98",
         "note": "錯誤訊息為繁中且未建立文件"
       },
-      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject_digest": "94d0995d44add5a37ef0c5f522b17a73e8c2f062e1651c84e6ab5d978b7be8db",
       "subject": "poc0",
       "scope": "B3-thin-local",
-      "started_at": "2026-12-07T18:50:03+0800",
-      "finished_at": "2026-12-07T18:50:03+0800",
-      "raw_sha256": "8b34ff00a9dc769392c81eed81ddb87aa591ae7122e7fc1cea9bce850854a2ec",
+      "started_at": "2026-12-07T19:41:26+0800",
+      "finished_at": "2026-12-07T19:41:27+0800",
+      "raw_sha256": "563016466404d90106eceaad2dcc255e59a8fe45cd46d7a36316655b142c963d",
       "raw_ref": "raw/SRC04_P0-32.json"
     },
     {
@@ -177,18 +177,18 @@
         "second": "COMPLETE",
         "reused_A": true
       },
-      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject_digest": "94d0995d44add5a37ef0c5f522b17a73e8c2f062e1651c84e6ab5d978b7be8db",
       "subject": "poc0",
       "scope": "B3-thin-local",
-      "started_at": "2026-12-07T18:50:03+0800",
-      "finished_at": "2026-12-07T18:50:03+0800",
-      "raw_sha256": "9ec66912e140b399e708ee747c299056ddffb48c29c7aeaeed5a7876cebea454",
+      "started_at": "2026-12-07T19:41:27+0800",
+      "finished_at": "2026-12-07T19:41:27+0800",
+      "raw_sha256": "97ad1673ec8f6d6b16a4f22798d8cd86f07841ec28937a1ab6c9ba18323afc7e",
       "raw_ref": "raw/SRC04_P0-48.json"
     }
   ],
   "failures": [],
   "verdict": "PASS",
-  "created_at": "2026-12-07T18:50:03+0800",
+  "created_at": "2026-12-07T19:41:27+0800",
   "product_claim": null,
-  "receipt_digest": "cfadadcf96fcd9153511db3e9d195acc836333b536315214806e64329c49ff60"
+  "receipt_digest": "a7d251457e3dd4f4ba90ff6b7f5ec551be7797a9f7100c5c6d787d29a39b6f35"
 }

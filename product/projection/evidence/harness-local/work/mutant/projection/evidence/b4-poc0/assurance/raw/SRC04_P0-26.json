@@ -1,0 +1,30 @@
+{
+  "case_id": "SRC04:P0-26",
+  "exit": 0,
+  "expected": "已 commit 保留、未 commit 不冒稱完成",
+  "observed": {
+    "ok": true,
+    "before": {
+      "documents_active": 0,
+      "documents_deleted": 0,
+      "categories": 0,
+      "tags": 0,
+      "links": 0,
+      "store_revision": 0
+    },
+    "after": {
+      "documents_active": 0,
+      "documents_deleted": 0,
+      "categories": 0,
+      "tags": 0,
+      "links": 0,
+      "store_revision": 0
+    },
+    "committed_kept": true
+  },
+  "subject_digest": "9650d05bd2858bbbc264af2ccf45f7ab689169eb531a16730dcdf3e5b54b4012",
+  "subject": "poc0",
+  "scope": "B4-poc0-local",
+  "started_at": "2026-12-07T18:49:43+0800",
+  "finished_at": "2026-12-07T18:49:44+0800"
+}

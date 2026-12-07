@@ -1,0 +1,11 @@
+{
+  "task": "S09",
+  "status": "APPLIED",
+  "attempt": 1,
+  "input_digest": "c2651af296e895079e6ef50b58a4bee0e55f800e4e9022b29d0ad566c085a162",
+  "detail": {
+    "verifier_rejects_raw_fail": true,
+    "report": "artifacts/S09-verify.json"
+  },
+  "at": "2026-12-07T18:02:24+0800"
+}

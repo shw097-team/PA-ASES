@@ -1,0 +1,18 @@
+{
+  "case_id": "SRC06:T-E2E",
+  "exit": 0,
+  "expected": "同版真運行、受保護 verifier、同題修補與繁中交付均讀回",
+  "observed": {
+    "ok": true,
+    "bundle_digest": "6af2a97daec68db8250514fe0b6e75b95e395225a96fea4e5972569846fbca81",
+    "tasks_applied": 10,
+    "installed_version": "0.1.0",
+    "stage_readback": true,
+    "subject_tree_digest": "1bfec7912932dd2bdee9a48066596fadbc404615082b60e10a2c1f6b665f80cf"
+  },
+  "subject_digest": "1bfec7912932dd2bdee9a48066596fadbc404615082b60e10a2c1f6b665f80cf",
+  "subject": "poc0",
+  "scope": "B3-thin-local",
+  "started_at": "2026-12-07T19:36:38+0800",
+  "finished_at": "2026-12-07T19:36:38+0800"
+}

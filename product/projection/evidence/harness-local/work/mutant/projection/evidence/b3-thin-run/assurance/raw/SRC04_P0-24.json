@@ -1,0 +1,15 @@
+{
+  "case_id": "SRC04:P0-24",
+  "exit": 0,
+  "expected": "文件仍存在",
+  "observed": {
+    "ok": true,
+    "doc_id": 1,
+    "revision": 1
+  },
+  "subject_digest": "e98583bfa4645463fd46dc3814dccc2d1e0689ecc481f7800de905f414df90b3",
+  "subject": "poc0",
+  "scope": "B3-thin-local",
+  "started_at": "2026-12-07T18:49:28+0800",
+  "finished_at": "2026-12-07T18:49:28+0800"
+}

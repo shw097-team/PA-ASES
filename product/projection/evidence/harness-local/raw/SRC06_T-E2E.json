@@ -1,0 +1,13 @@
+{
+  "case_id": "SRC06:T-E2E",
+  "subject_sha": "local",
+  "exit": 0,
+  "expected": "同版真運行、受保護 verifier、同題修補與繁中交付均讀回",
+  "observed": {
+    "exit": 0,
+    "bundle_digests": true,
+    "install": true
+  },
+  "detail": "",
+  "at": "2026-12-07T19:36:40+0800"
+}

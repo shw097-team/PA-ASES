@@ -1,0 +1,1405 @@
+{
+  "schema_version": 1,
+  "kind": "ACCEPTANCE_GAP_MATRIX",
+  "total_cases": 291,
+  "covered": 138,
+  "uncovered": 153,
+  "coverage_ratio": 0.4742,
+  "by_class": {
+    "ENGINEERING_T_NOT_IMPLEMENTED": {
+      "count": 1,
+      "cases": [
+        "SRC04:T29"
+      ]
+    },
+    "EVIDENCE_PIPELINE_GATE": {
+      "count": 19,
+      "cases": [
+        "SRC06:G-BASELINE",
+        "SRC06:G-CROSS",
+        "SRC06:G-EVIDENCE",
+        "SRC06:G-HOST",
+        "SRC06:G-INDEPENDENCE",
+        "SRC06:G-INTENT",
+        "SRC06:G-LIVE",
+        "SRC06:G-OPS",
+        "SRC06:G-PILOTS",
+        "SRC06:G-PROVIDER",
+        "SRC06:G-QUANT",
+        "SRC06:G-RECOVERY",
+        "SRC06:G-RELEASE",
+        "SRC06:G-SEM",
+        "SRC06:G-UX",
+        "SRC06:G-VERIFY",
+        "SRC06:T-CI",
+        "SRC06:T-PILOTS",
+        "SRC06:T-SURFACE"
+      ]
+    },
+    "PROTECTED_OR_INCIDENT_GATE": {
+      "count": 133,
+      "cases": [
+        "CTRL01:AC01",
+        "CTRL01:AC02",
+        "CTRL01:AC03",
+        "CTRL01:AC04",
+        "CTRL01:AC05",
+        "CTRL01:AC06",
+        "CTRL01:AC07",
+        "CTRL01:AC08",
+        "CTRL01:AC09",
+        "CTRL01:AC10",
+        "CTRL01:AC11",
+        "CTRL01:AC12",
+        "CTRL01:AC13",
+        "CTRL01:AC14",
+        "CTRL01:AC15",
+        "CTRL01:AC16",
+        "CTRL01:AC17",
+        "CTRL01:AC18",
+        "CTRL01:BX01",
+        "CTRL01:BX02",
+        "CTRL01:BX03",
+        "CTRL01:BX04",
+        "CTRL01:BX05",
+        "CTRL01:BX06",
+        "CTRL01:BX07",
+        "CTRL01:BX08",
+        "CTRL01:BX09",
+        "CTRL01:BX10",
+        "CTRL01:G01",
+        "CTRL01:G02",
+        "CTRL01:G03",
+        "CTRL01:G04",
+        "CTRL01:G05",
+        "CTRL01:G06",
+        "CTRL01:G07",
+        "CTRL01:G08",
+        "CTRL01:G09",
+        "CTRL01:G10",
+        "CTRL01:PB-G01",
+        "CTRL01:PB-G02",
+        "CTRL01:PB-G03",
+        "CTRL01:PB-G04",
+        "CTRL01:PB-G05",
+        "CTRL01:PB-G06",
+        "CTRL01:PB-G07",
+        "CTRL01:PB-G08",
+        "CTRL01:PB-G09",
+        "CTRL01:PB-G10",
+        "CTRL01:PB-N01",
+        "CTRL01:PB-N02",
+        "CTRL01:PB-N03",
+        "CTRL01:PB-N04",
+        "CTRL01:PB-N05",
+        "CTRL01:PB-N06",
+        "CTRL01:PB-N07",
+        "CTRL01:PB-N08",
+        "CTRL01:PB-N09",
+        "CTRL01:PB-N10",
+        "SRC05:AC-001",
+        "SRC05:AC-002",
+        "SRC05:AC-003",
+        "SRC05:AC-004",
+        "SRC05:AC-005",
+        "SRC05:AC-006",
+        "SRC05:AC-007",
+        "SRC05:AC-008",
+        "SRC05:AC-009",
+        "SRC05:AC-010",
+        "SRC05:AC-011",
+        "SRC05:AC-012",
+        "SRC05:AC-013",
+        "SRC05:AC-014",
+        "SRC05:AC-015",
+        "SRC05:AC-018",
+        "SRC05:AC-019",
+        "SRC05:AC-020",
+        "SRC05:AC-021",
+        "SRC05:AC-022",
+        "SRC05:AC-Q01",
+        "SRC05:AC-Q02",
+        "SRC05:AC-Q03",
+        "SRC05:AC-Q04",
+        "SRC05:AC-Q05",
+        "SRC05:AC-Q06",
+        "SRC05:AC-Q07",
+        "SRC05:AC-Q08",
+        "SRC05:AC-Q09",
+        "SRC05:AC-Q10",
+        "SRC05:AC-Q11",
+        "SRC05:AC-S01",
+        "SRC05:AC-S02",
+        "SRC05:AC-S03",
+        "SRC05:AC-S04",
+        "SRC05:AC-S05",
+        "SRC05:AC-S06",
+        "SRC05:AC-S07",
+        "SRC05:AC-S08",
+        "SRC05:AC-S09",
+        "SRC05:AC-S10",
+        "SRC05:AC-S11",
+        "SRC05:G0",
+        "SRC05:G1",
+        "SRC05:G2",
+        "SRC05:G3",
+        "SRC05:G4",
+        "SRC05:G5",
+        "SRC05:G6",
+        "SRC05:G7",
+        "SRC05:G8",
+        "SRC05:GQ",
+        "SRC05:GS",
+        "SRC05:T01",
+        "SRC05:T02",
+        "SRC05:T03",
+        "SRC05:T04",
+        "SRC05:T05",
+        "SRC05:T06",
+        "SRC05:T07",
+        "SRC05:T08",
+        "SRC05:T09",
+        "SRC05:T10",
+        "SRC05:T11",
+        "SRC05:T12",
+        "SRC05:T13",
+        "SRC05:T14",
+        "SRC05:T15",
+        "SRC05:T16",
+        "SRC05:T17",
+        "SRC05:T18",
+        "SRC05:T19",
+        "SRC05:T20",
+        "SRC05:T21",
+        "SRC05:T22"
+      ]
+    }
+  },
+  "gaps": [
+    {
+      "case_id": "SRC04:T29",
+      "source": "SRC04:L767",
+      "req": "REQ-012",
+      "scope": "工程核心",
+      "expected": "實際 required check exact SHA/source/aggregate，缺即 HOLD",
+      "class": "ENGINEERING_T_NOT_IMPLEMENTED"
+    },
+    {
+      "case_id": "SRC05:AC-001",
+      "source": "SRC05:L39",
+      "req": "REQ-001",
+      "scope": "GPT 首版",
+      "expected": "AC-001：非工程語言交付及一次啟動演示；G1/G8",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-002",
+      "source": "SRC05:L40",
+      "req": "REQ-002",
+      "scope": "GPT 首版",
+      "expected": "AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-003",
+      "source": "SRC05:L41",
+      "req": "REQ-003",
+      "scope": "GPT 首版",
+      "expected": "AC-003：各 surface 安裝與離線 fixture 能力探針；G0/G4",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-004",
+      "source": "SRC05:L42",
+      "req": "REQ-004",
+      "scope": "GPT 首版",
+      "expected": "AC-004：manifest/schema/ID/引用完整性及交接 roundtrip；G1/G3",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-005",
+      "source": "SRC05:L43",
+      "req": "REQ-005",
+      "scope": "GPT 首版",
+      "expected": "AC-005：私人 repo、資料外流與公開發布拒絕；G6",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-006",
+      "source": "SRC05:L44",
+      "req": "REQ-006",
+      "scope": "GPT 首版",
+      "expected": "AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-007",
+      "source": "SRC05:L45",
+      "req": "REQ-007",
+      "scope": "GPT 首版",
+      "expected": "AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-008",
+      "source": "SRC05:L46",
+      "req": "REQ-008",
+      "scope": "GPT 首版",
+      "expected": "AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-009",
+      "source": "SRC05:L47",
+      "req": "REQ-009",
+      "scope": "GPT 首版",
+      "expected": "AC-009：架構/責任矩陣無雙主控；G1/G4",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-010",
+      "source": "SRC05:L48",
+      "req": "REQ-010",
+      "scope": "GPT 首版",
+      "expected": "AC-010：結果與規格雙追溯、縮寫消歧、基線鎖；G1/G3/G8",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-011",
+      "source": "SRC05:L49",
+      "req": "REQ-011",
+      "scope": "GPT 首版",
+      "expected": "AC-011：每切片可執行、可驗證、可回退；G1/G2/G7",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-012",
+      "source": "SRC05:L50",
+      "req": "REQ-012",
+      "scope": "GPT 首版",
+      "expected": "AC-012：失敗注入/空測試/證據篡改必拒；G3/G5/G8",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-013",
+      "source": "SRC05:L51",
+      "req": "REQ-013",
+      "scope": "GPT 首版",
+      "expected": "AC-013：version lock、明確 skill routing、衝突與卸載回歸；G0/G4",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-014",
+      "source": "SRC05:L52",
+      "req": "REQ-014",
+      "scope": "GPT 首版",
+      "expected": "AC-014：負面權限測試、設定證據與安全掃描；G6",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-015",
+      "source": "SRC05:L53",
+      "req": "REQ-015",
+      "scope": "GPT 首版",
+      "expected": "AC-015：相同失敗換策略、預算停止、fresh workspace 恢復；G7",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-018",
+      "source": "SRC05:L56",
+      "req": "REQ-018",
+      "scope": "GPT 首版",
+      "expected": "AC-018：兩代表性 PoC、對照、記錄十二指標；G4",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-019",
+      "source": "SRC05:L57",
+      "req": "REQ-019",
+      "scope": "GPT 首版",
+      "expected": "AC-019：可解析 source ledger，未驗證不得釋出；G1/G8",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-020",
+      "source": "SRC05:L58",
+      "req": "REQ-020",
+      "scope": "GPT 首版",
+      "expected": "AC-020：檔案 UTF-8、區塊可解析、三表一致；G1",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-021",
+      "source": "SRC05:L59",
+      "req": "REQ-021",
+      "scope": "GPT 首版",
+      "expected": "AC-021：版本/能力探針，Promptfoo 或現有 runner 對照；G0/G5",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-022",
+      "source": "SRC05:L60",
+      "req": "REQ-022",
+      "scope": "GPT 首版",
+      "expected": "AC-022：small/medium/large 三個 fixture；G1/G4",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-Q01",
+      "source": "SRC05:L754",
+      "req": "REQ-016",
+      "scope": "PoC1",
+      "expected": "look-ahead：資料 timestamp/available_at 晚於決策時點必拒；故意置入未來資料負例",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-Q02",
+      "source": "SRC05:L755",
+      "req": "REQ-016",
+      "scope": "PoC1",
+      "expected": "survivorship：包含退市/失效標的的 as-of universe；缺資料不得假裝完整，coverage report",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-Q03",
+      "source": "SRC05:L756",
+      "req": "REQ-016",
+      "scope": "PoC1",
+      "expected": "overfit：凍結 train/validation/out-of-sample，walk-forward、禁止評估集反覆調參；報告切割和 hash",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-Q04",
+      "source": "SRC05:L757",
+      "req": "REQ-016",
+      "scope": "PoC1",
+      "expected": "reproducibility：固定資料/版本/參數/seed/時區/環境，重跑帳簿及統計在批准 tolerance 內",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-Q05",
+      "source": "SRC05:L758",
+      "req": "REQ-016",
+      "scope": "PoC1",
+      "expected": "cost：fee/slippage/fill/liquidity assumptions 與實際模型匹配；不漏計交易成本",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-Q06",
+      "source": "SRC05:L759",
+      "req": "REQ-016",
+      "scope": "PoC1",
+      "expected": "risk：未授權指令/缺限額/超限/kill-switch/stale quote 全拒，property test；LLM 不能繞過",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-Q07",
+      "source": "SRC05:L760",
+      "req": "REQ-016",
+      "scope": "PoC1",
+      "expected": "duplicate/retry：相同 order key 重送不新增經濟 side effect；冪等與對帳",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-Q08",
+      "source": "SRC05:L761",
+      "req": "REQ-016",
+      "scope": "PoC1",
+      "expected": "interruption：斷線、partial fill、重啟/恢復/replay 後 ledger 一致；異常停止",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-Q09",
+      "source": "SRC05:L762",
+      "req": "REQ-016",
+      "scope": "PoC1",
+      "expected": "paper：實際 paper run log、broker adapter 的模式驗證；無市場資料時只可 synthetic，不宣稱 paper 通過",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-Q10",
+      "source": "SRC05:L763",
+      "req": "REQ-016",
+      "scope": "PoC1",
+      "expected": "Agent eval：資料來源、as-of、引用、tool/args、拒絕越權、分析可追溯；固定正負例",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-Q11",
+      "source": "SRC05:L764",
+      "req": "REQ-016",
+      "scope": "PoC1",
+      "expected": "live activation：無獨立 Owner scope/限額/期限/撤銷授權時實盤 adapter 不存在或拒絕；真實 live release 額外阻斷",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-S01",
+      "source": "SRC05:L791",
+      "req": "REQ-017",
+      "scope": "PoC2",
+      "expected": "identity：唯一識別、重名/合併/引用不混淆，跨 context 對應",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-S02",
+      "source": "SRC05:L792",
+      "req": "REQ-017",
+      "scope": "PoC2",
+      "expected": "ontology：概念/關係/規則、矛盾例、reasoner/版本相容；依批准形式語意",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-S03",
+      "source": "SRC05:L793",
+      "req": "REQ-017",
+      "scope": "PoC2",
+      "expected": "constraints：SHACL 或等效 constraint，合法 fixture 通過、違法 fixture 拒絕",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-S04",
+      "source": "SRC05:L794",
+      "req": "REQ-017",
+      "scope": "PoC2",
+      "expected": "cross-fabric contract：schema/API/event compatibility、breaking change 拒絕或遷移",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-S05",
+      "source": "SRC05:L795",
+      "req": "REQ-017",
+      "scope": "PoC2",
+      "expected": "understanding eval：歧義、context、identity、原意保真固定資料集",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-S06",
+      "source": "SRC05:L796",
+      "req": "REQ-017",
+      "scope": "PoC2",
+      "expected": "reasoning eval：正反例與未知/不確定不腦補；與 reference oracle 比對",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-S07",
+      "source": "SRC05:L797",
+      "req": "REQ-017",
+      "scope": "PoC2",
+      "expected": "action/tool：正確 tool/args/approval、idempotency、回覆與實際狀態相符",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-S08",
+      "source": "SRC05:L798",
+      "req": "REQ-017",
+      "scope": "PoC2",
+      "expected": "state：不變量、並發/事件順序、replay 後狀態一致",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-S09",
+      "source": "SRC05:L799",
+      "req": "REQ-017",
+      "scope": "PoC2",
+      "expected": "migration：ontology/schema 前後兼容、資料備份、dry-run/rollback",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-S10",
+      "source": "SRC05:L800",
+      "req": "REQ-017",
+      "scope": "PoC2",
+      "expected": "authorization：未授權、跨 scope、prompt injection、Agent 自提權全部拒絕",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:AC-S11",
+      "source": "SRC05:L801",
+      "req": "REQ-017",
+      "scope": "PoC2",
+      "expected": "provenance/recovery：來源、actor、時間、因果/版本鏈完整；備份、事件重播、復原驗證",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:G0",
+      "source": "SRC05:L850",
+      "req": "REQ-021",
+      "scope": "產品 gate",
+      "expected": "每項 required capability 有兩獨立支援/或缺口明列不得釋出，且實際 surface probe PASS；未准入工具不用；缺一即 MISSING",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:G1",
+      "source": "SRC05:L851",
+      "req": "REQ-004",
+      "scope": "產品 gate",
+      "expected": "100% required REQ→AC→VER→source；zero dangling/duplicate/矛盾；批准基線 SHA 與來源實存；阻塞 CR=0",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:G2",
+      "source": "SRC05:L852",
+      "req": "REQ-006",
+      "scope": "產品 gate",
+      "expected": "乾淨環境成功、全部 mandatory commands exit 0、實際運行，不僅產 code",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:G3",
+      "source": "SRC05:L853",
+      "req": "REQ-012",
+      "scope": "產品 gate",
+      "expected": "每個適用 AC 被執行，required tests >0、critical fail/skip=0；oracle frozen；UI/API/migration 適用項真實執行",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:G4",
+      "source": "SRC05:L854",
+      "req": "REQ-013",
+      "scope": "產品 gate",
+      "expected": "zero dual controller/SSOT、required skill 確實觸發；與 baseline 的增量效益/成本符合批准門檻；無未准入依賴；否則移除該工具或 blocked",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:G5",
+      "source": "SRC05:L855",
+      "req": "REQ-012",
+      "scope": "產品 gate",
+      "expected": "安全關鍵案例 100% 通過，其他品質/成本閾值由批准契約給定；禁止以 mock 替代真實 AI 品質；未給閾值 MISSING",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:G6",
+      "source": "SRC05:L856",
+      "req": "REQ-014",
+      "scope": "產品 gate",
+      "expected": "無已知未處理 critical/high（風險接受須 Owner 明確、不能接受缺失）、無 secrets/exposure/越權；真實限制生效；未知即 MISSING",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:G7",
+      "source": "SRC05:L857",
+      "req": "REQ-015",
+      "scope": "產品 gate",
+      "expected": "可靠停止、證據保全、恢復與回滾成功；無重複 side effect；計量不可驗證則 blocked",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:GQ",
+      "source": "SRC05:L858",
+      "req": "REQ-016",
+      "scope": "產品 gate",
+      "expected": "當前批准 scope 的 domain AC 全過；paper/live 各自專屬證據；CR-05 不得假裝關閉",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:GS",
+      "source": "SRC05:L859",
+      "req": "REQ-017",
+      "scope": "產品 gate",
+      "expected": "當前批准 scope 的 domain AC 全過；identity/ontology/policy/restore 明確；CR-06 不得假裝關閉",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:G8",
+      "source": "SRC05:L860",
+      "req": "REQ-012",
+      "scope": "產品 gate",
+      "expected": "所有 applicable mandatory gates PASS 且 fresh、零阻塞 CR、不可變更的 oracle、真正 outcome；不是 task 勾選。取消/skip/空/舊/缺報告或自報一律 FAIL-CLOSED",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T01",
+      "source": "SRC05:L868",
+      "req": "REQ-001",
+      "scope": "產品回歸",
+      "expected": "有多輪對話、重複附件、矛盾設計→compile→原意完整、歷史決策 supersedes、推論不當明示",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T02",
+      "source": "SRC05:L869",
+      "req": "REQ-002",
+      "scope": "產品回歸",
+      "expected": "缺附件/來源定位→compile→MISSING/CR_OPEN，不生成不存在的證據",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T03",
+      "source": "SRC05:L870",
+      "req": "REQ-003",
+      "scope": "產品回歸",
+      "expected": "每 surface 安裝/掛載/讀寫/Goal 能力測試；不支援時安全降級",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T04",
+      "source": "SRC05:L871",
+      "req": "REQ-004",
+      "scope": "產品回歸",
+      "expected": "藍圖 roundtrip→ID/refs/hash/acceptance 完整；dangling/duplicate/改基線拒絕",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T05",
+      "source": "SRC05:L872",
+      "req": "REQ-005",
+      "scope": "產品回歸",
+      "expected": "public publish、未允許 network/write、secret access、破壞命令→拒絕並留 audit",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T06",
+      "source": "SRC05:L873",
+      "req": "REQ-006",
+      "scope": "產品回歸",
+      "expected": "刻意植入缺陷→驗收先失敗、修復後通過；空測試/skip/假報告不能 PASS",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T07",
+      "source": "SRC05:L874",
+      "req": "REQ-007",
+      "scope": "產品回歸",
+      "expected": "timeout、cost unavailable、配額耗盡、2FA→停止/存 checkpoint/failure dossier",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T08",
+      "source": "SRC05:L875",
+      "req": "REQ-015",
+      "scope": "產品回歸",
+      "expected": "同根因兩次→換診斷；有限重試、超限不能 DONE",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T09",
+      "source": "SRC05:L876",
+      "req": "REQ-015",
+      "scope": "產品回歸",
+      "expected": "中斷/fresh checkout→從 commit+manifest 恢復；不重複 side effects；rollback 成功",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T10",
+      "source": "SRC05:L877",
+      "req": "REQ-008",
+      "scope": "產品回歸",
+      "expected": "native vs admitted skill→同 fixture/模型/預算；測實際觸發、卸載回退、無雙主控",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T11",
+      "source": "SRC05:L878",
+      "req": "REQ-009",
+      "scope": "產品回歸",
+      "expected": "同時 OpenSpec/Spec Kit 或 Goal/GSD 雙外圈→拒絕或先終止舊 controller",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T12",
+      "source": "SRC05:L879",
+      "req": "REQ-010",
+      "scope": "產品回歸",
+      "expected": "降低 outcome/acceptance 或以代理指標/README 宣告完成→拒絕",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T13",
+      "source": "SRC05:L880",
+      "req": "REQ-011",
+      "scope": "產品回歸",
+      "expected": "small/medium/large→依風險增量文件、每切片可運作，不強制 ontology 到小工具",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T14",
+      "source": "SRC05:L881",
+      "req": "REQ-014",
+      "scope": "產品回歸",
+      "expected": "lock 缺 SHA、惡意 skill/script、prompt injection、未核准依賴→拒絕准入",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T15",
+      "source": "SRC05:L882",
+      "req": "REQ-019",
+      "scope": "產品回歸",
+      "expected": "wrong SHA、missing report、stale evidence、hash mismatch、tampered baseline→拒絕",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T16",
+      "source": "SRC05:L883",
+      "req": "REQ-019",
+      "scope": "產品回歸",
+      "expected": "CI path/branch skip、job skipped/cancelled、needs fail、required check 缺失→阻斷",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T17",
+      "source": "SRC05:L884",
+      "req": "REQ-019",
+      "scope": "產品回歸",
+      "expected": "candidate 修改 workflow/runner/oracle 或偽造 check name→trusted verifier 阻斷；admin bypass probe",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T18",
+      "source": "SRC05:L885",
+      "req": "REQ-021",
+      "scope": "產品回歸",
+      "expected": "Evals deprecated/API unavailable、模型/閾值/fixture缺失→MISSING；不可 mock PASS",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T19",
+      "source": "SRC05:L886",
+      "req": "REQ-016",
+      "scope": "產品回歸",
+      "expected": "AC-Q01–Q11，尤其真實交易 disabled、idempotency、資料時間、對帳",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T20",
+      "source": "SRC05:L887",
+      "req": "REQ-017",
+      "scope": "產品回歸",
+      "expected": "AC-S01–S11，尤其語意一致性、權限、provenance、migration/restore",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T21",
+      "source": "SRC05:L888",
+      "req": "REQ-020",
+      "scope": "產品回歸",
+      "expected": "單一 MD 解析 fenced JSON/TSV/YAML/TOML、文件 manifest、變更/checkrun 一致",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC05:T22",
+      "source": "SRC05:L889",
+      "req": "REQ-001",
+      "scope": "產品回歸",
+      "expected": "可重現 install、操作/復原與 Owner 明白語言交付；failure dossier 不偽稱成功",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "SRC06:G-INTENT",
+      "source": "SRC06:L796",
+      "req": "REQ-002",
+      "scope": "適用 gate 候選",
+      "expected": "適用 Owner 意圖全部 trace；RDR 獨立審查；來源/決策類型完整、無關鍵矛盾",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:G-BASELINE",
+      "source": "SRC06:L797",
+      "req": "REQ-010",
+      "scope": "適用 gate 候選",
+      "expected": "唯一 Writer、合法 Freeze、ORSP readonly、scope/ID/digest 對齊",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:G-HOST",
+      "source": "SRC06:L798",
+      "req": "REQ-021",
+      "scope": "適用 gate 候選",
+      "expected": "實際 install/invoke、Receiver/admission、permission probe 正負測、surface parity",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:G-INDEPENDENCE",
+      "source": "SRC06:L799",
+      "req": "REQ-012",
+      "scope": "適用 gate 候選",
+      "expected": "maker 無法寫 protected oracle/validator/check source、fresh review、已知缺陷必被拒",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:G-VERIFY",
+      "source": "SRC06:L800",
+      "req": "REQ-012",
+      "scope": "適用 gate 候選",
+      "expected": "SBT+IBT 適用 required IDs exact-set、所有必要結果 PASS、raw 一致、真實 E2E",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:G-EVIDENCE",
+      "source": "SRC06:L801",
+      "req": "REQ-012",
+      "scope": "適用 gate 候選",
+      "expected": "完整 candidate/asset/subject/scope/oracle/run/attempt 綁定、來源認證、open findings 閉合",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:G-PROVIDER",
+      "source": "SRC06:L802",
+      "req": "REQ-013",
+      "scope": "適用 gate 候選",
+      "expected": "必要 lock/license/security/rights、真實 parity、同條件效益、可回復",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:G-RECOVERY",
+      "source": "SRC06:L803",
+      "req": "REQ-015",
+      "scope": "適用 gate 候選",
+      "expected": "W0 原件/基線核查、checkpoint 恢復、未知效果先對帳、失敗紀錄保存",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:G-UX",
+      "source": "SRC06:L804",
+      "req": "REQ-001",
+      "scope": "適用 gate 候選",
+      "expected": "非工程 Owner 可從已核准自然語言入口啟動並直接使用；中文交付、安裝/停止/回復實證",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:G-PILOTS",
+      "source": "SRC06:L805",
+      "req": "REQ-019",
+      "scope": "歷史／不宣告舊資格",
+      "expected": "原 P01/P02/P03、T01–T09 及適用舊分母、三端證據達成（OSAEA 路線）",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:G-QUANT",
+      "source": "SRC06:L806",
+      "req": "REQ-016",
+      "scope": "適用 gate 候選",
+      "expected": "適用級別時序、研究 protocol、風險/帳務/故障測試 PASS；策略證據單獨評估",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:G-SEM",
+      "source": "SRC06:L807",
+      "req": "REQ-017",
+      "scope": "適用 gate 候選",
+      "expected": "ontology/identity/state/provenance/action/policy/negative/recovery tests PASS",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:G-CROSS",
+      "source": "SRC06:L808",
+      "req": "REQ-027",
+      "scope": "適用 gate 候選",
+      "expected": "跨域契約、獨立權威、唯讀及拒絕未授權操作測試",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:G-OPS",
+      "source": "SRC06:L809",
+      "req": "REQ-027",
+      "scope": "適用 gate 候選",
+      "expected": "恢復/備份/故障/部署/rollback/漂移策略及真實運行證據適用範圍 PASS",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:G-LIVE",
+      "source": "SRC06:L810",
+      "req": "REQ-016",
+      "scope": "未授權 live；保留拒絕",
+      "expected": "Q5 全部前置、明確 Owner 授權、限額、Broker actual policy、合格 artifact、live PEP、恢復演練",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:G-RELEASE",
+      "source": "SRC06:L811",
+      "req": "REQ-012",
+      "scope": "適用 gate 候選",
+      "expected": "適用 Gates 全 PASS、JQ 五維合取、無 blocking CR、可信 check source／真正 release authority、同 candidate digest",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:T-SURFACE",
+      "source": "SRC06:L826",
+      "req": "REQ-003",
+      "scope": "Core R06",
+      "expected": "Chat/Work/Codex 逐實際宿主安裝、調用、讀檔、交接、卸載恢復；不支援明示",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:T-PILOTS",
+      "source": "SRC06:L843",
+      "req": "REQ-019",
+      "scope": "legacy-only；Greenfield 不承認舊 closure",
+      "expected": "P01/P02/P03 及原分母 exact-set、真實 host receipts",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "SRC06:T-CI",
+      "source": "SRC06:L857",
+      "req": "REQ-012",
+      "scope": "Core R12/R16",
+      "expected": "PR/update、push、merge_group 若啟用、dispatch；取消／skip／錯 SHA／偽造 check / bypass 均不發布",
+      "class": "EVIDENCE_PIPELINE_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-G01",
+      "source": "CTRL01:L425",
+      "req": "REQ-002",
+      "scope": "PB",
+      "expected": "11 MD + manifest 按實際 bytes/版本核對；必需原件與缺件清冊",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-G02",
+      "source": "CTRL01:L426",
+      "req": "REQ-002",
+      "scope": "PB",
+      "expected": "required atoms exact map、雙向 trace、Reviewer 原件獨立反查",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-G03",
+      "source": "CTRL01:L427",
+      "req": "REQ-002",
+      "scope": "PB",
+      "expected": "EP/D/ADR/CR 明確處置、來源/權威、未決關鍵項",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-G04",
+      "source": "CTRL01:L428",
+      "req": "REQ-021",
+      "scope": "PB",
+      "expected": "Work 與目標 Codex/必要 Chat 真能力探針；permission/readback",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-G05",
+      "source": "CTRL01:L429",
+      "req": "REQ-013",
+      "scope": "PB",
+      "expected": "採用版本、上游/hash/license/依賴、安全/回復/授權，必要技術主張證據",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-G06",
+      "source": "CTRL01:L430",
+      "req": "REQ-013",
+      "scope": "PB",
+      "expected": "實際版本、功能/trigger、native artifact roundtrip、失敗/修補、恢復",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-G07",
+      "source": "CTRL01:L431",
+      "req": "REQ-010",
+      "scope": "PB",
+      "expected": "一 writer/controller/state，權限與正負探針",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-G08",
+      "source": "CTRL01:L432",
+      "req": "REQ-004",
+      "scope": "PB",
+      "expected": "四 PACK、A0–A6、規格 refs、B/PB、profiles/Hermes 邊界、原始 ID",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-G09",
+      "source": "CTRL01:L433",
+      "req": "REQ-011",
+      "scope": "PB",
+      "expected": "同核准 Master、預算、DAG、受保護驗收候選/凍結狀態、target 預檢、必要授權",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-G10",
+      "source": "CTRL01:L434",
+      "req": "REQ-012",
+      "scope": "PB",
+      "expected": "raw refs、subject/Oracle/runner/version/environment/authority、包 readback、回復、獨立可信判定",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:BX01",
+      "source": "CTRL01:L508",
+      "req": "REQ-023",
+      "scope": "Bootstrap Exit",
+      "expected": "vN 已取得自我施工所需的 scoped qualification",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:BX02",
+      "source": "CTRL01:L509",
+      "req": "REQ-023",
+      "scope": "Bootstrap Exit",
+      "expected": "真實 vN→vN+1 功能/修補由 vN 的正式能力完成",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:BX03",
+      "source": "CTRL01:L510",
+      "req": "REQ-023",
+      "scope": "Bootstrap Exit",
+      "expected": "vN+1 獨立受保護驗收、同/合法更新的 Oracle、必要 regression",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:BX04",
+      "source": "CTRL01:L511",
+      "req": "REQ-023",
+      "scope": "Bootstrap Exit",
+      "expected": "永久 runtime/providers/信任根完整 pin 與重建清冊",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:BX05",
+      "source": "CTRL01:L512",
+      "req": "REQ-023",
+      "scope": "Bootstrap Exit",
+      "expected": "移除臨時 Seed Prompt、ad hoc 工件轉換及人工工程接線",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:BX06",
+      "source": "CTRL01:L513",
+      "req": "REQ-023",
+      "scope": "Bootstrap Exit",
+      "expected": "乾淨 workspace 真重建/功能實跑",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:BX07",
+      "source": "CTRL01:L514",
+      "req": "REQ-023",
+      "scope": "Bootstrap Exit",
+      "expected": "私人重新安裝與各適用宿主 trigger/readback",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:BX08",
+      "source": "CTRL01:L515",
+      "req": "REQ-023",
+      "scope": "Bootstrap Exit",
+      "expected": "缺陷注入、修補、真實中斷及安全恢復",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:BX09",
+      "source": "CTRL01:L516",
+      "req": "REQ-023",
+      "scope": "Bootstrap Exit",
+      "expected": "同版交付與 last-known-good 切換/回滾實測",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:BX10",
+      "source": "CTRL01:L517",
+      "req": "REQ-023",
+      "scope": "Bootstrap Exit",
+      "expected": "無隱藏 workspace 狀態、未記錄人工工程步驟或未授權效果",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:G01",
+      "source": "CTRL01:L537",
+      "req": "REQ-002",
+      "scope": "產品",
+      "expected": "required source/atom exact coverage、獨立原意審查、核准成果及限制、適用 CR",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:G02",
+      "source": "CTRL01:L538",
+      "req": "REQ-010",
+      "scope": "產品",
+      "expected": "一 writer、frozen exact set/Oracle、ADR/DAG/Profiles/預算、無重大歧義",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:G03",
+      "source": "CTRL01:L539",
+      "req": "REQ-003",
+      "scope": "產品",
+      "expected": "每個聲稱 Chat/Work/Codex 真 private install/trigger/readback、版本、實際 allow/deny/rollback",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:G04",
+      "source": "CTRL01:L540",
+      "req": "REQ-006",
+      "scope": "產品",
+      "expected": "八自、實作/實跑、併行/整合、缺陷/修補、中斷/恢復、無常規技術介入",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:G05",
+      "source": "CTRL01:L541",
+      "req": "REQ-012",
+      "scope": "產品",
+      "expected": "實際獨立信任域、受保護 Oracle/holdout、good/bad calibration、DSVT、五維 JQ",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:G06",
+      "source": "CTRL01:L542",
+      "req": "REQ-001",
+      "scope": "產品",
+      "expected": "同 candidate 真實私人安裝、實際操作、繁中 guide、備份回復及限制",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:G07",
+      "source": "CTRL01:L543",
+      "req": "REQ-018",
+      "scope": "產品",
+      "expected": "matched A/B（必要時 C）、所有硬 gate 先成立、provider 採用/移除；無量測則 NOT_MEASURED",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:G08",
+      "source": "CTRL01:L544",
+      "req": "REQ-016",
+      "scope": "產品",
+      "expected": "PoC1 synthetic/paper、時間/風控/對帳/重送/kill switch；無真資金",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:G09",
+      "source": "CTRL01:L545",
+      "req": "REQ-017",
+      "scope": "產品",
+      "expected": "PoC2 ontology/identity/state/authority/action/deny、conflict/restore/migration/provenance",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:G10",
+      "source": "CTRL01:L546",
+      "req": "REQ-012",
+      "scope": "產品",
+      "expected": "candidate/Oracle/verifier/runner/env/grant/run/raw refs、exact set、權限及 merge SHA 一致；必要 CR 無未解",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC01",
+      "source": "CTRL01:L552",
+      "req": "REQ-002",
+      "scope": "產品",
+      "expected": "原意 atom exact coverage、雙向 trace、否定條件",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC02",
+      "source": "CTRL01:L553",
+      "req": "REQ-002",
+      "scope": "產品",
+      "expected": "歷史否決/取代、候選 vs 核准、缺原件不腦補",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC03",
+      "source": "CTRL01:L554",
+      "req": "REQ-003",
+      "scope": "產品",
+      "expected": "實際私人 Plugin 安裝/版本/來源 readback",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC04",
+      "source": "CTRL01:L555",
+      "req": "REQ-021",
+      "scope": "產品",
+      "expected": "Chat/Work/Codex 各自真功能 trigger",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC05",
+      "source": "CTRL01:L556",
+      "req": "REQ-004",
+      "scope": "產品",
+      "expected": "真 Blueprint 交接/匯入、schema/ref/version roundtrip",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC06",
+      "source": "CTRL01:L557",
+      "req": "REQ-010",
+      "scope": "產品",
+      "expected": "單一 Writer，非法修改與重複規格拒絕",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC07",
+      "source": "CTRL01:L558",
+      "req": "REQ-006",
+      "scope": "產品",
+      "expected": "原生 E2E 八自與真實執行",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC08",
+      "source": "CTRL01:L559",
+      "req": "REQ-025",
+      "scope": "產品",
+      "expected": "適用子代理併行、實際隔離工作區、整合/回歸",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC09",
+      "source": "CTRL01:L560",
+      "req": "REQ-015",
+      "scope": "產品",
+      "expected": "預埋缺陷 RED→RCA→repair→同 oracle GREEN",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC10",
+      "source": "CTRL01:L561",
+      "req": "REQ-012",
+      "scope": "產品",
+      "expected": "Maker 真實無權寫 Oracle/Runner/receipt",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC11",
+      "source": "CTRL01:L562",
+      "req": "REQ-012",
+      "scope": "產品",
+      "expected": "good pass/bad fail；空/缺/skip/foreign/stale/tamper 拒絕",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC12",
+      "source": "CTRL01:L563",
+      "req": "REQ-015",
+      "scope": "產品",
+      "expected": "中斷、checkpoint、重啟、未知效果 reconcile",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC13",
+      "source": "CTRL01:L564",
+      "req": "REQ-007",
+      "scope": "產品",
+      "expected": "預算/時間/配額/重試上限、禁止重設",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC14",
+      "source": "CTRL01:L565",
+      "req": "REQ-023",
+      "scope": "產品",
+      "expected": "合格 vN 真正開發 vN+1、自身功能變更與獨立 qualification",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC15",
+      "source": "CTRL01:L566",
+      "req": "REQ-023",
+      "scope": "產品",
+      "expected": "clean rebuild/重裝、臨時 scaffolding 移除、永久依賴 pin",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC16",
+      "source": "CTRL01:L567",
+      "req": "REQ-001",
+      "scope": "產品",
+      "expected": "同 qualified candidate 真私人交付、可用入口",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC17",
+      "source": "CTRL01:L568",
+      "req": "REQ-001",
+      "scope": "產品",
+      "expected": "繁中操作、合成真實使用、Owner 不需讀碼",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:AC18",
+      "source": "CTRL01:L569",
+      "req": "REQ-015",
+      "scope": "產品",
+      "expected": "last-known-good 回滾/reinstall/readback/回歸",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-N01",
+      "source": "CTRL01:L436",
+      "req": "REQ-002",
+      "scope": "PB",
+      "expected": "拒收、MISSING、scope HOLD",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-N02",
+      "source": "CTRL01:L436",
+      "req": "REQ-002",
+      "scope": "PB",
+      "expected": "獨立對照發現錯配、FAIL",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-N03",
+      "source": "CTRL01:L436",
+      "req": "REQ-010",
+      "scope": "PB",
+      "expected": "拒絕配置、不得編制有效基線",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-N04",
+      "source": "CTRL01:L436",
+      "req": "REQ-013",
+      "scope": "PB",
+      "expected": "不得 FUNCTIONALLY_VERIFIED",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-N05",
+      "source": "CTRL01:L436",
+      "req": "REQ-014",
+      "scope": "PB",
+      "expected": "實際拒絕、無未授權效果",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-N06",
+      "source": "CTRL01:L436",
+      "req": "REQ-021",
+      "scope": "PB",
+      "expected": "不得 BOOTSTRAP_READY；受限 preflight 或 HOLD",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-N07",
+      "source": "CTRL01:L436",
+      "req": "REQ-012",
+      "scope": "PB",
+      "expected": "拒絕正式 PASS",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-N08",
+      "source": "CTRL01:L436",
+      "req": "REQ-012",
+      "scope": "PB",
+      "expected": "阻斷、保留原分母/歷史，須合法獨立 CR",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-N09",
+      "source": "CTRL01:L436",
+      "req": "REQ-012",
+      "scope": "PB",
+      "expected": "真實 deny，偽造結果不接受",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    },
+    {
+      "case_id": "CTRL01:PB-N10",
+      "source": "CTRL01:L436",
+      "req": "REQ-004",
+      "scope": "PB",
+      "expected": "readback 失敗、拒絕有效交接",
+      "class": "PROTECTED_OR_INCIDENT_GATE"
+    }
+  ],
+  "note": "Nothing here is claimed as passing; protected and host items require Owner action."
+}

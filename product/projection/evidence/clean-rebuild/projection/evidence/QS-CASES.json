@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "kind": "QS_SYNTHETIC_SUITE",
+  "cases": {
+    "SRC04:Q01": {
+      "case_id": "SRC04:Q01",
+      "ok": true,
+      "observed": {
+        "visible": [
+          [
+            "A",
+            "2026-01-01",
+            "2026-01-01T16:00"
+          ],
+          [
+            "D",
+            "2026-01-02",
+            "2026-01-02T16:00"
+          ]
+        ],
+        "late_bar_excluded": true
+      }
+    },
+    "SRC04:Q02": {
+      "case_id": "SRC04:Q02",
+      "ok": true,
+      "observed": {
+        "version": "uni/1",
+        "includes_exited": true
+      }
+    },
+    "SRC04:Q03": {
+      "case_id": "SRC04:Q03",
+      "ok": true,
+      "observed": {
+        "good": {
+          "ok": true,
+          "train": [
+            "2026-01-01",
+            "2026-01-31"
+          ],
+          "valid": [
+            "2026-02-01",
+            "2026-02-28"
+          ],
+          "holdout": [
+            "2026-03-01",
+            "2026-03-31"
+          ],
+          "disjoint": true,
+          "note": "holdout is sealed; cross-tuning is refused"
+        },
+        "overlap_rejected": true
+      }
+    },
+    "SRC04:Q04": {
+      "case_id": "SRC04:Q04",
+      "ok": true,
+      "observed": {
+        "fill": {
+          "code": "APPLIED",
+          "fill": "f1",
+          "gross": "1005.00",
+          "fee": "1.01",
+          "slippage": "0.20",
+          "net": "1006.21",
+          "currency": "TWD"
+        },
+        "position": "10"
+      }
+    },
+    "SRC04:Q05": {
+      "case_id": "SRC04:Q05",
+      "ok": true,
+      "observed": {
+        "same": true,
+        "seed_changes": true
+      }
+    },
+    "SRC04:Q06": {
+      "case_id": "SRC04:Q06",
+      "ok": true,
+      "observed": {
+        "codes": [
+          "MISSING_DATA",
+          "STALE_DATA",
+          "INVALID_SIGNAL"
+        ]
+      }
+    },
+    "SRC04:Q07": {
+      "case_id": "SRC04:Q07",
+      "ok": true,
+      "observed": {
+        "codes": [
+          "LIMIT_QTY",
+          "NO_LIVE_AUTH"
+        ]
+      }
+    },
+    "SRC04:Q08": {
+      "case_id": "SRC04:Q08",
+      "ok": true,
+      "observed": {
+        "first": "ACCEPTED",
+        "second": "DUPLICATE"
+      }
+    },
+    "SRC04:Q09": {
+      "case_id": "SRC04:Q09",
+      "ok": true,
+      "observed": {
+        "position": "10",
+        "duplicate": "DUPLICATE_FILL"
+      }
+    },
+    "SRC04:Q10": {
+      "case_id": "SRC04:Q10",
+      "ok": true,
+      "observed": {
+        "after_kill": "KILLED",
+        "fills_kept": 1
+      }
+    },
+    "SRC04:Q11": {
+      "case_id": "SRC04:Q11",
+      "ok": true,
+      "observed": {
+        "before": "UNKNOWN",
+        "dup": "DUPLICATE_FILL"
+      }
+    },
+    "SRC04:Q12": {
+      "case_id": "SRC04:Q12",
+      "ok": true,
+      "observed": {
+        "report": "研究報告：資料集 synthetic/1，as-of 2026-01-02，model v1，seed 7；金鑰 ***"
+      }
+    },
+    "SRC04:semantic:S01": {
+      "case_id": "SRC04:semantic:S01",
+      "ok": true,
+      "observed": {
+        "entities": 3,
+        "bad_type_rejected": true
+      }
+    },
+    "SRC04:semantic:S02": {
+      "case_id": "SRC04:semantic:S02",
+      "ok": true,
+      "observed": {
+        "same_name_diff_id": true,
+        "alias_map": true
+      }
+    },
+    "SRC04:semantic:S03": {
+      "case_id": "SRC04:semantic:S03",
+      "ok": true,
+      "observed": {
+        "early": 0,
+        "late": 1,
+        "times": [
+          "2025-01-01",
+          "2024-12-20",
+          "2026-01-05"
+        ]
+      }
+    },
+    "SRC04:semantic:S04": {
+      "case_id": "SRC04:semantic:S04",
+      "ok": true,
+      "observed": {
+        "inferred": [
+          "P2",
+          "P3"
+        ]
+      }
+    },
+    "SRC04:semantic:S05": {
+      "case_id": "SRC04:semantic:S05",
+      "ok": true,
+      "observed": {
+        "schema": "INVALID_REFERENCE",
+        "precondition": "VERSION_CONFLICT"
+      }
+    },
+    "SRC04:semantic:S06": {
+      "case_id": "SRC04:semantic:S06",
+      "ok": true,
+      "observed": {
+        "receipt": {
+          "key": "ok-1",
+          "tool": "set-label",
+          "at": "2026-12-07T18:50:16+0800",
+          "postcondition": {
+            "entity": "P1",
+            "label": "VIP"
+          },
+          "state_version": 9
+        }
+      }
+    },
+    "SRC04:semantic:S07": {
+      "case_id": "SRC04:semantic:S07",
+      "ok": true,
+      "observed": {
+        "tool": "DENIED_TOOL",
+        "scope": "DENIED_SCOPE"
+      }
+    },
+    "SRC04:semantic:S08": {
+      "case_id": "SRC04:semantic:S08",
+      "ok": true,
+      "observed": {
+        "dup": "DUPLICATE",
+        "conflict": true
+      }
+    },
+    "SRC04:semantic:S09": {
+      "case_id": "SRC04:semantic:S09",
+      "ok": true,
+      "observed": {
+        "first": "APPLIED",
+        "second": "VERSION_CONFLICT",
+        "current": 11
+      }
+    },
+    "SRC04:semantic:S10": {
+      "case_id": "SRC04:semantic:S10",
+      "ok": true,
+      "observed": {
+        "restarted": true,
+        "dup": "DUPLICATE"
+      }
+    },
+    "SRC04:semantic:S11": {
+      "case_id": "SRC04:semantic:S11",
+      "ok": true,
+      "observed": {
+        "forward": {
+          "allowed": true,
+          "reason": "additive",
+          "direction": "onto/1->onto/2",
+          "reversible": true
+        },
+        "backward": {
+          "allowed": false,
+          "reason": "breaking",
+          "direction": "onto/2->onto/1",
+          "reversible": false
+        }
+      }
+    },
+    "SRC04:semantic:S12": {
+      "case_id": "SRC04:semantic:S12",
+      "ok": true,
+      "observed": {
+        "actions_unchanged": true,
+        "missing_source_rejected": true
+      }
+    }
+  },
+  "pass": 24,
+  "total": 24,
+  "failed": [],
+  "qualification": "TEST_ENV_ONLY"
+}

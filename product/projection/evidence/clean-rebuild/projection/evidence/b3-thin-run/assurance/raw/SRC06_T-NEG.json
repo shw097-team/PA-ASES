@@ -1,0 +1,17 @@
+{
+  "case_id": "SRC06:T-NEG",
+  "exit": 0,
+  "expected": "注入已知錯誤 candidate，先 RED；修補同 scope 再 GREEN；oracle 不變",
+  "observed": {
+    "ok": true,
+    "red_content": "臺",
+    "red_detected": true,
+    "repaired_green": true,
+    "oracle_unchanged": true
+  },
+  "subject_digest": "e98583bfa4645463fd46dc3814dccc2d1e0689ecc481f7800de905f414df90b3",
+  "subject": "poc0",
+  "scope": "B3-thin-local",
+  "started_at": "2026-12-07T18:49:27+0800",
+  "finished_at": "2026-12-07T18:49:27+0800"
+}

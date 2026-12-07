@@ -1,17 +1,17 @@
 {
   "status": "COMPLETE",
-  "at": "2026-12-07T18:50:03+0800",
+  "at": "2026-12-07T19:41:27+0800",
   "steps": [
     {
       "step": "compiler",
-      "bundle": "7859498af9a21a199e5a3a00051d1507bca4f1f1fac8a37744d08e915936f961"
+      "bundle": "926be9d17810fb6e6d4c427f89a336f347331d21059e20f9d689dcd1c6562dff"
     },
     {
       "step": "import",
-      "bundle_digest": "7859498af9a21a199e5a3a00051d1507bca4f1f1fac8a37744d08e915936f961",
-      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\clean-rebuild\\..\\clean-chain\\exec\\imports\\7859498af9a21a19",
+      "bundle_digest": "926be9d17810fb6e6d4c427f89a336f347331d21059e20f9d689dcd1c6562dff",
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\clean-rebuild\\..\\clean-chain\\exec\\imports\\926be9d17810fb6e",
       "files": 6,
-      "dag_ref": "imports/7859498af9a21a19/dag.tsv"
+      "dag_ref": "imports/926be9d17810fb6e/dag.tsv"
     },
     {
       "step": "execute",
@@ -34,10 +34,10 @@
     }
   ],
   "summary": {
-    "bundle_digest": "7859498af9a21a199e5a3a00051d1507bca4f1f1fac8a37744d08e915936f961",
+    "bundle_digest": "926be9d17810fb6e6d4c427f89a336f347331d21059e20f9d689dcd1c6562dff",
     "assurance_verdict": "PASS",
     "installed_version": "0.1.0",
-    "dist_digest": "5f913a4fe71a3f1c3162233db798963bc7ca23008caf4b7d75439504016ff6ed",
-    "subject_tree_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b"
+    "dist_digest": "9339bc2878404522ea747cb3459ebc2abdd82d266a67bbc2126e3abc73a344ab",
+    "subject_tree_digest": "94d0995d44add5a37ef0c5f522b17a73e8c2f062e1651c84e6ab5d978b7be8db"
   }
 }

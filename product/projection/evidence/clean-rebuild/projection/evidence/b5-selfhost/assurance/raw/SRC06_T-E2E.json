@@ -1,0 +1,15 @@
+{
+  "case_id": "SRC06:T-E2E",
+  "exit": 0,
+  "expected": "self-host chain readback",
+  "observed": {
+    "ok": true,
+    "vn_plus_one": "4be8ebfda8069886d99a30171ce9651cccdc96fd19b40bb8f2063ec367658076",
+    "vn": "07089d98e6f995ecc72673470f11be1b4116a2af9d3d8127dc7782557cff443c"
+  },
+  "subject_digest": "fec00b680c3c8b8111b0695dfcdaaf892e07d29e3c4b18ae46b3849de494c267",
+  "subject": "poc0",
+  "scope": "B5-selfhost-local",
+  "started_at": "2026-12-07T18:50:39+0800",
+  "finished_at": "2026-12-07T18:50:39+0800"
+}

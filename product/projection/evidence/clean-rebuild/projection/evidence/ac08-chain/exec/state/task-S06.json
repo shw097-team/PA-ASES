@@ -1,0 +1,33 @@
+{
+  "task": "S06",
+  "status": "APPLIED",
+  "attempt": 1,
+  "input_digest": "c2651af296e895079e6ef50b58a4bee0e55f800e4e9022b29d0ad566c085a162",
+  "detail": {
+    "cases": [
+      {
+        "case": "SRC04:P0-01",
+        "ok": true
+      },
+      {
+        "case": "SRC04:P0-04",
+        "ok": true
+      },
+      {
+        "case": "SRC04:P0-24",
+        "ok": true
+      },
+      {
+        "case": "SRC04:P0-31",
+        "ok": true
+      },
+      {
+        "case": "SRC04:P0-32",
+        "ok": true
+      }
+    ],
+    "all_ok": true,
+    "report": "artifacts/S06-thin-poc0.json"
+  },
+  "at": "2026-12-07T18:02:23+0800"
+}

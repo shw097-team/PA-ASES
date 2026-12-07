@@ -1,0 +1,11 @@
+{
+  "case_id": "SRC04:P0-04",
+  "subject_sha": "local",
+  "exit": 0,
+  "expected": "與原文件 bytes/核准正規化一致",
+  "observed": {
+    "bytes_equal": true
+  },
+  "detail": "",
+  "at": "2026-12-07T19:36:31+0800"
+}

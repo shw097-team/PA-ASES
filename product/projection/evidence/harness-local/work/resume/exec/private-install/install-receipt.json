@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "kind": "PAASES_INSTALL_RECEIPT",
+  "version": "0.1.0",
+  "core_version": "core/2026.12.07-r1",
+  "dist_digest": "3c1f10bf390f32b3ede9b2652cf58a06647cd5df0bd40de9e1f8143463e1f114",
+  "installed_at": "2026-12-07T19:36:35+0800",
+  "dest": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\harness-local\\work\\resume\\exec\\private-install",
+  "previous_lkg": null,
+  "readback": [],
+  "file_count": 0
+}

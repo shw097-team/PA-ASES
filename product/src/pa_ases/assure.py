@@ -6,7 +6,8 @@ import json
 import time
 from pathlib import Path
 
-from .util import PaAsesError, canonical_json, now_iso, read_json, sha256_bytes, sha256_file, write_json
+from .util import (PaAsesError, PathGuard, canonical_json, now_iso, read_json,
+                   sha256_bytes, sha256_file, write_json)
 
 
 def tree_digest(root: Path) -> str:
@@ -126,7 +127,8 @@ def run_exact_set(*, exact_ids: list[str], runners: dict, oracle: dict, subject_
 
 
 def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_digest: str,
-            oracle: dict, raw_root: Path | None = None) -> dict:
+            oracle: dict, raw_root: Path | None = None, expected_scope: str | None = None,
+            max_age_seconds: float | None = None) -> dict:
     """Consumer-side independent re-adjudication of a receipt (no self-report trust)."""
     receipt = read_json(Path(receipt_path))
     problems = []
@@ -136,6 +138,17 @@ def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_d
         problems.append("EXACT_SET_MISMATCH")
     if receipt.get("subject_tree_digest") != expected_subject_digest:
         problems.append("STALE_OR_FOREIGN_SUBJECT")
+    if expected_scope is not None and receipt.get("scope") != expected_scope:
+        problems.append("SCOPE_MISMATCH")
+    if max_age_seconds is not None:
+        try:
+            from datetime import datetime
+            created = datetime.fromisoformat(str(receipt.get("created_at")))
+            age = (datetime.now(created.tzinfo) - created).total_seconds()
+            if age > max_age_seconds:
+                problems.append("STALE_RECEIPT")
+        except Exception:
+            problems.append("FRESHNESS_UNKNOWN")
     ids = [c.get("case_id") for c in receipt.get("cases", [])]
     if len(ids) != len(set(ids)):
         problems.append("DUPLICATE_CASE")
@@ -156,7 +169,11 @@ def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_d
         if not raw_ref:
             problems.append(f"RAW_REF_MISSING:{case.get('case_id')}")
         else:
-            raw_path = (Path(receipt_path).parent / raw_ref)
+            try:
+                raw_path = PathGuard.resolve_within(Path(receipt_path).parent, raw_ref)
+            except PaAsesError:
+                problems.append(f"RAW_PATH_DENIED:{case.get('case_id')}")
+                continue
             if not raw_path.is_file():
                 problems.append(f"RAW_MISSING:{case.get('case_id')}")
             else:
@@ -170,6 +187,10 @@ def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_d
                         raw_doc = None
                     if raw_doc is None or raw_doc.get("observed") != obs:
                         problems.append(f"RAW_OBSERVED_MISMATCH:{case.get('case_id')}")
+                    elif (raw_doc.get("subject_digest") != case.get("subject_digest")
+                          or raw_doc.get("scope") != case.get("scope")
+                          or raw_doc.get("exit") != case.get("exit")):
+                        problems.append(f"RAW_FIELD_MISMATCH:{case.get('case_id')}")
     body = {k: v for k, v in receipt.items() if k != "receipt_digest"}
     if receipt.get("receipt_digest") != sha256_bytes(canonical_json(body).encode("utf-8")):
         problems.append("RECEIPT_TAMPER")

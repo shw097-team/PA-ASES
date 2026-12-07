@@ -1,0 +1,16 @@
+{
+  "case_id": "SRC04:P0-31",
+  "exit": 0,
+  "expected": "真 browser 可操作",
+  "observed": {
+    "ok": true,
+    "home_status": 200,
+    "upload_status": 303,
+    "detail_contains_content": true
+  },
+  "subject_digest": "e98583bfa4645463fd46dc3814dccc2d1e0689ecc481f7800de905f414df90b3",
+  "subject": "poc0",
+  "scope": "B3-thin-local",
+  "started_at": "2026-12-07T18:49:28+0800",
+  "finished_at": "2026-12-07T18:49:28+0800"
+}

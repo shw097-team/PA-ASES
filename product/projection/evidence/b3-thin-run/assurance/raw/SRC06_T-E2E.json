@@ -4,15 +4,15 @@
   "expected": "同版真運行、受保護 verifier、同題修補與繁中交付均讀回",
   "observed": {
     "ok": true,
-    "bundle_digest": "07089d98e6f995ecc72673470f11be1b4116a2af9d3d8127dc7782557cff443c",
+    "bundle_digest": "c67cfa75b61a4681205f811ab6e743757d2bf3b2b63b39ed4ffb5fcf22fff384",
     "tasks_applied": 10,
     "installed_version": "0.1.0",
     "stage_readback": true,
-    "subject_tree_digest": "e98583bfa4645463fd46dc3814dccc2d1e0689ecc481f7800de905f414df90b3"
+    "subject_tree_digest": "e26c6c4b37092b328f8d4c9af12b655c070ff3a4182f5493e3e4141fdfaa9071"
   },
-  "subject_digest": "e98583bfa4645463fd46dc3814dccc2d1e0689ecc481f7800de905f414df90b3",
+  "subject_digest": "e26c6c4b37092b328f8d4c9af12b655c070ff3a4182f5493e3e4141fdfaa9071",
   "subject": "poc0",
   "scope": "B3-thin-local",
-  "started_at": "2026-12-07T18:49:27+0800",
-  "finished_at": "2026-12-07T18:49:27+0800"
+  "started_at": "2026-12-07T19:40:44+0800",
+  "finished_at": "2026-12-07T19:40:45+0800"
 }

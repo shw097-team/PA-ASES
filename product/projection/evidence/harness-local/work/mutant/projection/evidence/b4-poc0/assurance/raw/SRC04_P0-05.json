@@ -1,0 +1,15 @@
+{
+  "case_id": "SRC04:P0-05",
+  "exit": 0,
+  "expected": "只變更該筆標題",
+  "observed": {
+    "ok": true,
+    "revision": 2,
+    "only_target": true
+  },
+  "subject_digest": "9650d05bd2858bbbc264af2ccf45f7ab689169eb531a16730dcdf3e5b54b4012",
+  "subject": "poc0",
+  "scope": "B4-poc0-local",
+  "started_at": "2026-12-07T18:49:40+0800",
+  "finished_at": "2026-12-07T18:49:40+0800"
+}

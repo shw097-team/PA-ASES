@@ -1,0 +1,11 @@
+{
+  "task": "S08",
+  "status": "APPLIED",
+  "attempt": 1,
+  "input_digest": "7859498af9a21a199e5a3a00051d1507bca4f1f1fac8a37744d08e915936f961",
+  "detail": {
+    "red_then_green": true,
+    "report": "artifacts/S08-repair.json"
+  },
+  "at": "2026-12-07T18:50:01+0800"
+}

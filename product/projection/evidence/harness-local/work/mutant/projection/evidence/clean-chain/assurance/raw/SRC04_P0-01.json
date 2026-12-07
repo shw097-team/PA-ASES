@@ -1,0 +1,16 @@
+{
+  "case_id": "SRC04:P0-01",
+  "exit": 0,
+  "expected": "保存內容、檔名及可追溯 ID",
+  "observed": {
+    "ok": true,
+    "doc_id": 1,
+    "file_name": "note.txt",
+    "content_sha256": "241439da9ae639ddebd1ec2050169fff1f7bad5ad91046bc24e68b88e54e3005"
+  },
+  "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+  "subject": "poc0",
+  "scope": "B3-thin-local",
+  "started_at": "2026-12-07T18:50:02+0800",
+  "finished_at": "2026-12-07T18:50:02+0800"
+}

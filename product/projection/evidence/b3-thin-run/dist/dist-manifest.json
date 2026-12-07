@@ -111,13 +111,13 @@
     },
     {
       "path": "src/pa_ases/assure.py",
-      "sha256": "d173a05f4912996504a4b598cf7ac5a7320f922c63b7ac884b04a7e1828bc5f0",
-      "bytes": 8064
+      "sha256": "6d38c307bc28264c7f14d6af73e6b3ff921a0883e603b9448dd168616dac5a4a",
+      "bytes": 9194
     },
     {
       "path": "src/pa_ases/bundle.py",
-      "sha256": "f236fd0849ce0a30bdb4a49173ec9f3d1da73af5009a5fad87bc4cc74c5fa4cc",
-      "bytes": 7301
+      "sha256": "300aa6580dbc2cb9797c6dfd109c2f5df79ed87443fcd6db916b8e288bd304c4",
+      "bytes": 7629
     },
     {
       "path": "src/pa_ases/cases.py",
@@ -131,13 +131,13 @@
     },
     {
       "path": "src/pa_ases/cli.py",
-      "sha256": "695aca79f575da9f085192e5f35d9874485e9848bba7d38317fb2d9e1027786f",
-      "bytes": 9642
+      "sha256": "2fbc4a32b5f027731fca257f1deaa5c70d1758da2a3b2313af42ffab7170e884",
+      "bytes": 9932
     },
     {
       "path": "src/pa_ases/compiler.py",
-      "sha256": "a5e380613966eebd9e92e76f876bdf02c77caedbe264a982645ac5fb66129d3c",
-      "bytes": 9188
+      "sha256": "dafcb8424866698980528d3777bec3b9a7527aa7222b32fe80784053777400aa",
+      "bytes": 9793
     },
     {
       "path": "src/pa_ases/deliver.py",
@@ -146,8 +146,8 @@
     },
     {
       "path": "src/pa_ases/execution.py",
-      "sha256": "c5e6d366bce3ea0c68023511f1e52e6ec603e720f9fa205440dc6e5dccd58794",
-      "bytes": 7334
+      "sha256": "2a841fc456173c549dcf532cd07ca04013cc0004c190947b7817affbc8f24ac7",
+      "bytes": 8556
     },
     {
       "path": "src/pa_ases/poc0/__init__.py",
@@ -176,8 +176,8 @@
     },
     {
       "path": "src/pa_ases/poc0_cases.py",
-      "sha256": "022420b80634387cc4cf117e4fd01a568b6e750a1edd717f2b11180534913df1",
-      "bytes": 18792
+      "sha256": "1de67d30785920ce526174c35e1c886907697057beff92e27337274c3e5cd62e",
+      "bytes": 18575
     },
     {
       "path": "src/pa_ases/profiles.py",
@@ -206,8 +206,8 @@
     },
     {
       "path": "src/pa_ases/tasks.py",
-      "sha256": "6f0e950d76b6828b81a88697ed1b45b843c393233dabde0c68e02316a977cddf",
-      "bytes": 4129
+      "sha256": "dce0b6e0653e546eb048871109a3eb76dd2c20ea4c9c3d1e17671f48429bb378",
+      "bytes": 4326
     },
     {
       "path": "src/pa_ases/util.py",
@@ -266,6 +266,6 @@
     }
   ],
   "file_count": 52,
-  "created_at": "2026-12-07T18:49:27+0800",
-  "dist_digest": "a38de46b04afb5f2228cb08f874c69890c44f21c718b93fb6a7b677b7990501d"
+  "created_at": "2026-12-07T19:40:44+0800",
+  "dist_digest": "c87e7a165490ac94a0aba9d9921269787e9f78263a3d9072abea90f41ca8d0a3"
 }

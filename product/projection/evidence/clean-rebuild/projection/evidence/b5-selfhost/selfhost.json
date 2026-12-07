@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "B5_SELFHOST_EVIDENCE",
+  "product_head_file": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\product\\core\\manifest.json",
+  "core_manifest_sha256": "770bc9d4ecf8218d5ffa91c2c797d2c58cbc5b95cfbd292d7033a567dbb5b184",
+  "vn": {
+    "bundle": "07089d98e6f995ecc72673470f11be1b4116a2af9d3d8127dc7782557cff443c",
+    "revision": "2026.12.07-r1"
+  },
+  "vn_plus_one": {
+    "bundle": "4be8ebfda8069886d99a30171ce9651cccdc96fd19b40bb8f2063ec367658076",
+    "revision": "2026.12.07-r1+selfhost",
+    "assurance_receipt": "38583282f8879b07662e62f08718ff6b72e0bb1d108bc2d68548e0f36629d065"
+  },
+  "steps": {
+    "vn_validated": {
+      "digest": "07089d98e6f995ecc72673470f11be1b4116a2af9d3d8127dc7782557cff443c",
+      "revision": "2026.12.07-r1"
+    },
+    "revise": {
+      "digest": "4be8ebfda8069886d99a30171ce9651cccdc96fd19b40bb8f2063ec367658076",
+      "base_digest": "07089d98e6f995ecc72673470f11be1b4116a2af9d3d8127dc7782557cff443c",
+      "affected": [
+        "SRC04:P0-01",
+        "SRC04:P0-04"
+      ]
+    },
+    "import": {
+      "bundle_digest": "4be8ebfda8069886d99a30171ce9651cccdc96fd19b40bb8f2063ec367658076",
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\b5-selfhost\\exec\\imports\\4be8ebfda8069886",
+      "files": 7,
+      "dag_ref": "imports/4be8ebfda8069886/dag.tsv"
+    },
+    "execute": {
+      "status": "COMPLETE",
+      "applied": 10
+    },
+    "assure": {
+      "verdict": "PASS",
+      "failures": []
+    },
+    "deliver": {
+      "version": "0.1.0",
+      "dist_digest": "53fa97a9de61bd3417f99cc6abd2845881dbde23ce99647b2b7fb266e5c9beac",
+      "readback": true
+    },
+    "vn_preserved": {
+      "digest_unchanged": true,
+      "file_count": 6
+    }
+  },
+  "verdict": "PASS_LOCAL",
+  "qualification": "TEST_ENV_ONLY"
+}

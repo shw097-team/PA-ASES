@@ -3,8 +3,8 @@
   "kind": "PAASES_INSTALL_RECEIPT",
   "version": "0.1.0",
   "core_version": "core/2026.12.07-r1",
-  "dist_digest": "53fa97a9de61bd3417f99cc6abd2845881dbde23ce99647b2b7fb266e5c9beac",
-  "installed_at": "2026-12-07T18:50:42+0800",
+  "dist_digest": "a6b97d42b274abb492b94cb3afc0ce7f3d8c9772b1ac0ab938ff3b300d2302a9",
+  "installed_at": "2026-12-07T19:42:05+0800",
   "dest": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\b5-selfhost\\installed-vn1",
   "previous_lkg": null,
   "readback": [

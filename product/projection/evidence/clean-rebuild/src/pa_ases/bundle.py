@@ -145,6 +145,9 @@ def import_bundle(bundle_dir: Path, root: Path, *, approval: dict | None = None,
         decision = approval.get("decision")
         if decision not in ("APPROVED_TARGET", "APPROVED"):
             raise PaAsesError("AUTHORITY_REQUIRED", "缺少有效核准")
+        subject = approval.get("subject_sha256") or (approval.get("subject") or {}).get("sha256")
+        if subject and bundle.get("target_ref") and subject != bundle["target_ref"]:
+            raise PaAsesError("BASE_MISMATCH", "核准主體與 bundle target 不符")
 
     digest = bundle["bundle_digest"]
     imports = root / "imports"
@@ -182,6 +185,7 @@ def import_bundle(bundle_dir: Path, root: Path, *, approval: dict | None = None,
         "bundle_digest": digest,
         "revision": bundle["revision"],
         "mission_id": bundle["mission_id"],
+        "scope_state": bundle.get("scope_state", "OPEN"),
         "dag_ref": f"imports/{digest[:16]}/dag.tsv",
         "activated_at": now_iso(),
     })

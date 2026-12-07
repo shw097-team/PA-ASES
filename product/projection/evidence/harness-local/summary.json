@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "kind": "PRODUCT_SUBJECT_SUMMARY",
+  "subject_sha": "local",
+  "exact_set": [
+    "SRC06:T-E2E",
+    "SRC06:T-NEG",
+    "SRC06:T-RAW",
+    "SRC04:P0-01",
+    "SRC04:P0-04",
+    "SRC04:P0-24",
+    "SRC04:P0-31",
+    "SRC04:P0-32",
+    "SRC04:P0-48"
+  ],
+  "cases": [
+    {
+      "case_id": "SRC06:T-E2E",
+      "exit": 0,
+      "raw": "raw/SRC06_T-E2E.json",
+      "raw_sha256": "9c913cf58f746fedcbabe0e705075563a2f3e9004547d9b36f2f9867b629769a"
+    },
+    {
+      "case_id": "SRC06:T-NEG",
+      "exit": 0,
+      "raw": "raw/SRC06_T-NEG.json",
+      "raw_sha256": "630a0fe7e177f2ea50f22d42d2e356e2ca8ef168f0b93c59df7b78f5e6922feb"
+    },
+    {
+      "case_id": "SRC06:T-RAW",
+      "exit": 0,
+      "raw": "raw/SRC06_T-RAW.json",
+      "raw_sha256": "e55b60c4d0821ec862684ecee1b3014764ba31578564225a5e0634ed088bd2fb"
+    },
+    {
+      "case_id": "SRC04:P0-01",
+      "exit": 0,
+      "raw": "raw/SRC04_P0-01.json",
+      "raw_sha256": "263ad2fbce3fb2c27afcb492bed3f0551a12c128c747238fd325c581442397d0"
+    },
+    {
+      "case_id": "SRC04:P0-04",
+      "exit": 0,
+      "raw": "raw/SRC04_P0-04.json",
+      "raw_sha256": "90d9e6ae003484481bfc90b7937399c5436e3d014c826008d08bd36669c28326"
+    },
+    {
+      "case_id": "SRC04:P0-24",
+      "exit": 0,
+      "raw": "raw/SRC04_P0-24.json",
+      "raw_sha256": "77d1cbf408111cf8cb83e4abf0a12f72f41ef1c4fee795a7a308f476aa806133"
+    },
+    {
+      "case_id": "SRC04:P0-31",
+      "exit": 0,
+      "raw": "raw/SRC04_P0-31.json",
+      "raw_sha256": "79844afea9f3ae4ed6efd0cbf5e77f6fe8b4f4013fc5d641ec2f2508c402a908"
+    },
+    {
+      "case_id": "SRC04:P0-32",
+      "exit": 0,
+      "raw": "raw/SRC04_P0-32.json",
+      "raw_sha256": "f28ec1084da16a937053d5c1b0b883fa30bb3b9241a85acf05ef5126503e0fda"
+    },
+    {
+      "case_id": "SRC04:P0-48",
+      "exit": 0,
+      "raw": "raw/SRC04_P0-48.json",
+      "raw_sha256": "aff031d7a95d47881b65ba9ddcc63e28dbf1a1ba7a5517f715e214bfa13e8a80"
+    }
+  ],
+  "verdict": "PASS",
+  "harness_sha256": "50512a1340e1e69a8df5de545b32c9d4a162d1d423162666a5cb5a9c98c905e4",
+  "created_at": "2026-12-07T19:36:45+0800"
+}

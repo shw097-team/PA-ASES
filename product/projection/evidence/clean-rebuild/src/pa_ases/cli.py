@@ -28,6 +28,7 @@ def _load_sources(path):
 
 
 def main(argv=None) -> int:
+    exit_code = 0
     ap = argparse.ArgumentParser(prog="pa-ases", description="PA-ASES GPT 首版私人工具")
     ap.add_argument("--version", action="version", version=f"pa-ases {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -123,6 +124,8 @@ def main(argv=None) -> int:
         elif a.cmd == "execute":
             root = Path(a.root)
             current = read_json(root / "current.json")
+            if current.get("scope_state") == "HOLD":
+                raise PaAsesError("STATE_DENIED", "bundle scope 為 HOLD，不得開始相依施工")
             sources = _load_sources(a.sources)
             dag = read_dag(root / current["dag_ref"])
             tc = TaskContext(root, sources, Path(a.bundle) if a.bundle else None)
@@ -140,7 +143,10 @@ def main(argv=None) -> int:
                              subject_dir=Path(a.subject),
                              runner_ids=list(cases.RUNNERS)))
         elif a.cmd == "assure-run":
-            _print(run_local_thin(Path(a.root), [x for x in a.exact.split(",") if x], a.scope))
+            receipt = run_local_thin(Path(a.root), [x for x in a.exact.split(",") if x], a.scope)
+            _print(receipt)
+            if receipt.get("verdict") != "PASS":
+                exit_code = 1
         elif a.cmd == "assure-consume":
             oracle = read_json(Path(a.oracle))
             from .assure import tree_digest
@@ -181,7 +187,7 @@ def main(argv=None) -> int:
             record = write_probe(product, Path(a.out))
             _print({"host": record["host"], "status": record["status"],
                     "checks": {k: v.get("ok") for k, v in record["checks"].items()}})
-        return 0
+        return exit_code
     except PaAsesError as exc:
         print(json.dumps(exc.as_dict(), ensure_ascii=False), file=sys.stderr)
         return 2

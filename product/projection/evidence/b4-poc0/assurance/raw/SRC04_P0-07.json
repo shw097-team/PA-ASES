@@ -6,12 +6,11 @@
     "ok": true,
     "ids": [
       1
-    ],
-    "correct": true
+    ]
   },
-  "subject_digest": "9650d05bd2858bbbc264af2ccf45f7ab689169eb531a16730dcdf3e5b54b4012",
+  "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
   "subject": "poc0",
   "scope": "B4-poc0-local",
-  "started_at": "2026-12-07T18:49:41+0800",
-  "finished_at": "2026-12-07T18:49:41+0800"
+  "started_at": "2026-12-07T19:41:02+0800",
+  "finished_at": "2026-12-07T19:41:02+0800"
 }

@@ -1,0 +1,11 @@
+task_id	depends_on	write_scope	expected
+S01		e	ledger
+S02	S01	e	bundle
+S03	S02	e	import
+S04	S03	e	hosts
+S05	S04	e	plan
+S06	S05	e	poc0
+S08	S06	e	repair
+S09	S08	e	verify
+S10	S09	e	deliver
+S11	S10	e	resume

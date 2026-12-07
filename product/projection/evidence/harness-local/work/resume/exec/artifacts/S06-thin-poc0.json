@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-12-07T19:36:35+0800",
+  "cases": [
+    {
+      "case": "SRC04:P0-01",
+      "ok": true
+    },
+    {
+      "case": "SRC04:P0-04",
+      "ok": true
+    },
+    {
+      "case": "SRC04:P0-24",
+      "ok": true
+    },
+    {
+      "case": "SRC04:P0-31",
+      "ok": true
+    },
+    {
+      "case": "SRC04:P0-32",
+      "ok": true
+    }
+  ]
+}

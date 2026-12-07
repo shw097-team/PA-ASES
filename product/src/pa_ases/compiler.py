@@ -126,6 +126,15 @@ def compile_bundle(sources_path: Path, out_dir: Path) -> dict:
     dag_rows = sources.get("dag") or []
     if not dag_rows:
         raise PaAsesError("MISSING_MEMBER", "缺少 DAG 切片")
+    if not sources.get("requirements"):
+        raise PaAsesError("MISSING_MEMBER", "缺少需求索引，不得產生四 PACK")
+    for turn in sources.get("turns") or []:
+        if not turn.get("id") or not turn.get("text"):
+            raise PaAsesError("INVALID_REFERENCE", "每個來源回合需有 id 與原文")
+    for att in sources.get("attachments") or []:
+        digest = att.get("sha256") or ""
+        if digest and (len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest)):
+            raise PaAsesError("DIGEST_MISMATCH", f"附件 digest 格式不符：{att.get('name')}")
     packs = {
         "pack01": _pack01(mission, discovery, sources),
         "pack02": _pack02(mission, sources),

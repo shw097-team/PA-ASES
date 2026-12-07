@@ -1,0 +1,99 @@
+# 驗收報告（B3 薄鏈 · 本機）
+
+## 1. 聲明等級
+
+| 等級 | 狀態 | 依據 |
+|---|---|---|
+| DESIGNED | 成立 | AMBP `2026.12.05-local.4` spec `7e6478…bf15c` |
+| IMPLEMENTED | 成立 | product repo commit（見 `evidence/B3-EVIDENCE.json` `product_head`） |
+| EXECUTED | 成立 | 本機 real run，raw 在 `evidence/b3-thin-run/assurance/raw/` |
+| VERIFIED | 部分 | 本機獨立重判 ACCEPTED；**非**受保護正式 verdict |
+| QUALIFIED | **HOLD** | trust-root qualification 尚無產品 subject 接縫（見 `CR-product-qualification-seam.md`） |
+| DELIVERED | 部分 | 本機私人安裝＋讀回；Chat/Work 私裝待 Owner |
+
+## 2. 本次 exact set（9 案，未增減）
+
+`SRC06:T-E2E`, `SRC06:T-NEG`, `SRC06:T-RAW`, `SRC04:P0-01`, `SRC04:P0-04`,
+`SRC04:P0-24`, `SRC04:P0-31`, `SRC04:P0-32`, `SRC04:P0-48`
+
+| 案例 | 觀測 | 結果 |
+|---|---|---|
+| SRC06:T-E2E | bundle digest 一致、DAG 全 APPLIED、stage 安裝讀回全 true | PASS |
+| SRC06:T-NEG | 植入缺陷讀回被截斷 → RED；同 Oracle 修補 → GREEN | PASS |
+| SRC06:T-RAW | raw `exit=2` 但 summary 偽造 PASS → 消費者 REJECTED | PASS |
+| SRC04:P0-01 | 內容、檔名、ID 皆讀回 | PASS |
+| SRC04:P0-04 | 重讀 bytes SHA256 與原始相同 | PASS |
+| SRC04:P0-24 | 關庫重開後文件存在 | PASS |
+| SRC04:P0-31 | 真 HTTP UI：首頁／上傳／明細可操作 | PASS（真本機 socket） |
+| SRC04:P0-32 | 無效 UTF-8 顯示繁中錯誤、有效檔顯示成功 | PASS |
+| SRC04:P0-48 | stop_after=1 後續行，A 只執行 1 次、B 接續 | PASS |
+
+## 3. 受保護驗收缺口（阻斷正式資格）
+
+`trust-root` 的 `qualification.yml` 目前只在受保護 ref 內執行 trusted
+synthetic/structural runner；candidate 僅被視為資料。它**不會執行產品程式碼**，
+因此不能產生本產品的行為 verdict。若逕用它宣告 B3 PASS，即屬控制包禁止的
+「借 synthetic PASS」。因此在建立產品 subject 接縫（需 Owner 核准的 CR）之前，
+本產品維持 `PRODUCT_HOLD`。
+
+## 4. 重跑指令
+
+```powershell
+$env:PYTHONPATH="<product>\src"
+python -m pytest tests -q
+python -m pa_ases chain --root <evidence>\b3-thin-run --sources <product>\sources.json
+python -m pa_ases assure-consume --receipt <evidence>\b3-thin-run\assurance\latest.json `
+  --exact "SRC06:T-E2E,SRC06:T-NEG,SRC06:T-RAW,SRC04:P0-01,SRC04:P0-04,SRC04:P0-24,SRC04:P0-31,SRC04:P0-32,SRC04:P0-48" `
+  --subject <evidence>\b3-thin-run\bundle --oracle <evidence>\b3-thin-run\assurance\oracle.json
+```
+
+## 5. B4：PoC0 全 50 案（本機）
+
+- exact set：`SRC04:P0-01` … `SRC04:P0-50`（恰 50，不增不減）。
+- Oracle：取自主用基線 `b2/oracle/expected.json` 的 P0 子集，未由本產品自寫。
+- 結果：**PASS 50/50**，`failures: []`；逐案 raw 在 `evidence/b4-poc0/assurance/raw/`。
+- 受保護判定仍為 `TEST_ENV_ONLY`（原因同 §3）。
+
+## 6. AC08：兩個 disjoint worktree 重疊執行＋合併回歸（本機）
+
+| 項 | 值 |
+|---|---|
+| 分支 A | commit `5c84d67`，start 18:02:12.345 → end 18:02:13.180，exit 0 |
+| 分支 B | commit `f2a1b2a`，start 18:02:12.343 → end 18:02:13.176，exit 0 |
+| 重疊 | true（時間窗實際交疊） |
+| 合併 | A exit 0、B exit 0，merge commit `6691ec5` |
+| 合併後 | 全測試 exit 0、薄鏈 exit 0 |
+
+限制：重疊與合併為真，但兩個執行者是本機獨立程序，**不是** native subagent 身分；
+AC08 的 native 併行資格仍待以 subagent 重跑。
+
+## 7. 乾淨重建（B6 的必要條件之一）
+
+把來源複製到空目錄（排除 `.git`、快取、`dist`、`private-data`）後，以 pin 的
+`src` 重跑：全測試 exit 0、薄鏈 exit 0。這證明不依賴原工作目錄快取；
+完整 BX01–10 仍待 B5 合格 vN。
+
+## 8. B5 自舉（本機）
+
+以 vN bundle `e1214471…` 為輸入，走產品自身入口：
+
+| 步驟 | 結果 |
+|---|---|
+| revise | 產生 vN+1 `14082d7b…`（base digest 記錄、受影響案例列出） |
+| import | vN+1 匯入隔離 root，`current.json` 讀回一致 |
+| execute | DAG 全部 APPLIED |
+| assure | 薄九案 PASS |
+| deliver | vN+1 發行包安裝、逐檔讀回 true |
+| vN 保全 | vN 檔案 digest 與 bundle digest 完全不變 |
+
+## 9. BX01–10 與 D01–D18 對照（本機）
+
+- BX：**9 項 PROVEN_LOCAL**、1 項 PARTIAL（BX07：Chat/Work 私裝待 Owner）。
+- D：**12 項 PROVEN**、4 項 PARTIAL（D01/D02/D05/D15：跨宿主私裝與正式資格）。
+- 明細：`evidence/BX-D-CROSSWALK.json`（每項附證據位置）。
+
+## 10. S04 宿主能力探針（真跑）
+
+`codex-local`：python/git/repo/worktrees/sqlite/檔案寫入/loopback HTTP/私人安裝
+全部 true → `VERIFIED_LOCAL`。Chat/Work 仍為 `LIMITED`，未取得私裝證據。
+檔案：`evidence/HOST-PROBE-CODEX.json`。

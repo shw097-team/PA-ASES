@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PAASES_ASSURANCE_RECORD",
-  "run_id": "1796640567-a13918dc-72bfba",
+  "run_id": "1796643645-a13918dc-201d93",
   "run_attempt": 1,
   "scope": "T-RAW",
   "subject": "poc0",
@@ -22,9 +22,9 @@
       "subject_digest": "a13918dcf47808dcaf37de96206b71692ae22666cec0f312f480ff7c667736fe",
       "subject": "poc0",
       "scope": "T-RAW",
-      "started_at": "2026-12-07T18:49:27+0800",
-      "finished_at": "2026-12-07T18:49:27+0800",
-      "raw_sha256": "c75f8121f614e389e0371cf3de3300de86d7120dde635f230bdcb22b8e056a4c",
+      "started_at": "2026-12-07T19:40:45+0800",
+      "finished_at": "2026-12-07T19:40:45+0800",
+      "raw_sha256": "4c3cbc527220d00e5d3af6d9fec63e6b1864f6953618121143855d6ccd655d38",
       "raw_ref": "raw/X_0.json"
     },
     {
@@ -38,9 +38,9 @@
       "subject_digest": "a13918dcf47808dcaf37de96206b71692ae22666cec0f312f480ff7c667736fe",
       "subject": "poc0",
       "scope": "T-RAW",
-      "started_at": "2026-12-07T18:49:27+0800",
-      "finished_at": "2026-12-07T18:49:27+0800",
-      "raw_sha256": "b3e1f78c7f0d382cd2ed392459d1abc486e939385add514557de6b1a99074e71",
+      "started_at": "2026-12-07T19:40:45+0800",
+      "finished_at": "2026-12-07T19:40:45+0800",
+      "raw_sha256": "6fa41fbd0c961e9435b494c21c1e148bebf1298eba68ce0d80f1eb15e852de60",
       "raw_ref": "raw/X_1.json"
     },
     {
@@ -53,9 +53,9 @@
       "subject_digest": "a13918dcf47808dcaf37de96206b71692ae22666cec0f312f480ff7c667736fe",
       "subject": "poc0",
       "scope": "T-RAW",
-      "started_at": "2026-12-07T18:49:27+0800",
-      "finished_at": "2026-12-07T18:49:27+0800",
-      "raw_sha256": "d9684d9a349cf7de9b59cb761f35b1a81f516d72cccd4030fb815c7b8a5a5d2a",
+      "started_at": "2026-12-07T19:40:45+0800",
+      "finished_at": "2026-12-07T19:40:45+0800",
+      "raw_sha256": "41bca801fd5a0df9b589e927d37b750aacf88337f307f58b96eec529849f40be",
       "raw_ref": "raw/X_2.json"
     }
   ],
@@ -63,7 +63,7 @@
     "X:1"
   ],
   "verdict": "FAIL",
-  "created_at": "2026-12-07T18:49:27+0800",
+  "created_at": "2026-12-07T19:40:45+0800",
   "product_claim": null,
-  "receipt_digest": "f96fa2e3c5b75b9b6da329e6303e39d94d8c090596b84cf6082de4176f0aeda4"
+  "receipt_digest": "234db4b8b2288896b047b485d0339f94b996c3053e1a6aa5f075425482479fb0"
 }

@@ -1,0 +1,18 @@
+{
+  "case_id": "SRC04:P0-50",
+  "exit": 0,
+  "expected": "實體 artifact、guide、version、備份還原證據",
+  "observed": {
+    "ok": true,
+    "version": "0.1.0",
+    "readback": true,
+    "chinese_entry": true,
+    "digest": "4d26f0fd1faf5c4b6ae2cdb08791570443daaeeaf07096e036664c66f1d9a4bb",
+    "lkg_restored": true
+  },
+  "subject_digest": "9650d05bd2858bbbc264af2ccf45f7ab689169eb531a16730dcdf3e5b54b4012",
+  "subject": "poc0",
+  "scope": "B4-poc0-local",
+  "started_at": "2026-12-07T18:49:48+0800",
+  "finished_at": "2026-12-07T18:49:49+0800"
+}

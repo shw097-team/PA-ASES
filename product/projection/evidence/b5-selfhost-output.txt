@@ -1,1 +1,1 @@
-{"verdict": "PASS_LOCAL", "vn": "07089d98e6f9", "vn1": "4be8ebfda806", "assurance": "PASS", "preserved": true}
+{"verdict": "PASS_LOCAL", "vn": "c67cfa75b61a", "vn1": "9b30cbb8f3af", "assurance": "PASS", "preserved": true}

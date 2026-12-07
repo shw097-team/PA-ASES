@@ -1,0 +1,11 @@
+{
+  "task": "S02",
+  "status": "APPLIED",
+  "attempt": 1,
+  "input_digest": "6af2a97daec68db8250514fe0b6e75b95e395225a96fea4e5972569846fbca81",
+  "detail": {
+    "bundle_digest": "6af2a97daec68db8250514fe0b6e75b95e395225a96fea4e5972569846fbca81",
+    "packs": 6
+  },
+  "at": "2026-12-07T19:36:35+0800"
+}

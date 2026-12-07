@@ -1,0 +1,43 @@
+{
+  "status": "COMPLETE",
+  "at": "2026-12-07T18:12:11+0800",
+  "steps": [
+    {
+      "step": "compiler",
+      "bundle": "fb32a23f3344e74cd721299ef51ec8f93d8806b0148be7d46eca9814e351a419"
+    },
+    {
+      "step": "import",
+      "bundle_digest": "fb32a23f3344e74cd721299ef51ec8f93d8806b0148be7d46eca9814e351a419",
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\ac08-native-chain\\exec\\imports\\fb32a23f3344e74c",
+      "files": 6,
+      "dag_ref": "imports/fb32a23f3344e74c/dag.tsv"
+    },
+    {
+      "step": "execute",
+      "status": "COMPLETE"
+    },
+    {
+      "step": "deliver-stage",
+      "version": "0.1.0",
+      "readback": true
+    },
+    {
+      "step": "assure",
+      "verdict": "PASS",
+      "failures": []
+    },
+    {
+      "step": "deliver-promote",
+      "dest": "private",
+      "version": "0.1.0"
+    }
+  ],
+  "summary": {
+    "bundle_digest": "fb32a23f3344e74cd721299ef51ec8f93d8806b0148be7d46eca9814e351a419",
+    "assurance_verdict": "PASS",
+    "installed_version": "0.1.0",
+    "dist_digest": "1c9a6602fb2ec317d1d618378acc955db3fb651c565dc7ee2a007a2baacd05a6",
+    "subject_tree_digest": "e71a33c73d5c67ab703bc1bf6110c92f4b5da39e07227fd4cee7e8198962effd"
+  }
+}

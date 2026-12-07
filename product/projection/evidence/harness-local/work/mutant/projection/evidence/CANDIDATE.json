@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "PAASES_CANDIDATE",
+  "created_at": "2026-12-07T18:51:05.6057261+08:00",
+  "git_head": "be80e835d99ff77580b2f8b980666f294925d57c",
+  "git_tag": "candidate-20261207-185105",
+  "spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+  "results": {
+    "b3_thin": {
+      "bundle": "07089d98e6f995ecc72673470f11be1b4116a2af9d3d8127dc7782557cff443c",
+      "receipt": "abcd90d14ca42b63acaa6ad16394cc221938b8f454c2e69d6302db5c91ded5d9",
+      "verdict": "PASS",
+      "subject": "e98583bfa4645463fd46dc3814dccc2d1e0689ecc481f7800de905f414df90b3"
+    },
+    "poc0_50": {
+      "receipt": "746f7ea9abb02ef7b3eb8fa373a6fcc8898a24d766bf8244119ba3a7449f2b74",
+      "verdict": "PASS",
+      "subject": "9650d05bd2858bbbc264af2ccf45f7ab689169eb531a16730dcdf3e5b54b4012"
+    },
+    "t_cases": {
+      "total": 31,
+      "failed": [
+        "SRC04:T29"
+      ],
+      "pass": 30
+    },
+    "selfhost": {
+      "vn1": "4be8ebfda8069886d99a30171ce9651cccdc96fd19b40bb8f2063ec367658076",
+      "vn": "07089d98e6f995ecc72673470f11be1b4116a2af9d3d8127dc7782557cff443c",
+      "verdict": "PASS_LOCAL",
+      "preserved": true
+    },
+    "ac08_native": {
+      "merge": "911649a744d35aa11ef81b30629d9727b3a29b01",
+      "verdict": "PASS_NATIVE",
+      "overlap": true
+    },
+    "host_probe": "VERIFIED_LOCAL",
+    "jq": {
+      "coverage": 0.4742,
+      "verdict": "HOLD",
+      "blocking": [
+        "OVE",
+        "RCV",
+        "GACA",
+        "EIFS"
+      ]
+    },
+    "gaps": {
+      "covered": 138,
+      "uncovered": 153,
+      "by_class": [
+        {
+          "name": "ENGINEERING_T_NOT_IMPLEMENTED",
+          "count": 1
+        },
+        {
+          "name": "EVIDENCE_PIPELINE_GATE",
+          "count": 19
+        },
+        {
+          "name": "PROTECTED_OR_INCIDENT_GATE",
+          "count": 133
+        }
+      ]
+    }
+  },
+  "qualification": "TEST_ENV_ONLY",
+  "protected_verdict": null,
+  "note": "Local acceptance candidate. Not a product qualification; trust-root product subject seam absent."
+}

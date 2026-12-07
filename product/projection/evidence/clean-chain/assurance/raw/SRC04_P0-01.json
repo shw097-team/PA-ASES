@@ -8,9 +8,9 @@
     "file_name": "note.txt",
     "content_sha256": "241439da9ae639ddebd1ec2050169fff1f7bad5ad91046bc24e68b88e54e3005"
   },
-  "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+  "subject_digest": "94d0995d44add5a37ef0c5f522b17a73e8c2f062e1651c84e6ab5d978b7be8db",
   "subject": "poc0",
   "scope": "B3-thin-local",
-  "started_at": "2026-12-07T18:50:02+0800",
-  "finished_at": "2026-12-07T18:50:02+0800"
+  "started_at": "2026-12-07T19:41:25+0800",
+  "finished_at": "2026-12-07T19:41:25+0800"
 }

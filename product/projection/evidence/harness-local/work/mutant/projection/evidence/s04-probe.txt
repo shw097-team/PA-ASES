@@ -1,0 +1,16 @@
+{
+  "host": "codex-local",
+  "status": "VERIFIED_LOCAL",
+  "checks": {
+    "python": true,
+    "platform": null,
+    "git": true,
+    "git_repo": true,
+    "worktrees": true,
+    "sqlite": true,
+    "filesystem_write": true,
+    "loopback_http": true,
+    "private_install": true,
+    "version": null
+  }
+}

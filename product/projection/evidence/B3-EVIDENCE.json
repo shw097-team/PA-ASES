@@ -1,7 +1,7 @@
 {
   "kind": "B3_LOCAL_EVIDENCE",
-  "generated_at": "2026-12-07T18:49:30.0387312+08:00",
-  "product_head": "be80e835d99ff77580b2f8b980666f294925d57c",
+  "generated_at": "2026-12-07T19:40:47.7671585+08:00",
+  "product_head": "b95a883e74657ab893bb04d92561dece573c78ed",
   "spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
   "pytest": {
     "log": "pytest-local.txt",
@@ -11,14 +11,14 @@
     "steps": [
       {
         "step": "compiler",
-        "bundle": "07089d98e6f995ecc72673470f11be1b4116a2af9d3d8127dc7782557cff443c"
+        "bundle": "c67cfa75b61a4681205f811ab6e743757d2bf3b2b63b39ed4ffb5fcf22fff384"
       },
       {
         "step": "import",
-        "bundle_digest": "07089d98e6f995ecc72673470f11be1b4116a2af9d3d8127dc7782557cff443c",
-        "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\b3-thin-run\\exec\\imports\\07089d98e6f995ec",
+        "bundle_digest": "c67cfa75b61a4681205f811ab6e743757d2bf3b2b63b39ed4ffb5fcf22fff384",
+        "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\b3-thin-run\\exec\\imports\\c67cfa75b61a4681",
         "files": 6,
-        "dag_ref": "imports/07089d98e6f995ec/dag.tsv"
+        "dag_ref": "imports/c67cfa75b61a4681/dag.tsv"
       },
       {
         "step": "execute",
@@ -40,19 +40,22 @@
         "version": "0.1.0"
       }
     ],
-    "root": "b3-thin-run",
     "status": "COMPLETE",
+    "root": "b3-thin-run",
     "summary": {
-      "bundle_digest": "07089d98e6f995ecc72673470f11be1b4116a2af9d3d8127dc7782557cff443c",
+      "bundle_digest": "c67cfa75b61a4681205f811ab6e743757d2bf3b2b63b39ed4ffb5fcf22fff384",
       "assurance_verdict": "PASS",
       "installed_version": "0.1.0",
-      "dist_digest": "a38de46b04afb5f2228cb08f874c69890c44f21c718b93fb6a7b677b7990501d",
-      "subject_tree_digest": "e98583bfa4645463fd46dc3814dccc2d1e0689ecc481f7800de905f414df90b3"
+      "dist_digest": "c87e7a165490ac94a0aba9d9921269787e9f78263a3d9072abea90f41ca8d0a3",
+      "subject_tree_digest": "e26c6c4b37092b328f8d4c9af12b655c070ff3a4182f5493e3e4141fdfaa9071"
     },
     "exit": 0
   },
   "assurance": {
+    "subject_tree_digest": "e26c6c4b37092b328f8d4c9af12b655c070ff3a4182f5493e3e4141fdfaa9071",
     "verdict": "PASS",
+    "failures": [],
+    "receipt_digest": "b927552dace4cbd35c2d200de4ac201a4bf2ffa9b9973ba679616438ffc22208",
     "exact_set": [
       "SRC06:T-E2E",
       "SRC06:T-NEG",
@@ -63,16 +66,13 @@
       "SRC04:P0-31",
       "SRC04:P0-32",
       "SRC04:P0-48"
-    ],
-    "subject_tree_digest": "e98583bfa4645463fd46dc3814dccc2d1e0689ecc481f7800de905f414df90b3",
-    "failures": [],
-    "receipt_digest": "abcd90d14ca42b63acaa6ad16394cc221938b8f454c2e69d6302db5c91ded5d9"
+    ]
   },
   "consume": {
     "result": {
       "verdict": "ACCEPTED",
       "problems": [],
-      "checked_at": "2026-12-07T18:49:29+08:00"
+      "checked_at": "2026-12-07T19:40:47+08:00"
     },
     "exit": 0
   },

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "bundle_digest": "7d19bf795f4c25119f9e857529ad32dd375f6d509d1c598a46871302f8bb71f6",
+  "mission_id": "PA-ASES-NATIVE-CONSTRUCTION",
+  "revision": "2026.12.07-r1",
+  "imported_at": "2026-12-07T19:36:33+0800",
+  "readback": {
+    "packs/01-intent-outcomes.md": "29e478bc1760cde2157bebbfcacdb9c4830ecf4956d3c7ea07b151b5a3a51bfe",
+    "packs/02-domain-requirements.md": "472249d6239b529b8975237826749ed957e44e23ca202f588ad8b49dd018962e",
+    "packs/03-architecture-contracts.md": "98b2ec8ddd79dc5f60e3f76bd1b1cdd02ee385a76a46fb8abfafbcfae9f28464",
+    "packs/04-implementation-verification.md": "eec1425c5b3f9d821744085666b30b2460c655126cc747898d1cc1dbda875026",
+    "dag.tsv": "117fb0ec59802b8f19e9bf3fa3690c2b9cf183fe1d8e77863c4954318ab481c1",
+    "discovery.json": "01775e3c4dc69826c5ad17cd90109e29b6e972d72715a4c75b289410cbe0edf4"
+  }
+}

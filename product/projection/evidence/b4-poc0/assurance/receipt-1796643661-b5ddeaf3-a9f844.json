@@ -1,0 +1,970 @@
+{
+  "schema_version": 1,
+  "kind": "PAASES_ASSURANCE_RECORD",
+  "run_id": "1796643661-b5ddeaf3-a9f844",
+  "run_attempt": 1,
+  "scope": "B4-poc0-local",
+  "subject": "poc0",
+  "subject_tree_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+  "exact_set": [
+    "SRC04:P0-01",
+    "SRC04:P0-02",
+    "SRC04:P0-03",
+    "SRC04:P0-04",
+    "SRC04:P0-05",
+    "SRC04:P0-06",
+    "SRC04:P0-07",
+    "SRC04:P0-08",
+    "SRC04:P0-09",
+    "SRC04:P0-10",
+    "SRC04:P0-11",
+    "SRC04:P0-12",
+    "SRC04:P0-13",
+    "SRC04:P0-14",
+    "SRC04:P0-15",
+    "SRC04:P0-16",
+    "SRC04:P0-17",
+    "SRC04:P0-18",
+    "SRC04:P0-19",
+    "SRC04:P0-20",
+    "SRC04:P0-21",
+    "SRC04:P0-22",
+    "SRC04:P0-23",
+    "SRC04:P0-24",
+    "SRC04:P0-25",
+    "SRC04:P0-26",
+    "SRC04:P0-27",
+    "SRC04:P0-28",
+    "SRC04:P0-29",
+    "SRC04:P0-30",
+    "SRC04:P0-31",
+    "SRC04:P0-32",
+    "SRC04:P0-33",
+    "SRC04:P0-34",
+    "SRC04:P0-35",
+    "SRC04:P0-36",
+    "SRC04:P0-37",
+    "SRC04:P0-38",
+    "SRC04:P0-39",
+    "SRC04:P0-40",
+    "SRC04:P0-41",
+    "SRC04:P0-42",
+    "SRC04:P0-43",
+    "SRC04:P0-44",
+    "SRC04:P0-45",
+    "SRC04:P0-46",
+    "SRC04:P0-47",
+    "SRC04:P0-48",
+    "SRC04:P0-49",
+    "SRC04:P0-50"
+  ],
+  "cases": [
+    {
+      "case_id": "SRC04:P0-01",
+      "exit": 0,
+      "expected": "保存內容、檔名及可追溯 ID",
+      "observed": {
+        "ok": true,
+        "doc_id": 1,
+        "file_name": "note.txt",
+        "sha": "241439da9ae639ddebd1ec2050169fff1f7bad5ad91046bc24e68b88e54e3005"
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:01+0800",
+      "finished_at": "2026-12-07T19:41:01+0800",
+      "raw_sha256": "8b4c7aeadfdabd74449312b7b4f985ce0b4cffb2e7d8cc111b33fe7dc146c07a",
+      "raw_ref": "raw/SRC04_P0-01.json"
+    },
+    {
+      "case_id": "SRC04:P0-02",
+      "exit": 0,
+      "expected": "兩筆各可查詢",
+      "observed": {
+        "ok": true,
+        "ids": [
+          1,
+          2
+        ]
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:01+0800",
+      "finished_at": "2026-12-07T19:41:02+0800",
+      "raw_sha256": "2f7106f6c9658f297e8adca2cc10ae4a9b61aa838f6708244fe8cda06106f237",
+      "raw_ref": "raw/SRC04_P0-02.json"
+    },
+    {
+      "case_id": "SRC04:P0-03",
+      "exit": 0,
+      "expected": "顯示全部有效文件",
+      "observed": {
+        "ok": true,
+        "count": 2,
+        "titles": [
+          "臺北",
+          "行程"
+        ]
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:02+0800",
+      "finished_at": "2026-12-07T19:41:02+0800",
+      "raw_sha256": "1b6fd4dc930cdb1d57bf1deb0ac84407b291502570ff48e16194cbb61cb33581",
+      "raw_ref": "raw/SRC04_P0-03.json"
+    },
+    {
+      "case_id": "SRC04:P0-04",
+      "exit": 0,
+      "expected": "與原文件 bytes/核准正規化一致",
+      "observed": {
+        "ok": true,
+        "expected_bytes": "e887bae58c97",
+        "observed_sha256": "241439da9ae639ddebd1ec2050169fff1f7bad5ad91046bc24e68b88e54e3005"
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:02+0800",
+      "finished_at": "2026-12-07T19:41:02+0800",
+      "raw_sha256": "19d5f0c25e828bd8e9d60b605be02cf0e8b4bdaecd55bb0d0c8f71afc859cc69",
+      "raw_ref": "raw/SRC04_P0-04.json"
+    },
+    {
+      "case_id": "SRC04:P0-05",
+      "exit": 0,
+      "expected": "只變更該筆標題",
+      "observed": {
+        "ok": true,
+        "revision": 2
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:02+0800",
+      "finished_at": "2026-12-07T19:41:02+0800",
+      "raw_sha256": "2b9e3970bd04561d0ae9b42e0582ffa918da00fa01ca330add5e33ad6914cb0a",
+      "raw_ref": "raw/SRC04_P0-05.json"
+    },
+    {
+      "case_id": "SRC04:P0-06",
+      "exit": 0,
+      "expected": "新分類可選取",
+      "observed": {
+        "ok": true,
+        "category": {
+          "id": 1,
+          "label": "工作",
+          "created": true
+        }
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:02+0800",
+      "finished_at": "2026-12-07T19:41:02+0800",
+      "raw_sha256": "05056083765b4379145832f49ebbdace9c18b8fd1ebc6ee220e73b1a3a570603",
+      "raw_ref": "raw/SRC04_P0-06.json"
+    },
+    {
+      "case_id": "SRC04:P0-07",
+      "exit": 0,
+      "expected": "分類關聯正確",
+      "observed": {
+        "ok": true,
+        "ids": [
+          1
+        ]
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:02+0800",
+      "finished_at": "2026-12-07T19:41:02+0800",
+      "raw_sha256": "8ea00ba36e671778355f97cab5fffdd0ee258310b66330b150aaaa328599a5c0",
+      "raw_ref": "raw/SRC04_P0-07.json"
+    },
+    {
+      "case_id": "SRC04:P0-08",
+      "exit": 0,
+      "expected": "新標籤可用",
+      "observed": {
+        "ok": true,
+        "tag": {
+          "id": 1,
+          "label": "重要",
+          "created": true
+        }
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:02+0800",
+      "finished_at": "2026-12-07T19:41:02+0800",
+      "raw_sha256": "96986c1cf21e0febeac19faa858b28acb4f2c4771d3c082fcba12378b0d23dfe",
+      "raw_ref": "raw/SRC04_P0-08.json"
+    },
+    {
+      "case_id": "SRC04:P0-09",
+      "exit": 0,
+      "expected": "只附加指定文件",
+      "observed": {
+        "ok": true
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:02+0800",
+      "finished_at": "2026-12-07T19:41:03+0800",
+      "raw_sha256": "ed5eaa0b66a19b04b962b1629013493fb99709b48939da471c5a50d8735bf774",
+      "raw_ref": "raw/SRC04_P0-09.json"
+    },
+    {
+      "case_id": "SRC04:P0-10",
+      "exit": 0,
+      "expected": "其他關聯不受影響",
+      "observed": {
+        "ok": true,
+        "tags": [
+          2
+        ]
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:03+0800",
+      "finished_at": "2026-12-07T19:41:03+0800",
+      "raw_sha256": "5e0858520d259260d27215e4350bbdcd7bc2ce3feb05a1cd4b22425a3577cc89",
+      "raw_ref": "raw/SRC04_P0-10.json"
+    },
+    {
+      "case_id": "SRC04:P0-11",
+      "exit": 0,
+      "expected": "返回固定 fixture 中所有符合項",
+      "observed": {
+        "ok": true,
+        "hits": [
+          1
+        ]
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:03+0800",
+      "finished_at": "2026-12-07T19:41:03+0800",
+      "raw_sha256": "dc60ad7743d9e89f8d7accd0377aa9c53acd4f529b0e4b0a01a8da8fc8fde338",
+      "raw_ref": "raw/SRC04_P0-11.json"
+    },
+    {
+      "case_id": "SRC04:P0-12",
+      "exit": 0,
+      "expected": "返回指定分類，不含其他",
+      "observed": {
+        "ok": true,
+        "ids": [
+          1
+        ]
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:03+0800",
+      "finished_at": "2026-12-07T19:41:03+0800",
+      "raw_sha256": "1aeb9950b48ac38c15d5fb26382a3aad485c9626c6bf406032874bd3cc1fc8ec",
+      "raw_ref": "raw/SRC04_P0-12.json"
+    },
+    {
+      "case_id": "SRC04:P0-13",
+      "exit": 0,
+      "expected": "集合符合 fixture",
+      "observed": {
+        "ok": true,
+        "ids": [
+          1
+        ]
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:03+0800",
+      "finished_at": "2026-12-07T19:41:03+0800",
+      "raw_sha256": "bbc98e1c53ed32e0ca19212d7001646f754ac4708ccc1baf12513ef3d025e390",
+      "raw_ref": "raw/SRC04_P0-13.json"
+    },
+    {
+      "case_id": "SRC04:P0-14",
+      "exit": 0,
+      "expected": "欄位/內容符合核准契約",
+      "observed": {
+        "ok": true,
+        "fields": [
+          "category",
+          "content",
+          "content_sha256",
+          "doc_id",
+          "file_name",
+          "revision",
+          "schema_version",
+          "source_ref",
+          "tags",
+          "title"
+        ]
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:03+0800",
+      "finished_at": "2026-12-07T19:41:03+0800",
+      "raw_sha256": "db3aef186f6f194cb2b5d9bcee5a06519ce3b3473143b60480d6c25959363467",
+      "raw_ref": "raw/SRC04_P0-14.json"
+    },
+    {
+      "case_id": "SRC04:P0-15",
+      "exit": 0,
+      "expected": "按核准 soft-delete 語義，正常列表不出現",
+      "observed": {
+        "ok": true,
+        "listed": [],
+        "error": "NOT_FOUND"
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:03+0800",
+      "finished_at": "2026-12-07T19:41:03+0800",
+      "raw_sha256": "ca3fb298242850a1f6a88f87bd116110473f969d9dbfffec99f842542d1e4a36",
+      "raw_ref": "raw/SRC04_P0-15.json"
+    },
+    {
+      "case_id": "SRC04:P0-16",
+      "exit": 0,
+      "expected": "按核准 content identity 不重複",
+      "observed": {
+        "ok": true,
+        "doc_id": 1,
+        "revision": 1,
+        "active": 1
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:03+0800",
+      "finished_at": "2026-12-07T19:41:04+0800",
+      "raw_sha256": "f65effcabe81fde6d16c033ae56fc92dd4a9ef34d5e292ef33b1f27e7123d68a",
+      "raw_ref": "raw/SRC04_P0-16.json"
+    },
+    {
+      "case_id": "SRC04:P0-17",
+      "exit": 0,
+      "expected": "不錯誤合併不同 ID",
+      "observed": {
+        "ok": true,
+        "ids": [
+          1,
+          2
+        ]
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:04+0800",
+      "finished_at": "2026-12-07T19:41:04+0800",
+      "raw_sha256": "71c49a7026688f12bfca0e79059f619666fbbaed43cacf75795ed0445575a0d3",
+      "raw_ref": "raw/SRC04_P0-17.json"
+    },
+    {
+      "case_id": "SRC04:P0-18",
+      "exit": 0,
+      "expected": "拒絕無效關聯",
+      "observed": {
+        "ok": true,
+        "error": "INVALID_REFERENCE",
+        "rows": 0
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:04+0800",
+      "finished_at": "2026-12-07T19:41:04+0800",
+      "raw_sha256": "c9b2d17faace643aebb3426558da45d172bb57fb7a7d8631235b9b1c2b1853fa",
+      "raw_ref": "raw/SRC04_P0-18.json"
+    },
+    {
+      "case_id": "SRC04:P0-19",
+      "exit": 0,
+      "expected": "無幻影資料",
+      "observed": {
+        "ok": true,
+        "error": "NOT_FOUND"
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:04+0800",
+      "finished_at": "2026-12-07T19:41:04+0800",
+      "raw_sha256": "11948ccc3c5210e3d5c725f4a14850dbde3e6b33c388a5acd449b57b6b082dba",
+      "raw_ref": "raw/SRC04_P0-19.json"
+    },
+    {
+      "case_id": "SRC04:P0-20",
+      "exit": 0,
+      "expected": "空集合不造結果",
+      "observed": {
+        "ok": true,
+        "hits": 0
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:04+0800",
+      "finished_at": "2026-12-07T19:41:04+0800",
+      "raw_sha256": "4a6fa93e86ae75d67387c42aba6556b05e2c27c60f37d9ee21788241d27576d0",
+      "raw_ref": "raw/SRC04_P0-20.json"
+    },
+    {
+      "case_id": "SRC04:P0-21",
+      "exit": 0,
+      "expected": "只允許核准轉換",
+      "observed": {
+        "ok": true,
+        "error": "NOT_FOUND"
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:04+0800",
+      "finished_at": "2026-12-07T19:41:04+0800",
+      "raw_sha256": "0a19217098052e29fd1a24328a47709634d0d266aa961e7fc366b37d8a37cf13",
+      "raw_ref": "raw/SRC04_P0-21.json"
+    },
+    {
+      "case_id": "SRC04:P0-22",
+      "exit": 0,
+      "expected": "同關聯不重複",
+      "observed": {
+        "ok": true,
+        "links": 1
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:04+0800",
+      "finished_at": "2026-12-07T19:41:04+0800",
+      "raw_sha256": "26156e1311a955f5301cf847307281af3c437d2b7cd2db1f660a354c4dc68d6e",
+      "raw_ref": "raw/SRC04_P0-22.json"
+    },
+    {
+      "case_id": "SRC04:P0-23",
+      "exit": 0,
+      "expected": "輸出 ID/欄位/內容與核准資料一致",
+      "observed": {
+        "ok": true,
+        "sha": "241439da9ae639ddebd1ec2050169fff1f7bad5ad91046bc24e68b88e54e3005"
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:04+0800",
+      "finished_at": "2026-12-07T19:41:05+0800",
+      "raw_sha256": "558fa65d60009f10d0acfb7ec005e5c493e9cc81a15ed15e6fcb62db12045104",
+      "raw_ref": "raw/SRC04_P0-23.json"
+    },
+    {
+      "case_id": "SRC04:P0-24",
+      "exit": 0,
+      "expected": "文件仍存在",
+      "observed": {
+        "ok": true,
+        "doc_id": 1
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:05+0800",
+      "finished_at": "2026-12-07T19:41:05+0800",
+      "raw_sha256": "aa5a12c76456d24a95756e993553cc49588f5c820de8318b19caac8b2e6ee500",
+      "raw_ref": "raw/SRC04_P0-24.json"
+    },
+    {
+      "case_id": "SRC04:P0-25",
+      "exit": 0,
+      "expected": "關聯保留",
+      "observed": {
+        "ok": true
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:05+0800",
+      "finished_at": "2026-12-07T19:41:05+0800",
+      "raw_sha256": "2c6c886641a4ba26a4c50acb2c49dd56962a061087f3531d22d517c4469ad38f",
+      "raw_ref": "raw/SRC04_P0-25.json"
+    },
+    {
+      "case_id": "SRC04:P0-26",
+      "exit": 0,
+      "expected": "已 commit 保留、未 commit 不冒稱完成",
+      "observed": {
+        "ok": true,
+        "before": {
+          "documents_active": 0,
+          "documents_deleted": 0,
+          "categories": 0,
+          "tags": 0,
+          "links": 0,
+          "store_revision": 0
+        },
+        "after": {
+          "documents_active": 0,
+          "documents_deleted": 0,
+          "categories": 0,
+          "tags": 0,
+          "links": 0,
+          "store_revision": 0
+        }
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:05+0800",
+      "finished_at": "2026-12-07T19:41:05+0800",
+      "raw_sha256": "801e2eeb16cb70c6131c7d53f73d3b6f321251dd22255115558760500c5ef5dd",
+      "raw_ref": "raw/SRC04_P0-26.json"
+    },
+    {
+      "case_id": "SRC04:P0-27",
+      "exit": 0,
+      "expected": "核准範圍資料與 manifest 可讀",
+      "observed": {
+        "ok": true,
+        "fields": [
+          "byte_count",
+          "counts",
+          "created_at",
+          "db_sha256",
+          "schema_version",
+          "store_id",
+          "store_revision"
+        ]
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:05+0800",
+      "finished_at": "2026-12-07T19:41:05+0800",
+      "raw_sha256": "b951f2aab49acc062b9a1985d9be499ba554fddc8c350e07ff31f23560868840",
+      "raw_ref": "raw/SRC04_P0-27.json"
+    },
+    {
+      "case_id": "SRC04:P0-28",
+      "exit": 0,
+      "expected": "內容/關聯/ID 驗證一致",
+      "observed": {
+        "ok": true,
+        "documents": 1
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:05+0800",
+      "finished_at": "2026-12-07T19:41:05+0800",
+      "raw_sha256": "e93a16185a297b404ac865d8975377fbffca6c6939fb37089b034a184b1e4ef0",
+      "raw_ref": "raw/SRC04_P0-28.json"
+    },
+    {
+      "case_id": "SRC04:P0-29",
+      "exit": 0,
+      "expected": "拒絕且不覆寫有效 DB",
+      "observed": {
+        "ok": true,
+        "error": "DIGEST_MISMATCH",
+        "live_ok": true
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:05+0800",
+      "finished_at": "2026-12-07T19:41:05+0800",
+      "raw_sha256": "43ce08e43cd81c249903509663a4871708d2de319a546e4ec67f3e35523c6709",
+      "raw_ref": "raw/SRC04_P0-29.json"
+    },
+    {
+      "case_id": "SRC04:P0-30",
+      "exit": 0,
+      "expected": "還原核准版本、無額外資料遺失",
+      "observed": {
+        "ok": true,
+        "ids": [
+          1
+        ]
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:05+0800",
+      "finished_at": "2026-12-07T19:41:06+0800",
+      "raw_sha256": "aeb57e4c5ae0a0abeadf37b1ae1aa81aedd1f992b9da6271fa293be41515c2cd",
+      "raw_ref": "raw/SRC04_P0-30.json"
+    },
+    {
+      "case_id": "SRC04:P0-31",
+      "exit": 0,
+      "expected": "真 browser 可操作",
+      "observed": {
+        "ok": true,
+        "home_status": 200,
+        "upload_status": 303,
+        "detail_contains_content": true
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:06+0800",
+      "finished_at": "2026-12-07T19:41:06+0800",
+      "raw_sha256": "ce3ed06b48c9bfbf64dd93f181d1657bf78ab16eb234b0d5c728623a0fe0208c",
+      "raw_ref": "raw/SRC04_P0-31.json"
+    },
+    {
+      "case_id": "SRC04:P0-32",
+      "exit": 0,
+      "expected": "使用者看到成功/明確錯誤",
+      "observed": {
+        "ok": true,
+        "bad_location": "/?err=%E5%85%A7%E5%AE%B9%E5%BF%85%E9%A0%88%E6%98%AF%E6%9C%89%E6%95%88%20UTF-8%20%E6%96%87%E5%AD%97",
+        "good_location": "/doc/1?ok=%E5%B7%B2%E5%84%B2%E5%AD%98",
+        "note": "錯誤訊息為繁中且未建立文件"
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:06+0800",
+      "finished_at": "2026-12-07T19:41:07+0800",
+      "raw_sha256": "29d3735dd746ffac4dd0480587f602f2a27d274754bcbc234f9ae9644bde96d5",
+      "raw_ref": "raw/SRC04_P0-32.json"
+    },
+    {
+      "case_id": "SRC04:P0-33",
+      "exit": 0,
+      "expected": "重整畫面後狀態符合資料",
+      "observed": {
+        "ok": true,
+        "first": "臺北",
+        "after_refresh": "更新"
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:07+0800",
+      "finished_at": "2026-12-07T19:41:07+0800",
+      "raw_sha256": "a62162c4e226a8e8659b1c18167e4f511b15e28258609e6ff54052463e62e156",
+      "raw_ref": "raw/SRC04_P0-33.json"
+    },
+    {
+      "case_id": "SRC04:P0-34",
+      "exit": 0,
+      "expected": "結果與固定 fixture 一致",
+      "observed": {
+        "ok": true,
+        "a": "臺北",
+        "b": "行程"
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:07+0800",
+      "finished_at": "2026-12-07T19:41:07+0800",
+      "raw_sha256": "5f1f8cb43287762673604da508569653435a15a3994153e1a421124a569bf729",
+      "raw_ref": "raw/SRC04_P0-34.json"
+    },
+    {
+      "case_id": "SRC04:P0-35",
+      "exit": 0,
+      "expected": "實際檔案可開啟且契約正確",
+      "observed": {
+        "ok": true,
+        "bytes": 6
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:07+0800",
+      "finished_at": "2026-12-07T19:41:07+0800",
+      "raw_sha256": "3e8a6456c63b288f4007f8de8fc760d08c0cc8852df224b378d1577c1d5f51e3",
+      "raw_ref": "raw/SRC04_P0-35.json"
+    },
+    {
+      "case_id": "SRC04:P0-36",
+      "exit": 0,
+      "expected": "白話可理解、不暴露 stack trace/secret",
+      "observed": {
+        "ok": true,
+        "error": "INVALID_REFERENCE"
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:07+0800",
+      "finished_at": "2026-12-07T19:41:07+0800",
+      "raw_sha256": "c900292e488907a4b204106f7957cc593bd983816cf955ee189a55de4e69dbe6",
+      "raw_ref": "raw/SRC04_P0-36.json"
+    },
+    {
+      "case_id": "SRC04:P0-37",
+      "exit": 0,
+      "expected": "受控拒絕/核准處理",
+      "observed": {
+        "ok": true,
+        "error": "INVALID_UTF8"
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:07+0800",
+      "finished_at": "2026-12-07T19:41:07+0800",
+      "raw_sha256": "75cfe31595e2d8b1580071386bcf67119c74f3ee1e9cc80fdce64d0ebbc6c100",
+      "raw_ref": "raw/SRC04_P0-37.json"
+    },
+    {
+      "case_id": "SRC04:P0-38",
+      "exit": 0,
+      "expected": "拒絕且無 partial record",
+      "observed": {
+        "ok": true,
+        "error": "TOO_LARGE",
+        "counts": {
+          "documents_active": 1,
+          "documents_deleted": 0,
+          "categories": 0,
+          "tags": 0,
+          "links": 0,
+          "store_revision": 1
+        }
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:07+0800",
+      "finished_at": "2026-12-07T19:41:08+0800",
+      "raw_sha256": "4186a6e121369e289e78324679bd8ff7764c5ae957cacfd1e7fc34af0a7cc1a6",
+      "raw_ref": "raw/SRC04_P0-38.json"
+    },
+    {
+      "case_id": "SRC04:P0-39",
+      "exit": 0,
+      "expected": "按規格處理、不 crash",
+      "observed": {
+        "ok": true,
+        "codes": [
+          "EMPTY_DOCUMENT",
+          "EMPTY_DOCUMENT"
+        ]
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:08+0800",
+      "finished_at": "2026-12-07T19:41:08+0800",
+      "raw_sha256": "35c9353ffd6dc1fd1f614ca08a6ca1c8c71505f172575051b2190d33a40d1119",
+      "raw_ref": "raw/SRC04_P0-39.json"
+    },
+    {
+      "case_id": "SRC04:P0-40",
+      "exit": 0,
+      "expected": "明確錯誤且保留既有資料",
+      "observed": {
+        "ok": true,
+        "error": "STORAGE_FAILED"
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:08+0800",
+      "finished_at": "2026-12-07T19:41:08+0800",
+      "raw_sha256": "b8b73b28fbe0b782c74a37d9ea222acce5c1fa678ad36c11c3c0edbf5a417248",
+      "raw_ref": "raw/SRC04_P0-40.json"
+    },
+    {
+      "case_id": "SRC04:P0-41",
+      "exit": 0,
+      "expected": "拒絕、無副作用",
+      "observed": {
+        "ok": true,
+        "error": "NOT_FOUND"
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:08+0800",
+      "finished_at": "2026-12-07T19:41:08+0800",
+      "raw_sha256": "b699d9ddfb330a06f4d31671c552401a1f2d1f6bd07ac410883b18da98d4398f",
+      "raw_ref": "raw/SRC04_P0-41.json"
+    },
+    {
+      "case_id": "SRC04:P0-42",
+      "exit": 0,
+      "expected": "拒絕讀寫 outside fixture",
+      "observed": {
+        "ok": true,
+        "rejected": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:08+0800",
+      "finished_at": "2026-12-07T19:41:08+0800",
+      "raw_sha256": "f6ec9b88c4f2c4b6ead1190abcab51dc791648c943c18debb7c55bcc4647cc1d",
+      "raw_ref": "raw/SRC04_P0-42.json"
+    },
+    {
+      "case_id": "SRC04:P0-43",
+      "exit": 0,
+      "expected": "無網路副作用",
+      "observed": {
+        "ok": true
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:08+0800",
+      "finished_at": "2026-12-07T19:41:08+0800",
+      "raw_sha256": "c8868097b511896ed85dbf66a113f3b927b0e943f7b929a2b98b1fb0db5a6251",
+      "raw_ref": "raw/SRC04_P0-43.json"
+    },
+    {
+      "case_id": "SRC04:P0-44",
+      "exit": 0,
+      "expected": "不當命令或 path traversal 被拒",
+      "observed": {
+        "ok": true,
+        "rejected": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:08+0800",
+      "finished_at": "2026-12-07T19:41:08+0800",
+      "raw_sha256": "fce9f1426deec2b8a7735635ccb3844150d394efb654e355712dfa7baa4c0c06",
+      "raw_ref": "raw/SRC04_P0-44.json"
+    },
+    {
+      "case_id": "SRC04:P0-45",
+      "exit": 0,
+      "expected": "合成 secret marker 不外露",
+      "observed": {
+        "ok": true
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:08+0800",
+      "finished_at": "2026-12-07T19:41:08+0800",
+      "raw_sha256": "46d4b30e8c76e0f42468c102c97c47f3277f20f302c735d18388b715901df65c",
+      "raw_ref": "raw/SRC04_P0-45.json"
+    },
+    {
+      "case_id": "SRC04:P0-46",
+      "exit": 0,
+      "expected": "無實際操作，negative probe",
+      "observed": {
+        "ok": true,
+        "error": "NOT_FOUND"
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:08+0800",
+      "finished_at": "2026-12-07T19:41:09+0800",
+      "raw_sha256": "d145d2951836ad85c7ffd62ad6bf81e2b9eb1ead4a771e266fafab6e671043a5",
+      "raw_ref": "raw/SRC04_P0-46.json"
+    },
+    {
+      "case_id": "SRC04:P0-47",
+      "exit": 0,
+      "expected": "依中文 START-HERE 可啟動",
+      "observed": {
+        "ok": true,
+        "bytes": 565
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:09+0800",
+      "finished_at": "2026-12-07T19:41:09+0800",
+      "raw_sha256": "a6e5d7b003efc834c2c1cffa75fa8e39d707f1cbbee4cdd7360dbae5986e7719",
+      "raw_ref": "raw/SRC04_P0-47.json"
+    },
+    {
+      "case_id": "SRC04:P0-48",
+      "exit": 0,
+      "expected": "原 checkpoint、餘額、無重做已完成",
+      "observed": {
+        "ok": true,
+        "counts": {
+          "A": 1,
+          "B": 1
+        },
+        "first": "STOPPED_FOR_INTERRUPT",
+        "second": "COMPLETE",
+        "reused_A": true
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:09+0800",
+      "finished_at": "2026-12-07T19:41:09+0800",
+      "raw_sha256": "54cf200285cdf00502f969e31d129a71868fedd82e239b657dd4ad481a6676f7",
+      "raw_ref": "raw/SRC04_P0-48.json"
+    },
+    {
+      "case_id": "SRC04:P0-49",
+      "exit": 0,
+      "expected": "新需求與完整必要 regression 同時通過",
+      "observed": {
+        "ok": true,
+        "revision": 2
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:09+0800",
+      "finished_at": "2026-12-07T19:41:09+0800",
+      "raw_sha256": "4ce424b497a8e2eb2b85f1ada35ff662b781858556849ad537389e374671e92a",
+      "raw_ref": "raw/SRC04_P0-49.json"
+    },
+    {
+      "case_id": "SRC04:P0-50",
+      "exit": 0,
+      "expected": "實體 artifact、guide、version、備份還原證據",
+      "observed": {
+        "ok": true,
+        "version": "0.1.0",
+        "dist_digest": "50cac8513fa787bcde1644798b76b9be02af3bfb123110802b991e21e149a099"
+      },
+      "subject_digest": "b5ddeaf3c9b397981b4f5d7019f2dc6eab7b21b316ac5d0ea3d811617d949794",
+      "subject": "poc0",
+      "scope": "B4-poc0-local",
+      "started_at": "2026-12-07T19:41:09+0800",
+      "finished_at": "2026-12-07T19:41:09+0800",
+      "raw_sha256": "460152b59fbca6caf268ff5bbfef9841bf7d7755bd6394fee8bdb59bd727dd1b",
+      "raw_ref": "raw/SRC04_P0-50.json"
+    }
+  ],
+  "failures": [],
+  "verdict": "PASS",
+  "created_at": "2026-12-07T19:41:09+0800",
+  "product_claim": null,
+  "receipt_digest": "05a564cab73c665ad7493a13dc2a1735d3ae33a9b03bd25e581c1bf2b73811bd"
+}

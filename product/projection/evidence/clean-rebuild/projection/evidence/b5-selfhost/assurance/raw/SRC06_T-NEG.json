@@ -1,0 +1,17 @@
+{
+  "case_id": "SRC06:T-NEG",
+  "exit": 0,
+  "expected": "seed defect RED then GREEN",
+  "observed": {
+    "ok": true,
+    "red_content": "臺",
+    "red_detected": true,
+    "repaired_green": true,
+    "oracle_unchanged": true
+  },
+  "subject_digest": "fec00b680c3c8b8111b0695dfcdaaf892e07d29e3c4b18ae46b3849de494c267",
+  "subject": "poc0",
+  "scope": "B5-selfhost-local",
+  "started_at": "2026-12-07T18:50:39+0800",
+  "finished_at": "2026-12-07T18:50:39+0800"
+}

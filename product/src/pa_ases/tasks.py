@@ -63,30 +63,33 @@ def registry(tc: TaskContext) -> dict:
                   "SRC04:P0-31": cases.p0_31, "SRC04:P0-32": cases.p0_32}[cid]
             result = fn(tc.ctx(cid))
             out.append({"case": cid, "ok": bool(result.get("ok"))})
-        return {"cases": out, "all_ok": all(o["ok"] for o in out),
+        ok = all(o["ok"] for o in out)
+        return {"ok": ok, "cases": out, "all_ok": ok,
                 "report": tc.record("S06-thin-poc0", {"cases": out})}
 
     def s08(row):
         result = cases.t_neg(tc.ctx("SRC06:T-NEG"))
-        return {"red_then_green": bool(result.get("ok")),
+        return {"ok": bool(result.get("ok")), "red_then_green": bool(result.get("ok")),
                 "report": tc.record("S08-repair", result)}
 
     def s09(row):
         result = cases.t_raw(tc.ctx("SRC06:T-RAW"))
-        return {"verifier_rejects_raw_fail": bool(result.get("ok")),
+        return {"ok": bool(result.get("ok")), "verifier_rejects_raw_fail": bool(result.get("ok")),
                 "report": tc.record("S09-verify", result)}
 
     def s10(row):
         from .deliver import build_dist, install
         manifest = build_dist(tc.root, tc.root / "dist")
         receipt = install(tc.root / "dist", tc.root / "private-install")
-        return {"version": receipt["version"], "dist_digest": manifest["dist_digest"],
+        ok = all(r["ok"] for r in receipt["readback"])
+        return {"ok": ok, "version": receipt["version"], "dist_digest": manifest["dist_digest"],
                 "readback": all(r["ok"] for r in receipt["readback"]),
                 "receipt": tc.record("S10-install", receipt)}
 
     def s11(row):
         result = cases.p0_48(tc.ctx("SRC04:P0-48"))
-        return {"resume_ok": bool(result.get("ok")), "report": tc.record("S11-resume", result)}
+        return {"ok": bool(result.get("ok")), "resume_ok": bool(result.get("ok")),
+                "report": tc.record("S11-resume", result)}
 
     def s12(row):
         from .deliver import build_dist

@@ -1,0 +1,13 @@
+{
+  "case_id": "SRC04:P0-32",
+  "subject_sha": "local",
+  "exit": 0,
+  "expected": "使用者看到成功/明確錯誤",
+  "observed": {
+    "status": 303,
+    "rows_after": 1,
+    "has_zh": true
+  },
+  "detail": "",
+  "at": "2026-12-07T19:36:32+0800"
+}

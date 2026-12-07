@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "mission_id": "PA-ASES-NATIVE-CONSTRUCTION",
+  "revision": "2026.12.07-r1",
+  "base_ref": "empty-greenfield",
+  "target_ref": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+  "acceptance_ref": "acceptance/cases.tsv",
+  "scope_ref": "scope:thin",
+  "source_refs": [
+    {
+      "turn": "T1",
+      "role": "explicit"
+    },
+    {
+      "turn": "T2",
+      "role": "rejected"
+    }
+  ],
+  "scope_state": "OPEN",
+  "files": [
+    {
+      "path": "packs/01-intent-outcomes.md",
+      "role": "pack01",
+      "sha256": "29e478bc1760cde2157bebbfcacdb9c4830ecf4956d3c7ea07b151b5a3a51bfe"
+    },
+    {
+      "path": "packs/02-domain-requirements.md",
+      "role": "pack02",
+      "sha256": "472249d6239b529b8975237826749ed957e44e23ca202f588ad8b49dd018962e"
+    },
+    {
+      "path": "packs/03-architecture-contracts.md",
+      "role": "pack03",
+      "sha256": "98b2ec8ddd79dc5f60e3f76bd1b1cdd02ee385a76a46fb8abfafbcfae9f28464"
+    },
+    {
+      "path": "packs/04-implementation-verification.md",
+      "role": "pack04",
+      "sha256": "eec1425c5b3f9d821744085666b30b2460c655126cc747898d1cc1dbda875026"
+    },
+    {
+      "path": "dag.tsv",
+      "role": "dag",
+      "sha256": "117fb0ec59802b8f19e9bf3fa3690c2b9cf183fe1d8e77863c4954318ab481c1"
+    },
+    {
+      "path": "discovery.json",
+      "role": "discovery",
+      "sha256": "01775e3c4dc69826c5ad17cd90109e29b6e972d72715a4c75b289410cbe0edf4"
+    }
+  ],
+  "created_at": "2026-12-07T19:36:32+0800",
+  "bundle_digest": "7d19bf795f4c25119f9e857529ad32dd375f6d509d1c598a46871302f8bb71f6"
+}

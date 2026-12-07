@@ -1,0 +1,11 @@
+{
+  "task": "S03",
+  "status": "APPLIED",
+  "attempt": 1,
+  "input_digest": "7d19bf795f4c25119f9e857529ad32dd375f6d509d1c598a46871302f8bb71f6",
+  "detail": {
+    "bundle_digest": "7d19bf795f4c25119f9e857529ad32dd375f6d509d1c598a46871302f8bb71f6",
+    "dag_ref": "imports/7d19bf795f4c2511/dag.tsv"
+  },
+  "at": "2026-12-07T19:36:33+0800"
+}

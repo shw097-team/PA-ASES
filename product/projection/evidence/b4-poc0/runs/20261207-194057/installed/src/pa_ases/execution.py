@@ -1,0 +1,179 @@
+"""Bounded DAG executor with durable checkpoints and idempotent effects (S05/S11)."""
+
+from __future__ import annotations
+
+import time
+from pathlib import Path
+
+from .util import PaAsesError, canonical_json, now_iso, read_json, sha256_bytes, write_json
+
+
+class Budget:
+    def __init__(self, max_tasks: int, max_seconds: float):
+        self.max_tasks = max_tasks
+        self.max_seconds = max_seconds
+        self.started = time.time()
+        self.used_tasks = 0
+
+    @property
+    def remaining_tasks(self) -> int:
+        return max(0, self.max_tasks - self.used_tasks)
+
+    def remaining_seconds(self) -> float:
+        return max(0.0, self.max_seconds - (time.time() - self.started))
+
+
+def read_dag(path: Path) -> list[dict]:
+    rows, header = [], None
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        if header is None:
+            header = line.split("\t")
+            continue
+        values = line.split("\t")
+        row = dict(zip(header, values + [""] * (len(header) - len(values))))
+        row["depends_on"] = [d for d in (row.get("depends_on") or "").split(",") if d]
+        if row["task_id"] in (r["task_id"] for r in rows):
+            raise PaAsesError("SCHEMA_UNSUPPORTED", f"DAG 任務重複 {row['task_id']}")
+        rows.append(row)
+    ids = {r["task_id"] for r in rows}
+    for row in rows:
+        for dep in row["depends_on"]:
+            if dep not in ids:
+                raise PaAsesError("SCHEMA_UNSUPPORTED", f"未知依賴 {dep}")
+    # cycle check
+    state: dict[str, int] = {}
+
+    def visit(node, stack):
+        if state.get(node) == 1:
+            raise PaAsesError("SCHEMA_UNSUPPORTED", "DAG 有環：" + "->".join(stack + [node]))
+        if state.get(node) == 2:
+            return
+        state[node] = 1
+        row = next(r for r in rows if r["task_id"] == node)
+        for dep in row["depends_on"]:
+            visit(dep, stack + [node])
+        state[node] = 2
+
+    for row in rows:
+        visit(row["task_id"], [])
+    return rows
+
+
+class Executor:
+    def __init__(self, state_dir: Path, registry: dict, budget: Budget):
+        self.state_dir = Path(state_dir)
+        self.state_dir.mkdir(parents=True, exist_ok=True)
+        self.registry = registry
+        self.budget = budget
+        self.log_path = self.state_dir / "events.jsonl"
+        budget_file = self.state_dir / "budget.json"
+        if budget_file.is_file():
+            data = read_json(budget_file)
+            self.budget.used_tasks = int(data.get("used_tasks", 0))
+            self.budget.started = time.time() - float(data.get("elapsed", 0))
+
+    def _save_budget(self):
+        write_json(self.state_dir / "budget.json", {
+            "used_tasks": self.budget.used_tasks,
+            "elapsed": round(time.time() - self.budget.started, 1),
+            "max_tasks": self.budget.max_tasks,
+            "max_seconds": self.budget.max_seconds,
+        })
+
+    def _event(self, obj):
+        with open(self.log_path, "a", encoding="utf-8") as fh:
+            fh.write(canonical_json(obj) + "\n")
+
+    def _checkpoint_path(self, task_id: str) -> Path:
+        return self.state_dir / f"task-{task_id.replace('/', '_')}.json"
+
+    def run(self, dag: list[dict], input_digest: str, stop_after: int | None = None) -> dict:
+        results = {}
+        for row in dag:
+            if (self.state_dir / "STOP").is_file():
+                write_json(self.state_dir / "partial.json", {
+                    "status": "STOP_REQUESTED", "completed": list(results),
+                    "remaining_tasks": self.budget.remaining_tasks, "at": now_iso(),
+                })
+                return {"status": "STOP_REQUESTED", "results": results,
+                        "remaining_tasks": self.budget.remaining_tasks}
+            tid = row["task_id"]
+            cp_path = self._checkpoint_path(tid)
+            cp = read_json(cp_path) if cp_path.is_file() else None
+            if cp and cp.get("status") == "APPLIED" and cp.get("input_digest") == input_digest:
+                results[tid] = {"status": "APPLIED", "reused": True, "detail": cp.get("detail")}
+                continue
+            if cp and cp.get("status") == "UNKNOWN":
+                # An unknown effect must be reconciled before any new attempt.
+                write_json(self.state_dir / "unknown.json", {
+                    "task": tid, "at": now_iso(),
+                    "next": "reconcile with the authoritative receiver, then set APPLIED or NOT_APPLIED",
+                })
+                results[tid] = {"status": "UNKNOWN", "blocked": True}
+                self._event({"event": "BlockedUnknown", "task": tid, "at": now_iso()})
+                return {"status": "BLOCKED_UNKNOWN", "task": tid, "results": results}
+            deps = [d for d in row["depends_on"]]
+            if any(results.get(d, {}).get("status") != "APPLIED" for d in deps):
+                raise PaAsesError("DEPENDENCY_UNMET", f"{tid} 的前置尚未完成")
+            if self.budget.remaining_tasks <= 0 or self.budget.remaining_seconds() <= 0:
+                write_json(self.state_dir / "partial.json", {
+                    "status": "STOPPED", "remaining_tasks": self.budget.remaining_tasks,
+                    "remaining_seconds": self.budget.remaining_seconds(),
+                    "completed": [k for k, v in results.items() if v["status"] == "APPLIED"],
+                    "next": tid, "at": now_iso(),
+                })
+                return {"status": "STOPPED", "results": results,
+                        "remaining_tasks": self.budget.remaining_tasks}
+            fn = self.registry.get(tid)
+            if fn is None:
+                raise PaAsesError("MISSING_MEMBER", f"沒有實作任務 {tid}")
+            attempt = (cp or {}).get("attempt", 0) + 1
+            self._event({"event": "RunStarted", "task": tid, "attempt": attempt, "at": now_iso()})
+            try:
+                detail = fn(row)
+                if isinstance(detail, dict) and detail.get("ok") is False:
+                    raise PaAsesError("TASK_FAILED", f"{tid} 的 postcondition 未成立")
+            except Exception as exc:  # preserve failure, do not advance
+                write_json(cp_path, {
+                    "task": tid, "status": "FAILED", "attempt": attempt, "input_digest": input_digest,
+                    "error": f"{type(exc).__name__}: {exc}", "at": now_iso(),
+                })
+                self._event({"event": "TaskFailed", "task": tid, "attempt": attempt,
+                             "error": str(exc)[:400], "at": now_iso()})
+                results[tid] = {"status": "FAILED", "error": str(exc)}
+                return {"status": "FAILED", "task": tid, "results": results}
+            write_json(cp_path, {
+                "task": tid, "status": "APPLIED", "attempt": attempt, "input_digest": input_digest,
+                "detail": detail, "at": now_iso(),
+            })
+            self._event({"event": "TaskApplied", "task": tid, "attempt": attempt, "at": now_iso()})
+            self.budget.used_tasks += 1
+            self._save_budget()
+            results[tid] = {"status": "APPLIED", "detail": detail}
+            if stop_after is not None and self.budget.used_tasks >= stop_after:
+                write_json(self.state_dir / "partial.json", {
+                    "status": "STOPPED_FOR_INTERRUPT", "completed": list(results),
+                    "remaining_tasks": self.budget.remaining_tasks,
+                    "remaining_seconds": self.budget.remaining_seconds(), "at": now_iso(),
+                })
+                return {"status": "STOPPED_FOR_INTERRUPT", "results": results,
+                        "remaining_tasks": self.budget.remaining_tasks}
+        return {"status": "COMPLETE", "results": results,
+                "remaining_tasks": self.budget.remaining_tasks}
+
+    def status(self, dag: list[dict]) -> dict:
+        out = []
+        for row in dag:
+            cp = self._checkpoint_path(row["task_id"])
+            data = read_json(cp) if cp.is_file() else {"status": "PENDING"}
+            out.append({"task_id": row["task_id"], "status": data.get("status"),
+                        "attempt": data.get("attempt"), "at": data.get("at")})
+        return {"tasks": out,
+                "remaining_tasks": self.budget.remaining_tasks,
+                "remaining_seconds": round(self.budget.remaining_seconds(), 1)}
+
+
+def effect_key(scope: str, task_id: str, input_digest: str) -> str:
+    return sha256_bytes(f"{scope}|{task_id}|{input_digest}".encode())

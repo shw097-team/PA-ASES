@@ -12,9 +12,9 @@
     "second": "COMPLETE",
     "reused_A": true
   },
-  "subject_digest": "fec00b680c3c8b8111b0695dfcdaaf892e07d29e3c4b18ae46b3849de494c267",
+  "subject_digest": "7fa0ca3a5cc86bda73aa160fbec6986da07ffd324dda8a8daab59578b02298d6",
   "subject": "poc0",
   "scope": "B5-selfhost-local",
-  "started_at": "2026-12-07T18:50:41+0800",
-  "finished_at": "2026-12-07T18:50:41+0800"
+  "started_at": "2026-12-07T19:42:04+0800",
+  "finished_at": "2026-12-07T19:42:04+0800"
 }

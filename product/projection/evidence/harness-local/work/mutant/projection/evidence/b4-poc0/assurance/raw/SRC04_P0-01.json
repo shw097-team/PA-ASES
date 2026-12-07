@@ -1,0 +1,18 @@
+{
+  "case_id": "SRC04:P0-01",
+  "exit": 0,
+  "expected": "保存內容、檔名及可追溯 ID",
+  "observed": {
+    "ok": true,
+    "doc_id": 1,
+    "file_name": "note.txt",
+    "content": "臺北",
+    "sha": "241439da9ae639ddebd1ec2050169fff1f7bad5ad91046bc24e68b88e54e3005",
+    "matched": true
+  },
+  "subject_digest": "9650d05bd2858bbbc264af2ccf45f7ab689169eb531a16730dcdf3e5b54b4012",
+  "subject": "poc0",
+  "scope": "B4-poc0-local",
+  "started_at": "2026-12-07T18:49:40+0800",
+  "finished_at": "2026-12-07T18:49:40+0800"
+}

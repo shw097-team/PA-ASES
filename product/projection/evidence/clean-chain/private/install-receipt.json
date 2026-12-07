@@ -3,8 +3,8 @@
   "kind": "PAASES_INSTALL_RECEIPT",
   "version": "0.1.0",
   "core_version": "core/2026.12.07-r1",
-  "dist_digest": "5f913a4fe71a3f1c3162233db798963bc7ca23008caf4b7d75439504016ff6ed",
-  "installed_at": "2026-12-07T18:50:01+0800",
+  "dist_digest": "9339bc2878404522ea747cb3459ebc2abdd82d266a67bbc2126e3abc73a344ab",
+  "installed_at": "2026-12-07T19:41:25+0800",
   "dest": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\clean-rebuild\\..\\clean-chain\\private-staging",
   "previous_lkg": null,
   "readback": [

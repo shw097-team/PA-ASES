@@ -9,9 +9,9 @@
     "repaired_green": true,
     "oracle_unchanged": true
   },
-  "subject_digest": "e98583bfa4645463fd46dc3814dccc2d1e0689ecc481f7800de905f414df90b3",
+  "subject_digest": "e26c6c4b37092b328f8d4c9af12b655c070ff3a4182f5493e3e4141fdfaa9071",
   "subject": "poc0",
   "scope": "B3-thin-local",
-  "started_at": "2026-12-07T18:49:27+0800",
-  "finished_at": "2026-12-07T18:49:27+0800"
+  "started_at": "2026-12-07T19:40:45+0800",
+  "finished_at": "2026-12-07T19:40:45+0800"
 }

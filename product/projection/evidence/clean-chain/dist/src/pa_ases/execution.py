@@ -68,6 +68,19 @@ class Executor:
         self.registry = registry
         self.budget = budget
         self.log_path = self.state_dir / "events.jsonl"
+        budget_file = self.state_dir / "budget.json"
+        if budget_file.is_file():
+            data = read_json(budget_file)
+            self.budget.used_tasks = int(data.get("used_tasks", 0))
+            self.budget.started = time.time() - float(data.get("elapsed", 0))
+
+    def _save_budget(self):
+        write_json(self.state_dir / "budget.json", {
+            "used_tasks": self.budget.used_tasks,
+            "elapsed": round(time.time() - self.budget.started, 1),
+            "max_tasks": self.budget.max_tasks,
+            "max_seconds": self.budget.max_seconds,
+        })
 
     def _event(self, obj):
         with open(self.log_path, "a", encoding="utf-8") as fh:
@@ -79,6 +92,13 @@ class Executor:
     def run(self, dag: list[dict], input_digest: str, stop_after: int | None = None) -> dict:
         results = {}
         for row in dag:
+            if (self.state_dir / "STOP").is_file():
+                write_json(self.state_dir / "partial.json", {
+                    "status": "STOP_REQUESTED", "completed": list(results),
+                    "remaining_tasks": self.budget.remaining_tasks, "at": now_iso(),
+                })
+                return {"status": "STOP_REQUESTED", "results": results,
+                        "remaining_tasks": self.budget.remaining_tasks}
             tid = row["task_id"]
             cp_path = self._checkpoint_path(tid)
             cp = read_json(cp_path) if cp_path.is_file() else None
@@ -113,6 +133,8 @@ class Executor:
             self._event({"event": "RunStarted", "task": tid, "attempt": attempt, "at": now_iso()})
             try:
                 detail = fn(row)
+                if isinstance(detail, dict) and detail.get("ok") is False:
+                    raise PaAsesError("TASK_FAILED", f"{tid} 的 postcondition 未成立")
             except Exception as exc:  # preserve failure, do not advance
                 write_json(cp_path, {
                     "task": tid, "status": "FAILED", "attempt": attempt, "input_digest": input_digest,
@@ -128,6 +150,7 @@ class Executor:
             })
             self._event({"event": "TaskApplied", "task": tid, "attempt": attempt, "at": now_iso()})
             self.budget.used_tasks += 1
+            self._save_budget()
             results[tid] = {"status": "APPLIED", "detail": detail}
             if stop_after is not None and self.budget.used_tasks >= stop_after:
                 write_json(self.state_dir / "partial.json", {

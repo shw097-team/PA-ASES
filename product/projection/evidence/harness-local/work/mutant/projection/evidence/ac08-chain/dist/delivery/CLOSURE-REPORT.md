@@ -1,0 +1,30 @@
+# 結案報告（本輪）
+
+## 結論
+
+**未達 CLOSED。** 已交付可私人使用與可回復的首版候選（B3 薄鏈本機通過），
+但正式產品資格與 B4–B7 尚未成立，故不得宣稱 `PRODUCT_QUALIFIED` 或 `CLOSED`。
+
+## 已完成
+
+1. Portable Core（四技能、政策、方法、契約、三 profiles）。
+2. Blueprint Compiler：DISCOVERY / COMPILE / REVISE，bundle digest、原子匯入、拒收路徑逃逸。
+3. Builder：DAG、checkpoint、input-digest 冪等、stop/resume、預算強制。
+4. Assure：readiness（Oracle 不在 subject 可寫區）、exact-set 執行、消費者獨立重判。
+5. Deliver：dist digest、安裝讀回、LKG 回復。
+6. PoC0：UTF-8 文件庫（匯入／搜尋／分類標籤／軟刪除／匯出／備份還原／繁中 UI）。
+7. 45 項本機測試全過（含真 socket UI）。
+8. B3 薄九案 real run：assurance PASS、consumer ACCEPTED、install readback true。
+
+## 未完成（阻斷）
+
+| 項目 | 原因 | 需要誰 |
+|---|---|---|
+| 正式 B3 verdict | trust-root 無產品 subject 接縫 | Owner 核准 CR + 執行 trust-root 更新 |
+| S04/S10 Chat・Work 私裝 | 需各宿主私人安裝 UI | Owner 一次性操作 |
+| B4 全 50 例與 S07 真併行 | 需受保護 verdict 與兩個重疊 disjoint worktree | 承接 CR 後續 |
+| B5/B6 完整 BX01–10 | 需已合格 vN | 同上 |
+
+## 資源
+
+額外費用 NT$0；未擴張平台權限；未公開任何私料；全部產物留在工作根。

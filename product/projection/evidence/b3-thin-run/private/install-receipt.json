@@ -3,8 +3,8 @@
   "kind": "PAASES_INSTALL_RECEIPT",
   "version": "0.1.0",
   "core_version": "core/2026.12.07-r1",
-  "dist_digest": "a38de46b04afb5f2228cb08f874c69890c44f21c718b93fb6a7b677b7990501d",
-  "installed_at": "2026-12-07T18:49:27+0800",
+  "dist_digest": "c87e7a165490ac94a0aba9d9921269787e9f78263a3d9072abea90f41ca8d0a3",
+  "installed_at": "2026-12-07T19:40:44+0800",
   "dest": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\b3-thin-run\\private-staging",
   "previous_lkg": null,
   "readback": [

@@ -1,0 +1,14 @@
+{
+  "case_id": "X:2",
+  "exit": 0,
+  "expected": "ok",
+  "observed": {
+    "ok": true
+  },
+  "subject_digest": "a13918dcf47808dcaf37de96206b71692ae22666cec0f312f480ff7c667736fe",
+  "subject": "poc0",
+  "scope": "T-RAW",
+  "started_at": "2026-12-07T18:02:24+0800",
+  "finished_at": "2026-12-07T18:02:24+0800",
+  "raw_sha256": "4062edaf750fb8074e7e83e0c9028c94e32468a8b6f1614774328ef045150f93"
+}

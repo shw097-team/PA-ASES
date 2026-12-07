@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "mission_id": "PA-ASES-NATIVE-CONSTRUCTION",
+  "revision": "2026.12.07-r1+selfhost",
+  "base_ref": "07089d98e6f995ecc72673470f11be1b4116a2af9d3d8127dc7782557cff443c",
+  "target_ref": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+  "acceptance_ref": "acceptance/cases.tsv",
+  "scope_ref": "B3-thin:SRC06/9 + SRC04/6",
+  "source_refs": [
+    {
+      "turn": "OWNER-2026-12-07-START",
+      "role": "explicit"
+    },
+    {
+      "turn": "OWNER-SCOPE-BOUND",
+      "role": "explicit"
+    },
+    {
+      "turn": "OWNER-NOT-PUBLIC",
+      "role": "rejected"
+    },
+    {
+      "turn": "OWNER-NO-SECOND-WRITER",
+      "role": "explicit"
+    },
+    {
+      "turn": "OWNER-REPLACE-HISTORY-LIMIT",
+      "role": "conflict"
+    },
+    {
+      "turn": "OWNER-RESUME-RULE",
+      "role": "explicit"
+    },
+    {
+      "turn": "B5-SELFHOST",
+      "role": "revision"
+    }
+  ],
+  "scope_state": "OPEN",
+  "files": [
+    {
+      "path": "packs/01-intent-outcomes.md",
+      "role": "pack01",
+      "sha256": "2a03c2733a3ce8326b0417e5484cbb4e3fb12b297b31a21304943aea07d5a36e"
+    },
+    {
+      "path": "packs/02-domain-requirements.md",
+      "role": "pack02",
+      "sha256": "6b56dfbd3a3b6bf6b2048cc70b17f45b0f3baffbf4d6731303eba0b12862f81a"
+    },
+    {
+      "path": "packs/03-architecture-contracts.md",
+      "role": "pack03",
+      "sha256": "d4f8e7202c718e19f2d3bb211c27180fdd2ca7c32e6fa6be4ab2a33f68247317"
+    },
+    {
+      "path": "packs/04-implementation-verification.md",
+      "role": "pack04",
+      "sha256": "c557a9ff5d38e772849a0222ccddfdafe2dac7338e11536ceba7818a65c32746"
+    },
+    {
+      "path": "dag.tsv",
+      "role": "dag",
+      "sha256": "391d7e96b25739e2375dd357af4cb46c06e855d8dc1ceedc96cebe01c86ed17c"
+    },
+    {
+      "path": "discovery.json",
+      "role": "discovery",
+      "sha256": "5c31e3185227c6a1433444bb40ce0c7c53762eb6de23b43b7b2736f7e3eac859"
+    },
+    {
+      "path": "revision.json",
+      "role": "revision",
+      "sha256": "d29498480ac78bc6eb2d531218b93ec4771405db597f10d2f13ac1e28c5657f5"
+    }
+  ],
+  "created_at": "2026-12-07T18:50:37+0800",
+  "bundle_digest": "4be8ebfda8069886d99a30171ce9651cccdc96fd19b40bb8f2063ec367658076"
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "kind": "PAASES_ASSURANCE_RECORD",
+  "run_id": "1796643398-a13918dc-0f02f1",
+  "run_attempt": 1,
+  "scope": "T-RAW",
+  "subject": "poc0",
+  "subject_tree_digest": "a13918dcf47808dcaf37de96206b71692ae22666cec0f312f480ff7c667736fe",
+  "exact_set": [
+    "X:0",
+    "X:1",
+    "X:2"
+  ],
+  "cases": [
+    {
+      "case_id": "X:0",
+      "exit": 0,
+      "expected": "ok",
+      "observed": {
+        "ok": true
+      },
+      "subject_digest": "a13918dcf47808dcaf37de96206b71692ae22666cec0f312f480ff7c667736fe",
+      "subject": "poc0",
+      "scope": "T-RAW",
+      "started_at": "2026-12-07T19:36:38+0800",
+      "finished_at": "2026-12-07T19:36:38+0800",
+      "raw_sha256": "4c46f7adc8d22dbcea58dfc8c0bfbdedf484e90573ac5fd5ff2beea1d12b3354",
+      "raw_ref": "raw/X_0.json"
+    },
+    {
+      "case_id": "X:1",
+      "exit": 2,
+      "expected": "ok",
+      "observed": {
+        "ok": false,
+        "error": "RuntimeError: seeded failure"
+      },
+      "subject_digest": "a13918dcf47808dcaf37de96206b71692ae22666cec0f312f480ff7c667736fe",
+      "subject": "poc0",
+      "scope": "T-RAW",
+      "started_at": "2026-12-07T19:36:38+0800",
+      "finished_at": "2026-12-07T19:36:38+0800",
+      "raw_sha256": "d62647ea52161aaff09434cea201c657fd7b3bedfa2217f5de52bfdf6922406f",
+      "raw_ref": "raw/X_1.json"
+    },
+    {
+      "case_id": "X:2",
+      "exit": 0,
+      "expected": "ok",
+      "observed": {
+        "ok": true
+      },
+      "subject_digest": "a13918dcf47808dcaf37de96206b71692ae22666cec0f312f480ff7c667736fe",
+      "subject": "poc0",
+      "scope": "T-RAW",
+      "started_at": "2026-12-07T19:36:39+0800",
+      "finished_at": "2026-12-07T19:36:39+0800",
+      "raw_sha256": "758fd60413f312fc4330e1cd23ea58af4c63692ee5401bdd0596c3d0246cc083",
+      "raw_ref": "raw/X_2.json"
+    }
+  ],
+  "failures": [
+    "X:1"
+  ],
+  "verdict": "FAIL",
+  "created_at": "2026-12-07T19:36:39+0800",
+  "product_claim": null,
+  "receipt_digest": "0b18fad8050058067f881f1c19340cc4f34024074305464d27c7675d87cf063d"
+}
