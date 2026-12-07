@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-07T23:42:31+0800",
+  "created_at": "2026-12-08T00:04:42+0800",
   "files": [
     {
       "path": "evidence/ac08-chain/assurance/index.jsonl",
@@ -19769,6 +19769,11 @@
       "bytes": 2125
     },
     {
+      "path": "evidence/CANDIDATE-200-CALIBRATION.json",
+      "sha256": "80d2c375763b6b0831430844bb062b055ebf03ceefa1c327454ebff5628b132a",
+      "bytes": 1153
+    },
+    {
       "path": "evidence/CANDIDATE-PUSH.json",
       "sha256": "84725e30d4f9b20e645b61b8e7cbf3e0fa3f9e71d3601e392d9e40d9a1d43031",
       "bytes": 151
@@ -21944,6 +21949,56 @@
       "bytes": 2572
     },
     {
+      "path": "evidence/promotion-195/CALIBRATION-EXTENDED.json",
+      "sha256": "64e87b6ae27a75e69de2006044613cbe4883d456ac284b3d00146bb98064768c",
+      "bytes": 1589
+    },
+    {
+      "path": "evidence/promotion-195/candidate-result.zip",
+      "sha256": "62689ef09244c884d1beaeb36f82868e1b2c4067d55f095a2af08c6ac2c0483e",
+      "bytes": 5283
+    },
+    {
+      "path": "evidence/promotion-195/protected-receipt.json",
+      "sha256": "1fb590f472d68e5534e7388dbf6149c88f48dd999177d71b7bb2d7d4e7cba7c9",
+      "bytes": 2383
+    },
+    {
+      "path": "evidence/promotion-195/RESULT-MANIFEST.json",
+      "sha256": "7bb1df03ee5bbc8ade335e526b69c7ea2855b1b06b3b799143a260b3bf7c9c8c",
+      "bytes": 16963
+    },
+    {
+      "path": "evidence/promotion-200/CALIBRATION-EXTENDED.json",
+      "sha256": "64e87b6ae27a75e69de2006044613cbe4883d456ac284b3d00146bb98064768c",
+      "bytes": 1589
+    },
+    {
+      "path": "evidence/promotion-200/candidate-result.zip",
+      "sha256": "0b9e0c6ab2fb17ce78e9654dd5a383cf955533e279c672481685b8d5c26f2f60",
+      "bytes": 5314
+    },
+    {
+      "path": "evidence/promotion-200/protected-receipt.json",
+      "sha256": "51d3d9a1d1a654f3642a7669bae056fc90e4893afcf6e9594e1a44342bfd6344",
+      "bytes": 2383
+    },
+    {
+      "path": "evidence/promotion-200/RESULT-MANIFEST.json",
+      "sha256": "9a6636799dbd1384ee3b5f7b2c35677c447ad781f56d587874b9975ac6468e88",
+      "bytes": 17267
+    },
+    {
+      "path": "evidence/PROMOTION-RECEIPT-195.json",
+      "sha256": "0f13f68d9a3dfaab136e37b4f25e008b7dc74dd457c0317c40aef8bbdbdbb601",
+      "bytes": 985
+    },
+    {
+      "path": "evidence/PROMOTION-RECEIPT-200.json",
+      "sha256": "d071a824d9c4893dc3005e08debf1bd05bbcbbeadda8688c54bbced51fc49c39",
+      "bytes": 985
+    },
+    {
       "path": "evidence/PUBLIC-PROJECTION.json",
       "sha256": "b8fec73199ea18004ded4d7ddb8309d82c456649995f23014bae29b5a7393b37",
       "bytes": 556
@@ -22512,6 +22567,16 @@
       "path": "evidence/QUALIFICATION-B5-V2-FORMAL.json",
       "sha256": "95fe4c4755adc1549c9f83536d28daa051130efa160cf19dead15873676ee774",
       "bytes": 840
+    },
+    {
+      "path": "evidence/QUALIFICATION-B6-FORMAL-195.json",
+      "sha256": "f0e72fe51e3468655b6a26826f7202c8409a0003da10c0779bd23840633c56df",
+      "bytes": 1557
+    },
+    {
+      "path": "evidence/QUALIFICATION-B7-FORMAL-200.json",
+      "sha256": "b2748edea348601316f76d4d9f344d2ab7234704ba5ae32a738accfa418d1150",
+      "bytes": 1525
     },
     {
       "path": "evidence/qualification-flat/attested-result/CALIBRATION-EXTENDED.json",
@@ -23225,18 +23290,18 @@
     },
     {
       "path": "evidence/REMAINING-ADJUDICATION.json",
-      "sha256": "d79f61ddf2c4e2c8d15ce10b1b180ec6385ee4b19e43e9b73bd42b3536346b72",
-      "bytes": 30383
+      "sha256": "6b30d8606beb88cc5b0823e8228c29b54bc429deebafe75c1aea88313840c6c5",
+      "bytes": 28770
     },
     {
       "path": "evidence/REMAINING-ADJUDICATION.md",
-      "sha256": "be10a094e135d2e48e2b4e530b5298f86a36372dfd6fc52c343aed06e7d51ced",
-      "bytes": 8928
+      "sha256": "dbf0dd016b44cf964fd1944e61d8d5fa29bf46741b9306c5553ad0b35846186f",
+      "bytes": 8348
     },
     {
       "path": "evidence/REMAINING-COVERAGE.md",
-      "sha256": "1201328b77a60cd733b9cb1c931f4f79a7edfd5a59698b71cc4cfe6f63f7bfec",
-      "bytes": 10926
+      "sha256": "19faa059ebea8665f8109e2e0cdfc0dbae29309e64dd2840c3ca998578b584b5",
+      "bytes": 9788
     },
     {
       "path": "evidence/RESULT-MANIFEST-78.json",
@@ -23314,6 +23379,11 @@
       "bytes": 5554
     },
     {
+      "path": "session/adj91.py",
+      "sha256": "705ebec69c7cef6c1630c6b3bcb7b33d11bfae07a20e31ae35f18f28b1de01c1",
+      "bytes": 3578
+    },
+    {
       "path": "session/adjudicate.py",
       "sha256": "194cee22a5b203ce4b81165ca8b5ad77d79f5a5b93aeb1cdb813effbfdf680ee",
       "bytes": 12195
@@ -23374,6 +23444,11 @@
       "bytes": 2210
     },
     {
+      "path": "session/build-flat-v17.ps1",
+      "sha256": "454f3cb02625f320b7c625955369fb8e7426cd5d70b7cbba83c57ad753e05b52",
+      "bytes": 2212
+    },
+    {
       "path": "session/build-flat-v6.ps1",
       "sha256": "abce83ae07c598abd1e8a0383a4d8c6df67a01b51fe16d47fd8d161e5017e9cb",
       "bytes": 2180
@@ -23407,6 +23482,11 @@
       "path": "session/cal195.py",
       "sha256": "8808505956feaa0c39f0ad28966587da5136f8cbed49c78819b8b26403ec2235",
       "bytes": 2131
+    },
+    {
+      "path": "session/cal200.py",
+      "sha256": "e67305d3234b90abbc8b3a831821aecd8ff7053d28f0ebececc726a39e6095a8",
+      "bytes": 1399
     },
     {
       "path": "session/chk_base.py",
@@ -23554,9 +23634,24 @@
       "bytes": 3211
     },
     {
+      "path": "session/dl_promo.py",
+      "sha256": "e05d3f16aca3012cae32df3b17d085b0dd16b881b9bfd904cdde12886ddf208a",
+      "bytes": 1713
+    },
+    {
       "path": "session/docs195.py",
       "sha256": "1c4f9b909b40323e21cfbe63d5933e056b4d89b42661c6d145729d4d2d3260ae",
       "bytes": 4453
+    },
+    {
+      "path": "session/docs200.py",
+      "sha256": "3950f766ef6ce274afe57e0dc048c949e1f5976e73937c6fbbf01bbc4209818e",
+      "bytes": 4022
+    },
+    {
+      "path": "session/docs200f.py",
+      "sha256": "cfab3341fd2c82e9940a6777b08ad2da91e54e69cf2511a1f74360e9e47b3398",
+      "bytes": 3967
     },
     {
       "path": "session/dump_obs.py",
@@ -23624,6 +23719,11 @@
       "bytes": 1350
     },
     {
+      "path": "session/fix_manifest_ev.py",
+      "sha256": "558ea67df30f99413a739a60ff518bc92a480150450dfdc9075fbdba5521b7e9",
+      "bytes": 381
+    },
+    {
       "path": "session/flip-trustroot.ps1",
       "sha256": "756b8f3ac5389266f25e7225ef6ae4ccccf35e750e9ebfc62615c1206376975a",
       "bytes": 210
@@ -23652,6 +23752,11 @@
       "path": "session/gen_obs195.py",
       "sha256": "d9d22d866eefd7571e02ec0fb4392fc1b06a67b09873b7a19e93b1fbe560fe32",
       "bytes": 1180
+    },
+    {
+      "path": "session/gen_obs200.py",
+      "sha256": "f7cc81fb896b9a26ee39ce6154d664d3990af5328a10a55d83f37ee64c482e42",
+      "bytes": 1107
     },
     {
       "path": "session/gen_observed.py",
@@ -23767,6 +23872,16 @@
       "path": "session/poll-78.ps1",
       "sha256": "59d38e76fb1ac9e3e8533e1b8a80aa1f67d51dcde50ca25227552aac8f559854",
       "bytes": 2391
+    },
+    {
+      "path": "session/prep_promo2.py",
+      "sha256": "67c2a3962cc6ea38b6ad34dbbf03c30ce02e2878863a6f67d9b9045fdf3dd164",
+      "bytes": 1649
+    },
+    {
+      "path": "session/prep_promo3.py",
+      "sha256": "56395812a666a59999a57b48574a8360a8d49c5c1f3141691a3c4ad8c563b930",
+      "bytes": 1705
     },
     {
       "path": "session/push-tr-b4.ps1",
@@ -24079,6 +24194,11 @@
       "bytes": 4392
     },
     {
+      "path": "session/verify_promo.py",
+      "sha256": "bf77715751249a6e66f88ce39543ce67b83dd3952c8adde6aabf044ae0ac816d",
+      "bytes": 908
+    },
+    {
       "path": "session/write-b3-formal.ps1",
       "sha256": "421a1d6ba83f0a12526e990123b16ccc48a434333ec08672dcea19254a433f82",
       "bytes": 1125
@@ -24097,6 +24217,16 @@
       "path": "session/write-b5-v2.ps1",
       "sha256": "9dd39d9dbc6e46cffaf684d3ddc654f42665a90ec0a4a66c6a3484580a0de868",
       "bytes": 1739
+    },
+    {
+      "path": "session/write_195_formal.py",
+      "sha256": "ebead9787915256db6c646fd7fed48cc188d1ea34f5727830df6c511961a3e2b",
+      "bytes": 1751
+    },
+    {
+      "path": "session/write_200_formal.py",
+      "sha256": "dc20b0c2aa1c65e217734fcb0e38a25e86fe65088e14e5a0b66d321af5847467",
+      "bytes": 1695
     },
     {
       "path": "session/write_b5_docs.py",

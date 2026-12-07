@@ -1,16 +1,15 @@
-# 剩餘 96 案裁定（R8）
+# 剩餘 91 案裁定（R8）
 
-本檔逐案裁定剩餘責任；不是 PASS。`EVIDENCE_AVAILABLE` 表示已有可用證據但尚未完成正式裁決。
+本檔逐案裁定剩餘責任；不是 PASS。
 
 ## AGGREGATE_PENDING（2）
 
 - `SRC05:G3` — depends on remaining domain cases（證據：195/291 executed）
 - `SRC05:G8` — depends on all gates and zero blocking CR（證據：—）
 
-## EVIDENCE_AVAILABLE（31）
+## EVIDENCE_AVAILABLE（28）
 
 - `SRC05:G2` — formal gate adjudication pending（證據：B4 clean rebuild (pytest+chain)）
-- `SRC05:T12` — README-declared completion not modelled（證據：changed expected rejected (AC-012/T15)）
 - `SRC06:G-BASELINE` — formal gate adjudication pending（證據：single-writer/AC06）
 - `SRC06:G-INDEPENDENCE` — fresh independent review pending（證據：trust-root verifier + protected run）
 - `SRC06:G-EVIDENCE` — open findings closure pending（證據：manifest bindings + raw）
@@ -36,8 +35,6 @@
 - `CTRL01:G02` — formal adjudication pending（證據：single writer/frozen set）
 - `CTRL01:AC03` — formal host readback pending（證據：CHAT-WORK-INSTALL.json）
 - `CTRL01:AC09` — RCA narrative pending（證據：SRC06:T-NEG）
-- `CTRL01:PB-N03` — formal adjudication pending（證據：invalid role rejected (AC01)）
-- `CTRL01:PB-N06` — formal adjudication pending（證據：HOLD not executable (T02)）
 - `CTRL01:PB-N07` — formal adjudication pending（證據：forged PASS rejected (T-RAW)）
 - `CTRL01:PB-N08` — formal adjudication pending（證據：T-RERUN/T23）
 
@@ -84,9 +81,8 @@
 - `CTRL01:G05` — independent trust domain/JQ（證據：—）
 - `CTRL01:G07` — matched A/B measurement（證據：—）
 
-## PARTIAL_EVIDENCE（29）
+## PARTIAL_EVIDENCE（27）
 
-- `SRC04:T19` — freshness/expiry re-verification not exposed（證據：assure.consume exact/refs; no CLI max_age）
 - `SRC04:T20` — negative co-change-of-oracle test not executed（證據：trust-root branch + protected verifier）
 - `SRC04:T21` — trusted producer chain not independently adjudicated（證據：manifest scope/subject bindings）
 - `SRC04:T29` — aggregate SHA/source adjudication not performed（證據：workflow required checks）
@@ -104,7 +100,6 @@
 - `SRC06:G-HOST` — per-host install/trigger evidence is session-level（證據：probe T06/AC-003）
 - `SRC06:G-VERIFY` — 195-case formal run pending promotion（證據：formal 86/88 run）
 - `SRC06:T-TRACE` — multi-round exception trace partially covered（證據：AC01/T01）
-- `SRC06:T-ROUTE` — profile selection not implemented（證據：micro path (T25)）
 - `SRC06:T-CI` — cancel/skip/fake-check scenarios not exercised（證據：dispatch runs）
 - `CTRL01:PB-G02` — reviewer independent reverse-check pending（證據：AC01 trace）
 - `CTRL01:PB-G06` — native artifact roundtrip pending（證據：T14/AC16）

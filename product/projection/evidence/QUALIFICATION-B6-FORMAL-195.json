@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "QUALIFICATION_PRODUCT_SUBJECT_FORMAL",
+  "generated_at": "2026-12-07T23:55:17+08:00",
+  "verdict": "PASS",
+  "scope": "product-thin",
+  "candidate_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "run": {
+    "id": "47858687780",
+    "url": "https://github.com/shw097-team/PA-ASES/actions/runs/47858687780"
+  },
+  "promotion": {
+    "old": "e15c28432887607878e10ef1fea9e37f8f758422",
+    "new": "f96456caa46ba2a9fcbb0aca3313110114cc5491",
+    "receipt": "evidence/PROMOTION-RECEIPT-195.json",
+    "second_run": 47859532263
+  },
+  "trust_root": {
+    "commit": "f96456caa46ba2a9fcbb0aca3313110114cc5491",
+    "exact_set": 195,
+    "trusted_harness_sha256": "b456c8f151f89f572b8f773e9caef86aaae90806e2462bd6504fd1c02ebf2c5b",
+    "trusted_observed_sha256": "a6778b2b07c1003e402bd7d91da41be5275f922f6e67dfcf204fe46f08525bd0"
+  },
+  "product_subject": {
+    "ok": true,
+    "checks": 197,
+    "all_true": true
+  },
+  "required_checks": {
+    "candidate_map": true,
+    "metamorphic": true,
+    "structural": true,
+    "behaviour": true,
+    "extended_calibration": true,
+    "product_subject": true
+  },
+  "structural": {
+    "exit": 0,
+    "errors": [],
+    "mutants": {
+      "missing_case": true,
+      "duplicate_case": true,
+      "changed_expected": true,
+      "empty_set": true,
+      "unknown_case": true,
+      "false_status": true,
+      "wrong_digest": true
+    }
+  },
+  "manifest_sha256": "7bb1df03ee5bbc8ade335e526b69c7ea2855b1b06b3b799143a260b3bf7c9c8c"
+}

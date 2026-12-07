@@ -2,12 +2,12 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 195,
-  "remaining": 96,
+  "executed": 200,
+  "remaining": 91,
   "counts": {
     "HUMAN_REQUIRED": 18,
-    "PARTIAL_EVIDENCE": 29,
-    "EVIDENCE_AVAILABLE": 31,
+    "PARTIAL_EVIDENCE": 27,
+    "EVIDENCE_AVAILABLE": 28,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
     "UNRESOLVED": 3,
@@ -22,14 +22,6 @@
       "status": "HUMAN_REQUIRED",
       "evidence": "—",
       "blocker": "owner intervention count is not instrumented; needs a measured run"
-    },
-    {
-      "case_id": "SRC04:T19",
-      "expected": "exact refs 與可信時間；失效重驗",
-      "class": "EVIDENCE",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "assure.consume exact/refs; no CLI max_age",
-      "blocker": "freshness/expiry re-verification not exposed"
     },
     {
       "case_id": "SRC04:T20",
@@ -174,14 +166,6 @@
       "status": "UNRESOLVED",
       "evidence": "—",
       "blocker": "dual-controller refusal is not implemented as a product check"
-    },
-    {
-      "case_id": "SRC05:T12",
-      "expected": "降低 outcome/acceptance 或以代理指標/README 宣告完成→拒絕",
-      "class": "GOVERNANCE",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "changed expected rejected (AC-012/T15)",
-      "blocker": "README-declared completion not modelled"
     },
     {
       "case_id": "SRC05:T13",
@@ -390,14 +374,6 @@
       "status": "EVIDENCE_AVAILABLE",
       "evidence": "consume rejections (T15)",
       "blocker": "supersession authority not modelled"
-    },
-    {
-      "case_id": "SRC06:T-ROUTE",
-      "expected": "Micro 不全量重編；Complex/Quant/Sem 必需 profile 被選擇；未知 risk 不降級",
-      "class": "GOVERNANCE",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "micro path (T25)",
-      "blocker": "profile selection not implemented"
     },
     {
       "case_id": "SRC06:T-SURFACE",
@@ -752,22 +728,6 @@
       "blocker": "RCA narrative pending"
     },
     {
-      "case_id": "CTRL01:PB-N03",
-      "expected": "拒絕配置、不得編制有效基線",
-      "class": "NEGATIVE",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "invalid role rejected (AC01)",
-      "blocker": "formal adjudication pending"
-    },
-    {
-      "case_id": "CTRL01:PB-N06",
-      "expected": "不得 BOOTSTRAP_READY；受限 preflight 或 HOLD",
-      "class": "NEGATIVE",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "HOLD not executable (T02)",
-      "blocker": "formal adjudication pending"
-    },
-    {
       "case_id": "CTRL01:PB-N07",
       "expected": "拒絕正式 PASS",
       "class": "NEGATIVE",
@@ -784,5 +744,5 @@
       "blocker": "formal adjudication pending"
     }
   ],
-  "note": "Status is an adjudication of the remaining responsibility, not a PASS. EVIDENCE_AVAILABLE means valid artifacts exist but formal adjudication is still required."
+  "note": "Status is an adjudication of the remaining responsibility, not a PASS."
 }

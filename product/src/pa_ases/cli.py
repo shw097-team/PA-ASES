@@ -75,6 +75,7 @@ def main(argv=None) -> int:
     ac.add_argument("--exact", required=True)
     ac.add_argument("--subject", required=True)
     ac.add_argument("--oracle", required=True)
+    ac.add_argument("--max-age", type=float, help="拒收超過此秒數的 receipt")
 
     pa = sub.add_parser("poc0-accept", help="跑 PoC0 P0-01..50 全部案例（本機）")
     pa.add_argument("--root", required=True)
@@ -151,7 +152,8 @@ def main(argv=None) -> int:
             oracle = read_json(Path(a.oracle))
             from .assure import tree_digest
             result = consume(Path(a.receipt), expected_exact=[x for x in a.exact.split(",") if x],
-                             expected_subject_digest=tree_digest(Path(a.subject)), oracle=oracle)
+                             expected_subject_digest=tree_digest(Path(a.subject)), oracle=oracle,
+                             max_age_seconds=a.max_age)
             _print(result)
             if result.get("verdict") != "ACCEPTED":
                 exit_code = 1
