@@ -77,4 +77,12 @@
   ,"SRC05:AC-022": "small/medium/large 三個 fixture；G1/G4"
   ,"CTRL01:AC13": "預算/時間/配額/重試上限、禁止重設"
   ,"CTRL01:AC06": "單一 Writer，非法修改與重複規格拒絕"
+  ,"CTRL01:AC01": "原意 atom exact coverage、雙向 trace、否定條件"
+  ,"CTRL01:AC02": "歷史否決/取代、候選 vs 核准、缺原件不腦補"
+  ,"CTRL01:AC05": "真 Blueprint 交接/匯入、schema/ref/version roundtrip"
+  ,"CTRL01:AC12": "中斷、checkpoint、重啟、未知效果 reconcile"
+  ,"SRC05:AC-005": "AC-005：私人 repo、資料外流與公開發布拒絕；G6"
+  ,"SRC05:AC-007": "AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8"
+  ,"SRC05:AC-011": "AC-011：每切片可執行、可驗證、可回退；G1/G2/G7"
+  ,"SRC05:AC-014": "AC-014：負面權限測試、設定證據與安全掃描；G6"
 }

@@ -60,7 +60,9 @@ PRODUCT_THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
                 "SRC05:AC-S01", "SRC05:AC-S02", "SRC05:AC-S04",
                 "SRC05:AC-S07", "SRC05:AC-S08", "SRC05:AC-S11",
                 "SRC05:AC-019", "SRC05:AC-020", "SRC05:AC-022",
-                "CTRL01:AC13", "CTRL01:AC06"]
+                "CTRL01:AC13", "CTRL01:AC06",
+                "CTRL01:AC01", "CTRL01:AC02", "CTRL01:AC05", "CTRL01:AC12",
+                "SRC05:AC-005", "SRC05:AC-007", "SRC05:AC-011", "SRC05:AC-014"]
 
 
 def verify_product_subject(base, cand, scope):
@@ -78,36 +80,75 @@ def verify_product_subject(base, cand, scope):
     try:
         summary = json.loads(summary_path.read_text(encoding="utf-8"))
         oracle = json.loads((ROOT / "qualification/product/oracle.json").read_text(encoding="utf-8"))
+        observed_frozen = json.loads(
+            (ROOT / "qualification/product/observed.json").read_text(encoding="utf-8"))
+        observed_expected = observed_frozen["cases"]
+        harness_sha = sha(ROOT / "qualification/product/harness.py")
     except Exception as exc:
         out["reason"] = "SUMMARY_UNREADABLE: " + str(exc)
         return out
     cases = summary.get("cases") or []
-    identity = (summary.get("exact_set") == PRODUCT_THIN
+    ids = [c.get("case_id") for c in cases]
+    raws = [c.get("raw") for c in cases]
+    identity = (summary.get("schema_version") == 1
+                and summary.get("kind") == "PRODUCT_SUBJECT_SUMMARY"
+                and summary.get("exact_set") == PRODUCT_THIN
                 and summary.get("subject_sha") == cand
                 and summary.get("verdict") == "PASS"
-                and len(cases) == len(PRODUCT_THIN))
+                and ids == PRODUCT_THIN
+                and len(set(ids)) == len(ids)
+                and len(set(raws)) == len(raws))
+    harness_binding = summary.get("harness_sha256") == harness_sha
     out["checks"]["identity"] = identity
-    ok = identity
+    out["checks"]["trusted_harness"] = harness_binding
+    out["case_details"] = {}
+    ok = identity and harness_binding
     for case in cases:
         cid = case.get("case_id")
         rel = str(case.get("raw") or "")
         parts = Path(rel).parts
         good = False
-        if cid in oracle and rel and not Path(rel).is_absolute() and ".." not in parts:
+        detail = "NOT_CHECKED"
+        if (cid in oracle and cid in observed_expected and rel
+                and not Path(rel).is_absolute() and ".." not in parts):
             raw = Path(base) / rel
             if raw.is_file():
                 data = raw.read_bytes()
-                if dsha(data) == case.get("raw_sha256") and case.get("exit") == 0:
+                if dsha(data) != case.get("raw_sha256"):
+                    detail = "RAW_DIGEST_MISMATCH"
+                elif case.get("exit") != 0:
+                    detail = "SUMMARY_EXIT_NONZERO"
+                else:
                     try:
                         doc = json.loads(data.decode("utf-8"))
                     except Exception:
                         doc = {}
-                    good = (doc.get("case_id") == cid
-                            and doc.get("expected") == oracle[cid]
-                            and doc.get("exit") == 0
-                            and doc.get("subject_sha") == cand)
+                    if doc.get("case_id") != cid:
+                        detail = "RAW_CASE_MISMATCH"
+                    elif doc.get("expected") != oracle[cid]:
+                        detail = "EXPECTED_NOT_FROZEN"
+                    elif doc.get("exit") != 0:
+                        detail = "RAW_SELF_REPORTED_FAIL"
+                    elif doc.get("subject_sha") != cand:
+                        detail = "SUBJECT_MISMATCH"
+                    elif doc.get("observed") != observed_expected[cid]:
+                        detail = "OBSERVED_REJECTED"
+                    elif not isinstance(doc.get("detail"), str):
+                        detail = "DETAIL_MISSING"
+                    else:
+                        good = True
+                        detail = "ACCEPTED"
+            else:
+                detail = "RAW_MISSING"
         out["checks"][cid or "?"] = good
+        out["case_details"][cid or "?"] = detail
         ok = ok and good
+    expected_checks = ["identity", "trusted_harness"] + PRODUCT_THIN
+    closure = (sorted(out["checks"]) == sorted(expected_checks)
+               and len(out["checks"]) == len(expected_checks)
+               and all(out["checks"].values()))
+    out["required_checks_ok"] = closure
+    ok = ok and closure
     out["ok"] = ok
     if not ok:
         out["reason"] = "PRODUCT_SUBJECT_FAILED"
@@ -236,12 +277,34 @@ def main():
     scope = os.environ.get("AMBP_SCOPE", "public-candidate")
     product = verify_product_subject(Path("product-subject"), cand, scope)
 
-    ok = (cand_ok and neg_ok
-          and structural["exit"] == 0 and not receipt.get("structural_errors")
-          and bool(receipt.get("known_bad_errors")) and all(receipt.get("mutants", {}).values())
-          and behaviour["exit"] == 0 and (behaviour["json"] or {}).get("verdict") == "PASS"
-          and ext["exit"] == 0 and (ext["json"] or {}).get("passed") is True
-          and (product["ok"] if product["required"] else True))
+    mutants = receipt.get("mutants") or {}
+    MUTANT_KEYS = ("missing_case", "duplicate_case", "changed_expected", "empty_set",
+                   "unknown_case", "false_status", "wrong_digest")
+    exact_rows = len((ROOT / "b2/exact-set.tsv").read_text(encoding="utf-8").splitlines()) - 1
+    structural_ok = (structural["exit"] == 0
+                     and receipt.get("structural_errors") == []
+                     and bool(receipt.get("known_bad_errors"))
+                     and sorted(mutants) == sorted(MUTANT_KEYS)
+                     and all(mutants.get(k) is True for k in MUTANT_KEYS)
+                     and receipt.get("checked_count") == receipt.get("expected_count")
+                     and receipt.get("checked_count") == exact_rows
+                     and exact_rows == 291)
+
+    bjson = behaviour["json"] or {}
+    fixture_manifest = json.loads(
+        (ROOT / "b2/fixtures/materialized/MANIFEST.json").read_text(encoding="utf-8"))
+    behaviour_total = len(fixture_manifest.get("files") or {})
+    behaviour_ok = (behaviour["exit"] == 0 and bjson.get("verdict") == "PASS"
+                    and behaviour_total > 0 and bjson.get("total") == behaviour_total
+                    and bjson.get("good_fail_cases") == []
+                    and bjson.get("bad_mismatch_cases") == [bjson.get("expected_bad_case")]
+                    and all((bjson.get("gate") or {}).values()))
+    ext_ok = ext["exit"] == 0 and (ext["json"] or {}).get("passed") is True
+    product_ok = product["ok"] if product["required"] else True
+    required_checks = {"candidate_map": cand_ok, "metamorphic": neg_ok,
+                       "structural": structural_ok, "behaviour": behaviour_ok,
+                       "extended_calibration": ext_ok, "product_subject": product_ok}
+    ok = all(required_checks.values())
 
     out = dict(receipt)
     out.update({
@@ -253,6 +316,9 @@ def main():
         "trusted_runner_sha256": sha(B2/"runner/run_acceptance.py"),
         "trusted_entry_sha256": sha(Path(__file__)),
         "trusted_cases_sha256": sha(ROOT/"acceptance/cases.tsv"),
+        "trusted_harness_sha256": sha(ROOT/"qualification/product/harness.py"),
+        "trusted_observed_sha256": sha(ROOT/"qualification/product/observed.json"),
+        "required_checks": required_checks,
         "product_claim": None, "protected_context": False,
         "note": "Baseline verification plus four metamorphic negatives, structural, behavioural and extended calibration.",
     })
@@ -266,7 +332,10 @@ def main():
         "trusted_ref": os.environ.get("GITHUB_WORKFLOW_REF", ""),
         "trusted_entry_sha256": sha(Path(__file__)),
         "trusted_runner_sha256": sha(B2/"runner/run_acceptance.py"),
+        "trusted_harness_sha256": sha(ROOT/"qualification/product/harness.py"),
+        "trusted_observed_sha256": sha(ROOT/"qualification/product/observed.json"),
         "baseline_sha256": sha(B2/"qualification-baseline.json"),
+        "required_checks": required_checks,
         "candidate_verification": {"ok": cand_ok, "checks": cand_checks},
         "metamorphic_negatives": {"ok": neg_ok, "checks": negatives},
         "structural": {"exit": structural["exit"], "receipt_sha256": sha(tmp) if tmp.exists() else None,

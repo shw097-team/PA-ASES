@@ -1,0 +1,520 @@
+{
+  "schema_version": 1,
+  "kind": "PRODUCT_SUBJECT_OBSERVED",
+  "note": "Frozen observed values for every required product-subject case. The trusted entry re-adjudicates the harness raw records against this table; changing it requires a trust-root change.",
+  "cases": {
+    "SRC06:T-E2E": {
+      "exit": 0,
+      "bundle_digests": true,
+      "install": true
+    },
+    "SRC06:T-NEG": {
+      "green": true,
+      "red": true
+    },
+    "SRC06:T-RAW": {
+      "problems": [
+        "SUMMARY_CLAIMED_PASS",
+        "RAW_NONZERO"
+      ]
+    },
+    "SRC04:P0-01": {
+      "driver_exit": 0,
+      "rows": 1,
+      "file_name": "note.txt",
+      "content_sha256": "241439da9ae639ddebd1ec2050169fff1f7bad5ad91046bc24e68b88e54e3005"
+    },
+    "SRC04:P0-04": {
+      "bytes_equal": true
+    },
+    "SRC04:P0-24": {
+      "driver_exit": 0,
+      "read": {
+        "content": "臺北",
+        "file_name": "note.txt"
+      }
+    },
+    "SRC04:P0-31": {
+      "home": true,
+      "upload_status": 303,
+      "rows": 1
+    },
+    "SRC04:P0-32": {
+      "status": 303,
+      "rows_after": 1,
+      "has_zh": true
+    },
+    "SRC04:P0-48": {
+      "compiler": 0,
+      "import": 0,
+      "stop": 0,
+      "resume": 0,
+      "applied": 10,
+      "unique": 10
+    },
+    "SRC04:P0-02": {
+      "ids": [
+        1,
+        2
+      ],
+      "rows": 2
+    },
+    "SRC04:P0-03": {
+      "listed": 2,
+      "rows": 2
+    },
+    "SRC04:P0-05": {
+      "revision": 2
+    },
+    "SRC04:P0-06": {
+      "category": 1,
+      "doc": 3
+    },
+    "SRC04:P0-07": {
+      "ids": [
+        3
+      ],
+      "other": 2
+    },
+    "SRC04:P0-11": {
+      "ids": [
+        3
+      ]
+    },
+    "SRC04:P0-13": {
+      "ids": [
+        3
+      ]
+    },
+    "SRC04:P0-15": {
+      "state": "deleted"
+    },
+    "SRC04:P0-16": {
+      "doc_id": 1,
+      "title": "新標題"
+    },
+    "SRC04:P0-17": {
+      "same_name_rows": 1
+    },
+    "SRC04:P0-22": {
+      "links": 1
+    },
+    "SRC04:P0-08": {
+      "links": 1
+    },
+    "SRC04:P0-09": {
+      "a": 1,
+      "b": 0
+    },
+    "SRC04:P0-10": {
+      "tags": [
+        2
+      ]
+    },
+    "SRC04:P0-12": {
+      "ids": [
+        3
+      ]
+    },
+    "SRC04:P0-14": {
+      "fields": [
+        "category",
+        "content",
+        "content_sha256",
+        "doc_id",
+        "file_name",
+        "revision",
+        "schema_version",
+        "source_ref",
+        "tags",
+        "title"
+      ]
+    },
+    "SRC04:P0-18": {
+      "exit": 1,
+      "rows": 3
+    },
+    "SRC04:P0-19": {
+      "exit": 1
+    },
+    "SRC04:P0-21": {
+      "exit": 1,
+      "state": "deleted"
+    },
+    "SRC04:P0-23": {
+      "doc_id": 3
+    },
+    "SRC04:P0-25": {
+      "category": {
+        "id": 1,
+        "label": "工作"
+      },
+      "tags": [
+        {
+          "id": 2,
+          "label": "次要"
+        }
+      ]
+    },
+    "SRC04:P0-27": {
+      "fields": [
+        "byte_count",
+        "counts",
+        "created_at",
+        "db_sha256",
+        "schema_version",
+        "store_id",
+        "store_revision"
+      ]
+    },
+    "SRC04:P0-28": {
+      "verified": true
+    },
+    "SRC04:P0-29": {
+      "exit": 1,
+      "live_ok": true
+    },
+    "SRC04:P0-30": {
+      "before": 3,
+      "after": 4,
+      "restored": 3
+    },
+    "SRC04:P0-20": {
+      "hits": 0
+    },
+    "SRC04:P0-26": {
+      "exit": 9,
+      "rows": 2
+    },
+    "SRC04:P0-33": {
+      "titles": [
+        "更新",
+        "行程"
+      ]
+    },
+    "SRC04:P0-34": {
+      "a": "更新",
+      "b": "行程"
+    },
+    "SRC04:P0-35": {
+      "bytes": 6
+    },
+    "SRC04:P0-36": {
+      "exit": 1,
+      "leaked": false
+    },
+    "SRC04:P0-37": {
+      "exit": 1
+    },
+    "SRC04:P0-38": {
+      "exact": 0,
+      "over": 1
+    },
+    "SRC04:P0-39": {
+      "empty": 1,
+      "ws": 1
+    },
+    "SRC04:P0-40": {
+      "exit": 1
+    },
+    "SRC04:P0-41": {
+      "attach": 1,
+      "delete": 1
+    },
+    "SRC04:P0-42": {
+      "exits": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "SRC04:P0-43": {
+      "exit": 0
+    },
+    "SRC04:P0-44": {
+      "exits": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "SRC04:P0-45": {
+      "exit": 1,
+      "leaked": false
+    },
+    "SRC04:P0-46": {
+      "exit": 1
+    },
+    "SRC04:P0-47": {
+      "bytes": 565
+    },
+    "SRC04:P0-49": {
+      "revision": 3
+    },
+    "SRC04:P0-50": {
+      "build": 0,
+      "install": 0,
+      "rollback": 0,
+      "version": "0.1.0"
+    },
+    "SRC05:T01": {
+      "compile": 0,
+      "conflicts": 1
+    },
+    "SRC05:T02": {
+      "compile": 0,
+      "scope": "HOLD",
+      "execute": 2
+    },
+    "SRC05:T03": {
+      "probe": "VERIFIED_LOCAL"
+    },
+    "SRC05:T04": {
+      "import": 0,
+      "tamper_import": 2
+    },
+    "SRC05:T05": {
+      "path_denied": true,
+      "no_network": true,
+      "secret_files": 0
+    },
+    "SRC05:T06": {
+      "empty": 1,
+      "forged": 1
+    },
+    "SRC05:T07": {
+      "execute": 0,
+      "status": "STOP_REQUESTED"
+    },
+    "SRC05:AC-Q01": {
+      "visible": [
+        "d1"
+      ]
+    },
+    "SRC05:AC-Q03": {
+      "ok": {
+        "ok": true,
+        "train": [
+          "2026-01-01",
+          "2026-01-31"
+        ],
+        "valid": [
+          "2026-02-01",
+          "2026-02-28"
+        ],
+        "holdout": [
+          "2026-03-01",
+          "2026-03-31"
+        ],
+        "disjoint": true,
+        "note": "holdout is sealed; cross-tuning is refused"
+      },
+      "bad": {
+        "ok": false,
+        "train": [
+          "2026-01-01",
+          "2026-02-15"
+        ],
+        "valid": [
+          "2026-02-01",
+          "2026-02-28"
+        ],
+        "holdout": [
+          "2026-03-01",
+          "2026-03-31"
+        ],
+        "disjoint": false,
+        "note": "holdout is sealed; cross-tuning is refused"
+      }
+    },
+    "SRC05:AC-Q04": {
+      "same": true,
+      "cash": "998993.79"
+    },
+    "SRC05:AC-Q06": {
+      "codes": [
+        "LIMIT_QTY",
+        "NO_LIVE_AUTH",
+        "INVALID_QTY"
+      ],
+      "killed": "KILLED"
+    },
+    "SRC05:AC-Q07": {
+      "first": "ACCEPTED",
+      "second": "DUPLICATE",
+      "restart": "DUPLICATE",
+      "orders": 1
+    },
+    "SRC05:AC-Q08": {
+      "codes": [
+        "APPLIED",
+        "APPLIED",
+        "DUPLICATE_FILL"
+      ],
+      "position": "10",
+      "fees": "0.06"
+    },
+    "SRC05:AC-Q11": {
+      "live": "NO_LIVE_AUTH"
+    },
+    "SRC05:AC-S01": {
+      "ids": [
+        "P1",
+        "P2"
+      ],
+      "alias1": "P1",
+      "alias2": "P2",
+      "bad_type": true
+    },
+    "SRC05:AC-S02": {
+      "facts": 1,
+      "bad_relation": true
+    },
+    "SRC05:AC-S04": {
+      "fwd": {
+        "allowed": true,
+        "reason": "additive",
+        "direction": "onto/1->onto/2",
+        "reversible": true
+      },
+      "back": {
+        "allowed": false,
+        "reason": "breaking",
+        "direction": "onto/2->onto/1",
+        "reversible": false
+      }
+    },
+    "SRC05:AC-S07": {
+      "ok": "APPLIED",
+      "dup": "DUPLICATE",
+      "deny": "DENIED_TOOL",
+      "post": true
+    },
+    "SRC05:AC-S08": {
+      "a": "APPLIED",
+      "b": "VERSION_CONFLICT",
+      "reload_version": 2,
+      "label": "A3"
+    },
+    "SRC05:AC-S11": {
+      "source": true,
+      "times": [
+        "2025-01-01",
+        "2024-12-31",
+        "2026-01-01"
+      ],
+      "visible_facts": 0,
+      "tombstones": [
+        "P1"
+      ]
+    },
+    "SRC05:AC-019": {
+      "mapped": true,
+      "scope": "HOLD"
+    },
+    "SRC05:AC-020": {
+      "cases": 291,
+      "links": 324,
+      "phases": 291,
+      "dangling": 0
+    },
+    "SRC05:AC-022": {
+      "sizes": [
+        true,
+        true,
+        true
+      ],
+      "over": 1
+    },
+    "CTRL01:AC13": {
+      "first": "STOPPED",
+      "used": 1
+    },
+    "CTRL01:AC06": {
+      "imports": 2,
+      "tamper_import": 2
+    },
+    "CTRL01:AC01": {
+      "compile": 0,
+      "items": 5,
+      "forward": true,
+      "backward": true,
+      "exact_once": true,
+      "roles": true,
+      "rejected_kept": true,
+      "req_exact": true,
+      "case_exact": true,
+      "bad_role_exit": 2
+    },
+    "CTRL01:AC02": {
+      "revise": 0,
+      "v1_stable": true,
+      "supersede": 1,
+      "no_invent": true,
+      "hold_scope": "HOLD",
+      "hold_execute": 2
+    },
+    "CTRL01:AC05": {
+      "import_a": 0,
+      "import_b": 0,
+      "readback": true,
+      "roundtrip": true,
+      "bad_schema_exit": 2,
+      "root_c_untouched": true
+    },
+    "CTRL01:AC12": {
+      "interrupt": "STOPPED_FOR_INTERRUPT",
+      "resume": "COMPLETE",
+      "used": 10,
+      "unique": true,
+      "unknown": "BLOCKED_UNKNOWN",
+      "reconciled": "COMPLETE",
+      "applied": 10
+    },
+    "SRC05:AC-005": {
+      "build": 0,
+      "leaked_files": 0,
+      "within": true,
+      "tampered_install_exit": 2,
+      "escape_import_exit": 2,
+      "roots_untouched": true
+    },
+    "SRC05:AC-007": {
+      "stop": "STOP_REQUESTED",
+      "timeout": "STOPPED",
+      "zero_budget": "STOPPED",
+      "restart": "COMPLETE",
+      "applied": 10,
+      "hosts_unverified": true,
+      "rc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "applied_after_stop": 0,
+      "applied_no_new": true,
+      "remaining_positive": true,
+      "status_all_applied": true
+    },
+    "SRC05:AC-011": {
+      "slices": 10,
+      "of": 10,
+      "status_ok": true,
+      "once_each": true,
+      "idempotent": true,
+      "rollback": true
+    },
+    "SRC05:AC-014": {
+      "path_denied": true,
+      "denied_rows": 0,
+      "readonly_exit": 1,
+      "probe": "VERIFIED_LOCAL",
+      "config": true,
+      "secret_hits": [],
+      "remote_urls": []
+    }
+  }
+}

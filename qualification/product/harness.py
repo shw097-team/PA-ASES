@@ -54,7 +54,9 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC05:AC-S01", "SRC05:AC-S02", "SRC05:AC-S04",
         "SRC05:AC-S07", "SRC05:AC-S08", "SRC05:AC-S11",
         "SRC05:AC-019", "SRC05:AC-020", "SRC05:AC-022",
-        "CTRL01:AC13", "CTRL01:AC06"]
+        "CTRL01:AC13", "CTRL01:AC06",
+        "CTRL01:AC01", "CTRL01:AC02", "CTRL01:AC05", "CTRL01:AC12",
+        "SRC05:AC-005", "SRC05:AC-007", "SRC05:AC-011", "SRC05:AC-014"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -1089,6 +1091,415 @@ class Harness:
                     and rc_t != 0 and cur_after["bundle_digest"] == cur["bundle_digest"],
                     {"imports": len(imports), "tamper_import": rc_t})
 
+    def case_ctrl_batch(self):
+        """CTRL01/AC-01x: intent atoms, history, blueprint handoff and reconcile."""
+        # ---------- CTRL01:AC01 exact atom coverage, two-way trace, negative condition
+        src = dict(SOURCES)
+        src["revision"] = "ctrl01-v1"
+        src["turns"] = [
+            {"id": "T1", "role": "explicit", "text": "私人文件庫，只存在本機"},
+            {"id": "T2", "role": "explicit", "text": "可匯出 JSON"},
+            {"id": "T3", "role": "rejected", "text": "不要公開私人內容"},
+            {"id": "T4", "role": "inferred", "text": "預設 127.0.0.1 介面"},
+            {"id": "T5", "role": "conflict", "conflict_id": "C1", "supersedes": ["T2"],
+             "text": "匯出限本機，不走雲端"},
+        ]
+        src["requirements"] = [{"id": "REQ-101", "text": "保存內容"},
+                               {"id": "REQ-102", "text": "本機匯出"}]
+        src["acceptance_cases"] = [{"id": "CASE-101", "expected": "保存可讀回"},
+                                   {"id": "CASE-102", "expected": "匯出含 sha256"}]
+        ac01 = self.work / "ac01.json"
+        ac01.write_text(json.dumps(src, ensure_ascii=False), encoding="utf-8")
+        b1 = self.work / "ac01-bundle"
+        rc_c, _meta, _ = self.cli("compile", "--sources", str(ac01), "--out", str(b1))
+        disc = json.loads((b1 / "discovery.json").read_text(encoding="utf-8")) \
+            if (b1 / "discovery.json").is_file() else {}
+        items = disc.get("items") or []
+        src_ids = [t["id"] for t in src["turns"]]
+        item_ids = [i.get("turn") for i in items]
+        forward = all(i.get("turn") in src_ids for i in items)
+        backward = set(src_ids) <= set(item_ids)
+        exact_once = len(items) == len(src_ids) and len(set(item_ids)) == len(item_ids)
+        roles_ok = [i.get("role") for i in items] == [t["role"] for t in src["turns"]]
+        rejected_kept = any(i.get("role") == "rejected" and i.get("text") == "不要公開私人內容"
+                            for i in items)
+        pack02 = (b1 / "packs" / "02-domain-requirements.md").read_text(encoding="utf-8") \
+            if (b1 / "packs" / "02-domain-requirements.md").is_file() else ""
+        pack04 = (b1 / "packs" / "04-implementation-verification.md").read_text(encoding="utf-8") \
+            if (b1 / "packs" / "04-implementation-verification.md").is_file() else ""
+        req_exact = all(pack02.count(r["id"]) == 1 for r in src["requirements"])
+        case_exact = all(pack04.count(c["id"]) == 1 for c in src["acceptance_cases"])
+        bad = dict(src)
+        bad["turns"] = list(src["turns"]) + [{"id": "T9", "role": "granted", "text": "x"}]
+        pbad = self.work / "ac01-bad.json"
+        pbad.write_text(json.dumps(bad, ensure_ascii=False), encoding="utf-8")
+        rc_bad, _, _ = self.cli("compile", "--sources", str(pbad),
+                                "--out", str(self.work / "ac01-bad-bundle"))
+        self.record("CTRL01:AC01",
+                    rc_c == 0 and exact_once and forward and backward and roles_ok
+                    and rejected_kept and req_exact and case_exact and rc_bad != 0,
+                    {"compile": rc_c, "items": len(items), "forward": forward,
+                     "backward": backward, "exact_once": exact_once, "roles": roles_ok,
+                     "rejected_kept": rejected_kept, "req_exact": req_exact,
+                     "case_exact": case_exact, "bad_role_exit": rc_bad})
+
+        # ---------- CTRL01:AC02 history/supersede, candidate vs approved, no invention
+        v1_meta = json.loads((b1 / "bundle.json").read_text(encoding="utf-8"))
+        v1_hashes = {f["path"]: f["sha256"] for f in v1_meta["files"]}
+        change = {"revision": "ctrl01-v2", "reason": "Owner 追加核准：匯出限本機",
+                  "affected_cases": ["CTRL01:AC02"], "source_refs": ["T5"]}
+        pchg = self.work / "ac02-change.json"
+        pchg.write_text(json.dumps(change, ensure_ascii=False), encoding="utf-8")
+        v2 = self.work / "ac02-v2"
+        if v2.exists():
+            shutil.rmtree(v2)
+        rc_rev, _rev, _ = self.cli("revise", "--base", str(b1), "--change", str(pchg),
+                                   "--out", str(v2))
+        v2_meta = json.loads((v2 / "bundle.json").read_text(encoding="utf-8")) \
+            if (v2 / "bundle.json").is_file() else {}
+        rev_rec = json.loads((v2 / "revision.json").read_text(encoding="utf-8")) \
+            if (v2 / "revision.json").is_file() else {}
+        v1_stable = all(hashlib.sha256((b1 / rel).read_bytes()).hexdigest() == digest
+                        for rel, digest in v1_hashes.items())
+        supersede = [c for c in disc.get("conflicts", []) if c.get("supersedes") == ["T2"]]
+        miss = dict(SOURCES)
+        miss["turns"] = [{"id": "T1", "role": "explicit", "text": "x"},
+                         {"id": "T9", "role": "missing", "blocking": True, "text": "缺原件"}]
+        pmiss = self.work / "ac02-missing.json"
+        pmiss.write_text(json.dumps(miss, ensure_ascii=False), encoding="utf-8")
+        out_miss = self.work / "ac02-missing"
+        if out_miss.exists():
+            shutil.rmtree(out_miss)
+        rc_m, _, _ = self.cli("compile", "--sources", str(pmiss), "--out", str(out_miss))
+        no_invent = rc_m != 0 and not out_miss.exists()
+        hold = dict(SOURCES)
+        hold["attachments"] = [{"id": "M9", "name": "spec.pdf"}]
+        phold = self.work / "ac02-hold.json"
+        phold.write_text(json.dumps(hold, ensure_ascii=False), encoding="utf-8")
+        bhold = self.work / "ac02-hold"
+        rc_h, _, _ = self.cli("compile", "--sources", str(phold), "--out", str(bhold))
+        hmeta = json.loads((bhold / "bundle.json").read_text(encoding="utf-8")) \
+            if (bhold / "bundle.json").is_file() else {}
+        rc_hi, _, _ = self.cli("import", "--bundle", str(bhold),
+                               "--root", str(self.work / "ac02-hold-root"))
+        rc_he, _, _ = self.cli("execute", "--root", str(self.work / "ac02-hold-root"),
+                               "--sources", str(phold), "--bundle", str(bhold))
+        held = rc_h == 0 and hmeta.get("scope_state") == "HOLD" and rc_hi == 0 and rc_he != 0
+        self.record("CTRL01:AC02",
+                    rc_rev == 0 and v2_meta.get("base_ref") == v1_meta.get("bundle_digest")
+                    and rev_rec.get("base_digest") == v1_meta.get("bundle_digest")
+                    and v2_meta.get("revision") == "ctrl01-v2" and v1_stable
+                    and bool(supersede) and no_invent and held,
+                    {"revise": rc_rev, "v1_stable": v1_stable, "supersede": len(supersede),
+                     "no_invent": no_invent, "hold_scope": hmeta.get("scope_state"),
+                     "hold_execute": rc_he})
+
+        # ---------- CTRL01:AC05 real blueprint handoff/import, schema/ref/version roundtrip
+        root_a = self.work / "ac05-root-a"
+        root_b = self.work / "ac05-root-b"
+        rc_i1, imp1, _ = self.cli("import", "--bundle", str(b1), "--root", str(root_a))
+        copy_dir = self.work / "ac05-copy"
+        if copy_dir.exists():
+            shutil.rmtree(copy_dir)
+        shutil.copytree(b1, copy_dir)
+        rc_i2, imp2, _ = self.cli("import", "--bundle", str(copy_dir), "--root", str(root_b))
+        digest = v1_meta["bundle_digest"]
+        cur_a = json.loads((root_a / "current.json").read_text(encoding="utf-8")) \
+            if (root_a / "current.json").is_file() else {}
+        import_rec = json.loads((root_b / "imports" / digest[:16] / "import.json")
+                                .read_text(encoding="utf-8")) \
+            if (root_b / "imports" / digest[:16] / "import.json").is_file() else {}
+        declared = {f["path"]: f["sha256"] for f in v1_meta["files"]}
+        readback_ok = import_rec.get("readback") == declared
+        roundtrip = (v1_meta["schema_version"] == 1
+                     and v1_meta["revision"] == src["revision"]
+                     and v1_meta["target_ref"] == src["target_ref"]
+                     and cur_a.get("revision") == src["revision"]
+                     and cur_a.get("bundle_digest") == digest)
+        bad_bdir = self.work / "ac05-bad"
+        if bad_bdir.exists():
+            shutil.rmtree(bad_bdir)
+        shutil.copytree(b1, bad_bdir)
+        bj = json.loads((bad_bdir / "bundle.json").read_text(encoding="utf-8"))
+        bj["schema_version"] = 99
+        (bad_bdir / "bundle.json").write_text(json.dumps(bj, ensure_ascii=False), encoding="utf-8")
+        rc_i3, _, _ = self.cli("import", "--bundle", str(bad_bdir),
+                               "--root", str(self.work / "ac05-root-c"))
+        not_touched = not (self.work / "ac05-root-c" / "current.json").exists()
+        self.record("CTRL01:AC05",
+                    rc_i1 == rc_i2 == 0 and imp1.get("bundle_digest") == digest
+                    and imp2.get("bundle_digest") == digest and readback_ok and roundtrip
+                    and rc_i3 != 0 and not_touched,
+                    {"import_a": rc_i1, "import_b": rc_i2, "readback": readback_ok,
+                     "roundtrip": roundtrip, "bad_schema_exit": rc_i3,
+                     "root_c_untouched": not_touched})
+
+        # ---------- CTRL01:AC12 interrupt, checkpoint, restart, unknown-effect reconcile
+        aroot = self.work / "ac12"
+        psrc = self.work / "ac12.json"
+        psrc.write_text(json.dumps(SOURCES, ensure_ascii=False), encoding="utf-8")
+        self.cli("compile", "--sources", str(psrc), "--out", str(aroot / "bundle"))
+        self.cli("import", "--bundle", str(aroot / "bundle"), "--root", str(aroot / "exec"))
+        rc_a1, r1, _ = self.cli("execute", "--root", str(aroot / "exec"), "--sources", str(psrc),
+                                "--bundle", str(aroot / "bundle"), "--stop-after", "1")
+        part1 = json.loads((aroot / "exec" / "state" / "partial.json").read_text(encoding="utf-8")) \
+            if (aroot / "exec" / "state" / "partial.json").is_file() else {}
+        rc_a2, r2, _ = self.cli("execute", "--root", str(aroot / "exec"), "--sources", str(psrc),
+                                "--bundle", str(aroot / "bundle"))
+        budget = json.loads((aroot / "exec" / "state" / "budget.json").read_text(encoding="utf-8")) \
+            if (aroot / "exec" / "state" / "budget.json").is_file() else {}
+        ev_path = aroot / "exec" / "state" / "events.jsonl"
+        events = [json.loads(x) for x in ev_path.read_text(encoding="utf-8").splitlines() if x.strip()] \
+            if ev_path.is_file() else []
+        applied_ids = [e.get("task") for e in events if e.get("event") == "TaskApplied"]
+        dag_ids = [t["task_id"] for t in SOURCES["dag"]]
+        unique = len(applied_ids) == len(set(applied_ids)) == len(dag_ids)
+        target_cp = (aroot / "exec" / "state" / f"task-{dag_ids[-1]}.json")
+        cpdata = json.loads(target_cp.read_text(encoding="utf-8"))
+        cpdata["status"] = "UNKNOWN"
+        target_cp.write_text(json.dumps(cpdata, ensure_ascii=False), encoding="utf-8")
+        applied_before = len(applied_ids)
+        rc_a3, r3, _ = self.cli("execute", "--root", str(aroot / "exec"), "--sources", str(psrc),
+                                "--bundle", str(aroot / "bundle"))
+        unknown_note = (aroot / "exec" / "state" / "unknown.json").is_file()
+        events3 = [json.loads(x) for x in ev_path.read_text(encoding="utf-8").splitlines() if x.strip()]
+        applied_after = len([e for e in events3 if e.get("event") == "TaskApplied"])
+        cpdata["status"] = "APPLIED"
+        target_cp.write_text(json.dumps(cpdata, ensure_ascii=False), encoding="utf-8")
+        rc_a4, r4, _ = self.cli("execute", "--root", str(aroot / "exec"), "--sources", str(psrc),
+                                "--bundle", str(aroot / "bundle"))
+        events4 = [json.loads(x) for x in ev_path.read_text(encoding="utf-8").splitlines() if x.strip()]
+        applied_final = len([e for e in events4 if e.get("event") == "TaskApplied"])
+        self.record("CTRL01:AC12",
+                    rc_a1 == rc_a2 == rc_a3 == rc_a4 == 0
+                    and part1.get("status") == "STOPPED_FOR_INTERRUPT"
+                    and (r2 or {}).get("status") == "COMPLETE"
+                    and budget.get("used_tasks") == len(dag_ids) and unique
+                    and (r3 or {}).get("status") == "BLOCKED_UNKNOWN" and unknown_note
+                    and applied_after == applied_before
+                    and (r4 or {}).get("status") == "COMPLETE"
+                    and applied_final == applied_before,
+                    {"interrupt": part1.get("status"), "resume": (r2 or {}).get("status"),
+                     "used": budget.get("used_tasks"), "unique": unique,
+                     "unknown": (r3 or {}).get("status"), "reconciled": (r4 or {}).get("status"),
+                     "applied": applied_final})
+
+        # ---------- SRC05:AC-007 interrupt/timeout/auth block never fake completion
+        broot = self.work / "ac007"
+        psrc7 = self.work / "ac007.json"
+        psrc7.write_text(json.dumps(SOURCES, ensure_ascii=False), encoding="utf-8")
+        self.cli("compile", "--sources", str(psrc7), "--out", str(broot / "bundle"))
+        self.cli("import", "--bundle", str(broot / "bundle"), "--root", str(broot / "exec"))
+        state7 = broot / "exec" / "state"
+        state7.mkdir(parents=True, exist_ok=True)
+        ev7 = state7 / "events.jsonl"
+
+        def applied7():
+            if not ev7.is_file():
+                return 0
+            return len([json.loads(x) for x in ev7.read_text(encoding="utf-8").splitlines()
+                        if x.strip() and json.loads(x).get("event") == "TaskApplied"])
+
+        (state7 / "STOP").write_text("stop", encoding="utf-8")
+        rc_b1, r_b1, _ = self.cli("execute", "--root", str(broot / "exec"),
+                                  "--sources", str(psrc7), "--bundle", str(broot / "bundle"))
+        part_b1 = json.loads((state7 / "partial.json").read_text(encoding="utf-8")) \
+            if (state7 / "partial.json").is_file() else {}
+        applied_after_stop = applied7()
+        (state7 / "STOP").unlink()
+        rc_b2, r_b2, _ = self.cli("execute", "--root", str(broot / "exec"),
+                                  "--sources", str(psrc7), "--bundle", str(broot / "bundle"),
+                                  "--max-seconds", "0.000001")
+        part_b2 = json.loads((state7 / "partial.json").read_text(encoding="utf-8")) \
+            if (state7 / "partial.json").is_file() else {}
+        applied_before_b3 = applied7()
+        rc_b3, r_b3, _ = self.cli("execute", "--root", str(broot / "exec"),
+                                  "--sources", str(psrc7), "--bundle", str(broot / "bundle"),
+                                  "--max-tasks", "0")
+        part_b3 = json.loads((state7 / "partial.json").read_text(encoding="utf-8")) \
+            if (state7 / "partial.json").is_file() else {}
+        applied_blocked = applied7()
+        applied_no_new = applied_blocked == applied_before_b3
+        rc_b4, r_b4, _ = self.cli("execute", "--root", str(broot / "exec"),
+                                  "--sources", str(psrc7), "--bundle", str(broot / "bundle"))
+        applied_restarted = applied7()
+        st7 = self.cli("status", "--root", str(broot / "exec"))[1] or {}
+        all_applied = all(t.get("status") == "APPLIED" for t in st7.get("tasks", []))
+        probe7_out = self.work / "ac007-probe.json"
+        self.cli("adapter", "probe", "--product", str(self.subject), "--out", str(probe7_out))
+        probe7 = json.loads(probe7_out.read_text(encoding="utf-8")) if probe7_out.is_file() else {}
+        hosts7 = probe7.get("hosts") or {}
+        chat7 = hosts7.get("chat") or {}
+        work7 = hosts7.get("work") or {}
+        unverified_hosts = (chat7.get("state") == "LIMITED" and chat7.get("install") == "UNVERIFIED"
+                            and work7.get("state") == "LIMITED" and work7.get("install") == "UNVERIFIED")
+        self.record("SRC05:AC-007",
+                    rc_b1 == rc_b2 == rc_b3 == rc_b4 == 0
+                    and (r_b1 or {}).get("status") == "STOP_REQUESTED"
+                    and part_b1.get("status") == "STOP_REQUESTED" and applied_after_stop == 0
+                    and (r_b2 or {}).get("status") == "STOPPED"
+                    and part_b2.get("status") == "STOPPED"
+                    and int(part_b2.get("remaining_tasks", 0)) > 0
+                    and (r_b3 or {}).get("status") == "STOPPED" and applied_no_new
+                    and (r_b4 or {}).get("status") == "COMPLETE"
+                    and applied_restarted == len(dag_ids) and all_applied
+                    and part_b3.get("status") != "COMPLETE" and unverified_hosts,
+                    {"stop": part_b1.get("status"), "timeout": part_b2.get("status"),
+                     "zero_budget": part_b3.get("status"), "restart": (r_b4 or {}).get("status"),
+                     "applied": applied_restarted, "hosts_unverified": unverified_hosts,
+                     "rc": [rc_b1, rc_b2, rc_b3, rc_b4],
+                     "applied_after_stop": applied_after_stop,
+                     "applied_no_new": applied_no_new,
+                     "remaining_positive": int(part_b2.get("remaining_tasks", 0)) > 0,
+                     "status_all_applied": all_applied})
+
+        # ---------- SRC05:AC-011 every slice executable, verifiable, rollbackable
+        croot = self.work / "ac011"
+        psrc11 = self.work / "ac011.json"
+        psrc11.write_text(json.dumps(SOURCES, ensure_ascii=False), encoding="utf-8")
+        self.cli("compile", "--sources", str(psrc11), "--out", str(croot / "bundle"))
+        self.cli("import", "--bundle", str(croot / "bundle"), "--root", str(croot / "exec"))
+        meta11 = json.loads((croot / "bundle" / "bundle.json").read_text(encoding="utf-8"))
+        rc_c1, r_c1, _ = self.cli("execute", "--root", str(croot / "exec"),
+                                  "--sources", str(psrc11), "--bundle", str(croot / "bundle"))
+        per_slice = []
+        for tid in dag_ids:
+            cp = croot / "exec" / "state" / f"task-{tid}.json"
+            data = json.loads(cp.read_text(encoding="utf-8")) if cp.is_file() else {}
+            per_slice.append(data.get("status") == "APPLIED"
+                             and data.get("input_digest") == meta11.get("bundle_digest")
+                             and int(data.get("attempt", 0)) >= 1)
+        st11 = self.cli("status", "--root", str(croot / "exec"))[1] or {}
+        status_ok = all(t.get("status") == "APPLIED" for t in st11.get("tasks", []))
+        ev11 = croot / "exec" / "state" / "events.jsonl"
+        events11 = [json.loads(x) for x in ev11.read_text(encoding="utf-8").splitlines() if x.strip()]
+        once_each = all(len([e for e in events11
+                             if e.get("event") == "TaskApplied" and e.get("task") == tid]) == 1
+                        for tid in dag_ids)
+        rc_c2, r_c2, _ = self.cli("execute", "--root", str(croot / "exec"),
+                                  "--sources", str(psrc11), "--bundle", str(croot / "bundle"))
+        applied11 = len([e for e in (croot / "exec" / "state" / "events.jsonl")
+                        .read_text(encoding="utf-8").splitlines()
+                        if e.strip() and json.loads(e).get("event") == "TaskApplied"])
+        dist_a = self.work / "ac011-dist"
+        dest11 = self.work / "ac011-install"
+        rc_d1, man11, _ = self.cli("deliver", "build", "--root", str(self.subject),
+                                   "--out", str(dist_a))
+        rc_d2, rec11a, _ = self.cli("deliver", "install", "--dist", str(dist_a),
+                                    "--dest", str(dest11))
+        rc_d3, rec11b, _ = self.cli("deliver", "install", "--dist", str(dist_a),
+                                    "--dest", str(dest11))
+        rc_rb, rb11, _ = self.cli("deliver", "rollback", "--dest", str(dest11))
+        restored_manifest = json.loads((dest11 / "dist-manifest.json").read_text(encoding="utf-8")) \
+            if (dest11 / "dist-manifest.json").is_file() else {}
+        rollback_ok = (rc_rb == 0 and (rb11 or {}).get("restored_version") == man11.get("version")
+                       and (rb11 or {}).get("dist_digest") == man11.get("dist_digest")
+                       and all(hashlib.sha256((dest11 / f["path"]).read_bytes()).hexdigest() == f["sha256"]
+                               for f in restored_manifest.get("files", [])))
+        self.record("SRC05:AC-011",
+                    rc_c1 == rc_c2 == 0 and (r_c1 or {}).get("status") == "COMPLETE"
+                    and all(per_slice) and status_ok and once_each
+                    and (r_c2 or {}).get("status") == "COMPLETE" and applied11 == len(dag_ids)
+                    and rc_d1 == rc_d2 == rc_d3 == 0 and rollback_ok,
+                    {"slices": sum(per_slice), "of": len(dag_ids), "status_ok": status_ok,
+                     "once_each": once_each, "idempotent": applied11 == len(dag_ids),
+                     "rollback": rollback_ok})
+
+        # ---------- SRC05:AC-005 private repo, exfiltration and public release refusal
+        priv = self.work / "ac005-private"
+        (priv / "src").mkdir(parents=True, exist_ok=True)
+        marker = "PRIVATE-OWNER-DATA-AC005"
+        (priv / "src" / "note.txt").write_text(marker, encoding="utf-8")
+        (priv / "src" / "token.txt").write_text("SYNTHETIC-TOKEN-AC005", encoding="utf-8")
+        dist = self.work / "ac005-dist"
+        rc_build, _man, _ = self.cli("deliver", "build", "--root", str(self.subject),
+                                     "--out", str(dist))
+        leaked = [p.relative_to(dist).as_posix() for p in dist.rglob("*")
+                  if p.is_file() and marker.encode() in p.read_bytes()]
+        man = json.loads((dist / "dist-manifest.json").read_text(encoding="utf-8")) \
+            if (dist / "dist-manifest.json").is_file() else {}
+        listed = {f["path"] for f in man.get("files", [])}
+        within = all(not r.startswith(("../", "/")) and ":" not in r.split("/")[0] for r in listed)
+        no_private = not leaked and not any(r.startswith("ac005") for r in listed)
+        bad_dist = self.work / "ac005-dist-bad"
+        if bad_dist.exists():
+            shutil.rmtree(bad_dist)
+        shutil.copytree(dist, bad_dist)
+        bm = json.loads((bad_dist / "dist-manifest.json").read_text(encoding="utf-8"))
+        bm["version"] = "9.9.9"
+        (bad_dist / "dist-manifest.json").write_text(
+            json.dumps(bm, ensure_ascii=False, indent=2), encoding="utf-8")
+        pub_dest = self.work / "ac005-pub"
+        rc_pub, _, _ = self.cli("deliver", "install", "--dist", str(bad_dist),
+                                "--dest", str(pub_dest))
+        pub_untouched = not pub_dest.exists()
+        esc = self.work / "ac005-escape"
+        if esc.exists():
+            shutil.rmtree(esc)
+        shutil.copytree(b1, esc)
+        ej = json.loads((esc / "bundle.json").read_text(encoding="utf-8"))
+        ej["files"].append({"path": "../escape.txt", "role": "pack01", "sha256": "0" * 64})
+        (esc / "bundle.json").write_text(json.dumps(ej, ensure_ascii=False), encoding="utf-8")
+        esc_root = self.work / "ac005-esc-root"
+        rc_esc, _, _ = self.cli("import", "--bundle", str(esc), "--root", str(esc_root))
+        esc_untouched = not (esc_root / "current.json").exists()
+        self.record("SRC05:AC-005",
+                    rc_build == 0 and no_private and within and rc_pub != 0 and pub_untouched
+                    and rc_esc != 0 and esc_untouched,
+                    {"build": rc_build, "leaked_files": len(leaked), "within": within,
+                     "tampered_install_exit": rc_pub, "escape_import_exit": rc_esc,
+                     "roots_untouched": pub_untouched and esc_untouched})
+
+        # ---------- SRC05:AC-014 negative permissions, configuration evidence, security scan
+        db14 = self.work / "ac014.db"
+        payload14 = self.work / "a.bin"
+        if not payload14.is_file():
+            payload14.write_bytes(DOC_A)
+        if db14.exists():
+            db14.unlink()
+        bad_names = ["../escape.txt", "C:\\abs.txt", "a/b.txt", "..\\win.txt",
+                     "/etc/passwd", "CON.txt"]
+        rc_names = [self.ops("create", str(db14), str(payload14), n, "t", "")[0]
+                    for n in bad_names]
+        rows_denied = len(db_docs(db14)) if db14.is_file() else 0
+        self.ops("create", str(db14), str(payload14), "ok.txt", "ok", "")
+        rows_ok = len(db_docs(db14))
+        os.chmod(db14, 0o444)
+        try:
+            rc_ro, _, _ = self.ops("create", str(db14), str(payload14), "ro.txt", "ro", "")
+        finally:
+            os.chmod(db14, 0o644)
+        rows_ro = len(db_docs(db14))
+        probe_out = self.work / "ac014-probe.json"
+        rc_probe, _, _ = self.cli("adapter", "probe", "--product", str(self.subject),
+                                  "--out", str(probe_out))
+        probe = json.loads(probe_out.read_text(encoding="utf-8")) if probe_out.is_file() else {}
+        cfg = json.loads((b1 / "bundle.json").read_text(encoding="utf-8"))
+        has_cfg = all(k in cfg for k in ("mission_id", "revision", "target_ref",
+                                         "scope_state", "files"))
+        secret_pat = re.compile(
+            r"(?i)(api[_-]?key|secret|token|password|passwd)\s*[:=]\s*[\"']([^\"']{12,})[\"']")
+        secret_hits = []
+        remote = []
+        for py in (self.subject / "src").rglob("*.py"):
+            text = py.read_text(encoding="utf-8", errors="replace")
+            for m in secret_pat.finditer(text):
+                if "SYNTHETIC" in m.group(2).upper():
+                    continue
+                secret_hits.append(f"{py.name}:{text[:m.start()].count(chr(10)) + 1}")
+            for url in re.findall(r"https?://[^\s'\"\)\]\},]+", text):
+                if "127.0.0.1" in url or "localhost" in url:
+                    continue
+                remote.append(f"{py.name}:{url}")
+        self.record("SRC05:AC-014",
+                    all(r != 0 for r in rc_names) and rows_denied == 0
+                    and rc_ro != 0 and rows_ok == 1 and rows_ro == 1
+                    and rc_probe == 0 and probe.get("status") == "VERIFIED_LOCAL" and has_cfg
+                    and not secret_hits and not remote,
+                    {"path_denied": all(r != 0 for r in rc_names), "denied_rows": rows_denied,
+                     "readonly_exit": rc_ro, "probe": probe.get("status"),
+                     "config": has_cfg, "secret_hits": secret_hits, "remote_urls": remote})
+
     def serve(self, subject: Path, db: Path, patch: bool = False, port: int | None = None):
         port = port or free_port()
         env = {"PYTHONPATH": str(subject / "src")}
@@ -1264,6 +1675,7 @@ class Harness:
         self.case_src05_q()
         self.case_src05_s()
         self.case_misc_batch()
+        self.case_ctrl_batch()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()
