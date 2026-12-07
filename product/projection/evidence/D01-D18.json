@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "kind": "D01_D18_MATRIX",
+  "items": {
+    "D01": {
+      "item": "Chat Blueprint Compiler private install/trigger",
+      "status": "PARTIAL",
+      "evidence": "packages/blueprint-compiler/manifest.json; Chat install pending Owner"
+    },
+    "D02": {
+      "item": "Work/Codex Builder private install/trigger",
+      "status": "PARTIAL",
+      "evidence": "skill-install receipt (Codex); Work install pending Owner"
+    },
+    "D03": {
+      "item": "single Portable Core version",
+      "status": "PROVEN",
+      "evidence": "core/manifest.json"
+    },
+    "D04": {
+      "item": "four skills real function",
+      "status": "PROVEN_LOCAL",
+      "evidence": "harness thin cases + package manifests"
+    },
+    "D05": {
+      "item": "GPT adapter differences and fallback",
+      "status": "PARTIAL",
+      "evidence": "HOST-PROBE-CODEX.json; Chat/Work LIMITED"
+    },
+    "D06": {
+      "item": "approved blueprint + native spec/ADR/trace",
+      "status": "PROVEN",
+      "evidence": "openspec imported from AMBP local.4"
+    },
+    "D07": {
+      "item": "private repo/source commit, hash, license/NOTICE",
+      "status": "PROVEN",
+      "evidence": "LICENSE, NOTICE, git head"
+    },
+    "D08": {
+      "item": "dependencies, versions, uninstall/restore",
+      "status": "PROVEN",
+      "evidence": "DELIVERY-CLOSURE.json; stdlib-only runtime"
+    },
+    "D09": {
+      "item": "PoC0 full function and 50 cases",
+      "status": "PROVEN",
+      "evidence": "QUALIFICATION-B5-FORMAL.json (53 protected cases incl. P0-01..50)"
+    },
+    "D10": {
+      "item": "PoC1/2 or explicit no-qualification",
+      "status": "PARTIAL",
+      "evidence": "QS synthetic; live/real-asset scope not applicable"
+    },
+    "D11": {
+      "item": "real vN to vN+1",
+      "status": "PROVEN",
+      "evidence": "vN 04e3230 -> vN+1 a6a7339; both protected PASS"
+    },
+    "D12": {
+      "item": "BX readback",
+      "status": "PROVEN_LOCAL",
+      "evidence": "BX-D-CROSSWALK.json"
+    },
+    "D13": {
+      "item": "delivery/START-HERE.md private entry",
+      "status": "PROVEN",
+      "evidence": "delivery/START-HERE.md"
+    },
+    "D14": {
+      "item": "USER-GUIDE three modes, stop and cost",
+      "status": "PROVEN",
+      "evidence": "delivery/USER-GUIDE.md"
+    },
+    "D15": {
+      "item": "ACCEPTANCE-REPORT bound to exact set/JQ/raw",
+      "status": "PROVEN_LOCAL",
+      "evidence": "ACCEPTANCE-REPORT.md + RESULT-MANIFEST"
+    },
+    "D16": {
+      "item": "KNOWN-LIMITATIONS",
+      "status": "PROVEN",
+      "evidence": "delivery/KNOWN-LIMITATIONS.md"
+    },
+    "D17": {
+      "item": "ROLLBACK with LKG and readback",
+      "status": "PROVEN",
+      "evidence": "ROLLBACK.md + DELIVERY-CLOSURE.json"
+    },
+    "D18": {
+      "item": "CLOSURE-REPORT",
+      "status": "PROVEN",
+      "evidence": "delivery/CLOSURE-REPORT.md"
+    }
+  },
+  "summary": {
+    "proven": 11,
+    "proven_local": 3,
+    "partial": 4,
+    "hold": 0
+  },
+  "note": "Chat/Work install and live-domain scopes remain Owner/platform gated"
+}

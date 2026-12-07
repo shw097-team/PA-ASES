@@ -4,8 +4,8 @@
   "bx": {
     "BX01": {
       "check": "vN scope/qualification usable for self construction",
-      "status": "PROVEN_LOCAL",
-      "evidence": "b5-selfhost/selfhost.json"
+      "status": "PROVEN",
+      "evidence": "QUALIFICATION-B5-FORMAL.json"
     },
     "BX02": {
       "check": "vN entry generates an observable self change (bundle vN+1)",
@@ -14,8 +14,8 @@
     },
     "BX03": {
       "check": "vN+1 verified with same oracle and regression",
-      "status": "PROVEN_LOCAL",
-      "evidence": "selfhost assurance receipt"
+      "status": "PROVEN",
+      "evidence": "protected vN+1 run 47819543834"
     },
     "BX04": {
       "check": "permanent pins recorded (core manifest, dist digest)",
@@ -44,8 +44,8 @@
     },
     "BX09": {
       "check": "same-version delivery and LKG readback",
-      "status": "PROVEN_LOCAL",
-      "evidence": "selfhost install + rollback test (P0-50)"
+      "status": "PROVEN",
+      "evidence": "DELIVERY-CLOSURE.json + P0-50 protected case"
     },
     "BX10": {
       "check": "no hidden workspace, manual step or unauthorised effect",
@@ -146,7 +146,7 @@
     }
   },
   "summary": {
-    "bx_proven": 9,
+    "bx_proven": 6,
     "bx_partial": 1,
     "d_proven": 12,
     "d_partial": 4,

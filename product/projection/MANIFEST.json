@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-07T20:25:44+0800",
+  "created_at": "2026-12-07T20:28:25+0800",
   "files": [
     {
       "path": "evidence/ac08-chain/assurance/index.jsonl",
@@ -18530,17 +18530,17 @@
     },
     {
       "path": "evidence/BX-D-CROSSWALK.json",
-      "sha256": "e51e4210f16dc7ab79f4e61e295021d0e6f9d25bdddcf26ff6880bf1669674a1",
-      "bytes": 5287
+      "sha256": "b21d1c963c287c7bfc9178031f0b70fb4ad27f6db20636524add18eec9ce0ea9",
+      "bytes": 5280
     },
     {
       "path": "evidence/bx-output.txt",
-      "sha256": "beff3e17fd4186cf53fc305069a3b52ef43e9ad6ea27d4b74d15479c734a0d62",
+      "sha256": "cc538ee07a094db1edfc073012e75b3b8e56018c2a45d71c3630528c18c0f7df",
       "bytes": 509
     },
     {
       "path": "evidence/CANDIDATE-PUSH.json",
-      "sha256": "cee942a148feaae2be2112adad1d56b83143843bce8639df731683f34563c128",
+      "sha256": "b4aaa55b3343cb03589c8817690efd89b2ac58c06b7652657f01f10fc2d49e54",
       "bytes": 151
     },
     {
@@ -20039,6 +20039,16 @@
       "bytes": 95
     },
     {
+      "path": "evidence/d-output.txt",
+      "sha256": "d27819b7063dedf5a927f42fab9f7a507ef730d7c133fb19b875956f7b29e675",
+      "bytes": 60
+    },
+    {
+      "path": "evidence/D01-D18.json",
+      "sha256": "c917c35ce7a46de78810ffe17d88078e7238e819fe0f4ff9ff17edd0706a838f",
+      "bytes": 3053
+    },
+    {
       "path": "evidence/DELIVERY-CLOSURE.json",
       "sha256": "c27d3544a7e2b7f508e91e15ffaa640acd36d08d2ba054d963b1ed95307e261f",
       "bytes": 446
@@ -20822,6 +20832,11 @@
       "path": "session/run-b5.ps1",
       "sha256": "6e5f640ec675d5537db2b2b9e10efed663a2bd10ded79f95fc001f3e82744d43",
       "bytes": 1420
+    },
+    {
+      "path": "session/run-b6b7.ps1",
+      "sha256": "68e13071ce8d64bac2c2c8c44c0c235947f61c91f6fc87840778749ee6391419",
+      "bytes": 932
     },
     {
       "path": "session/run-final.ps1",
