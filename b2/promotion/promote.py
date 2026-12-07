@@ -116,6 +116,14 @@ def check_trusted_files(target: str, manifest: dict) -> dict:
     cases = len((observed or {}).get("cases") or {})
     if cases != int(manifest["harness_cases"]):
         fail("HARNESS_CASE_COUNT", f"{cases} != {manifest['harness_cases']}")
+    for rel, want in (manifest.get("evidence_files") or {}).items():
+        proc = subprocess.run(["git", "show", f"{target}:{rel}"], cwd=ROOT,
+                              capture_output=True)
+        if proc.returncode != 0:
+            fail("EVIDENCE_FILE_MISSING", rel)
+        actual = sha_bytes(proc.stdout)
+        if actual != want:
+            fail("EVIDENCE_FILE_MISMATCH", f"{rel} {actual} != {want}")
     return {"cases": cases}
 
 

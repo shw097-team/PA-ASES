@@ -199,4 +199,7 @@
   ,"CTRL01:PB-N03": "拒絕配置、不得編制有效基線"
   ,"CTRL01:PB-N06": "不得 BOOTSTRAP_READY；受限 preflight 或 HOLD"
   ,"SRC06:T-ROUTE": "Micro 不全量重編；Complex/Quant/Sem 必需 profile 被選擇；未知 risk 不降級"
+  ,"SRC06:T-REVIEW": "舊未閉合 finding＋新空 receipt／錯 scope／無權 supersession 不放行"
+  ,"SRC06:T-ASSET": "變更影響資產（deps/config/skill/schema/oracle/runner）invalidate 相應資格"
+  ,"SRC06:T-TRACE": "多輪矛盾、否決與例外完整追溯；每項適用原意有需求/驗收"
 }

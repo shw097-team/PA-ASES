@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "kind": "B7_CLOSING_PACKAGE",
+  "generated_at": "2026-12-08T00:05:56+08:00",
+  "trust_root": "4044d54b06ce1cc7c885d0091b12e120f9a38a9a",
+  "formal": {
+    "run": 47861129382,
+    "cases": 200,
+    "checks": 202,
+    "denominator": 291
+  },
+  "d01_d18": [
+    {
+      "id": "D01",
+      "item": "Chat Blueprint Compiler private install/trigger",
+      "status": "PROVEN",
+      "evidence": "Plugin_b3dea8e0a438819199e3f89805784735; evidence/CHAT-WORK-INSTALL.json"
+    },
+    {
+      "id": "D02",
+      "item": "Work/Codex Builder private install/trigger",
+      "status": "PROVEN",
+      "evidence": "Plugin_650313b688448191aae95f0c809c4919; Work mount; outputs/work-plugin-mounted.png"
+    },
+    {
+      "id": "D03",
+      "item": "single Portable Core version",
+      "status": "PROVEN",
+      "evidence": "core/manifest.json; CTRL01:AC15/T26 version identity"
+    },
+    {
+      "id": "D04",
+      "item": "four skills real function",
+      "status": "PROVEN",
+      "evidence": "SRC05:T19/T20 aggregates; packages/*/manifest.json"
+    },
+    {
+      "id": "D05",
+      "item": "GPT adapter differences and fallback",
+      "status": "PROVEN_LOCAL",
+      "evidence": "ADAPTERS.md; probe Chat/Work LIMITED, Codex VERIFIED_LOCAL"
+    },
+    {
+      "id": "D06",
+      "item": "approved blueprint + native spec/ADR/trace",
+      "status": "PROVEN",
+      "evidence": "bundle target_ref 7e6478…; SRC05:AC-010"
+    },
+    {
+      "id": "D07",
+      "item": "private repo/source commit, hash, license/NOTICE",
+      "status": "PROVEN",
+      "evidence": "LICENSE/NOTICE; product repo commits"
+    },
+    {
+      "id": "D08",
+      "item": "dependencies, versions, uninstall/restore",
+      "status": "PROVEN",
+      "evidence": "stdlib only (SRC05:AC-008); ROLLBACK.md; T22"
+    },
+    {
+      "id": "D09",
+      "item": "PoC0 full function and 50 cases",
+      "status": "PROVEN",
+      "evidence": "SRC04:P0-01..P0-50 in formal 200 verdict"
+    },
+    {
+      "id": "D10",
+      "item": "PoC1/2 qualification",
+      "status": "PROVEN_LOCAL",
+      "evidence": "Q01-Q12 / S01-S11 executed; real-data variants remain HOLD"
+    },
+    {
+      "id": "D11",
+      "item": "real vN to vN+1",
+      "status": "PROVEN",
+      "evidence": "CTRL01:AC14; formal 200 verdict on v17"
+    },
+    {
+      "id": "D12",
+      "item": "BX readback",
+      "status": "PROVEN_LOCAL",
+      "evidence": "BX 10/10 below are proposed from evidence; independent confirmation pending"
+    },
+    {
+      "id": "D13",
+      "item": "delivery/START-HERE.md private entry",
+      "status": "PROVEN",
+      "evidence": "CTRL01:AC16/T14"
+    },
+    {
+      "id": "D14",
+      "item": "USER-GUIDE three modes",
+      "status": "PROVEN",
+      "evidence": "SRC05:AC-001/AC17"
+    },
+    {
+      "id": "D15",
+      "item": "ACCEPTANCE-REPORT bound to exact set/JQ/raw",
+      "status": "PROVEN",
+      "evidence": "formal 200 + ACCEPTANCE-REPORT.md"
+    },
+    {
+      "id": "D16",
+      "item": "KNOWN-LIMITATIONS",
+      "status": "PROVEN",
+      "evidence": "delivery/KNOWN-LIMITATIONS.md"
+    },
+    {
+      "id": "D17",
+      "item": "ROLLBACK with LKG and readback",
+      "status": "PROVEN",
+      "evidence": "SRC05:T22/AC18/P0-50"
+    },
+    {
+      "id": "D18",
+      "item": "CLOSURE-REPORT",
+      "status": "PROVEN",
+      "evidence": "delivery/CLOSURE-REPORT.md (honest non-CLOSED)"
+    }
+  ],
+  "bx01_bx10": [
+    {
+      "id": "BX01",
+      "item": "vN scoped qualification",
+      "status": "PROVEN",
+      "evidence": "run 47861129382"
+    },
+    {
+      "id": "BX02",
+      "item": "vN→vN+1 self change",
+      "status": "PROVEN",
+      "evidence": "AC14 + formal 200"
+    },
+    {
+      "id": "BX03",
+      "item": "vN+1 independent protected verify",
+      "status": "PROVEN",
+      "evidence": "run 47861129382 on v17"
+    },
+    {
+      "id": "BX04",
+      "item": "permanent pins",
+      "status": "PROVEN",
+      "evidence": "core/manifest.json; dist digest"
+    },
+    {
+      "id": "BX05",
+      "item": "no seed prompt / ad hoc wiring",
+      "status": "PROVEN",
+      "evidence": "src grep; SRC05:AC-008"
+    },
+    {
+      "id": "BX06",
+      "item": "clean workspace rebuild",
+      "status": "PROVEN",
+      "evidence": "B4 clean_rebuild evidence"
+    },
+    {
+      "id": "BX07",
+      "item": "per-host private install/trigger/readback",
+      "status": "PROVEN",
+      "evidence": "CHAT-WORK-INSTALL.json + screenshot"
+    },
+    {
+      "id": "BX08",
+      "item": "fault/repair/interrupt/resume",
+      "status": "PROVEN",
+      "evidence": "T-NEG/T-RERUN/AC12"
+    },
+    {
+      "id": "BX09",
+      "item": "same-version delivery and LKG",
+      "status": "PROVEN",
+      "evidence": "T22/P0-50/AC18"
+    },
+    {
+      "id": "BX10",
+      "item": "no hidden state / unauthorised effect",
+      "status": "PROVEN",
+      "evidence": "clean rebuild + AC08 + path denies"
+    }
+  ],
+  "jq": [
+    {
+      "dimension": "J1",
+      "item": "exact-set/denominator integrity",
+      "status": "PASS",
+      "evidence": "protected verifier: 291 rows, ids unique"
+    },
+    {
+      "dimension": "J2",
+      "item": "oracle immutability",
+      "status": "PASS",
+      "evidence": "trusted oracle hash bound; co-tamper negative"
+    },
+    {
+      "dimension": "J3",
+      "item": "raw independent adjudication",
+      "status": "PASS",
+      "evidence": "observed frozen table + raw digest/field checks"
+    },
+    {
+      "dimension": "J4",
+      "item": "required-check closure",
+      "status": "PASS",
+      "evidence": "7 mutants, known_bad, N+2 checks"
+    },
+    {
+      "dimension": "J5",
+      "item": "independent authority/attestation",
+      "status": "PENDING_OWNER",
+      "evidence": "attestation job exists; JQ sign-off is an independent act"
+    }
+  ],
+  "remaining": 91,
+  "closed": false,
+  "closed_blockers": [
+    "JQ J5 independent sign-off",
+    "91 remaining case adjudications",
+    "D10 real-data scope decision"
+  ],
+  "note": "Statuses are evidence-derived proposals; official B7/JQ sign-off is an independent review act."
+}

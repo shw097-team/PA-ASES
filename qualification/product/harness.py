@@ -89,7 +89,7 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC05:G5", "SRC05:G6", "SRC05:G7",
         "SRC05:AC-Q02", "SRC05:AC-Q09", "SRC04:Q02",
         "SRC04:T19", "SRC05:T12", "CTRL01:PB-N03", "CTRL01:PB-N06",
-        "SRC06:T-ROUTE"]
+        "SRC06:T-ROUTE", "SRC06:T-REVIEW", "SRC06:T-ASSET", "SRC06:T-TRACE"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -3548,6 +3548,75 @@ class Harness:
                     and d_rt.get("unknown") == "SCHEMA_UNSUPPORTED",
                     {"micro": micro, "unknown": d_rt.get("unknown")})
 
+    def case_batch10(self):
+        """Review scope, asset-change invalidation and chained trace."""
+        base_fx = self.work / "ac012-good"
+        subj_fx = self.work / "ac012-subject"
+        oracle_fx = self.work / "ac012-oracle.json"
+
+        def consume10(subject, *extra):
+            return self.cli("assure-consume", "--receipt", str(base_fx / "receipt.json"),
+                            "--exact", "X:1,X:2", "--subject", str(subject),
+                            "--oracle", str(oracle_fx), *extra)
+
+        # ---------- SRC06:T-REVIEW wrong-scope receipt is not accepted
+        rc_ok10, r_ok10, _ = consume10(subj_fx, "--expect-scope", "AC012")
+        rc_bad10, r_bad10, _ = consume10(subj_fx, "--expect-scope", "OTHER")
+        self.record("SRC06:T-REVIEW",
+                    rc_ok10 == 0 and (r_ok10 or {}).get("verdict") == "ACCEPTED"
+                    and rc_bad10 != 0 and "SCOPE_MISMATCH" in ((r_bad10 or {}).get("problems") or []),
+                    {"good": (r_ok10 or {}).get("verdict"),
+                     "wrong_scope": (r_bad10 or {}).get("problems")})
+
+        # ---------- SRC06:T-ASSET changed asset invalidates the old receipt
+        alt10 = self.work / "b10-alt-subject"
+        if alt10.exists():
+            shutil.rmtree(alt10)
+        shutil.copytree(subj_fx, alt10)
+        (alt10 / "changed-asset.txt").write_text("asset changed", encoding="utf-8")
+        rc_a10, r_a10, _ = consume10(subj_fx)
+        rc_b10, r_b10, _ = consume10(alt10)
+        self.record("SRC06:T-ASSET",
+                    rc_a10 == 0 and (r_a10 or {}).get("verdict") == "ACCEPTED"
+                    and rc_b10 != 0
+                    and "STALE_OR_FOREIGN_SUBJECT" in ((r_b10 or {}).get("problems") or [])
+                    and tree_digest(subj_fx) != tree_digest(alt10),
+                    {"same_asset": (r_a10 or {}).get("verdict"),
+                     "changed_asset": (r_b10 or {}).get("problems")})
+
+        # ---------- SRC06:T-TRACE chained conflicts, rejection and inference survive
+        src10 = dict(SOURCES)
+        src10["turns"] = [
+            {"id": "T1", "role": "explicit", "text": "初版需求"},
+            {"id": "T2", "role": "conflict", "conflict_id": "C1", "supersedes": ["T1"],
+             "text": "第一次取代"},
+            {"id": "T3", "role": "conflict", "conflict_id": "C2", "supersedes": ["T2"],
+             "text": "第二次取代"},
+            {"id": "T4", "role": "rejected", "text": "明確否決"},
+            {"id": "T5", "role": "inferred", "text": "推論項"},
+        ]
+        p10 = self.work / "b10-trace.json"
+        p10.write_text(json.dumps(src10, ensure_ascii=False), encoding="utf-8")
+        b10 = self.work / "b10-trace-bundle"
+        rc_c10, _, _ = self.cli("compile", "--sources", str(p10), "--out", str(b10))
+        disc10 = json.loads((b10 / "discovery.json").read_text(encoding="utf-8")) \
+            if (b10 / "discovery.json").is_file() else {}
+        items10 = disc10.get("items") or []
+        conflicts10 = disc10.get("conflicts") or []
+        pack10 = (b10 / "packs" / "01-intent-outcomes.md").read_text(encoding="utf-8") \
+            if (b10 / "packs" / "01-intent-outcomes.md").is_file() else ""
+        chain_ok = (len(conflicts10) == 2
+                    and conflicts10[0].get("supersedes") == ["T1"]
+                    and conflicts10[1].get("supersedes") == ["T2"]
+                    and [i.get("role") for i in items10]
+                    == ["explicit", "conflict", "conflict", "rejected", "inferred"]
+                    and len(disc10.get("rejected") or []) == 1
+                    and all(t in pack10 for t in
+                            ("初版需求", "第一次取代", "第二次取代", "明確否決", "推論項")))
+        self.record("SRC06:T-TRACE", rc_c10 == 0 and chain_ok,
+                    {"conflicts": len(conflicts10), "roles": [i.get("role") for i in items10],
+                     "rejected": len(disc10.get("rejected") or [])})
+
     def case_aggregates(self):
         """Gate roll-ups recorded after every domain case has executed."""
         q_ids = ["SRC05:AC-Q01", "SRC05:AC-Q02", "SRC05:AC-Q03", "SRC05:AC-Q04",
@@ -3764,6 +3833,7 @@ class Harness:
         self.case_batch7()
         self.case_batch8()
         self.case_batch9()
+        self.case_batch10()
         self.case_aggregates()
         self.case_p0_31_32()
         self.case_p0_48()

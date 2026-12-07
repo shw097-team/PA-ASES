@@ -1417,6 +1417,29 @@
         "extra": null
       },
       "unknown": "SCHEMA_UNSUPPORTED"
+    },
+    "SRC06:T-REVIEW": {
+      "good": "ACCEPTED",
+      "wrong_scope": [
+        "SCOPE_MISMATCH"
+      ]
+    },
+    "SRC06:T-ASSET": {
+      "same_asset": "ACCEPTED",
+      "changed_asset": [
+        "STALE_OR_FOREIGN_SUBJECT"
+      ]
+    },
+    "SRC06:T-TRACE": {
+      "conflicts": 2,
+      "roles": [
+        "explicit",
+        "conflict",
+        "conflict",
+        "rejected",
+        "inferred"
+      ],
+      "rejected": 1
     }
   }
 }

@@ -1,13 +1,19 @@
 {
   "schema_version": 1,
   "kind": "PROMOTION_MANIFEST",
-  "expected_old": "f96456caa46ba2a9fcbb0aca3313110114cc5491",
-  "candidate_sha": "de4965d3a0c7b4e3fb7456556b3f95f8b232111c",
-  "harness_cases": 200,
-  "observed_sha256": "f726639be3ff62aa421136f450245679c11cfb7685457a8a984e94a178dd89fe",
-  "oracle_sha256": "5d0dd74b18a572bc63b4b88aed1aa779c0eb6d0a5cd878212c0b8ad8f12c243a",
-  "harness_sha256": "38576fc93a28933e26fe5f51c88e954f3b844d0ed6465d32c8b05ea3dc2ae102",
-  "cr_sha256": "39971355c773ca1f3fbf9aeeefb236cba568258935f56a007fd04482f1f00d8a",
+  "expected_old": "4044d54b06ce1cc7c885d0091b12e120f9a38a9a",
+  "candidate_sha": "e53b355ee6a93b3d350df9b0e2d9982d2829bb45",
+  "harness_cases": 203,
+  "observed_sha256": "f4603d4f7adcb4f27ee53dff95e324a5b8b33f2b2fd46ed9f68d17df87b304a2",
+  "oracle_sha256": "24018f3544f98e8e015dc117742ddeaefcde1828741ed04139309308a02e1300",
+  "harness_sha256": "5d43648b39be92bb55d30bcc9272ba52067e60ed0bc6c25d16b289b931fba9d2",
+  "cr_sha256": "c40b471c7d35c4aa1818ba6592304c14366464f5383cb3840728a6c4f661e739",
   "calibration": "PASS_LOCAL",
-  "evidence": "evidence/CANDIDATE-200-CALIBRATION.json"
+  "evidence": "qualification/evidence/QUALIFICATION-B7-FORMAL-200.json",
+  "evidence_files": {
+    "qualification/evidence/B7-CLOSING-PACKAGE.json": "f1f6c475350191060f853faefe1e01f8462d28de206dd00698229116cb8dc8eb",
+    "qualification/evidence/PROMOTION-RECEIPT-200.json": "d071a824d9c4893dc3005e08debf1bd05bbcbbeadda8688c54bbced51fc49c39",
+    "qualification/evidence/QUALIFICATION-B7-FORMAL-200.json": "00462e6670d2512e4e4fb029f75dc24e1ad19feed3905d9ac103910a84b98195",
+    "qualification/evidence/REMAINING-ADJUDICATION.json": "d9c20166f4d8715a53faa9e90d742b0ffc17922fb32a38765a8454d62bd08e9d"
+  }
 }
