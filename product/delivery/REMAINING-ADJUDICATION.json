@@ -2,12 +2,12 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 214,
-  "remaining": 77,
+  "executed": 215,
+  "remaining": 76,
   "counts": {
     "HUMAN_REQUIRED": 18,
     "EVIDENCE_AVAILABLE": 12,
-    "PARTIAL_EVIDENCE": 17,
+    "PARTIAL_EVIDENCE": 16,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
     "EXECUTED_ELSEWHERE": 20,
@@ -69,14 +69,6 @@
       "status": "PARTIAL_EVIDENCE",
       "evidence": "workflow required checks",
       "blocker": "aggregate SHA/source adjudication not performed"
-    },
-    {
-      "case_id": "SRC05:AC-018",
-      "expected": "AC-018：兩代表性 PoC、對照、記錄十二指標；G4",
-      "class": "DOMAIN",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "PoC0+Poc1+Poc2",
-      "blocker": "two-PoC comparison and twelve metrics not recorded"
     },
     {
       "case_id": "SRC05:G0",
