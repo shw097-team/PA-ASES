@@ -40,7 +40,7 @@
     "D08": {
       "item": "dependencies, versions, uninstall/restore",
       "status": "PROVEN",
-      "evidence": "DELIVERY-CLOSURE.json; stdlib-only runtime"
+      "evidence": "DELIVERY-CLOSURE.json + INSTALL-VERIFY.json; stdlib-only runtime"
     },
     "D09": {
       "item": "PoC0 full function and 50 cases",
@@ -85,7 +85,7 @@
     "D17": {
       "item": "ROLLBACK with LKG and readback",
       "status": "PROVEN",
-      "evidence": "ROLLBACK.md + DELIVERY-CLOSURE.json"
+      "evidence": "ROLLBACK.md + DELIVERY-CLOSURE.json + INSTALL-VERIFY.json"
     },
     "D18": {
       "item": "CLOSURE-REPORT",

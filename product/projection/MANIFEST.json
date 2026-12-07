@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-07T20:42:26+0800",
+  "created_at": "2026-12-07T20:44:35+0800",
   "files": [
     {
       "path": "evidence/ac08-chain/assurance/index.jsonl",
@@ -18540,7 +18540,7 @@
     },
     {
       "path": "evidence/CANDIDATE-PUSH.json",
-      "sha256": "6a6dd64fa586fe209d46b742799913ca68b4e4e42acb3530a8fc8c962b76de3c",
+      "sha256": "13acab563bc5bacaf5d8356cc8603c792ae3cb8658f26855e9ebb02c91be3a4b",
       "bytes": 151
     },
     {
@@ -20045,8 +20045,8 @@
     },
     {
       "path": "evidence/D01-D18.json",
-      "sha256": "c917c35ce7a46de78810ffe17d88078e7238e819fe0f4ff9ff17edd0706a838f",
-      "bytes": 3053
+      "sha256": "5656320c4354a974fadb2df98646b9042dfa4487be7a8a011129cdde01097cdd",
+      "bytes": 3097
     },
     {
       "path": "evidence/DELIVERY-CLOSURE.json",
@@ -20352,6 +20352,11 @@
       "path": "evidence/HOST-PROBE-CODEX.json",
       "sha256": "5e6d504952d04f36eb0a8610d4cb4abc5c130c4709b8fb2ca7c405b764a59fc2",
       "bytes": 1858
+    },
+    {
+      "path": "evidence/INSTALL-VERIFY.json",
+      "sha256": "7f642dfcdc1add519f6c72b6cceb89a7c5b03db8891e236ab9bcbf36fdfcdd7c",
+      "bytes": 372
     },
     {
       "path": "evidence/JQ-BOUND.json",
@@ -20852,6 +20857,11 @@
       "path": "session/run-harness.ps1",
       "sha256": "dfba310a6594e1d9e50ae589dd252f18b74955521c1d812ef312be500c5f561c",
       "bytes": 614
+    },
+    {
+      "path": "session/run-install-verify.ps1",
+      "sha256": "4b1de07cdc5058bd8aa3fe924360226eda8959a9bda8a1b5366f4015918d441a",
+      "bytes": 709
     },
     {
       "path": "session/run-qs.ps1",

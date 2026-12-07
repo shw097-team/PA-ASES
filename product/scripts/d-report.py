@@ -26,6 +26,7 @@ def main(product: Path, evidence: Path, out: Path) -> int:
     skills = load(ev / "SKILL-INSTALL.json") or []
     bx = load(ev / "BX-D-CROSSWALK.json") or {}
     closure = load(ev / "DELIVERY-CLOSURE.json") or {}
+    installed = load(ev / "INSTALL-VERIFY.json") or {}
     core = load(product / "core" / "manifest.json")
 
     pkg_ok = all((product / "packages" / n / "manifest.json").is_file()
@@ -59,8 +60,9 @@ def main(product: Path, evidence: Path, out: Path) -> int:
                 "status": status((product / "LICENSE").is_file() and (product / "NOTICE").is_file()),
                 "evidence": "LICENSE, NOTICE, git head"},
         "D08": {"item": "dependencies, versions, uninstall/restore",
-                "status": status(bool(closure) and closure.get("verdict") == "PASS"),
-                "evidence": "DELIVERY-CLOSURE.json; stdlib-only runtime"},
+                "status": status(bool(closure) and closure.get("verdict") == "PASS"
+                                 and installed.get("verdict") == "PASS"),
+                "evidence": "DELIVERY-CLOSURE.json + INSTALL-VERIFY.json; stdlib-only runtime"},
         "D09": {"item": "PoC0 full function and 50 cases",
                 "status": "PROVEN" if formal_50 else "PARTIAL",
                 "evidence": "QUALIFICATION-B5-FORMAL.json (53 protected cases incl. P0-01..50)"},
@@ -81,8 +83,9 @@ def main(product: Path, evidence: Path, out: Path) -> int:
         "D16": {"item": "KNOWN-LIMITATIONS",
                 "status": status("KNOWN-LIMITATIONS.md" in files), "evidence": "delivery/KNOWN-LIMITATIONS.md"},
         "D17": {"item": "ROLLBACK with LKG and readback",
-                "status": status("ROLLBACK.md" in files and bool(closure)),
-                "evidence": "ROLLBACK.md + DELIVERY-CLOSURE.json"},
+                "status": status("ROLLBACK.md" in files and bool(closure)
+                                 and installed.get("verdict") == "PASS"),
+                "evidence": "ROLLBACK.md + DELIVERY-CLOSURE.json + INSTALL-VERIFY.json"},
         "D18": {"item": "CLOSURE-REPORT",
                 "status": status("CLOSURE-REPORT.md" in files), "evidence": "delivery/CLOSURE-REPORT.md"},
     }

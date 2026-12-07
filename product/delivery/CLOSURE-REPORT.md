@@ -28,6 +28,7 @@
 18. **B5 vN→vN+1**：`04e3230`（9 案）→ `a6a7339`（53 案）；vN+1 受保護 PASS、vN 保全未變。
 19. B6：BX 6 PROVEN／1 PARTIAL；乾淨重建每次驗收皆通過。
 20. B7：D01–D18 11 PROVEN、3 PROVEN_LOCAL、4 PARTIAL（Chat/Work 私裝與跨宿主仍待 Owner）。
+21. 已安裝發行物實證：install / UI / upload / backup / restore / rollback 全 PASS。
 
 ## 未完成（阻斷）
 

@@ -157,3 +157,9 @@ vN+1 的 53 案涵蓋 PoC0 全 50 案與 SRC06 T-E2E/T-NEG/T-RAW，全部由同�
 - **11 PROVEN、3 PROVEN_LOCAL、4 PARTIAL、0 HOLD**（`evidence/D01-D18.json`）。
 - PARTIAL 為 D01/D02（Chat／Work 私裝待 Owner）、D05（跨宿主 adapter）、D10（PoC1/2 僅合成）。
 - D09（PoC0 50）與 D11（vN→vN+1）已綁受保護 verdict；D15 綁 `RESULT-MANIFEST.json`。
+
+### 已安裝發行物實證
+
+`evidence/INSTALL-VERIFY.json`：從 `dist` 安裝到獨立目錄後，以該安裝啟動 UI、上傳文件、
+備份、還原到新庫、二次安裝與回滾，全部 PASS（install / ui_start / upload / backup /
+restore / rollback / version）。此為「私人可用性」的直接證據，不依賴原始 repo 目錄。

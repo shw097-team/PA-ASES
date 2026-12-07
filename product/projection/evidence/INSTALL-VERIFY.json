@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "kind": "INSTALL_VERIFY",
+  "checks": {
+    "install": true,
+    "dist_digest": true,
+    "ui_start": true,
+    "upload": true,
+    "backup": true,
+    "restore": true,
+    "rollback": true,
+    "version": true
+  },
+  "version": "0.1.0",
+  "dist_digest": "e409f00a7b8c54231228ec261471fcd2ab8b5eb0eed06ff4a525a1edda0f0dc2",
+  "verdict": "PASS"
+}
