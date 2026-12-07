@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "PROMOTION_MANIFEST",
   "expected_old": "e15c28432887607878e10ef1fea9e37f8f758422",
-  "candidate_sha": "be9e304fccfdb7ac95a107ec8b82893388a56cb7",
+  "candidate_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
   "harness_cases": 195,
   "observed_sha256": "a6778b2b07c1003e402bd7d91da41be5275f922f6e67dfcf204fe46f08525bd0",
   "oracle_sha256": "d0327b696bacee7a7a5a5037d7b5a6117cc67be45035d740fb48a04a93ebde81",
