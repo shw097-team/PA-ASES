@@ -24,7 +24,8 @@ BASELINE = json.loads((B2/"qualification-baseline.json").read_text(encoding="utf
 REQUIRED = [("b2/exact-set.tsv","exact_set_sha256"),("b2/oracle/expected.json","oracle_sha256"),
             ("acceptance/cases.tsv","cases_tsv_sha256"),("b2/fixtures/fixture-manifest.json","fixture_manifest_sha256"),
             ("b2/manifest.json","manifest_sha256"),("b2/synthetic/known-good.json","known_good_sha256"),
-            ("b2/synthetic/known-bad.json","known_bad_sha256")]
+            ("b2/synthetic/known-bad.json","known_bad_sha256"),
+            ("openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md","spec_sha256")]
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def dsha(b): return hashlib.sha256(b).hexdigest()
@@ -278,6 +279,12 @@ def metamorphic_negatives(cand_map):
     files6["b2/exact-set.tsv"] = (cand_map["b2/exact-set.tsv"] or b"") + b"\nSRC99:TAMPER\n"
     ok6, _ = verify_map(files6)
     out["tampered_exact_set_rejected"] = {"ok": base_ok and not ok6}
+    # 7) frozen spec tampered in place
+    spec_rel = "openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md"
+    files7 = dict(cand_map)
+    files7[spec_rel] = (cand_map.get(spec_rel) or b"") + b"\nTAMPER\n"
+    ok7, _ = verify_map(files7)
+    out["tampered_spec_rejected"] = {"ok": base_ok and not ok7}
     return out
 
 def run_json(cmd, label):

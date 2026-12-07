@@ -1,16 +1,17 @@
-# CR · Trust-root promotion (expected old 5e4d36868c4337ea66540d9c94f11fb30e8249fd)
+# CR · Trust-root promotion (expected old eda1b49ca43397c3903c0a136eb038fbe6efde27)
 
 This change request is a fast-forward of the protected `trust-root` branch.
 
 ## Batch
-- Acceptance 212 -> 214: `SRC05:G2` and `CTRL01:BX06` executed as a clean-room
-  copy (version + full chain in the copy, copy tree unchanged, bytecode disabled).
-- Evidence binding refreshed with the hardened-verifier verdict and 77-case
-  adjudication.
+- The candidate's approved spec (`openspec/.../spec.md`) is now a REQUIRED file
+  and must hash to the frozen baseline `spec_sha256`.
+- A seventh metamorphic negative tampers that spec in place and must be rejected.
+- No oracle, harness, observed or acceptance change (214 cases).
 
 ## Mechanism
-verify manifest + evidence files -> legal fast-forward -> disable ruleset -> push ->
-restore ruleset in `finally` -> readback -> dispatch -> verify jobs and result manifest.
+verify manifest + evidence files + candidate spec -> legal fast-forward ->
+disable ruleset -> push -> restore ruleset in `finally` -> readback -> dispatch ->
+verify jobs and result manifest.
 
 ## Rollback
-Restore `trust-root` to 5e4d36868c4337ea66540d9c94f11fb30e8249fd.
+Restore `trust-root` to eda1b49ca43397c3903c0a136eb038fbe6efde27.
