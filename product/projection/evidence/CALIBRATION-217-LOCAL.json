@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "CALIBRATION_LOCAL",
+  "generated_at": "2026-12-08T02:59:00+08:00",
+  "scope": "product-thin",
+  "candidate_sha": "3abad76cf3080e9a723071604adbe586f98919d5",
+  "harness_cases": 217,
+  "verdict": "PASS",
+  "cases_passed": 217,
+  "new_case": {
+    "case_id": "SRC05:T13",
+    "exit": 0,
+    "observed": {
+      "levels": [
+        "lite",
+        "standard",
+        "assured"
+      ],
+      "subset": true,
+      "ontology_small": false,
+      "ontology_large": true,
+      "docs_small": 3,
+      "docs_large": 9,
+      "unknown": "PaAsesError",
+      "slice_ok": true
+    }
+  },
+  "environment": {
+    "os": "Windows",
+    "line_endings": "candidate materialised with LF normalisation"
+  }
+}

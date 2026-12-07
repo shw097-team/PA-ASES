@@ -1,4 +1,4 @@
-# 剩餘 75 案裁定（R8）
+# 剩餘 74 案裁定（R8）
 
 本檔逐案裁定剩餘責任；不是 PASS。
 
@@ -79,7 +79,7 @@
 - `CTRL01:G05` — independent trust domain/JQ（證據：—）
 - `CTRL01:G07` — matched A/B measurement（證據：—）
 
-## PARTIAL_EVIDENCE（16）
+## PARTIAL_EVIDENCE（15）
 
 - `SRC04:T21` — trusted producer chain not independently adjudicated（證據：manifest scope/subject bindings）
 - `SRC04:T29` — aggregate SHA/source adjudication not performed（證據：workflow required checks）
@@ -87,7 +87,6 @@
 - `SRC05:G4` — incremental benefit/cost not measured（證據：single current pointer; skill manifests）
 - `SRC05:GQ` — paper/live evidence out of scope（證據：Q01-Q12 executed）
 - `SRC05:GS` — identity/ontology/policy/restore covered; formal adjudication pending（證據：S01-S11 executed）
-- `SRC05:T13` — risk-scaled documentation not implemented（證據：small-task path (T25)）
 - `SRC05:T16` — skip/cancel/needs-fail semantics not exercised（證據：required checks in workflow）
 - `SRC06:G-INTENT` — independent RDR review not performed（證據：discovery trace (AC01/T01)）
 - `SRC06:G-HOST` — per-host install/trigger evidence is session-level（證據：probe T06/AC-003）

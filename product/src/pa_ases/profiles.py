@@ -25,3 +25,25 @@ def select_profile(name: str) -> dict:
     route = dict(ROUTES[key])
     route["profile"] = key
     return route
+
+
+LEVELS = ("lite", "standard", "assured")
+
+# Documentation grows with risk (SRC05:T13).  A small tool never has to carry the
+# ontology/ADR/evidence set that an assured slice needs.
+LEVEL_DOCS = {
+    "lite": ["README.md", "RUNBOOK.md", "BACKUP-RESTORE.md"],
+    "standard": ["REQUIREMENTS.md", "TRACE.md", "ACCEPTANCE.md"],
+    "assured": ["ONTOLOGY.md", "ADR.md", "EVIDENCE.md"],
+}
+
+
+def documents_for(name: str) -> dict:
+    """Risk-scaled document set for a profile; each level adds the previous ones."""
+    route = select_profile(name)
+    level = route["level"]
+    documents = []
+    for tier in LEVELS[: LEVELS.index(level) + 1]:
+        documents.extend(LEVEL_DOCS[tier])
+    return {"profile": route["profile"], "level": level, "documents": documents,
+            "note": "小工具不強制 ontology；風險越高，文件只增不減"}

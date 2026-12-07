@@ -1,4 +1,4 @@
-# JQ J5 獨立簽署包（PA-ASES B7 / 216 案）
+# JQ J5 獨立簽署包（PA-ASES B7 / 217 案）
 
 本包供**與 Maker 分離**之獨立簽署者（Owner 或 IV&V）使用。Maker 不得自核。
 
@@ -8,18 +8,18 @@
 |---|---|
 | Repository | `shw097-team/PA-ASES` |
 | Protected ref | `refs/heads/trust-root` |
-| Trust-root commit | `a6d2de9df3f0846f2cffe10011d724a1cd7192f3` |
-| Protected run | `47895461093`（conclusion `success`） |
+| Trust-root commit | `11b40980b1f08b63c4474f66f9ef6526546477dc` |
+| Protected run | `47897125159`（conclusion `success`） |
 | Ruleset | `28907936`（`active`） |
-| Product candidate | `6fa308c810647eb5a1a18de7c0ac3ed2ad4a444f` |
-| Harness cases（exact set） | 216（分母 291，未縮減） |
-| product_subject checks | 218/218 true |
-| RESULT-MANIFEST sha256 | `a83f884787065b9522bf29ef1cbf4e10d3ab5ca4c9a8a4fe6fbb3b0a45baf017` |
+| Product candidate | `3abad76cf3080e9a723071604adbe586f98919d5` |
+| Harness cases（exact set） | 217（分母 291，未縮減） |
+| product_subject checks | 219/219 true |
+| RESULT-MANIFEST sha256 | `7751b42f0553a8d93cde218dfa10282cef740bf1d5402b7896b135e999b81550` |
 | Trusted workflow sha256 | `83307b26e4eac7921a4f1c094c425bebb95f0e7cb0bd2b99637ec178e0a36a91` |
 
 ## 2. 需獨立確認的五項（J5）
 
-1. **exact set 綁定**：run 之 `candidate_map` 為 true，216 個 case id 與 trusted harness `THIN` 完全一致（無增、無減、無重複）。
+1. **exact set 綁定**：run 之 `candidate_map` 為 true，217 個 case id 與 trusted harness `THIN` 完全一致（無增、無減、無重複）。
 2. **oracle 不可竄改**：run 之 `metamorphic` 為 true，且下列 8 個負測全為 `ok: true`：
    `co_tampered_oracle_known_good_manifest_rejected`、`control_accepted`、
    `fixture_artifact_path_mismatch_rejected`、`fixture_missing_rejected`、
@@ -32,14 +32,14 @@
 ## 3. 取得證據（唯讀）
 
 ```bash
-gh run view 47895461093 --repo shw097-team/PA-ASES --json conclusion,jobs
-gh run download 47895461093 --repo shw097-team/PA-ASES -n candidate-result -D ./j5
+gh run view 47897125159 --repo shw097-team/PA-ASES --json conclusion,jobs
+gh run download 47897125159 --repo shw097-team/PA-ASES -n candidate-result -D ./j5
 sha256sum ./j5/RESULT-MANIFEST.json     # 應為 8db0af88…81c8a
 gh api repos/shw097-team/PA-ASES/rulesets/28907936 --jq .enforcement   # active
 gh api repos/shw097-team/PA-ASES/commits/trust-root --jq .sha          # d2dce0e…
 ```
 
-離線副本：`evidence/promotion-216/RESULT-MANIFEST.json`、`evidence/promotion-216/protected-receipt.json`、`evidence/QUALIFICATION-B7-FORMAL-216.json`、`evidence/PROMOTION-RECEIPT-216.json`、`evidence/ADMIN-BYPASS-PROBE.json`。
+離線副本：`evidence/promotion-217/RESULT-MANIFEST.json`、`evidence/promotion-217/protected-receipt.json`、`evidence/QUALIFICATION-B7-FORMAL-217.json`、`evidence/PROMOTION-RECEIPT-217.json`、`evidence/ADMIN-BYPASS-PROBE.json`。
 
 ## 4. 簽署模板
 
@@ -47,8 +47,8 @@ gh api repos/shw097-team/PA-ASES/commits/trust-root --jq .sha          # d2dce0e
 JQ J5 SIGN-OFF
 簽署者：____________________（角色：Owner / IV&V，與 Maker 分離）
 日期：______________________
-受驗 run：47895461093   trust-root：a6d2de9df3f0846f2cffe10011d724a1cd7192f3
-RESULT-MANIFEST sha256：a83f884787065b9522bf29ef1cbf4e10d3ab5ca4c9a8a4fe6fbb3b0a45baf017
+受驗 run：47897125159   trust-root：11b40980b1f08b63c4474f66f9ef6526546477dc
+RESULT-MANIFEST sha256：7751b42f0553a8d93cde218dfa10282cef740bf1d5402b7896b135e999b81550
 
 [ ] 1 exact set = 215，與 THIN 一致
 [ ] 2 八個 metamorphic 負測全拒
