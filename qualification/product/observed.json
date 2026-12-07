@@ -1569,6 +1569,20 @@
         "attempts": null,
         "task": "T1"
       }
+    },
+    "SRC05:T13": {
+      "levels": [
+        "lite",
+        "standard",
+        "assured"
+      ],
+      "subset": true,
+      "ontology_small": false,
+      "ontology_large": true,
+      "docs_small": 3,
+      "docs_large": 9,
+      "unknown": "PaAsesError",
+      "slice_ok": true
     }
   }
 }

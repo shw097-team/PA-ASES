@@ -93,7 +93,7 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "CTRL01:PB-N07", "CTRL01:PB-N08",
         "CTRL01:BX04", "CTRL01:BX05", "CTRL01:BX10",
         "SRC05:T11", "SRC05:T21", "SRC05:T18", "SRC05:T14",
-        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08"]
+        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08", "SRC05:T13"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -550,6 +550,34 @@ if op == "t08":
            "repair": run("repair", RetryPolicy(3, 2)),
            "default": run("same", None)}
 print(json.dumps(out))
+"""
+
+
+T13DRV = r"""
+import json, sys
+from pathlib import Path
+from pa_ases import cases, profiles
+from pa_ases.pte_helpers import Ctx
+base = Path(sys.argv[1])
+small = profiles.documents_for("micro")
+medium = profiles.documents_for("standard")
+large = profiles.documents_for("complex")
+try:
+    profiles.select_profile("nope")
+    unknown = "ACCEPTED"
+except Exception as exc:
+    unknown = type(exc).__name__
+slice_res = cases.p0_01(Ctx("SRC05:T13", base / "slice"))
+print(json.dumps({
+    "levels": [small["level"], medium["level"], large["level"]],
+    "subset": set(small["documents"]) < set(medium["documents"]) < set(large["documents"]),
+    "ontology_small": "ONTOLOGY.md" in small["documents"],
+    "ontology_large": "ONTOLOGY.md" in large["documents"],
+    "docs_small": len(small["documents"]),
+    "docs_large": len(large["documents"]),
+    "unknown": unknown,
+    "slice_ok": bool(slice_res.get("ok")),
+}))
 """
 
 OPS = r"""
@@ -4269,6 +4297,33 @@ class Harness:
                     "same root cause twice stops with DIAGNOSIS_STALE; the cap gives "
                     "RETRY_EXHAUSTED; a repaired task completes; default stays single-attempt")
 
+
+    def t13drv(self, sub="t13"):
+        script = self.work / "t13drv.py"
+        if not script.exists():
+            script.write_text(T13DRV, encoding="utf-8")
+        rc, out, err = self.py(str(script), str(self.work / sub))
+        data = None
+        if out.strip():
+            try:
+                data = json.loads(out.strip().splitlines()[-1])
+            except Exception:
+                data = None
+        return rc, data or {}, err
+
+    def case_t13(self):
+        rc, d, _ = self.t13drv()
+        ok = (rc == 0
+              and d.get("levels") == ["lite", "standard", "assured"]
+              and d.get("subset") is True
+              and d.get("ontology_small") is False
+              and d.get("ontology_large") is True
+              and (d.get("docs_small") or 0) < (d.get("docs_large") or 0)
+              and d.get("unknown") == "PaAsesError"
+              and d.get("slice_ok") is True)
+        self.record("SRC05:T13", ok, d,
+                    "documentation grows with risk; the small slice runs without ontology")
+
     def run(self):
         rows = self.case_p0_01_04()
         self.case_p0_24(rows)
@@ -4298,6 +4353,7 @@ class Harness:
         self.case_aggregates()
         self.case_ac018()
         self.case_t08()
+        self.case_t13()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()
