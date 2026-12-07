@@ -231,6 +231,34 @@ def candidate_map(c):
                 files[f.relative_to(c).as_posix()] = f.read_bytes()
     return files
 
+
+def verify_trace(c):
+    """Protected trace-integrity check over the frozen acceptance tables."""
+    import csv
+
+    acc = Path(c) / "acceptance"
+    try:
+        cases = list(csv.DictReader((acc / "cases.tsv").open(encoding="utf-8-sig"), delimiter="\t"))
+        links = list(csv.DictReader((acc / "links.tsv").open(encoding="utf-8-sig"), delimiter="\t"))
+        phases = list(csv.DictReader((acc / "phase-case-bindings.tsv").open(encoding="utf-8-sig"),
+                                     delimiter="\t"))
+    except Exception as exc:
+        return {"ok": False, "reason": type(exc).__name__ + ": " + str(exc)[:200]}
+    ids = [r.get("case_id") for r in cases]
+    idset = set(ids)
+    checks = {
+        "count_291": len(cases) == 291,
+        "unique": len(idset) == len(ids) == 291,
+        "required_columns": all(
+            str(r.get("case_id") or "").strip() and str(r.get("expected") or "").strip()
+            for r in cases),
+        "links_resolve": all((not r.get("case_id")) or r["case_id"] in idset for r in links),
+        "phases_resolve": all((not r.get("case_id")) or r["case_id"] in idset for r in phases),
+    }
+    return {"ok": all(checks.values()), "checks": checks, "cases": len(cases),
+            "links": len(links), "phases": len(phases)}
+
+
 def metamorphic_negatives(cand_map):
     """Each mutation must be rejected by the very same verifier."""
     out = {}
@@ -312,6 +340,7 @@ def main():
     cand_ok, cand_checks = verify_map(cmap)
     negatives = metamorphic_negatives(cmap)
     neg_ok = all(v["ok"] for v in negatives.values())
+    trace = verify_trace(c)
 
     tmp = Path("trusted-untrusted-receipt.json")
     structural = run_json([sys.executable, "-B", str(B2/"runner/run_acceptance.py"), "--self-check",
@@ -356,6 +385,7 @@ def main():
     ext_ok = ext["exit"] == 0 and (ext["json"] or {}).get("passed") is True
     product_ok = product["ok"] if product["required"] else True
     required_checks = {"candidate_map": cand_ok, "metamorphic": neg_ok,
+                       "trace_integrity": trace["ok"],
                        "structural": structural_ok, "behaviour": behaviour_ok,
                        "extended_calibration": ext_ok, "product_subject": product_ok}
     ok = all(required_checks.values())
@@ -383,6 +413,9 @@ def main():
         "trusted_cases_sha256": sha(ROOT/"acceptance/cases.tsv"),
         "trusted_harness_sha256": sha(ROOT/"qualification/product/harness.py"),
         "trusted_observed_sha256": sha(ROOT/"qualification/product/observed.json"),
+        "trusted_workflow_sha256": (sha(ROOT/".github/workflows/qualification.yml")
+                                    if (ROOT/".github/workflows/qualification.yml").is_file() else None),
+        "trace_integrity": trace,
         "required_checks": required_checks,
         "jq": jq,
         "product_claim": None, "protected_context": False,
@@ -401,6 +434,9 @@ def main():
         "trusted_harness_sha256": sha(ROOT/"qualification/product/harness.py"),
         "trusted_observed_sha256": sha(ROOT/"qualification/product/observed.json"),
         "baseline_sha256": sha(B2/"qualification-baseline.json"),
+        "trusted_workflow_sha256": (sha(ROOT/".github/workflows/qualification.yml")
+                                    if (ROOT/".github/workflows/qualification.yml").is_file() else None),
+        "trace_integrity": trace,
         "required_checks": required_checks,
         "jq": jq,
         "candidate_verification": {"ok": cand_ok, "checks": cand_checks},
