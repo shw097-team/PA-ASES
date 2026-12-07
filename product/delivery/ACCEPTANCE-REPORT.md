@@ -4,8 +4,8 @@
 
 | 項 | 值 |
 |---|---|
-| 現行 trust-root | `41602331619f10986fa2c91f5ce036d45fc4e20b`（**208 案**） |
-| 正式 verdict | run **47868593035** PASS，**210/210** checks |
+| 現行 trust-root | `8be7e81d65e436137cb60dc65a1ca2c98e751bbe`（**208 案＋evidence binding**） |
+| 正式 verdict | run **47869380839** PASS，**210/210** checks（JQ J1–J4 true） |
 | 候選 | 208 案（已升格） |
 | 剩餘 | **83**（`REMAINING-ADJUDICATION.json`） |
 
