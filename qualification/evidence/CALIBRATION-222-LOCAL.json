@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "CALIBRATION_LOCAL",
+  "generated_at": "2026-12-08T08:20:00+0800",
+  "scope": "product-thin",
+  "candidate_sha": "5ea515463f2015ffa433809d59f5544d0696005c",
+  "harness_cases": 222,
+  "verdict": "PASS",
+  "cases_passed": 222,
+  "new_case": {
+    "case_id": "SRC04:T29",
+    "exit": 0,
+    "observed": {
+      "good": {
+        "ok": true,
+        "verdict": "PASS",
+        "missing": [],
+        "aggregate": "af702502f6c00328bfc0ee01b6ef901124546022ae461833a11a21b391c058da"
+      },
+      "stable": true,
+      "missing_sha": {
+        "ok": false,
+        "verdict": "HOLD",
+        "missing": [
+          "b"
+        ],
+        "aggregate": "e3739fb971a8a014da4ed00d7fd9e2981d90f5bc19334d054f9577b8d00796ef"
+      },
+      "missing_source": {
+        "ok": false,
+        "verdict": "HOLD",
+        "missing": [
+          "b"
+        ],
+        "aggregate": "d1ed7544e09cf0bfd987fd1cf04a1a7611a0143c2dd37dcda239ea12b290f6b9"
+      },
+      "empty": {
+        "ok": false,
+        "verdict": "HOLD",
+        "missing": [
+          "<no-required-checks>"
+        ],
+        "aggregate": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      }
+    }
+  },
+  "environment": {
+    "os": "Windows",
+    "line_endings": "candidate materialised with LF normalisation"
+  }
+}

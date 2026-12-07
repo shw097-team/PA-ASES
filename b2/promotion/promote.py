@@ -268,6 +268,9 @@ def main() -> int:
         ref = os.environ.get("GITHUB_WORKFLOW_REF", "")
         if not ref.endswith("@refs/heads/trust-root") and not args.allow_candidate_ref:
             fail("WORKFLOW_REF_NOT_TRUST_ROOT", ref)
+    if args.allow_candidate_ref and os.environ.get("PAASES_ALLOW_BOOTSTRAP") != "1":
+        fail("BOOTSTRAP_NOT_AUTHORIZED",
+             "non-trust-root promotion entries require PAASES_ALLOW_BOOTSTRAP=1")
 
     status, rs = api("GET", f"/repos/{args.repo}/rulesets/{RULESET_ID}", token)
     if status != 200 or rs.get("enforcement") != "active":
@@ -313,6 +316,12 @@ def main() -> int:
     if status not in (200, 204):
         fail("DISPATCH_FAILED", str(status))
     run = wait_run(token, args.repo, baseline, args.timeout)
+    if int(run.get("id", 0)) <= baseline:
+        fail("RUN_NOT_NEWER", str(run.get("id")))
+    if run.get("event") != "repository_dispatch":
+        fail("RUN_EVENT_MISMATCH", str(run.get("event")))
+    if str(run.get("name") or "") != "qualification-trigger":
+        fail("RUN_WORKFLOW_MISMATCH", str(run.get("name")))
     receipt["run"] = {"id": run.get("id"), "conclusion": run.get("conclusion")}
     if run.get("conclusion") != "success":
         fail("QUALIFICATION_FAILED", str(run.get("conclusion")))
@@ -329,6 +338,12 @@ def main() -> int:
         fail("RESULT_MANIFEST_MISSING")
     receipt["result"] = verify_result(manifest_path, manifest, candidate)
     receipt["result"]["manifest_sha256"] = sha_file(manifest_path)
+    remote_after = git("-c", f"credential.helper={helper}", "ls-remote", "origin",
+                       "refs/heads/trust-root", env={"PAASES_TOKEN": token,
+                                                    "GIT_TERMINAL_PROMPT": "0"}).stdout.split()
+    if not remote_after or remote_after[0] != target:
+        fail("POST_RUN_READBACK_MISMATCH", " ".join(remote_after))
+    receipt["post_run_readback"] = target
     receipt["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     receipt["verdict"] = "PASS"
     Path("PROMOTION-RECEIPT.json").write_text(

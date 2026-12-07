@@ -93,7 +93,7 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "CTRL01:PB-N07", "CTRL01:PB-N08",
         "CTRL01:BX04", "CTRL01:BX05", "CTRL01:BX10",
         "SRC05:T11", "SRC05:T21", "SRC05:T18", "SRC05:T14",
-        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08", "SRC05:T13", "SRC05:T16", "SRC04:T27", "SRC04:T28", "CTRL01:PB-G06"]
+        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08", "SRC05:T13", "SRC05:T16", "SRC04:T27", "SRC04:T28", "CTRL01:PB-G06", "SRC04:T29"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -672,6 +672,21 @@ print(json.dumps({
     "fixed": {"ok": vf["ok"], "version": vf["version"]},
     "fixed_functional": okf and verf == manifest["version"],
 }, ensure_ascii=False))
+"""
+
+
+ADRV = r"""
+import json
+from pa_ases.assure import check_aggregate
+good = {"a": {"sha256": "1" * 64, "source": "run/1"},
+        "b": {"sha256": "2" * 64, "source": "run/2"}}
+print(json.dumps({
+    "good": check_aggregate(good),
+    "stable": len({check_aggregate(good)["aggregate"] for _ in range(3)}) == 1,
+    "missing_sha": check_aggregate({"a": good["a"], "b": {"sha256": "", "source": "run/2"}}),
+    "missing_source": check_aggregate({"a": good["a"], "b": {"sha256": "2" * 64}}),
+    "empty": check_aggregate({}),
+}))
 """
 
 OPS = r"""
@@ -4534,6 +4549,38 @@ class Harness:
                     "build/install version readback, functional import, corruption detection, "
                     "rollback recovery and reinstall repair")
 
+
+    def adrv(self):
+        script = self.work / "adrv.py"
+        if not script.exists():
+            script.write_text(ADRV, encoding="utf-8")
+        rc, out, err = self.py(str(script))
+        data = None
+        if out.strip():
+            try:
+                data = json.loads(out.strip().splitlines()[-1])
+            except Exception:
+                data = None
+        return rc, data or {}, err
+
+    def case_t29(self):
+        rc, d, _ = self.adrv()
+        good = d.get("good") or {}
+        ms = d.get("missing_sha") or {}
+        mo = d.get("missing_source") or {}
+        empty = d.get("empty") or {}
+        agg = str(good.get("aggregate") or "")
+        ok = (rc == 0
+              and good.get("verdict") == "PASS" and good.get("ok") is True
+              and len(agg) == 64 and all(c in "0123456789abcdef" for c in agg)
+              and d.get("stable") is True
+              and ms.get("verdict") == "HOLD" and ms.get("missing") == ["b"]
+              and mo.get("verdict") == "HOLD" and mo.get("missing") == ["b"]
+              and empty.get("verdict") == "HOLD"
+              and empty.get("missing") == ["<no-required-checks>"])
+        self.record("SRC04:T29", ok, d,
+                    "required checks bind exact SHA and source into an aggregate; missing binds HOLD")
+
     def run(self):
         rows = self.case_p0_01_04()
         self.case_p0_24(rows)
@@ -4567,6 +4614,7 @@ class Harness:
         self.case_t16()
         self.case_t27_t28()
         self.case_pbg06()
+        self.case_t29()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()

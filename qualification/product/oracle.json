@@ -219,5 +219,6 @@
   "SRC05:T16": "CI path/branch skip、job skipped/cancelled、needs fail、required check 缺失→阻斷",
   "SRC04:T27": "同 dataset/run/version 比較，不用 judge 抵硬 fail",
   "SRC04:T28": "軟指標有真 baseline；無測量標 NOT_MEASURED",
-  "CTRL01:PB-G06": "實際版本、功能/trigger、native artifact roundtrip、失敗/修補、恢復"
+  "CTRL01:PB-G06": "實際版本、功能/trigger、native artifact roundtrip、失敗/修補、恢復",
+  "SRC04:T29": "實際 required check exact SHA/source/aggregate，缺即 HOLD"
 }
