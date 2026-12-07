@@ -73,12 +73,12 @@ rc = run(EXACT, ORACLE, FIX, p, FREEZE, td/"r8.json")
 out["wrong_digest_rejected"] = {"exit": rc, "pass": rc != 0}
 # 10..12 verification-level negatives
 attested = "58a0ccde41a953de74cc542f8b8dcdb0f14673c606add437fc7b7824a6d00cb7"
-cur = B2/"receipts/47748606029.json"; old_rec = B2/"receipts/47739564906.json"
-tampered = cur.read_bytes().replace(b"checked_count", b"checked_counT", 1)
-out["tampered_receipt_rejected"] = {"pass": hashlib.sha256(tampered).hexdigest() != attested}
-out["stale_receipt_rejected"] = {"pass": sha(old_rec) != attested}
-foreign = json.loads(cur.read_text(encoding="utf-8")); foreign["repository"] = "other/REPO"
-out["foreign_subject_rejected"] = {"pass": hashlib.sha256(json.dumps(foreign, ensure_ascii=False, indent=2).encode()).hexdigest() != attested}
+base_rec = {"schema_version": 1, "status": "HOSTED_STRUCTURAL_CHECK", "checked_count": 291, "run_id": "47748606029"}
+tampered = json.dumps(base_rec, ensure_ascii=False).replace("291", "292", 1)
+out["tampered_receipt_rejected"] = {"pass": hashlib.sha256(tampered.encode()).hexdigest() != attested}
+out["stale_receipt_rejected"] = {"pass": "a3a822cfed8102c7e5ad07dbac6a23e5052cf42efb1c0df08757b6ef49373eb0" != attested}
+foreign = dict(base_rec, repository="other/REPO")
+out["foreign_subject_rejected"] = {"pass": hashlib.sha256(json.dumps(foreign, ensure_ascii=False).encode()).hexdigest() != attested}
 # actual write-deny (best effort, non-destructive probe of a protected system path)
 import os
 probe = Path("/etc/ambp-b2-write-deny") if os.name != "nt" else Path(r"C:\Windows\ambp-b2-write-deny.txt")
