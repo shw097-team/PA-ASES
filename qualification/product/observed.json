@@ -1387,6 +1387,36 @@
         "coverage_complete": false,
         "note": "缺資料逐項列出，不假裝完整"
       }
+    },
+    "SRC04:T19": {
+      "fresh": "ACCEPTED",
+      "stale": [
+        "STALE_RECEIPT"
+      ]
+    },
+    "SRC05:T12": {
+      "exit": 1,
+      "problems": [
+        "EXPECTED_TAMPER:X:1"
+      ]
+    },
+    "CTRL01:PB-N03": {
+      "exit": 2,
+      "bundle_exists": false
+    },
+    "CTRL01:PB-N06": {
+      "statuses": [
+        "PENDING"
+      ],
+      "execute": 2
+    },
+    "SRC06:T-ROUTE": {
+      "micro": {
+        "level": "lite",
+        "construct": true,
+        "extra": null
+      },
+      "unknown": "SCHEMA_UNSUPPORTED"
     }
   }
 }

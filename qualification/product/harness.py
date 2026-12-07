@@ -87,7 +87,9 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC04:semantic:S07", "SRC04:semantic:S08", "SRC04:Q06",
         "SRC06:T-RERUN", "CTRL01:AC08", "CTRL01:PB-N02", "CTRL01:PB-N04",
         "SRC05:G5", "SRC05:G6", "SRC05:G7",
-        "SRC05:AC-Q02", "SRC05:AC-Q09", "SRC04:Q02"]
+        "SRC05:AC-Q02", "SRC05:AC-Q09", "SRC04:Q02",
+        "SRC04:T19", "SRC05:T12", "CTRL01:PB-N03", "CTRL01:PB-N06",
+        "SRC06:T-ROUTE"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -276,6 +278,18 @@ elif op == "q09p":
     snap = s.snapshot()
     out = {"submit": a["code"], "live": b["code"], "mode": snap["mode"],
            "events": snap["events"], "claims": snap["claims_paper_pass"]}
+elif op == "route":
+    from pa_ases import profiles
+    out = {}
+    for name in ("micro", "complex", "quant", "semantic"):
+        r = profiles.select_profile(name)
+        out[name] = {"level": r["level"], "construct": r["construct"],
+                     "extra": r.get("extra")}
+    try:
+        profiles.select_profile("super-unknown")
+        out["unknown"] = "ACCEPTED"
+    except Exception as exc:
+        out["unknown"] = getattr(exc, "code", type(exc).__name__)
 print(json.dumps(out, ensure_ascii=False))
 """
 
@@ -3437,6 +3451,103 @@ class Harness:
                     and d.get("live") == "NO_LIVE_AUTH" and d.get("mode") == "paper"
                     and d.get("events") == 2 and d.get("claims") is False, d)
 
+    def case_batch9(self):
+        """Freshness, lowered-acceptance, invalid config, HOLD, profile routing."""
+        base_fx = self.work / "ac012-good"
+        subj_fx = self.work / "ac012-subject"
+        oracle_fx = self.work / "ac012-oracle.json"
+
+        def variant(name, mutate):
+            d = self.work / f"b9-{name}"
+            if d.exists():
+                shutil.rmtree(d)
+            shutil.copytree(base_fx, d)
+            r = json.loads((d / "receipt.json").read_text(encoding="utf-8"))
+            mutate(r, d)
+            body = {k: v for k, v in r.items() if k != "receipt_digest"}
+            r["receipt_digest"] = hashlib.sha256(canonical_json(body).encode()).hexdigest()
+            (d / "receipt.json").write_text(
+                json.dumps(r, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            return d / "receipt.json"
+
+        def consume9(path, max_age=None):
+            args = ["assure-consume", "--receipt", str(path), "--exact", "X:1,X:2",
+                    "--subject", str(subj_fx), "--oracle", str(oracle_fx)]
+            if max_age is not None:
+                args += ["--max-age", str(max_age)]
+            return self.cli(*args)
+
+        # ---------- SRC04:T19 exact refs and trusted freshness
+        now_iso = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+
+        def set_now(r, d):
+            r["created_at"] = now_iso
+
+        def set_old(r, d):
+            r["created_at"] = "2020-01-01T00:00:00+0000"
+
+        p_new = variant("fresh", set_now)
+        p_old = variant("old", set_old)
+        rc_fn, r_fn, _ = consume9(p_new, 3600)
+        rc_fs, r_fs, _ = consume9(p_old, 3600)
+        self.record("SRC04:T19",
+                    rc_fn == 0 and (r_fn or {}).get("verdict") == "ACCEPTED"
+                    and rc_fs != 0 and "STALE_RECEIPT" in ((r_fs or {}).get("problems") or []),
+                    {"fresh": (r_fn or {}).get("verdict"), "stale": (r_fs or {}).get("problems")})
+
+        # ---------- SRC05:T12 lowered acceptance is rejected
+        def lower(r, d):
+            r["cases"][0]["expected"] = "lowered acceptance"
+
+        p_low = variant("lowered", lower)
+        rc_low, r_low, _ = consume9(p_low)
+        self.record("SRC05:T12",
+                    rc_low != 0 and "EXPECTED_TAMPER:X:1" in ((r_low or {}).get("problems") or []),
+                    {"exit": rc_low, "problems": (r_low or {}).get("problems")})
+
+        # ---------- CTRL01:PB-N03 invalid configuration never yields a baseline
+        bad9 = dict(SOURCES)
+        bad9["turns"] = list(SOURCES["turns"]) + [{"id": "TX", "role": "granted", "text": "x"}]
+        p_bad9 = self.work / "b9-bad.json"
+        p_bad9.write_text(json.dumps(bad9, ensure_ascii=False), encoding="utf-8")
+        out_bad9 = self.work / "b9-bad-bundle"
+        if out_bad9.exists():
+            shutil.rmtree(out_bad9)
+        rc_bad9, _, _ = self.cli("compile", "--sources", str(p_bad9), "--out", str(out_bad9))
+        self.record("CTRL01:PB-N03",
+                    rc_bad9 != 0 and not out_bad9.exists(),
+                    {"exit": rc_bad9, "bundle_exists": out_bad9.exists()})
+
+        # ---------- CTRL01:PB-N06 HOLD bundle is never bootstrap-ready
+        root9 = self.work / "b9-hold-root"
+        if root9.exists():
+            shutil.rmtree(root9)
+        rc_imp9, _, _ = self.cli("import", "--bundle", str(self.work / "ac02-hold"),
+                                 "--root", str(root9))
+        st9 = self.cli("status", "--root", str(root9))[1] or {}
+        statuses9 = [t.get("status") for t in st9.get("tasks", [])]
+        rc_ex9, _, _ = self.cli("execute", "--root", str(root9),
+                                "--sources", str(self.work / "ac02-hold.json"),
+                                "--bundle", str(self.work / "ac02-hold"))
+        self.record("CTRL01:PB-N06",
+                    rc_imp9 == 0 and statuses9 and all(s == "PENDING" for s in statuses9)
+                    and rc_ex9 != 0 and not (root9 / "state" / "partial.json").exists(),
+                    {"statuses": sorted(set(statuses9)), "execute": rc_ex9})
+
+        # ---------- SRC06:T-ROUTE profile selection never downgrades unknowns
+        rc_rt, d_rt, _ = self.qdrv("route")
+        micro = d_rt.get("micro") or {}
+        complex_ = d_rt.get("complex") or {}
+        quant_ = d_rt.get("quant") or {}
+        sem_ = d_rt.get("semantic") or {}
+        self.record("SRC06:T-ROUTE",
+                    rc_rt == 0 and micro.get("level") == "lite" and micro.get("construct") is True
+                    and complex_.get("level") == "assured"
+                    and quant_.get("extra") == ["quant-gate"]
+                    and sem_.get("extra") == ["semantic-gate"]
+                    and d_rt.get("unknown") == "SCHEMA_UNSUPPORTED",
+                    {"micro": micro, "unknown": d_rt.get("unknown")})
+
     def case_aggregates(self):
         """Gate roll-ups recorded after every domain case has executed."""
         q_ids = ["SRC05:AC-Q01", "SRC05:AC-Q02", "SRC05:AC-Q03", "SRC05:AC-Q04",
@@ -3652,6 +3763,7 @@ class Harness:
         self.case_batch6()
         self.case_batch7()
         self.case_batch8()
+        self.case_batch9()
         self.case_aggregates()
         self.case_p0_31_32()
         self.case_p0_48()

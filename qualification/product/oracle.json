@@ -194,4 +194,9 @@
   ,"SRC05:AC-Q02": "survivorship：包含退市/失效標的的 as-of universe；缺資料不得假裝完整，coverage report"
   ,"SRC05:AC-Q09": "paper：實際 paper run log、broker adapter 的模式驗證；無市場資料時只可 synthetic，不宣稱 paper 通過"
   ,"SRC04:Q02": "樣本宇宙含退出標的／明示資料不足，不冒稱無偏差"
+  ,"SRC04:T19": "exact refs 與可信時間；失效重驗"
+  ,"SRC05:T12": "降低 outcome/acceptance 或以代理指標/README 宣告完成→拒絕"
+  ,"CTRL01:PB-N03": "拒絕配置、不得編制有效基線"
+  ,"CTRL01:PB-N06": "不得 BOOTSTRAP_READY；受限 preflight 或 HOLD"
+  ,"SRC06:T-ROUTE": "Micro 不全量重編；Complex/Quant/Sem 必需 profile 被選擇；未知 risk 不降級"
 }

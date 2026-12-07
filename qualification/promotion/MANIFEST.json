@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "kind": "PROMOTION_MANIFEST",
-  "expected_old": "032378efdf9e5a2e1445921b89052fbd80936120",
-  "candidate_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
-  "harness_cases": 195,
-  "observed_sha256": "a6778b2b07c1003e402bd7d91da41be5275f922f6e67dfcf204fe46f08525bd0",
-  "oracle_sha256": "d0327b696bacee7a7a5a5037d7b5a6117cc67be45035d740fb48a04a93ebde81",
-  "harness_sha256": "b456c8f151f89f572b8f773e9caef86aaae90806e2462bd6504fd1c02ebf2c5b",
-  "cr_sha256": "a45c07077bfaf166400cecd27f369ab8d90274b5b0d8836ea976e2c5dc782856",
+  "expected_old": "f96456caa46ba2a9fcbb0aca3313110114cc5491",
+  "candidate_sha": "de4965d3a0c7b4e3fb7456556b3f95f8b232111c",
+  "harness_cases": 200,
+  "observed_sha256": "f726639be3ff62aa421136f450245679c11cfb7685457a8a984e94a178dd89fe",
+  "oracle_sha256": "5d0dd74b18a572bc63b4b88aed1aa779c0eb6d0a5cd878212c0b8ad8f12c243a",
+  "harness_sha256": "38576fc93a28933e26fe5f51c88e954f3b844d0ed6465d32c8b05ea3dc2ae102",
+  "cr_sha256": "39971355c773ca1f3fbf9aeeefb236cba568258935f56a007fd04482f1f00d8a",
   "calibration": "PASS_LOCAL",
-  "evidence": "evidence/CANDIDATE-195-CALIBRATION.json"
+  "evidence": "evidence/CANDIDATE-200-CALIBRATION.json"
 }
