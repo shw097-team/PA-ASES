@@ -211,7 +211,7 @@
       "evidence": "attestation job exists; JQ sign-off is an independent act"
     }
   ],
-  "remaining": 86,
+  "remaining": 83,
   "closed": false,
   "closed_blockers": [
     "JQ J5 independent sign-off",

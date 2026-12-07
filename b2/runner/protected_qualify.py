@@ -96,7 +96,8 @@ PRODUCT_THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
                 "SRC05:AC-Q02", "SRC05:AC-Q09", "SRC04:Q02",
                 "SRC04:T19", "SRC05:T12", "CTRL01:PB-N03", "CTRL01:PB-N06",
                 "SRC06:T-ROUTE", "SRC06:T-REVIEW", "SRC06:T-ASSET", "SRC06:T-TRACE",
-                "CTRL01:PB-N07", "CTRL01:PB-N08"]
+                "CTRL01:PB-N07", "CTRL01:PB-N08",
+                "CTRL01:BX04", "CTRL01:BX05", "CTRL01:BX10"]
 
 
 def verify_product_subject(base, cand, scope):
@@ -340,6 +341,17 @@ def main():
                        "extended_calibration": ext_ok, "product_subject": product_ok}
     ok = all(required_checks.values())
 
+    jq = {
+        "J1_exact_set": bool((product.get("checks") or {}).get("identity")),
+        "J2_oracle_immutable": bool(cand_ok and negatives.get(
+            "co_tampered_oracle_known_good_manifest_rejected", {}).get("ok")),
+        "J3_raw_adjudication": bool((product.get("case_details") or {})
+                                    and all(v == "ACCEPTED"
+                                            for v in product["case_details"].values())),
+        "J4_required_checks": bool(all(required_checks.values())),
+        "J5_independent_authority": "PENDING_INDEPENDENT_SIGNOFF",
+    }
+
     out = dict(receipt)
     out.update({
         "trust_state": "GITHUB_HOSTED_UNPROTECTED",
@@ -353,6 +365,7 @@ def main():
         "trusted_harness_sha256": sha(ROOT/"qualification/product/harness.py"),
         "trusted_observed_sha256": sha(ROOT/"qualification/product/observed.json"),
         "required_checks": required_checks,
+        "jq": jq,
         "product_claim": None, "protected_context": False,
         "note": "Baseline verification plus four metamorphic negatives, structural, behavioural and extended calibration.",
     })
@@ -370,6 +383,7 @@ def main():
         "trusted_observed_sha256": sha(ROOT/"qualification/product/observed.json"),
         "baseline_sha256": sha(B2/"qualification-baseline.json"),
         "required_checks": required_checks,
+        "jq": jq,
         "candidate_verification": {"ok": cand_ok, "checks": cand_checks},
         "metamorphic_negatives": {"ok": neg_ok, "checks": negatives},
         "structural": {"exit": structural["exit"], "receipt_sha256": sha(tmp) if tmp.exists() else None,

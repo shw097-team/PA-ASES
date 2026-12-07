@@ -1454,6 +1454,16 @@
         "MISSING_OR_EXTRA_CASE"
       ],
       "verdict": "REJECTED"
+    },
+    "CTRL01:BX04": {
+      "dist_digest_ok": true,
+      "spec_pin_ok": true
+    },
+    "CTRL01:BX05": {
+      "hits": []
+    },
+    "CTRL01:BX10": {
+      "hits": []
     }
   }
 }

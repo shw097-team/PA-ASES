@@ -90,7 +90,8 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC05:AC-Q02", "SRC05:AC-Q09", "SRC04:Q02",
         "SRC04:T19", "SRC05:T12", "CTRL01:PB-N03", "CTRL01:PB-N06",
         "SRC06:T-ROUTE", "SRC06:T-REVIEW", "SRC06:T-ASSET", "SRC06:T-TRACE",
-        "CTRL01:PB-N07", "CTRL01:PB-N08"]
+        "CTRL01:PB-N07", "CTRL01:PB-N08",
+        "CTRL01:BX04", "CTRL01:BX05", "CTRL01:BX10"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -3692,6 +3693,44 @@ class Harness:
                     and "MISSING_OR_EXTRA_CASE" in probs8 and (r_n8 or {}).get("verdict") == "REJECTED",
                     {"exit": rc_n8, "problems": probs8[:4], "verdict": (r_n8 or {}).get("verdict")})
 
+    def case_batch12(self):
+        """Bootstrap pins, no seed prompt and no hidden workspace references."""
+        # ---------- CTRL01:BX04 permanent pins and reproducible dist digest
+        dist12 = self.work / "b12-dist"
+        rc_b12, man12, _ = self.cli("deliver", "build", "--root", str(self.subject),
+                                    "--out", str(dist12))
+        man12f = json.loads((dist12 / "dist-manifest.json").read_text(encoding="utf-8")) \
+            if (dist12 / "dist-manifest.json").is_file() else {}
+        body12 = {k: v for k, v in man12f.items() if k != "dist_digest"}
+        recomputed12 = hashlib.sha256(canonical_json(body12).encode()).hexdigest()
+        core12 = json.loads((self.subject / "core" / "manifest.json").read_text(encoding="utf-8")) \
+            if (self.subject / "core" / "manifest.json").is_file() else {}
+        self.record("CTRL01:BX04",
+                    rc_b12 == 0 and recomputed12 == man12f.get("dist_digest")
+                    and (core12.get("baseline") or {}).get("spec_sha256") == SOURCES["target_ref"]
+                    and bool(core12.get("core_version")) and bool(core12.get("skills")),
+                    {"dist_digest_ok": recomputed12 == man12f.get("dist_digest"),
+                     "spec_pin_ok": (core12.get("baseline") or {}).get("spec_sha256")
+                     == SOURCES["target_ref"]})
+
+        # ---------- CTRL01:BX05 no seed prompt or workspace wiring in source
+        hits12 = []
+        for py in (self.subject / "src").rglob("*.py"):
+            text = py.read_text(encoding="utf-8", errors="replace")
+            for token in ("施工實作_啟動薄PROMPT", "PA-ASES_Workspace", "Seed Prompt"):
+                if token in text:
+                    hits12.append(f"{py.name}:{token}")
+        self.record("CTRL01:BX05", not hits12, {"hits": hits12})
+
+        # ---------- CTRL01:BX10 no hidden workspace or absolute host paths in source
+        hidden12 = []
+        for py in (self.subject / "src").rglob("*.py"):
+            text = py.read_text(encoding="utf-8", errors="replace")
+            for token in ("PA-ASES_Workspace", "C:\\\\Projects", "C:/Projects", "/home/"):
+                if token in text:
+                    hidden12.append(f"{py.name}:{token}")
+        self.record("CTRL01:BX10", not hidden12, {"hits": hidden12})
+
     def case_aggregates(self):
         """Gate roll-ups recorded after every domain case has executed."""
         q_ids = ["SRC05:AC-Q01", "SRC05:AC-Q02", "SRC05:AC-Q03", "SRC05:AC-Q04",
@@ -3910,6 +3949,7 @@ class Harness:
         self.case_batch9()
         self.case_batch10()
         self.case_batch11()
+        self.case_batch12()
         self.case_aggregates()
         self.case_p0_31_32()
         self.case_p0_48()

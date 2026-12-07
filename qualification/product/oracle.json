@@ -204,4 +204,7 @@
   ,"SRC06:T-TRACE": "多輪矛盾、否決與例外完整追溯；每項適用原意有需求/驗收"
   ,"CTRL01:PB-N07": "拒絕正式 PASS"
   ,"CTRL01:PB-N08": "阻斷、保留原分母/歷史，須合法獨立 CR"
+  ,"CTRL01:BX04": "永久 runtime/providers/信任根完整 pin 與重建清冊"
+  ,"CTRL01:BX05": "移除臨時 Seed Prompt、ad hoc 工件轉換及人工工程接線"
+  ,"CTRL01:BX10": "無隱藏 workspace 狀態、未記錄人工工程步驟或未授權效果"
 }
