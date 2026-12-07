@@ -2,10 +2,10 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 218,
-  "remaining": 73,
+  "executed": 220,
+  "remaining": 71,
   "counts": {
-    "HUMAN_REQUIRED": 17,
+    "HUMAN_REQUIRED": 15,
     "EVIDENCE_AVAILABLE": 12,
     "PARTIAL_EVIDENCE": 14,
     "AGGREGATE_PENDING": 2,
@@ -45,22 +45,6 @@
       "status": "HUMAN_REQUIRED",
       "evidence": "—",
       "blocker": "open-finding closure is an independent review act"
-    },
-    {
-      "case_id": "SRC04:T27",
-      "expected": "同 dataset/run/version 比較，不用 judge 抵硬 fail",
-      "class": "MEASUREMENT",
-      "status": "HUMAN_REQUIRED",
-      "evidence": "—",
-      "blocker": "comparison metrics not measured in this scope"
-    },
-    {
-      "case_id": "SRC04:T28",
-      "expected": "軟指標有真 baseline；無測量標 NOT_MEASURED",
-      "class": "MEASUREMENT",
-      "status": "HUMAN_REQUIRED",
-      "evidence": "—",
-      "blocker": "soft metrics are NOT_MEASURED"
     },
     {
       "case_id": "SRC04:T29",

@@ -32,5 +32,15 @@
       "evidence": "evidence/CALIBRATION-220-LOCAL.json"
     }
   },
-  "retry": "When dispatch works: run b2/promotion/promote.py with --target 41fcbf2fffa17b838130410750d34b7b3cb6fb1f and --candidate 1e67c1995a615aa7b24f9ea88691a0c5a0f40979 against expected_old ad7826ad4ad7607dace06c11a09d697d3ccf393f, or re-dispatch the qualification for the same candidate at trust-root 41fcbf2."
+  "retry": "When dispatch works: run b2/promotion/promote.py with --target 41fcbf2fffa17b838130410750d34b7b3cb6fb1f and --candidate 1e67c1995a615aa7b24f9ea88691a0c5a0f40979 against expected_old ad7826ad4ad7607dace06c11a09d697d3ccf393f, or re-dispatch the qualification for the same candidate at trust-root 41fcbf2.",
+  "status": "RESOLVED",
+  "resolution": {
+    "at": "2026-12-08T03:52:00+0800",
+    "run": "47903478544",
+    "trust_root": "1a1a090a4b56ca3d341b7598b85305f2141713cf",
+    "verdict": "PASS",
+    "checks": 222,
+    "cause": "wedged concurrency key after startup_failure",
+    "fix": "concurrency group now includes github.run_id (CR R11b)"
+  }
 }

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "PROMOTION_RECEIPT",
+  "plan": {
+    "repository": "shw097-team/PA-ASES",
+    "old": "ad7826ad4ad7607dace06c11a09d697d3ccf393f",
+    "new": "1a1a090a4b56ca3d341b7598b85305f2141713cf",
+    "candidate": "1e67c1995a615aa7b24f9ea88691a0c5a0f40979",
+    "harness_cases": 220,
+    "scope": "product-thin",
+    "ruleset": 28907936
+  },
+  "started_at": "2026-12-08T03:47:30+0800",
+  "readback": "1a1a090a4b56ca3d341b7598b85305f2141713cf",
+  "ruleset": "active",
+  "run": {
+    "id": 47903478544,
+    "conclusion": "success"
+  },
+  "jobs": {
+    "qualify / product subject (unprivileged)": "success",
+    "qualify / trusted evaluation": "success",
+    "qualify / attested result": "success"
+  },
+  "result": {
+    "run_id": "47903478544",
+    "checks": 222,
+    "required_checks": {
+      "candidate_map": true,
+      "metamorphic": true,
+      "trace_integrity": true,
+      "structural": true,
+      "behaviour": true,
+      "extended_calibration": true,
+      "product_subject": true
+    },
+    "manifest_sha256": "d37c3f7e86607e7d4a210c9fbfec8cbb257bfbd8eb1879cc5afd5ae8c4559230"
+  },
+  "finished_at": "2026-12-08T03:51:00+0800",
+  "verdict": "PASS",
+  "note": "manual workflow_dispatch at trust-root after the repository_dispatch startup_failure and the wedged concurrency key; concurrency now includes github.run_id (CR R11b)"
+}
