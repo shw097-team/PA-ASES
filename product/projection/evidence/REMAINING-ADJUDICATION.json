@@ -6,10 +6,10 @@
   "remaining": 77,
   "counts": {
     "HUMAN_REQUIRED": 18,
-    "PARTIAL_EVIDENCE": 22,
+    "PARTIAL_EVIDENCE": 21,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
-    "EXECUTED_ELSEWHERE": 19,
+    "EXECUTED_ELSEWHERE": 20,
     "EVIDENCE_AVAILABLE": 8,
     "EXCLUDED_SCOPE": 2
   },
@@ -314,9 +314,9 @@
       "case_id": "SRC06:T-WRITER",
       "expected": "maker／外部 SDD 嘗試修改凍結 spec/oracle 被拒；合法 CR 才變更",
       "class": "SECURITY",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "co-change negatives for oracle/manifest/cases/exact-set (run 47877742201)",
-      "blocker": "frozen spec file negative still pending"
+      "status": "EXECUTED_ELSEWHERE",
+      "evidence": "tamper negatives for spec/oracle/manifest/cases/exact-set; trust-root only changes via promotion CR (run 47881821478)",
+      "blocker": "candidate tamper is rejected; legitimate change requires the protected promotion"
     },
     {
       "case_id": "SRC06:T-SURFACE",

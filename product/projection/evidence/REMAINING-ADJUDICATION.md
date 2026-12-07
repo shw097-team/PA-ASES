@@ -23,7 +23,7 @@
 - `SRC06:G-LIVE` — live trading is outside the frozen scope（證據：—）
 - `SRC06:T-Q-PAPER` — paper credentials/market data outside scope（證據：—）
 
-## EXECUTED_ELSEWHERE（19）
+## EXECUTED_ELSEWHERE（20）
 
 - `SRC06:G-BASELINE` — single writer and frozen set covered（證據：CTRL01:AC06）
 - `SRC06:G-VERIFY` — responsibility covered by the formal protected run（證據：run 47869380839 (208 cases, 210 checks)）
@@ -33,6 +33,7 @@
 - `SRC06:G-CROSS` — responsibility covered by executed case（證據：SRC06:T-CROSS）
 - `SRC06:G-OPS` — responsibility covered by executed case（證據：SRC06:T-OPS）
 - `SRC06:T-SOURCE` — missing evidence held, not promoted（證據：SRC04:T02 / SRC05:AC-019）
+- `SRC06:T-WRITER` — candidate tamper is rejected; legitimate change requires the protected promotion（證據：tamper negatives for spec/oracle/manifest/cases/exact-set; trust-root only changes via promotion CR (run 47881821478)）
 - `SRC06:T-RECOVERY` — resume, quota stop and reconcile covered（證據：CTRL01:AC12 / SRC04:T15 / SRC06:T-RERUN）
 - `CTRL01:PB-G07` — one writer/controller/state covered（證據：CTRL01:AC06）
 - `CTRL01:PB-G09` — target preflight, frozen state and authorization covered by controlled promotion（證據：PROMOTION-RECEIPT-212 / manifest preflight）
@@ -75,7 +76,7 @@
 - `CTRL01:G05` — independent trust domain/JQ（證據：—）
 - `CTRL01:G07` — matched A/B measurement（證據：—）
 
-## PARTIAL_EVIDENCE（22）
+## PARTIAL_EVIDENCE（21）
 
 - `SRC04:T20` — protected-ref co-change of the spec file is not yet in the negative set（證據：metamorphic negatives: oracle+known-good+manifest, cases.tsv, exact-set; run 47877742201）
 - `SRC04:T21` — trusted producer chain not independently adjudicated（證據：manifest scope/subject bindings）
@@ -91,7 +92,6 @@
 - `SRC05:T17` — admin-bypass probe not run（證據：trusted verifier blocks tamper）
 - `SRC06:G-INTENT` — independent RDR review not performed（證據：discovery trace (AC01/T01)）
 - `SRC06:G-HOST` — per-host install/trigger evidence is session-level（證據：probe T06/AC-003）
-- `SRC06:T-WRITER` — frozen spec file negative still pending（證據：co-change negatives for oracle/manifest/cases/exact-set (run 47877742201)）
 - `SRC06:T-CI` — admin-bypass probe not run（證據：promotion requires run success AND every job success (run 47877742201)）
 - `CTRL01:PB-G02` — reviewer independent reverse-check pending（證據：AC01 trace）
 - `CTRL01:PB-G06` — native artifact roundtrip pending（證據：T14/AC16）

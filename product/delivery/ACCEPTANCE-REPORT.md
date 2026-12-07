@@ -4,8 +4,8 @@
 
 | 項 | 值 |
 |---|---|
-| 現行 trust-root | `eda1b49ca43397c3903c0a136eb038fbe6efde27`（**214 案**） |
-| 正式 verdict | run **47880741417** PASS，**216/216** checks（jobs 全 success，JQ J1–J4 true） |
+| 現行 trust-root | `2695eb896ccf010c77ca8e980302619e8587eae0`（**214 案＋spec 綁定**） |
+| 正式 verdict | run **47881821478** PASS，**216/216** checks（7 negatives，spec 綁定，jobs 全 success） |
 | 候選 | 214 案（已升格） |
 | 剩餘 | **77**（0 unresolved） |
 
