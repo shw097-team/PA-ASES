@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-08T00:42:54+0800",
+  "created_at": "2026-12-08T00:44:35+0800",
   "files": [
     {
       "path": "evidence/ac08-chain/assurance/index.jsonl",
@@ -19750,8 +19750,8 @@
     },
     {
       "path": "evidence/B7-CLOSING-PACKAGE.json",
-      "sha256": "0e249b87ad8370393fbe62a962d118c04727147a46eb44f7ec7ccab66e83a527",
-      "bytes": 6343
+      "sha256": "874f01d838c02990b9b911fb4a2eb0e384d00ee783fb1a27fcf9ed56f57eefa6",
+      "bytes": 6600
     },
     {
       "path": "evidence/B7-CLOSING-PACKAGE.md",
@@ -23415,13 +23415,13 @@
     },
     {
       "path": "evidence/REMAINING-ADJUDICATION.json",
-      "sha256": "154782f412087a083b4254cd5de43df2db312496d10b1cfc11cced885409f110",
-      "bytes": 26403
+      "sha256": "ad1962f722855e49f4976d1341dd78fa0c283a6608a9a157ebb101b099a566b5",
+      "bytes": 26718
     },
     {
       "path": "evidence/REMAINING-ADJUDICATION.md",
-      "sha256": "977ef163a0a8c902ab22c833c5fc7b1802a0e7b5b5a4665d33f78e3910d8864d",
-      "bytes": 8050
+      "sha256": "d11e845a4e7a01d8c2cccee717e555257c90b7beebf54b683a19ff7d53430c78",
+      "bytes": 8048
     },
     {
       "path": "evidence/REMAINING-COVERAGE.md",
@@ -24009,6 +24009,11 @@
       "bytes": 589
     },
     {
+      "path": "session/list_rem.py",
+      "sha256": "8a1afe8c91a3f705b54646a8a94b05ad804652bd56e3bb389a2fec2d78f8de0c",
+      "bytes": 248
+    },
+    {
       "path": "session/list_rem185.py",
       "sha256": "e3b13131551cdf9f71be7431342607cd4d87685c0925c4aafe773c68cd6776c3",
       "bytes": 529
@@ -24129,6 +24134,11 @@
       "bytes": 1074
     },
     {
+      "path": "session/reclass.py",
+      "sha256": "a39542e7689c5eedef1f3c10da1c90b3b92a126d6b194fe794e8b48669ee4523",
+      "bytes": 3851
+    },
+    {
       "path": "session/refactor_aggr.py",
       "sha256": "f70b9ac25d564c52e284bcccd4a818ca2c366063b76e34fb1551cb80f9a8df75",
       "bytes": 700
@@ -24187,6 +24197,11 @@
       "path": "session/restore-openspec.ps1",
       "sha256": "5faba277f882dda4ba69ade7a0bfe817d0fb458dd8ece1518be1790dd7d3b431",
       "bytes": 698
+    },
+    {
+      "path": "session/resume_reclass.py",
+      "sha256": "0a08224e96d5827281a311606585c1eea61b3c429a1755d4197d05f8bdb5f072",
+      "bytes": 501
     },
     {
       "path": "session/run-78.ps1",

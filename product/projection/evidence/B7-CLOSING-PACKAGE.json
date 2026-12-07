@@ -218,5 +218,15 @@
     "91 remaining case adjudications",
     "D10 real-data scope decision"
   ],
-  "note": "Statuses are evidence-derived proposals; official B7/JQ sign-off is an independent review act."
+  "note": "Statuses are evidence-derived proposals; official B7/JQ sign-off is an independent review act.",
+  "remaining_status_counts": {
+    "HUMAN_REQUIRED": 18,
+    "PARTIAL_EVIDENCE": 22,
+    "EVIDENCE_AVAILABLE": 11,
+    "AGGREGATE_PENDING": 2,
+    "HOST_REQUIRED": 6,
+    "UNRESOLVED": 3,
+    "EXECUTED_ELSEWHERE": 19,
+    "EXCLUDED_SCOPE": 2
+  }
 }
