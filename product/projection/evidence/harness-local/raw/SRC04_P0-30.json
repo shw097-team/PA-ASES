@@ -1,0 +1,13 @@
+{
+  "case_id": "SRC04:P0-30",
+  "subject_sha": "local",
+  "exit": 0,
+  "expected": "還原核准版本、無額外資料遺失",
+  "observed": {
+    "before": 3,
+    "after": 4,
+    "restored": 3
+  },
+  "detail": "",
+  "at": "2026-12-07T20:05:59+0800"
+}

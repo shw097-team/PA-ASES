@@ -1,0 +1,5 @@
+﻿2026-12-07T12:08:05.3114199Z ##[group]Run set -eu
+2026-12-07T12:08:05.3115474Z [36;1mset -eu[0m
+2026-12-07T12:08:05.3117438Z [36;1mgit -C trusted fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*'[0m
+2026-12-07T12:08:05.3151739Z shell: /usr/bin/bash -e {0}
+2026-12-07T12:08:05.3152863Z ##[endgroup]

@@ -1,0 +1,12 @@
+{
+  "case_id": "SRC04:P0-09",
+  "subject_sha": "local",
+  "exit": 0,
+  "expected": "只附加指定文件",
+  "observed": {
+    "a": 1,
+    "b": 0
+  },
+  "detail": "",
+  "at": "2026-12-07T20:05:57+0800"
+}

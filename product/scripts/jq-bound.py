@@ -57,13 +57,14 @@ def main(product: Path, evidence: Path, out: Path) -> int:
 
     covered = (gap or {}).get("covered", 0)
     total = (gap or {}).get("total_cases", 291)
-    if attest and (attest.get("product_subject") or {}).get("ok") is True:
+    formal = bool(attest) and attest.get("verdict") == "PASS" and (attest.get("product_subject") or {}).get("ok") is True
+    if formal and covered == total:
         rcv_status = "PROVEN"
     elif covered == total:
         rcv_status = "PROVEN_LOCAL"
     else:
         rcv_status = "HOLD"
-    put("RCV", rcv_status, f"local coverage {covered}/{total}; remaining cases need protected or host evidence",
+    put("RCV", rcv_status, f"coverage {covered}/{total}; the protected verdict covers product-thin only",
         ["GAP-MATRIX.json"])
 
     put("IAQA", "PROVEN_LOCAL" if (b3_ok and p50_ok and sh_ok and ac_ok and probe_ok and t_ok and s6_ok) else "FAIL",
@@ -71,11 +72,11 @@ def main(product: Path, evidence: Path, out: Path) -> int:
         ["B3-EVIDENCE.json", "b5-selfhost/selfhost.json", "AC08-NATIVE.json",
          "HOST-PROBE-CODEX.json", "T-CASES.json", "SRC06-T.json"])
 
-    gaca = "PROVEN" if attest and attest.get("verdict") == "PASS" else "HOLD"
+    gaca = "PROVEN_LOCAL" if formal else "HOLD"
     put("GACA", gaca, "formal grant and protected verdict required; trust-root seam not yet activated",
         ["RESULT-MANIFEST.json (absent)", "delivery/ACTION-REQUIRED-trust-root.md"])
 
-    eifs = "PROVEN" if (attest and attest.get("verdict") == "PASS") else (
+    eifs = "PROVEN_LOCAL" if formal else (
         "PROVEN_LOCAL" if (b3_ok and p50_ok and t_ok and qs_ok and s6_ok) else "FAIL")
     put("EIFS", eifs, "per-case raw binding and consumer re-adjudication; attestation pending protected run",
         ["B3-EVIDENCE.json", "B4-EVIDENCE.json", "T-CASES.json", "QS-CASES.json", "SRC06-T.json"])

@@ -1,0 +1,12 @@
+{
+  "case_id": "SRC04:P0-36",
+  "subject_sha": "local",
+  "exit": 0,
+  "expected": "白話可理解、不暴露 stack trace/secret",
+  "observed": {
+    "exit": 1,
+    "leaked": false
+  },
+  "detail": "",
+  "at": "2026-12-07T20:06:00+0800"
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "SRC04:P0-40",
+  "subject_sha": "local",
+  "exit": 0,
+  "expected": "明確錯誤且保留既有資料",
+  "observed": {
+    "exit": 1
+  },
+  "detail": "",
+  "at": "2026-12-07T20:06:01+0800"
+}

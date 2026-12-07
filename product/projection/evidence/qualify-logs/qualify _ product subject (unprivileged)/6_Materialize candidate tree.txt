@@ -1,0 +1,8 @@
+﻿2026-12-07T12:08:05.5599036Z ##[group]Run set -eu
+2026-12-07T12:08:05.5600353Z [36;1mset -eu[0m
+2026-12-07T12:08:05.5601308Z [36;1mmkdir subject[0m
+2026-12-07T12:08:05.5602656Z [36;1mgit -C trusted archive "$SHA" | tar -x -C subject[0m
+2026-12-07T12:08:05.5640347Z shell: /usr/bin/bash -e {0}
+2026-12-07T12:08:05.5641431Z env:
+2026-12-07T12:08:05.5642397Z   SHA: facdfdeaef0755405d3a245174963fa8ba1c3e73
+2026-12-07T12:08:05.5643692Z ##[endgroup]

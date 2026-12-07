@@ -1,0 +1,14 @@
+{
+  "case_id": "SRC04:P0-07",
+  "subject_sha": "local",
+  "exit": 0,
+  "expected": "分類關聯正確",
+  "observed": {
+    "ids": [
+      3
+    ],
+    "other": 2
+  },
+  "detail": "",
+  "at": "2026-12-07T20:05:56+0800"
+}

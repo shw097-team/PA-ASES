@@ -1,0 +1,12 @@
+{
+  "case_id": "SRC04:P0-26",
+  "subject_sha": "local",
+  "exit": 0,
+  "expected": "已 commit 保留、未 commit 不冒稱完成",
+  "observed": {
+    "exit": 9,
+    "rows": 2
+  },
+  "detail": "",
+  "at": "2026-12-07T20:06:00+0800"
+}

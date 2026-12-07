@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 $R = "C:\Projects\Agent_Workspace\PA-ASES_Workspace"
 $prod = Join-Path $R "_construction\PA-ASES-NATIVE-CONSTRUCTION\product"
-$tok = (Get-Content (Join-Path $R "PA-ASES Maker (restricted)_API.txt") -Raw).Trim()
+$tok = (Get-Content "C:\Projects\Agent_Workspace\API KEY\GITHUB-REPO_SHW097-4.txt" -Raw).Trim()
 $env:PAASES_TOKEN = $tok
 $env:GIT_TERMINAL_PROMPT = "0"
 $helper = '!f() { echo "username=x-access-token"; echo "password=$PAASES_TOKEN"; }; f'

@@ -1,0 +1,26 @@
+﻿2026-12-07T12:08:05.8339809Z ##[group]Run set -eu
+2026-12-07T12:08:05.8340154Z [36;1mset -eu[0m
+2026-12-07T12:08:05.8340467Z [36;1mpython3 trusted/qualification/product/harness.py \[0m
+2026-12-07T12:08:05.8340854Z [36;1m  --subject subject \[0m
+2026-12-07T12:08:05.8341116Z [36;1m  --out product-out \[0m
+2026-12-07T12:08:05.8341451Z [36;1m  --oracle trusted/qualification/product/oracle.json[0m
+2026-12-07T12:08:05.8376968Z shell: /usr/bin/bash -e {0}
+2026-12-07T12:08:05.8377244Z env:
+2026-12-07T12:08:05.8377513Z   CANDIDATE_SHA: facdfdeaef0755405d3a245174963fa8ba1c3e73
+2026-12-07T12:08:05.8377861Z ##[endgroup]
+2026-12-07T12:08:16.4962086Z Traceback (most recent call last):
+2026-12-07T12:08:16.4966768Z   File "/home/runner/work/PA-ASES/PA-ASES/trusted/qualification/product/harness.py", line 427, in <module>
+2026-12-07T12:08:16.4968097Z     raise SystemExit(main())
+2026-12-07T12:08:16.4968487Z                      ~~~~^^
+2026-12-07T12:08:16.4969197Z   File "/home/runner/work/PA-ASES/PA-ASES/trusted/qualification/product/harness.py", line 421, in main
+2026-12-07T12:08:16.4970681Z     verdict = h.run()
+2026-12-07T12:08:16.4971354Z   File "/home/runner/work/PA-ASES/PA-ASES/trusted/qualification/product/harness.py", line 388, in run
+2026-12-07T12:08:16.4972122Z     self.case_p0_31_32()
+2026-12-07T12:08:16.4972485Z     ~~~~~~~~~~~~~~~~~~^^
+2026-12-07T12:08:16.4973209Z   File "/home/runner/work/PA-ASES/PA-ASES/trusted/qualification/product/harness.py", line 255, in case_p0_31_32
+2026-12-07T12:08:16.4974079Z     proc, base = self.serve(self.subject, db)
+2026-12-07T12:08:16.4974781Z                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+2026-12-07T12:08:16.4975570Z   File "/home/runner/work/PA-ASES/PA-ASES/trusted/qualification/product/harness.py", line 244, in serve
+2026-12-07T12:08:16.4976384Z     raise RuntimeError("server did not start")
+2026-12-07T12:08:16.4976855Z RuntimeError: server did not start
+2026-12-07T12:08:16.5197489Z ##[error]Process completed with exit code 1.

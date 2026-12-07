@@ -1,0 +1,11 @@
+{
+  "case_id": "SRC04:P0-05",
+  "subject_sha": "local",
+  "exit": 0,
+  "expected": "只變更該筆標題",
+  "observed": {
+    "revision": 2
+  },
+  "detail": "",
+  "at": "2026-12-07T20:05:55+0800"
+}

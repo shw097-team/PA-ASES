@@ -1,0 +1,15 @@
+{
+  "case_id": "SRC04:P0-02",
+  "subject_sha": "local",
+  "exit": 0,
+  "expected": "兩筆各可查詢",
+  "observed": {
+    "ids": [
+      1,
+      2
+    ],
+    "rows": 2
+  },
+  "detail": "",
+  "at": "2026-12-07T20:05:55+0800"
+}

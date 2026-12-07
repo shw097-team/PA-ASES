@@ -1,0 +1,11 @@
+{
+  "case_id": "SRC04:P0-08",
+  "subject_sha": "local",
+  "exit": 0,
+  "expected": "新標籤可用",
+  "observed": {
+    "links": 1
+  },
+  "detail": "",
+  "at": "2026-12-07T20:05:57+0800"
+}

@@ -1,0 +1,14 @@
+2026-12-07T12:08:18.7050000Z Evaluating qualify.if
+2026-12-07T12:08:18.7050000Z Evaluating: success()
+2026-12-07T12:08:18.7050000Z Result: true
+2026-12-07T12:08:18.7050000Z Evaluating qualify.evaluate.if
+2026-12-07T12:08:18.7050000Z Evaluating: always()
+2026-12-07T12:08:18.7050000Z Result: true
+2026-12-07T12:08:18.7080000Z Requested labels: ubuntu-latest
+2026-12-07T12:08:18.7080000Z Job defined at: shw097-team/PA-ASES/.github/workflows/qualification.yml@refs/heads/trust-root
+2026-12-07T12:08:18.7080000Z Reusable workflow chain:
+2026-12-07T12:08:18.7080000Z shw097-team/PA-ASES/.github/workflows/qualification-trigger.yml@refs/heads/main (043be292a833b0a9cb4a89335d9ce877d0d5e6b6)
+2026-12-07T12:08:18.7080000Z -> shw097-team/PA-ASES/.github/workflows/qualification.yml@refs/heads/trust-root (9467d4c663193fa207571968c8bcea35eeb31e3b)
+2026-12-07T12:08:18.7080000Z Waiting for a runner to pick up this job...
+2026-12-07T12:08:18.8320000Z Job is waiting for a hosted runner to come online.
+2026-12-07T12:08:18.8330000Z Job is about to start running on the hosted runner: GitHub Actions 1000002751

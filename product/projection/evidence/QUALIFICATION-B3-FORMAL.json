@@ -1,0 +1,27 @@
+{
+  "kind": "PROTECTED_B3_VERDICT",
+  "run_id": 47817798586,
+  "run_url": "https://github.com/shw097-team/PA-ASES/actions/runs/47817798586",
+  "workflow_ref": "shw097-team/PA-ASES/.github/workflows/qualification-trigger.yml@refs/heads/main",
+  "scope": "product-thin",
+  "candidate_sha": "04e32301f52cff1a2cd51be54d836a6f1ccc7a4f",
+  "verdict": "PASS",
+  "product_subject_ok": true,
+  "checks": {
+    "SRC06:T-NEG": true,
+    "SRC04:P0-48": true,
+    "SRC06:T-E2E": true,
+    "identity": true,
+    "SRC06:T-RAW": true,
+    "SRC04:P0-32": true,
+    "SRC04:P0-24": true,
+    "SRC04:P0-04": true,
+    "SRC04:P0-01": true,
+    "SRC04:P0-31": true
+  },
+  "structural_exit": 0,
+  "behaviour": "PASS",
+  "extended_calibration": true,
+  "manifest_sha256": "33e3b56cd7cf7c113ec971101514cbd8f9580c3b73e9c8a71acc9d6c25a6287e",
+  "at": "2026-12-07T20:15:04.3911809+08:00"
+}

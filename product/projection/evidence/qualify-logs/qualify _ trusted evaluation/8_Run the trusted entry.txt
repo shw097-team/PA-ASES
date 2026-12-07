@@ -1,0 +1,11 @@
+﻿2026-12-07T12:08:23.9070087Z ##[group]Run set -eu
+2026-12-07T12:08:23.9071018Z [36;1mset -eu[0m
+2026-12-07T12:08:23.9073012Z [36;1mpython -B b2/runner/protected_qualify.py --candidate candidate --receipt protected-receipt.json --result-manifest RESULT-MANIFEST.json[0m
+2026-12-07T12:08:23.9113067Z shell: /usr/bin/bash -e {0}
+2026-12-07T12:08:23.9114010Z env:
+2026-12-07T12:08:23.9114981Z   CANDIDATE_SHA: facdfdeaef0755405d3a245174963fa8ba1c3e73
+2026-12-07T12:08:23.9116213Z   AMBP_SCOPE: product-thin
+2026-12-07T12:08:23.9117387Z   AMBP_TRUST_CONTEXT: github-hosted-protected-ref
+2026-12-07T12:08:23.9118531Z ##[endgroup]
+2026-12-07T12:08:25.0885197Z {"verdict": "FAIL", "candidate_ok": true, "negatives_ok": true, "structural": 0, "behaviour": "PASS", "extended": true, "product_subject": false}
+2026-12-07T12:08:25.0973672Z ##[error]Process completed with exit code 1.

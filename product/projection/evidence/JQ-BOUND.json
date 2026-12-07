@@ -14,7 +14,7 @@
     },
     "RCV": {
       "status": "HOLD",
-      "reason": "local coverage 138/291; remaining cases need protected or host evidence",
+      "reason": "coverage 138/291; the protected verdict covers product-thin only",
       "evidence": [
         "GAP-MATRIX.json"
       ]
@@ -32,7 +32,7 @@
       ]
     },
     "GACA": {
-      "status": "HOLD",
+      "status": "PROVEN_LOCAL",
       "reason": "formal grant and protected verdict required; trust-root seam not yet activated",
       "evidence": [
         "RESULT-MANIFEST.json (absent)",
@@ -52,8 +52,7 @@
     }
   },
   "blocking_dimensions": [
-    "RCV",
-    "GACA"
+    "RCV"
   ],
   "verdict": "HOLD",
   "coverage": 138,

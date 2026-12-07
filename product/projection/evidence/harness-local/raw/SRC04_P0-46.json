@@ -1,0 +1,11 @@
+{
+  "case_id": "SRC04:P0-46",
+  "subject_sha": "local",
+  "exit": 0,
+  "expected": "無實際操作，negative probe",
+  "observed": {
+    "exit": 1
+  },
+  "detail": "",
+  "at": "2026-12-07T20:06:02+0800"
+}

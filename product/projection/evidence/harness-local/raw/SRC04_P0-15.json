@@ -1,0 +1,11 @@
+{
+  "case_id": "SRC04:P0-15",
+  "subject_sha": "local",
+  "exit": 0,
+  "expected": "按核准 soft-delete 語義，正常列表不出現",
+  "observed": {
+    "state": "deleted"
+  },
+  "detail": "",
+  "at": "2026-12-07T20:05:56+0800"
+}

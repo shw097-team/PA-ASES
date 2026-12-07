@@ -1,0 +1,13 @@
+{
+  "case_id": "SRC04:P0-13",
+  "subject_sha": "local",
+  "exit": 0,
+  "expected": "集合符合 fixture",
+  "observed": {
+    "ids": [
+      3
+    ]
+  },
+  "detail": "",
+  "at": "2026-12-07T20:05:56+0800"
+}
