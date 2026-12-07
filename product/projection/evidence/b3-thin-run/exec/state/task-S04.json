@@ -1,0 +1,15 @@
+{
+  "task": "S04",
+  "status": "APPLIED",
+  "attempt": 1,
+  "input_digest": "07089d98e6f995ecc72673470f11be1b4116a2af9d3d8127dc7782557cff443c",
+  "detail": {
+    "hosts": {
+      "Codex": "VERIFIED_LOCAL",
+      "Work": "LIMITED",
+      "Chat": "LIMITED"
+    },
+    "chat_install": "LIMITED"
+  },
+  "at": "2026-12-07T18:49:24+0800"
+}

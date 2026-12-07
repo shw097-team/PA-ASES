@@ -1,0 +1,11 @@
+{
+  "kind": "PUBLIC_PROJECTION_RECEIPT",
+  "at": "2026-12-07T18:57:53.6360838+08:00",
+  "repo": "https://github.com/shw097-team/PA-ASES",
+  "branch": "session-2026-12-07-construction",
+  "branch_commit": "43b22cf2ffc82a7e95d993650980022632882b96",
+  "readme": "https://github.com/shw097-team/PA-ASES/blob/session-2026-12-07-construction/projection/README.md",
+  "pr": null,
+  "secret_scan": "clean (token-shaped regex + token-tail check)",
+  "credentials_included": false
+}

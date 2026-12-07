@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "kind": "PAASES_INSTALL_RECEIPT",
+  "version": "0.1.0",
+  "core_version": "core/2026.12.07-r1",
+  "dist_digest": "7b46914a51712f4ee30f4e092bac36149de32f66335849026515ae8b093e9dc2",
+  "installed_at": "2026-12-07T18:02:24+0800",
+  "dest": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\ac08-chain\\exec\\private-install",
+  "previous_lkg": null,
+  "readback": [],
+  "file_count": 0
+}

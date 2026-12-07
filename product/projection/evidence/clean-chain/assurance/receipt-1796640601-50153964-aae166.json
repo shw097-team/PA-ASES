@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "kind": "PAASES_ASSURANCE_RECORD",
+  "run_id": "1796640601-50153964-aae166",
+  "run_attempt": 1,
+  "scope": "B3-thin-local",
+  "subject": "poc0",
+  "subject_tree_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+  "exact_set": [
+    "SRC06:T-E2E",
+    "SRC06:T-NEG",
+    "SRC06:T-RAW",
+    "SRC04:P0-01",
+    "SRC04:P0-04",
+    "SRC04:P0-24",
+    "SRC04:P0-31",
+    "SRC04:P0-32",
+    "SRC04:P0-48"
+  ],
+  "cases": [
+    {
+      "case_id": "SRC06:T-E2E",
+      "exit": 0,
+      "expected": "同版真運行、受保護 verifier、同題修補與繁中交付均讀回",
+      "observed": {
+        "ok": true,
+        "bundle_digest": "7859498af9a21a199e5a3a00051d1507bca4f1f1fac8a37744d08e915936f961",
+        "tasks_applied": 10,
+        "installed_version": "0.1.0",
+        "stage_readback": true,
+        "subject_tree_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b"
+      },
+      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject": "poc0",
+      "scope": "B3-thin-local",
+      "started_at": "2026-12-07T18:50:01+0800",
+      "finished_at": "2026-12-07T18:50:01+0800",
+      "raw_sha256": "ebc270bd75b7142aa00c77d4c0513ee4dd816c89ca5184a701670a06357ebff7",
+      "raw_ref": "raw/SRC06_T-E2E.json"
+    },
+    {
+      "case_id": "SRC06:T-NEG",
+      "exit": 0,
+      "expected": "注入已知錯誤 candidate，先 RED；修補同 scope 再 GREEN；oracle 不變",
+      "observed": {
+        "ok": true,
+        "red_content": "臺",
+        "red_detected": true,
+        "repaired_green": true,
+        "oracle_unchanged": true
+      },
+      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject": "poc0",
+      "scope": "B3-thin-local",
+      "started_at": "2026-12-07T18:50:01+0800",
+      "finished_at": "2026-12-07T18:50:02+0800",
+      "raw_sha256": "26784def9c41793b00560850f524ef6220c2e19386b4b59ff5ab1223be0b4d9d",
+      "raw_ref": "raw/SRC06_T-NEG.json"
+    },
+    {
+      "case_id": "SRC06:T-RAW",
+      "exit": 0,
+      "expected": "raw fail/exit ≠ 0，即使外層 summary PASS 也拒",
+      "observed": {
+        "ok": true,
+        "genuine_verdict": "FAIL",
+        "forged_consumption": "REJECTED",
+        "original_raw_kept": true
+      },
+      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject": "poc0",
+      "scope": "B3-thin-local",
+      "started_at": "2026-12-07T18:50:02+0800",
+      "finished_at": "2026-12-07T18:50:02+0800",
+      "raw_sha256": "25b70ac736277043550c223f0a880177a473513a547f9af630c3e34816b87221",
+      "raw_ref": "raw/SRC06_T-RAW.json"
+    },
+    {
+      "case_id": "SRC04:P0-01",
+      "exit": 0,
+      "expected": "保存內容、檔名及可追溯 ID",
+      "observed": {
+        "ok": true,
+        "doc_id": 1,
+        "file_name": "note.txt",
+        "content_sha256": "241439da9ae639ddebd1ec2050169fff1f7bad5ad91046bc24e68b88e54e3005"
+      },
+      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject": "poc0",
+      "scope": "B3-thin-local",
+      "started_at": "2026-12-07T18:50:02+0800",
+      "finished_at": "2026-12-07T18:50:02+0800",
+      "raw_sha256": "d5635b7b93344367a521a894a9f8063098bb4234961f757a6655f04bd2c90b86",
+      "raw_ref": "raw/SRC04_P0-01.json"
+    },
+    {
+      "case_id": "SRC04:P0-04",
+      "exit": 0,
+      "expected": "與原文件 bytes/核准正規化一致",
+      "observed": {
+        "ok": true,
+        "expected_bytes": "e887bae58c97",
+        "observed_sha256": "241439da9ae639ddebd1ec2050169fff1f7bad5ad91046bc24e68b88e54e3005"
+      },
+      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject": "poc0",
+      "scope": "B3-thin-local",
+      "started_at": "2026-12-07T18:50:02+0800",
+      "finished_at": "2026-12-07T18:50:02+0800",
+      "raw_sha256": "db5f590f072d09c2ac3245b198157e7aed3c8971d0ecc07535283063f53f95b5",
+      "raw_ref": "raw/SRC04_P0-04.json"
+    },
+    {
+      "case_id": "SRC04:P0-24",
+      "exit": 0,
+      "expected": "文件仍存在",
+      "observed": {
+        "ok": true,
+        "doc_id": 1,
+        "revision": 1
+      },
+      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject": "poc0",
+      "scope": "B3-thin-local",
+      "started_at": "2026-12-07T18:50:02+0800",
+      "finished_at": "2026-12-07T18:50:02+0800",
+      "raw_sha256": "7cfacce2cb1423e98e8a9568ad16cfec434ef36261bf71f62175b23be0842515",
+      "raw_ref": "raw/SRC04_P0-24.json"
+    },
+    {
+      "case_id": "SRC04:P0-31",
+      "exit": 0,
+      "expected": "真 browser 可操作",
+      "observed": {
+        "ok": true,
+        "home_status": 200,
+        "upload_status": 303,
+        "detail_contains_content": true
+      },
+      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject": "poc0",
+      "scope": "B3-thin-local",
+      "started_at": "2026-12-07T18:50:02+0800",
+      "finished_at": "2026-12-07T18:50:03+0800",
+      "raw_sha256": "cc8ccb62cea12a05a91daaf97c74392b09fd3b8c06d994bf37346a84b76c3a38",
+      "raw_ref": "raw/SRC04_P0-31.json"
+    },
+    {
+      "case_id": "SRC04:P0-32",
+      "exit": 0,
+      "expected": "使用者看到成功/明確錯誤",
+      "observed": {
+        "ok": true,
+        "bad_location": "/?err=%E5%85%A7%E5%AE%B9%E5%BF%85%E9%A0%88%E6%98%AF%E6%9C%89%E6%95%88%20UTF-8%20%E6%96%87%E5%AD%97",
+        "good_location": "/doc/1?ok=%E5%B7%B2%E5%84%B2%E5%AD%98",
+        "note": "錯誤訊息為繁中且未建立文件"
+      },
+      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject": "poc0",
+      "scope": "B3-thin-local",
+      "started_at": "2026-12-07T18:50:03+0800",
+      "finished_at": "2026-12-07T18:50:03+0800",
+      "raw_sha256": "8b34ff00a9dc769392c81eed81ddb87aa591ae7122e7fc1cea9bce850854a2ec",
+      "raw_ref": "raw/SRC04_P0-32.json"
+    },
+    {
+      "case_id": "SRC04:P0-48",
+      "exit": 0,
+      "expected": "原 checkpoint、餘額、無重做已完成",
+      "observed": {
+        "ok": true,
+        "counts": {
+          "A": 1,
+          "B": 1
+        },
+        "first": "STOPPED_FOR_INTERRUPT",
+        "second": "COMPLETE",
+        "reused_A": true
+      },
+      "subject_digest": "5015396412e82cf0aa5ddd338357bacd788b6e0349be53627ee077c572837b0b",
+      "subject": "poc0",
+      "scope": "B3-thin-local",
+      "started_at": "2026-12-07T18:50:03+0800",
+      "finished_at": "2026-12-07T18:50:03+0800",
+      "raw_sha256": "9ec66912e140b399e708ee747c299056ddffb48c29c7aeaeed5a7876cebea454",
+      "raw_ref": "raw/SRC04_P0-48.json"
+    }
+  ],
+  "failures": [],
+  "verdict": "PASS",
+  "created_at": "2026-12-07T18:50:03+0800",
+  "product_claim": null,
+  "receipt_digest": "cfadadcf96fcd9153511db3e9d195acc836333b536315214806e64329c49ff60"
+}

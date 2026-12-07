@@ -1,0 +1,189 @@
+"""Blueprint bundle contract: build, validate, import (S02/S03)."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from .util import (
+    PaAsesError,
+    PathGuard,
+    atomic_write_text,
+    canonical_json,
+    now_iso,
+    read_json,
+    sha256_bytes,
+    sha256_file,
+    write_json,
+)
+
+SCHEMA_VERSION = 1
+BUNDLE_FILES = "bundle.json"
+PACK_ROLES = {
+    "packs/01-intent-outcomes.md": "pack01",
+    "packs/02-domain-requirements.md": "pack02",
+    "packs/03-architecture-contracts.md": "pack03",
+    "packs/04-implementation-verification.md": "pack04",
+}
+
+
+def build_bundle(
+    out_dir: Path,
+    *,
+    mission_id: str,
+    revision: str,
+    base_ref: str,
+    target_ref: str,
+    acceptance_ref: str,
+    scope_ref: str,
+    packs: dict[str, str],
+    dag_rows: list[dict],
+    source_refs: list[dict],
+    extra_files: list[tuple[str, str, str]] | None = None,
+    scope_state: str = "OPEN",
+) -> dict:
+    """Write a bundle directory. ``packs`` maps role -> markdown text."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    files = []
+    for rel, role in PACK_ROLES.items():
+        text = packs.get(role)
+        if not text:
+            raise PaAsesError("MISSING_MEMBER", f"缺少 {role}")
+        target = PathGuard.resolve_within(out_dir, rel)
+        atomic_write_text(target, text)
+        files.append({"path": rel, "role": role, "sha256": sha256_bytes(text.encode("utf-8"))})
+
+    dag_text = "task_id\tdepends_on\twrite_scope\texpected\n" + "".join(
+        f"{r['task_id']}\t{r.get('depends_on','')}\t{r.get('write_scope','')}\t{r.get('expected','')}\n"
+        for r in dag_rows
+    )
+    dag_path = PathGuard.resolve_within(out_dir, "dag.tsv")
+    atomic_write_text(dag_path, dag_text)
+    files.append({"path": "dag.tsv", "role": "dag", "sha256": sha256_bytes(dag_text.encode("utf-8"))})
+
+    for rel, role, text in (extra_files or []):
+        target = PathGuard.resolve_within(out_dir, rel)
+        atomic_write_text(target, text)
+        files.append({"path": rel, "role": role,
+                      "sha256": sha256_bytes(text.encode("utf-8"))})
+
+    bundle = {
+        "schema_version": SCHEMA_VERSION,
+        "mission_id": mission_id,
+        "revision": revision,
+        "base_ref": base_ref,
+        "target_ref": target_ref,
+        "acceptance_ref": acceptance_ref,
+        "scope_ref": scope_ref,
+        "source_refs": source_refs,
+        "scope_state": scope_state,
+        "files": files,
+        "created_at": now_iso(),
+    }
+    bundle["bundle_digest"] = sha256_bytes(canonical_json(bundle).encode("utf-8"))
+    write_json(out_dir / BUNDLE_FILES, bundle)
+    return bundle
+
+
+def validate_bundle(bundle_dir: Path) -> dict:
+    """Fail-closed validation; returns the bundle dict on success."""
+    bundle_dir = Path(bundle_dir)
+    meta_path = bundle_dir / BUNDLE_FILES
+    if not meta_path.is_file():
+        raise PaAsesError("MISSING_MEMBER", "缺少 bundle.json")
+    bundle = read_json(meta_path)
+    if bundle.get("schema_version") != SCHEMA_VERSION:
+        raise PaAsesError("SCHEMA_UNSUPPORTED", "bundle schema_version 不支援")
+    for key in ("mission_id", "revision", "base_ref", "target_ref", "acceptance_ref", "scope_ref"):
+        if not isinstance(bundle.get(key), str) or not bundle[key]:
+            raise PaAsesError("SCHEMA_UNSUPPORTED", f"bundle 缺少 {key}")
+    declared = bundle.get("files") or []
+    if not declared:
+        raise PaAsesError("MISSING_MEMBER", "bundle 檔案清冊為空")
+    seen = set()
+    for item in declared:
+        rel = PathGuard.member_name(item.get("path", ""))
+        if rel in seen:
+            raise PaAsesError("DUPLICATE_MEMBER", f"重複成員 {rel}")
+        seen.add(rel)
+        target = PathGuard.resolve_within(bundle_dir, rel)
+        if not target.is_file():
+            raise PaAsesError("MISSING_MEMBER", f"缺少成員 {rel}")
+        actual = sha256_file(target)
+        if actual != item.get("sha256"):
+            raise PaAsesError("DIGEST_MISMATCH", f"成員 digest 不符 {rel}")
+
+    # exact inventory: no undeclared files under packs/ or stray dag.tsv
+    listed = {PathGuard.member_name(p) for p in seen}
+    for extra in bundle_dir.rglob("*"):
+        if not extra.is_file():
+            continue
+        rel = extra.relative_to(bundle_dir).as_posix()
+        if rel == BUNDLE_FILES or rel in listed:
+            continue
+        raise PaAsesError("UNEXPECTED_MEMBER", f"未宣告成員 {rel}")
+
+    recomputed = dict(bundle)
+    digest = recomputed.pop("bundle_digest", None)
+    if digest != sha256_bytes(canonical_json(recomputed).encode("utf-8")):
+        raise PaAsesError("DIGEST_MISMATCH", "bundle 自身 digest 不符")
+    return bundle
+
+
+def import_bundle(bundle_dir: Path, root: Path, *, approval: dict | None = None,
+                  snapshot: dict | None = None) -> dict:
+    """Validate then atomically publish a bundle into an execution root.
+
+    On any rejection nothing under ``root`` is touched (the validator runs
+    first, the publish is a single directory swap).
+    """
+    bundle = validate_bundle(bundle_dir)
+    if snapshot is not None:
+        active = [d.get("sha256") for d in snapshot.get("ordered_active_deltas", [])]
+        if bundle.get("target_ref") not in (active or []) and bundle.get("revision") != snapshot.get("revision"):
+            raise PaAsesError("BASE_MISMATCH", "bundle target 與主用 snapshot 不符")
+    if approval is not None:
+        decision = approval.get("decision")
+        if decision not in ("APPROVED_TARGET", "APPROVED"):
+            raise PaAsesError("AUTHORITY_REQUIRED", "缺少有效核准")
+
+    digest = bundle["bundle_digest"]
+    imports = root / "imports"
+    dest = imports / digest[:16]
+    staging = imports / f".stage-{digest[:16]}"
+    if staging.exists():
+        import shutil
+        shutil.rmtree(staging)
+    staging.mkdir(parents=True)
+    for item in bundle["files"]:
+        rel = PathGuard.member_name(item["path"])
+        src = PathGuard.resolve_within(bundle_dir, rel)
+        dst = PathGuard.resolve_within(staging, rel)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(src.read_bytes())
+    write_json(staging / "import.json", {
+        "schema_version": 1,
+        "bundle_digest": digest,
+        "mission_id": bundle["mission_id"],
+        "revision": bundle["revision"],
+        "imported_at": now_iso(),
+        "readback": {item["path"]: sha256_file(PathGuard.resolve_within(staging, item["path"]))
+                     for item in bundle["files"]},
+    })
+    # readback before publish
+    for item in bundle["files"]:
+        if sha256_file(PathGuard.resolve_within(staging, item["path"])) != item["sha256"]:
+            raise PaAsesError("DIGEST_MISMATCH", "匯入讀回不符，未切換 current")
+    if dest.exists():
+        import shutil
+        shutil.rmtree(dest)
+    staging.rename(dest)
+    write_json(root / "current.json", {
+        "schema_version": 1,
+        "bundle_digest": digest,
+        "revision": bundle["revision"],
+        "mission_id": bundle["mission_id"],
+        "dag_ref": f"imports/{digest[:16]}/dag.tsv",
+        "activated_at": now_iso(),
+    })
+    return {"bundle_digest": digest, "path": str(dest), "files": len(bundle["files"]),
+            "dag_ref": f"imports/{digest[:16]}/dag.tsv"}

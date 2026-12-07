@@ -1,0 +1,15 @@
+{
+  "case_id": "SRC04:P0-28",
+  "exit": 0,
+  "expected": "內容/關聯/ID 驗證一致",
+  "observed": {
+    "ok": true,
+    "verified": true,
+    "documents": 1
+  },
+  "subject_digest": "9650d05bd2858bbbc264af2ccf45f7ab689169eb531a16730dcdf3e5b54b4012",
+  "subject": "poc0",
+  "scope": "B4-poc0-local",
+  "started_at": "2026-12-07T18:49:44+0800",
+  "finished_at": "2026-12-07T18:49:44+0800"
+}

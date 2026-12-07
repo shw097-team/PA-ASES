@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "kind": "BX_D_CROSSWALK",
+  "bx": {
+    "BX01": {
+      "check": "vN scope/qualification usable for self construction",
+      "status": "PROVEN_LOCAL",
+      "evidence": "b5-selfhost/selfhost.json"
+    },
+    "BX02": {
+      "check": "vN entry generates an observable self change (bundle vN+1)",
+      "status": "PROVEN_LOCAL",
+      "evidence": "selfhost revise step"
+    },
+    "BX03": {
+      "check": "vN+1 verified with same oracle and regression",
+      "status": "PROVEN_LOCAL",
+      "evidence": "selfhost assurance receipt"
+    },
+    "BX04": {
+      "check": "permanent pins recorded (core manifest, dist digest)",
+      "status": "PROVEN_LOCAL",
+      "evidence": "core/manifest.json, selfhost dist_digest"
+    },
+    "BX05": {
+      "check": "no Seed prompt or ad hoc wiring in shipped code",
+      "status": "PROVEN_LOCAL",
+      "evidence": "src grep for seed prompt paths"
+    },
+    "BX06": {
+      "check": "empty workspace rebuild runs tests and chain",
+      "status": "PROVEN_LOCAL",
+      "evidence": "B4-EVIDENCE clean_rebuild"
+    },
+    "BX07": {
+      "check": "per-host private install, trigger and readback",
+      "status": "PARTIAL",
+      "evidence": "SKILL-INSTALL.json (Codex only); Chat/Work pending Owner"
+    },
+    "BX08": {
+      "check": "synthetic fault, repair, real interrupt and resume without duplicate effects",
+      "status": "PROVEN_LOCAL",
+      "evidence": "T-NEG/P0-48 raw, AC08 post-merge"
+    },
+    "BX09": {
+      "check": "same-version delivery and LKG readback",
+      "status": "PROVEN_LOCAL",
+      "evidence": "selfhost install + rollback test (P0-50)"
+    },
+    "BX10": {
+      "check": "no hidden workspace, manual step or unauthorised effect",
+      "status": "PROVEN_LOCAL",
+      "evidence": "clean rebuild + AC08 + seam check"
+    }
+  },
+  "d01_d18": {
+    "D01": {
+      "item": "Chat Blueprint Compiler private install/trigger",
+      "status": "PARTIAL",
+      "evidence": "package built + Codex install readback; Chat UI install pending Owner"
+    },
+    "D02": {
+      "item": "Work/Codex Builder private install/trigger",
+      "status": "PARTIAL",
+      "evidence": "package built + Codex install readback; Work pending Owner"
+    },
+    "D03": {
+      "item": "single Portable Core version",
+      "status": "PROVEN_LOCAL",
+      "evidence": "core/manifest.json"
+    },
+    "D04": {
+      "item": "four skills real function",
+      "status": "PROVEN_LOCAL",
+      "evidence": "B3+B4 receipts"
+    },
+    "D05": {
+      "item": "GPT adapter differences and fallback",
+      "status": "PARTIAL",
+      "evidence": "hosts recorded in sources; Chat/Work LIMITED"
+    },
+    "D06": {
+      "item": "approved blueprint + native spec/ADR/trace",
+      "status": "PROVEN_LOCAL",
+      "evidence": "openspec/ imported with spec 7e6478…"
+    },
+    "D07": {
+      "item": "private repo/source commit, hash, license/NOTICE",
+      "status": "PROVEN_LOCAL",
+      "evidence": "LICENSE, NOTICE, git head"
+    },
+    "D08": {
+      "item": "dependencies, versions, uninstall/restore",
+      "status": "PROVEN_LOCAL",
+      "evidence": "stdlib only; ROLLBACK.md + scripts"
+    },
+    "D09": {
+      "item": "PoC0 full function and 50 cases",
+      "status": "PROVEN_LOCAL",
+      "evidence": "B4-EVIDENCE 50/50"
+    },
+    "D10": {
+      "item": "PoC1/2 or explicit no-qualification",
+      "status": "NOT_EXECUTED",
+      "evidence": "profiles quant/semantic NOT_EXECUTED"
+    },
+    "D11": {
+      "item": "real vN to vN+1",
+      "status": "PROVEN_LOCAL",
+      "evidence": "b5-selfhost selfhost.json"
+    },
+    "D12": {
+      "item": "BX readback",
+      "status": "NOT_PROVEN",
+      "evidence": "this matrix"
+    },
+    "D13": {
+      "item": "delivery/START-HERE.md private entry",
+      "status": "PROVEN_LOCAL",
+      "evidence": "delivery/START-HERE.md"
+    },
+    "D14": {
+      "item": "USER-GUIDE three modes, stop and cost",
+      "status": "PROVEN_LOCAL",
+      "evidence": "delivery/USER-GUIDE.md"
+    },
+    "D15": {
+      "item": "ACCEPTANCE-REPORT bound to exact set/JQ/raw",
+      "status": "PARTIAL",
+      "evidence": "ACCEPTANCE-REPORT.md; formal trust-root verdict absent"
+    },
+    "D16": {
+      "item": "KNOWN-LIMITATIONS",
+      "status": "PROVEN_LOCAL",
+      "evidence": "delivery/KNOWN-LIMITATIONS.md"
+    },
+    "D17": {
+      "item": "ROLLBACK with LKG and readback",
+      "status": "PROVEN_LOCAL",
+      "evidence": "delivery/ROLLBACK.md"
+    },
+    "D18": {
+      "item": "CLOSURE-REPORT",
+      "status": "PROVEN_LOCAL",
+      "evidence": "delivery/CLOSURE-REPORT.md"
+    }
+  },
+  "summary": {
+    "bx_proven": 9,
+    "bx_partial": 1,
+    "d_proven": 12,
+    "d_partial": 4,
+    "installed_skills": [
+      {
+        "skill": "pa-ases-blueprint-compiler",
+        "dest": "C:\\Users\\user\\.codex\\skills\\pa-ases-blueprint-compiler",
+        "package_digest": "e710faf577da3646690ece98015c9eb23e09545a5ee0547feec1689c1dbca72f",
+        "readback_ok": true
+      },
+      {
+        "skill": "pa-ases-fde-stack",
+        "dest": "C:\\Users\\user\\.codex\\skills\\pa-ases-fde-stack",
+        "package_digest": "6d072912bc923961f4bde7592b9a518754993ca655761226aa1d9bd0e4dd89e6",
+        "readback_ok": true
+      }
+    ]
+  },
+  "qualification": "TEST_ENV_ONLY"
+}

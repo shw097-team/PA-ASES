@@ -1,0 +1,224 @@
+"""Command line entry point: python -m pa_ases <command>."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from . import __version__, cases
+from .assure import consume, readiness, run_exact_set
+from .bundle import import_bundle, validate_bundle
+from .chain import THIN, run_thin_chain
+from .compiler import compile_bundle, revise
+from .deliver import build_dist, install, rollback
+from .execution import Budget, Executor, read_dag
+from .pte_helpers import Ctx
+from .tasks import TaskContext, registry
+from .util import PaAsesError, read_json, write_json
+
+
+def _print(obj):
+    print(json.dumps(obj, ensure_ascii=False, indent=2))
+
+
+def _load_sources(path):
+    return read_json(Path(path))
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="pa-ases", description="PA-ASES GPT 首版私人工具")
+    ap.add_argument("--version", action="version", version=f"pa-ases {__version__}")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    c = sub.add_parser("compile", help="DISCOVERY + COMPILE 產生四 PACK 與 bundle")
+    c.add_argument("--sources", required=True)
+    c.add_argument("--out", required=True)
+
+    r = sub.add_parser("revise", help="以 vN 產生 vN+1 候選")
+    r.add_argument("--base", required=True)
+    r.add_argument("--change", required=True)
+    r.add_argument("--out", required=True)
+
+    i = sub.add_parser("import", help="驗證並匯入 bundle")
+    i.add_argument("--bundle", required=True)
+    i.add_argument("--root", required=True)
+    i.add_argument("--approval")
+    i.add_argument("--snapshot")
+
+    e = sub.add_parser("execute", help="執行原生 DAG 切片")
+    e.add_argument("--root", required=True)
+    e.add_argument("--sources", required=True)
+    e.add_argument("--bundle")
+    e.add_argument("--max-tasks", type=int, default=12)
+    e.add_argument("--max-seconds", type=float, default=3600)
+    e.add_argument("--stop-after", type=int)
+
+    s = sub.add_parser("status", help="讀回 checkpoints")
+    s.add_argument("--root", required=True)
+
+    ar = sub.add_parser("assure-readiness", help="切片開工前的 readiness 檢查")
+    ar.add_argument("--bundle", required=True)
+    ar.add_argument("--oracle", required=True)
+    ar.add_argument("--exact", required=True, help="逗號分隔的 required case ID")
+    ar.add_argument("--subject", required=True)
+
+    au = sub.add_parser("assure-run", help="在本地執行 thin exact set（TEST_ENV_ONLY）")
+    au.add_argument("--root", required=True)
+    au.add_argument("--exact", default=",".join(THIN))
+    au.add_argument("--scope", default="B3-thin-local")
+
+    ac = sub.add_parser("assure-consume", help="消費者獨立重判 receipt")
+    ac.add_argument("--receipt", required=True)
+    ac.add_argument("--exact", required=True)
+    ac.add_argument("--subject", required=True)
+    ac.add_argument("--oracle", required=True)
+
+    pa = sub.add_parser("poc0-accept", help="跑 PoC0 P0-01..50 全部案例（本機）")
+    pa.add_argument("--root", required=True)
+    pa.add_argument("--oracle", required=True)
+    pa.add_argument("--product")
+    pa.add_argument("--scope", default="B4-poc0-local")
+
+    p = sub.add_parser("poc0", help="PoC0 文件庫")
+    p.add_argument("action", choices=["serve", "backup", "restore", "state"])
+    p.add_argument("--db", required=True)
+    p.add_argument("--out")
+    p.add_argument("--backup")
+    p.add_argument("--port", type=int, default=8765)
+
+    d = sub.add_parser("deliver", help="私人發行、安裝與回復")
+    d.add_argument("action", choices=["build", "install", "rollback"])
+    d.add_argument("--root")
+    d.add_argument("--out")
+    d.add_argument("--dist")
+    d.add_argument("--dest")
+
+    ch = sub.add_parser("chain", help="跑最薄 B3 真鏈")
+    ch.add_argument("--root", required=True)
+    ch.add_argument("--sources", required=True)
+
+    ca = sub.add_parser("case", help="執行單一 thin case")
+    ca.add_argument("--id", required=True)
+    ca.add_argument("--workdir", required=True)
+    ca.add_argument("--sources")
+
+    ad = sub.add_parser("adapter", help="宿主能力探針")
+    ad.add_argument("action", choices=["probe"])
+    ad.add_argument("--host", default="codex")
+    ad.add_argument("--product")
+    ad.add_argument("--out", required=True)
+
+    a = ap.parse_args(argv)
+    try:
+        if a.cmd == "compile":
+            _print(compile_bundle(Path(a.sources), Path(a.out))["bundle"])
+        elif a.cmd == "revise":
+            _print(revise(Path(a.base), read_json(Path(a.change)), Path(a.out)))
+        elif a.cmd == "import":
+            approval = read_json(Path(a.approval)) if a.approval else None
+            snapshot = read_json(Path(a.snapshot)) if a.snapshot else None
+            _print(import_bundle(Path(a.bundle), Path(a.root), approval=approval, snapshot=snapshot))
+        elif a.cmd == "execute":
+            root = Path(a.root)
+            current = read_json(root / "current.json")
+            sources = _load_sources(a.sources)
+            dag = read_dag(root / current["dag_ref"])
+            tc = TaskContext(root, sources, Path(a.bundle) if a.bundle else None)
+            _print(Executor(root / "state", registry(tc),
+                            Budget(a.max_tasks, a.max_seconds)).run(
+                dag, current["bundle_digest"], stop_after=a.stop_after))
+        elif a.cmd == "status":
+            root = Path(a.root)
+            current = read_json(root / "current.json")
+            dag = read_dag(root / current["dag_ref"])
+            _print(Executor(root / "state", {}, Budget(0, 0)).status(dag))
+        elif a.cmd == "assure-readiness":
+            _print(readiness(bundle_dir=Path(a.bundle), oracle_path=Path(a.oracle),
+                             exact_ids=[x for x in a.exact.split(",") if x],
+                             subject_dir=Path(a.subject),
+                             runner_ids=list(cases.RUNNERS)))
+        elif a.cmd == "assure-run":
+            _print(run_local_thin(Path(a.root), [x for x in a.exact.split(",") if x], a.scope))
+        elif a.cmd == "assure-consume":
+            oracle = read_json(Path(a.oracle))
+            from .assure import tree_digest
+            _print(consume(Path(a.receipt), expected_exact=[x for x in a.exact.split(",") if x],
+                           expected_subject_digest=tree_digest(Path(a.subject)), oracle=oracle))
+        elif a.cmd == "poc0-accept":
+            from .poc0_cases import POC0_IDS, RUNNERS as P0
+            from .assure import tree_digest as td
+            root = Path(a.root)
+            product = Path(a.product) if a.product else Path(__file__).resolve().parents[2]
+            oracle = read_json(Path(a.oracle))
+            runners = {}
+            for cid in POC0_IDS:
+                runners[cid] = (lambda cid=cid: P0[cid](Ctx(cid, root / "runs", {}, product)))
+            _print(run_exact_set(exact_ids=POC0_IDS, runners=runners, oracle=oracle,
+                                 subject_dir=product, out_dir=root / "assurance",
+                                 raw_dir=root / "assurance" / "raw", scope=a.scope))
+        elif a.cmd == "poc0":
+            _poc0(a)
+        elif a.cmd == "deliver":
+            if a.action == "build":
+                _print(build_dist(Path(a.root), Path(a.out)))
+            elif a.action == "install":
+                _print(install(Path(a.dist), Path(a.dest)))
+            else:
+                _print(rollback(Path(a.dest)))
+        elif a.cmd == "chain":
+            _print(run_thin_chain(Path(a.root), Path(a.sources)))
+        elif a.cmd == "case":
+            sources = read_json(Path(a.sources)) if a.sources else {}
+            fn = cases.RUNNERS[a.id]
+            _print(fn(Ctx(a.id, Path(a.workdir), sources)))
+        elif a.cmd == "adapter":
+            from .adapters import write_probe
+            product = Path(a.product) if a.product else Path(__file__).resolve().parents[2]
+            record = write_probe(product, Path(a.out))
+            _print({"host": record["host"], "status": record["status"],
+                    "checks": {k: v.get("ok") for k, v in record["checks"].items()}})
+        return 0
+    except PaAsesError as exc:
+        print(json.dumps(exc.as_dict(), ensure_ascii=False), file=sys.stderr)
+        return 2
+
+
+def run_local_thin(root: Path, exact: list[str], scope: str) -> dict:
+    oracle_path = root / "assurance" / "oracle.json"
+    oracle = read_json(oracle_path)
+    runners = {}
+    for cid in exact:
+        def make(cid=cid):
+            return lambda: cases.RUNNERS[cid](Ctx(cid, root / "assurance-runs", {}, root))
+        runners[cid] = make()
+    return run_exact_set(exact_ids=exact, runners=runners, oracle=oracle,
+                         subject_dir=root, out_dir=root / "assurance",
+                         raw_dir=root / "assurance" / "raw", scope=scope)
+
+
+def _poc0(a):
+    from .poc0 import maint
+    from .poc0.http import serve
+    db = Path(a.db)
+    if a.action == "serve":
+        httpd = serve(db, port=a.port)
+        print(f"http://127.0.0.1:{httpd.server_address[1]}/  (Ctrl+C 停止)")
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            httpd.server_close()
+    elif a.action == "backup":
+        _print(maint.backup(db, Path(a.out)))
+    elif a.action == "restore":
+        _print(maint.restore_to_new(Path(a.backup), db))
+    else:
+        from .poc0.store import Store
+        _print(Store(db).snapshot_state())
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

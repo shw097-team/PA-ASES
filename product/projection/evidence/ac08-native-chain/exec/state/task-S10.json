@@ -1,0 +1,13 @@
+{
+  "task": "S10",
+  "status": "APPLIED",
+  "attempt": 1,
+  "input_digest": "fb32a23f3344e74cd721299ef51ec8f93d8806b0148be7d46eca9814e351a419",
+  "detail": {
+    "version": "0.1.0",
+    "dist_digest": "6201247f3df95a0ff18d6205b426cedf9041bb530891b8f78f728073a7b454d4",
+    "readback": true,
+    "receipt": "artifacts/S10-install.json"
+  },
+  "at": "2026-12-07T18:12:08+0800"
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "product": "PA-ASES GPT 首版",
+  "version": "0.1.0",
+  "core_version": "core/2026.12.07-r1",
+  "files": [],
+  "file_count": 0,
+  "created_at": "2026-12-07T18:49:26+0800",
+  "dist_digest": "ebf99db3cb742b97f2d32b4dc4d7823a9c993958249ad08ab360e68e3266be92"
+}

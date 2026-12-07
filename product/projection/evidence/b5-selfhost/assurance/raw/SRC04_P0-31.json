@@ -1,0 +1,16 @@
+{
+  "case_id": "SRC04:P0-31",
+  "exit": 0,
+  "expected": "browser-operable UI",
+  "observed": {
+    "ok": true,
+    "home_status": 200,
+    "upload_status": 303,
+    "detail_contains_content": true
+  },
+  "subject_digest": "fec00b680c3c8b8111b0695dfcdaaf892e07d29e3c4b18ae46b3849de494c267",
+  "subject": "poc0",
+  "scope": "B5-selfhost-local",
+  "started_at": "2026-12-07T18:50:40+0800",
+  "finished_at": "2026-12-07T18:50:40+0800"
+}
