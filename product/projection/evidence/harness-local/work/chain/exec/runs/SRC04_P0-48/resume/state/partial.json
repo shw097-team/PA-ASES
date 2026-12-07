@@ -1,9 +1,0 @@
-{
-  "status": "STOPPED_FOR_INTERRUPT",
-  "completed": [
-    "A"
-  ],
-  "remaining_tasks": 9,
-  "remaining_seconds": 59.98491859436035,
-  "at": "2026-12-07T19:36:38+0800"
-}

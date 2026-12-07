@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "DELIVERY_CLOSURE",
+  "checks": {
+    "manifest_complete": true,
+    "no_extra": true,
+    "paths_safe": true,
+    "digests": true,
+    "readback": true,
+    "chinese_entry": true,
+    "rollback": true,
+    "rollback_digest": true,
+    "no_secret_markers": true
+  },
+  "version": "0.1.0",
+  "dist_digest": "618b7294ccb5c653f8ef62d2313d1ef9c9996ed06f8456c0681e3229360afc15",
+  "files": 52,
+  "verdict": "PASS"
+}

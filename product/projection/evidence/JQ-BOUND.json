@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "kind": "JQ_BOUND",
+  "dimensions": {
+    "OVE": {
+      "status": "PROVEN_LOCAL",
+      "reason": "B3 thin, PoC0 50, PoC1/PoC2 and private delivery all observed",
+      "evidence": [
+        "B3-EVIDENCE.json",
+        "B4-EVIDENCE.json",
+        "QS-CASES.json",
+        "DELIVERY-CLOSURE.json"
+      ]
+    },
+    "RCV": {
+      "status": "HOLD",
+      "reason": "local coverage 138/291; remaining cases need protected or host evidence",
+      "evidence": [
+        "GAP-MATRIX.json"
+      ]
+    },
+    "IAQA": {
+      "status": "PROVEN_LOCAL",
+      "reason": "contracts, DAG, recovery, self-host and native parallel evidence",
+      "evidence": [
+        "B3-EVIDENCE.json",
+        "b5-selfhost/selfhost.json",
+        "AC08-NATIVE.json",
+        "HOST-PROBE-CODEX.json",
+        "T-CASES.json",
+        "SRC06-T.json"
+      ]
+    },
+    "GACA": {
+      "status": "HOLD",
+      "reason": "formal grant and protected verdict required; trust-root seam not yet activated",
+      "evidence": [
+        "RESULT-MANIFEST.json (absent)",
+        "delivery/ACTION-REQUIRED-trust-root.md"
+      ]
+    },
+    "EIFS": {
+      "status": "PROVEN_LOCAL",
+      "reason": "per-case raw binding and consumer re-adjudication; attestation pending protected run",
+      "evidence": [
+        "B3-EVIDENCE.json",
+        "B4-EVIDENCE.json",
+        "T-CASES.json",
+        "QS-CASES.json",
+        "SRC06-T.json"
+      ]
+    }
+  },
+  "blocking_dimensions": [
+    "RCV",
+    "GACA"
+  ],
+  "verdict": "HOLD",
+  "coverage": 138,
+  "total": 291,
+  "note": "no averaging; each dimension is separately conjunctive"
+}

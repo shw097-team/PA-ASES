@@ -1,0 +1,13 @@
+{
+  "kind": "TRUST_ROOT_SEAM_CANDIDATE",
+  "at": "2026-12-07T19:48:16.5652447+08:00",
+  "tr_branch": "tr-product-subject",
+  "tr_commit": "9467d4c663193fa207571968c8bcea35eeb31e3b",
+  "trust_root_current": "3f6795b6d13e369a4ced2c82ec7119b92c83d435",
+  "candidate_branch": "session-2026-12-07-product",
+  "candidate_commit": "5861fcff511d93e5ba75505b641cdd81bb6cd5f3",
+  "local_harness_verdict": "PASS",
+  "local_harness_cases": 9,
+  "verifier_negative": "tampered raw -> REJECTED (SRC04:P0-04 false)",
+  "ruleset_state": "active (unchanged)"
+}

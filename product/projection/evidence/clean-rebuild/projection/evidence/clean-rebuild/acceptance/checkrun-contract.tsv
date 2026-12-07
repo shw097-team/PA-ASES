@@ -1,7 +1,0 @@
-required_check_name	producer	gate	degrade_strategy	status
-candidate-smoke	Maker 本機非可信正式身份	G04	不簽資格	NOT_EXECUTED
-qualify-record	獨立校準 runner；未綁定	G05	缺證 HOLD	NOT_EXECUTED
-pa-ase/qualified	尚無可信發布身份	G01–10 依事前 scope	禁止空集合／未知身份發布	MISSING
-selection-benefit	independent paired benchmark report	G07	no paired trials => NOT_MEASURED	NOT_EXECUTED
-quant-scope	trusted paper/synthetic verifier	G08	no live key/market spec => paper-only HOLD for live	NOT_EXECUTED
-semantic-scope	trusted sandbox action verifier	G09	unknown kernel/rights => synthetic middleware only	NOT_EXECUTED

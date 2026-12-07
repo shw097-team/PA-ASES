@@ -14,8 +14,14 @@ try {
   if ($LASTEXITCODE -ge 8) { throw "robocopy failed" }
   $global:LASTEXITCODE = 0
   Set-Location $clone
+  git config core.longpaths true
   git add -A
+  if ($LASTEXITCODE -ne 0) { throw "git add failed" }
+  $staged = (git diff --cached --name-only | Measure-Object -Line).Lines
+  Write-Output ("staged=" + $staged)
+  if ($staged -eq 0) { throw "nothing staged after sync" }
   git -c user.name="PA-ASES Maker" -c user.email="maker@pa-ases.invalid" commit -q -m "R2 convergence: honest case verdicts, raw-bound consumer, budget/UNKNOWN handling, approval and HOLD gates"
+  if ($LASTEXITCODE -ne 0) { throw "commit failed" }
   $head = git rev-parse HEAD
   git -c credential.helper="$helper" -c core.safecrlf=false push origin ("HEAD:refs/heads/" + $branch) 2>&1 |
     Select-Object -Last 3 | ForEach-Object { Write-Output $_ }

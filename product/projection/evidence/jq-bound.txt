@@ -1,0 +1,1 @@
+{"verdict": "HOLD", "blocking": ["RCV", "GACA"], "statuses": {"OVE": "PROVEN_LOCAL", "RCV": "HOLD", "IAQA": "PROVEN_LOCAL", "GACA": "HOLD", "EIFS": "PROVEN_LOCAL"}}

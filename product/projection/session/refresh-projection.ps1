@@ -9,7 +9,7 @@ chcp 65001 | Out-Null
 
 if (Test-Path $proj) { Remove-Item -Recurse -Force $proj }
 New-Item -ItemType Directory -Force -Path $proj | Out-Null
-robocopy $ev (Join-Path $proj "evidence") /E /XD __pycache__ .pytest_cache /NFL /NDL /NJH /NJS /NP | Out-Null
+robocopy $ev (Join-Path $proj "evidence") /E /XD __pycache__ .pytest_cache projection work /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "robocopy evidence failed" }
 $global:LASTEXITCODE = 0
 New-Item -ItemType Directory -Force -Path (Join-Path $proj "session") | Out-Null

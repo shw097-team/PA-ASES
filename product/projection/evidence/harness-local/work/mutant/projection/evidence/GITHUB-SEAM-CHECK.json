@@ -1,9 +1,0 @@
-{
-  "checked": true,
-  "http": 200,
-  "trust_root_workflow_bytes": 5510,
-  "runs_candidate_pytest": false,
-  "runs_product_assure": false,
-  "trigger_bytes": 446,
-  "dispatch_event": "ambp-qualify"
-}

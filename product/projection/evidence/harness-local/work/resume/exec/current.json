@@ -1,9 +1,0 @@
-{
-  "schema_version": 1,
-  "bundle_digest": "7d19bf795f4c25119f9e857529ad32dd375f6d509d1c598a46871302f8bb71f6",
-  "revision": "2026.12.07-r1",
-  "mission_id": "PA-ASES-NATIVE-CONSTRUCTION",
-  "scope_state": "OPEN",
-  "dag_ref": "imports/7d19bf795f4c2511/dag.tsv",
-  "activated_at": "2026-12-07T19:36:33+0800"
-}

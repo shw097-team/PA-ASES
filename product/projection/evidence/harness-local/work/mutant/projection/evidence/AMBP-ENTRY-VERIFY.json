@@ -1,4 +1,0 @@
-{
-  "attestation_binding": "{\"verdict\": \"BOUND\", \"checks\": [[\"exact_set.tsv\", true], [\"acceptance/cases.tsv\", true], [\"fixtures/fixture-manifest.json\", true], [\"oracle/expected.json\", true], [\"synthetic/known-good.json\", true], [\"synthetic/known-bad.json\", true], [\"runner/run_acceptance.py\", true]]}",
-  "sealed": "  },\n  \"failures\": []\n}"
-}
