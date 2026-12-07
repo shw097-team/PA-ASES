@@ -1,0 +1,223 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from pa_ases.assure import consume, readiness, run_exact_set, tree_digest
+from pa_ases.bundle import import_bundle, validate_bundle
+from pa_ases.chain import run_thin_chain
+from pa_ases.compiler import compile_bundle, discover, revise
+from pa_ases.execution import Budget, Executor, read_dag
+from pa_ases.util import PaAsesError
+
+
+def sources():
+    return {
+        "mission_id": "PA-ASES-NATIVE-CONSTRUCTION",
+        "revision": "v1",
+        "target_ref": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+        "turns": [
+            {"id": "T1", "role": "explicit", "text": "我需要一個私人文件庫，能匯入、搜尋、備份。"},
+            {"id": "T2", "role": "rejected", "text": "不要公開任何私人內容。"},
+            {"id": "T3", "role": "conflict", "conflict_id": "C1", "supersedes": ["T0"],
+             "text": "先前選擇 A，後來改選 B。"},
+        ],
+        "attachments": [{"id": "A1", "name": "note.txt", "bytes": 6, "sha256": "a" * 64}],
+        "requirements": [{"id": "REQ-026", "text": "合成文件管理器"}],
+        "domain_terms": [{"term": "文件", "meaning": "受管理的 UTF-8 內容"}],
+        "components": [{"name": "PoC0", "role": "本機文件庫"}],
+        "contracts": [{"name": "bundle", "rule": "digest 綁定"}],
+        "hosts": [{"host": "Codex", "role": "施工", "state": "VERIFIED"},
+                  {"host": "Chat", "role": "部署", "state": "LIMITED"}],
+        "acceptance_cases": [{"id": "SRC04:P0-01", "expected": "保存內容"}],
+        "non_goals": ["公開產品"],
+        "dag": [
+            {"task_id": "S01", "depends_on": "", "write_scope": "evidence", "expected": "ledger"},
+            {"task_id": "S02", "depends_on": "S01", "write_scope": "bundle", "expected": "bundle"},
+            {"task_id": "S03", "depends_on": "S02", "write_scope": "exec", "expected": "import"},
+        ],
+    }
+
+
+def write_sources(tmp_path, data=None):
+    path = tmp_path / "sources.json"
+    path.write_text(json.dumps(data or sources(), ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def test_discovery_classifies_and_blocks_on_blocking_missing():
+    d = discover(sources())
+    assert [i["role"] for i in d["items"]] == ["explicit", "rejected", "conflict"]
+    assert d["blocked"] is False
+    bad = sources()
+    bad["turns"].append({"id": "T9", "role": "missing", "blocking": True, "text": "缺附件"})
+    assert discover(bad)["blocked"] is True
+
+
+def test_compile_creates_four_packs_and_valid_bundle(tmp_path):
+    out = tmp_path / "bundle"
+    result = compile_bundle(write_sources(tmp_path), out)
+    assert (out / "packs/01-intent-outcomes.md").is_file()
+    assert (out / "packs/04-implementation-verification.md").is_file()
+    bundle = validate_bundle(out)
+    assert bundle["bundle_digest"] == result["bundle"]["bundle_digest"]
+    assert len(bundle["files"]) == 6
+
+
+def test_bundle_rejects_tamper_duplicate_and_escape(tmp_path):
+    out = tmp_path / "bundle"
+    compile_bundle(write_sources(tmp_path), out)
+    (out / "packs/01-intent-outcomes.md").write_text("tampered", encoding="utf-8")
+    with pytest.raises(PaAsesError) as exc:
+        validate_bundle(out)
+    assert exc.value.code == "DIGEST_MISMATCH"
+
+    out2 = tmp_path / "bundle2"
+    compile_bundle(write_sources(tmp_path), out2)
+    b = json.loads((out2 / "bundle.json").read_text(encoding="utf-8"))
+    b["files"].append(dict(b["files"][0]))
+    (out2 / "bundle.json").write_text(json.dumps(b, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(PaAsesError) as exc:
+        validate_bundle(out2)
+    assert exc.value.code in ("DUPLICATE_MEMBER", "DIGEST_MISMATCH")
+
+    out3 = tmp_path / "bundle3"
+    compile_bundle(write_sources(tmp_path), out3)
+    b = json.loads((out3 / "bundle.json").read_text(encoding="utf-8"))
+    b["files"][0]["path"] = "../escape.md"
+    (out3 / "bundle.json").write_text(json.dumps(b, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(PaAsesError) as exc:
+        validate_bundle(out3)
+    assert exc.value.code == "PATH_DENIED"
+
+
+def test_import_is_atomic_on_rejection(tmp_path):
+    out = tmp_path / "bundle"
+    compile_bundle(write_sources(tmp_path), out)
+    root = tmp_path / "root"
+    root.mkdir()
+    (out / "packs/02-domain-requirements.md").write_text("x", encoding="utf-8")
+    with pytest.raises(PaAsesError):
+        import_bundle(out, root)
+    assert not (root / "current.json").exists()
+    assert list(root.iterdir()) == []
+
+
+def test_import_and_current_pointer(tmp_path):
+    out = tmp_path / "bundle"
+    compile_bundle(write_sources(tmp_path), out)
+    root = tmp_path / "root"
+    res = import_bundle(out, root)
+    current = json.loads((root / "current.json").read_text(encoding="utf-8"))
+    assert current["bundle_digest"] == res["bundle_digest"]
+    assert (root / current["dag_ref"]).is_file()
+
+
+def test_revise_keeps_base_and_records_affected_cases(tmp_path):
+    base = tmp_path / "v1"
+    compile_bundle(write_sources(tmp_path), base)
+    change = {"reason": "修正搜尋", "affected_cases": ["SRC04:P0-11"], "revision": "v2"}
+    out = tmp_path / "v2"
+    result = revise(base, change, out)
+    assert result["revision_record"]["base_digest"] == validate_bundle(base)["bundle_digest"]
+    assert validate_bundle(out)["revision"] == "v2"
+    assert validate_bundle(base)["revision"] == "v1"
+
+
+def test_dag_rejects_cycles(tmp_path):
+    p = tmp_path / "d.tsv"
+    p.write_text("task_id\tdepends_on\nA\tB\nB\tA\n", encoding="utf-8")
+    with pytest.raises(PaAsesError):
+        read_dag(p)
+
+
+def test_executor_stops_and_resumes_without_redo(tmp_path):
+    p = tmp_path / "d.tsv"
+    p.write_text("task_id\tdepends_on\nA\t\nB\tA\n", encoding="utf-8")
+    hits = {"A": 0, "B": 0}
+    reg = {"A": lambda r: hits.__setitem__("A", hits["A"] + 1) or {"ok": 1},
+           "B": lambda r: hits.__setitem__("B", hits["B"] + 1) or {"ok": 2}}
+    rows = read_dag(p)
+    state = tmp_path / "state"
+    first = Executor(state, reg, Budget(5, 60)).run(rows, "in", stop_after=1)
+    assert first["status"] == "STOPPED_FOR_INTERRUPT"
+    second = Executor(state, reg, Budget(5, 60)).run(rows, "in")
+    assert second["status"] == "COMPLETE" and hits == {"A": 1, "B": 1}
+    # different input invalidates the checkpoint and re-runs
+    Executor(state, reg, Budget(5, 60)).run(rows, "in-2")
+    assert hits == {"A": 2, "B": 2}
+
+
+def test_exact_set_rejects_missing_and_duplicates(tmp_path):
+    subj = tmp_path / "subj"
+    subj.mkdir()
+    (subj / "f").write_text("x", encoding="utf-8")
+    out = tmp_path / "out"
+    with pytest.raises(PaAsesError) as exc:
+        run_exact_set(exact_ids=[], runners={}, oracle={}, subject_dir=subj,
+                      out_dir=out, raw_dir=out / "raw", scope="s")
+    assert exc.value.code == "EXACT_SET_EMPTY"
+    with pytest.raises(PaAsesError) as exc:
+        run_exact_set(exact_ids=["A", "A"], runners={"A": lambda: {"ok": 1}}, oracle={"A": "x"},
+                      subject_dir=subj, out_dir=out, raw_dir=out / "raw", scope="s")
+    assert exc.value.code == "EXACT_SET_DUPLICATE"
+    with pytest.raises(PaAsesError) as exc:
+        run_exact_set(exact_ids=["A", "B"], runners={"A": lambda: {"ok": 1}}, oracle={},
+                      subject_dir=subj, out_dir=out, raw_dir=out / "raw", scope="s")
+    assert exc.value.code == "RUNNER_INCOMPLETE"
+
+
+def test_verdict_and_consumer_detects_stale_and_tamper(tmp_path):
+    subj = tmp_path / "subj"
+    subj.mkdir()
+    (subj / "f").write_text("x", encoding="utf-8")
+    oracle = {"A": "ok", "B": "ok"}
+    receipt = run_exact_set(exact_ids=["A", "B"], runners={"A": lambda: {"ok": 1}, "B": lambda: {"ok": 1}},
+                            oracle=oracle, subject_dir=subj, out_dir=tmp_path / "out",
+                            raw_dir=tmp_path / "out" / "raw", scope="s")
+    path = tmp_path / "out" / f"receipt-{receipt['run_id']}.json"
+    good = consume(path, expected_exact=["A", "B"],
+                   expected_subject_digest=tree_digest(subj), oracle=oracle)
+    assert good["verdict"] == "ACCEPTED"
+    stale = consume(path, expected_exact=["A", "B"], expected_subject_digest="0" * 64, oracle=oracle)
+    assert "STALE_OR_FOREIGN_SUBJECT" in stale["problems"]
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["cases"][0]["observed"] = {"ok": True, "tampered": True}
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    assert consume(path, expected_exact=["A", "B"],
+                   expected_subject_digest=tree_digest(subj), oracle=oracle)["verdict"] == "REJECTED"
+
+
+def test_readiness_holds_when_oracle_inside_subject(tmp_path):
+    bundle = tmp_path / "b"
+    compile_bundle(write_sources(tmp_path), bundle)
+    subj = tmp_path / "subj"
+    subj.mkdir()
+    oracle = subj / "oracle.json"
+    oracle.write_text(json.dumps({"A": "x"}), encoding="utf-8")
+    res = readiness(bundle_dir=bundle, oracle_path=oracle, exact_ids=["A"],
+                    subject_dir=subj, runner_ids=["A"])
+    assert res["verdict"] == "HOLD"
+    assert "ORACLE_WRITABLE_BY_SUBJECT" in res["blocking"]
+
+
+def test_thin_chain_end_to_end(tmp_path):
+    import socket
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as srv:
+            srv.bind(("127.0.0.1", 0))
+            srv.listen(1)
+            port = srv.getsockname()[1]
+        with socket.create_connection(("127.0.0.1", port), timeout=3):
+            pass
+    except OSError:
+        pytest.skip("loopback socket denied by sandbox; chain runs in escalated acceptance")
+    result = run_thin_chain(tmp_path / "chain", sources())
+    assert result["status"] == "COMPLETE", result
+    summary = result["summary"]
+    assert summary["assurance_verdict"] == "PASS"
+    assert summary["installed_version"]
+    chain = json.loads((tmp_path / "chain" / "chain.json").read_text(encoding="utf-8"))
+    steps = [s["step"] for s in chain["steps"]]
+    assert steps[:3] == ["compiler", "import", "execute"]
+    assert "assure" in steps and "deliver-promote" in steps
