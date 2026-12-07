@@ -13,6 +13,29 @@ from .util import PaAsesError, canonical_json, now_iso, read_json, sha256_bytes,
 MANIFEST = "dist-manifest.json"
 
 
+def _rename(src: Path, dst: Path, attempts: int = 40) -> None:
+    """Rename with bounded retries for transient Windows handle locks."""
+    for index in range(attempts):
+        try:
+            src.rename(dst)
+            return
+        except PermissionError:
+            if index == attempts - 1:
+                raise
+            time.sleep(0.05)
+
+
+def _rmtree(path: Path, attempts: int = 40) -> None:
+    for index in range(attempts):
+        try:
+            shutil.rmtree(path)
+            return
+        except OSError:
+            if index == attempts - 1:
+                raise
+            time.sleep(0.05)
+
+
 def build_dist(product_root: Path, out_dir: Path) -> dict:
     product_root = Path(product_root)
     out_dir = Path(out_dir)
@@ -61,15 +84,15 @@ def install(dist_dir: Path, dest: Path) -> dict:
     dest.parent.mkdir(parents=True, exist_ok=True)
     staging = dest.parent / f".{dest.name}.stage"
     if staging.exists():
-        shutil.rmtree(staging)
+        _rmtree(staging)
     shutil.copytree(dist_dir, staging)
     previous = None
     if dest.exists():
         previous = dest.parent / f"{dest.name}.lkg"
         if previous.exists():
-            shutil.rmtree(previous)
-        dest.rename(previous)
-    staging.rename(dest)
+            _rmtree(previous)
+        _rename(dest, previous)
+    _rename(staging, dest)
     readback = []
     for item in manifest["files"]:
         ok = sha256_file(dest / item["path"]) == item["sha256"]
@@ -98,8 +121,8 @@ def rollback(dest: Path) -> dict:
     if not previous.exists():
         raise PaAsesError("NOT_FOUND", "沒有可回復的上一版")
     failed = dest.parent / f"{dest.name}.failed-{int(time.time())}"
-    dest.rename(failed)
-    previous.rename(dest)
+    _rename(dest, failed)
+    _rename(previous, dest)
     manifest = read_json(dest / MANIFEST)
     return {"restored_version": manifest["version"], "dist_digest": manifest["dist_digest"],
             "kept_failed": str(failed), "at": now_iso()}

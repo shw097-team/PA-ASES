@@ -6,7 +6,7 @@
 ## 前置
 - 現行 trust-root：`e15c28432887607878e10ef1fea9e37f8f758422`
 - 升格目標：`cb52d44553dd2abf8a7265494cde63cadd129100`（fast-forward）
-- 驗收候選：flat 分支 head（`session-2026-12-07-flat-v10` 或後續；以下以 `<CAND>` 表示）
+- 驗收候選：flat 分支 head（`session-2026-12-07-flat-*`；以下以 `<CAND>` 表示）
 - Ruleset：`28907936`
 
 ## 步驟
@@ -18,7 +18,7 @@
 6. `repository_dispatch`（event `ambp-qualify`）：
    `candidate_sha=<CAND>`, `scope=product-thin`。
 7. 等 run 完成，下載 `candidate-result` / `product-subject` / `attested-result`。
-8. 驗證 `RESULT-MANIFEST.json`：verdict=PASS、product_subject.checks 共 **152**（identity+trusted_harness+150）全 true、required_checks 六項全 true。
+8. 驗證 `RESULT-MANIFEST.json`：verdict=PASS、product_subject.checks 共 **187**（identity+trusted_harness+185）全 true、required_checks 六項全 true。
 9. 若任何一步失敗：將 trust-root 回復 `e15c284…`，恢復 ruleset，保留證據並回報。
 
 ## 失敗保護

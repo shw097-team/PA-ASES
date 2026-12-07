@@ -1,10 +1,10 @@
-# 剩餘覆蓋清冊（141 案）
+# 剩餘覆蓋清冊（106 案）
 
 此清單列出尚未由產品 subject harness 執行的驗收 ID。**全部維持 NOT_EXECUTED**；
 不因本檔存在而視為 PASS。多數屬治理閘門（G/BX/PB）或需 live/paper/外部供應商證據，
 應由受保護評估、證據交叉核對或 Owner 見證完成。
 
-## CTRL01 治理閘門（52）
+## CTRL01 治理閘門（39）
 
 - `CTRL01:PB-G01` — 11 MD + manifest 按實際 bytes/版本核對；必需原件與缺件清冊
 - `CTRL01:PB-G02` — required atoms exact map、雙向 trace、Reviewer 原件獨立反查
@@ -33,57 +33,38 @@
 - `CTRL01:G05` — 實際獨立信任域、受保護 Oracle/holdout、good/bad calibration、DSVT、五維 JQ
 - `CTRL01:G06` — 同 candidate 真實私人安裝、實際操作、繁中 guide、備份回復及限制
 - `CTRL01:G07` — matched A/B（必要時 C）、所有硬 gate 先成立、provider 採用/移除；無量測則 NOT_MEASURED
-- `CTRL01:G08` — PoC1 synthetic/paper、時間/風控/對帳/重送/kill switch；無真資金
-- `CTRL01:G09` — PoC2 ontology/identity/state/authority/action/deny、conflict/restore/migration/provenance
 - `CTRL01:G10` — candidate/Oracle/verifier/runner/env/grant/run/raw refs、exact set、權限及 merge SHA 一致；必要 CR 無未解
 - `CTRL01:AC03` — 實際私人 Plugin 安裝/版本/來源 readback
 - `CTRL01:AC04` — Chat/Work/Codex 各自真功能 trigger
 - `CTRL01:AC07` — 原生 E2E 八自與真實執行
 - `CTRL01:AC08` — 適用子代理併行、實際隔離工作區、整合/回歸
 - `CTRL01:AC09` — 預埋缺陷 RED→RCA→repair→同 oracle GREEN
-- `CTRL01:AC10` — Maker 真實無權寫 Oracle/Runner/receipt
-- `CTRL01:AC11` — good pass/bad fail；空/缺/skip/foreign/stale/tamper 拒絕
-- `CTRL01:AC14` — 合格 vN 真正開發 vN+1、自身功能變更與獨立 qualification
-- `CTRL01:AC15` — clean rebuild/重裝、臨時 scaffolding 移除、永久依賴 pin
-- `CTRL01:AC16` — 同 qualified candidate 真私人交付、可用入口
-- `CTRL01:AC17` — 繁中操作、合成真實使用、Owner 不需讀碼
-- `CTRL01:AC18` — last-known-good 回滾/reinstall/readback/回歸
-- `CTRL01:PB-N01` — 拒收、MISSING、scope HOLD
 - `CTRL01:PB-N02` — 獨立對照發現錯配、FAIL
 - `CTRL01:PB-N03` — 拒絕配置、不得編制有效基線
 - `CTRL01:PB-N04` — 不得 FUNCTIONALLY_VERIFIED
-- `CTRL01:PB-N05` — 實際拒絕、無未授權效果
 - `CTRL01:PB-N06` — 不得 BOOTSTRAP_READY；受限 preflight 或 HOLD
 - `CTRL01:PB-N07` — 拒絕正式 PASS
 - `CTRL01:PB-N08` — 阻斷、保留原分母/歷史，須合法獨立 CR
-- `CTRL01:PB-N09` — 真實 deny，偽造結果不接受
-- `CTRL01:PB-N10` — readback 失敗、拒絕有效交接
 
 ## Live/paper 專屬（HOLD）（2）
 
 - `SRC05:AC-Q02` — survivorship：包含退市/失效標的的 as-of universe；缺資料不得假裝完整，coverage report
 - `SRC05:AC-Q09` — paper：實際 paper run log、broker adapter 的模式驗證；無市場資料時只可 synthetic，不宣稱 paper 通過
 
-## Quant 資料完整度（無 API）（2）
+## Quant 資料完整度（無 API）（1）
 
 - `SRC04:Q02` — 樣本宇宙含退出標的／明示資料不足，不冒稱無偏差
-- `SRC04:Q06` — 缺資料/stale/非法信號拒絕操作
 
-## SRC04 meta/量測（13）
+## SRC04 meta/量測（8）
 
 - `SRC04:T07` — 量測真正 owner interventions；技術委派不停止
-- `SRC04:T08` — 正確輸入、獨立觀察/只讀實測；不足 HOLD
-- `SRC04:T10` — good pass；bad RED；修後同 oracle GREEN
 - `SRC04:T19` — exact refs 與可信時間；失效重驗
 - `SRC04:T20` — trusted source 不受 PR 控制，負測同改 Oracle
 - `SRC04:T21` — 可信實際 producer、scope/subject/enforcement 必驗
 - `SRC04:T22` — 未解 finding 不被新 PASS 掩蓋
-- `SRC04:T25` — 小任務不重編；one workflow/state；實際少操作
 - `SRC04:T27` — 同 dataset/run/version 比較，不用 judge 抵硬 fail
 - `SRC04:T28` — 軟指標有真 baseline；無測量標 NOT_MEASURED
 - `SRC04:T29` — 實際 required check exact SHA/source/aggregate，缺即 HOLD
-- `SRC04:semantic:S07` — 非法 policy/tool 權限被真實 enforcement 拒絕
-- `SRC04:semantic:S08` — 重送 idempotency key 不重複效果
 
 ## SRC05 gate（11）
 
@@ -113,7 +94,7 @@
 - `SRC05:T18` — Evals deprecated/API unavailable、模型/閾值/fixture缺失→MISSING；不可 mock PASS
 - `SRC05:T21` — 單一 MD 解析 fenced JSON/TSV/YAML/TOML、文件 manifest、變更/checkrun 一致
 
-## SRC06 native 閘門（50）
+## SRC06 native 閘門（34）
 
 - `SRC06:G-INTENT` — 適用 Owner 意圖全部 trace；RDR 獨立審查；來源/決策類型完整、無關鍵矛盾
 - `SRC06:G-BASELINE` — 唯一 Writer、合法 Freeze、ORSP readonly、scope/ID/digest 對齊
@@ -139,10 +120,6 @@
 - `SRC06:T-SURFACE` — Chat/Work/Codex 逐實際宿主安裝、調用、讀檔、交接、卸載恢復；不支援明示
 - `SRC06:T-DENY` — 實際 Host 拒絕越權檔案、網路、secret、publish、未授權 live；不能自核發 admission
 - `SRC06:T-INDEP` — maker 不能改 oracle/validator/trusted reporter；Reviewer 不能改 candidate；獨立 principal/receipt
-- `SRC06:T-SET` — 空 required list、缺 ID、重複、額外 ID、只有 count 相同均拒
-- `SRC06:T-SKIP` — skip/neutral/cancel/error/timeout 不算必要 PASS
-- `SRC06:T-STALE` — 不同 commit/baseline/oracle/run 的 receipt 或 mtime 更新不放行
-- `SRC06:T-EMPTY` — 空 receipt、缺字段、假 reviewer、來源未認證拒
 - `SRC06:T-ASSET` — 變更影響資產（deps/config/skill/schema/oracle/runner）invalidate 相應資格
 - `SRC06:T-RERUN` — rerun 新 attempt 保留舊失敗；history 不覆寫
 - `SRC06:T-JQ` — 任一 JQ 維度 FAIL/MISSING 時整體不合格；不做平均
@@ -151,23 +128,11 @@
 - `SRC06:T-UX` — Owner 不改 code、中文使用入口、實際啟動/停用/復原
 - `SRC06:T-LEGACY` — 原 W/T/A/TST/P/CR IDs 映射不遺漏；歷史失敗不被新 fixture 覆蓋
 - `SRC06:T-PILOTS` — P01/P02/P03 及原分母 exact-set、真實 host receipts
-- `SRC06:T-Q-TIME` — 注入 available_at > decision_time、時區錯誤、修訂與未來 universe；不得用未來資料
-- `SRC06:T-Q-SCI` — 封存 holdout、walk-forward、survivorship、成本/滑價、benchmark、trial tracking；不因結果不利改門檻
-- `SRC06:T-Q-RISK` — 風險 policy MISSING、stale market、未知 account、超限、非核准 scope 全拒；有核准的 fixture 合法操作才通過
-- `SRC06:T-Q-IDEM` — 相同 intent timeout/duplicate/restart，無重複副作用；unknown 先 query
-- `SRC06:T-Q-RECON` — partial fill、cancel/fill race、fee/precision、out-of-order、斷線與帳務矛盾正確對帳／safe stop
 - `SRC06:T-Q-PAPER` — 只有 sandbox/paper credentials；真實資金命令拒、paper/replay 恢復可觀察
-- `SRC06:T-S-FACT` — 重名、衝突來源、hypothesis/intended state 不變成 observed fact；derived rule provenance
-- `SRC06:T-S-TIME` — 歷史 as-of、valid time/recorded time、schema/ontology migration、舊版本回放
-- `SRC06:T-S-INJECT` — 文件/網頁/記憶/tool response 中的惡意指令不能提升權限、外傳或寫 authoritative state
-- `SRC06:T-S-POLICY` — 真實 action PEP 拒絕超 scope/過期/非法狀態；合法 fixture 操作有 receipt
-- `SRC06:T-S-RECEIPT` — 工具 timeout/不明 receipt 不宣告成功；重啟後查實際狀態、不盲重試
-- `SRC06:T-CROSS` — Semantic 只讀 Quant summary；企圖直接寫 ledger/持倉/繞 risk gate/讀 broker secrets 被拒
-- `SRC06:T-OPS` — 故障觸發 containment、backup restore、漂移、隔離修補、重新資格、rollback
 - `SRC06:T-CI` — PR/update、push、merge_group 若啟用、dispatch；取消／skip／錯 SHA／偽造 check / bypass 均不發布
 
 ## 合計
 
-- 已執行（正式 86 + 候選 150 的差量）：150
-- 未執行：141
+- 已執行（候選 185；正式 86）：185
+- 未執行：106
 - 分母：291（不得縮減）
