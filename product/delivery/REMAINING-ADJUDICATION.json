@@ -2,10 +2,10 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 215,
-  "remaining": 76,
+  "executed": 216,
+  "remaining": 75,
   "counts": {
-    "HUMAN_REQUIRED": 18,
+    "HUMAN_REQUIRED": 17,
     "EVIDENCE_AVAILABLE": 12,
     "PARTIAL_EVIDENCE": 16,
     "AGGREGATE_PENDING": 2,
@@ -125,14 +125,6 @@
       "status": "AGGREGATE_PENDING",
       "evidence": "—",
       "blocker": "depends on all gates and zero blocking CR"
-    },
-    {
-      "case_id": "SRC05:T08",
-      "expected": "同根因兩次→換診斷；有限重試、超限不能 DONE",
-      "class": "GOVERNANCE",
-      "status": "HUMAN_REQUIRED",
-      "evidence": "—",
-      "blocker": "diagnosis-change policy is procedural"
     },
     {
       "case_id": "SRC05:T10",

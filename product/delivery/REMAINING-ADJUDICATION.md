@@ -1,4 +1,4 @@
-# 剩餘 76 案裁定（R8）
+# 剩餘 75 案裁定（R8）
 
 本檔逐案裁定剩餘責任；不是 PASS。
 
@@ -59,13 +59,12 @@
 - `CTRL01:G06` — private install on same candidate（證據：—）
 - `CTRL01:AC04` — per-host trigger needs live hosts（證據：—）
 
-## HUMAN_REQUIRED（18）
+## HUMAN_REQUIRED（17）
 
 - `SRC04:T07` — owner intervention count is not instrumented; needs a measured run（證據：—）
 - `SRC04:T22` — open-finding closure is an independent review act（證據：—）
 - `SRC04:T27` — comparison metrics not measured in this scope（證據：—）
 - `SRC04:T28` — soft metrics are NOT_MEASURED（證據：—）
-- `SRC05:T08` — diagnosis-change policy is procedural（證據：—）
 - `SRC06:G-PROVIDER` — provider locks/rights parity not adjudicated（證據：LICENSE/NOTICE）
 - `SRC06:G-PILOTS` — legacy pilot mapping is an evidence audit（證據：—）
 - `SRC06:G-RELEASE` — JQ five-dimension conjunction requires closed review（證據：—）

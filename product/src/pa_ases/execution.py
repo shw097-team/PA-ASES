@@ -61,12 +61,27 @@ def read_dag(path: Path) -> list[dict]:
     return rows
 
 
+class RetryPolicy:
+    """Bounded retries with a same-root-cause brake (SRC05:T08).
+
+    Two consecutive failures with the same cause mean the diagnosis has to
+    change before another attempt; exceeding the attempt cap can never report
+    the task as done.
+    """
+
+    def __init__(self, max_attempts: int = 1, same_cause_limit: int = 2):
+        self.max_attempts = max(1, int(max_attempts))
+        self.same_cause_limit = max(2, int(same_cause_limit))
+
+
 class Executor:
-    def __init__(self, state_dir: Path, registry: dict, budget: Budget):
+    def __init__(self, state_dir: Path, registry: dict, budget: Budget,
+                 retry: RetryPolicy | None = None):
         self.state_dir = Path(state_dir)
         self.state_dir.mkdir(parents=True, exist_ok=True)
         self.registry = registry
         self.budget = budget
+        self.retry = retry
         self.log_path = self.state_dir / "events.jsonl"
         budget_file = self.state_dir / "budget.json"
         if budget_file.is_file():
@@ -130,20 +145,44 @@ class Executor:
             if fn is None:
                 raise PaAsesError("MISSING_MEMBER", f"沒有實作任務 {tid}")
             attempt = (cp or {}).get("attempt", 0) + 1
-            self._event({"event": "RunStarted", "task": tid, "attempt": attempt, "at": now_iso()})
-            try:
-                detail = fn(row)
-                if isinstance(detail, dict) and detail.get("ok") is False:
-                    raise PaAsesError("TASK_FAILED", f"{tid} 的 postcondition 未成立")
-            except Exception as exc:  # preserve failure, do not advance
-                write_json(cp_path, {
-                    "task": tid, "status": "FAILED", "attempt": attempt, "input_digest": input_digest,
-                    "error": f"{type(exc).__name__}: {exc}", "at": now_iso(),
-                })
-                self._event({"event": "TaskFailed", "task": tid, "attempt": attempt,
-                             "error": str(exc)[:400], "at": now_iso()})
-                results[tid] = {"status": "FAILED", "error": str(exc)}
-                return {"status": "FAILED", "task": tid, "results": results}
+            causes = list((cp or {}).get("causes") or [])
+            while True:
+                self._event({"event": "RunStarted", "task": tid, "attempt": attempt, "at": now_iso()})
+                try:
+                    detail = fn(row)
+                    if isinstance(detail, dict) and detail.get("ok") is False:
+                        raise PaAsesError("TASK_FAILED", f"{tid} 的 postcondition 未成立")
+                except Exception as exc:  # preserve failure, do not advance
+                    cause = f"{type(exc).__name__}: {exc}"
+                    record = {
+                        "task": tid, "status": "FAILED", "attempt": attempt,
+                        "input_digest": input_digest, "error": cause, "at": now_iso(),
+                    }
+                    if self.retry is not None:
+                        causes.append(cause[:160])
+                        record["causes"] = list(causes)
+                    write_json(cp_path, record)
+                    self._event({"event": "TaskFailed", "task": tid, "attempt": attempt,
+                                 "error": cause[:400], "at": now_iso()})
+                    if self.retry is None:
+                        results[tid] = {"status": "FAILED", "error": str(exc)}
+                        return {"status": "FAILED", "task": tid, "results": results}
+                    tail = causes[-self.retry.same_cause_limit:]
+                    if (len(tail) == self.retry.same_cause_limit
+                            and len(set(tail)) == 1):
+                        results[tid] = {"status": "DIAGNOSIS_STALE", "attempts": attempt,
+                                        "cause": causes[-1]}
+                        return {"status": "DIAGNOSIS_STALE", "task": tid,
+                                "attempts": attempt, "results": results}
+                    if attempt >= self.retry.max_attempts:
+                        results[tid] = {"status": "RETRY_EXHAUSTED", "attempts": attempt,
+                                        "cause": causes[-1]}
+                        return {"status": "RETRY_EXHAUSTED", "task": tid,
+                                "attempts": attempt, "results": results}
+                    cp = record
+                    attempt += 1
+                    continue
+                break
             write_json(cp_path, {
                 "task": tid, "status": "APPLIED", "attempt": attempt, "input_digest": input_digest,
                 "detail": detail, "at": now_iso(),
