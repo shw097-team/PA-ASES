@@ -1,17 +1,17 @@
 # CLOSED 檢查清單（最後一哩）
 
 ## 0. 現況（權威）
-- trust-root `d2dce0e15d7187d057a94209d0366a05f391234b`，**215/291** 正式 PASS
-- run `47892659118`，217/217 checks，jobs 全 success，ruleset 28907936 active
+- trust-root `a38b71c490cc1130c5b8667f922cc1a86433abc6`，**215/291** 正式 PASS
+- run `47893657629`，217/217 checks，jobs 全 success，ruleset 28907936 active
 - JQ J1–J4 true；J5 **待獨立簽署**
 - **FINDING-EXPECTED-DRIFT（已修）**：6 案 trusted oracle 文字偏離凍結表（`SRC04:P0-50` 被弱化）；已還原並加 `expected_matches_frozen`
 - 剩餘 76 案：AGGREGATE_PENDING 2、EVIDENCE_AVAILABLE 12、EXCLUDED_SCOPE 2、EXECUTED_ELSEWHERE 20、HOST_REQUIRED 6、HUMAN_REQUIRED 18、PARTIAL_EVIDENCE 16
 
 ## 1. JQ J5 獨立簽署（唯一不可自核項）
 簽署者需與 Maker 分離。輸入：
-1. `evidence/QUALIFICATION-B7-FORMAL-215.json`（run 47892659118）
-2. `evidence/PROMOTION-RECEIPT-215.json`（old b528c42 → new d2dce0e；ruleset active）
-3. `evidence/promotion-215/RESULT-MANIFEST.json`（required_checks、jq、negatives）
+1. `evidence/QUALIFICATION-B7-FORMAL-215-R2.json`（run 47893657629）
+2. `evidence/PROMOTION-RECEIPT-215-R2.json`（old d2dce0e → new a38b71c；ruleset active）
+3. `evidence/promotion-215-r2/RESULT-MANIFEST.json`（required_checks、jq、negatives）
 4. `evidence/ADMIN-BYPASS-PROBE.json`（Maker 直推與 force-push 皆被拒絕）
 5. `evidence/CALIBRATION-215-LOCAL.json`（本機 215 案重跑與 runner 重判）
 6. 291 分母與 observed/oracle/harness 雜湊（manifest 內）
