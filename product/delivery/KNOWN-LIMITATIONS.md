@@ -1,12 +1,9 @@
-# 已知限制（首版）
+# 已知限制（B5）
 
-1. **正式產品資格**：本版只在 Codex Local 做本地驗收（`TEST_ENV_ONLY`）。正式 verdict 需 `trust-root` 受保護 qualification 具備產品 subject 接縫；目前該接縫尚未由 Owner 核准建立 → 產品資格 `HOLD`。
-2. **Chat / Work 私裝**：需 Owner 在對應 APP 的私人安裝介面操作；本輪只完成 Codex Local 端可自動化部分。
-3. **真 browser 操作**：P0-31 的 UI 由本機 HTTP 服務提供；沙箱內 socket 被拒時僅能以同一 handler 驗證，真 browser 需在宿主執行。
-4. **PoC1 / PoC2（Quant / Semantic）**：設計保留，狀態 `NOT_EXECUTED`；不得視為已合格。
-5. **自舉 B5/B6**：僅完成「由 vN 重建 vN+1 發行包」；完整 BX01–10 與乾淨環境重裝尚未執行。
-6. **併行（AC08）**：需兩個重疊執行的 disjoint worktree；本輪未取得受保護的 native 併行證據。
-7. **跨宿主入口**：Chat／Work 私裝需 Owner 依 `OWNER-INSTALL.md` 各操作一次；adapter 差異與
-   驗證方式見 `ADAPTERS.md`。未完成前 D01／D02／D05 維持 PARTIAL。
-8. **scope N/A**：實盤、真資產、Hermes B8 與 PoC1/2 真資料版本之裁定與依據見
-   `SCOPE-DETERMINATION.md`；對應案例保持 `NOT_EXECUTED`，不以 N/A 記 PASS。
+1. **覆蓋率**：正式受保護驗收為 **86/291**；其餘 205 案尚未執行，不得視為已合格。
+2. **D10（PoC1/2 真資料）**：維持 PARTIAL；合成 fixture 已通過，但真資料版本未取得。
+3. **Chat／Work 入口**：私人 skills-plugin 已建立、安裝並觸發；跨宿主能力仍以各宿主實測為準（`ADAPTERS.md`）。
+4. **真 browser**：P0-31/T14 以本機 HTTP 服務驗證；沙箱內 socket 受限時於宿主執行。
+5. **實盤／真資產／Hermes B8**：依 `SCOPE-DETERMINATION.md` 保持 NOT_EXECUTED。
+6. **workflow 斷言**：`observed.json` 存在性斷言未推送（Maker token 缺 workflow scope）；缺少時評估器仍 fail-closed（`SUMMARY_UNREADABLE`）。
+7. **時間相依量測**：AC-007 逾時案例在極短預算下可能完成 0 或 1 個切片；觀測已改為布林值，不凍結時間敏感數字。
