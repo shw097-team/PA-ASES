@@ -2,12 +2,12 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 217,
-  "remaining": 74,
+  "executed": 218,
+  "remaining": 73,
   "counts": {
     "HUMAN_REQUIRED": 17,
     "EVIDENCE_AVAILABLE": 12,
-    "PARTIAL_EVIDENCE": 15,
+    "PARTIAL_EVIDENCE": 14,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
     "EXECUTED_ELSEWHERE": 20,
@@ -133,14 +133,6 @@
       "status": "HOST_REQUIRED",
       "evidence": "—",
       "blocker": "native vs admitted skill comparison needs live hosts"
-    },
-    {
-      "case_id": "SRC05:T16",
-      "expected": "CI path/branch skip、job skipped/cancelled、needs fail、required check 缺失→阻斷",
-      "class": "CI",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "required checks in workflow",
-      "blocker": "skip/cancel/needs-fail semantics not exercised"
     },
     {
       "case_id": "SRC05:T17",

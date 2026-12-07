@@ -200,3 +200,33 @@ def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_d
         problems.append("RECEIPT_TAMPER")
     return {"verdict": "ACCEPTED" if not problems else "REJECTED",
             "problems": sorted(set(problems)), "checked_at": now_iso()}
+
+
+def gate_run(jobs: dict, required_checks: list) -> dict:
+    """Fail-closed CI gate (SRC05:T16).
+
+    A path/branch skip, a skipped or cancelled job, a needs-fail dependent or a
+    missing required check all block.  Job conclusions and required-check names
+    are the only authority; a task tick cannot replace them.
+    """
+    blocked = []
+    for name in required_checks:
+        if name not in jobs:
+            blocked.append("REQUIRED_CHECK_MISSING:" + str(name))
+    for name, conclusion in sorted(jobs.items()):
+        verdict = str(conclusion or "missing").lower()
+        if verdict == "success":
+            continue
+        if verdict == "skipped":
+            blocked.append("JOB_SKIPPED:" + str(name))
+        elif verdict == "cancelled":
+            blocked.append("JOB_CANCELLED:" + str(name))
+        elif verdict == "missing":
+            blocked.append("JOB_MISSING:" + str(name))
+        else:
+            blocked.append("JOB_FAILED:" + str(name))
+    if not jobs:
+        blocked.append("RUN_SKIPPED:no_jobs")
+    return {"ok": not blocked, "verdict": "PASS" if not blocked else "BLOCKED",
+            "blocked": blocked,
+            "note": "skip/cancel/needs-fail/missing required check are all blocking"}

@@ -1,19 +1,19 @@
 # CLOSED 檢查清單（最後一哩）
 
 ## 0. 現況（權威）
-- trust-root `11b40980b1f08b63c4474f66f9ef6526546477dc`，**217/291** 正式 PASS
-- run `47897125159`，219/219 checks，jobs 全 success，ruleset 28907936 active
+- trust-root `ad7826ad4ad7607dace06c11a09d697d3ccf393f`，**218/291** 正式 PASS
+- run `47898581292`，220/220 checks，jobs 全 success，ruleset 28907936 active
 - JQ J1–J4 true；J5 **待獨立簽署**
 - **FINDING-EXPECTED-DRIFT（已修）**：6 案 trusted oracle 文字偏離凍結表（`SRC04:P0-50` 被弱化）；已還原並加 `expected_matches_frozen`
-- 剩餘 74 案：AGGREGATE_PENDING 2、EVIDENCE_AVAILABLE 12、EXCLUDED_SCOPE 2、EXECUTED_ELSEWHERE 20、HOST_REQUIRED 6、HUMAN_REQUIRED 17、PARTIAL_EVIDENCE 15
+- 剩餘 73 案：AGGREGATE_PENDING 2、EVIDENCE_AVAILABLE 12、EXCLUDED_SCOPE 2、EXECUTED_ELSEWHERE 20、HOST_REQUIRED 6、HUMAN_REQUIRED 17、PARTIAL_EVIDENCE 14
 
 ## 1. JQ J5 獨立簽署（唯一不可自核項）
 簽署者需與 Maker 分離。輸入：
-1. `evidence/QUALIFICATION-B7-FORMAL-217.json`（run 47897125159）
-2. `evidence/PROMOTION-RECEIPT-217.json`（old d2dce0e → new a38b71c；ruleset active）
-3. `evidence/promotion-217/RESULT-MANIFEST.json`（required_checks、jq、negatives）
+1. `evidence/QUALIFICATION-B7-FORMAL-218.json`（run 47898581292）
+2. `evidence/PROMOTION-RECEIPT-218.json`（old d2dce0e → new a38b71c；ruleset active）
+3. `evidence/promotion-218/RESULT-MANIFEST.json`（required_checks、jq、negatives）
 4. `evidence/ADMIN-BYPASS-PROBE.json`（Maker 直推與 force-push 皆被拒絕）
-5. `evidence/CALIBRATION-215-LOCAL.json`（本機 217 案重跑與 runner 重判）
+5. `evidence/CALIBRATION-215-LOCAL.json`（本機 218 案重跑與 runner 重判）
 6. 291 分母與 observed/oracle/harness 雜湊（manifest 內）
 - 簽署包：`delivery/JQ-J5-PACKET.md`（固定值、gh 讀取指令、簽署模板）
 
