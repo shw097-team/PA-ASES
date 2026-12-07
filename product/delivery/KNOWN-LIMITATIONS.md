@@ -1,9 +1,9 @@
-# 已知限制（B5）
+# 已知限制（B6）
 
-1. **覆蓋率**：正式受保護驗收為 **86/291**；其餘 205 案尚未執行，不得視為已合格。
-2. **D10（PoC1/2 真資料）**：維持 PARTIAL；合成 fixture 已通過，但真資料版本未取得。
-3. **Chat／Work 入口**：私人 skills-plugin 已建立、安裝並觸發；跨宿主能力仍以各宿主實測為準（`ADAPTERS.md`）。
-4. **真 browser**：P0-31/T14 以本機 HTTP 服務驗證；沙箱內 socket 受限時於宿主執行。
+1. **覆蓋率**：正式 86/291；候選 150/291；其餘 141 案 NOT_EXECUTED。
+2. **升格未執行**：無人值守 session 無真正隔離的管理面，依 Owner 條款保留現行 trust-root。
+3. **D10（PoC1/2 真資料）**：PARTIAL。
+4. **Chat／Work 入口**：私人 plugin 已安裝並觸發；跨宿主以各宿主實測為準。
 5. **實盤／真資產／Hermes B8**：依 `SCOPE-DETERMINATION.md` 保持 NOT_EXECUTED。
-6. **workflow 斷言**：`observed.json` 存在性斷言未推送（Maker token 缺 workflow scope）；缺少時評估器仍 fail-closed（`SUMMARY_UNREADABLE`）。
-7. **時間相依量測**：AC-007 逾時案例在極短預算下可能完成 0 或 1 個切片；觀測已改為布林值，不凍結時間敏感數字。
+6. **Windows 檔案重命名**：少數 rollback 案例在 Windows 可能受檔案鎖影響而暫時失敗（Linux CI 不受影響）。
+7. **workflow 斷言**：`observed.json` 存在性斷言未推送（Maker token 缺 workflow scope）；缺少時評估器仍 fail-closed。

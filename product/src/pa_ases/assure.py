@@ -72,10 +72,12 @@ def run_exact_set(*, exact_ids: list[str], runners: dict, oracle: dict, subject_
     subj_digest = tree_digest(subject_dir)
     import secrets
     run_id = f"{int(time.time())}-{subj_digest[:8]}-{secrets.token_hex(3)}"
+    run_raw_dir = raw_dir / run_id
+    run_raw_dir.mkdir(parents=True, exist_ok=True)
     cases_out, failures = [], []
     for case_id in exact_ids:
         started = now_iso()
-        raw_path = raw_dir / f"{case_id.replace(':','_')}.json"
+        raw_path = run_raw_dir / f"{case_id.replace(':','_')}.json"
         try:
             observed = runners[case_id]()
             exit_code = 0 if observed.get("ok") else 1
@@ -132,6 +134,8 @@ def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_d
     """Consumer-side independent re-adjudication of a receipt (no self-report trust)."""
     receipt = read_json(Path(receipt_path))
     problems = []
+    if not expected_exact:
+        problems.append("EXPECTED_EXACT_EMPTY")
     if receipt.get("kind") != "PAASES_ASSURANCE_RECORD":
         problems.append("FOREIGN_RECEIPT")
     if sorted(receipt.get("exact_set") or []) != sorted(expected_exact):

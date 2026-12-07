@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "kind": "CANDIDATE_COVERAGE_CALIBRATION",
+  "generated_at": "2026-12-07T22:30:25+08:00",
+  "status": "LOCAL_CALIBRATED_PENDING_TRUST_ROOT",
+  "trust_root_current": {
+    "commit": "e15c28432887607878e10ef1fea9e37f8f758422",
+    "exact_set": 86,
+    "formal_run": 47834842228,
+    "formal_verdict": "PASS"
+  },
+  "candidate_trust_root": {
+    "branch": "tr-product-subject-b5",
+    "commit": "67a5b516c35ed0ab6a70d8c8d9ca1d1ad31384fa",
+    "exact_set": 150,
+    "parent": "e15c28432887607878e10ef1fea9e37f8f758422"
+  },
+  "candidate_product": {
+    "branch": "session-2026-12-07-flat-v10",
+    "commit": "c2e8d41ea8bc0b9cafe4f4979cc1209e98a9e6b9"
+  },
+  "sha256_lf": {
+    "qualification/product/harness.py": "e34a0117962a2204b93b11e5195098d65decce7a2324ddddbc7a36024e833ee8",
+    "qualification/product/oracle.json": "b4560d6622a1a9cbfe74a54e7749b4e2d845b977402a0b439eda44caa17967aa",
+    "qualification/product/observed.json": "e1733aeb98b50445ab339b25a1e9c7a180010eea120176df51584f81c11a05f3",
+    "b2/runner/protected_qualify.py": "0623194d964fc2174c486ef5c53c9fc3e9701cb0674b203933b2b43e3121d2cb"
+  },
+  "harness": {
+    "cases": 150,
+    "local_full_runs": 4,
+    "verdicts": [
+      "PASS 150/150",
+      "PASS 150/150",
+      "PASS 150/150",
+      "PASS 150/150"
+    ],
+    "observed_reproducibility": "0 differences across independent full runs"
+  },
+  "flat_candidate_simulation": {
+    "note": "pre-flight executed on the materialised candidate tree (git clone of the flat branch, LF checkout)",
+    "harness_runs": 2,
+    "harness_verdicts": [
+      "PASS 150/150",
+      "PASS 150/150"
+    ],
+    "observed_reproducibility": "0 differences between the two runs",
+    "protected": "PASS",
+    "required_checks": {
+      "candidate_map": true,
+      "metamorphic": true,
+      "structural": true,
+      "behaviour": true,
+      "extended_calibration": true,
+      "product_subject": true
+    },
+    "target": "c2e8d41ea8bc0b9cafe4f4979cc1209e98a9e6b9 (session-2026-12-07-flat-v10)"
+  },
+  "product_fixes": [
+    "assure.consume rejects an empty expected exact set (EXPECTED_EXACT_EMPTY) instead of accepting an empty receipt",
+    "assure.run_exact_set writes raw evidence under raw/<run_id>/ so a later run cannot overwrite an earlier (possibly failed) raw record"
+  ],
+  "product_tests": "pytest: 59 passed, 2 skipped",
+  "coverage": {
+    "executed": 150,
+    "denominator": 291,
+    "remaining": 141
+  },
+  "promotion": {
+    "performed": false,
+    "reason": "no genuinely isolated administrative surface is available to this unattended session; the standing pre-authorisation forbids self-promoting trust-root without one",
+    "required_action": "ACTION-REQUIRED-trust-root-b6.md"
+  },
+  "limits": [
+    "141 cases remain unexecuted (gates, live/paper, vendor parity); they are not claimed PASS",
+    "the candidate trust-root commit is not effective until a controlled fast-forward"
+  ]
+}
