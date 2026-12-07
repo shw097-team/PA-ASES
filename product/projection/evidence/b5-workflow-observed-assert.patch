@@ -1,0 +1,12 @@
+diff --git a/.github/workflows/qualification.yml b/.github/workflows/qualification.yml
+index d6175b3..a95ec8e 100644
+--- a/.github/workflows/qualification.yml
++++ b/.github/workflows/qualification.yml
+@@ -44,6 +44,7 @@ jobs:
+           set -eu
+           test -f trusted/qualification/product/harness.py
+           test -f trusted/qualification/product/oracle.json
++          test -f trusted/qualification/product/observed.json
+       - name: Fetch candidate objects
+         run: |
+           set -eu

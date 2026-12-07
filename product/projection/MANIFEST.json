@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-07T21:14:20+0800",
+  "created_at": "2026-12-07T21:44:10+08:00",
   "files": [
     {
       "path": "evidence/ac08-chain/assurance/index.jsonl",
@@ -22577,6 +22577,21 @@
       "path": "session/write-b5-v2.ps1",
       "sha256": "9dd39d9dbc6e46cffaf684d3ddc654f42665a90ec0a4a66c6a3484580a0de868",
       "bytes": 1739
+    },
+    {
+      "path": "evidence/VERIFIER-B5-HARDENING.json",
+      "sha256": "bbd10aba1190a81fb761d5d271e17d878eabe60eef7fe6d8b3afd78c6380941c",
+      "bytes": 4752
+    },
+    {
+      "path": "evidence/CR-TRUST-ROOT-B5.md",
+      "sha256": "a6e33cab34db7dd1a81440a638b003cdfd4419199b913f910a283cdd3c29665e",
+      "bytes": 3691
+    },
+    {
+      "path": "evidence/b5-workflow-observed-assert.patch",
+      "sha256": "fb97683796916fead2dde7bfd153862c6c8c9e131c5b847998631d979a2c1e48",
+      "bytes": 502
     }
   ]
 }
