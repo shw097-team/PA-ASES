@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "QUALIFICATION_PRODUCT_SUBJECT_FORMAL",
+  "generated_at": "2026-12-08T00:19:37+08:00",
+  "verdict": "PASS",
+  "scope": "product-thin",
+  "candidate_sha": "e53b355ee6a93b3d350df9b0e2d9982d2829bb45",
+  "run": {
+    "id": "47864606101",
+    "url": "https://github.com/shw097-team/PA-ASES/actions/runs/47864606101"
+  },
+  "trust_root": {
+    "commit": "4acf97adcd1056fb459d531ba570be14e0bbc031",
+    "exact_set": 203
+  },
+  "product_subject": {
+    "ok": true,
+    "checks": 205,
+    "all_true": true
+  },
+  "required_checks": {
+    "candidate_map": true,
+    "metamorphic": true,
+    "structural": true,
+    "behaviour": true,
+    "extended_calibration": true,
+    "product_subject": true
+  },
+  "manifest_sha256": "cbc44c3b52c05d4ff6bf07aeb3fda2e50ca7d69c6ccaf173e8804330bcd37ee5",
+  "promotion": {
+    "old": "b1146f6f35c19b4c35d1e12d95f127022fe85f16",
+    "new": "4acf97adcd1056fb459d531ba570be14e0bbc031",
+    "receipt": "evidence/PROMOTION-RECEIPT-203.json",
+    "note": "first attempt at b1146f6 failed the verifier because PRODUCT_THIN still listed 200 ids; it was fail-closed and immediately corrected by 4acf97ad."
+  }
+}

@@ -202,4 +202,6 @@
   ,"SRC06:T-REVIEW": "舊未閉合 finding＋新空 receipt／錯 scope／無權 supersession 不放行"
   ,"SRC06:T-ASSET": "變更影響資產（deps/config/skill/schema/oracle/runner）invalidate 相應資格"
   ,"SRC06:T-TRACE": "多輪矛盾、否決與例外完整追溯；每項適用原意有需求/驗收"
+  ,"CTRL01:PB-N07": "拒絕正式 PASS"
+  ,"CTRL01:PB-N08": "阻斷、保留原分母/歷史，須合法獨立 CR"
 }

@@ -89,7 +89,8 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC05:G5", "SRC05:G6", "SRC05:G7",
         "SRC05:AC-Q02", "SRC05:AC-Q09", "SRC04:Q02",
         "SRC04:T19", "SRC05:T12", "CTRL01:PB-N03", "CTRL01:PB-N06",
-        "SRC06:T-ROUTE", "SRC06:T-REVIEW", "SRC06:T-ASSET", "SRC06:T-TRACE"]
+        "SRC06:T-ROUTE", "SRC06:T-REVIEW", "SRC06:T-ASSET", "SRC06:T-TRACE",
+        "CTRL01:PB-N07", "CTRL01:PB-N08"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -3617,6 +3618,80 @@ class Harness:
                     {"conflicts": len(conflicts10), "roles": [i.get("role") for i in items10],
                      "rejected": len(disc10.get("rejected") or [])})
 
+    def case_batch11(self):
+        """Forged PASS and denominator shrink are refused."""
+        base_fx = self.work / "ac012-good"
+        subj_fx = self.work / "ac012-subject"
+        oracle_fx = self.work / "ac012-oracle.json"
+
+        def consume11(path, exact):
+            return self.cli("assure-consume", "--receipt", str(path), "--exact", exact,
+                            "--subject", str(subj_fx), "--oracle", str(oracle_fx))
+
+        # ---------- CTRL01:PB-N07 forged PASS with a failing raw record
+        d7 = self.work / "b11-forged"
+        if d7.exists():
+            shutil.rmtree(d7)
+        shutil.copytree(base_fx, d7)
+        r7 = json.loads((d7 / "receipt.json").read_text(encoding="utf-8"))
+        c7 = r7["cases"][1]
+        c7["exit"] = 3
+        raw7 = json.loads((d7 / c7["raw_ref"]).read_text(encoding="utf-8"))
+        raw7["exit"] = 3
+        (d7 / c7["raw_ref"]).write_text(
+            json.dumps(raw7, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        c7["raw_sha256"] = sha(d7 / c7["raw_ref"])
+        body7 = {k: v for k, v in r7.items() if k != "receipt_digest"}
+        r7["receipt_digest"] = hashlib.sha256(canonical_json(body7).encode()).hexdigest()
+        (d7 / "receipt.json").write_text(
+            json.dumps(r7, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        rc_n7, r_n7, _ = consume11(d7 / "receipt.json", "X:1,X:2")
+        self.record("CTRL01:PB-N07",
+                    rc_n7 != 0 and "RAW_FAIL:X:2" in ((r_n7 or {}).get("problems") or []),
+                    {"exit": rc_n7, "problems": (r_n7 or {}).get("problems")})
+
+        # ---------- CTRL01:PB-N08 denominator cannot shrink (291 vs 290)
+        d8 = self.work / "b11-shrink"
+        if d8.exists():
+            shutil.rmtree(d8, ignore_errors=True)
+        raw_dir8 = d8 / "raw"
+        raw_dir8.mkdir(parents=True, exist_ok=True)
+        oracle8 = {f"X:{i}": "ok" for i in range(291)}
+        oracle8_path = self.work / "b11-oracle291.json"
+        oracle8_path.write_text(json.dumps(oracle8, ensure_ascii=False), encoding="utf-8")
+        sdig8 = tree_digest(subj_fx)
+        cases8 = []
+        for i in range(290):
+            cid8 = f"X:{i}"
+            obs8 = {"ok": True, "n": i}
+            rel8 = f"raw/X_{i}.json"
+            raw8 = {"case_id": cid8, "exit": 0, "expected": "ok", "observed": obs8,
+                    "subject_digest": sdig8, "scope": "SHRINK"}
+            (d8 / rel8).write_text(json.dumps(raw8, ensure_ascii=False, indent=2) + "\n",
+                                   encoding="utf-8")
+            cases8.append({"case_id": cid8, "exit": 0, "expected": "ok", "observed": obs8,
+                           "subject_digest": sdig8, "scope": "SHRINK", "raw_ref": rel8,
+                           "raw_sha256": sha(d8 / rel8)})
+        r8 = {"schema_version": 1, "kind": "PAASES_ASSURANCE_RECORD", "run_id": "shrink",
+              "run_attempt": 1, "scope": "SHRINK", "subject": "poc0",
+              "subject_tree_digest": sdig8,
+              "exact_set": [f"X:{i}" for i in range(290)], "cases": cases8, "failures": [],
+              "verdict": "PASS", "created_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+              "product_claim": None}
+        body8 = {k: v for k, v in r8.items() if k != "receipt_digest"}
+        r8["receipt_digest"] = hashlib.sha256(canonical_json(body8).encode()).hexdigest()
+        (d8 / "receipt.json").write_text(
+            json.dumps(r8, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        exact8 = ",".join(f"X:{i}" for i in range(291))
+        rc_n8, r_n8, _ = self.cli("assure-consume", "--receipt", str(d8 / "receipt.json"),
+                                  "--exact", exact8, "--subject", str(subj_fx),
+                                  "--oracle", str(oracle8_path))
+        probs8 = (r_n8 or {}).get("problems") or []
+        self.record("CTRL01:PB-N08",
+                    rc_n8 != 0 and "EXACT_SET_MISMATCH" in probs8
+                    and "MISSING_OR_EXTRA_CASE" in probs8 and (r_n8 or {}).get("verdict") == "REJECTED",
+                    {"exit": rc_n8, "problems": probs8[:4], "verdict": (r_n8 or {}).get("verdict")})
+
     def case_aggregates(self):
         """Gate roll-ups recorded after every domain case has executed."""
         q_ids = ["SRC05:AC-Q01", "SRC05:AC-Q02", "SRC05:AC-Q03", "SRC05:AC-Q04",
@@ -3834,6 +3909,7 @@ class Harness:
         self.case_batch8()
         self.case_batch9()
         self.case_batch10()
+        self.case_batch11()
         self.case_aggregates()
         self.case_p0_31_32()
         self.case_p0_48()

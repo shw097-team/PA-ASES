@@ -1440,6 +1440,20 @@
         "inferred"
       ],
       "rejected": 1
+    },
+    "CTRL01:PB-N07": {
+      "exit": 1,
+      "problems": [
+        "RAW_FAIL:X:2"
+      ]
+    },
+    "CTRL01:PB-N08": {
+      "exit": 1,
+      "problems": [
+        "EXACT_SET_MISMATCH",
+        "MISSING_OR_EXTRA_CASE"
+      ],
+      "verdict": "REJECTED"
     }
   }
 }

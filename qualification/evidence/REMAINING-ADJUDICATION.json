@@ -2,12 +2,12 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 200,
-  "remaining": 91,
+  "executed": 205,
+  "remaining": 86,
   "counts": {
     "HUMAN_REQUIRED": 18,
-    "PARTIAL_EVIDENCE": 27,
-    "EVIDENCE_AVAILABLE": 28,
+    "PARTIAL_EVIDENCE": 26,
+    "EVIDENCE_AVAILABLE": 24,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
     "UNRESOLVED": 3,
@@ -344,14 +344,6 @@
       "blocker": "JQ five-dimension conjunction requires closed review"
     },
     {
-      "case_id": "SRC06:T-TRACE",
-      "expected": "多輪矛盾、否決與例外完整追溯；每項適用原意有需求/驗收",
-      "class": "EVIDENCE",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "AC01/T01",
-      "blocker": "multi-round exception trace partially covered"
-    },
-    {
       "case_id": "SRC06:T-SOURCE",
       "expected": "無來源主張保持 UNVERIFIED/CR，不進 normative",
       "class": "EVIDENCE",
@@ -366,14 +358,6 @@
       "status": "EVIDENCE_AVAILABLE",
       "evidence": "PathGuard/digest rejection",
       "blocker": "co-change negative pending"
-    },
-    {
-      "case_id": "SRC06:T-REVIEW",
-      "expected": "舊未閉合 finding＋新空 receipt／錯 scope／無權 supersession 不放行",
-      "class": "EVIDENCE",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "consume rejections (T15)",
-      "blocker": "supersession authority not modelled"
     },
     {
       "case_id": "SRC06:T-SURFACE",
@@ -398,14 +382,6 @@
       "status": "EVIDENCE_AVAILABLE",
       "evidence": "trust-root separation",
       "blocker": "independent principal evidence session-level"
-    },
-    {
-      "case_id": "SRC06:T-ASSET",
-      "expected": "變更影響資產（deps/config/skill/schema/oracle/runner）invalidate 相應資格",
-      "class": "EVIDENCE",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "revise affected_cases (AC14)",
-      "blocker": "asset invalidation matrix not enumerated"
     },
     {
       "case_id": "SRC06:T-JQ",
@@ -726,22 +702,6 @@
       "status": "EVIDENCE_AVAILABLE",
       "evidence": "SRC06:T-NEG",
       "blocker": "RCA narrative pending"
-    },
-    {
-      "case_id": "CTRL01:PB-N07",
-      "expected": "拒絕正式 PASS",
-      "class": "NEGATIVE",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "forged PASS rejected (T-RAW)",
-      "blocker": "formal adjudication pending"
-    },
-    {
-      "case_id": "CTRL01:PB-N08",
-      "expected": "阻斷、保留原分母/歷史，須合法獨立 CR",
-      "class": "NEGATIVE",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "T-RERUN/T23",
-      "blocker": "formal adjudication pending"
     }
   ],
   "note": "Status is an adjudication of the remaining responsibility, not a PASS."
