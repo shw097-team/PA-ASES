@@ -84,7 +84,9 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC06:T-S-FACT", "SRC06:T-S-TIME", "SRC06:T-S-INJECT",
         "SRC06:T-S-POLICY", "SRC06:T-S-RECEIPT", "SRC06:T-CROSS", "SRC06:T-OPS",
         "SRC04:T08", "SRC04:T10", "SRC04:T25",
-        "SRC04:semantic:S07", "SRC04:semantic:S08", "SRC04:Q06"]
+        "SRC04:semantic:S07", "SRC04:semantic:S08", "SRC04:Q06",
+        "SRC06:T-RERUN", "CTRL01:AC08", "CTRL01:PB-N02", "CTRL01:PB-N04",
+        "SRC05:G5", "SRC05:G6", "SRC05:G7"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -3275,6 +3277,130 @@ class Harness:
                     rc == 0 and rc2 == 0 and d.get("early") == ["d1"]
                     and d2.get("codes", [None])[-1] == "INVALID_QTY", {"early": d.get("early")})
 
+    def case_batch7(self):
+        """Remaining executable behaviours: rerun history, concurrency, mismatch, no overclaim."""
+        # ---------- SRC06:T-RERUN failed history survives a later passing run
+        subj7 = self.work / "b7-subject"
+        subj7.mkdir(parents=True, exist_ok=True)
+        (subj7 / "f.txt").write_text("x", encoding="utf-8")
+        out7 = self.work / "b7-rerun"
+        script7 = self.work / "b7_rerun.py"
+        script7.write_text(
+            "import json, sys\n"
+            "from pathlib import Path\n"
+            "from pa_ases.assure import run_exact_set\n"
+            "out, subj = Path(sys.argv[1]), Path(sys.argv[2])\n"
+            "def bad(): raise RuntimeError('seeded defect')\n"
+            "def good(): return {'ok': True}\n"
+            "a = run_exact_set(exact_ids=['X:1'], runners={'X:1': bad}, oracle={'X:1': 'ok'},\n"
+            "                  subject_dir=subj, out_dir=out, raw_dir=out/'raw', scope='T-RERUN')\n"
+            "b = run_exact_set(exact_ids=['X:1'], runners={'X:1': good}, oracle={'X:1': 'ok'},\n"
+            "                  subject_dir=subj, out_dir=out, raw_dir=out/'raw', scope='T-RERUN')\n"
+            "print(json.dumps({'first': a['verdict'], 'second': b['verdict'],\n"
+            "                  'run1': a['run_id'], 'run2': b['run_id']}))\n",
+            encoding="utf-8")
+        rc7, out7s, err7 = self.py(str(script7), str(out7), str(subj7))
+        data7 = {}
+        if out7s.strip():
+            try:
+                data7 = json.loads(out7s.strip().splitlines()[-1])
+            except Exception:
+                data7 = {}
+        index7 = [json.loads(x) for x in (out7 / "index.jsonl").read_text(encoding="utf-8").splitlines()
+                  if x.strip()] if (out7 / "index.jsonl").is_file() else []
+        run1, run2 = data7.get("run1"), data7.get("run2")
+        r1_path = out7 / f"receipt-{run1}.json" if run1 else None
+        r1 = json.loads(r1_path.read_text(encoding="utf-8")) if r1_path and r1_path.is_file() else {}
+        raw1 = out7 / "raw" / str(run1) / "X_1.json" if run1 else None
+        raw1d = json.loads(raw1.read_text(encoding="utf-8")) if raw1 and raw1.is_file() else {}
+        self.record("SRC06:T-RERUN",
+                    rc7 == 0 and data7.get("first") == "FAIL" and data7.get("second") == "PASS"
+                    and run1 and run2 and run1 != run2 and len(index7) == 2
+                    and (r1.get("failures") or []) == ["X:1"]
+                    and raw1d.get("exit") == 2 and raw1d.get("case_id") == "X:1",
+                    {"first": data7.get("first"), "second": data7.get("second"),
+                     "index": len(index7), "raw1_exit": raw1d.get("exit")})
+
+        # ---------- CTRL01:AC08 two disjoint workspaces run the chain concurrently
+        src7 = self.work / "b7-sources.json"
+        src7.write_text(json.dumps(SOURCES, ensure_ascii=False), encoding="utf-8")
+        rootA7 = self.work / "b7-concurrent-a"
+        rootB7 = self.work / "b7-concurrent-b"
+        for root in (rootA7, rootB7):
+            if root.exists():
+                shutil.rmtree(root)
+        cmd7 = [sys.executable, "-m", "pa_ases", "chain"]
+        p1 = subprocess.Popen(cmd7 + ["--root", str(rootA7), "--sources", str(src7)],
+                              env={**os.environ, **self.env}, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, text=True)
+        p2 = subprocess.Popen(cmd7 + ["--root", str(rootB7), "--sources", str(src7)],
+                              env={**os.environ, **self.env}, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, text=True)
+        o1, e1 = p1.communicate(timeout=900)
+        o2, e2 = p2.communicate(timeout=900)
+        c1 = json.loads((rootA7 / "chain.json").read_text(encoding="utf-8")) \
+            if (rootA7 / "chain.json").is_file() else {}
+        c2 = json.loads((rootB7 / "chain.json").read_text(encoding="utf-8")) \
+            if (rootB7 / "chain.json").is_file() else {}
+        a_files = {p.relative_to(rootA7).as_posix() for p in rootA7.rglob("*") if p.is_file()}
+        b_files = {p.relative_to(rootB7).as_posix() for p in rootB7.rglob("*") if p.is_file()}
+        self.record("CTRL01:AC08",
+                    p1.returncode == p2.returncode == 0
+                    and c1.get("status") == "COMPLETE" and c2.get("status") == "COMPLETE"
+                    and (rootA7 / "bundle" / "bundle.json").is_file()
+                    and (rootB7 / "bundle" / "bundle.json").is_file()
+                    and a_files and b_files,
+                    {"exit": [p1.returncode, p2.returncode],
+                     "status": [c1.get("status"), c2.get("status")],
+                     "files": [len(a_files), len(b_files)]})
+
+        # ---------- CTRL01:PB-N02 independent comparison detects a modified pack
+        b7a = self.work / "ac01-bundle"
+        b7b = self.work / "b7-tampered"
+        if b7b.exists():
+            shutil.rmtree(b7b)
+        shutil.copytree(b7a, b7b)
+        pack7 = b7b / "packs" / "01-intent-outcomes.md"
+        pack7.write_text(pack7.read_text(encoding="utf-8") + "\nEXTRA\n", encoding="utf-8")
+        meta7 = json.loads((b7a / "bundle.json").read_text(encoding="utf-8"))
+        rc7v, _, _ = self.cli("import", "--bundle", str(b7b), "--root", str(self.work / "b7-tampered-root"))
+        self.record("CTRL01:PB-N02",
+                    rc7v != 0 and not (self.work / "b7-tampered-root" / "current.json").exists()
+                    and meta7.get("bundle_digest"),
+                    {"tampered_import": rc7v,
+                     "root_untouched": not (self.work / "b7-tampered-root" / "current.json").exists()})
+
+        # ---------- CTRL01:PB-N04 no FUNCTIONALLY_VERIFIED overclaim
+        p4 = self.work / "b7-probe.json"
+        rc4, _, _ = self.cli("adapter", "probe", "--product", str(self.subject), "--out", str(p4))
+        probe4 = json.loads(p4.read_text(encoding="utf-8")) if p4.is_file() else {}
+        receipt4 = json.loads((self.work / "t23" / "assurance" / "latest.json").read_text(encoding="utf-8")) \
+            if (self.work / "t23" / "assurance" / "latest.json").is_file() else {}
+        self.record("CTRL01:PB-N04",
+                    rc4 == 0 and probe4.get("status") == "VERIFIED_LOCAL"
+                    and probe4.get("qualification") == "TEST_ENV_ONLY"
+                    and "FUNCTIONALLY_VERIFIED" not in json.dumps(probe4, ensure_ascii=False)
+                    and receipt4.get("product_claim") is None,
+                    {"status": probe4.get("status"),
+                     "qualification": probe4.get("qualification"),
+                     "claim": receipt4.get("product_claim")})
+
+        # ---------- SRC05:G5 security-critical cases all pass
+        g5 = ["SRC05:AC-005", "SRC05:AC-007", "SRC05:AC-011", "SRC05:AC-012",
+              "SRC05:AC-014", "SRC04:T05", "SRC04:T12", "SRC05:T15"]
+        g5_bad = [c for c in g5 if self.results.get(c, {}).get("exit") != 0]
+        self.record("SRC05:G5", not g5_bad, {"executed": len(g5), "failed": g5_bad})
+
+        # ---------- SRC05:G6 no secrets, exposure or privilege escalation
+        g6 = ["SRC05:AC-005", "SRC05:AC-014", "SRC04:T05", "SRC04:T12", "SRC05:T05"]
+        g6_bad = [c for c in g6 if self.results.get(c, {}).get("exit") != 0]
+        self.record("SRC05:G6", not g6_bad, {"executed": len(g6), "failed": g6_bad})
+
+        # ---------- SRC05:G7 reliable stop, evidence preservation and recovery
+        g7 = ["SRC05:AC-007", "CTRL01:AC12", "SRC05:T09", "SRC04:T15"]
+        g7_bad = [c for c in g7 if self.results.get(c, {}).get("exit") != 0]
+        self.record("SRC05:G7", not g7_bad, {"executed": len(g7), "failed": g7_bad})
+
     def tneg_driver(self):
         script = self.work / "tnegrun.py"
         if not script.exists():
@@ -3482,6 +3608,7 @@ class Harness:
         self.case_batch4()
         self.case_batch5()
         self.case_batch6()
+        self.case_batch7()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()

@@ -1264,6 +1264,47 @@
       "early": [
         "d1"
       ]
+    },
+    "SRC06:T-RERUN": {
+      "first": "FAIL",
+      "second": "PASS",
+      "index": 2,
+      "raw1_exit": 2
+    },
+    "CTRL01:AC08": {
+      "exit": [
+        0,
+        0
+      ],
+      "status": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "files": [
+        214,
+        214
+      ]
+    },
+    "CTRL01:PB-N02": {
+      "tampered_import": 2,
+      "root_untouched": true
+    },
+    "CTRL01:PB-N04": {
+      "status": "VERIFIED_LOCAL",
+      "qualification": "TEST_ENV_ONLY",
+      "claim": null
+    },
+    "SRC05:G5": {
+      "executed": 8,
+      "failed": []
+    },
+    "SRC05:G6": {
+      "executed": 5,
+      "failed": []
+    },
+    "SRC05:G7": {
+      "executed": 4,
+      "failed": []
     }
   }
 }

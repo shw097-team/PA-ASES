@@ -184,4 +184,11 @@
   ,"SRC04:semantic:S07": "非法 policy/tool 權限被真實 enforcement 拒絕"
   ,"SRC04:semantic:S08": "重送 idempotency key 不重複效果"
   ,"SRC04:Q06": "缺資料/stale/非法信號拒絕操作"
+  ,"SRC06:T-RERUN": "rerun 新 attempt 保留舊失敗；history 不覆寫"
+  ,"CTRL01:AC08": "適用子代理併行、實際隔離工作區、整合/回歸"
+  ,"CTRL01:PB-N02": "獨立對照發現錯配、FAIL"
+  ,"CTRL01:PB-N04": "不得 FUNCTIONALLY_VERIFIED"
+  ,"SRC05:G5": "安全關鍵案例 100% 通過，其他品質/成本閾值由批准契約給定；禁止以 mock 替代真實 AI 品質；未給閾值 MISSING"
+  ,"SRC05:G6": "無已知未處理 critical/high（風險接受須 Owner 明確、不能接受缺失）、無 secrets/exposure/越權；真實限制生效；未知即 MISSING"
+  ,"SRC05:G7": "可靠停止、證據保全、恢復與回滾成功；無重複 side effect；計量不可驗證則 blocked"
 }
