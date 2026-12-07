@@ -1,33 +1,45 @@
-# CR · Trust-root promotion (expected old c44da8395d055b1d5aa92746b08c91c1600512b8)
+# CR · Trust-root promotion (expected old 564762952bb6c2ff047d714eec3ac83450e87acf)
 
 This change request is a fast-forward of the protected 	rust-root branch.
 
-## Batch (214-R4)
+## Finding
 
-1. Remove the redundant push: branches: [trust-root] trigger from
-   protected-qualification. Every trust-root push produced a duplicate run that
-   resolved the candidate to main HEAD and failed closed (18 consecutive failing
-   push runs); the authoritative run is the dispatched mbp-qualify run carrying
-   candidate_sha, and it is unchanged.
-2. Bind the final evidence of the 214-case verdict into the protected tree:
-   QUALIFICATION-B7-FORMAL-214-R3.json, PROMOTION-RECEIPT-214-R3.json,
-   promotion-214-r3/{RESULT-MANIFEST,protected-receipt,CALIBRATION-EXTENDED}.json,
-   ADMIN-BYPASS-PROBE.json, REMAINING-ADJUDICATION.json, CLOSED-CHECKLIST.md,
-   JQ-J5-PACKET.md.
-3. No change to qualification/product/{harness.py,oracle.json,observed.json}:
-   the exact set stays 214, the oracle and expected text stay frozen, and the
-   qualified candidate stays 8aedcdd6cb448d77f48daf88a4ca855aaaed2819.
+The trusted oracle text had drifted from the frozen acceptance table for six cases
+(SRC06:T-E2E, SRC04:P0-50, SRC05:T01, SRC05:AC-019, SRC05:AC-020,
+SRC05:AC-022). SRC04:P0-50 was materially weakened
+(實體 artifact、guide、version、備份還原證據 -> 同版交付可復原). Nothing in the
+pipeline compared the trusted oracle with the frozen table, so a relaxed expectation
+could have been adjudicated silently.
+
+## Batch (214-R5)
+
+1. Restore all six entries of qualification/product/oracle.json to the exact text of
+   the frozen cceptance/cases.tsv (the candidate's 2/oracle/expected.json already
+   matched; only the trusted copy had drifted).
+2. Add xpected_matches_frozen to 	race_integrity: every product-thin case must have
+   identical expected text in (a) the trusted oracle, (b) the baseline-pinned
+   cceptance/cases.tsv, and (c) the baseline-pinned 2/oracle/expected.json.
+   Any drift fails the run (fail-closed).
+3. Bind the 214-R4 evidence (QUALIFICATION-B7-FORMAL-214-R4.json,
+   PROMOTION-RECEIPT-214-R4.json, promotion-214-r4/*) into the protected tree.
+4. No change to the harness, the observed data, the exact set (214) or the candidate
+   8aedcdd6cb448d77f48daf88a4ca855aaaed2819.
 
 ## Mechanism
 
-verify manifest + evidence files + CR digest -> legal fast-forward (c44da83 is an
+verify manifest + evidence files + CR digest -> legal fast-forward (5647629 is an
 ancestor of the target) -> disable ruleset 28907936 -> push -> restore the ruleset in
 inally -> authoritative readback -> dispatch mbp-qualify -> every job must be
 success -> verify RESULT-MANIFEST (verdict, candidate, 216 checks, 7 required checks,
-8 metamorphic negatives) -> receipt.
+trace integrity incl. expected_matches_frozen, 8 metamorphic negatives) -> receipt.
 
 ## Rollback
 
-Restore 	rust-root to c44da8395d055b1d5aa92746b08c91c1600512b8 and re-run the
-dispatched qualification for the same candidate; the ruleset is restored in every
-path by promote.py.
+Restore 	rust-root to 564762952bb6c2ff047d714eec3ac83450e87acf and re-dispatch the
+qualification for the same candidate.
+
+## Note
+
+The negative case for this check is covered by the existing metamorphic set plus the
+local drill: mutating 2/oracle/expected.json in a candidate copy flips
+xpected_matches_frozen to false (recorded in delivery/probes/).

@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
   "kind": "PROMOTION_MANIFEST",
-  "expected_old": "c44da8395d055b1d5aa92746b08c91c1600512b8",
+  "expected_old": "564762952bb6c2ff047d714eec3ac83450e87acf",
   "candidate_sha": "8aedcdd6cb448d77f48daf88a4ca855aaaed2819",
   "harness_cases": 214,
   "observed_sha256": "6f4ce4c36840be3915e6684bb8c33b59130f72c9b96477d6dd71e5d52aca1693",
-  "oracle_sha256": "890c6ee1cb88b0206efffbe6d8a931e0f411acbcbfcc66f71bb812dce1e39888",
+  "oracle_sha256": "2faaf401a4b37ced9c54b277ab94ca5ea1fb6db579d6a88d22eea2e2c3efb83a",
   "harness_sha256": "58ee7594ca8b858eb2a7dd7899dea77e7d7d525ccb006fe6c2f59e44f7aeca46",
-  "cr_sha256": "f59bb1bc7b973e02b788050340ef50a99f1ccf45f284d5175fef1706adcb3b55",
+  "cr_sha256": "27ad9634bee8898d3c6966fef6deabd284eaf0b173ca34ed5901018e82d45bb6",
   "calibration": "PASS_LOCAL",
-  "evidence": "qualification/evidence/QUALIFICATION-B7-FORMAL-214-R3.json",
+  "evidence": "qualification/evidence/QUALIFICATION-B7-FORMAL-214-R4.json",
   "evidence_files": {
     "qualification/evidence/ADMIN-BYPASS-PROBE.json": "73a1615f1b38733b3c350e588b17ba2e108c94d96a836260120631a2c0f74f47",
     "qualification/evidence/B7-CLOSING-PACKAGE.json": "f1c8e61cc007ca19985e6e158bfb43e96d7380dec3b957444fa2bf93f1370a98",
-    "qualification/evidence/CLOSED-CHECKLIST.md": "191f475a385bd82e71f55044311069d9ae0811864cc6e228a3a5601e2da46a9c",
-    "qualification/evidence/JQ-J5-PACKET.md": "7cc23d4439112c388cc48c0fe5a39f3e38cc342413f0bd7b114810cd5dde5b86",
+    "qualification/evidence/CLOSED-CHECKLIST.md": "f375992952be16f63df4d628ef0c95f40301d79d965713dde1cfc58b8113d93a",
+    "qualification/evidence/JQ-J5-PACKET.md": "03cfbb705df5dde26a4a40273d16ad0554d21bd9e72b7840a2c97f19a1ad488d",
     "qualification/evidence/PROMOTION-RECEIPT-200.json": "d071a824d9c4893dc3005e08debf1bd05bbcbbeadda8688c54bbced51fc49c39",
     "qualification/evidence/PROMOTION-RECEIPT-203.json": "41e00faede699aa4a63c26d52059108c9209033eb4aad9793315158d6d03a4a8",
     "qualification/evidence/PROMOTION-RECEIPT-205.json": "e0d6ef8b78c24992c4b29bdfdfd40cfa248faed30edb23b2df3cb9b496d33660",
@@ -24,6 +24,7 @@
     "qualification/evidence/PROMOTION-RECEIPT-211.json": "c848b6ceef7a0f769a8c1b1deef8a15eabf96eb114a1916b334600896eab3d23",
     "qualification/evidence/PROMOTION-RECEIPT-212-R2.json": "c375446bf53cc03fcb4eace69c965fdef06bf44a7be03e24edf1c05b8e677421",
     "qualification/evidence/PROMOTION-RECEIPT-214-R3.json": "dd7a2e63fb8008afba4be951364de1b74d2aed0ea7ce488001344eac391bd5c4",
+    "qualification/evidence/PROMOTION-RECEIPT-214-R4.json": "9051327b1693ad9759dadf1a87359bbec953c58d90150e3dc955653a59ee6541",
     "qualification/evidence/QUALIFICATION-B7-FORMAL-200.json": "00462e6670d2512e4e4fb029f75dc24e1ad19feed3905d9ac103910a84b98195",
     "qualification/evidence/QUALIFICATION-B7-FORMAL-203.json": "ec56b9ae539c76883c459eb03f54cb1197a8f312569a4a682923fd967793d09f",
     "qualification/evidence/QUALIFICATION-B7-FORMAL-205.json": "945e45696dd2471a01274f236aad6c056c59c59a60be6622807529783c6db3fe",
@@ -32,8 +33,11 @@
     "qualification/evidence/QUALIFICATION-B7-FORMAL-211.json": "8628982e67d86f25e7503c716f148296232574203d94f87f7792471a4880ac6d",
     "qualification/evidence/QUALIFICATION-B7-FORMAL-212-R2.json": "f7426cd1c6b335d39506cde15e45c720d048a1d81c6d03f61f194c43c378605c",
     "qualification/evidence/QUALIFICATION-B7-FORMAL-214-R3.json": "aeb65da1df21444c5e42e9b5cea65f1789ff92f6b8f3b155386b0d98f0e2b43f",
+    "qualification/evidence/QUALIFICATION-B7-FORMAL-214-R4.json": "4235658f9d42c6b4be697a42dea5919f8ca41c45c81d4bdc253d4646750b2987",
     "qualification/evidence/REMAINING-ADJUDICATION.json": "d5d5332036a55715b6421c2686d3a349beef58d5f85dd4ed034d7fdcface8636",
     "qualification/evidence/promotion-214-r3/CALIBRATION-EXTENDED.json": "64e87b6ae27a75e69de2006044613cbe4883d456ac284b3d00146bb98064768c",
-    "qualification/evidence/promotion-214-r3/RESULT-MANIFEST.json": "976176d7271409fff218fbc81a232d4098c51efbf0c6a16c4ef8f0869ca21759"
+    "qualification/evidence/promotion-214-r3/RESULT-MANIFEST.json": "976176d7271409fff218fbc81a232d4098c51efbf0c6a16c4ef8f0869ca21759",
+    "qualification/evidence/promotion-214-r4/CALIBRATION-EXTENDED.json": "64e87b6ae27a75e69de2006044613cbe4883d456ac284b3d00146bb98064768c",
+    "qualification/evidence/promotion-214-r4/RESULT-MANIFEST.json": "e9c55046eb0592d5ffae5b4f5875a5139a56e75302d9da874b06cb62b694f00a"
   }
 }

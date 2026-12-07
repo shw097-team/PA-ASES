@@ -255,8 +255,25 @@ def verify_trace(c):
         "links_resolve": all((not r.get("case_id")) or r["case_id"] in idset for r in links),
         "phases_resolve": all((not r.get("case_id")) or r["case_id"] in idset for r in phases),
     }
+    # The trusted expected text must be byte-for-byte the frozen acceptance text.
+    # Both sources are baseline-pinned: acceptance/cases.tsv and b2/oracle/expected.json.
+    # A drift here would silently relax a qualified expectation.
+    drift = []
+    try:
+        trusted = json.loads((ROOT / "qualification/product/oracle.json").read_text(encoding="utf-8"))
+        cand_oracle = json.loads((Path(c) / "b2/oracle/expected.json").read_text(encoding="utf-8"))
+        by_id = {r.get("case_id"): r.get("expected") for r in cases}
+        for cid in PRODUCT_THIN:
+            want = (trusted.get(cid) or "").strip()
+            if not want or want != (by_id.get(cid) or "").strip() \
+                    or want != (cand_oracle.get(cid) or "").strip():
+                drift.append(cid)
+        checks["expected_matches_frozen"] = not drift
+    except Exception:
+        checks["expected_matches_frozen"] = False
+        drift = ["<unreadable>"]
     return {"ok": all(checks.values()), "checks": checks, "cases": len(cases),
-            "links": len(links), "phases": len(phases)}
+            "links": len(links), "phases": len(phases), "drift": drift[:10]}
 
 
 def metamorphic_negatives(cand_map):

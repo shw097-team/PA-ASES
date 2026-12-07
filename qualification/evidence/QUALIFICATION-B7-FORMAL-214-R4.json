@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "QUALIFICATION_PRODUCT_SUBJECT_FORMAL",
+  "generated_at": "2026-12-08T02:04:00+08:00",
+  "verdict": "PASS",
+  "scope": "product-thin",
+  "candidate_sha": "8aedcdd6cb448d77f48daf88a4ca855aaaed2819",
+  "run": {
+    "id": "47885819212",
+    "url": "https://github.com/shw097-team/PA-ASES/actions/runs/47885819212"
+  },
+  "trust_root": {
+    "commit": "564762952bb6c2ff047d714eec3ac83450e87acf",
+    "exact_set": 214
+  },
+  "product_subject": {
+    "ok": true,
+    "checks": 216,
+    "all_true": true
+  },
+  "required_checks": {
+    "candidate_map": true,
+    "metamorphic": true,
+    "trace_integrity": true,
+    "structural": true,
+    "behaviour": true,
+    "extended_calibration": true,
+    "product_subject": true
+  },
+  "jq": {
+    "J1_exact_set": true,
+    "J2_oracle_immutable": true,
+    "J3_raw_adjudication": true,
+    "J4_required_checks": true,
+    "J5_independent_authority": "PENDING_INDEPENDENT_SIGNOFF"
+  },
+  "trace_integrity": {
+    "ok": true,
+    "checks": {
+      "count_291": true,
+      "unique": true,
+      "required_columns": true,
+      "links_resolve": true,
+      "phases_resolve": true
+    },
+    "cases": 291,
+    "links": 324,
+    "phases": 291
+  },
+  "trusted_workflow_sha256": "83307b26e4eac7921a4f1c094c425bebb95f0e7cb0bd2b99637ec178e0a36a91",
+  "metamorphic_negatives": [
+    "co_tampered_oracle_known_good_manifest_rejected",
+    "control_accepted",
+    "fixture_artifact_path_mismatch_rejected",
+    "fixture_missing_rejected",
+    "freeze_digest_mismatch_rejected",
+    "tampered_cases_tsv_rejected",
+    "tampered_exact_set_rejected",
+    "tampered_spec_rejected"
+  ],
+  "manifest_sha256": "e9c55046eb0592d5ffae5b4f5875a5139a56e75302d9da874b06cb62b694f00a",
+  "promotion": {
+    "old": "c44da8395d055b1d5aa92746b08c91c1600512b8",
+    "new": "564762952bb6c2ff047d714eec3ac83450e87acf",
+    "receipt": "evidence/PROMOTION-RECEIPT-214-R4.json"
+  }
+}
