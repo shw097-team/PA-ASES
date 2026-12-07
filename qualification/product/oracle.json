@@ -211,4 +211,6 @@
   ,"SRC05:T21": "單一 MD 解析 fenced JSON/TSV/YAML/TOML、文件 manifest、變更/checkrun 一致"
   ,"SRC05:T18": "Evals deprecated/API unavailable、模型/閾值/fixture缺失→MISSING；不可 mock PASS"
   ,"SRC05:T14": "lock 缺 SHA、惡意 skill/script、prompt injection、未核准依賴→拒絕准入"
+  ,"SRC05:G2": "乾淨環境成功、全部 mandatory commands exit 0、實際運行，不僅產 code"
+  ,"CTRL01:BX06": "乾淨 workspace 真重建/功能實跑"
 }

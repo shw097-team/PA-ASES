@@ -92,7 +92,8 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC06:T-ROUTE", "SRC06:T-REVIEW", "SRC06:T-ASSET", "SRC06:T-TRACE",
         "CTRL01:PB-N07", "CTRL01:PB-N08",
         "CTRL01:BX04", "CTRL01:BX05", "CTRL01:BX10",
-        "SRC05:T11", "SRC05:T21", "SRC05:T18", "SRC05:T14"]
+        "SRC05:T11", "SRC05:T21", "SRC05:T18", "SRC05:T14",
+        "SRC05:G2", "CTRL01:BX06"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -3907,6 +3908,35 @@ class Harness:
                      "dep": dep.get("errors"), "inject": inj.get("errors"),
                      "script": scr.get("errors")})
 
+    def case_batch16(self):
+        """Clean-room copy runs the chain and stays unmodified."""
+        clean = self.work / "b16-clean"
+        if clean.exists():
+            shutil.rmtree(clean, ignore_errors=True)
+        shutil.copytree(self.subject, clean,
+                        ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
+        before = tree_digest(clean)
+        env = {"PYTHONPATH": str(clean / "src"), "PYTHONUTF8": "1",
+               "PYTHONDONTWRITEBYTECODE": "1"}
+        rc_v, out_v, _ = run([sys.executable, "-c",
+                              "import pa_ases; print(pa_ases.__version__)"], env=env)
+        chain_root = self.work / "b16-chain"
+        if chain_root.exists():
+            shutil.rmtree(chain_root, ignore_errors=True)
+        rc_c, out_c, err_c = run([sys.executable, "-m", "pa_ases", "chain",
+                                  "--root", str(chain_root),
+                                  "--sources", str(clean / "sources.json")],
+                                 env=env, timeout=900)
+        chain = json.loads((chain_root / "chain.json").read_text(encoding="utf-8")) \
+            if (chain_root / "chain.json").is_file() else {}
+        after = tree_digest(clean)
+        ok = (rc_v == 0 and "0.1.0" in out_v and rc_c == 0
+              and chain.get("status") == "COMPLETE" and before == after)
+        detail = {"version_exit": rc_v, "chain_exit": rc_c,
+                  "status": chain.get("status"), "copy_unchanged": before == after}
+        self.record("SRC05:G2", ok, detail, err_c[-200:])
+        self.record("CTRL01:BX06", ok, detail, err_c[-200:])
+
     def case_aggregates(self):
         """Gate roll-ups recorded after every domain case has executed."""
         q_ids = ["SRC05:AC-Q01", "SRC05:AC-Q02", "SRC05:AC-Q03", "SRC05:AC-Q04",
@@ -4129,6 +4159,7 @@ class Harness:
         self.case_batch13()
         self.case_batch14()
         self.case_batch15()
+        self.case_batch16()
         self.case_aggregates()
         self.case_p0_31_32()
         self.case_p0_48()

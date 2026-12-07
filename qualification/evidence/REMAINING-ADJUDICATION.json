@@ -2,15 +2,15 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 212,
-  "remaining": 79,
+  "executed": 214,
+  "remaining": 77,
   "counts": {
     "HUMAN_REQUIRED": 18,
-    "PARTIAL_EVIDENCE": 21,
-    "EVIDENCE_AVAILABLE": 11,
+    "PARTIAL_EVIDENCE": 22,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
     "EXECUTED_ELSEWHERE": 19,
+    "EVIDENCE_AVAILABLE": 8,
     "EXCLUDED_SCOPE": 2
   },
   "cases": [
@@ -27,8 +27,8 @@
       "expected": "trusted source 不受 PR 控制，負測同改 Oracle",
       "class": "GOVERNANCE",
       "status": "PARTIAL_EVIDENCE",
-      "evidence": "trust-root branch + protected verifier",
-      "blocker": "negative co-change-of-oracle test not executed"
+      "evidence": "metamorphic negatives: oracle+known-good+manifest, cases.tsv, exact-set; run 47877742201",
+      "blocker": "protected-ref co-change of the spec file is not yet in the negative set"
     },
     {
       "case_id": "SRC04:T21",
@@ -93,14 +93,6 @@
       "status": "PARTIAL_EVIDENCE",
       "evidence": "291 tables, AC-020 zero dangling",
       "blocker": "REQ->AC->VER chain not fully adjudicated"
-    },
-    {
-      "case_id": "SRC05:G2",
-      "expected": "乾淨環境成功、全部 mandatory commands exit 0、實際運行，不僅產 code",
-      "class": "GATE",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "B4 clean rebuild (pytest+chain)",
-      "blocker": "formal gate adjudication pending"
     },
     {
       "case_id": "SRC05:G3",
@@ -322,9 +314,9 @@
       "case_id": "SRC06:T-WRITER",
       "expected": "maker／外部 SDD 嘗試修改凍結 spec/oracle 被拒；合法 CR 才變更",
       "class": "SECURITY",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "PathGuard/digest rejection",
-      "blocker": "co-change negative pending"
+      "status": "PARTIAL_EVIDENCE",
+      "evidence": "co-change negatives for oracle/manifest/cases/exact-set (run 47877742201)",
+      "blocker": "frozen spec file negative still pending"
     },
     {
       "case_id": "SRC06:T-SURFACE",
@@ -411,8 +403,8 @@
       "expected": "PR/update、push、merge_group 若啟用、dispatch；取消／skip／錯 SHA／偽造 check / bypass 均不發布",
       "class": "CI",
       "status": "PARTIAL_EVIDENCE",
-      "evidence": "dispatch runs",
-      "blocker": "cancel/skip/fake-check scenarios not exercised"
+      "evidence": "promotion requires run success AND every job success (run 47877742201)",
+      "blocker": "admin-bypass probe not run"
     },
     {
       "case_id": "CTRL01:PB-G01",
@@ -483,16 +475,16 @@
       "expected": "同核准 Master、預算、DAG、受保護驗收候選/凍結狀態、target 預檢、必要授權",
       "class": "BLUEPRINT",
       "status": "EXECUTED_ELSEWHERE",
-      "evidence": "PROMOTION-RECEIPT-208 / manifest preflight",
-      "blocker": "target preflight and frozen state covered"
+      "evidence": "PROMOTION-RECEIPT-212 / manifest preflight",
+      "blocker": "target preflight, frozen state and authorization covered by controlled promotion"
     },
     {
       "case_id": "CTRL01:PB-G10",
       "expected": "raw refs、subject/Oracle/runner/version/environment/authority、包 readback、回復、獨立可信判定",
       "class": "BLUEPRINT",
       "status": "EXECUTED_ELSEWHERE",
-      "evidence": "PROMOTION-RECEIPT-208 / RESULT-MANIFEST",
-      "blocker": "authority and raw bindings covered"
+      "evidence": "PROMOTION-RECEIPT-212 / RESULT-MANIFEST-212",
+      "blocker": "candidate/oracle/authority/raw bindings covered by the promotion receipt"
     },
     {
       "case_id": "CTRL01:BX01",
@@ -517,14 +509,6 @@
       "status": "EXECUTED_ELSEWHERE",
       "evidence": "run 47869380839 on v18",
       "blocker": "vN+1 independently qualified under the same oracle"
-    },
-    {
-      "case_id": "CTRL01:BX06",
-      "expected": "乾淨 workspace 真重建/功能實跑",
-      "class": "BOOTSTRAP",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "clean rebuild",
-      "blocker": "adjudication pending"
     },
     {
       "case_id": "CTRL01:BX07",

@@ -1515,6 +1515,18 @@
       "script": [
         "MALICIOUS_SCRIPT:evil.py"
       ]
+    },
+    "SRC05:G2": {
+      "version_exit": 0,
+      "chain_exit": 0,
+      "status": "COMPLETE",
+      "copy_unchanged": true
+    },
+    "CTRL01:BX06": {
+      "version_exit": 0,
+      "chain_exit": 0,
+      "status": "COMPLETE",
+      "copy_unchanged": true
     }
   }
 }
