@@ -507,8 +507,8 @@
       "expected": "vN+1 獨立受保護驗收、同/合法更新的 Oracle、必要 regression",
       "class": "BOOTSTRAP",
       "status": "EXECUTED_ELSEWHERE",
-      "evidence": "run 47869380839 on v18",
-      "blocker": "vN+1 independently qualified under the same oracle"
+      "evidence": "run 47880741417 on candidate v22 (same oracle, vN+1 regression)",
+      "blocker": "vN+1 independently qualified under the frozen 214-case oracle"
     },
     {
       "case_id": "CTRL01:BX07",

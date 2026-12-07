@@ -221,11 +221,11 @@
   "note": "Statuses are evidence-derived proposals; official B7/JQ sign-off is an independent review act.",
   "remaining_status_counts": {
     "HUMAN_REQUIRED": 18,
-    "PARTIAL_EVIDENCE": 21,
-    "EVIDENCE_AVAILABLE": 11,
+    "PARTIAL_EVIDENCE": 22,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
     "EXECUTED_ELSEWHERE": 19,
+    "EVIDENCE_AVAILABLE": 8,
     "EXCLUDED_SCOPE": 2
   }
 }

@@ -1,4 +1,4 @@
-# 剩餘 79 案裁定（R8）
+# 剩餘 77 案裁定（R8）
 
 本檔逐案裁定剩餘責任；不是 PASS。
 
@@ -7,16 +7,14 @@
 - `SRC05:G3` — depends on remaining domain cases（證據：195/291 executed）
 - `SRC05:G8` — depends on all gates and zero blocking CR（證據：—）
 
-## EVIDENCE_AVAILABLE（10）
+## EVIDENCE_AVAILABLE（8）
 
-- `SRC05:G2` — formal gate adjudication pending（證據：B4 clean rebuild (pytest+chain)）
 - `SRC06:G-INDEPENDENCE` — fresh independent review pending（證據：trust-root verifier + protected run）
 - `SRC06:G-EVIDENCE` — open findings closure pending（證據：manifest bindings + raw）
 - `SRC06:G-UX` — owner walkthrough not witnessed（證據：T14/AC17 docs+serve）
 - `SRC06:T-DENY` — host-level publish denial not exercised（證據：path/network/secret denial）
 - `SRC06:T-INDEP` — independent principal evidence session-level（證據：trust-root separation）
 - `SRC06:T-UX` — owner walkthrough pending（證據：T14/AC17）
-- `CTRL01:BX06` — adjudication pending（證據：clean rebuild）
 - `CTRL01:AC03` — formal host readback pending（證據：CHAT-WORK-INSTALL.json）
 - `CTRL01:AC09` — RCA narrative pending（證據：SRC06:T-NEG）
 
@@ -41,7 +39,7 @@
 - `CTRL01:PB-G10` — candidate/oracle/authority/raw bindings covered by the promotion receipt（證據：PROMOTION-RECEIPT-212 / RESULT-MANIFEST-212）
 - `CTRL01:BX01` — scoped qualification obtained（證據：run 47869380839）
 - `CTRL01:BX02` — vN->vN+1 change executed and qualified（證據：CTRL01:AC14 + formal run）
-- `CTRL01:BX03` — vN+1 independently qualified under the same oracle（證據：run 47869380839 on v18）
+- `CTRL01:BX03` — vN+1 independently qualified under the frozen 214-case oracle（證據：run 47880741417 on candidate v22 (same oracle, vN+1 regression)）
 - `CTRL01:BX08` — fault, repair, interrupt and resume covered（證據：SRC06:T-NEG / CTRL01:AC12 / SRC06:T-RERUN）
 - `CTRL01:BX09` — same-version delivery and LKG rollback covered（證據：SRC05:T22 / CTRL01:AC18 / SRC04:P0-50）
 - `CTRL01:G02` — one writer/frozen exact set covered（證據：CTRL01:AC06）
