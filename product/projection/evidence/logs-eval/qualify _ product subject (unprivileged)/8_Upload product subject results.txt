@@ -1,0 +1,24 @@
+﻿2026-12-07T13:10:53.6549070Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-07T13:10:53.6549361Z with:
+2026-12-07T13:10:53.6549509Z   name: product-subject
+2026-12-07T13:10:53.6549668Z   path: product-out
+2026-12-07T13:10:53.6549818Z   retention-days: 90
+2026-12-07T13:10:53.6549975Z   if-no-files-found: error
+2026-12-07T13:10:53.6550138Z   compression-level: 6
+2026-12-07T13:10:53.6550292Z   overwrite: false
+2026-12-07T13:10:53.6550441Z   include-hidden-files: false
+2026-12-07T13:10:53.6550620Z ##[endgroup]
+2026-12-07T13:10:53.7615236Z (node:2328) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T13:10:53.7615868Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T13:10:53.8659922Z With the provided path, there will be 821 files uploaded
+2026-12-07T13:10:53.8663876Z Artifact name is valid!
+2026-12-07T13:10:53.8664243Z Root directory input is valid!
+2026-12-07T13:10:54.1361947Z Beginning upload of artifact content to blob storage
+2026-12-07T13:10:54.4567136Z (node:2328) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T13:10:54.5338122Z Uploaded bytes 1154322
+2026-12-07T13:10:54.5509498Z Finished uploading artifact content to blob storage!
+2026-12-07T13:10:54.5510401Z SHA256 digest of uploaded artifact zip is aa0c81114ba0325ab4d3537c01554e424cf0689a1d23be7400dda6eb5ec6c90f
+2026-12-07T13:10:54.5511343Z Finalizing artifact upload
+2026-12-07T13:10:54.9080272Z Artifact product-subject.zip successfully finalized. Artifact ID 16063402007
+2026-12-07T13:10:54.9081454Z Artifact product-subject has been successfully uploaded! Final size is 1154322 bytes. Artifact ID is 16063402007
+2026-12-07T13:10:54.9086609Z Artifact download URL: https://github.com/shw097-team/PA-ASES/actions/runs/47827695067/artifacts/16063402007

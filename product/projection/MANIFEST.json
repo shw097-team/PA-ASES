@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-07T21:08:02+0800",
+  "created_at": "2026-12-07T21:14:20+0800",
   "files": [
     {
       "path": "evidence/ac08-chain/assurance/index.jsonl",
@@ -19750,7 +19750,7 @@
     },
     {
       "path": "evidence/CANDIDATE-PUSH.json",
-      "sha256": "4eaa0f7590b6db7a187382621dd6438c8d8349126c2feacebf24b0b65f5e57a4",
+      "sha256": "775de2a5bd191952a865ce8e5b10ce9ba835d1426d1980a6e13ff4ca4071221b",
       "bytes": 151
     },
     {
@@ -21630,7 +21630,7 @@
     },
     {
       "path": "evidence/JQ-BOUND.json",
-      "sha256": "862c9104d38c2ab562c4efd27e58ba821a5be1385ade558d1a5b0cf2aca755f5",
+      "sha256": "cdac70fd00a5eb321dc3d19b9bef39e2c69193f969ca0c3b5570f8256e70024e",
       "bytes": 1605
     },
     {
@@ -21764,6 +21764,131 @@
       "bytes": 1098
     },
     {
+      "path": "evidence/logs-eval/1_qualify _ trusted evaluation.txt",
+      "sha256": "ce0959e8c959b4b363a962296074b3164f0f260650dd70aeee47b5f68bacb26c",
+      "bytes": 16723
+    },
+    {
+      "path": "evidence/logs-eval/2_qualify _ product subject (unprivileged).txt",
+      "sha256": "472a238db705e96bcf35f0aec82f28fd5492c6ee17a1cc8ce679db99e6a36146",
+      "bytes": 16353
+    },
+    {
+      "path": "evidence/logs-eval/logs.zip",
+      "sha256": "64979588ca0b6220d6038b2b415793982b12abf6c8563880594397c967a0f4cd",
+      "bytes": 27944
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ product subject (unprivileged)/16_Post Checkout the protected ref.txt",
+      "sha256": "a8e2a0a21eff40f168e1e50d1d291e116c99907e792d12bd47fb105b7218e163",
+      "bytes": 1449
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ product subject (unprivileged)/17_Complete job.txt",
+      "sha256": "8cc1a361dff5a4365dab775d310b4def1de523bc387df59b2836501507f4bf35",
+      "bytes": 452
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ product subject (unprivileged)/1_Set up job.txt",
+      "sha256": "b0c910bb57a01acf2ebb0eee29f9195d1d975239a90537b20537b02817a7fb49",
+      "bytes": 2514
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ product subject (unprivileged)/2_Checkout the protected ref.txt",
+      "sha256": "51583a03d4c31921100e9ed50222627e725a0149619527f60d496c9a43e2d2c3",
+      "bytes": 7078
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ product subject (unprivileged)/3_Assert the trusted harness.txt",
+      "sha256": "279f995a2d8716dfe8d87f532dd0346e55ea41103d813b50f3ab85f89cfabdde",
+      "bytes": 379
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ product subject (unprivileged)/4_Fetch candidate objects.txt",
+      "sha256": "7b07d0a64623fbae7e449d6ccc8957d9b8236aa851b75dcc99afee0202061922",
+      "bytes": 343
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ product subject (unprivileged)/5_Resolve and validate the candidate SHA.txt",
+      "sha256": "0ad5276faa3b80d401356917ccd4725f7ae11ed0fab95438b5b7c961ea2e8df7",
+      "bytes": 963
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ product subject (unprivileged)/6_Materialize candidate tree.txt",
+      "sha256": "8c098ff9be5de8ba72ec75a39d6adbd2826e311d0c8db58b766f78e54b87b2d8",
+      "bytes": 455
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ product subject (unprivileged)/7_Run the trusted product harness.txt",
+      "sha256": "10843197f3abeedc1c45121a94749e26ca1bb0ea70e1bb66dc8ddec237451f93",
+      "bytes": 691
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ product subject (unprivileged)/8_Upload product subject results.txt",
+      "sha256": "39c64cd024bf4d3c8500f2f43113bacfc03e80b8e9e034453994b59fb711b9ef",
+      "bytes": 2056
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ product subject (unprivileged)/system.txt",
+      "sha256": "654b40d89e9f8c7fb4dedbc7b285bf685e294f49bbac0d2db25299d8879601c4",
+      "bytes": 1106
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ trusted evaluation/1_Set up job.txt",
+      "sha256": "ff502bc60b75a0047fda7e8bdc4b47f10b26d5b2cf4fae1259916aa8a2cb87df",
+      "bytes": 2676
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ trusted evaluation/20_Post Checkout the protected ref.txt",
+      "sha256": "024db31c861c89e469f30ea9d209988d43b500afa0b712766ef99e2ff868d602",
+      "bytes": 1441
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ trusted evaluation/21_Complete job.txt",
+      "sha256": "9c6e42f1867f0ef2aae1b27a5a3eee751b8a649bfba281bf329f5dc1957f7595",
+      "bytes": 512
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ trusted evaluation/2_Checkout the protected ref.txt",
+      "sha256": "6ccbc2d3c3d78cbb5775764fce46fd22c2d3f73da0f617674acb1b2881964198",
+      "bytes": 7091
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ trusted evaluation/3_Assert the trusted entry and baseline.txt",
+      "sha256": "32a2cb51f96b64c6a0d959d64da96dad6f60bb355150c170e429373a9fcd888e",
+      "bytes": 434
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ trusted evaluation/4_Download the product subject artifact.txt",
+      "sha256": "23011aef5af61a1a5ef47b539c5d8fe2ae95dd3c2e0d4bc00cecdc7f84c3dc45",
+      "bytes": 1994
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ trusted evaluation/5_Fetch candidate sources as data only.txt",
+      "sha256": "5639855e02c92fcb37d6c6ef0d8b41bc2b9a88b232a1cd3994618203f4ed74e2",
+      "bytes": 332
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ trusted evaluation/6_Resolve and validate the candidate SHA.txt",
+      "sha256": "b2e1fc2a75cc89860ffe96f3b16ca00b07820e988cd70baaaa8bf6dbb2fb4f09",
+      "bytes": 941
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ trusted evaluation/7_Materialize candidate data only.txt",
+      "sha256": "de13db8256a4bd8b3302a7b4d266b2c67c66de33f3e242a46dde7bb8ecb4d515",
+      "bytes": 448
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ trusted evaluation/8_Run the trusted entry.txt",
+      "sha256": "d2f6f1fc2b506f87e85e7b46e25e8b7e50724459d4deddccfbfbc99a5db90f0b",
+      "bytes": 881
+    },
+    {
+      "path": "evidence/logs-eval/qualify _ trusted evaluation/system.txt",
+      "sha256": "9e6f3ade949e9496b8de5ef625027dba44ab8e9e835b13dd5151a60b15804347",
+      "bytes": 1098
+    },
+    {
       "path": "evidence/packages.txt",
       "sha256": "c59e153ce60b764448473ec64256c711766e3e5ec280597bc0624f175da9ecea",
       "bytes": 161
@@ -21804,9 +21929,54 @@
       "bytes": 41
     },
     {
+      "path": "evidence/qualification-78/attested-result/CALIBRATION-EXTENDED.json",
+      "sha256": "64e87b6ae27a75e69de2006044613cbe4883d456ac284b3d00146bb98064768c",
+      "bytes": 1589
+    },
+    {
+      "path": "evidence/qualification-78/attested-result/protected-receipt.json",
+      "sha256": "b188aab8ecf59998d71ad248907f24e1597f9660cc68d89d6fe4498f2cdbd33e",
+      "bytes": 2001
+    },
+    {
+      "path": "evidence/qualification-78/attested-result/RESULT-MANIFEST.json",
+      "sha256": "42d8089629e0d57347d3d8fed43818ef8c2b4023f828cfd231f55bebdfcc0f73",
+      "bytes": 6728
+    },
+    {
+      "path": "evidence/qualification-78/attested-result.zip",
+      "sha256": "385dfc555a07c45612a8dbce3a6607a5b666c202e27035122cf17d36c82d3b2c",
+      "bytes": 3798
+    },
+    {
+      "path": "evidence/qualification-78/candidate-result/CALIBRATION-EXTENDED.json",
+      "sha256": "64e87b6ae27a75e69de2006044613cbe4883d456ac284b3d00146bb98064768c",
+      "bytes": 1589
+    },
+    {
+      "path": "evidence/qualification-78/candidate-result/protected-receipt.json",
+      "sha256": "b188aab8ecf59998d71ad248907f24e1597f9660cc68d89d6fe4498f2cdbd33e",
+      "bytes": 2001
+    },
+    {
+      "path": "evidence/qualification-78/candidate-result/RESULT-MANIFEST.json",
+      "sha256": "42d8089629e0d57347d3d8fed43818ef8c2b4023f828cfd231f55bebdfcc0f73",
+      "bytes": 6728
+    },
+    {
+      "path": "evidence/qualification-78/candidate-result.zip",
+      "sha256": "b6ab400f179b60cf7e0fdca461d631479b07ce9c0edf80ca4b1e4f8f7fed02f9",
+      "bytes": 3798
+    },
+    {
       "path": "evidence/QUALIFICATION-B3-FORMAL.json",
       "sha256": "a42cdfecd079282cfc6be4783f8de0b6313a5241b36cbec449f4fae74e11cc2a",
       "bytes": 889
+    },
+    {
+      "path": "evidence/QUALIFICATION-B4-78-FORMAL.json",
+      "sha256": "5f2d528a02e548b7c921ceb917225fd73f23d9fc71c9402e4928d105a1589837",
+      "bytes": 526
     },
     {
       "path": "evidence/QUALIFICATION-B5-FORMAL.json",
@@ -21865,18 +22035,18 @@
     },
     {
       "path": "evidence/qualification-v2/attested-result/protected-receipt.json",
-      "sha256": "3ce81c0073e62d3be388b0461c66e757e9127b83258559342aff0b6911a9e8b5",
+      "sha256": "b188aab8ecf59998d71ad248907f24e1597f9660cc68d89d6fe4498f2cdbd33e",
       "bytes": 2001
     },
     {
       "path": "evidence/qualification-v2/attested-result/RESULT-MANIFEST.json",
-      "sha256": "b528df478fcaefcb9c77ea4312276c6518a299dc79f876821dec1d0b59959c38",
-      "bytes": 6590
+      "sha256": "42d8089629e0d57347d3d8fed43818ef8c2b4023f828cfd231f55bebdfcc0f73",
+      "bytes": 6728
     },
     {
       "path": "evidence/qualification-v2/attested-result.zip",
-      "sha256": "c2197ffc4fc7d933467961cb98898c9f101cc8b102a21400710637d746041c9f",
-      "bytes": 3770
+      "sha256": "385dfc555a07c45612a8dbce3a6607a5b666c202e27035122cf17d36c82d3b2c",
+      "bytes": 3798
     },
     {
       "path": "evidence/qualification-v2/candidate-result/CALIBRATION-EXTENDED.json",
@@ -21885,18 +22055,18 @@
     },
     {
       "path": "evidence/qualification-v2/candidate-result/protected-receipt.json",
-      "sha256": "3ce81c0073e62d3be388b0461c66e757e9127b83258559342aff0b6911a9e8b5",
+      "sha256": "b188aab8ecf59998d71ad248907f24e1597f9660cc68d89d6fe4498f2cdbd33e",
       "bytes": 2001
     },
     {
       "path": "evidence/qualification-v2/candidate-result/RESULT-MANIFEST.json",
-      "sha256": "b528df478fcaefcb9c77ea4312276c6518a299dc79f876821dec1d0b59959c38",
-      "bytes": 6590
+      "sha256": "42d8089629e0d57347d3d8fed43818ef8c2b4023f828cfd231f55bebdfcc0f73",
+      "bytes": 6728
     },
     {
       "path": "evidence/qualification-v2/candidate-result.zip",
-      "sha256": "f333d7e5b729dda042d645ac8dee4b46d85bba6d596fa64e3053454e5e89509c",
-      "bytes": 3770
+      "sha256": "b6ab400f179b60cf7e0fdca461d631479b07ce9c0edf80ca4b1e4f8f7fed02f9",
+      "bytes": 3798
     },
     {
       "path": "evidence/qualify-logs/1_qualify _ trusted evaluation.txt",
@@ -22015,7 +22185,7 @@
     },
     {
       "path": "evidence/QUALIFY-RUN-78.json",
-      "sha256": "7230ae500f090fb32b0e4325a607c832235e2e6f8c72ebbce838fff247a92ecb",
+      "sha256": "4c46c1f2b2143a7300b787b4454126b9691c0f91b5a754f96c2294e00cf8c61a",
       "bytes": 13924
     },
     {
@@ -22025,8 +22195,8 @@
     },
     {
       "path": "evidence/QUALIFY-RUN-V2.json",
-      "sha256": "b89d30a2a947ee2471a93041340d0aea8b7ffc3c062f0259f38b4d1289cf5ce8",
-      "bytes": 13923
+      "sha256": "4c46c1f2b2143a7300b787b4454126b9691c0f91b5a754f96c2294e00cf8c61a",
+      "bytes": 13924
     },
     {
       "path": "evidence/QUALIFY-RUN.json",
@@ -22034,14 +22204,19 @@
       "bytes": 13923
     },
     {
+      "path": "evidence/RESULT-MANIFEST-78.json",
+      "sha256": "42d8089629e0d57347d3d8fed43818ef8c2b4023f828cfd231f55bebdfcc0f73",
+      "bytes": 6728
+    },
+    {
       "path": "evidence/RESULT-MANIFEST-V2.json",
-      "sha256": "b528df478fcaefcb9c77ea4312276c6518a299dc79f876821dec1d0b59959c38",
-      "bytes": 6590
+      "sha256": "42d8089629e0d57347d3d8fed43818ef8c2b4023f828cfd231f55bebdfcc0f73",
+      "bytes": 6728
     },
     {
       "path": "evidence/RESULT-MANIFEST.json",
-      "sha256": "b528df478fcaefcb9c77ea4312276c6518a299dc79f876821dec1d0b59959c38",
-      "bytes": 6590
+      "sha256": "42d8089629e0d57347d3d8fed43818ef8c2b4023f828cfd231f55bebdfcc0f73",
+      "bytes": 6728
     },
     {
       "path": "evidence/s04-probe.txt",
@@ -22124,6 +22299,11 @@
       "bytes": 3633
     },
     {
+      "path": "session/dispatch-new.ps1",
+      "sha256": "d5a1a30017062452e78fc14e07e05f6064afa42789488d909cf907133cd791e3",
+      "bytes": 3189
+    },
+    {
       "path": "session/dispatch-qualify.ps1",
       "sha256": "0994eb94b016b10fcdd4d1cecb23afad80c55c23145becee3bfefb4f5dac3ad1",
       "bytes": 1010
@@ -22132,6 +22312,11 @@
       "path": "session/fetch-logs-78.ps1",
       "sha256": "f7c796ffd05f5642760f780da8233158ff88a411f4ac43ac37f4498225b13c0d",
       "bytes": 968
+    },
+    {
+      "path": "session/fetch-logs-eval.ps1",
+      "sha256": "902b4f0c595f0683bc68e79c7d9f5523e02c85e8788a78c46ec6bd90ed248aa6",
+      "bytes": 986
     },
     {
       "path": "session/fetch-run-logs.ps1",
@@ -22164,6 +22349,16 @@
       "bytes": 3364
     },
     {
+      "path": "session/poll-78-wrapper.ps1",
+      "sha256": "54ebddb4885ddf4b649dd5984a48768c2632578506fca3aac4b507832e416d65",
+      "bytes": 93
+    },
+    {
+      "path": "session/poll-78.ps1",
+      "sha256": "59d38e76fb1ac9e3e8533e1b8a80aa1f67d51dcde50ca25227552aac8f559854",
+      "bytes": 2391
+    },
+    {
       "path": "session/push-tr-b4.ps1",
       "sha256": "ed3ec49816ec1f36a5cec8a5f1c364dd661dff2fafa27a03726fbf40a150ec5a",
       "bytes": 1148
@@ -22190,8 +22385,8 @@
     },
     {
       "path": "session/qualify-v2.ps1",
-      "sha256": "8d64a4b389f0f984f436e4183cd5d2008cf3044cb0b6a38f32dc51a875212ff0",
-      "bytes": 4772
+      "sha256": "fdca32b7d7634096d7162b6ed9868bd20ee4fd7106bcd4e9b30c758d9fdadb73",
+      "bytes": 4790
     },
     {
       "path": "session/read-qualification.ps1",
@@ -22232,6 +22427,11 @@
       "path": "session/restore-openspec.ps1",
       "sha256": "5faba277f882dda4ba69ade7a0bfe817d0fb458dd8ece1518be1790dd7d3b431",
       "bytes": 698
+    },
+    {
+      "path": "session/run-78.ps1",
+      "sha256": "03383d6d779649e032cc99da26e35b00495a414682df519c5379362f035e7f87",
+      "bytes": 161
     },
     {
       "path": "session/run-accept-all.ps1",
@@ -22354,9 +22554,19 @@
       "bytes": 1006
     },
     {
+      "path": "session/update-resume-v4.ps1",
+      "sha256": "20ea0842f54bf68e6d4e1d433ccffd8426a9b591f8809ae51874e5fd5fe599f6",
+      "bytes": 1097
+    },
+    {
       "path": "session/write-b3-formal.ps1",
       "sha256": "421a1d6ba83f0a12526e990123b16ccc48a434333ec08672dcea19254a433f82",
       "bytes": 1125
+    },
+    {
+      "path": "session/write-b4-formal.ps1",
+      "sha256": "64568367e59ee561c278df61252e809f199699557901dd2bb6b0a4bd138e9e24",
+      "bytes": 1250
     },
     {
       "path": "session/write-b5-formal.ps1",

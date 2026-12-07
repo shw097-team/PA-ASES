@@ -1,0 +1,20 @@
+﻿2026-12-07T13:11:01.2057996Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-07T13:11:01.2059005Z with:
+2026-12-07T13:11:01.2059503Z   name: product-subject
+2026-12-07T13:11:01.2060083Z   path: product-subject
+2026-12-07T13:11:01.2060659Z   merge-multiple: false
+2026-12-07T13:11:01.2061242Z   repository: shw097-team/PA-ASES
+2026-12-07T13:11:01.2061863Z   run-id: 47827695067
+2026-12-07T13:11:01.2062580Z ##[endgroup]
+2026-12-07T13:11:01.3046735Z Downloading single artifact
+2026-12-07T13:11:01.3182578Z (node:2177) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T13:11:01.3184262Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T13:11:01.5046165Z Preparing to download the following artifacts:
+2026-12-07T13:11:01.5046804Z - product-subject (ID: 16063402007, Size: 1154322, Expected Digest: sha256:aa0c81114ba0325ab4d3537c01554e424cf0689a1d23be7400dda6eb5ec6c90f)
+2026-12-07T13:11:01.7168973Z Redirecting to blob download url: https://productionresultssa30.blob.core.windows.net/actions-results/21fbde9c-6686-8c91-835a-b5d9766d1123/workflow-job-run-3738486b-90fc-577f-95b5-c4175f9a4200/artifacts/1540dcd702bc5576304c83645e508ca63ca3a8248322a341c0ffadec59c5a364.zip
+2026-12-07T13:11:01.7169862Z Starting download of artifact to: /home/runner/work/PA-ASES/PA-ASES/product-subject
+2026-12-07T13:11:01.8854345Z (node:2177) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-07T13:11:02.0808198Z SHA256 digest of downloaded artifact is aa0c81114ba0325ab4d3537c01554e424cf0689a1d23be7400dda6eb5ec6c90f
+2026-12-07T13:11:02.0808578Z Artifact download completed successfully.
+2026-12-07T13:11:02.0808756Z Total of 1 artifact(s) downloaded
+2026-12-07T13:11:02.0812208Z Download artifact has finished successfully

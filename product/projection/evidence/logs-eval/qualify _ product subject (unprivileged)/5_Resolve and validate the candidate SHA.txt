@@ -1,0 +1,12 @@
+﻿2026-12-07T13:10:42.4892276Z ##[group]Run set -eu
+2026-12-07T13:10:42.4892631Z [36;1mset -eu[0m
+2026-12-07T13:10:42.4892874Z [36;1mSHA="$INPUT_SHA"[0m
+2026-12-07T13:10:42.4893280Z [36;1mif [ -z "$SHA" ]; then SHA=$(git -C trusted rev-parse refs/remotes/origin/main); fi[0m
+2026-12-07T13:10:42.4893829Z [36;1mcase "$SHA" in *[!0-9a-f]*) echo "invalid candidate_sha" >&2; exit 1 ;; esac[0m
+2026-12-07T13:10:42.4894350Z [36;1mif [ "${#SHA}" -ne 40 ]; then echo "invalid candidate_sha length" >&2; exit 1; fi[0m
+2026-12-07T13:10:42.4894964Z [36;1mif ! git -C trusted cat-file -e "${SHA}^{commit}"; then echo "candidate commit not reachable" >&2; exit 1; fi[0m
+2026-12-07T13:10:42.4895489Z [36;1mecho "sha=$SHA" >> "$GITHUB_OUTPUT"[0m
+2026-12-07T13:10:42.4923210Z shell: /usr/bin/bash -e {0}
+2026-12-07T13:10:42.4923486Z env:
+2026-12-07T13:10:42.4923756Z   INPUT_SHA: 083fc2230716d30c81d878d98001bfa16166aa53
+2026-12-07T13:10:42.4924085Z ##[endgroup]

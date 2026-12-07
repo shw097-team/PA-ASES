@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "kind": "B2_EXTENDED_CALIBRATION",
+  "runner_sha256": "ca7d5b4248765dba84b1abb34414fac1fe927547a1bcffe55745497860d724da",
+  "exact_set_sha256": "759138f1614c69feba1f0a0a29f0b6a52516f73f4f3dff35d7ce7eea8a6a9e12",
+  "oracle_sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+  "attested_receipt_sha256": "58a0ccde41a953de74cc542f8b8dcdb0f14673c606add437fc7b7824a6d00cb7",
+  "checks": {
+    "baseline_accepts": {
+      "exit": 0,
+      "pass": true
+    },
+    "empty_set_rejected": {
+      "exit": 1,
+      "pass": true
+    },
+    "unknown_case_rejected": {
+      "exit": 1,
+      "pass": true
+    },
+    "false_status_rejected": {
+      "exit": 1,
+      "pass": true
+    },
+    "duplicate_case_rejected": {
+      "exit": 1,
+      "pass": true
+    },
+    "changed_expected_rejected": {
+      "exit": 1,
+      "pass": true
+    },
+    "fixture_missing_rejected": {
+      "exit": 1,
+      "pass": true
+    },
+    "oracle_and_known_good_comodified_rejected": {
+      "exit": 1,
+      "pass": true
+    },
+    "wrong_digest_rejected": {
+      "exit": 1,
+      "pass": true
+    },
+    "tampered_receipt_rejected": {
+      "pass": true
+    },
+    "stale_receipt_rejected": {
+      "pass": true
+    },
+    "foreign_subject_rejected": {
+      "pass": true
+    },
+    "actual_write_deny": {
+      "pass": true,
+      "error": "PermissionError"
+    }
+  },
+  "passed": true,
+  "product_claim": null,
+  "note": "Real mutations executed against the trusted runner plus verification-level tamper/stale/foreign rejection and an actual write-deny probe."
+}

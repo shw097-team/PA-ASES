@@ -14,7 +14,7 @@
     },
     "RCV": {
       "status": "HOLD",
-      "reason": "local coverage 139/291; protected verdict covers 73 cases",
+      "reason": "local coverage 139/291; protected verdict covers 78 cases",
       "evidence": [
         "GAP-MATRIX.json"
       ]

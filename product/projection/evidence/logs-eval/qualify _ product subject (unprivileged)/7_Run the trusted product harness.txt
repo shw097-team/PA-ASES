@@ -1,0 +1,11 @@
+﻿2026-12-07T13:10:42.5224551Z ##[group]Run set -eu
+2026-12-07T13:10:42.5224861Z [36;1mset -eu[0m
+2026-12-07T13:10:42.5225171Z [36;1mpython3 trusted/qualification/product/harness.py \[0m
+2026-12-07T13:10:42.5225544Z [36;1m  --subject subject \[0m
+2026-12-07T13:10:42.5225827Z [36;1m  --out product-out \[0m
+2026-12-07T13:10:42.5226162Z [36;1m  --oracle trusted/qualification/product/oracle.json[0m
+2026-12-07T13:10:42.5252388Z shell: /usr/bin/bash -e {0}
+2026-12-07T13:10:42.5252663Z env:
+2026-12-07T13:10:42.5252936Z   CANDIDATE_SHA: 083fc2230716d30c81d878d98001bfa16166aa53
+2026-12-07T13:10:42.5253428Z ##[endgroup]
+2026-12-07T13:10:53.6331906Z {"verdict": "PASS", "cases": 78}

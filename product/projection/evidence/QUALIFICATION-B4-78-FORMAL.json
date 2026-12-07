@@ -1,0 +1,15 @@
+{
+  "kind": "PROTECTED_B4_78_EVIDENCE",
+  "run_id": 47828031463,
+  "run_url": "https://github.com/shw097-team/PA-ASES/actions/runs/47828031463",
+  "candidate_sha": "dff28599c7e3352108b8c9537c40131e428a863c",
+  "scope": "product-thin",
+  "verdict": "PASS",
+  "checks_ok": 79,
+  "checks_total": 79,
+  "structural_exit": 0,
+  "behaviour": "PASS",
+  "extended_calibration": true,
+  "manifest_sha256": "42d8089629e0d57347d3d8fed43818ef8c2b4023f828cfd231f55bebdfcc0f73",
+  "at": "2026-12-07T21:13:52.1901515+08:00"
+}
