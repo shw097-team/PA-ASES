@@ -93,7 +93,7 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "CTRL01:PB-N07", "CTRL01:PB-N08",
         "CTRL01:BX04", "CTRL01:BX05", "CTRL01:BX10",
         "SRC05:T11", "SRC05:T21", "SRC05:T18", "SRC05:T14",
-        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018"]
+        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -513,6 +513,42 @@ elif op == "mismatch":
 elif op == "subjective":
     r = bench.run_pair(Path(sys.argv[2]), seed=7, steps=6, subjective=4)
     out = {"verdict": r["verdict"], "rating": r["pocs"]["poc1"]["metrics"]["subjective_rating"]}
+print(json.dumps(out))
+"""
+
+
+TDRV = r"""
+import json, shutil, sys
+from pathlib import Path
+from pa_ases.execution import Budget, Executor, RetryPolicy
+op = sys.argv[1]
+base = Path(sys.argv[2])
+row = {"task_id": "T1", "depends_on": []}
+def run(kind, retry):
+    wd = base / kind
+    if wd.exists():
+        shutil.rmtree(wd)
+    n = {"c": 0}
+    def same(_r):
+        n["c"] += 1
+        raise RuntimeError("boom")
+    def diff(_r):
+        n["c"] += 1
+        raise RuntimeError("boom-%d" % n["c"])
+    def repair(_r):
+        n["c"] += 1
+        if n["c"] == 1:
+            raise RuntimeError("boom")
+        return {"ok": True}
+    fn = {"same": same, "diff": diff, "repair": repair}[kind]
+    out = Executor(wd, {"T1": fn}, Budget(5, 600), retry=retry).run([row], "in-1")
+    return {"status": out["status"], "calls": n["c"], "attempts": out.get("attempts"),
+            "task": out.get("task")}
+if op == "t08":
+    out = {"same": run("same", RetryPolicy(3, 2)),
+           "diff": run("diff", RetryPolicy(3, 2)),
+           "repair": run("repair", RetryPolicy(3, 2)),
+           "default": run("same", None)}
 print(json.dumps(out))
 """
 
@@ -4203,6 +4239,36 @@ class Harness:
                      "subjective_supplied": d_s.get("rating")},
                     "paired two-PoC trial, twelve metrics, NOT_MEASURED on mismatched conditions")
 
+
+    def tdrv(self, op, sub="t08"):
+        script = self.work / "tdrv.py"
+        if not script.exists():
+            script.write_text(TDRV, encoding="utf-8")
+        rc, out, err = self.py(str(script), op, str(self.work / sub))
+        data = None
+        if out.strip():
+            try:
+                data = json.loads(out.strip().splitlines()[-1])
+            except Exception:
+                data = None
+        return rc, data or {}, err
+
+    def case_t08(self):
+        rc, d, _ = self.tdrv("t08")
+        same = d.get("same") or {}
+        diff = d.get("diff") or {}
+        repair = d.get("repair") or {}
+        default = d.get("default") or {}
+        ok = (rc == 0
+              and same.get("status") == "DIAGNOSIS_STALE" and same.get("calls") == 2
+              and diff.get("status") == "RETRY_EXHAUSTED" and diff.get("calls") == 3
+              and repair.get("status") == "COMPLETE" and repair.get("calls") == 2
+              and default.get("status") == "FAILED" and default.get("calls") == 1)
+        self.record("SRC05:T08", ok,
+                    {"same": same, "diff": diff, "repair": repair, "default": default},
+                    "same root cause twice stops with DIAGNOSIS_STALE; the cap gives "
+                    "RETRY_EXHAUSTED; a repaired task completes; default stays single-attempt")
+
     def run(self):
         rows = self.case_p0_01_04()
         self.case_p0_24(rows)
@@ -4231,6 +4297,7 @@ class Harness:
         self.case_batch16()
         self.case_aggregates()
         self.case_ac018()
+        self.case_t08()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()

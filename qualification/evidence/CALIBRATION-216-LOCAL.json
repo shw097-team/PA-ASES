@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "CALIBRATION_LOCAL",
+  "generated_at": "2026-12-08T02:50:00+08:00",
+  "scope": "product-thin",
+  "candidate_sha": "6fa308c810647eb5a1a18de7c0ac3ed2ad4a444f",
+  "harness_cases": 216,
+  "verdict": "PASS",
+  "cases_passed": 216,
+  "new_case": {
+    "case_id": "SRC05:T08",
+    "exit": 0,
+    "observed": {
+      "same": {
+        "status": "DIAGNOSIS_STALE",
+        "calls": 2,
+        "attempts": 2,
+        "task": "T1"
+      },
+      "diff": {
+        "status": "RETRY_EXHAUSTED",
+        "calls": 3,
+        "attempts": 3,
+        "task": "T1"
+      },
+      "repair": {
+        "status": "COMPLETE",
+        "calls": 2,
+        "attempts": null,
+        "task": null
+      },
+      "default": {
+        "status": "FAILED",
+        "calls": 1,
+        "attempts": null,
+        "task": "T1"
+      }
+    }
+  },
+  "environment": {
+    "os": "Windows",
+    "line_endings": "candidate materialised with LF normalisation"
+  }
+}

@@ -213,5 +213,6 @@
   "SRC05:T14": "lock 缺 SHA、惡意 skill/script、prompt injection、未核准依賴→拒絕准入",
   "SRC05:G2": "乾淨環境成功、全部 mandatory commands exit 0、實際運行，不僅產 code",
   "CTRL01:BX06": "乾淨 workspace 真重建/功能實跑",
-  "SRC05:AC-018": "AC-018：兩代表性 PoC、對照、記錄十二指標；G4"
+  "SRC05:AC-018": "AC-018：兩代表性 PoC、對照、記錄十二指標；G4",
+  "SRC05:T08": "同根因兩次→換診斷；有限重試、超限不能 DONE"
 }

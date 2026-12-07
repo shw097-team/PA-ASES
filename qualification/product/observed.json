@@ -1543,6 +1543,32 @@
       "mismatch_verdict": "NOT_MEASURED",
       "mismatch_conditions_matched": false,
       "subjective_supplied": 4
+    },
+    "SRC05:T08": {
+      "same": {
+        "status": "DIAGNOSIS_STALE",
+        "calls": 2,
+        "attempts": 2,
+        "task": "T1"
+      },
+      "diff": {
+        "status": "RETRY_EXHAUSTED",
+        "calls": 3,
+        "attempts": 3,
+        "task": "T1"
+      },
+      "repair": {
+        "status": "COMPLETE",
+        "calls": 2,
+        "attempts": null,
+        "task": null
+      },
+      "default": {
+        "status": "FAILED",
+        "calls": 1,
+        "attempts": null,
+        "task": "T1"
+      }
     }
   }
 }
