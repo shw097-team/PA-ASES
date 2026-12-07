@@ -1,5 +1,16 @@
 name: protected-qualification
 on:
+  workflow_call:
+    inputs:
+      candidate_sha:
+        description: "Commit SHA (40 hex) reachable from a branch or tag. Empty resolves to main HEAD."
+        required: false
+        type: string
+      scope:
+        description: Qualification scope
+        required: false
+        default: public-candidate
+        type: string
   workflow_dispatch:
     inputs:
       candidate_sha:
@@ -16,7 +27,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: qualification-${{ github.ref }}
+  group: qualification-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   evaluate:
@@ -31,7 +42,14 @@ jobs:
       - name: Checkout the protected ref
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          ref: trust-root
           fetch-depth: 0
+      - name: Assert the protected ref content
+        run: |
+          set -eu
+          test -f b2/runner/protected_qualify.py
+          test -f b2/runner/run_acceptance.py
+          test -f b2/exact-set.tsv
       - name: Fetch candidate sources as data only
         run: |
           set -eu
@@ -66,17 +84,27 @@ jobs:
         run: |
           set -eu
           python -B b2/runner/protected_qualify.py --candidate candidate --receipt protected-receipt.json
+      - name: Extended calibration on the trusted inputs
+        env:
+          CANDIDATE_SHA: ${{ steps.resolve.outputs.sha }}
+        run: |
+          set -eu
+          python -B b2/calibrate-extended.py --receipt b2/CALIBRATION-EXTENDED.json
       - name: Hash the receipt for cross-job binding
         id: hash
         run: |
           set -eu
           H=$(sha256sum protected-receipt.json | cut -d' ' -f1)
+          C=$(sha256sum b2/CALIBRATION-EXTENDED.json | cut -d' ' -f1)
           echo "receipt_sha256=$H" >> "$GITHUB_OUTPUT"
+          echo "extended_sha256=$C" >> "$GITHUB_OUTPUT"
       - name: Upload candidate receipt
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: candidate-receipt
-          path: protected-receipt.json
+          path: |
+            protected-receipt.json
+            b2/CALIBRATION-EXTENDED.json
           retention-days: 90
           if-no-files-found: error
   attest:
@@ -110,6 +138,8 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: protected-receipt
-          path: receipt/protected-receipt.json
+          path: |
+            receipt/protected-receipt.json
+            receipt/b2/CALIBRATION-EXTENDED.json
           retention-days: 90
           if-no-files-found: error
