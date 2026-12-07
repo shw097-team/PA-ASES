@@ -1,0 +1,24 @@
+{
+  "kind": "PROTECTED_B5_EVIDENCE",
+  "vn": {
+    "run": 47817798586,
+    "verdict": "PASS",
+    "candidate": "04e32301f52cff1a2cd51be54d836a6f1ccc7a4f",
+    "checks": 10
+  },
+  "vn_plus_one": {
+    "run": 47819543834,
+    "structural": 0,
+    "checks": 54,
+    "behaviour": "PASS",
+    "candidate": "a6a7339ae03e892a57d55d904aa815b7510fdc46",
+    "extended": true,
+    "run_url": "https://github.com/shw097-team/PA-ASES/actions/runs/47819543834",
+    "product_subject_ok": true,
+    "verdict": "PASS"
+  },
+  "increment": "document revision history (document_versions table, /v1/documents/{id}/history, UI history table)",
+  "vn_preserved": true,
+  "manifest_sha256": "564d85819fdbca722230f55a264fd2f07817b7f0a5e1c7ce5407d9821dc50967",
+  "at": "2026-12-07T20:25:30.1200658+08:00"
+}

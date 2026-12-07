@@ -36,7 +36,7 @@
           "RECEIPT_TAMPER",
           "STALE_OR_FOREIGN_SUBJECT"
         ],
-        "checked_at": "2026-12-07T19:41:49+0800"
+        "checked_at": "2026-12-07T20:20:07+0800"
       }
     },
     "SRC06:T-ROUTE": {
@@ -90,7 +90,7 @@
           "RAW_MISSING:SRC06:T-RAW",
           "SKIP:SRC06:T-E2E"
         ],
-        "checked_at": "2026-12-07T19:41:49+0800"
+        "checked_at": "2026-12-07T20:20:08+0800"
       }
     },
     "SRC06:T-STALE": {
@@ -101,7 +101,7 @@
         "problems": [
           "STALE_OR_FOREIGN_SUBJECT"
         ],
-        "checked_at": "2026-12-07T19:41:49+0800"
+        "checked_at": "2026-12-07T20:20:08+0800"
       }
     },
     "SRC06:T-EMPTY": {
@@ -116,7 +116,7 @@
           "RECEIPT_TAMPER",
           "STALE_OR_FOREIGN_SUBJECT"
         ],
-        "checked_at": "2026-12-07T19:41:49+0800"
+        "checked_at": "2026-12-07T20:20:08+0800"
       }
     },
     "SRC06:T-ASSET": {
@@ -127,7 +127,7 @@
         "problems": [
           "STALE_OR_FOREIGN_SUBJECT"
         ],
-        "checked_at": "2026-12-07T19:41:49+0800"
+        "checked_at": "2026-12-07T20:20:08+0800"
       }
     },
     "SRC06:T-RERUN": {

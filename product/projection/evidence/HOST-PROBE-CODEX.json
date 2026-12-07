@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "HOST_CAPABILITY_PROBE",
   "host": "codex-local",
-  "checked_at": "2026-12-07T19:42:14+0800",
+  "checked_at": "2026-12-07T20:20:34+0800",
   "checks": {
     "python": {
       "version": "3.11.9",
@@ -18,16 +18,16 @@
     },
     "git_repo": {
       "ok": true,
-      "head": "77659847ec1c0e44956771057c7b2f7301512c4e"
+      "head": "360ad76f8ed869652ce6deeaf4f9acda7ffceb96"
     },
     "worktrees": {
       "ok": true,
       "count": 2,
-      "detail": "worktree C:/Projects/Agent_Workspace/PA-ASES_Workspace/_construction/PA-ASES-NATIVE-CONSTRUCTION/product\nHEAD 77659847ec1c0e44956771057c7b2f7301512c4e\nbranch refs/heads/session-2026-12-07-construction"
+      "detail": "worktree C:/Projects/Agent_Workspace/PA-ASES_Workspace/_construction/PA-ASES-NATIVE-CONSTRUCTION/product\nHEAD 360ad76f8ed869652ce6deeaf4f9acda7ffceb96\nbranch refs/heads/session-2026-12-07-construction"
     },
     "sqlite": {
       "ok": true,
-      "path": "C:\\Users\\user\\AppData\\Local\\Temp\\paases-probe-nad9_8t8\\probe.db",
+      "path": "C:\\Users\\user\\AppData\\Local\\Temp\\paases-probe-kjrr3xnw\\probe.db",
       "bytes": 8192
     },
     "filesystem_write": {
@@ -35,7 +35,7 @@
     },
     "loopback_http": {
       "ok": true,
-      "port": 5756
+      "port": 14412
     },
     "private_install": {
       "ok": true,

@@ -4,12 +4,12 @@
   "expected": "self-host chain readback",
   "observed": {
     "ok": true,
-    "vn_plus_one": "9b30cbb8f3afc283e97b52fec5e9718712a788cf4c4b4fc95a587fa60b2dfe5a",
-    "vn": "c67cfa75b61a4681205f811ab6e743757d2bf3b2b63b39ed4ffb5fcf22fff384"
+    "vn_plus_one": "3c71dfd4e316ce0b6a6891a30715c2cbdd65767a1339960c3337058f6f5de7fa",
+    "vn": "3a34c134ee6222f45847e1bcbb58619b2e9ed271f087bb6bf243969530624f93"
   },
-  "subject_digest": "7fa0ca3a5cc86bda73aa160fbec6986da07ffd324dda8a8daab59578b02298d6",
+  "subject_digest": "50e3b5c2c7b5ca9388731e13fdaf5e8305154184a70b301bedcbe9109c5a8862",
   "subject": "poc0",
   "scope": "B5-selfhost-local",
-  "started_at": "2026-12-07T19:42:02+0800",
-  "finished_at": "2026-12-07T19:42:02+0800"
+  "started_at": "2026-12-07T20:20:21+0800",
+  "finished_at": "2026-12-07T20:20:21+0800"
 }

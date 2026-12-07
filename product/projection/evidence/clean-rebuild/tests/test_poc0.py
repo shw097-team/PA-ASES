@@ -260,6 +260,18 @@ def test_ui_category_and_filter(tmp_path):
     assert "目前沒有符合的文件" in page2["_html"]
 
 
+def test_history_records_each_revision(store):
+    doc = store.create_document(content=A, file_name="a.txt", title="臺北")
+    store.patch_document(doc["doc_id"], expected_revision=1, title="更新")
+    store.delete_document(doc["doc_id"])
+    versions = store.get_history(doc["doc_id"])
+    assert [v["revision"] for v in versions] == [1, 2, 3]
+    assert versions[0]["title"] == "臺北"
+    assert versions[1]["title"] == "更新"
+    assert versions[2]["state"] == "deleted"
+    assert versions[0]["content_sha256"] == versions[2]["content_sha256"]
+
+
 def test_p0_33_refresh_state_matches_data(store):
     doc = store.create_document(content=A, file_name="a.txt", title="臺北")
     first = store.list_documents()

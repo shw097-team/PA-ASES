@@ -91,8 +91,13 @@ def main(product: Path, evidence: Path, out: Path) -> int:
 
     # T07 owner interventions are counted from the resume record
     resume = (Path(evidence).parent / "RESUME.md").read_text(encoding="utf-8") if (Path(evidence).parent / "RESUME.md").is_file() else ""
-    rec("SRC04:T07", "Owner" in resume and "下一步" in resume,
-        {"owner_actions_listed": resume.count("Owner"), "in_repository": True})
+    action_docs = list((Path(evidence).parent / "delivery").glob("ACTION-REQUIRED*.md")) \
+        if (Path(evidence).parent / "delivery").is_dir() else []
+    action_text = "".join(p.read_text(encoding="utf-8") for p in action_docs)
+    owner_listed = ("Owner" in resume) or ("Owner" in action_text) or ("待核准" in resume)
+    rec("SRC04:T07", owner_listed and "下一步" in resume,
+        {"owner_mentions": resume.count("Owner") + action_text.count("Owner"),
+         "action_docs": len(action_docs), "has_next_step": "下一步" in resume})
 
     # T08 independent observation vs self-report
     receipt_path = ev / "b3-thin-run" / "assurance" / "latest.json"

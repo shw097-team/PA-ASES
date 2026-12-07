@@ -1,24 +1,33 @@
 {
   "kind": "B3_LOCAL_EVIDENCE",
-  "generated_at": "2026-12-07T19:40:47.7671585+08:00",
-  "product_head": "b95a883e74657ab893bb04d92561dece573c78ed",
+  "generated_at": "2026-12-07T20:18:53.2124272+08:00",
+  "product_head": "2951f9abcb9f9226311ba73cf5148172fa435bd6",
   "spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
   "pytest": {
-    "log": "pytest-local.txt",
-    "exit": 0
+    "exit": 0,
+    "log": "pytest-local.txt"
   },
   "chain": {
+    "summary": {
+      "bundle_digest": "3a34c134ee6222f45847e1bcbb58619b2e9ed271f087bb6bf243969530624f93",
+      "assurance_verdict": "PASS",
+      "installed_version": "0.1.0",
+      "dist_digest": "48368e8c4af1187a531abb242a6535a209db93ebc89ceee26a31310113c45c73",
+      "subject_tree_digest": "fde86b3bac7cefdc49ef3779939736fb26c0ffb44a8757d04163e811bd477cf5"
+    },
+    "exit": 0,
+    "root": "b3-thin-run",
     "steps": [
       {
         "step": "compiler",
-        "bundle": "c67cfa75b61a4681205f811ab6e743757d2bf3b2b63b39ed4ffb5fcf22fff384"
+        "bundle": "3a34c134ee6222f45847e1bcbb58619b2e9ed271f087bb6bf243969530624f93"
       },
       {
         "step": "import",
-        "bundle_digest": "c67cfa75b61a4681205f811ab6e743757d2bf3b2b63b39ed4ffb5fcf22fff384",
-        "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\b3-thin-run\\exec\\imports\\c67cfa75b61a4681",
+        "bundle_digest": "3a34c134ee6222f45847e1bcbb58619b2e9ed271f087bb6bf243969530624f93",
+        "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\b3-thin-run\\exec\\imports\\3a34c134ee6222f4",
         "files": 6,
-        "dag_ref": "imports/c67cfa75b61a4681/dag.tsv"
+        "dag_ref": "imports/3a34c134ee6222f4/dag.tsv"
       },
       {
         "step": "execute",
@@ -40,22 +49,11 @@
         "version": "0.1.0"
       }
     ],
-    "status": "COMPLETE",
-    "root": "b3-thin-run",
-    "summary": {
-      "bundle_digest": "c67cfa75b61a4681205f811ab6e743757d2bf3b2b63b39ed4ffb5fcf22fff384",
-      "assurance_verdict": "PASS",
-      "installed_version": "0.1.0",
-      "dist_digest": "c87e7a165490ac94a0aba9d9921269787e9f78263a3d9072abea90f41ca8d0a3",
-      "subject_tree_digest": "e26c6c4b37092b328f8d4c9af12b655c070ff3a4182f5493e3e4141fdfaa9071"
-    },
-    "exit": 0
+    "status": "COMPLETE"
   },
   "assurance": {
-    "subject_tree_digest": "e26c6c4b37092b328f8d4c9af12b655c070ff3a4182f5493e3e4141fdfaa9071",
+    "subject_tree_digest": "fde86b3bac7cefdc49ef3779939736fb26c0ffb44a8757d04163e811bd477cf5",
     "verdict": "PASS",
-    "failures": [],
-    "receipt_digest": "b927552dace4cbd35c2d200de4ac201a4bf2ffa9b9973ba679616438ffc22208",
     "exact_set": [
       "SRC06:T-E2E",
       "SRC06:T-NEG",
@@ -66,15 +64,17 @@
       "SRC04:P0-31",
       "SRC04:P0-32",
       "SRC04:P0-48"
-    ]
+    ],
+    "receipt_digest": "5a3ed0765e30d410754abf35a835291816c5d58513992c667c0fab26d5045fa5",
+    "failures": []
   },
   "consume": {
+    "exit": 0,
     "result": {
       "verdict": "ACCEPTED",
       "problems": [],
-      "checked_at": "2026-12-07T19:40:47+08:00"
-    },
-    "exit": 0
+      "checked_at": "2026-12-07T20:18:53+08:00"
+    }
   },
   "qualification": "TEST_ENV_ONLY; formal verdict requires trust-root protected product subject (not present)"
 }

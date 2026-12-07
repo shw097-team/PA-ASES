@@ -156,8 +156,8 @@
     },
     {
       "path": "src/pa_ases/poc0/http.py",
-      "sha256": "1bcb3fa219d13b8efd7e142a26aa87fd5ffab8d39e9bde6a67b01e4b4715db3f",
-      "bytes": 18799
+      "sha256": "fca2db106c2983f64ab859d251abb30d2a73da24bc925edcf13b62e8066083cf",
+      "bytes": 19453
     },
     {
       "path": "src/pa_ases/poc0/maint.py",
@@ -166,13 +166,13 @@
     },
     {
       "path": "src/pa_ases/poc0/service.py",
-      "sha256": "6fe90ad1ba54c1b4274deef130e1473c40d3de210764e77737010b3f541aa892",
-      "bytes": 3943
+      "sha256": "e15453f301e4787465fa2ba2138371c33d9be451e0f54e2acaabfbda1c67fb6b",
+      "bytes": 4076
     },
     {
       "path": "src/pa_ases/poc0/store.py",
-      "sha256": "061250411eef0587970f1c26310c33a2c32a2d5501e808353cf6297ba5d3dac0",
-      "bytes": 19556
+      "sha256": "b75f768c95f0eb112f7a4fe2f9675853588d006b871a8403e59fcac15c9e46eb",
+      "bytes": 21088
     },
     {
       "path": "src/pa_ases/poc0_cases.py",
@@ -216,8 +216,8 @@
     },
     {
       "path": "delivery/ACCEPTANCE-REPORT.md",
-      "sha256": "7267b152062339a959cda2a1f908c86ffc9d90bd975673d203bdbd39cee46c8c",
-      "bytes": 5979
+      "sha256": "5fe5b58d9f84e7f71a6e2ee28f4e2d401c8be0d6d479a75d16727c554161e005",
+      "bytes": 6816
     },
     {
       "path": "delivery/CHANGE-REQUEST-product-qualification-seam.md",
@@ -226,8 +226,8 @@
     },
     {
       "path": "delivery/CLOSURE-REPORT.md",
-      "sha256": "f7cda072d3170cd11f0000ba4782978e008e555821bd94f2206a74493637dcf4",
-      "bytes": 2354
+      "sha256": "32b0bf1b5d19d726b6fbc1f8451ddd8bebbe778b9cfed89cee926a1793fe9431",
+      "bytes": 2457
     },
     {
       "path": "delivery/KNOWN-LIMITATIONS.md",
@@ -266,6 +266,6 @@
     }
   ],
   "file_count": 52,
-  "created_at": "2026-12-07T19:42:04+0800",
-  "dist_digest": "a6b97d42b274abb492b94cb3afc0ce7f3d8c9772b1ac0ab938ff3b300d2302a9"
+  "created_at": "2026-12-07T20:20:23+0800",
+  "dist_digest": "7ecb414d41324ef1bf4ac692799374a8654b5fa257a24185632f943f769bbf74"
 }

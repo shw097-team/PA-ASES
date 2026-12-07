@@ -191,7 +191,7 @@
         "receipt": {
           "key": "ok-1",
           "tool": "set-label",
-          "at": "2026-12-07T19:41:39+0800",
+          "at": "2026-12-07T20:19:57+0800",
           "postcondition": {
             "entity": "P1",
             "label": "VIP"

@@ -100,6 +100,9 @@ class App:
             m = re.fullmatch(r"/v1/documents/(\d+)/export", path)
             if m and method == "GET":
                 return 200, self.service.export(int(m.group(1)))
+            m = re.fullmatch(r"/v1/documents/(\d+)/history", path)
+            if m and method == "GET":
+                return 200, self.service.history(int(m.group(1)))
             if path == "/v1/categories" and method == "POST":
                 return 201, self.service.category(data.get("label", ""))
             if path == "/v1/tags" and method == "POST":
@@ -238,6 +241,10 @@ class App:
     def _detail_body(self, doc_id, flash, error):
         d = self.service.detail(doc_id)
         tags = " ".join(f"<span>#{esc(t['label'])}</span>" for t in d["tags"]) or "<span class='muted'>（無標籤）</span>"
+        versions = self.service.history(doc_id)["versions"]
+        hist_rows = "".join(
+            f"<tr><td>{v['revision']}</td><td>{esc(v['title'])}</td><td>{esc(v['state'])}</td>"
+            f"<td class='muted'>{esc(v['created_at'])}</td></tr>" for v in versions)
         return (
             (f"<div class='flash'>{esc(flash)}</div>" if flash else "") +
             (f"<div class='err'>{esc(error)}</div>" if error else "") +
@@ -253,6 +260,8 @@ class App:
             "<input name='label' placeholder='標籤名稱'><p><button>加上</button></p></form>"
             f"<h3>刪除</h3><form method='post' action='/ui/doc/{doc_id}/delete'>"
             "<p class='muted'>刪除後一般列表不再顯示；檔案可由備份還原。</p><p><button>刪除這份文件</button></p></form>"
+            "<h3>版本歷史</h3><table><tr><th>版本</th><th>標題</th><th>狀態</th><th>時間</th></tr>"
+            + (hist_rows or "<tr><td colspan='4' class='muted'>尚無歷史</td></tr>") + "</table>"
         )
 
     def _api_body(self):

@@ -14,7 +14,7 @@
     },
     "RCV": {
       "status": "HOLD",
-      "reason": "coverage 138/291; the protected verdict covers product-thin only",
+      "reason": "local coverage 137/291; protected verdict covers 53 cases",
       "evidence": [
         "GAP-MATRIX.json"
       ]
@@ -55,7 +55,7 @@
     "RCV"
   ],
   "verdict": "HOLD",
-  "coverage": 138,
+  "coverage": 137,
   "total": 291,
   "note": "no averaging; each dimension is separately conjunctive"
 }

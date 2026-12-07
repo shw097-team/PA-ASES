@@ -62,8 +62,9 @@
       "case_id": "SRC04:T07",
       "ok": true,
       "observed": {
-        "owner_actions_listed": 1,
-        "in_repository": true
+        "owner_mentions": 4,
+        "action_docs": 2,
+        "has_next_step": true
       },
       "note": ""
     },
@@ -73,7 +74,7 @@
       "observed": {
         "verdict": "ACCEPTED",
         "problems": [],
-        "checked_at": "2026-12-07T19:41:28+0800"
+        "checked_at": "2026-12-07T20:22:18+0800"
       },
       "note": ""
     },
@@ -166,7 +167,7 @@
           "EXACT_SET_MISMATCH",
           "MISSING_OR_EXTRA_CASE"
         ],
-        "checked_at": "2026-12-07T19:41:29+0800"
+        "checked_at": "2026-12-07T20:22:18+0800"
       },
       "note": ""
     },
@@ -207,7 +208,7 @@
           "RAW_MISSING:SRC06:T-RAW",
           "RECEIPT_TAMPER"
         ],
-        "checked_at": "2026-12-07T19:41:29+0800"
+        "checked_at": "2026-12-07T20:22:18+0800"
       },
       "note": ""
     },
@@ -229,7 +230,7 @@
           "RAW_MISSING:SRC06:T-RAW",
           "RECEIPT_TAMPER"
         ],
-        "checked_at": "2026-12-07T19:41:29+0800"
+        "checked_at": "2026-12-07T20:22:18+0800"
       },
       "note": ""
     },
@@ -305,7 +306,7 @@
       "case_id": "SRC04:T30",
       "ok": true,
       "observed": {
-        "scanned": 193103,
+        "scanned": 196126,
         "secret_markers": 0
       },
       "note": ""

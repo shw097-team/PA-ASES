@@ -52,6 +52,9 @@ class Service:
     def export(self, doc_id: int) -> dict:
         return self.store.export_document(int(doc_id))
 
+    def history(self, doc_id: int) -> dict:
+        return {"doc_id": int(doc_id), "versions": self.store.get_history(int(doc_id))}
+
     def patch(self, doc_id: int, body: dict, idempotency_key: str | None = None) -> dict:
         def run():
             return self.store.patch_document(

@@ -43,6 +43,16 @@ CREATE TABLE IF NOT EXISTS idempotency(
   created_at TEXT NOT NULL,
   PRIMARY KEY(scope, key)
 );
+CREATE TABLE IF NOT EXISTS document_versions(
+  doc_id INTEGER NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
+  revision INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  content BLOB NOT NULL,
+  content_sha256 TEXT NOT NULL,
+  state TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY(doc_id, revision)
+);
 CREATE INDEX IF NOT EXISTS idx_documents_state ON documents(state);
 """
 
@@ -113,6 +123,17 @@ class Store:
         cur.execute("INSERT OR REPLACE INTO meta(key,value) VALUES('store_revision',?)", (str(rev),))
         return rev
 
+    def _record_version(self, cur, doc_id: int) -> None:
+        row = cur.execute("SELECT * FROM documents WHERE id=?", (doc_id,)).fetchone()
+        if row is None:
+            return
+        cur.execute(
+            "INSERT OR REPLACE INTO document_versions(doc_id,revision,title,content,content_sha256,state,created_at)"
+            " VALUES(?,?,?,?,?,?,?)",
+            (doc_id, row["revision"], row["title"], row["content"], row["content_sha256"],
+             row["state"], now_iso()),
+        )
+
     @staticmethod
     def _row_doc(row) -> dict:
         return {
@@ -167,6 +188,7 @@ class Store:
                 (file_name, title, source_ref, content, digest, category_id, ts, ts),
             )
             doc_id = cur.execute("SELECT last_insert_rowid() AS id").fetchone()["id"]
+            self._record_version(cur, doc_id)
             store_rev = self._bump(cur)
             return {"doc_id": doc_id, "revision": 1, "deduplicated": False, "store_revision": store_rev}
 
@@ -283,6 +305,7 @@ class Store:
                 "UPDATE documents SET title=?,category_id=?,revision=revision+1,updated_at=? WHERE id=?",
                 (new_title, new_cat, now_iso(), doc_id),
             )
+            self._record_version(cur, doc_id)
             self._bump(cur)
             return {"doc_id": doc_id, "revision": row["revision"] + 1, "changed": True}
 
@@ -329,6 +352,7 @@ class Store:
                 "UPDATE documents SET state='deleted',deleted_at=?,updated_at=?,revision=revision+1 WHERE id=?",
                 (ts, ts, doc_id),
             )
+            self._record_version(cur, doc_id)
             self._bump(cur)
             return {"doc_id": doc_id, "state": "deleted", "revision": row["revision"] + 1}
 
@@ -354,6 +378,15 @@ class Store:
             if row is None:
                 raise PaAsesError("NOT_FOUND", "找不到這份文件")
             return bytes(row["content"])
+
+    def get_history(self, doc_id: int) -> list[dict]:
+        with self.connect() as cur:
+            if not cur.execute("SELECT 1 FROM documents WHERE id=?", (doc_id,)).fetchone() \
+                    and not cur.execute("SELECT 1 FROM document_versions WHERE doc_id=?", (doc_id,)).fetchone():
+                raise PaAsesError("NOT_FOUND", "找不到這份文件")
+            return [dict(r) for r in cur.execute(
+                "SELECT revision,title,content_sha256,state,created_at FROM document_versions"
+                " WHERE doc_id=? ORDER BY revision", (doc_id,))]
 
     def idempotent(self, scope: str, key: str | None, request_hash: str, fn):
         if not key:

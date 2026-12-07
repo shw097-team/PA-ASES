@@ -2,7 +2,7 @@
   "task": "S06",
   "status": "APPLIED",
   "attempt": 1,
-  "input_digest": "9b30cbb8f3afc283e97b52fec5e9718712a788cf4c4b4fc95a587fa60b2dfe5a",
+  "input_digest": "3c71dfd4e316ce0b6a6891a30715c2cbdd65767a1339960c3337058f6f5de7fa",
   "detail": {
     "ok": true,
     "cases": [
@@ -30,5 +30,5 @@
     "all_ok": true,
     "report": "artifacts/S06-thin-poc0.json"
   },
-  "at": "2026-12-07T19:42:01+0800"
+  "at": "2026-12-07T20:20:20+0800"
 }

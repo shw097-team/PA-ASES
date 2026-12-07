@@ -131,3 +131,16 @@ beta `01a24ffb-2754…`）時間窗 18:09:57–18:10:38 實際重疊，各自產
 此 verdict 由 trust-root `9467d4c` 的 `product-subject` job（無 secrets、`contents: read`）
 產生候選證據，再由 `evaluate` job 重判 raw digest／subject／expected／exit，並由
 `attest` job 綁定簽證。Maker 自產的 summary 或 exit code 不構成判定。
+
+## 14. B5：vN → vN+1（受保護 scoped qualification）
+
+| 項目 | vN | vN+1 |
+|---|---|---|
+| 候選 | `04e3230` | `a6a7339` |
+| run | `47817798586` | `47819543834` |
+| 受保護檢查 | 10（identity＋9 案） | **54（identity＋53 案）** |
+| 增量 | — | 文件版本歷史（每次建立／修改／刪除寫入 `document_versions`，API `/history`、UI 顯示） |
+| vN 保全 | — | vN 分支與 verdict 未變更 |
+
+vN+1 的 53 案涵蓋 PoC0 全 50 案與 SRC06 T-E2E/T-NEG/T-RAW，全部由同一受保護接縫重判；
+這同時把 B4 的 PoC0 50 案納入正式證據（受保護覆蓋 53/291）。

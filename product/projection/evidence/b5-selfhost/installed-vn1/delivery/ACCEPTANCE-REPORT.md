@@ -115,3 +115,19 @@ beta `01a24ffb-2754…`）時間窗 18:09:57–18:10:38 實際重疊，各自產
 - 已覆蓋 106/291（36.4%）。
 - 其餘 185 案分類見 `evidence/GAP-MATRIX.json`：受保護／事故 gate、證據流程 gate、
   跨宿主安裝、工程 T 未實作。**未覆蓋者一律不計入任何 PASS。**
+
+## 13. 受保護 B3 正式 verdict（trust-root）
+
+| 項目 | 值 |
+|---|---|
+| run | `47817798586`（repository_dispatch，`scope=product-thin`） |
+| candidate | `04e32301f52cff1a2cd51be54d836a6f1ccc7a4f`（根層產品樹） |
+| verdict | **PASS** |
+| product_subject | **ok = true**；10/10 檢查（identity + 9 案） |
+| structural / behaviour / extended | 0 / PASS / true |
+| attestation | `attested-result` artifact 已產生（attest job success） |
+| 失敗前例 | run `47816903716`（接縫路徑 bug）已 fail-closed，未誤發 PASS |
+
+此 verdict 由 trust-root `9467d4c` 的 `product-subject` job（無 secrets、`contents: read`）
+產生候選證據，再由 `evaluate` job 重判 raw digest／subject／expected／exit，並由
+`attest` job 綁定簽證。Maker 自產的 summary 或 exit code 不構成判定。

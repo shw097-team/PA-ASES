@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "store_id": "poc0",
+  "store_revision": 1,
+  "db_sha256": "1e2bf1960680bec16ab6cf117c35e2a7ae62a3ee1ee7fcb47fe22c88584c6e65",
+  "byte_count": 65536,
+  "counts": {
+    "documents_active": 1,
+    "documents_deleted": 0,
+    "categories": 0,
+    "tags": 0,
+    "links": 0,
+    "store_revision": 1
+  },
+  "created_at": "2026-12-07T20:19:21+0800"
+}

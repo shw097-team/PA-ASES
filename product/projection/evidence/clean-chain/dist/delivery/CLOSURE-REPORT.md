@@ -24,6 +24,7 @@
 14. S04：Codex Local 真探針 VERIFIED_LOCAL；Chat/Work 維持 LIMITED。
 15. PoC1／PoC2：Q01–Q12 與 semantic S01–S12 各 12/12 通過（合成、無 live）。
 16. 驗收覆蓋 106/291（36.4%）；剩餘 185 案已分類，受保護與跨宿主項待 Owner。
+17. **受保護 B3 verdict PASS**（run 47817798586，product_subject 10/10，attestation 成立）。
 
 ## 未完成（阻斷）
 

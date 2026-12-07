@@ -7,9 +7,9 @@
     "doc_id": 1,
     "revision": 1
   },
-  "subject_digest": "7fa0ca3a5cc86bda73aa160fbec6986da07ffd324dda8a8daab59578b02298d6",
+  "subject_digest": "50e3b5c2c7b5ca9388731e13fdaf5e8305154184a70b301bedcbe9109c5a8862",
   "subject": "poc0",
   "scope": "B5-selfhost-local",
-  "started_at": "2026-12-07T19:42:03+0800",
-  "finished_at": "2026-12-07T19:42:03+0800"
+  "started_at": "2026-12-07T20:20:21+0800",
+  "finished_at": "2026-12-07T20:20:22+0800"
 }
