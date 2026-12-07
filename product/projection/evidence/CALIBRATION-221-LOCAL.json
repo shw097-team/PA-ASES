@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "CALIBRATION_LOCAL",
+  "generated_at": "2026-12-08T04:00:00+08:00",
+  "scope": "product-thin",
+  "candidate_sha": "22aa32e86e81b3c35eb27b5b121a3dc93d60f582",
+  "harness_cases": 221,
+  "verdict": "PASS",
+  "cases_passed": 221,
+  "new_case": {
+    "case_id": "CTRL01:PB-G06",
+    "exit": 0,
+    "observed": {
+      "v1": "0.1.0",
+      "v2": "0.2.0",
+      "install1": true,
+      "install2_version": "0.2.0",
+      "lkg": true,
+      "verify2": {
+        "ok": true,
+        "version": "0.2.0",
+        "problem": null
+      },
+      "functional2": true,
+      "bad": {
+        "ok": false,
+        "problem": "FILE_DIGEST",
+        "bad": [
+          "src/pa_ases/util.py"
+        ]
+      },
+      "rollback_version": "0.1.0",
+      "after": {
+        "ok": true,
+        "version": "0.1.0"
+      },
+      "rollback_functional": true,
+      "fixed": {
+        "ok": true,
+        "version": "0.2.0"
+      },
+      "fixed_functional": true
+    }
+  },
+  "environment": {
+    "os": "Windows",
+    "line_endings": "candidate materialised with LF normalisation"
+  }
+}

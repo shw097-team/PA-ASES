@@ -1,4 +1,4 @@
-# 剩餘 71 案裁定（R8）
+# 剩餘 70 案裁定（R8）
 
 本檔逐案裁定剩餘責任；不是 PASS。
 
@@ -77,7 +77,7 @@
 - `CTRL01:G05` — independent trust domain/JQ（證據：—）
 - `CTRL01:G07` — matched A/B measurement（證據：—）
 
-## PARTIAL_EVIDENCE（14）
+## PARTIAL_EVIDENCE（13）
 
 - `SRC04:T21` — trusted producer chain not independently adjudicated（證據：manifest scope/subject bindings）
 - `SRC04:T29` — aggregate SHA/source adjudication not performed（證據：workflow required checks）
@@ -88,7 +88,6 @@
 - `SRC06:G-INTENT` — independent RDR review not performed（證據：discovery trace (AC01/T01)）
 - `SRC06:G-HOST` — per-host install/trigger evidence is session-level（證據：probe T06/AC-003）
 - `CTRL01:PB-G02` — reviewer independent reverse-check pending（證據：AC01 trace）
-- `CTRL01:PB-G06` — native artifact roundtrip pending（證據：T14/AC16）
 - `CTRL01:PB-G08` — A0-A6/profile boundary audit pending（證據：four packs/AC01）
 - `CTRL01:BX07` — re-install readback pending（證據：Chat/Work install evidence）
 - `CTRL01:G04` — eight-self narrative pending（證據：concurrency (AC08)）

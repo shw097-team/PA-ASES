@@ -126,3 +126,24 @@ def rollback(dest: Path) -> dict:
     manifest = read_json(dest / MANIFEST)
     return {"restored_version": manifest["version"], "dist_digest": manifest["dist_digest"],
             "kept_failed": str(failed), "at": now_iso()}
+
+
+def verify_install(dest: Path) -> dict:
+    """Re-adjudicate an installed tree against its own manifest (CTRL01:PB-G06)."""
+    dest = Path(dest)
+    manifest_path = dest / MANIFEST
+    if not manifest_path.is_file():
+        return {"ok": False, "problem": "MANIFEST_MISSING", "version": None, "bad": []}
+    manifest = read_json(manifest_path)
+    body = {k: v for k, v in manifest.items() if k != "dist_digest"}
+    if sha256_bytes(canonical_json(body).encode("utf-8")) != manifest.get("dist_digest"):
+        return {"ok": False, "problem": "MANIFEST_DIGEST",
+                "version": manifest.get("version"), "bad": []}
+    bad = []
+    for item in manifest.get("files", []):
+        target = dest / item["path"]
+        if not target.is_file() or sha256_file(target) != item["sha256"]:
+            bad.append(item["path"])
+    return {"ok": not bad, "problem": None if not bad else "FILE_DIGEST",
+            "version": manifest.get("version"), "bad": bad,
+            "file_count": len(manifest.get("files", []))}

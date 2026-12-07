@@ -4,9 +4,9 @@
 
 | 項 | 值 |
 |---|---|
-| 現行 trust-root | `1a1a090a4b56ca3d341b7598b85305f2141713cf`（**214 案＋trace 完整性**） |
-| 正式 verdict | run **47903478544** PASS，**222/222** checks（7 required checks，trace 291×5 全 true） |
-| 候選 | 220 案（已升格） |
+| 現行 trust-root | `ead6f802d1198294fca76a2cb54f88726d0bac2a`（**214 案＋trace 完整性**） |
+| 正式 verdict | run **47947466273** PASS，**223/223** checks（7 required checks，trace 291×5 全 true） |
+| 候選 | 221 案（已升格） |
 | 剩餘 | **77**（0 unresolved） |
 
 ## 2. Exact set（215，正式）
@@ -23,6 +23,6 @@
 `promotion` environment 與 workflow 已就位；environment secret 需 Owner UI（憑證無 Secrets 權限）。
 
 ## 4. 聲明
-- VERIFIED：220 案（222/222）
+- VERIFIED：221 案（223/223）
 - 214 案：已升格，正式 verdict PASS
 - CLOSED：未成立（88 案、D10 真資料、JQ 簽署）

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "QUALIFICATION_PRODUCT_SUBJECT_FORMAL",
+  "generated_at": "2026-12-08T07:51:00+08:00",
+  "verdict": "PASS",
+  "scope": "product-thin",
+  "candidate_sha": "22aa32e86e81b3c35eb27b5b121a3dc93d60f582",
+  "run": {
+    "id": "47947466273",
+    "url": "https://github.com/shw097-team/PA-ASES/actions/runs/47947466273"
+  },
+  "trust_root": {
+    "commit": "ead6f802d1198294fca76a2cb54f88726d0bac2a",
+    "exact_set": 221
+  },
+  "product_subject": {
+    "ok": true,
+    "checks": 223,
+    "all_true": true
+  },
+  "required_checks": {
+    "candidate_map": true,
+    "metamorphic": true,
+    "trace_integrity": true,
+    "structural": true,
+    "behaviour": true,
+    "extended_calibration": true,
+    "product_subject": true
+  },
+  "jq": {
+    "J1_exact_set": true,
+    "J2_oracle_immutable": true,
+    "J3_raw_adjudication": true,
+    "J4_required_checks": true,
+    "J5_independent_authority": "PENDING_INDEPENDENT_SIGNOFF"
+  },
+  "trace_integrity": {
+    "ok": true,
+    "checks": {
+      "count_291": true,
+      "unique": true,
+      "required_columns": true,
+      "links_resolve": true,
+      "phases_resolve": true,
+      "expected_matches_frozen": true
+    },
+    "cases": 291,
+    "links": 324,
+    "phases": 291,
+    "drift": []
+  },
+  "manifest_sha256": "555a4e3ccc4ec93e84d0686b0a9ffffa534f90343a990b91469524eca0557c54",
+  "promotion": {
+    "old": "1a1a090a4b56ca3d341b7598b85305f2141713cf",
+    "new": "ead6f802d1198294fca76a2cb54f88726d0bac2a",
+    "receipt": "evidence/PROMOTION-RECEIPT-221.json"
+  }
+}
