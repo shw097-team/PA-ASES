@@ -1,23 +1,25 @@
 {
   "schema_version": 1,
   "kind": "PROMOTION_MANIFEST",
-  "expected_old": "04433e1e538853a10626b884616f2b04907c11f0",
+  "expected_old": "41602331619f10986fa2c91f5ce036d45fc4e20b",
   "candidate_sha": "e53b355ee6a93b3d350df9b0e2d9982d2829bb45",
   "harness_cases": 208,
   "observed_sha256": "48d930fb46ed743a29ce5127e013cd8ca8a4afd6ea114db981937c73198f27c3",
   "oracle_sha256": "dec06d1b33cc4dbd3febcf90edffc43bb5b203a0392de44f1d33710476394d7e",
   "harness_sha256": "630f552b93b3a72269668b44f867f65b5a31a6dddab54b77f572ccf2c2ca550e",
-  "cr_sha256": "b668b678142a747e18e0300909e1d0cbaca6cda07c4a39fca747b546421f5d1a",
+  "cr_sha256": "62974ffa21751950e3dca033d29e1612d5fe75c129707b52e7253a26bd92c033",
   "calibration": "PASS_LOCAL",
-  "evidence": "qualification/evidence/QUALIFICATION-B7-FORMAL-205.json",
+  "evidence": "qualification/evidence/QUALIFICATION-B7-FORMAL-208.json",
   "evidence_files": {
     "qualification/evidence/B7-CLOSING-PACKAGE.json": "d12b903f83252381fab1c8db61f85db23ab9482fff1dec4d14975c4e828349c2",
     "qualification/evidence/PROMOTION-RECEIPT-200.json": "d071a824d9c4893dc3005e08debf1bd05bbcbbeadda8688c54bbced51fc49c39",
     "qualification/evidence/PROMOTION-RECEIPT-203.json": "41e00faede699aa4a63c26d52059108c9209033eb4aad9793315158d6d03a4a8",
     "qualification/evidence/PROMOTION-RECEIPT-205.json": "e0d6ef8b78c24992c4b29bdfdfd40cfa248faed30edb23b2df3cb9b496d33660",
+    "qualification/evidence/PROMOTION-RECEIPT-208.json": "639c6c46771165e8f0d77eb79ae5c529b3910c2a1a5b142ee36de1824689b44b",
     "qualification/evidence/QUALIFICATION-B7-FORMAL-200.json": "00462e6670d2512e4e4fb029f75dc24e1ad19feed3905d9ac103910a84b98195",
     "qualification/evidence/QUALIFICATION-B7-FORMAL-203.json": "ec56b9ae539c76883c459eb03f54cb1197a8f312569a4a682923fd967793d09f",
     "qualification/evidence/QUALIFICATION-B7-FORMAL-205.json": "945e45696dd2471a01274f236aad6c056c59c59a60be6622807529783c6db3fe",
+    "qualification/evidence/QUALIFICATION-B7-FORMAL-208.json": "7e6eabadefc255c765a5bb8e9a0292edc4f99b869a1774e8740f27a4c65330a9",
     "qualification/evidence/REMAINING-ADJUDICATION.json": "9eb15658d226bfa7b7bfcbd74f4ebaf865e757b92eb5e65bd144e0e485488334"
   }
 }
