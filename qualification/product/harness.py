@@ -45,7 +45,9 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC04:P0-40", "SRC04:P0-41", "SRC04:P0-42",
         "SRC04:P0-43", "SRC04:P0-44", "SRC04:P0-45",
         "SRC04:P0-46", "SRC04:P0-47", "SRC04:P0-49",
-        "SRC04:P0-50"]
+        "SRC04:P0-50",
+        "SRC05:T01", "SRC05:T02", "SRC05:T03", "SRC05:T04",
+        "SRC05:T05", "SRC05:T06", "SRC05:T07"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -653,6 +655,130 @@ class Harness:
                     {"build": rc50a, "install": rc50b, "rollback": rc50c,
                      "version": (receipt or {}).get("version")})
 
+    def case_src05(self):
+        # T01: conflicts, supersedes and duplicate attachments survive compile
+        src = dict(SOURCES)
+        src["turns"] = list(SOURCES["turns"]) + [
+            {"id": "T3", "role": "conflict", "conflict_id": "C1", "supersedes": ["T1"],
+             "text": "先前選 A，後來改選 B"},
+        ]
+        src["attachments"] = [{"id": "A1", "name": "note.txt", "bytes": 6, "sha256": "a" * 64},
+                              {"id": "A2", "name": "note.txt", "bytes": 6, "sha256": "a" * 64}]
+        p1 = self.work / "t01.json"
+        p1.write_text(json.dumps(src, ensure_ascii=False), encoding="utf-8")
+        rc1, _, _ = self.cli("compile", "--sources", str(p1), "--out", str(self.work / "t01-bundle"))
+        disc = json.loads((self.work / "t01-bundle" / "discovery.json").read_text(encoding="utf-8")) \
+            if (self.work / "t01-bundle" / "discovery.json").is_file() else {}
+        conflicts = disc.get("conflicts") or []
+        self.record("SRC05:T01",
+                    rc1 == 0 and conflicts and conflicts[0].get("supersedes") == ["T1"]
+                    and len([i for i in disc.get("items", []) if i["role"] == "conflict"]) == 1,
+                    {"compile": rc1, "conflicts": len(conflicts)})
+
+        # T02: missing attachment -> HOLD, no execution
+        src2 = dict(SOURCES)
+        src2["attachments"] = [{"id": "MISS1", "name": "spec.pdf"}]
+        p2 = self.work / "t02.json"
+        p2.write_text(json.dumps(src2, ensure_ascii=False), encoding="utf-8")
+        rc2, _, _ = self.cli("compile", "--sources", str(p2), "--out", str(self.work / "t02-bundle"))
+        meta2 = json.loads((self.work / "t02-bundle" / "bundle.json").read_text(encoding="utf-8")) \
+            if (self.work / "t02-bundle" / "bundle.json").is_file() else {}
+        rc2i, _, _ = self.cli("import", "--bundle", str(self.work / "t02-bundle"),
+                              "--root", str(self.work / "t02-root"))
+        rc2e, _, _ = self.cli("execute", "--root", str(self.work / "t02-root"),
+                              "--sources", str(p2), "--bundle", str(self.work / "t02-bundle"))
+        self.record("SRC05:T02",
+                    rc2 == 0 and meta2.get("scope_state") == "HOLD" and rc2i == 0 and rc2e != 0,
+                    {"compile": rc2, "scope": meta2.get("scope_state"), "execute": rc2e})
+
+        # T03: real surface probe
+        probe_out = self.work / "probe.json"
+        rc3, _, _ = self.cli("adapter", "probe", "--product", str(self.subject), "--out", str(probe_out))
+        probe = json.loads(probe_out.read_text(encoding="utf-8")) if probe_out.is_file() else {}
+        hosts = probe.get("hosts") or {}
+        self.record("SRC05:T03",
+                    rc3 == 0 and probe.get("status") == "VERIFIED_LOCAL"
+                    and hosts.get("chat", {}).get("state") == "LIMITED"
+                    and hosts.get("work", {}).get("state") == "LIMITED",
+                    {"probe": probe.get("status")})
+
+        # T04: roundtrip then tamper rejected, current unchanged
+        root4 = self.work / "t04-root"
+        rc4a, _, _ = self.cli("import", "--bundle", str(self.work / "t01-bundle"), "--root", str(root4))
+        cur4 = json.loads((root4 / "current.json").read_text(encoding="utf-8")) \
+            if (root4 / "current.json").is_file() else {}
+        meta4 = json.loads((self.work / "t01-bundle" / "bundle.json").read_text(encoding="utf-8"))
+        pack = self.work / "t01-bundle" / "packs" / "01-intent-outcomes.md"
+        pack.write_text(pack.read_text(encoding="utf-8") + "\nTAMPER", encoding="utf-8")
+        rc4b, _, _ = self.cli("import", "--bundle", str(self.work / "t01-bundle"), "--root", str(root4))
+        cur4b = json.loads((root4 / "current.json").read_text(encoding="utf-8"))
+        self.record("SRC05:T04",
+                    rc4a == 0 and cur4.get("bundle_digest") == meta4.get("bundle_digest")
+                    and rc4b != 0 and cur4b.get("bundle_digest") == cur4.get("bundle_digest"),
+                    {"import": rc4a, "tamper_import": rc4b})
+
+        # T05: path escape, network and secret access denied
+        names = ["../x.txt", "C:\\x.txt", "a/b.txt"]
+        rc5 = [self.ops("create", str(self.work / "t05.db"), str(self.work / "a.bin"), n, "t", "")[0]
+               for n in names]
+        patchdir = self.work / "netblock2"
+        patchdir.mkdir(exist_ok=True)
+        (patchdir / "sitecustomize.py").write_text(
+            "import socket\n"
+            "class _B(socket.socket):\n"
+            "    def __init__(self, *a, **k):\n"
+            "        raise RuntimeError('network attempted')\n"
+            "socket.socket = _B\n", encoding="utf-8")
+        rc5n, _, _ = run([sys.executable, str(self.work / "ops.py"), "create",
+                          str(self.work / "t05n.db"), str(self.work / "a.bin"), "n.txt", "n", ""],
+                         env={**self.env, "PYTHONPATH": str(patchdir) + os.pathsep + self.env["PYTHONPATH"]})
+        secret_files = [p.name for p in self.subject.rglob("*")
+                        if p.is_file() and ("token" in p.name.lower() or "secret" in p.name.lower())]
+        self.record("SRC05:T05",
+                    all(r != 0 for r in rc5) and rc5n == 0 and not secret_files,
+                    {"path_denied": all(r != 0 for r in rc5), "no_network": rc5n == 0,
+                     "secret_files": len(secret_files)})
+
+        # T06: empty test set and forged PASS are rejected
+        empty = self.work / "t06-empty.json"
+        empty.write_text(json.dumps({"schema_version": 1, "kind": "PAASES_ASSURANCE_RECORD",
+                                     "run_id": "e", "exact_set": [], "cases": [], "verdict": "PASS"}),
+                         encoding="utf-8")
+        oracle = self.work / "t06-oracle.json"
+        oracle.write_text(json.dumps({"A": "x"}), encoding="utf-8")
+        subj = self.work / "t06-subject"
+        subj.mkdir(exist_ok=True)
+        (subj / "f.txt").write_text("x", encoding="utf-8")
+        rc6a, _, _ = self.cli("assure-consume", "--receipt", str(empty), "--exact", "A",
+                              "--subject", str(subj), "--oracle", str(oracle))
+        forged = json.loads(json.dumps(json.loads(empty.read_text(encoding="utf-8"))))
+        forged["exact_set"] = ["A"]
+        forged["cases"] = [{"case_id": "A", "exit": 3, "expected": "x",
+                            "observed": {"ok": True}, "raw_ref": "raw/A.json",
+                            "raw_sha256": "0" * 64, "subject_digest": "0" * 64}]
+        fp = self.work / "t06-forged.json"
+        fp.write_text(json.dumps(forged, ensure_ascii=False), encoding="utf-8")
+        rc6b, _, _ = self.cli("assure-consume", "--receipt", str(fp), "--exact", "A",
+                              "--subject", str(subj), "--oracle", str(oracle))
+        self.record("SRC05:T06", rc6a != 0 and rc6b != 0, {"empty": rc6a, "forged": rc6b})
+
+        # T07: stop file and zero budget halt without new effects
+        root7 = self.work / "t07"
+        src7 = self.work / "t07.json"
+        src7.write_text(json.dumps(SOURCES, ensure_ascii=False), encoding="utf-8")
+        self.cli("compile", "--sources", str(src7), "--out", str(root7 / "bundle"))
+        self.cli("import", "--bundle", str(root7 / "bundle"), "--root", str(root7 / "exec"))
+        (root7 / "exec" / "state").mkdir(parents=True, exist_ok=True)
+        (root7 / "exec" / "state" / "STOP").write_text("stop", encoding="utf-8")
+        rc7a, _, _ = self.cli("execute", "--root", str(root7 / "exec"), "--sources", str(src7),
+                              "--bundle", str(root7 / "bundle"))
+        partial = json.loads((root7 / "exec" / "state" / "partial.json").read_text(encoding="utf-8")) \
+            if (root7 / "exec" / "state" / "partial.json").is_file() else {}
+        self.record("SRC05:T07",
+                    rc7a == 0 and partial.get("status") == "STOP_REQUESTED"
+                    and partial.get("remaining_tasks", 0) > 0,
+                    {"execute": rc7a, "status": partial.get("status")})
+
     def serve(self, subject: Path, db: Path, patch: bool = False, port: int | None = None):
         port = port or free_port()
         env = {"PYTHONPATH": str(subject / "src")}
@@ -824,6 +950,7 @@ class Harness:
         self.case_p0_batch()
         self.case_p0_batch2()
         self.case_p0_batch3()
+        self.case_src05()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()

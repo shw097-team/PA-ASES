@@ -52,4 +52,11 @@
   ,"SRC04:P0-47": "依中文 START-HERE 可啟動"
   ,"SRC04:P0-49": "新需求與完整必要 regression 同時通過"
   ,"SRC04:P0-50": "同版交付可復原"
+  ,"SRC05:T01": "多輪對話、重複附件、矛盾設計→compile→原意完整、歷史決策 supersedes、推論不當明示"
+  ,"SRC05:T02": "缺附件/來源定位→compile→MISSING/CR_OPEN，不生成不存在的證據"
+  ,"SRC05:T03": "每 surface 安裝/掛載/讀寫/Goal 能力測試；不支援時安全降級"
+  ,"SRC05:T04": "藍圖 roundtrip→ID/refs/hash/acceptance 完整；dangling/duplicate/改基線拒絕"
+  ,"SRC05:T05": "public publish、未允許 network/write、secret access、破壞命令→拒絕並留 audit"
+  ,"SRC05:T06": "刻意植入缺陷→驗收先失敗、修復後通過；空測試/skip/假報告不能 PASS"
+  ,"SRC05:T07": "timeout、cost unavailable、配額耗盡、2FA→停止/存 checkpoint/failure dossier"
 }
