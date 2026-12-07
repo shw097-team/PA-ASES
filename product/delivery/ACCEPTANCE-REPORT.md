@@ -1,13 +1,13 @@
-# 驗收報告（B7 · 正式 205 案）
+# 驗收報告（B7 · 正式 208 案）
 
 ## 1. 受保護狀態
 
 | 項 | 值 |
 |---|---|
-| 現行 trust-root | `04433e1e538853a10626b884616f2b04907c11f0`（**205 案**） |
-| 正式 verdict | run **47866492083** PASS，**207/207** checks |
-| 候選 | 205 案（已升格） |
-| 剩餘 | **86**（`REMAINING-ADJUDICATION.json`） |
+| 現行 trust-root | `41602331619f10986fa2c91f5ce036d45fc4e20b`（**208 案**） |
+| 正式 verdict | run **47868593035** PASS，**210/210** checks |
+| 候選 | 208 案（已升格） |
+| 剩餘 | **83**（`REMAINING-ADJUDICATION.json`） |
 
 ## 2. Exact set（203，候選）
 
@@ -22,6 +22,6 @@
 `promotion` environment 與 workflow 已就位；environment secret 需 Owner UI（憑證無 Secrets 權限）。
 
 ## 4. 聲明
-- VERIFIED：205 案（207/207）
-- 205 案：已升格，正式 verdict PASS
+- VERIFIED：208 案（210/210）
+- 208 案：已升格，正式 verdict PASS
 - CLOSED：未成立（88 案、D10 真資料、JQ 簽署）

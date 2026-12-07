@@ -2,12 +2,12 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 205,
-  "remaining": 86,
+  "executed": 208,
+  "remaining": 83,
   "counts": {
     "HUMAN_REQUIRED": 18,
     "PARTIAL_EVIDENCE": 26,
-    "EVIDENCE_AVAILABLE": 24,
+    "EVIDENCE_AVAILABLE": 21,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
     "UNRESOLVED": 3,
@@ -552,22 +552,6 @@
       "blocker": "vN+1 protected run for this batch pending"
     },
     {
-      "case_id": "CTRL01:BX04",
-      "expected": "永久 runtime/providers/信任根完整 pin 與重建清冊",
-      "class": "BOOTSTRAP",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "core manifest/pins",
-      "blocker": "adjudication pending"
-    },
-    {
-      "case_id": "CTRL01:BX05",
-      "expected": "移除臨時 Seed Prompt、ad hoc 工件轉換及人工工程接線",
-      "class": "BOOTSTRAP",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "bx-check BX05",
-      "blocker": "adjudication pending"
-    },
-    {
       "case_id": "CTRL01:BX06",
       "expected": "乾淨 workspace 真重建/功能實跑",
       "class": "BOOTSTRAP",
@@ -597,14 +581,6 @@
       "class": "BOOTSTRAP",
       "status": "EVIDENCE_AVAILABLE",
       "evidence": "P0-50/T22",
-      "blocker": "adjudication pending"
-    },
-    {
-      "case_id": "CTRL01:BX10",
-      "expected": "無隱藏 workspace 狀態、未記錄人工工程步驟或未授權效果",
-      "class": "BOOTSTRAP",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "clean rebuild + seam",
       "blocker": "adjudication pending"
     },
     {

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "QUALIFICATION_PRODUCT_SUBJECT_FORMAL",
+  "generated_at": "2026-12-08T00:38:40+08:00",
+  "verdict": "PASS",
+  "scope": "product-thin",
+  "candidate_sha": "e53b355ee6a93b3d350df9b0e2d9982d2829bb45",
+  "run": {
+    "id": "47868593035",
+    "url": "https://github.com/shw097-team/PA-ASES/actions/runs/47868593035"
+  },
+  "trust_root": {
+    "commit": "41602331619f10986fa2c91f5ce036d45fc4e20b",
+    "exact_set": 208
+  },
+  "product_subject": {
+    "ok": true,
+    "checks": 210,
+    "all_true": true
+  },
+  "required_checks": {
+    "candidate_map": true,
+    "metamorphic": true,
+    "structural": true,
+    "behaviour": true,
+    "extended_calibration": true,
+    "product_subject": true
+  },
+  "jq": {
+    "J1_exact_set": true,
+    "J2_oracle_immutable": true,
+    "J3_raw_adjudication": true,
+    "J4_required_checks": true,
+    "J5_independent_authority": "PENDING_INDEPENDENT_SIGNOFF"
+  },
+  "manifest_sha256": "38200bc3d2aa32374f33ee3a16554494a3b95a8b2387f49338ad95183cc37a3b",
+  "promotion": {
+    "old": "04433e1e538853a10626b884616f2b04907c11f0",
+    "new": "41602331619f10986fa2c91f5ce036d45fc4e20b",
+    "receipt": "evidence/PROMOTION-RECEIPT-208.json"
+  }
+}
