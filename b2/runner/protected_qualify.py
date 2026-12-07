@@ -62,7 +62,16 @@ PRODUCT_THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
                 "SRC05:AC-019", "SRC05:AC-020", "SRC05:AC-022",
                 "CTRL01:AC13", "CTRL01:AC06",
                 "CTRL01:AC01", "CTRL01:AC02", "CTRL01:AC05", "CTRL01:AC12",
-                "SRC05:AC-005", "SRC05:AC-007", "SRC05:AC-011", "SRC05:AC-014"]
+                "SRC05:AC-005", "SRC05:AC-007", "SRC05:AC-011", "SRC05:AC-014",
+                "SRC04:Q01", "SRC04:Q05", "SRC04:Q10", "SRC04:Q11", "SRC04:Q12",
+                "SRC04:semantic:S03", "SRC04:semantic:S05", "SRC04:semantic:S06",
+                "SRC04:semantic:S09", "SRC04:semantic:S10",
+                "SRC04:T14", "SRC04:T26", "SRC05:AC-012", "SRC05:T22",
+                "SRC04:semantic:S01", "SRC04:semantic:S02", "SRC04:semantic:S04",
+                "SRC04:semantic:S11", "SRC04:semantic:S12",
+                "SRC04:Q03", "SRC04:Q04", "SRC04:Q07", "SRC04:Q08", "SRC04:Q09",
+                "SRC04:T02", "SRC04:T03", "SRC04:T04", "SRC04:T05", "SRC04:T06",
+                "SRC04:T09", "SRC04:T11", "SRC04:T12", "SRC04:T13", "SRC04:T15"]
 
 
 def verify_product_subject(base, cand, scope):

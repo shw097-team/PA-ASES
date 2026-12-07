@@ -515,6 +515,323 @@
       "config": true,
       "secret_hits": [],
       "remote_urls": []
+    },
+    "SRC04:Q01": {
+      "early": [
+        "d1"
+      ],
+      "late": [
+        "d1",
+        "d2"
+      ],
+      "source": "synthetic",
+      "adjusted": false
+    },
+    "SRC04:Q05": {
+      "same": true,
+      "version_diff": true,
+      "data_diff": true,
+      "cash": "998993.79"
+    },
+    "SRC04:Q10": {
+      "kill_code": "KILLED",
+      "fills": 1,
+      "orders": 1
+    },
+    "SRC04:Q11": {
+      "instruct": "PENDING",
+      "confirm": "APPLIED",
+      "dup": "DUPLICATE_FILL",
+      "status": "OBSERVED",
+      "fills": 1
+    },
+    "SRC04:Q12": {
+      "leaks": false,
+      "redacted": "api-key *** ledger 998993.79",
+      "digest_len": 64,
+      "reregister": "PaAsesError",
+      "verdict": "PASS",
+      "verdict_low": "FAIL",
+      "amend_no_reason": "PaAsesError",
+      "trials": 1,
+      "note_zh": true
+    },
+    "SRC04:semantic:S03": {
+      "before": 0,
+      "after": 1,
+      "times": [
+        "2026-01-01",
+        "2025-12-31",
+        "2026-02-01"
+      ],
+      "source": "hr",
+      "version": 3,
+      "assertion": "OBSERVED"
+    },
+    "SRC04:semantic:S05": {
+      "empty": "INVALID_REFERENCE",
+      "tool": "DENIED_TOOL",
+      "scope": "DENIED_SCOPE",
+      "stale": "VERSION_CONFLICT",
+      "labels": {}
+    },
+    "SRC04:semantic:S06": {
+      "code": "APPLIED",
+      "post": true,
+      "label": "核准",
+      "receipt_version": 2
+    },
+    "SRC04:semantic:S09": {
+      "a": "APPLIED",
+      "b": "VERSION_CONFLICT",
+      "b_current": 2,
+      "retry": "APPLIED",
+      "label": "B"
+    },
+    "SRC04:semantic:S10": {
+      "version": 4,
+      "dup": "DUPLICATE",
+      "same_receipt": true,
+      "facts": 1,
+      "labels": {
+        "P1": "A"
+      }
+    },
+    "SRC04:T14": {
+      "version_exit": 0,
+      "version_line": "pa-ases 0.1.0",
+      "start_script": true,
+      "home": true,
+      "upload": true
+    },
+    "SRC04:T26": {
+      "identity": true,
+      "license_notice": true,
+      "install_a": 0,
+      "install_b": 0,
+      "rollback": true
+    },
+    "SRC05:AC-012": {
+      "good": "ACCEPTED",
+      "problems": {
+        "drop": [
+          "EXACT_SET_MISMATCH",
+          "MISSING_OR_EXTRA_CASE"
+        ],
+        "fail": [
+          "RAW_FAIL:X:2"
+        ],
+        "tamper": [
+          "RAW_MISMATCH:X:1"
+        ],
+        "missing": [
+          "RAW_MISSING:X:1"
+        ],
+        "skip": [
+          "SKIP:X:1"
+        ],
+        "empty": [
+          "EXACT_SET_MISMATCH",
+          "EXPECTED_EXACT_EMPTY",
+          "MISSING_OR_EXTRA_CASE"
+        ]
+      }
+    },
+    "SRC05:T22": {
+      "build": [
+        0,
+        0
+      ],
+      "install": [
+        0,
+        0,
+        0
+      ],
+      "reproducible_files": true,
+      "readback": true,
+      "recovery": true,
+      "plain_language_docs": true
+    },
+    "SRC04:semantic:S01": {
+      "ids": [
+        "P1",
+        "P2"
+      ],
+      "alias1": "P1",
+      "alias2": "P2",
+      "bad_type": true
+    },
+    "SRC04:semantic:S02": {
+      "ids": [
+        "P1",
+        "P2"
+      ],
+      "distinct": true,
+      "alias1": "P1",
+      "alias2": "P2",
+      "clash": true
+    },
+    "SRC04:semantic:S04": {
+      "parents": [
+        "P1"
+      ],
+      "unknown": []
+    },
+    "SRC04:semantic:S11": {
+      "fwd": {
+        "allowed": true,
+        "reason": "additive",
+        "direction": "onto/1->onto/2",
+        "reversible": true
+      },
+      "back": {
+        "allowed": false,
+        "reason": "breaking",
+        "direction": "onto/2->onto/1",
+        "reversible": false
+      }
+    },
+    "SRC04:semantic:S12": {
+      "inj_code": "APPLIED",
+      "literal": true,
+      "deny": "DENIED_TOOL",
+      "events": 3
+    },
+    "SRC04:Q03": {
+      "ok": {
+        "ok": true,
+        "train": [
+          "2026-01-01",
+          "2026-01-31"
+        ],
+        "valid": [
+          "2026-02-01",
+          "2026-02-28"
+        ],
+        "holdout": [
+          "2026-03-01",
+          "2026-03-31"
+        ],
+        "disjoint": true,
+        "note": "holdout is sealed; cross-tuning is refused"
+      },
+      "bad": {
+        "ok": false,
+        "train": [
+          "2026-01-01",
+          "2026-02-15"
+        ],
+        "valid": [
+          "2026-02-01",
+          "2026-02-28"
+        ],
+        "holdout": [
+          "2026-03-01",
+          "2026-03-31"
+        ],
+        "disjoint": false,
+        "note": "holdout is sealed; cross-tuning is refused"
+      }
+    },
+    "SRC04:Q04": {
+      "cash": "998993.79"
+    },
+    "SRC04:Q07": {
+      "codes": [
+        "LIMIT_QTY",
+        "NO_LIVE_AUTH",
+        "INVALID_QTY"
+      ],
+      "killed": "KILLED"
+    },
+    "SRC04:Q08": {
+      "first": "ACCEPTED",
+      "second": "DUPLICATE",
+      "restart": "DUPLICATE",
+      "orders": 1
+    },
+    "SRC04:Q09": {
+      "codes": [
+        "APPLIED",
+        "APPLIED",
+        "DUPLICATE_FILL"
+      ],
+      "position": "10",
+      "fees": "0.06"
+    },
+    "SRC04:T02": {
+      "scope": "HOLD",
+      "missing": [
+        "MISS-T2"
+      ],
+      "execute": 2
+    },
+    "SRC04:T03": {
+      "incomplete": [
+        "ORACLE_INCOMPLETE",
+        "RUNNER_INCOMPLETE"
+      ],
+      "duplicate": [
+        "EXACT_SET_DUPLICATE"
+      ],
+      "empty": [
+        "EXACT_SET_EMPTY"
+      ],
+      "ready": "READY"
+    },
+    "SRC04:T04": {
+      "bad_approval": 2,
+      "rejected": 2,
+      "stale": 2,
+      "untouched": true,
+      "valid": 0
+    },
+    "SRC04:T05": {
+      "version": "0.1.0",
+      "readback": 55
+    },
+    "SRC04:T06": {
+      "status": "VERIFIED_LOCAL",
+      "hosts": [
+        "chat",
+        "codex",
+        "work"
+      ],
+      "qualification": "TEST_ENV_ONLY"
+    },
+    "SRC04:T09": {
+      "sealed": true,
+      "opened": 1,
+      "again": "PaAsesError",
+      "trial_after_open": "PaAsesError",
+      "digest_len": 64
+    },
+    "SRC04:T11": {
+      "names": [
+        1,
+        1,
+        1
+      ],
+      "escape": 2,
+      "canonical": true,
+      "dag_ref_is_tsv": true
+    },
+    "SRC04:T12": {
+      "invalid_cat": 1,
+      "rows": 0,
+      "patch": 1,
+      "leaked": false
+    },
+    "SRC04:T13": {
+      "import": 2,
+      "execute": 1,
+      "current": false
+    },
+    "SRC04:T15": {
+      "first": "STOPPED_FOR_INTERRUPT",
+      "used": 2,
+      "second": "COMPLETE",
+      "applied": 10
     }
   }
 }
