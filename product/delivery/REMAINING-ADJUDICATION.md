@@ -1,4 +1,4 @@
-# 剩餘 91 案裁定（R8）
+# 剩餘 88 案裁定（R8）
 
 本檔逐案裁定剩餘責任；不是 PASS。
 
@@ -7,7 +7,7 @@
 - `SRC05:G3` — depends on remaining domain cases（證據：195/291 executed）
 - `SRC05:G8` — depends on all gates and zero blocking CR（證據：—）
 
-## EVIDENCE_AVAILABLE（28）
+## EVIDENCE_AVAILABLE（26）
 
 - `SRC05:G2` — formal gate adjudication pending（證據：B4 clean rebuild (pytest+chain)）
 - `SRC06:G-BASELINE` — formal gate adjudication pending（證據：single-writer/AC06）
@@ -17,10 +17,8 @@
 - `SRC06:G-UX` — owner walkthrough not witnessed（證據：T14/AC17 docs+serve）
 - `SRC06:T-SOURCE` — formal adjudication pending（證據：missing attachment HOLD (T02)）
 - `SRC06:T-WRITER` — co-change negative pending（證據：PathGuard/digest rejection）
-- `SRC06:T-REVIEW` — supersession authority not modelled（證據：consume rejections (T15)）
 - `SRC06:T-DENY` — host-level publish denial not exercised（證據：path/network/secret denial）
 - `SRC06:T-INDEP` — independent principal evidence session-level（證據：trust-root separation）
-- `SRC06:T-ASSET` — asset invalidation matrix not enumerated（證據：revise affected_cases (AC14)）
 - `SRC06:T-RECOVERY` — formal adjudication pending（證據：AC12/T15/T09）
 - `SRC06:T-UX` — owner walkthrough pending（證據：T14/AC17）
 - `CTRL01:PB-G07` — formal adjudication pending（證據：AC06 single writer）
@@ -81,7 +79,7 @@
 - `CTRL01:G05` — independent trust domain/JQ（證據：—）
 - `CTRL01:G07` — matched A/B measurement（證據：—）
 
-## PARTIAL_EVIDENCE（27）
+## PARTIAL_EVIDENCE（26）
 
 - `SRC04:T20` — negative co-change-of-oracle test not executed（證據：trust-root branch + protected verifier）
 - `SRC04:T21` — trusted producer chain not independently adjudicated（證據：manifest scope/subject bindings）
@@ -99,7 +97,6 @@
 - `SRC06:G-INTENT` — independent RDR review not performed（證據：discovery trace (AC01/T01)）
 - `SRC06:G-HOST` — per-host install/trigger evidence is session-level（證據：probe T06/AC-003）
 - `SRC06:G-VERIFY` — 195-case formal run pending promotion（證據：formal 86/88 run）
-- `SRC06:T-TRACE` — multi-round exception trace partially covered（證據：AC01/T01）
 - `SRC06:T-CI` — cancel/skip/fake-check scenarios not exercised（證據：dispatch runs）
 - `CTRL01:PB-G02` — reviewer independent reverse-check pending（證據：AC01 trace）
 - `CTRL01:PB-G06` — native artifact roundtrip pending（證據：T14/AC16）

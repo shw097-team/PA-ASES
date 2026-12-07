@@ -1,14 +1,13 @@
 # 結案報告（B7 現況）
 
 **未達 CLOSED。**
-- 正式受保護：**200/291**（run 47861129382，202/202 checks；trust-root `4044d54`）
-- 升格：三次受控升格完成（e15c284→032378e→f96456c→4044d54），ruleset 全程恢復 active
-- 剩餘：**91 案**（EVIDENCE_AVAILABLE 28、PARTIAL_EVIDENCE 27、HUMAN 18、HOST 6、EXECUTED_ELSEWHERE 5、UNRESOLVED 3、AGGREGATE 2、EXCLUDED 2）
-- 自動化前置：environment secret `PAASES_ADMIN_TOKEN`（Owner UI）
+- 正式：**200/291**（run 47861129382，202/202）
+- 候選：**203/291**
+- 剩餘：**88 案**
+- 待獨立：JQ J5 簽署、D10 真資料決策、B7 收件
 
-## 未完成
-| 項目 | 續行 |
-|---|---|
-| 91 案裁決 | 證據消費／聚合／真宿主／見證逐案收斂 |
-| D10 真資料 | 合成已納入；真資料另行裁定 |
-| B7/JQ 收件 | 正式 verdict 後由 Owner/IV&V 收件 |
+## 已完成
+1. 三次受控升格（含 ruleset finally 恢復與權威讀回）。
+2. 200 案正式 verdict；203 案本機校準。
+3. 驗收器四缺口關閉；負測 9/9 全拒。
+4. 產品修補五項（空 exact set、per-run raw、deliver 重試、quant universe/paper、freshness/scope）。
