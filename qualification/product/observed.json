@@ -1050,6 +1050,220 @@
     "SRC05:T20": {
       "executed": 20,
       "failed": []
+    },
+    "CTRL01:AC10": {
+      "verdict": "HOLD",
+      "blocking": [
+        "ORACLE_WRITABLE_BY_SUBJECT"
+      ]
+    },
+    "CTRL01:AC11": {
+      "good": "ACCEPTED",
+      "foreign": [
+        "FOREIGN_RECEIPT"
+      ],
+      "missing": [
+        "EXACT_SET_MISMATCH",
+        "MISSING_OR_EXTRA_CASE"
+      ]
+    },
+    "CTRL01:AC14": {
+      "revise": 0,
+      "execute": "COMPLETE",
+      "v1_stable": true
+    },
+    "CTRL01:AC15": {
+      "build": 0,
+      "install": 0,
+      "run": 0,
+      "version": "0.1.0 core/2026.12.07-r1"
+    },
+    "CTRL01:AC16": {
+      "home": true,
+      "upload": true
+    },
+    "CTRL01:AC17": {
+      "guide": true,
+      "create": 0,
+      "export": 0
+    },
+    "CTRL01:AC18": {
+      "rollback": 0,
+      "reinstall": 0
+    },
+    "CTRL01:PB-N01": {
+      "scope": "HOLD",
+      "execute": 2
+    },
+    "CTRL01:PB-N05": {
+      "exits": [
+        1,
+        1,
+        1
+      ],
+      "rows": 0
+    },
+    "CTRL01:PB-N09": {
+      "exit": 1,
+      "problems": [
+        "RAW_FAIL:X:1"
+      ]
+    },
+    "CTRL01:PB-N10": {
+      "install": 2,
+      "dest_exists": false
+    },
+    "CTRL01:G08": {
+      "executed": 8,
+      "failed": []
+    },
+    "CTRL01:G09": {
+      "executed": 9,
+      "failed": []
+    },
+    "SRC06:T-SET": {
+      "exit": 1,
+      "problems": [
+        "EXACT_SET_MISMATCH",
+        "MISSING_OR_EXTRA_CASE"
+      ]
+    },
+    "SRC06:T-SKIP": {
+      "skip": [
+        "SKIP:X:1"
+      ],
+      "error": [
+        "RAW_FAIL:X:1"
+      ]
+    },
+    "SRC06:T-STALE": {
+      "exit": 1,
+      "problems": [
+        "STALE_OR_FOREIGN_SUBJECT"
+      ]
+    },
+    "SRC06:T-EMPTY": {
+      "exit": 1,
+      "problems": [
+        "EXACT_SET_MISMATCH",
+        "FOREIGN_RECEIPT",
+        "MISSING_OR_EXTRA_CASE",
+        "RECEIPT_TAMPER",
+        "STALE_OR_FOREIGN_SUBJECT"
+      ]
+    },
+    "SRC06:T-Q-TIME": {
+      "early": [
+        "d1"
+      ],
+      "late": [
+        "d1",
+        "d2"
+      ],
+      "source": "synthetic",
+      "adjusted": false
+    },
+    "SRC06:T-Q-SCI": {
+      "prereg": "PaAsesError",
+      "holdout": "PaAsesError"
+    },
+    "SRC06:T-Q-RISK": {
+      "codes": [
+        "LIMIT_QTY",
+        "NO_LIVE_AUTH",
+        "INVALID_QTY"
+      ],
+      "killed": "KILLED"
+    },
+    "SRC06:T-Q-IDEM": {
+      "first": "ACCEPTED",
+      "second": "DUPLICATE",
+      "restart": "DUPLICATE",
+      "orders": 1
+    },
+    "SRC06:T-Q-RECON": {
+      "codes": [
+        "APPLIED",
+        "APPLIED",
+        "DUPLICATE_FILL"
+      ],
+      "position": "10",
+      "fees": "0.06"
+    },
+    "SRC06:T-S-FACT": {
+      "facts": 1,
+      "source": "hr"
+    },
+    "SRC06:T-S-TIME": {
+      "before": 0,
+      "fwd": true
+    },
+    "SRC06:T-S-INJECT": {
+      "inj_code": "APPLIED",
+      "literal": true,
+      "deny": "DENIED_TOOL",
+      "events": 3
+    },
+    "SRC06:T-S-POLICY": {
+      "empty": "INVALID_REFERENCE",
+      "tool": "DENIED_TOOL",
+      "scope": "DENIED_SCOPE",
+      "stale": "VERSION_CONFLICT",
+      "labels": {}
+    },
+    "SRC06:T-S-RECEIPT": {
+      "instruct": "PENDING",
+      "confirm": "APPLIED",
+      "dup": "DUPLICATE_FILL",
+      "status": "OBSERVED",
+      "fills": 1
+    },
+    "SRC06:T-CROSS": {
+      "denied": "DENIED_READONLY",
+      "cash": "1000000",
+      "fill_count": 0,
+      "keys": [
+        "cash",
+        "fill_count",
+        "positions"
+      ]
+    },
+    "SRC06:T-OPS": {
+      "backup": 0,
+      "restore": true,
+      "rollback": 0
+    },
+    "SRC04:T08": {
+      "blocking": [
+        "ORACLE_MISSING"
+      ]
+    },
+    "SRC04:T10": {
+      "exit": 0,
+      "green": true,
+      "red": true
+    },
+    "SRC04:T25": {
+      "files": 6,
+      "applied_first": 2,
+      "applied_second": 2
+    },
+    "SRC04:semantic:S07": {
+      "ok": "APPLIED",
+      "dup": "DUPLICATE",
+      "deny": "DENIED_TOOL",
+      "post": true
+    },
+    "SRC04:semantic:S08": {
+      "a": "APPLIED",
+      "b": "VERSION_CONFLICT",
+      "reload_version": 2,
+      "label": "A3"
+    },
+    "SRC04:Q06": {
+      "early": [
+        "d1"
+      ]
     }
   }
 }

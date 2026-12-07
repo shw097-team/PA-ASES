@@ -79,7 +79,18 @@ PRODUCT_THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
                 "SRC05:AC-S06", "SRC05:AC-S09", "SRC05:AC-S10",
                 "SRC04:T01", "SRC04:T23", "SRC04:T30", "AMBP:COMP-REVISE",
                 "SRC04:T16", "SRC04:T17", "SRC04:T18", "SRC04:T24",
-                "SRC05:T09", "SRC05:T15", "SRC05:T19", "SRC05:T20"]
+                "SRC05:T09", "SRC05:T15", "SRC05:T19", "SRC05:T20",
+                "CTRL01:AC10", "CTRL01:AC11", "CTRL01:AC14", "CTRL01:AC15",
+                "CTRL01:AC16", "CTRL01:AC17", "CTRL01:AC18",
+                "CTRL01:PB-N01", "CTRL01:PB-N05", "CTRL01:PB-N09", "CTRL01:PB-N10",
+                "CTRL01:G08", "CTRL01:G09",
+                "SRC06:T-SET", "SRC06:T-SKIP", "SRC06:T-STALE", "SRC06:T-EMPTY",
+                "SRC06:T-Q-TIME", "SRC06:T-Q-SCI", "SRC06:T-Q-RISK",
+                "SRC06:T-Q-IDEM", "SRC06:T-Q-RECON",
+                "SRC06:T-S-FACT", "SRC06:T-S-TIME", "SRC06:T-S-INJECT",
+                "SRC06:T-S-POLICY", "SRC06:T-S-RECEIPT", "SRC06:T-CROSS", "SRC06:T-OPS",
+                "SRC04:T08", "SRC04:T10", "SRC04:T25",
+                "SRC04:semantic:S07", "SRC04:semantic:S08", "SRC04:Q06"]
 
 
 def verify_product_subject(base, cand, scope):

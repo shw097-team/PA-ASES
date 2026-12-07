@@ -73,7 +73,18 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC05:AC-S06", "SRC05:AC-S09", "SRC05:AC-S10",
         "SRC04:T01", "SRC04:T23", "SRC04:T30", "AMBP:COMP-REVISE",
         "SRC04:T16", "SRC04:T17", "SRC04:T18", "SRC04:T24",
-        "SRC05:T09", "SRC05:T15", "SRC05:T19", "SRC05:T20"]
+        "SRC05:T09", "SRC05:T15", "SRC05:T19", "SRC05:T20",
+        "CTRL01:AC10", "CTRL01:AC11", "CTRL01:AC14", "CTRL01:AC15",
+        "CTRL01:AC16", "CTRL01:AC17", "CTRL01:AC18",
+        "CTRL01:PB-N01", "CTRL01:PB-N05", "CTRL01:PB-N09", "CTRL01:PB-N10",
+        "CTRL01:G08", "CTRL01:G09",
+        "SRC06:T-SET", "SRC06:T-SKIP", "SRC06:T-STALE", "SRC06:T-EMPTY",
+        "SRC06:T-Q-TIME", "SRC06:T-Q-SCI", "SRC06:T-Q-RISK",
+        "SRC06:T-Q-IDEM", "SRC06:T-Q-RECON",
+        "SRC06:T-S-FACT", "SRC06:T-S-TIME", "SRC06:T-S-INJECT",
+        "SRC06:T-S-POLICY", "SRC06:T-S-RECEIPT", "SRC06:T-CROSS", "SRC06:T-OPS",
+        "SRC04:T08", "SRC04:T10", "SRC04:T25",
+        "SRC04:semantic:S07", "SRC04:semantic:S08", "SRC04:Q06"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -236,6 +247,16 @@ elif op == "q05c":
     cm = quant.CostModel()
     out = {"small": cm.fill_cost(Decimal("5"), Decimal("100")),
            "big": cm.fill_cost(Decimal("10"), Decimal("100.5"))}
+elif op == "q13":
+    ledger = quant.Ledger()
+    view = quant.SummaryView(ledger)
+    denied = None
+    try:
+        view.write_ledger("orders", "x")
+    except Exception as exc:
+        denied = getattr(exc, "code", type(exc).__name__)
+    out = {"denied": denied, "cash": view.get("cash"), "fill_count": view.get("fill_count"),
+           "keys": sorted(view.as_dict())}
 print(json.dumps(out, ensure_ascii=False))
 """
 
@@ -2829,6 +2850,457 @@ class Harness:
         s_bad = [c for c in s_ids if self.results.get(c, {}).get("exit") != 0]
         self.record("SRC05:T20", not s_bad, {"executed": len(s_ids), "failed": s_bad})
 
+    def case_batch6(self):
+        """Blueprint/bootstrap gates and native gate cases on existing product behaviour."""
+        base_fx = self.work / "ac012-good"
+        subj_fx = self.work / "ac012-subject"
+        oracle_fx = self.work / "ac012-oracle.json"
+
+        def use_fixture(name, mutate):
+            d = self.work / f"b6-{name}"
+            if d.exists():
+                shutil.rmtree(d)
+            shutil.copytree(base_fx, d)
+            r = json.loads((d / "receipt.json").read_text(encoding="utf-8"))
+            mutate(r, d)
+            body = {k: v for k, v in r.items() if k != "receipt_digest"}
+            r["receipt_digest"] = hashlib.sha256(canonical_json(body).encode()).hexdigest()
+            (d / "receipt.json").write_text(
+                json.dumps(r, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            return d / "receipt.json"
+
+        def consume_fx(path, exact="X:1,X:2"):
+            return self.cli("assure-consume", "--receipt", str(path), "--exact", exact,
+                            "--subject", str(subj_fx), "--oracle", str(oracle_fx))
+
+        # ---------- CTRL01:AC10 maker cannot write the oracle inside the subject
+        s10 = self.work / "b6-ac10-subject"
+        s10.mkdir(parents=True, exist_ok=True)
+        (s10 / "oracle.json").write_text(json.dumps({"SRC04:P0-01": "x"}, ensure_ascii=False),
+                                         encoding="utf-8")
+        rc_10, r10, _ = self.cli("assure-readiness", "--bundle", str(self.work / "ac01-bundle"),
+                                 "--oracle", str(s10 / "oracle.json"), "--exact", "SRC04:P0-01",
+                                 "--subject", str(s10))
+        self.record("CTRL01:AC10",
+                    rc_10 == 0 and "ORACLE_WRITABLE_BY_SUBJECT" in ((r10 or {}).get("blocking") or [])
+                    and (r10 or {}).get("verdict") == "HOLD",
+                    {"verdict": (r10 or {}).get("verdict"),
+                     "blocking": (r10 or {}).get("blocking")})
+
+        # ---------- CTRL01:AC11 foreign/missing receipt rejected, genuine accepted
+        def set_foreign(r, d):
+            r["kind"] = "FOREIGN_RECORD"
+
+        def drop_cases(r, d):
+            r.pop("cases", None)
+            r.pop("exact_set", None)
+
+        p_foreign = use_fixture("foreign", set_foreign)
+        p_drop = use_fixture("drop-cases", drop_cases)
+        rc_f, r_f, _ = consume_fx(p_foreign)
+        rc_dp, r_dp, _ = consume_fx(p_drop)
+        rc_ok, r_ok, _ = consume_fx(base_fx / "receipt.json")
+        self.record("CTRL01:AC11",
+                    rc_ok == 0 and (r_ok or {}).get("verdict") == "ACCEPTED"
+                    and rc_f != 0 and "FOREIGN_RECEIPT" in ((r_f or {}).get("problems") or [])
+                    and rc_dp != 0 and "MISSING_OR_EXTRA_CASE" in ((r_dp or {}).get("problems") or []),
+                    {"good": (r_ok or {}).get("verdict"), "foreign": (r_f or {}).get("problems"),
+                     "missing": (r_dp or {}).get("problems")})
+
+        # ---------- CTRL01:AC14 qualified vN develops vN+1 that executes
+        v1 = self.work / "ac01-bundle"
+        v1meta = json.loads((v1 / "bundle.json").read_text(encoding="utf-8"))
+        v1hash = {f["path"]: f["sha256"] for f in v1meta["files"]}
+        chg14 = {"revision": "ctrl-v2", "reason": "功能增量", "affected_cases": ["CTRL01:AC14"],
+                 "source_refs": ["T5"], "packs": {"packs/04-implementation-verification.md":
+                                                 "# PACK04 v2\n\n增量：新增驗收。\n"}}
+        pchg14 = self.work / "b6-ac14-change.json"
+        pchg14.write_text(json.dumps(chg14, ensure_ascii=False), encoding="utf-8")
+        v2 = self.work / "b6-ac14-v2"
+        if v2.exists():
+            shutil.rmtree(v2)
+        rc_rv, _rv, _ = self.cli("revise", "--base", str(v1), "--change", str(pchg14),
+                                 "--out", str(v2))
+        root14 = self.work / "b6-ac14-root"
+        rc_im, _im, _ = self.cli("import", "--bundle", str(v2), "--root", str(root14))
+        rc_ex, rex, _ = self.cli("execute", "--root", str(root14),
+                                 "--sources", str(self.work / "ac01.json"), "--bundle", str(v2))
+        v1stable14 = all(hashlib.sha256((v1 / rel).read_bytes()).hexdigest() == dig
+                         for rel, dig in v1hash.items())
+        self.record("CTRL01:AC14",
+                    rc_rv == rc_im == rc_ex == 0 and (rex or {}).get("status") == "COMPLETE"
+                    and v1stable14
+                    and (json.loads((v2 / "revision.json").read_text(encoding="utf-8"))
+                         .get("affected_cases") == ["CTRL01:AC14"]),
+                    {"revise": rc_rv, "execute": (rex or {}).get("status"), "v1_stable": v1stable14})
+
+        # ---------- CTRL01:AC15 clean rebuild installs and runs
+        d15 = self.work / "b6-ac15-dist"
+        dest15 = self.work / "b6-ac15-install"
+        rc_b15, man15, _ = self.cli("deliver", "build", "--root", str(self.subject), "--out", str(d15))
+        rc_i15, _r15, _ = self.cli("deliver", "install", "--dist", str(d15), "--dest", str(dest15))
+        code15 = ("import pa_ases, pa_ases.cli, pa_ases.assure; print(pa_ases.__version__,"
+                  " pa_ases.CORE_VERSION)")
+        rc_run15, out15, _ = run([sys.executable, "-c", code15],
+                                 env={"PYTHONPATH": str(dest15 / "src"), "PYTHONUTF8": "1"})
+        self.record("CTRL01:AC15",
+                    rc_b15 == rc_i15 == rc_run15 == 0
+                    and "0.1.0" in out15 and "core/" in out15
+                    and (dest15 / "core" / "manifest.json").is_file(),
+                    {"build": rc_b15, "install": rc_i15, "run": rc_run15,
+                     "version": out15.strip()[:60]})
+
+        # ---------- CTRL01:AC16 installed candidate is usable
+        db16 = self.work / "b6-ac16.db"
+        proc16, base16 = self.serve(dest15, db16)
+        try:
+            st16, _, page16 = http(base16 + "/")
+            home16 = st16 == 200 and "新增文件".encode() in page16
+            body16, ctype16 = multipart("file", "note.txt", DOC_A, {"title": "臺北"})
+            st_u16, headers16, _ = http(base16 + "/ui/upload", data=body16,
+                                        headers={"Content-Type": ctype16})
+            loc16 = headers16.get("Location", "")
+            detail16 = b""
+            if loc16:
+                _, _, detail16 = http(base16 + loc16)
+            use16 = st_u16 == 303 and "臺北".encode() in detail16
+        finally:
+            self.stop(proc16)
+        self.record("CTRL01:AC16", home16 and use16,
+                    {"home": home16, "upload": use16})
+
+        # ---------- CTRL01:AC17 plain-language entry and synthetic use
+        guide17 = (self.subject / "delivery" / "USER-GUIDE.md").read_text(encoding="utf-8") \
+            if (self.subject / "delivery" / "USER-GUIDE.md").is_file() else ""
+        db17 = self.work / "b6-ac17.db"
+        b17 = self.work / "a.bin"
+        rc_c17, doc17, _ = self.ops("create", str(db17), str(b17), "note.txt", "臺北", "")
+        rc_e17, ex17, _ = self.ops("export", str(db17), str(doc17["doc_id"]))
+        self.record("CTRL01:AC17",
+                    "不需看程式" in guide17 and rc_c17 == 0 and rc_e17 == 0
+                    and ex17.get("title") == "臺北" and ex17.get("content") == "臺北",
+                    {"guide": "不需看程式" in guide17, "create": rc_c17, "export": rc_e17})
+
+        # ---------- CTRL01:AC18 LKG rollback, reinstall and readback
+        d18 = self.work / "b6-ac18-dist"
+        dest18 = self.work / "b6-ac18-install"
+        rc_b18, man18, _ = self.cli("deliver", "build", "--root", str(self.subject), "--out", str(d18))
+        rc_i18a, rec18a, _ = self.cli("deliver", "install", "--dist", str(d18), "--dest", str(dest18))
+        rc_i18b, rec18b, _ = self.cli("deliver", "install", "--dist", str(d18), "--dest", str(dest18))
+        rc_r18, rb18, _ = self.cli("deliver", "rollback", "--dest", str(dest18))
+        rc_i18c, rec18c, _ = self.cli("deliver", "install", "--dist", str(d18), "--dest", str(dest18))
+        restored18 = json.loads((dest18 / "dist-manifest.json").read_text(encoding="utf-8")) \
+            if (dest18 / "dist-manifest.json").is_file() else {}
+        self.record("CTRL01:AC18",
+                    rc_b18 == rc_i18a == rc_i18b == rc_r18 == rc_i18c == 0
+                    and (rb18 or {}).get("dist_digest") == (man18 or {}).get("dist_digest")
+                    and restored18.get("dist_digest") == (man18 or {}).get("dist_digest")
+                    and all(r.get("ok") for r in (rec18c or {}).get("readback", [])),
+                    {"rollback": rc_r18, "reinstall": rc_i18c})
+
+        # ---------- CTRL01:PB-N01 missing evidence holds scope
+        hmeta = json.loads((self.work / "ac02-hold" / "bundle.json").read_text(encoding="utf-8")) \
+            if (self.work / "ac02-hold" / "bundle.json").is_file() else {}
+        rc_n1, _, _ = self.cli("execute", "--root", str(self.work / "ac02-hold-root"),
+                               "--sources", str(self.work / "ac02-hold.json"),
+                               "--bundle", str(self.work / "ac02-hold"))
+        self.record("CTRL01:PB-N01",
+                    hmeta.get("scope_state") == "HOLD" and rc_n1 != 0,
+                    {"scope": hmeta.get("scope_state"), "execute": rc_n1})
+
+        # ---------- CTRL01:PB-N05 real refusal with no unauthorised effect
+        dbn5 = self.work / "b6-pbn05.db"
+        rc_n5 = [self.ops("create", str(dbn5), str(b17), n, "t", "")[0]
+                 for n in ("../x.txt", "C:\\x.txt", "a/b.txt")]
+        rowsn5 = len(db_docs(dbn5)) if dbn5.is_file() else 0
+        self.record("CTRL01:PB-N05", all(r != 0 for r in rc_n5) and rowsn5 == 0,
+                    {"exits": rc_n5, "rows": rowsn5})
+
+        # ---------- CTRL01:PB-N09 forged result is not accepted
+        def set_fail(r, d):
+            c = r["cases"][0]
+            c["exit"] = 3
+            raw = json.loads((d / c["raw_ref"]).read_text(encoding="utf-8"))
+            raw["exit"] = 3
+            (d / c["raw_ref"]).write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n",
+                                          encoding="utf-8")
+            c["raw_sha256"] = sha(d / c["raw_ref"])
+
+        p_n9 = use_fixture("pbn09", set_fail)
+        rc_n9, r_n9, _ = consume_fx(p_n9)
+        self.record("CTRL01:PB-N09",
+                    rc_n9 != 0 and "RAW_FAIL:X:1" in ((r_n9 or {}).get("problems") or []),
+                    {"exit": rc_n9, "problems": (r_n9 or {}).get("problems")})
+
+        # ---------- CTRL01:PB-N10 readback failure rejects handover
+        d10 = self.work / "b6-pbn10-dist"
+        if d10.exists():
+            shutil.rmtree(d10)
+        shutil.copytree(self.work / "t30-dist", d10)
+        victim = json.loads((d10 / "dist-manifest.json").read_text(encoding="utf-8"))["files"][0]
+        (d10 / victim["path"]).write_bytes(b"tampered")
+        dest10 = self.work / "b6-pbn10-install"
+        rc_n10, _, _ = self.cli("deliver", "install", "--dist", str(d10), "--dest", str(dest10))
+        self.record("CTRL01:PB-N10",
+                    rc_n10 != 0 and not dest10.exists(),
+                    {"install": rc_n10, "dest_exists": dest10.exists()})
+
+        # ---------- CTRL01:G08 PoC1 synthetic suite passes
+        g08_ids = ["SRC04:Q01", "SRC04:Q05", "SRC04:Q07", "SRC04:Q08", "SRC04:Q09",
+                   "SRC04:Q10", "SRC04:Q11", "SRC04:Q12"]
+        g08_bad = [c for c in g08_ids if self.results.get(c, {}).get("exit") != 0]
+        self.record("CTRL01:G08", not g08_bad, {"executed": len(g08_ids), "failed": g08_bad})
+
+        # ---------- CTRL01:G09 PoC2 semantic suite passes
+        g09_ids = ["SRC04:semantic:S01", "SRC04:semantic:S02", "SRC04:semantic:S04",
+                   "SRC04:semantic:S05", "SRC04:semantic:S06", "SRC04:semantic:S09",
+                   "SRC04:semantic:S10", "SRC04:semantic:S11", "SRC04:semantic:S12"]
+        g09_bad = [c for c in g09_ids if self.results.get(c, {}).get("exit") != 0]
+        self.record("CTRL01:G09", not g09_bad, {"executed": len(g09_ids), "failed": g09_bad})
+
+        # ---------- SRC06:T-SET same count with different IDs is rejected
+        rc_ts, r_ts, _ = consume_fx(base_fx / "receipt.json", exact="X:1,X:9")
+        self.record("SRC06:T-SET",
+                    rc_ts != 0 and "EXACT_SET_MISMATCH" in ((r_ts or {}).get("problems") or []),
+                    {"exit": rc_ts, "problems": (r_ts or {}).get("problems")})
+
+        # ---------- SRC06:T-SKIP skip and error never count as PASS
+        def set_skip(r, d):
+            c = r["cases"][0]
+            c["observed"] = {"skipped": True}
+            raw = json.loads((d / c["raw_ref"]).read_text(encoding="utf-8"))
+            raw["observed"] = {"skipped": True}
+            (d / c["raw_ref"]).write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n",
+                                          encoding="utf-8")
+            c["raw_sha256"] = sha(d / c["raw_ref"])
+
+        p_skip = use_fixture("tskip", set_skip)
+        rc_sk, r_sk, _ = consume_fx(p_skip)
+        rc_err, r_err, _ = consume_fx(p_n9)
+        self.record("SRC06:T-SKIP",
+                    rc_sk != 0 and "SKIP:X:1" in ((r_sk or {}).get("problems") or [])
+                    and rc_err != 0 and "RAW_FAIL:X:1" in ((r_err or {}).get("problems") or []),
+                    {"skip": (r_sk or {}).get("problems"), "error": (r_err or {}).get("problems")})
+
+        # ---------- SRC06:T-STALE stale subject binding not accepted
+        def set_stale(r, d):
+            r["subject_tree_digest"] = "0" * 64
+
+        p_stale = use_fixture("tstale", set_stale)
+        rc_st, r_st, _ = consume_fx(p_stale)
+        self.record("SRC06:T-STALE",
+                    rc_st != 0 and "STALE_OR_FOREIGN_SUBJECT" in ((r_st or {}).get("problems") or []),
+                    {"exit": rc_st, "problems": (r_st or {}).get("problems")})
+
+        # ---------- SRC06:T-EMPTY empty/foreign receipt rejected
+        empty_path = self.work / "b6-empty-receipt.json"
+        empty_path.write_text(json.dumps({"schema_version": 1, "kind": "EMPTY"}), encoding="utf-8")
+        rc_em, r_em, _ = self.cli("assure-consume", "--receipt", str(empty_path),
+                                  "--exact", "X:1,X:2", "--subject", str(subj_fx),
+                                  "--oracle", str(oracle_fx))
+        self.record("SRC06:T-EMPTY",
+                    rc_em != 0 and "FOREIGN_RECEIPT" in ((r_em or {}).get("problems") or [])
+                    and "MISSING_OR_EXTRA_CASE" in ((r_em or {}).get("problems") or []),
+                    {"exit": rc_em, "problems": (r_em or {}).get("problems")})
+
+        # ---------- SRC06:T-Q-TIME future data never enters the input
+        rc, d, _ = self.qdrv("q01b")
+        self.record("SRC06:T-Q-TIME",
+                    rc == 0 and d.get("early") == ["d1"] and d.get("late") == ["d1", "d2"], d)
+
+        # ---------- SRC06:T-Q-SCI holdout sealed once, thresholds frozen
+        rc1, d1q, _ = self.qdrv("q12", str(self.work / "b6-tqsci.json"))
+        rc2, d2q, _ = self.qdrv("q12b", str(self.work / "b6-tqsci2.json"),
+                                str(self.work / "b6-tqsci-hold.txt"))
+        self.record("SRC06:T-Q-SCI",
+                    rc1 == 0 and d1q.get("reregister") == "PaAsesError"
+                    and d1q.get("verdict") == "PASS" and d1q.get("verdict_low") == "FAIL"
+                    and rc2 == 0 and d2q.get("opened") == 1 and d2q.get("again") == "PaAsesError"
+                    and d2q.get("trial_after_open") == "PaAsesError",
+                    {"prereg": d1q.get("reregister"), "holdout": d2q.get("again")})
+
+        # ---------- SRC06:T-Q-RISK risk PEP denies before any effect
+        rc, d, _ = self.qdrv("q06")
+        self.record("SRC06:T-Q-RISK",
+                    rc == 0 and d.get("codes") == ["LIMIT_QTY", "NO_LIVE_AUTH", "INVALID_QTY"]
+                    and d.get("killed") == "KILLED", d)
+
+        # ---------- SRC06:T-Q-IDEM duplicate intent creates no new order
+        rc, d, _ = self.qdrv("q07", str(self.work / "b6-tqidem.json"))
+        self.record("SRC06:T-Q-IDEM",
+                    rc == 0 and d.get("first") == "ACCEPTED" and d.get("second") == "DUPLICATE"
+                    and d.get("restart") == "DUPLICATE" and d.get("orders") == 1, d)
+
+        # ---------- SRC06:T-Q-RECON partial/out-of-order/duplicate reconciled
+        rc, d, _ = self.qdrv("q08")
+        self.record("SRC06:T-Q-RECON",
+                    rc == 0 and d.get("codes") == ["APPLIED", "APPLIED", "DUPLICATE_FILL"]
+                    and d.get("position") == "10" and d.get("fees") == "0.06", d)
+
+        # ---------- SRC06:T-S-FACT no source means no observed fact
+        rc_a, da, _ = self.sdrv("s02", "sem6")
+        rc_b, dbq, _ = self.sdrv("s03", "sem6")
+        self.record("SRC06:T-S-FACT",
+                    rc_a == 0 and rc_b == 0 and da.get("facts") == 1
+                    and da.get("bad_relation") is True and dbq.get("source") == "hr"
+                    and dbq.get("assertion") == "OBSERVED",
+                    {"facts": da.get("facts"), "source": dbq.get("source")})
+
+        # ---------- SRC06:T-S-TIME as-of/valid/recorded and migration
+        rc_c, dc, _ = self.sdrv("s03", "sem7")
+        rc_d, dd, _ = self.sdrv("s04", "sem7")
+        self.record("SRC06:T-S-TIME",
+                    rc_c == 0 and rc_d == 0 and dc.get("before") == 0 and dc.get("after") == 1
+                    and len(dc.get("times") or []) == 3
+                    and (dd.get("fwd") or {}).get("allowed") is True
+                    and (dd.get("back") or {}).get("allowed") is False,
+                    {"before": dc.get("before"), "fwd": (dd.get("fwd") or {}).get("allowed")})
+
+        # ---------- SRC06:T-S-INJECT injected text stays an inert label
+        rc, d, _ = self.sdrv("s12", "sem7")
+        self.record("SRC06:T-S-INJECT",
+                    rc == 0 and d.get("inj_code") == "APPLIED" and d.get("literal") is True
+                    and d.get("deny") == "DENIED_TOOL", d)
+
+        # ---------- SRC06:T-S-POLICY action PEP denies out-of-scope and stale
+        rc, d, _ = self.sdrv("s05", "sem7")
+        self.record("SRC06:T-S-POLICY",
+                    rc == 0 and d.get("tool") == "DENIED_TOOL" and d.get("scope") == "DENIED_SCOPE"
+                    and d.get("stale") == "VERSION_CONFLICT" and d.get("labels") == {}, d)
+
+        # ---------- SRC06:T-S-RECEIPT unknown receipt is queried before retry
+        rc, d, _ = self.qdrv("q11u", str(self.work / "b6-tsreceipt.json"))
+        self.record("SRC06:T-S-RECEIPT",
+                    rc == 0 and d.get("instruct") == "PENDING" and d.get("confirm") == "APPLIED"
+                    and d.get("dup") == "DUPLICATE_FILL" and d.get("status") == "OBSERVED", d)
+
+        # ---------- SRC06:T-CROSS semantic domain cannot write the quant ledger
+        rc, d, _ = self.qdrv("q13")
+        self.record("SRC06:T-CROSS",
+                    rc == 0 and d.get("denied") == "DENIED_READONLY"
+                    and isinstance(d.get("cash"), str)
+                    and set(d.get("keys") or []) == {"cash", "positions", "fill_count"}, d)
+
+        # ---------- SRC06:T-OPS backup/restore and rollback
+        db_o = self.work / "b6-tops.db"
+        b_o = self.work / "a.bin"
+        self.ops("create", str(db_o), str(b_o), "a.txt", "臺北", "")
+        bk_o = self.work / "b6-tops-bk"
+        rc_bk, _man_o, _ = self.ops("backup", str(db_o), str(bk_o))
+        rc_rs, res_o, _ = self.ops("restore", str(db_o), str(bk_o), str(self.work / "b6-tops-restored.db"))
+        restored_rows = db_docs(self.work / "b6-tops-restored.db")
+        dist_o = self.work / "b6-tops-dist"
+        dest_o = self.work / "b6-tops-install"
+        rc_bd, man_o, _ = self.cli("deliver", "build", "--root", str(self.subject), "--out", str(dist_o))
+        rc_id1, _r_o1, _ = self.cli("deliver", "install", "--dist", str(dist_o), "--dest", str(dest_o))
+        rc_id2, _r_o2, _ = self.cli("deliver", "install", "--dist", str(dist_o), "--dest", str(dest_o))
+        rc_rb_o, rb_o, _ = self.cli("deliver", "rollback", "--dest", str(dest_o))
+        self.record("SRC06:T-OPS",
+                    rc_bk == rc_rs == 0 and (res_o or {}).get("verified") is True
+                    and len(restored_rows) == 1
+                    and rc_bd == rc_id1 == rc_id2 == rc_rb_o == 0
+                    and (rb_o or {}).get("dist_digest") == (man_o or {}).get("dist_digest"),
+                    {"backup": rc_bk, "restore": (res_o or {}).get("verified"),
+                     "rollback": rc_rb_o})
+
+        # ---------- SRC04:T08 insufficient evidence holds
+        rc_t8, r_t8, _ = self.cli("assure-readiness", "--bundle", str(self.work / "ac01-bundle"),
+                                  "--oracle", str(self.work / "b6-missing-oracle.json"),
+                                  "--exact", "SRC04:P0-01", "--subject", str(self.subject))
+        self.record("SRC04:T08",
+                    rc_t8 == 0 and "ORACLE_MISSING" in ((r_t8 or {}).get("blocking") or [])
+                    and (r_t8 or {}).get("verdict") == "HOLD",
+                    {"blocking": (r_t8 or {}).get("blocking")})
+
+        # ---------- SRC04:T10 seeded defect goes RED then GREEN
+        t10rc, t10d, _ = self.tneg_driver()
+        self.record("SRC04:T10",
+                    t10rc == 0 and t10d.get("green") is True and t10d.get("red") is True,
+                    {"exit": t10rc, "green": t10d.get("green"), "red": t10d.get("red")})
+
+        # ---------- SRC04:T25 small task keeps one state and no rebuild
+        mini = {"mission_id": "PA-ASES-NATIVE-CONSTRUCTION", "revision": "mini",
+                "target_ref": SOURCES["target_ref"], "base_ref": "empty-greenfield",
+                "acceptance_ref": "acceptance/cases.tsv", "scope_ref": "scope:mini",
+                "turns": [{"id": "T1", "role": "explicit", "text": "小工具"}],
+                "requirements": [{"id": "REQ-M1", "text": "小"}],
+                "dag": [{"task_id": "S01", "depends_on": "", "write_scope": "e", "expected": "a"},
+                        {"task_id": "S02", "depends_on": "S01", "write_scope": "e", "expected": "b"}],
+                "acceptance_cases": [{"id": "CASE-M1", "expected": "x"}]}
+        pmini = self.work / "b6-mini.json"
+        pmini.write_text(json.dumps(mini, ensure_ascii=False), encoding="utf-8")
+        bmini = self.work / "b6-mini-bundle"
+        rc_mc, _mm, _ = self.cli("compile", "--sources", str(pmini), "--out", str(bmini))
+        bmeta = json.loads((bmini / "bundle.json").read_text(encoding="utf-8")) \
+            if (bmini / "bundle.json").is_file() else {}
+        rootmini = self.work / "b6-mini-root"
+        self.cli("import", "--bundle", str(bmini), "--root", str(rootmini))
+        rc_m1, r_m1, _ = self.cli("execute", "--root", str(rootmini),
+                                  "--sources", str(pmini), "--bundle", str(bmini))
+        evmini = rootmini / "state" / "events.jsonl"
+        n1 = len([x for x in evmini.read_text(encoding="utf-8").splitlines()
+                  if x.strip() and json.loads(x).get("event") == "TaskApplied"]) \
+            if evmini.is_file() else 0
+        rc_m2, r_m2, _ = self.cli("execute", "--root", str(rootmini),
+                                  "--sources", str(pmini), "--bundle", str(bmini))
+        n2 = len([x for x in evmini.read_text(encoding="utf-8").splitlines()
+                  if x.strip() and json.loads(x).get("event") == "TaskApplied"]) \
+            if evmini.is_file() else 0
+        self.record("SRC04:T25",
+                    rc_mc == rc_m1 == rc_m2 == 0
+                    and len(bmeta.get("files", [])) == 6
+                    and (r_m1 or {}).get("status") == "COMPLETE"
+                    and (r_m2 or {}).get("status") == "COMPLETE"
+                    and n1 == 2 and n2 == 2
+                    and len(list(rootmini.rglob("current.json"))) == 1,
+                    {"files": len(bmeta.get("files", [])), "applied_first": n1,
+                     "applied_second": n2})
+
+        # ---------- SRC04:semantic:S07 tool/policy denial
+        rc, d, _ = self.sdrv("s07", "sem6")
+        self.record("SRC04:semantic:S07",
+                    rc == 0 and d.get("ok") == "APPLIED" and d.get("dup") == "DUPLICATE"
+                    and d.get("deny") == "DENIED_TOOL" and d.get("post") is True, d)
+
+        # ---------- SRC04:semantic:S08 idempotency key no duplicate effect
+        rc, d, _ = self.sdrv("s08", "sem6")
+        self.record("SRC04:semantic:S08",
+                    rc == 0 and d.get("a") == "APPLIED" and d.get("b") == "VERSION_CONFLICT"
+                    and d.get("reload_version", 0) >= 2 and d.get("label") == "A3", d)
+
+        # ---------- SRC04:Q06 missing/invalid signal refuses operation
+        rc, d, _ = self.qdrv("q01b")
+        rc2, d2, _ = self.qdrv("q06")
+        self.record("SRC04:Q06",
+                    rc == 0 and rc2 == 0 and d.get("early") == ["d1"]
+                    and d2.get("codes", [None])[-1] == "INVALID_QTY", {"early": d.get("early")})
+
+    def tneg_driver(self):
+        script = self.work / "tnegrun.py"
+        if not script.exists():
+            script.write_text(
+                "import json, sys\n"
+                "from pathlib import Path\n"
+                "from pa_ases.pte_helpers import mutant_store\n"
+                "from pa_ases.poc0.store import Store\n"
+                "w = Path(sys.argv[1])\n"
+                "g = Store(w/'good.db').create_document(content='臺北'.encode(), file_name='n.txt', title='臺北')\n"
+                "gs = Store(w/'good.db').get_document(g['doc_id'])['content']\n"
+                "b = mutant_store(w/'bad.db').create_document(content='臺北'.encode(), file_name='n.txt', title='臺北')\n"
+                "bs = mutant_store(w/'bad.db').get_document(b['doc_id'])['content']\n"
+                "r = Store(w/'repaired.db').create_document(content='臺北'.encode(), file_name='n.txt', title='臺北')\n"
+                "rs = Store(w/'repaired.db').get_document(r['doc_id'])['content']\n"
+                "print(json.dumps({'green': gs == '臺北' and rs == '臺北', 'red': bs != '臺北'}))\n",
+                encoding="utf-8")
+        rc, out, err = self.py(str(script), str(self.work / "b6-t10"))
+        data = {}
+        if out.strip():
+            try:
+                data = json.loads(out.strip().splitlines()[-1])
+            except Exception:
+                data = {}
+        return rc, data, err
+
     def serve(self, subject: Path, db: Path, patch: bool = False, port: int | None = None):
         port = port or free_port()
         env = {"PYTHONPATH": str(subject / "src")}
@@ -3009,6 +3481,7 @@ class Harness:
         self.case_batch3()
         self.case_batch4()
         self.case_batch5()
+        self.case_batch6()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()
