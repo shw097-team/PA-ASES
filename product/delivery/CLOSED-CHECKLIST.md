@@ -8,8 +8,8 @@
 - **FINDING-EXPECTED-DRIFT（已修）**：6 案 trusted oracle 文字偏離凍結表（`SRC04:P0-50` 被弱化）；已還原並加 `expected_matches_frozen`
 - 剩餘 70 案：AGGREGATE_PENDING 2、EVIDENCE_AVAILABLE 12、EXCLUDED_SCOPE 2、EXECUTED_ELSEWHERE 20、HOST_REQUIRED 6、HUMAN_REQUIRED 15、PARTIAL_EVIDENCE 13
 
-## 1. JQ J5 獨立簽署（唯一不可自核項）
-簽署者需與 Maker 分離。輸入：
+## 1. JQ 五維合取（OVE／RCV／IAQA／GACA／EIFS）— 唯一不可自核項
+簽署者需與 Maker 分離。五維定義與缺口見 \delivery/JQ-5D.md\；J1–J5 僅為驗收器自檢，不得取代產品資格。輸入：
 1. `evidence/QUALIFICATION-B7-FORMAL-221.json`（run 47947466273）
 2. `evidence/PROMOTION-RECEIPT-221.json`（old d2dce0e → new a38b71c；ruleset active）
 3. `evidence/promotion-221/RESULT-MANIFEST.json`（required_checks、jq、negatives）

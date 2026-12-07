@@ -230,3 +230,24 @@ def gate_run(jobs: dict, required_checks: list) -> dict:
     return {"ok": not blocked, "verdict": "PASS" if not blocked else "BLOCKED",
             "blocked": blocked,
             "note": "skip/cancel/needs-fail/missing required check are all blocking"}
+
+
+def check_aggregate(checks: dict) -> dict:
+    """Every required check must carry an exact SHA, a source and an aggregate. (SRC04:T29)"""
+    missing = []
+    for name, ref in sorted((checks or {}).items()):
+        if not isinstance(ref, dict):
+            missing.append(str(name))
+            continue
+        if not str(ref.get("sha256") or "").strip():
+            missing.append(str(name))
+            continue
+        if not str(ref.get("source") or "").strip():
+            missing.append(str(name))
+    aggregate = sha256_bytes(canonical_json(checks or {}).encode("utf-8"))
+    if not checks:
+        return {"ok": False, "verdict": "HOLD", "missing": ["<no-required-checks>"],
+                "aggregate": aggregate}
+    if missing:
+        return {"ok": False, "verdict": "HOLD", "missing": missing, "aggregate": aggregate}
+    return {"ok": True, "verdict": "PASS", "missing": [], "aggregate": aggregate}

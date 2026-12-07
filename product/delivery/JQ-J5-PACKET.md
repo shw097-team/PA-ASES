@@ -1,6 +1,8 @@
-# JQ J5 獨立簽署包（PA-ASES B7 / 221 案）
+# JQ 五維獨立裁決包（PA-ASES B7 / 221 案）
 
-本包供**與 Maker 分離**之獨立簽署者（Owner 或 IV&V）使用。Maker 不得自核。
+本包供**與 Maker 分離**之獨立裁決者（Owner 或 IV&V）使用。Maker 不得自核。
+
+正式產品資格為 **JQ 五維合取 OVE／RCV／IAQA／GACA／EIFS**（見 \delivery/JQ-5D.md\）。下列 J1–J5 僅為驗收器自檢，**不得**取代五維合取。
 
 ## 1. 受驗對象（固定值）
 
@@ -17,7 +19,7 @@
 | RESULT-MANIFEST sha256 | `555a4e3ccc4ec93e84d0686b0a9ffffa534f90343a990b91469524eca0557c54` |
 | Trusted workflow sha256 | `83307b26e4eac7921a4f1c094c425bebb95f0e7cb0bd2b99637ec178e0a36a91` |
 
-## 2. 需獨立確認的五項（J5）
+## 2. 驗收器自檢五項（J1–J5，非產品資格）
 
 1. **exact set 綁定**：run 之 `candidate_map` 為 true，221 個 case id 與 trusted harness `THIN` 完全一致（無增、無減、無重複）。
 2. **oracle 不可竄改**：run 之 `metamorphic` 為 true，且下列 8 個負測全為 `ok: true`：
