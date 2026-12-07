@@ -93,7 +93,7 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "CTRL01:PB-N07", "CTRL01:PB-N08",
         "CTRL01:BX04", "CTRL01:BX05", "CTRL01:BX10",
         "SRC05:T11", "SRC05:T21", "SRC05:T18", "SRC05:T14",
-        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08", "SRC05:T13"]
+        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08", "SRC05:T13", "SRC05:T16"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -578,6 +578,23 @@ print(json.dumps({
     "unknown": unknown,
     "slice_ok": bool(slice_res.get("ok")),
 }))
+"""
+
+
+GDRV = r"""
+import json
+from pa_ases.assure import gate_run
+req = ["build", "test", "attest"]
+cases = {
+    "green": {"build": "success", "test": "success", "attest": "success"},
+    "skipped": {"build": "success", "test": "skipped", "attest": "success"},
+    "cancelled": {"build": "cancelled", "test": "success", "attest": "success"},
+    "needs_fail": {"build": "failure", "test": "skipped", "attest": "skipped"},
+    "missing": {"build": "success", "test": "success"},
+    "empty": {},
+}
+out = {k: gate_run(v, req) for k, v in cases.items()}
+print(json.dumps({k: {"verdict": v["verdict"], "blocked": v["blocked"]} for k, v in out.items()}))
 """
 
 OPS = r"""
@@ -4324,6 +4341,41 @@ class Harness:
         self.record("SRC05:T13", ok, d,
                     "documentation grows with risk; the small slice runs without ontology")
 
+
+    def gdrv(self):
+        script = self.work / "gdrv.py"
+        if not script.exists():
+            script.write_text(GDRV, encoding="utf-8")
+        rc, out, err = self.py(str(script))
+        data = None
+        if out.strip():
+            try:
+                data = json.loads(out.strip().splitlines()[-1])
+            except Exception:
+                data = None
+        return rc, data or {}, err
+
+    def case_t16(self):
+        rc, d, _ = self.gdrv()
+        green = d.get("green") or {}
+        skipped = d.get("skipped") or {}
+        cancelled = d.get("cancelled") or {}
+        needs = d.get("needs_fail") or {}
+        missing = d.get("missing") or {}
+        empty = d.get("empty") or {}
+        ok = (rc == 0
+              and green.get("verdict") == "PASS" and green.get("blocked") == []
+              and skipped.get("verdict") == "BLOCKED"
+              and "JOB_SKIPPED:test" in (skipped.get("blocked") or [])
+              and "JOB_CANCELLED:build" in (cancelled.get("blocked") or [])
+              and needs.get("verdict") == "BLOCKED"
+              and "JOB_FAILED:build" in (needs.get("blocked") or [])
+              and "REQUIRED_CHECK_MISSING:attest" in (missing.get("blocked") or [])
+              and empty.get("verdict") == "BLOCKED"
+              and "RUN_SKIPPED:no_jobs" in (empty.get("blocked") or []))
+        self.record("SRC05:T16", ok, d,
+                    "skipped/cancelled/needs-fail/missing required check all block the run")
+
     def run(self):
         rows = self.case_p0_01_04()
         self.case_p0_24(rows)
@@ -4354,6 +4406,7 @@ class Harness:
         self.case_ac018()
         self.case_t08()
         self.case_t13()
+        self.case_t16()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()

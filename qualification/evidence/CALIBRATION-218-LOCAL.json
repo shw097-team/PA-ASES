@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "CALIBRATION_LOCAL",
+  "generated_at": "2026-12-08T03:08:00+08:00",
+  "scope": "product-thin",
+  "candidate_sha": "d0db3f5fedea447e7723a65d6d626d5b6a771323",
+  "harness_cases": 218,
+  "verdict": "PASS",
+  "cases_passed": 218,
+  "new_case": {
+    "case_id": "SRC05:T16",
+    "exit": 0,
+    "observed": {
+      "green": {
+        "verdict": "PASS",
+        "blocked": []
+      },
+      "skipped": {
+        "verdict": "BLOCKED",
+        "blocked": [
+          "JOB_SKIPPED:test"
+        ]
+      },
+      "cancelled": {
+        "verdict": "BLOCKED",
+        "blocked": [
+          "JOB_CANCELLED:build"
+        ]
+      },
+      "needs_fail": {
+        "verdict": "BLOCKED",
+        "blocked": [
+          "JOB_SKIPPED:attest",
+          "JOB_FAILED:build",
+          "JOB_SKIPPED:test"
+        ]
+      },
+      "missing": {
+        "verdict": "BLOCKED",
+        "blocked": [
+          "REQUIRED_CHECK_MISSING:attest"
+        ]
+      },
+      "empty": {
+        "verdict": "BLOCKED",
+        "blocked": [
+          "REQUIRED_CHECK_MISSING:build",
+          "REQUIRED_CHECK_MISSING:test",
+          "REQUIRED_CHECK_MISSING:attest",
+          "RUN_SKIPPED:no_jobs"
+        ]
+      }
+    }
+  },
+  "environment": {
+    "os": "Windows",
+    "line_endings": "candidate materialised with LF normalisation"
+  }
+}

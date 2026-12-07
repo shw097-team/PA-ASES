@@ -1583,6 +1583,47 @@
       "docs_large": 9,
       "unknown": "PaAsesError",
       "slice_ok": true
+    },
+    "SRC05:T16": {
+      "green": {
+        "verdict": "PASS",
+        "blocked": []
+      },
+      "skipped": {
+        "verdict": "BLOCKED",
+        "blocked": [
+          "JOB_SKIPPED:test"
+        ]
+      },
+      "cancelled": {
+        "verdict": "BLOCKED",
+        "blocked": [
+          "JOB_CANCELLED:build"
+        ]
+      },
+      "needs_fail": {
+        "verdict": "BLOCKED",
+        "blocked": [
+          "JOB_SKIPPED:attest",
+          "JOB_FAILED:build",
+          "JOB_SKIPPED:test"
+        ]
+      },
+      "missing": {
+        "verdict": "BLOCKED",
+        "blocked": [
+          "REQUIRED_CHECK_MISSING:attest"
+        ]
+      },
+      "empty": {
+        "verdict": "BLOCKED",
+        "blocked": [
+          "REQUIRED_CHECK_MISSING:build",
+          "REQUIRED_CHECK_MISSING:test",
+          "REQUIRED_CHECK_MISSING:attest",
+          "RUN_SKIPPED:no_jobs"
+        ]
+      }
     }
   }
 }
