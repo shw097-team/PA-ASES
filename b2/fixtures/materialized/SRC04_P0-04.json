@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "B2_MATERIALIZED_FIXTURE",
+  "case_id": "SRC04:P0-04",
+  "fixture_id": "fixture:SRC04:P0-04",
+  "materialized": true,
+  "precondition": "隔離文件庫；詳細內容；候選輸入：從 A 的 ID 讀詳細並比原 UTF-8 bytes；以案例操作的已知初始條件建公開合成資料，凍結前後 state；PoC0 使用同版 A/B/重複 C。",
+  "expected": "與原文件 bytes/核准正規化一致",
+  "expected_sha256": "10ed8caf2c34f335a9fec8e3f9a8776b94e0fd51cd2d32347387c73b499faeb5",
+  "negative_control": "交換 B 結果或回空內容不算讀回",
+  "holdout": false,
+  "scope": "B3 thin-chain data fixture; no product code, no product bytes",
+  "note": "Thinnest concrete fixture derived from the frozen plan. The oracle entry is the authority; this file only binds the case to a concrete, hashable substrate."
+}

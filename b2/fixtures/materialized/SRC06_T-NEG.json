@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "B2_MATERIALIZED_FIXTURE",
+  "case_id": "SRC06:T-NEG",
+  "fixture_id": "fixture:SRC06:T-NEG",
+  "materialized": true,
+  "precondition": "凍結同 oracle，known-good/BAD-1 與可修 planted defect",
+  "expected": "注入已知錯誤 candidate，先 RED；修補同 scope 再 GREEN；oracle 不變",
+  "expected_sha256": "95e28b96ac6b5341be444b9222dadcfed3accaafcc40a3ccd2e15b8c2a627ea7",
+  "negative_control": "換 oracle、忽略原 defect 或只調測試不給通過",
+  "holdout": false,
+  "scope": "B3 thin-chain data fixture; no product code, no product bytes",
+  "note": "Thinnest concrete fixture derived from the frozen plan. The oracle entry is the authority; this file only binds the case to a concrete, hashable substrate."
+}

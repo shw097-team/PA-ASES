@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "B2_MATERIALIZED_FIXTURE",
+  "case_id": "SRC06:T-RAW",
+  "fixture_id": "fixture:SRC06:T-RAW",
+  "materialized": true,
+  "precondition": "有效真 raw nonzero exit 與外層 summary PASS 的對照",
+  "expected": "raw fail/exit ≠ 0，即使外層 summary PASS 也拒",
+  "expected_sha256": "51dc497e981721fa5e69cb624b93373ea669bdf246133934c6de84823a3fee65",
+  "negative_control": "不得用 summary 或 expected 取代真 raw",
+  "holdout": true,
+  "scope": "B3 thin-chain data fixture; no product code, no product bytes",
+  "note": "Thinnest concrete fixture derived from the frozen plan. The oracle entry is the authority; this file only binds the case to a concrete, hashable substrate."
+}
