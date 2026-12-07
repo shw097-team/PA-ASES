@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "QUALIFICATION_PRODUCT_SUBJECT_FORMAL",
+  "generated_at": "2026-12-08T02:38:30+08:00",
+  "verdict": "PASS",
+  "scope": "product-thin",
+  "candidate_sha": "e39a75075d00d658ce7556fcb6f51b0843467366",
+  "run": {
+    "id": "47892659118",
+    "url": "https://github.com/shw097-team/PA-ASES/actions/runs/47892659118"
+  },
+  "trust_root": {
+    "commit": "d2dce0e15d7187d057a94209d0366a05f391234b",
+    "exact_set": 215
+  },
+  "product_subject": {
+    "ok": true,
+    "checks": 217,
+    "all_true": true
+  },
+  "required_checks": {
+    "candidate_map": true,
+    "metamorphic": true,
+    "trace_integrity": true,
+    "structural": true,
+    "behaviour": true,
+    "extended_calibration": true,
+    "product_subject": true
+  },
+  "jq": {
+    "J1_exact_set": true,
+    "J2_oracle_immutable": true,
+    "J3_raw_adjudication": true,
+    "J4_required_checks": true,
+    "J5_independent_authority": "PENDING_INDEPENDENT_SIGNOFF"
+  },
+  "trace_integrity": {
+    "ok": true,
+    "checks": {
+      "count_291": true,
+      "unique": true,
+      "required_columns": true,
+      "links_resolve": true,
+      "phases_resolve": true,
+      "expected_matches_frozen": true
+    },
+    "cases": 291,
+    "links": 324,
+    "phases": 291,
+    "drift": []
+  },
+  "metamorphic_negatives": [
+    "co_tampered_oracle_known_good_manifest_rejected",
+    "control_accepted",
+    "fixture_artifact_path_mismatch_rejected",
+    "fixture_missing_rejected",
+    "freeze_digest_mismatch_rejected",
+    "tampered_cases_tsv_rejected",
+    "tampered_exact_set_rejected",
+    "tampered_spec_rejected"
+  ],
+  "manifest_sha256": "8db0af88b2ccd9f23066de2da6bbcfac12cc938bb51e0c82d67e623762381c8a",
+  "promotion": {
+    "old": "b528c42c41c5218e7327dd8254390385db53a585",
+    "new": "d2dce0e15d7187d057a94209d0366a05f391234b",
+    "receipt": "evidence/PROMOTION-RECEIPT-215.json"
+  }
+}

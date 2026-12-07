@@ -2,12 +2,12 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 214,
-  "remaining": 77,
+  "executed": 215,
+  "remaining": 76,
   "counts": {
     "HUMAN_REQUIRED": 18,
     "EVIDENCE_AVAILABLE": 12,
-    "PARTIAL_EVIDENCE": 17,
+    "PARTIAL_EVIDENCE": 16,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
     "EXECUTED_ELSEWHERE": 20,
@@ -28,7 +28,7 @@
       "class": "GOVERNANCE",
       "status": "EVIDENCE_AVAILABLE",
       "evidence": "8 metamorphic negatives incl. tampered_spec_rejected and co_tampered_oracle_known_good_manifest_rejected (run 47882943051); ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), trust-root unchanged at c44da83, ruleset 28907936 active",
-      "blocker": "未來正式裁決需 JQ J5 独立確認"
+      "blocker": "未來正式裁決需 JQ J5 獨立確認"
     },
     {
       "case_id": "SRC04:T21",
@@ -71,14 +71,6 @@
       "blocker": "aggregate SHA/source adjudication not performed"
     },
     {
-      "case_id": "SRC05:AC-018",
-      "expected": "AC-018：兩代表性 PoC、對照、記錄十二指標；G4",
-      "class": "DOMAIN",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "PoC0+Poc1+Poc2",
-      "blocker": "two-PoC comparison and twelve metrics not recorded"
-    },
-    {
       "case_id": "SRC05:G0",
       "expected": "每項 required capability 有兩獨立支援/或缺口明列不得釋出，且實際 surface probe PASS；未准入工具不用；缺一即 MISSING",
       "class": "GATE",
@@ -91,8 +83,8 @@
       "expected": "100% required REQ→AC→VER→source；zero dangling/duplicate/矛盾；批准基線 SHA 與來源實存；阻塞 CR=0",
       "class": "GATE",
       "status": "EVIDENCE_AVAILABLE",
-      "evidence": "trace_integrity in the protected run: 291 unique cases, 324 links and 291 phases resolve, spec hash bound (run 47882943051)",
-      "blocker": "REQ->AC->VER 鏈已由 protected trace_integrity 驗證，待独立裁決"
+      "evidence": "trace_integrity in the protected run: 291 unique cases, 324 links and 291 phases resolve, expected text equals the frozen table (6/6 checks, run 47888290470)",
+      "blocker": "REQ->AC->VER 鏈已由 protected trace_integrity 驗證，待獨立裁決"
     },
     {
       "case_id": "SRC05:G3",
@@ -172,7 +164,7 @@
       "class": "CI",
       "status": "EVIDENCE_AVAILABLE",
       "evidence": "ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), trust-root unchanged at c44da83, ruleset 28907936 active",
-      "blocker": "未來正式裁決需 JQ J5 独立確認"
+      "blocker": "未來正式裁決需 JQ J5 獨立確認"
     },
     {
       "case_id": "SRC06:G-INTENT",
@@ -404,7 +396,7 @@
       "class": "CI",
       "status": "EVIDENCE_AVAILABLE",
       "evidence": "ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), trust-root unchanged at c44da83, ruleset 28907936 active; promotion requires run success AND every job success (run 47882943051)",
-      "blocker": "未來正式裁決需 JQ J5 独立確認"
+      "blocker": "未來正式裁決需 JQ J5 獨立確認"
     },
     {
       "case_id": "CTRL01:PB-G01",
