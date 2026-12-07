@@ -92,7 +92,7 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC06:T-ROUTE", "SRC06:T-REVIEW", "SRC06:T-ASSET", "SRC06:T-TRACE",
         "CTRL01:PB-N07", "CTRL01:PB-N08",
         "CTRL01:BX04", "CTRL01:BX05", "CTRL01:BX10",
-        "SRC05:T11", "SRC05:T21"]
+        "SRC05:T11", "SRC05:T21", "SRC05:T18"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -217,8 +217,10 @@ elif op == "q12":
     except Exception as exc:
         rereg = type(exc).__name__
     reg.record_trial({"primary": 0.7})
-    ev = reg.evaluate({"primary": 0.7})
-    ev2 = reg.evaluate({"primary": 0.2})
+    base_metrics = {"primary": 0.7, "provider": "synthetic", "model": "m1",
+                    "fixture_digest": "a" * 64}
+    ev = reg.evaluate(base_metrics)
+    ev2 = reg.evaluate({**base_metrics, "primary": 0.2})
     amend = None
     try:
         reg.amend({"reason": ""})
@@ -228,6 +230,21 @@ elif op == "q12":
            "digest_len": len(first["digest"]), "reregister": rereg,
            "verdict": ev["verdict"], "verdict_low": ev2["verdict"],
            "amend_no_reason": amend, "trials": ev["trials"], "note_zh": "不" in ev["note"]}
+elif op == "q18":
+    from pa_ases import research
+    reg = research.Registry(Path(sys.argv[2]))
+    base = {"h0": "x", "h1": "y", "benchmark": "b", "cost_model": "c", "trial_cap": 2,
+            "stopping_rule": "s", "decision_rule": {"threshold": 0.5},
+            "dataset": "d", "seed": 7}
+    reg.preregister(base)
+    m = {"primary": 0.7, "provider": "synthetic", "model": "m1", "fixture_digest": "a" * 64}
+    no_provider = dict(m); no_provider.pop("provider")
+    deprecated = dict(m); deprecated["provider_status"] = "deprecated"
+    ok = reg.evaluate(m)
+    a = reg.evaluate(no_provider)
+    b = reg.evaluate(deprecated)
+    out = {"ok": ok["verdict"], "missing_provider": a["verdict"], "a_missing": a["missing"],
+           "deprecated": b["verdict"], "b_missing": b["missing"]}
 elif op == "q12b":
     from pa_ases import research
     reg = research.Registry(Path(sys.argv[2]))
@@ -3812,6 +3829,17 @@ class Harness:
                     and d.get("json") == {"a": 1}
                     and d.get("bad_yaml") == "SCHEMA_UNSUPPORTED", d)
 
+    def case_batch14(self):
+        """Eval provider unavailability yields MISSING, never mock PASS."""
+        rc, d, _ = self.qdrv("q18", str(self.work / "b14-q18.json"))
+        self.record("SRC05:T18",
+                    rc == 0 and d.get("ok") == "PASS"
+                    and d.get("missing_provider") == "MISSING"
+                    and "provider" in (d.get("a_missing") or [])
+                    and d.get("deprecated") == "MISSING"
+                    and "provider_status:deprecated" in (d.get("b_missing") or []),
+                    d)
+
     def case_aggregates(self):
         """Gate roll-ups recorded after every domain case has executed."""
         q_ids = ["SRC05:AC-Q01", "SRC05:AC-Q02", "SRC05:AC-Q03", "SRC05:AC-Q04",
@@ -4032,6 +4060,7 @@ class Harness:
         self.case_batch11()
         self.case_batch12()
         self.case_batch13()
+        self.case_batch14()
         self.case_aggregates()
         self.case_p0_31_32()
         self.case_p0_48()

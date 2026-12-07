@@ -1489,6 +1489,17 @@
         "a": 1
       },
       "bad_yaml": "SCHEMA_UNSUPPORTED"
+    },
+    "SRC05:T18": {
+      "ok": "PASS",
+      "missing_provider": "MISSING",
+      "a_missing": [
+        "provider"
+      ],
+      "deprecated": "MISSING",
+      "b_missing": [
+        "provider_status:deprecated"
+      ]
     }
   }
 }
