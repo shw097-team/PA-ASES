@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-07T20:28:25+0800",
+  "created_at": "2026-12-07T20:39:29+0800",
   "files": [
     {
       "path": "evidence/ac08-chain/assurance/index.jsonl",
@@ -18540,7 +18540,7 @@
     },
     {
       "path": "evidence/CANDIDATE-PUSH.json",
-      "sha256": "b4aaa55b3343cb03589c8817690efd89b2ac58c06b7652657f01f10fc2d49e54",
+      "sha256": "0a7626c86604e1235120e709c3f311fdfec03b6a10a2a6e1669bd1b49cbb17fe",
       "bytes": 151
     },
     {

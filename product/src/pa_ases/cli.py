@@ -150,8 +150,11 @@ def main(argv=None) -> int:
         elif a.cmd == "assure-consume":
             oracle = read_json(Path(a.oracle))
             from .assure import tree_digest
-            _print(consume(Path(a.receipt), expected_exact=[x for x in a.exact.split(",") if x],
-                           expected_subject_digest=tree_digest(Path(a.subject)), oracle=oracle))
+            result = consume(Path(a.receipt), expected_exact=[x for x in a.exact.split(",") if x],
+                             expected_subject_digest=tree_digest(Path(a.subject)), oracle=oracle)
+            _print(result)
+            if result.get("verdict") != "ACCEPTED":
+                exit_code = 1
         elif a.cmd == "poc0-accept":
             from .poc0_cases import POC0_IDS, RUNNERS as P0
             from .assure import tree_digest as td
