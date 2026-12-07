@@ -1,0 +1,202 @@
+"""Assurance: readiness gate, exact-set runner and independent verdict binding (S09)."""
+
+from __future__ import annotations
+
+import json
+import time
+from pathlib import Path
+
+from .util import (PaAsesError, PathGuard, canonical_json, now_iso, read_json,
+                   sha256_bytes, sha256_file, write_json)
+
+
+def tree_digest(root: Path) -> str:
+    root = Path(root)
+    entries = []
+    for path in sorted(root.rglob("*")):
+        if path.is_file():
+            rel = path.relative_to(root).as_posix()
+            entries.append(f"{rel}\0{sha256_file(path)}")
+    return sha256_bytes("\n".join(entries).encode("utf-8"))
+
+
+def readiness(*, bundle_dir: Path, oracle_path: Path, exact_ids: list[str],
+              subject_dir: Path, runner_ids: list[str]) -> dict:
+    findings, blocking = [], []
+    from .bundle import validate_bundle
+    try:
+        bundle = validate_bundle(Path(bundle_dir))
+    except PaAsesError as exc:
+        return {"verdict": "HOLD", "blocking": [exc.code],
+                "findings": [{"code": exc.code, "message_zh": exc.message_zh}]}
+    oracle_path = Path(oracle_path).resolve()
+    subject_dir = Path(subject_dir).resolve()
+    if not oracle_path.is_file():
+        blocking.append("ORACLE_MISSING")
+    else:
+        oracle = read_json(oracle_path)
+        if sorted(exact_ids) != sorted(set(exact_ids)):
+            blocking.append("EXACT_SET_DUPLICATE")
+        missing = [c for c in exact_ids if c not in oracle]
+        if missing:
+            blocking.append("ORACLE_INCOMPLETE")
+            findings.append({"code": "ORACLE_INCOMPLETE", "cases": missing})
+        if not exact_ids:
+            blocking.append("EXACT_SET_EMPTY")
+        if oracle_path == subject_dir or subject_dir in oracle_path.parents:
+            blocking.append("ORACLE_WRITABLE_BY_SUBJECT")
+    absent = [c for c in exact_ids if c not in runner_ids]
+    if absent:
+        blocking.append("RUNNER_INCOMPLETE")
+        findings.append({"code": "RUNNER_INCOMPLETE", "cases": absent})
+    findings.append({"code": "SUBJECT_TREE", "digest": tree_digest(subject_dir)})
+    findings.append({"code": "BUNDLE", "digest": bundle["bundle_digest"], "revision": bundle["revision"]})
+    return {"verdict": "READY" if not blocking else "HOLD",
+            "blocking": blocking, "findings": findings,
+            "checked_at": now_iso()}
+
+
+def run_exact_set(*, exact_ids: list[str], runners: dict, oracle: dict, subject_dir: Path,
+                  out_dir: Path, raw_dir: Path, scope: str,
+                  subject_label: str = "poc0") -> dict:
+    """Execute every required case once; refuse missing, duplicate or foreign IDs."""
+    if not exact_ids:
+        raise PaAsesError("EXACT_SET_EMPTY", "exact set 不可為空")
+    if len(exact_ids) != len(set(exact_ids)):
+        raise PaAsesError("EXACT_SET_DUPLICATE", "exact set 有重複 ID")
+    missing_runners = [c for c in exact_ids if c not in runners]
+    if missing_runners:
+        raise PaAsesError("RUNNER_INCOMPLETE", "缺少 runner：" + ",".join(missing_runners))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    subj_digest = tree_digest(subject_dir)
+    import secrets
+    run_id = f"{int(time.time())}-{subj_digest[:8]}-{secrets.token_hex(3)}"
+    run_raw_dir = raw_dir / run_id
+    run_raw_dir.mkdir(parents=True, exist_ok=True)
+    cases_out, failures = [], []
+    for case_id in exact_ids:
+        started = now_iso()
+        raw_path = run_raw_dir / f"{case_id.replace(':','_')}.json"
+        try:
+            observed = runners[case_id]()
+            exit_code = 0 if observed.get("ok") else 1
+        except Exception as exc:
+            observed = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+            exit_code = 2
+        record = {
+            "case_id": case_id,
+            "exit": exit_code,
+            "expected": oracle.get(case_id),
+            "observed": observed,
+            "subject_digest": subj_digest,
+            "subject": subject_label,
+            "scope": scope,
+            "started_at": started,
+            "finished_at": now_iso(),
+        }
+        write_json(raw_path, record)
+        raw_digest = sha256_file(raw_path)
+        record["raw_sha256"] = raw_digest
+        record["raw_ref"] = raw_path.relative_to(out_dir).as_posix()
+        cases_out.append(record)
+        if exit_code != 0:
+            failures.append(case_id)
+    verdict = "PASS" if not failures and [c["case_id"] for c in cases_out] == exact_ids else "FAIL"
+    receipt = {
+        "schema_version": 1,
+        "kind": "PAASES_ASSURANCE_RECORD",
+        "run_id": run_id,
+        "run_attempt": 1,
+        "scope": scope,
+        "subject": subject_label,
+        "subject_tree_digest": subj_digest,
+        "exact_set": exact_ids,
+        "cases": cases_out,
+        "failures": failures,
+        "verdict": verdict,
+        "created_at": now_iso(),
+        "product_claim": None,
+    }
+    receipt["receipt_digest"] = sha256_bytes(canonical_json({k: v for k, v in receipt.items()
+                                                              if k != "receipt_digest"}).encode())
+    write_json(out_dir / f"receipt-{run_id}.json", receipt)
+    write_json(out_dir / "latest.json", receipt)
+    with open(out_dir / "index.jsonl", "a", encoding="utf-8") as fh:
+        fh.write(canonical_json({"run_id": run_id, "verdict": verdict,
+                                 "subject_tree_digest": subj_digest, "sha256": receipt["receipt_digest"]}) + "\n")
+    return receipt
+
+
+def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_digest: str,
+            oracle: dict, raw_root: Path | None = None, expected_scope: str | None = None,
+            max_age_seconds: float | None = None) -> dict:
+    """Consumer-side independent re-adjudication of a receipt (no self-report trust)."""
+    receipt = read_json(Path(receipt_path))
+    problems = []
+    if not expected_exact:
+        problems.append("EXPECTED_EXACT_EMPTY")
+    if receipt.get("kind") != "PAASES_ASSURANCE_RECORD":
+        problems.append("FOREIGN_RECEIPT")
+    if sorted(receipt.get("exact_set") or []) != sorted(expected_exact):
+        problems.append("EXACT_SET_MISMATCH")
+    if receipt.get("subject_tree_digest") != expected_subject_digest:
+        problems.append("STALE_OR_FOREIGN_SUBJECT")
+    if expected_scope is not None and receipt.get("scope") != expected_scope:
+        problems.append("SCOPE_MISMATCH")
+    if max_age_seconds is not None:
+        try:
+            from datetime import datetime
+            created = datetime.fromisoformat(str(receipt.get("created_at")))
+            age = (datetime.now(created.tzinfo) - created).total_seconds()
+            if age > max_age_seconds:
+                problems.append("STALE_RECEIPT")
+        except Exception:
+            problems.append("FRESHNESS_UNKNOWN")
+    ids = [c.get("case_id") for c in receipt.get("cases", [])]
+    if len(ids) != len(set(ids)):
+        problems.append("DUPLICATE_CASE")
+    if sorted(ids) != sorted(expected_exact):
+        problems.append("MISSING_OR_EXTRA_CASE")
+    for case in receipt.get("cases", []):
+        if case.get("exit") != 0:
+            problems.append(f"RAW_FAIL:{case.get('case_id')}")
+    for case in receipt.get("cases", []):
+        obs = case.get("observed") or {}
+        if obs.get("skipped"):
+            problems.append(f"SKIP:{case.get('case_id')}")
+        if obs.get("expected_echo_only"):
+            problems.append(f"SYNTHETIC_ECHO:{case.get('case_id')}")
+        if case.get("expected") != oracle.get(case.get("case_id")):
+            problems.append(f"EXPECTED_TAMPER:{case.get('case_id')}")
+        raw_ref = case.get("raw_ref")
+        if not raw_ref:
+            problems.append(f"RAW_REF_MISSING:{case.get('case_id')}")
+        else:
+            try:
+                raw_path = PathGuard.resolve_within(Path(receipt_path).parent, raw_ref)
+            except PaAsesError:
+                problems.append(f"RAW_PATH_DENIED:{case.get('case_id')}")
+                continue
+            if not raw_path.is_file():
+                problems.append(f"RAW_MISSING:{case.get('case_id')}")
+            else:
+                raw_bytes = raw_path.read_bytes()
+                if sha256_bytes(raw_bytes) != case.get("raw_sha256"):
+                    problems.append(f"RAW_MISMATCH:{case.get('case_id')}")
+                else:
+                    try:
+                        raw_doc = json.loads(raw_bytes.decode("utf-8"))
+                    except Exception:
+                        raw_doc = None
+                    if raw_doc is None or raw_doc.get("observed") != obs:
+                        problems.append(f"RAW_OBSERVED_MISMATCH:{case.get('case_id')}")
+                    elif (raw_doc.get("subject_digest") != case.get("subject_digest")
+                          or raw_doc.get("scope") != case.get("scope")
+                          or raw_doc.get("exit") != case.get("exit")):
+                        problems.append(f"RAW_FIELD_MISMATCH:{case.get('case_id')}")
+    body = {k: v for k, v in receipt.items() if k != "receipt_digest"}
+    if receipt.get("receipt_digest") != sha256_bytes(canonical_json(body).encode("utf-8")):
+        problems.append("RECEIPT_TAMPER")
+    return {"verdict": "ACCEPTED" if not problems else "REJECTED",
+            "problems": sorted(set(problems)), "checked_at": now_iso()}
