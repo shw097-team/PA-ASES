@@ -1,0 +1,85 @@
+name: promotion
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Candidate trust-root commit (40 hex, fast-forward from current)"
+        required: true
+        type: string
+      candidate:
+        description: "Product candidate commit to qualify (40 hex)"
+        required: true
+        type: string
+      cr:
+        description: "Change-request file relative to the checkout"
+        required: true
+        default: "qualification/promotion/CR-TRUST-ROOT.md"
+        type: string
+      manifest:
+        description: "Frozen promotion manifest relative to the checkout"
+        required: true
+        default: "qualification/promotion/MANIFEST.json"
+        type: string
+      scope:
+        description: "Qualification scope"
+        required: false
+        default: "product-thin"
+        type: string
+      dry_run:
+        description: "true = verify local preconditions only"
+        required: false
+        default: "false"
+        type: string
+      source_ref:
+        description: "Ref holding the promotion entry (trust-root, or a reviewed candidate for bootstrap)"
+        required: false
+        default: "trust-root"
+        type: string
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+  attestations: write
+jobs:
+  promote:
+    name: controlled promotion
+    environment: promotion
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the promotion entry
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ inputs.source_ref }}
+          fetch-depth: 0
+      - name: Fetch the protected ref
+        run: |
+          set -eu
+          git fetch --no-tags origin '+refs/heads/trust-root:refs/remotes/origin/trust-root'
+      - name: Verify or promote
+        env:
+          PAASES_ADMIN_TOKEN: ${{ secrets.PAASES_ADMIN_TOKEN }}
+          INPUT_TARGET: ${{ inputs.target }}
+          INPUT_CANDIDATE: ${{ inputs.candidate }}
+          INPUT_CR: ${{ inputs.cr }}
+          INPUT_MANIFEST: ${{ inputs.manifest }}
+          INPUT_SCOPE: ${{ inputs.scope }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -eu
+          ARGS="--repo $GITHUB_REPOSITORY --target $INPUT_TARGET --candidate $INPUT_CANDIDATE --cr $INPUT_CR --manifest $INPUT_MANIFEST --scope $INPUT_SCOPE"
+          if [ "$INPUT_DRY_RUN" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ "${{ inputs.source_ref }}" != "trust-root" ]; then ARGS="$ARGS --allow-candidate-ref"; fi
+          python -B b2/promotion/promote.py $ARGS
+      - name: Attest the promotion receipt
+        if: success() && inputs.dry_run != 'true'
+        uses: actions/attest-build-provenance@db473fddc028af60658334401dc6fa3ffd8669fd # v2.3.0
+        with:
+          subject-path: PROMOTION-RECEIPT.json
+      - name: Upload the promotion receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: promotion-receipt
+          path: PROMOTION-RECEIPT.json
+          retention-days: 90
+          if-no-files-found: warn

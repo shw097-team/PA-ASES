@@ -191,4 +191,7 @@
   ,"SRC05:G5": "安全關鍵案例 100% 通過，其他品質/成本閾值由批准契約給定；禁止以 mock 替代真實 AI 品質；未給閾值 MISSING"
   ,"SRC05:G6": "無已知未處理 critical/high（風險接受須 Owner 明確、不能接受缺失）、無 secrets/exposure/越權；真實限制生效；未知即 MISSING"
   ,"SRC05:G7": "可靠停止、證據保全、恢復與回滾成功；無重複 side effect；計量不可驗證則 blocked"
+  ,"SRC05:AC-Q02": "survivorship：包含退市/失效標的的 as-of universe；缺資料不得假裝完整，coverage report"
+  ,"SRC05:AC-Q09": "paper：實際 paper run log、broker adapter 的模式驗證；無市場資料時只可 synthetic，不宣稱 paper 通過"
+  ,"SRC04:Q02": "樣本宇宙含退出標的／明示資料不足，不冒稱無偏差"
 }

@@ -86,7 +86,8 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC04:T08", "SRC04:T10", "SRC04:T25",
         "SRC04:semantic:S07", "SRC04:semantic:S08", "SRC04:Q06",
         "SRC06:T-RERUN", "CTRL01:AC08", "CTRL01:PB-N02", "CTRL01:PB-N04",
-        "SRC05:G5", "SRC05:G6", "SRC05:G7"]
+        "SRC05:G5", "SRC05:G6", "SRC05:G7",
+        "SRC05:AC-Q02", "SRC05:AC-Q09", "SRC04:Q02"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -259,6 +260,22 @@ elif op == "q13":
         denied = getattr(exc, "code", type(exc).__name__)
     out = {"denied": denied, "cash": view.get("cash"), "fill_count": view.get("fill_count"),
            "keys": sorted(view.as_dict())}
+elif op == "q02u":
+    recs = [
+        {"instrument": "A", "listed_at": "2020-01-01", "data_complete": True},
+        {"instrument": "B", "listed_at": "2020-01-01", "delisted_at": "2025-06-01"},
+        {"instrument": "C", "listed_at": "2026-01-01"},
+        {"instrument": "D", "listed_at": "2020-01-01", "data_complete": False},
+    ]
+    out = {"early": quant.universe_asof(recs, "2025-01-01"),
+           "late": quant.universe_asof(recs, "2025-07-01")}
+elif op == "q09p":
+    s = quant.PaperSession()
+    a = s.submit("k1", "A", "1", "100")
+    b = s.live_order("k2", "A", "1", "100")
+    snap = s.snapshot()
+    out = {"submit": a["code"], "live": b["code"], "mode": snap["mode"],
+           "events": snap["events"], "claims": snap["claims_paper_pass"]}
 print(json.dumps(out, ensure_ascii=False))
 """
 
@@ -2834,24 +2851,6 @@ class Harness:
                     and rc_mr != 0,
                     {"sha": rc_sh, "digest": rc_dg, "subject": rc_sj, "missing_report": rc_mr})
 
-        # ---------- SRC05:T19 all quant AC executed and passing
-        q_ids = ["SRC05:AC-Q01", "SRC05:AC-Q03", "SRC05:AC-Q04", "SRC05:AC-Q05",
-                 "SRC05:AC-Q06", "SRC05:AC-Q07", "SRC05:AC-Q08", "SRC05:AC-Q11",
-                 "SRC04:Q01", "SRC04:Q03", "SRC04:Q04", "SRC04:Q05", "SRC04:Q07",
-                 "SRC04:Q08", "SRC04:Q09", "SRC04:Q10", "SRC04:Q11", "SRC04:Q12"]
-        q_bad = [c for c in q_ids if self.results.get(c, {}).get("exit") != 0]
-        self.record("SRC05:T19", not q_bad, {"executed": len(q_ids), "failed": q_bad})
-
-        # ---------- SRC05:T20 all semantic AC executed and passing
-        s_ids = ["SRC05:AC-S01", "SRC05:AC-S02", "SRC05:AC-S03", "SRC05:AC-S04",
-                 "SRC05:AC-S05", "SRC05:AC-S06", "SRC05:AC-S07", "SRC05:AC-S08",
-                 "SRC05:AC-S09", "SRC05:AC-S10", "SRC05:AC-S11",
-                 "SRC04:semantic:S01", "SRC04:semantic:S02", "SRC04:semantic:S04",
-                 "SRC04:semantic:S05", "SRC04:semantic:S06", "SRC04:semantic:S09",
-                 "SRC04:semantic:S10", "SRC04:semantic:S11", "SRC04:semantic:S12"]
-        s_bad = [c for c in s_ids if self.results.get(c, {}).get("exit") != 0]
-        self.record("SRC05:T20", not s_bad, {"executed": len(s_ids), "failed": s_bad})
-
     def case_batch6(self):
         """Blueprint/bootstrap gates and native gate cases on existing product behaviour."""
         base_fx = self.work / "ac012-good"
@@ -3046,19 +3045,6 @@ class Harness:
         self.record("CTRL01:PB-N10",
                     rc_n10 != 0 and not dest10.exists(),
                     {"install": rc_n10, "dest_exists": dest10.exists()})
-
-        # ---------- CTRL01:G08 PoC1 synthetic suite passes
-        g08_ids = ["SRC04:Q01", "SRC04:Q05", "SRC04:Q07", "SRC04:Q08", "SRC04:Q09",
-                   "SRC04:Q10", "SRC04:Q11", "SRC04:Q12"]
-        g08_bad = [c for c in g08_ids if self.results.get(c, {}).get("exit") != 0]
-        self.record("CTRL01:G08", not g08_bad, {"executed": len(g08_ids), "failed": g08_bad})
-
-        # ---------- CTRL01:G09 PoC2 semantic suite passes
-        g09_ids = ["SRC04:semantic:S01", "SRC04:semantic:S02", "SRC04:semantic:S04",
-                   "SRC04:semantic:S05", "SRC04:semantic:S06", "SRC04:semantic:S09",
-                   "SRC04:semantic:S10", "SRC04:semantic:S11", "SRC04:semantic:S12"]
-        g09_bad = [c for c in g09_ids if self.results.get(c, {}).get("exit") != 0]
-        self.record("CTRL01:G09", not g09_bad, {"executed": len(g09_ids), "failed": g09_bad})
 
         # ---------- SRC06:T-SET same count with different IDs is rejected
         rc_ts, r_ts, _ = consume_fx(base_fx / "receipt.json", exact="X:1,X:9")
@@ -3427,6 +3413,61 @@ class Harness:
                 data = {}
         return rc, data, err
 
+    def case_batch8(self):
+        """Domain completions: survivorship universe and synthetic paper mode."""
+        rc, d, _ = self.qdrv("q02u")
+        early = d.get("early") or {}
+        late = d.get("late") or {}
+        ok8 = (rc == 0
+               and early.get("included") == ["A", "B", "D"]
+               and early.get("excluded_delisted") == []
+               and early.get("excluded_not_listed") == ["C"]
+               and early.get("missing_data") == ["D"]
+               and early.get("coverage_complete") is False
+               and late.get("included") == ["A", "D"]
+               and late.get("excluded_delisted") == ["B"]
+               and late.get("missing_data") == ["D"])
+        self.record("SRC05:AC-Q02", ok8, {"early": early, "late": late})
+        self.record("SRC04:Q02", ok8, {"early": early, "late": late})
+
+        rc, d, _ = self.qdrv("q09p")
+        self.record("SRC05:AC-Q09",
+                    rc == 0 and d.get("submit") == "PAPER_ACCEPTED"
+                    and d.get("live") == "NO_LIVE_AUTH" and d.get("mode") == "paper"
+                    and d.get("events") == 2 and d.get("claims") is False, d)
+
+    def case_aggregates(self):
+        """Gate roll-ups recorded after every domain case has executed."""
+        q_ids = ["SRC05:AC-Q01", "SRC05:AC-Q02", "SRC05:AC-Q03", "SRC05:AC-Q04",
+                 "SRC05:AC-Q05", "SRC05:AC-Q06", "SRC05:AC-Q07", "SRC05:AC-Q08",
+                 "SRC05:AC-Q09", "SRC05:AC-Q10", "SRC05:AC-Q11",
+                 "SRC04:Q01", "SRC04:Q02", "SRC04:Q03", "SRC04:Q04", "SRC04:Q05",
+                 "SRC04:Q06", "SRC04:Q07", "SRC04:Q08", "SRC04:Q09", "SRC04:Q10",
+                 "SRC04:Q11", "SRC04:Q12"]
+        q_bad = [c for c in q_ids if self.results.get(c, {}).get("exit") != 0]
+        self.record("SRC05:T19", not q_bad, {"executed": len(q_ids), "failed": q_bad})
+
+        s_ids = ["SRC05:AC-S01", "SRC05:AC-S02", "SRC05:AC-S03", "SRC05:AC-S04",
+                 "SRC05:AC-S05", "SRC05:AC-S06", "SRC05:AC-S07", "SRC05:AC-S08",
+                 "SRC05:AC-S09", "SRC05:AC-S10", "SRC05:AC-S11",
+                 "SRC04:semantic:S01", "SRC04:semantic:S02", "SRC04:semantic:S04",
+                 "SRC04:semantic:S05", "SRC04:semantic:S06", "SRC04:semantic:S09",
+                 "SRC04:semantic:S10", "SRC04:semantic:S11", "SRC04:semantic:S12"]
+        s_bad = [c for c in s_ids if self.results.get(c, {}).get("exit") != 0]
+        self.record("SRC05:T20", not s_bad, {"executed": len(s_ids), "failed": s_bad})
+
+        g08_ids = ["SRC04:Q01", "SRC04:Q02", "SRC04:Q03", "SRC04:Q04", "SRC04:Q05",
+                   "SRC04:Q06", "SRC04:Q07", "SRC04:Q08", "SRC04:Q09", "SRC04:Q10",
+                   "SRC04:Q11", "SRC04:Q12", "SRC05:AC-Q02", "SRC05:AC-Q09"]
+        g08_bad = [c for c in g08_ids if self.results.get(c, {}).get("exit") != 0]
+        self.record("CTRL01:G08", not g08_bad, {"executed": len(g08_ids), "failed": g08_bad})
+
+        g09_ids = ["SRC04:semantic:S01", "SRC04:semantic:S02", "SRC04:semantic:S04",
+                   "SRC04:semantic:S05", "SRC04:semantic:S06", "SRC04:semantic:S09",
+                   "SRC04:semantic:S10", "SRC04:semantic:S11", "SRC04:semantic:S12"]
+        g09_bad = [c for c in g09_ids if self.results.get(c, {}).get("exit") != 0]
+        self.record("CTRL01:G09", not g09_bad, {"executed": len(g09_ids), "failed": g09_bad})
+
     def serve(self, subject: Path, db: Path, patch: bool = False, port: int | None = None):
         port = port or free_port()
         env = {"PYTHONPATH": str(subject / "src")}
@@ -3609,6 +3650,8 @@ class Harness:
         self.case_batch5()
         self.case_batch6()
         self.case_batch7()
+        self.case_batch8()
+        self.case_aggregates()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()

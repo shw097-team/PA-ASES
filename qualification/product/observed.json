@@ -1044,7 +1044,7 @@
       "missing_report": 1
     },
     "SRC05:T19": {
-      "executed": 18,
+      "executed": 23,
       "failed": []
     },
     "SRC05:T20": {
@@ -1114,7 +1114,7 @@
       "dest_exists": false
     },
     "CTRL01:G08": {
-      "executed": 8,
+      "executed": 14,
       "failed": []
     },
     "CTRL01:G09": {
@@ -1305,6 +1305,87 @@
     "SRC05:G7": {
       "executed": 4,
       "failed": []
+    },
+    "SRC05:AC-Q02": {
+      "early": {
+        "as_of": "2025-01-01",
+        "included": [
+          "A",
+          "B",
+          "D"
+        ],
+        "excluded_delisted": [],
+        "excluded_not_listed": [
+          "C"
+        ],
+        "missing_data": [
+          "D"
+        ],
+        "coverage_complete": false,
+        "note": "缺資料逐項列出，不假裝完整"
+      },
+      "late": {
+        "as_of": "2025-07-01",
+        "included": [
+          "A",
+          "D"
+        ],
+        "excluded_delisted": [
+          "B"
+        ],
+        "excluded_not_listed": [
+          "C"
+        ],
+        "missing_data": [
+          "D"
+        ],
+        "coverage_complete": false,
+        "note": "缺資料逐項列出，不假裝完整"
+      }
+    },
+    "SRC05:AC-Q09": {
+      "submit": "PAPER_ACCEPTED",
+      "live": "NO_LIVE_AUTH",
+      "mode": "paper",
+      "events": 2,
+      "claims": false
+    },
+    "SRC04:Q02": {
+      "early": {
+        "as_of": "2025-01-01",
+        "included": [
+          "A",
+          "B",
+          "D"
+        ],
+        "excluded_delisted": [],
+        "excluded_not_listed": [
+          "C"
+        ],
+        "missing_data": [
+          "D"
+        ],
+        "coverage_complete": false,
+        "note": "缺資料逐項列出，不假裝完整"
+      },
+      "late": {
+        "as_of": "2025-07-01",
+        "included": [
+          "A",
+          "D"
+        ],
+        "excluded_delisted": [
+          "B"
+        ],
+        "excluded_not_listed": [
+          "C"
+        ],
+        "missing_data": [
+          "D"
+        ],
+        "coverage_complete": false,
+        "note": "缺資料逐項列出，不假裝完整"
+      }
     }
   }
 }
