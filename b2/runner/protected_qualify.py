@@ -35,7 +35,11 @@ def jload_bytes(b):
 
 PRODUCT_THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
                 "SRC04:P0-01", "SRC04:P0-04", "SRC04:P0-24",
-                "SRC04:P0-31", "SRC04:P0-32", "SRC04:P0-48"]
+                "SRC04:P0-31", "SRC04:P0-32", "SRC04:P0-48",
+                "SRC04:P0-02", "SRC04:P0-03", "SRC04:P0-05",
+                "SRC04:P0-06", "SRC04:P0-07", "SRC04:P0-11",
+                "SRC04:P0-13", "SRC04:P0-15", "SRC04:P0-16",
+                "SRC04:P0-17", "SRC04:P0-22"]
 
 
 def verify_product_subject(base, cand, scope):
