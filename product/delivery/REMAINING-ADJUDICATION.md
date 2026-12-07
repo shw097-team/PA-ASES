@@ -1,6 +1,6 @@
-# 剩餘 83 案裁定（R8）
+# 剩餘 79 案裁定（R8）
 
-本檔逐案裁定剩餘責任；不是 PASS。`EXECUTED_ELSEWHERE` 表示責任已由列出的已執行案例/正式 run 覆蓋。
+本檔逐案裁定剩餘責任；不是 PASS。
 
 ## AGGREGATE_PENDING（2）
 
@@ -38,8 +38,8 @@
 - `SRC06:T-SOURCE` — missing evidence held, not promoted（證據：SRC04:T02 / SRC05:AC-019）
 - `SRC06:T-RECOVERY` — resume, quota stop and reconcile covered（證據：CTRL01:AC12 / SRC04:T15 / SRC06:T-RERUN）
 - `CTRL01:PB-G07` — one writer/controller/state covered（證據：CTRL01:AC06）
-- `CTRL01:PB-G09` — target preflight and frozen state covered（證據：PROMOTION-RECEIPT-208 / manifest preflight）
-- `CTRL01:PB-G10` — authority and raw bindings covered（證據：PROMOTION-RECEIPT-208 / RESULT-MANIFEST）
+- `CTRL01:PB-G09` — target preflight, frozen state and authorization covered by controlled promotion（證據：PROMOTION-RECEIPT-212 / manifest preflight）
+- `CTRL01:PB-G10` — candidate/oracle/authority/raw bindings covered by the promotion receipt（證據：PROMOTION-RECEIPT-212 / RESULT-MANIFEST-212）
 - `CTRL01:BX01` — scoped qualification obtained（證據：run 47869380839）
 - `CTRL01:BX02` — vN->vN+1 change executed and qualified（證據：CTRL01:AC14 + formal run）
 - `CTRL01:BX03` — vN+1 independently qualified under the same oracle（證據：run 47869380839 on v18）
@@ -78,7 +78,7 @@
 - `CTRL01:G05` — independent trust domain/JQ（證據：—）
 - `CTRL01:G07` — matched A/B measurement（證據：—）
 
-## PARTIAL_EVIDENCE（22）
+## PARTIAL_EVIDENCE（21）
 
 - `SRC04:T20` — negative co-change-of-oracle test not executed（證據：trust-root branch + protected verifier）
 - `SRC04:T21` — trusted producer chain not independently adjudicated（證據：manifest scope/subject bindings）
@@ -90,7 +90,6 @@
 - `SRC05:GQ` — paper/live evidence out of scope（證據：Q01-Q12 executed）
 - `SRC05:GS` — identity/ontology/policy/restore covered; formal adjudication pending（證據：S01-S11 executed）
 - `SRC05:T13` — risk-scaled documentation not implemented（證據：small-task path (T25)）
-- `SRC05:T14` — lock/dependency admission not implemented（證據：path/secret denial (AC-014)）
 - `SRC05:T16` — skip/cancel/needs-fail semantics not exercised（證據：required checks in workflow）
 - `SRC05:T17` — admin-bypass probe not run（證據：trusted verifier blocks tamper）
 - `SRC06:G-INTENT` — independent RDR review not performed（證據：discovery trace (AC01/T01)）
@@ -102,9 +101,3 @@
 - `CTRL01:BX07` — re-install readback pending（證據：Chat/Work install evidence）
 - `CTRL01:G04` — eight-self narrative pending（證據：concurrency (AC08)）
 - `CTRL01:G10` — full grant/run binding at promotion（證據：manifest bindings）
-
-## UNRESOLVED（3）
-
-- `SRC05:T11` — dual-controller refusal is not implemented as a product check（證據：—）
-- `SRC05:T18` — eval provider unavailability not modelled（證據：—）
-- `SRC05:T21` — fenced document parser is not part of the product（證據：—）

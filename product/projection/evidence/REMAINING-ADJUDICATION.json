@@ -483,16 +483,16 @@
       "expected": "同核准 Master、預算、DAG、受保護驗收候選/凍結狀態、target 預檢、必要授權",
       "class": "BLUEPRINT",
       "status": "EXECUTED_ELSEWHERE",
-      "evidence": "PROMOTION-RECEIPT-208 / manifest preflight",
-      "blocker": "target preflight and frozen state covered"
+      "evidence": "PROMOTION-RECEIPT-212 / manifest preflight",
+      "blocker": "target preflight, frozen state and authorization covered by controlled promotion"
     },
     {
       "case_id": "CTRL01:PB-G10",
       "expected": "raw refs、subject/Oracle/runner/version/environment/authority、包 readback、回復、獨立可信判定",
       "class": "BLUEPRINT",
       "status": "EXECUTED_ELSEWHERE",
-      "evidence": "PROMOTION-RECEIPT-208 / RESULT-MANIFEST",
-      "blocker": "authority and raw bindings covered"
+      "evidence": "PROMOTION-RECEIPT-212 / RESULT-MANIFEST-212",
+      "blocker": "candidate/oracle/authority/raw bindings covered by the promotion receipt"
     },
     {
       "case_id": "CTRL01:BX01",

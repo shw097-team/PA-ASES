@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-08T01:17:18+0800",
+  "created_at": "2026-12-08T01:19:05+0800",
   "files": [
     {
       "path": "evidence/ac08-chain/assurance/index.jsonl",
@@ -19750,8 +19750,8 @@
     },
     {
       "path": "evidence/B7-CLOSING-PACKAGE.json",
-      "sha256": "874f01d838c02990b9b911fb4a2eb0e384d00ee783fb1a27fcf9ed56f57eefa6",
-      "bytes": 6600
+      "sha256": "e98997d5482e2db9f1a02af0d792c7e22b7bdcdd9ac21b6b89c718cd380f4c43",
+      "bytes": 6578
     },
     {
       "path": "evidence/B7-CLOSING-PACKAGE.md",
@@ -23505,13 +23505,13 @@
     },
     {
       "path": "evidence/REMAINING-ADJUDICATION.json",
-      "sha256": "989629a6f2a68f0125db9265064e6adf036ec38a6d3d5bb58c66b51a8a188b69",
-      "bytes": 25428
+      "sha256": "fd652762594cf4fb5e4c75df2c7840390e4e9675cc267769d2f1554ef61fc840",
+      "bytes": 25509
     },
     {
       "path": "evidence/REMAINING-ADJUDICATION.md",
-      "sha256": "d11e845a4e7a01d8c2cccee717e555257c90b7beebf54b683a19ff7d53430c78",
-      "bytes": 8048
+      "sha256": "46ee45378cd5cb29770ecda2629b61b87bf896694e37b09126426998c9689b67",
+      "bytes": 7651
     },
     {
       "path": "evidence/REMAINING-COVERAGE.md",
@@ -23627,6 +23627,11 @@
       "path": "session/audit_r9.py",
       "sha256": "b6c7c385461bb5e376bf909a7b4386eba106d1203eb98e2e7fc471546a346d2c",
       "bytes": 2285
+    },
+    {
+      "path": "session/b7_212.py",
+      "sha256": "b511ff2549a27428cb42977f5efde33c7e437e6f9abd3b327b2a85706a963b8a",
+      "bytes": 827
     },
     {
       "path": "session/b7pkg.py",
@@ -23749,9 +23754,19 @@
       "bytes": 803
     },
     {
+      "path": "session/chk_cnt.py",
+      "sha256": "12dddecd2c6c878eea796991ba1d8d80609257ee14c668ea2c2237ee833acb71",
+      "bytes": 265
+    },
+    {
       "path": "session/chk_final.py",
       "sha256": "2918485b5dab9cf86fd9e7ec7d4757707fce0416a110a1b803f2bf91696f48f1",
       "bytes": 228
+    },
+    {
+      "path": "session/chk_pbg.py",
+      "sha256": "d326e0f88e4afeec45121cda592f0b82b4cbdbe5a533101fb13723755e0e5fef",
+      "bytes": 332
     },
     {
       "path": "session/chk_pkg.py",
@@ -24297,6 +24312,11 @@
       "path": "session/reclass.py",
       "sha256": "a39542e7689c5eedef1f3c10da1c90b3b92a126d6b194fe794e8b48669ee4523",
       "bytes": 3851
+    },
+    {
+      "path": "session/reclass2.py",
+      "sha256": "cdf87b41f85569ed2a50701f7502a8bc526c637f88ecd2b33c6d73286d10b2f3",
+      "bytes": 1931
     },
     {
       "path": "session/refactor_aggr.py",
