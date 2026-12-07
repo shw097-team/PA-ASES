@@ -20,11 +20,11 @@ def main():
  except Exception: receipt={'structural_errors':['RUNNER_RECEIPT_MISSING'],'known_bad_errors':[],'mutants':{}}
  ok=(r.returncode==0 and not receipt.get('structural_errors') and receipt.get('known_bad_errors') and all(receipt.get('mutants',{}).values()))
  out=dict(receipt)
- out.update({'trust_state':'GITHUB_HOSTED_PROTECTED','status':'PROTECTED_HOSTED_SELF_CHECK' if ok else 'FAIL',
+ out.update({'trust_state':'GITHUB_HOSTED_UNPROTECTED','status':'HOSTED_STRUCTURAL_CHECK' if ok else 'FAIL',
   'repository':os.environ.get('GITHUB_REPOSITORY',''),'run_id':run_id,'run_attempt':run_attempt,
   'candidate_sha':cand,'workflow_ref':os.environ.get('GITHUB_WORKFLOW_REF',''),
   'trusted_runner_sha256':sha('b2/runner/run_acceptance.py'),'trusted_cases_sha256':sha('acceptance/cases.tsv'),
-  'product_claim':None,'note':'Protected structural qualification only; not B3/product PASS.'})
+  'product_claim':None,'protected_context':False,'note':'GitHub-hosted structural check only; environment/ruleset protection is not proven; not B3/product PASS.'})
  Path(a.receipt).write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
  print(json.dumps(out,ensure_ascii=False,indent=2)); return 0 if ok else 1
 
