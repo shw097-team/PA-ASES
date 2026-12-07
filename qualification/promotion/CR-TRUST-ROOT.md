@@ -1,22 +1,17 @@
-# CR · Trust-root controlled promotion (expected old e15c28432887607878e10ef1fea9e37f8f758422)
+# CR · Trust-root promotion (expected old 032378efdf9e5a2e1445921b89052fbd80936120)
 
 This change request is a fast-forward of the protected `trust-root` branch.
 
 ## Batch
-- Product-subject acceptance expanded to 195 cases with frozen `observed`.
-- Verifier: exact-set identity/uniqueness, frozen observed re-adjudication,
-  trusted-harness binding, required-check closure (7 mutants, 291 denominator).
-- Product: empty exact set refused; per-run raw evidence; deliver rename retries;
-  quantitative survivorship universe and synthetic paper session.
-- Calibration: 195/195 PASS twice, 0 observed differences, local protected dry-run PASS.
+- Applies the promotion-entry fix: artifact download follows the signed redirect
+  without forwarding the bearer token (GitHub returns 401 otherwise).
+- No oracle, harness, observed table or acceptance text changes.
+- The 195-case formal verdict (run 47858687780) remains bound to candidate
+  2128bed29531cb6a0a76ade2f60094d14c70267a.
 
 ## Mechanism
-`b2/promotion/promote.py` + `.github/workflows/promotion.yml` perform controlled
-promotion inside the protected `promotion` environment: verify the frozen
-manifest, require a legal fast-forward, disable the ruleset, push, restore the
-ruleset in `finally`, read back the ref, dispatch the protected qualification and
-verify the bound result manifest.
+Unchanged: verify manifest -> legal fast-forward -> disable ruleset -> push ->
+restore ruleset in `finally` -> readback -> dispatch -> verify result manifest.
 
 ## Rollback
-Restore `trust-root` to `e15c28432887607878e10ef1fea9e37f8f758422`; the candidate
-commit and all evidence remain available.
+Restore `trust-root` to 032378efdf9e5a2e1445921b89052fbd80936120.

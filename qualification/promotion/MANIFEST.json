@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "kind": "PROMOTION_MANIFEST",
-  "expected_old": "e15c28432887607878e10ef1fea9e37f8f758422",
+  "expected_old": "032378efdf9e5a2e1445921b89052fbd80936120",
   "candidate_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
   "harness_cases": 195,
   "observed_sha256": "a6778b2b07c1003e402bd7d91da41be5275f922f6e67dfcf204fe46f08525bd0",
   "oracle_sha256": "d0327b696bacee7a7a5a5037d7b5a6117cc67be45035d740fb48a04a93ebde81",
   "harness_sha256": "b456c8f151f89f572b8f773e9caef86aaae90806e2462bd6504fd1c02ebf2c5b",
-  "cr_sha256": "776a621b1723eb181503cdb26eb53c2f3d51815fc739dfe96ed45ab77fedf23a",
+  "cr_sha256": "a45c07077bfaf166400cecd27f369ab8d90274b5b0d8836ea976e2c5dc782856",
   "calibration": "PASS_LOCAL",
   "evidence": "evidence/CANDIDATE-195-CALIBRATION.json"
 }

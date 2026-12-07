@@ -161,11 +161,28 @@ def download_artifact(token: str, repo: str, run_id: int, name: str, dest: Path)
     art = next((a for a in data.get("artifacts", []) if a.get("name") == name), None)
     if art is None:
         return None
-    req = urllib.request.Request(
-        f"https://api.github.com/repos/{repo}/actions/artifacts/{art['id']}/zip",
-        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        payload = resp.read()
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *_args, **_kwargs):
+            return None
+
+    api_zip = f"https://api.github.com/repos/{repo}/actions/artifacts/{art['id']}/zip"
+    opener = urllib.request.build_opener(NoRedirect)
+    req = urllib.request.Request(api_zip, headers={
+        "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+    try:
+        with opener.open(req, timeout=120) as resp:
+            status, headers, payload = resp.status, dict(resp.headers), resp.read()
+    except urllib.error.HTTPError as exc:
+        status, headers, payload = exc.code, dict(exc.headers), exc.read()
+    if status in (301, 302, 303, 307, 308):
+        location = headers.get("Location")
+        if not location:
+            return None
+        # The signed blob URL rejects a forwarded bearer token; fetch it without auth.
+        with urllib.request.urlopen(urllib.request.Request(location), timeout=120) as blob:
+            payload = blob.read()
+    elif status != 200:
+        return None
     dest.mkdir(parents=True, exist_ok=True)
     zip_path = dest / f"{name}.zip"
     zip_path.write_bytes(payload)
