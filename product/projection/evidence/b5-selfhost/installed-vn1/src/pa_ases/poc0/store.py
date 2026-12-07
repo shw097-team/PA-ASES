@@ -76,6 +76,7 @@ class Store:
         conn = sqlite3.connect(self.db_path, isolation_level=None)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA foreign_keys=ON")
+        conn.execute("PRAGMA busy_timeout=5000")
         try:
             yield conn.cursor()
         finally:
@@ -86,6 +87,7 @@ class Store:
         conn = sqlite3.connect(self.db_path, isolation_level=None)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA foreign_keys=ON")
+        conn.execute("PRAGMA busy_timeout=5000")
         cur = conn.cursor()
         try:
             cur.execute("BEGIN IMMEDIATE")
@@ -441,6 +443,12 @@ class Store:
                 "categories": [dict(r) for r in cur.execute("SELECT id,label FROM categories ORDER BY id")],
                 "tags": [dict(r) for r in cur.execute("SELECT id,label FROM tags ORDER BY id")],
             }
+
+    def integrity(self) -> dict:
+        with self.connect() as cur:
+            check = cur.execute("PRAGMA integrity_check").fetchone()[0]
+            return {"integrity": check, "counts": self.counts(),
+                    "store_id": self.store_id, "store_revision": self.store_revision()}
 
 
 def write_db_copy(src: Path, dst: Path) -> None:

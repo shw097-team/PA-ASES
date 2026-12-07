@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "kind": "PAASES_ASSURANCE_RECORD",
+  "run_id": "1796647667-b1fc8780-ca6936",
+  "run_attempt": 1,
+  "scope": "B5-selfhost-local",
+  "subject": "poc0",
+  "subject_tree_digest": "b1fc8780969d804306a50a503a2cfe0ebbf02b7bc1321da50b7de724e92213cc",
+  "exact_set": [
+    "SRC06:T-E2E",
+    "SRC06:T-NEG",
+    "SRC06:T-RAW",
+    "SRC04:P0-01",
+    "SRC04:P0-04",
+    "SRC04:P0-24",
+    "SRC04:P0-31",
+    "SRC04:P0-32",
+    "SRC04:P0-48"
+  ],
+  "cases": [
+    {
+      "case_id": "SRC06:T-E2E",
+      "exit": 0,
+      "expected": "self-host chain readback",
+      "observed": {
+        "ok": true,
+        "vn_plus_one": "c9a8bf9f98cc6ada8f057ba155024b4da1c8d808be0105cee85b59e39162be80",
+        "vn": "e2972882e29b75977f7a5436b052b29dcd4ff9cd1a1c0cea23c17f2c795948c3"
+      },
+      "subject_digest": "b1fc8780969d804306a50a503a2cfe0ebbf02b7bc1321da50b7de724e92213cc",
+      "subject": "poc0",
+      "scope": "B5-selfhost-local",
+      "started_at": "2026-12-07T20:47:47+0800",
+      "finished_at": "2026-12-07T20:47:47+0800",
+      "raw_sha256": "58a34edc91a9056c6c78eeb7b8c6edd6bc8cc2f6c4583c6c590c5d3d22ff651e",
+      "raw_ref": "raw/SRC06_T-E2E.json"
+    },
+    {
+      "case_id": "SRC06:T-NEG",
+      "exit": 0,
+      "expected": "seed defect RED then GREEN",
+      "observed": {
+        "ok": true,
+        "red_content": "臺",
+        "red_detected": true,
+        "repaired_green": true,
+        "oracle_unchanged": true
+      },
+      "subject_digest": "b1fc8780969d804306a50a503a2cfe0ebbf02b7bc1321da50b7de724e92213cc",
+      "subject": "poc0",
+      "scope": "B5-selfhost-local",
+      "started_at": "2026-12-07T20:47:47+0800",
+      "finished_at": "2026-12-07T20:47:47+0800",
+      "raw_sha256": "a715a9d2f4392d01f45b334639d3c5e5957d7f38bc258acf435c6a1f3a263b7d",
+      "raw_ref": "raw/SRC06_T-NEG.json"
+    },
+    {
+      "case_id": "SRC06:T-RAW",
+      "exit": 0,
+      "expected": "raw non-zero rejected despite summary",
+      "observed": {
+        "ok": true,
+        "genuine_verdict": "FAIL",
+        "forged_consumption": "REJECTED",
+        "original_raw_kept": true
+      },
+      "subject_digest": "b1fc8780969d804306a50a503a2cfe0ebbf02b7bc1321da50b7de724e92213cc",
+      "subject": "poc0",
+      "scope": "B5-selfhost-local",
+      "started_at": "2026-12-07T20:47:47+0800",
+      "finished_at": "2026-12-07T20:47:47+0800",
+      "raw_sha256": "ae53662d7627b4e7971021dc5bf111c19530b9783801b7b78fd6d0dd4c8a9a2c",
+      "raw_ref": "raw/SRC06_T-RAW.json"
+    },
+    {
+      "case_id": "SRC04:P0-01",
+      "exit": 0,
+      "expected": "content/name/id saved",
+      "observed": {
+        "ok": true,
+        "doc_id": 1,
+        "file_name": "note.txt",
+        "content_sha256": "241439da9ae639ddebd1ec2050169fff1f7bad5ad91046bc24e68b88e54e3005"
+      },
+      "subject_digest": "b1fc8780969d804306a50a503a2cfe0ebbf02b7bc1321da50b7de724e92213cc",
+      "subject": "poc0",
+      "scope": "B5-selfhost-local",
+      "started_at": "2026-12-07T20:47:47+0800",
+      "finished_at": "2026-12-07T20:47:47+0800",
+      "raw_sha256": "61ff2df12321b07c427b0b0f84df11d82a927ae96788499c1b3f5d4c5d00ded8",
+      "raw_ref": "raw/SRC04_P0-01.json"
+    },
+    {
+      "case_id": "SRC04:P0-04",
+      "exit": 0,
+      "expected": "bytes match original",
+      "observed": {
+        "ok": true,
+        "expected_bytes": "e887bae58c97",
+        "observed_sha256": "241439da9ae639ddebd1ec2050169fff1f7bad5ad91046bc24e68b88e54e3005"
+      },
+      "subject_digest": "b1fc8780969d804306a50a503a2cfe0ebbf02b7bc1321da50b7de724e92213cc",
+      "subject": "poc0",
+      "scope": "B5-selfhost-local",
+      "started_at": "2026-12-07T20:47:47+0800",
+      "finished_at": "2026-12-07T20:47:47+0800",
+      "raw_sha256": "4877102fdacb8a8bfa8661772d3369d03ea04f2e6830525cf9651820695a9d90",
+      "raw_ref": "raw/SRC04_P0-04.json"
+    },
+    {
+      "case_id": "SRC04:P0-24",
+      "exit": 0,
+      "expected": "document survives restart",
+      "observed": {
+        "ok": true,
+        "doc_id": 1,
+        "revision": 1
+      },
+      "subject_digest": "b1fc8780969d804306a50a503a2cfe0ebbf02b7bc1321da50b7de724e92213cc",
+      "subject": "poc0",
+      "scope": "B5-selfhost-local",
+      "started_at": "2026-12-07T20:47:47+0800",
+      "finished_at": "2026-12-07T20:47:47+0800",
+      "raw_sha256": "fd564398717699ae200505627ba2145eeeb63bb258cf0e6c8c6bec4a3b77e0ab",
+      "raw_ref": "raw/SRC04_P0-24.json"
+    },
+    {
+      "case_id": "SRC04:P0-31",
+      "exit": 0,
+      "expected": "browser-operable UI",
+      "observed": {
+        "ok": true,
+        "home_status": 200,
+        "upload_status": 303,
+        "detail_contains_content": true
+      },
+      "subject_digest": "b1fc8780969d804306a50a503a2cfe0ebbf02b7bc1321da50b7de724e92213cc",
+      "subject": "poc0",
+      "scope": "B5-selfhost-local",
+      "started_at": "2026-12-07T20:47:47+0800",
+      "finished_at": "2026-12-07T20:47:48+0800",
+      "raw_sha256": "66f601e5fd322f62591e5df3569720a40e84ccf80b5f6456cd8421edb0981932",
+      "raw_ref": "raw/SRC04_P0-31.json"
+    },
+    {
+      "case_id": "SRC04:P0-32",
+      "exit": 0,
+      "expected": "success or explicit error",
+      "observed": {
+        "ok": true,
+        "bad_location": "/?err=%E5%85%A7%E5%AE%B9%E5%BF%85%E9%A0%88%E6%98%AF%E6%9C%89%E6%95%88%20UTF-8%20%E6%96%87%E5%AD%97",
+        "good_location": "/doc/1?ok=%E5%B7%B2%E5%84%B2%E5%AD%98",
+        "note": "錯誤訊息為繁中且未建立文件"
+      },
+      "subject_digest": "b1fc8780969d804306a50a503a2cfe0ebbf02b7bc1321da50b7de724e92213cc",
+      "subject": "poc0",
+      "scope": "B5-selfhost-local",
+      "started_at": "2026-12-07T20:47:48+0800",
+      "finished_at": "2026-12-07T20:47:49+0800",
+      "raw_sha256": "fa731f02cc29a46dfceb0e5e53ec536670830fd5d5c8db24d554d74d838be9cb",
+      "raw_ref": "raw/SRC04_P0-32.json"
+    },
+    {
+      "case_id": "SRC04:P0-48",
+      "exit": 0,
+      "expected": "checkpoint resume without redo",
+      "observed": {
+        "ok": true,
+        "counts": {
+          "A": 1,
+          "B": 1
+        },
+        "first": "STOPPED_FOR_INTERRUPT",
+        "second": "COMPLETE",
+        "reused_A": true
+      },
+      "subject_digest": "b1fc8780969d804306a50a503a2cfe0ebbf02b7bc1321da50b7de724e92213cc",
+      "subject": "poc0",
+      "scope": "B5-selfhost-local",
+      "started_at": "2026-12-07T20:47:49+0800",
+      "finished_at": "2026-12-07T20:47:49+0800",
+      "raw_sha256": "4e60aa27400c3788a41f6e58129389ce82429d1d7a81a00683ab59eb108f0143",
+      "raw_ref": "raw/SRC04_P0-48.json"
+    }
+  ],
+  "failures": [],
+  "verdict": "PASS",
+  "created_at": "2026-12-07T20:47:49+0800",
+  "product_claim": null,
+  "receipt_digest": "bef282853c6a19fa0968012fac008b2c961b0f4702f2d144284ee2aeb2b20bf6"
+}

@@ -74,7 +74,7 @@
       "observed": {
         "verdict": "ACCEPTED",
         "problems": [],
-        "checked_at": "2026-12-07T20:41:41+0800"
+        "checked_at": "2026-12-07T20:47:11+0800"
       },
       "note": ""
     },
@@ -167,7 +167,7 @@
           "EXACT_SET_MISMATCH",
           "MISSING_OR_EXTRA_CASE"
         ],
-        "checked_at": "2026-12-07T20:41:42+0800"
+        "checked_at": "2026-12-07T20:47:11+0800"
       },
       "note": ""
     },
@@ -208,7 +208,7 @@
           "RAW_MISSING:SRC06:T-RAW",
           "RECEIPT_TAMPER"
         ],
-        "checked_at": "2026-12-07T20:41:42+0800"
+        "checked_at": "2026-12-07T20:47:12+0800"
       },
       "note": ""
     },
@@ -230,7 +230,7 @@
           "RAW_MISSING:SRC06:T-RAW",
           "RECEIPT_TAMPER"
         ],
-        "checked_at": "2026-12-07T20:41:42+0800"
+        "checked_at": "2026-12-07T20:47:12+0800"
       },
       "note": ""
     },
@@ -309,7 +309,7 @@
       "case_id": "SRC04:T30",
       "ok": true,
       "observed": {
-        "scanned": 200407,
+        "scanned": 201280,
         "secret_markers": 0
       },
       "note": ""

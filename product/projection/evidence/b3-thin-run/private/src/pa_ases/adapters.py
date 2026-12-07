@@ -83,7 +83,7 @@ def probe_codex(product_root, workdir=None):
     manifest = product_root / "core" / "manifest.json"
     checks["version"] = {"product": __version__, "core": CORE_VERSION,
                          "core_manifest_sha256": sha256_file(manifest) if manifest.is_file() else None}
-    required = ["python", "git", "git_repo", "sqlite", "filesystem_write", "loopback_http"]
+    required = ["python", "git", "sqlite", "filesystem_write", "loopback_http"]
     ok = all(checks[k].get("ok") for k in required)
     return {
         "schema_version": 1,

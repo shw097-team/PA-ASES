@@ -64,7 +64,12 @@ def main(product: Path, evidence: Path, out: Path) -> int:
         rcv_status = "PROVEN_LOCAL"
     else:
         rcv_status = "HOLD"
-    put("RCV", rcv_status, f"coverage {covered}/{total}; the protected verdict covers product-thin only",
+    formal_cases = 0
+    if attest:
+        checks = (attest.get("product_subject") or {}).get("checks") or {}
+        formal_cases = len([k for k in checks if k != "identity"])
+    put("RCV", rcv_status,
+        f"local coverage {covered}/{total}; protected verdict covers {formal_cases} cases",
         ["GAP-MATRIX.json"])
 
     put("IAQA", "PROVEN_LOCAL" if (b3_ok and p50_ok and sh_ok and ac_ok and probe_ok and t_ok and s6_ok) else "FAIL",

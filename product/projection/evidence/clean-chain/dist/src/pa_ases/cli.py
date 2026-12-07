@@ -83,7 +83,7 @@ def main(argv=None) -> int:
     pa.add_argument("--scope", default="B4-poc0-local")
 
     p = sub.add_parser("poc0", help="PoC0 文件庫")
-    p.add_argument("action", choices=["serve", "backup", "restore", "state"])
+    p.add_argument("action", choices=["serve", "backup", "restore", "state", "check"])
     p.add_argument("--db", required=True)
     p.add_argument("--out")
     p.add_argument("--backup")
@@ -150,8 +150,11 @@ def main(argv=None) -> int:
         elif a.cmd == "assure-consume":
             oracle = read_json(Path(a.oracle))
             from .assure import tree_digest
-            _print(consume(Path(a.receipt), expected_exact=[x for x in a.exact.split(",") if x],
-                           expected_subject_digest=tree_digest(Path(a.subject)), oracle=oracle))
+            result = consume(Path(a.receipt), expected_exact=[x for x in a.exact.split(",") if x],
+                             expected_subject_digest=tree_digest(Path(a.subject)), oracle=oracle)
+            _print(result)
+            if result.get("verdict") != "ACCEPTED":
+                exit_code = 1
         elif a.cmd == "poc0-accept":
             from .poc0_cases import POC0_IDS, RUNNERS as P0
             from .assure import tree_digest as td
@@ -225,7 +228,13 @@ def _poc0(a):
         _print(maint.restore_to_new(Path(a.backup), db))
     else:
         from .poc0.store import Store
-        _print(Store(db).snapshot_state())
+        if a.action == "state":
+            _print(Store(db).snapshot_state())
+        else:
+            result = Store(db).integrity()
+            _print(result)
+            if result["integrity"] != "ok":
+                exit_code = 1
 
 
 if __name__ == "__main__":

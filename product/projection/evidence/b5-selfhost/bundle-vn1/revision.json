@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "base_digest": "3a34c134ee6222f45847e1bcbb58619b2e9ed271f087bb6bf243969530624f93",
+  "base_digest": "e2972882e29b75977f7a5436b052b29dcd4ff9cd1a1c0cea23c17f2c795948c3",
   "base_revision": "2026.12.07-r1",
   "new_revision": "2026.12.07-r1+selfhost",
   "reason": "B5 self-host: product-led revision of the approved thin bundle",
@@ -14,5 +14,5 @@
   "resolution": null,
   "missing": [],
   "scope_state": "OPEN",
-  "created_at": "2026-12-07T20:20:18+0800"
+  "created_at": "2026-12-07T20:47:44+0800"
 }

@@ -3,8 +3,8 @@
   "kind": "PAASES_INSTALL_RECEIPT",
   "version": "0.1.0",
   "core_version": "core/2026.12.07-r1",
-  "dist_digest": "7ecb414d41324ef1bf4ac692799374a8654b5fa257a24185632f943f769bbf74",
-  "installed_at": "2026-12-07T20:20:23+0800",
+  "dist_digest": "c6dba07ccd951197da8e2107249cfaf63325d69c4583888b1d994a271dd73b9f",
+  "installed_at": "2026-12-07T20:47:49+0800",
   "dest": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\b5-selfhost\\installed-vn1",
   "previous_lkg": null,
   "readback": [
@@ -181,6 +181,10 @@
       "ok": true
     },
     {
+      "path": "delivery/ADAPTERS.md",
+      "ok": true
+    },
+    {
       "path": "delivery/CHANGE-REQUEST-product-qualification-seam.md",
       "ok": true
     },
@@ -201,11 +205,19 @@
       "ok": true
     },
     {
+      "path": "delivery/OWNER-INSTALL.md",
+      "ok": true
+    },
+    {
       "path": "delivery/RESUME-template.md",
       "ok": true
     },
     {
       "path": "delivery/ROLLBACK.md",
+      "ok": true
+    },
+    {
+      "path": "delivery/SCOPE-DETERMINATION.md",
       "ok": true
     },
     {
@@ -217,5 +229,5 @@
       "ok": true
     }
   ],
-  "file_count": 52
+  "file_count": 55
 }

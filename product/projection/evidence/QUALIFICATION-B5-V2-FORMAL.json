@@ -1,0 +1,25 @@
+{
+  "kind": "PROTECTED_B5_V2_EVIDENCE",
+  "previous": {
+    "checks": 54,
+    "candidate": "a6a7339ae03e892a57d55d904aa815b7510fdc46",
+    "verdict": "PASS",
+    "run": 47819543834
+  },
+  "current": {
+    "behaviour": "PASS",
+    "candidate": "9e976884c8456a336057ea3a4ffa3ad9c10b76b6",
+    "checks_ok": 74,
+    "extended": true,
+    "structural": 0,
+    "product_subject_ok": true,
+    "run": 47824028026,
+    "verdict": "PASS",
+    "run_url": "https://github.com/shw097-team/PA-ASES/actions/runs/47824028026",
+    "checks_total": 74
+  },
+  "increment": "sqlite busy_timeout=5000; poc0 check (integrity_check + counts); T29 bound to protected run",
+  "previous_preserved": true,
+  "manifest_sha256": "b528df478fcaefcb9c77ea4312276c6518a299dc79f876821dec1d0b59959c38",
+  "at": "2026-12-07T20:51:37.7545584+08:00"
+}

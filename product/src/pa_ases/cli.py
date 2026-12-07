@@ -83,7 +83,7 @@ def main(argv=None) -> int:
     pa.add_argument("--scope", default="B4-poc0-local")
 
     p = sub.add_parser("poc0", help="PoC0 文件庫")
-    p.add_argument("action", choices=["serve", "backup", "restore", "state"])
+    p.add_argument("action", choices=["serve", "backup", "restore", "state", "check"])
     p.add_argument("--db", required=True)
     p.add_argument("--out")
     p.add_argument("--backup")
@@ -228,7 +228,13 @@ def _poc0(a):
         _print(maint.restore_to_new(Path(a.backup), db))
     else:
         from .poc0.store import Store
-        _print(Store(db).snapshot_state())
+        if a.action == "state":
+            _print(Store(db).snapshot_state())
+        else:
+            result = Store(db).integrity()
+            _print(result)
+            if result["integrity"] != "ok":
+                exit_code = 1
 
 
 if __name__ == "__main__":

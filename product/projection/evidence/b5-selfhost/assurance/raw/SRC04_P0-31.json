@@ -8,9 +8,9 @@
     "upload_status": 303,
     "detail_contains_content": true
   },
-  "subject_digest": "50e3b5c2c7b5ca9388731e13fdaf5e8305154184a70b301bedcbe9109c5a8862",
+  "subject_digest": "b1fc8780969d804306a50a503a2cfe0ebbf02b7bc1321da50b7de724e92213cc",
   "subject": "poc0",
   "scope": "B5-selfhost-local",
-  "started_at": "2026-12-07T20:20:22+0800",
-  "finished_at": "2026-12-07T20:20:22+0800"
+  "started_at": "2026-12-07T20:47:47+0800",
+  "finished_at": "2026-12-07T20:47:48+0800"
 }

@@ -7,7 +7,7 @@ $tok = (Get-Content (Join-Path $R "PA-ASES Maker (restricted)_API.txt") -Raw).Tr
 $env:PAASES_TOKEN = $tok
 $env:GIT_TERMINAL_PROMPT = "0"
 $helper = '!f() { echo "username=x-access-token"; echo "password=$PAASES_TOKEN"; }; f'
-$branch = "session-2026-12-07-flat-v2"
+$branch = "session-2026-12-07-flat-v3"
 $clone = Join-Path $env:TEMP ("paases-v2-" + [guid]::NewGuid().ToString("N"))
 
 git -c credential.helper="$helper" -c core.autocrlf=false clone -q --depth 1 --branch main "https://github.com/shw097-team/PA-ASES.git" $clone
@@ -26,7 +26,7 @@ git add -A
 $staged = (git diff --cached --name-only | Measure-Object -Line).Lines
 Write-Output ("staged=" + $staged)
 if ($staged -eq 0) { throw "nothing staged" }
-git -c user.name="PA-ASES Maker" -c user.email="maker@pa-ases.invalid" commit -q -m "vN+1 candidate: document revision history"
+git -c user.name="PA-ASES Maker" -c user.email="maker@pa-ases.invalid" commit -q -m "vN+2 candidate: sqlite busy_timeout and integrity check"
 $sha = git rev-parse HEAD
 git -c credential.helper="$helper" -c core.safecrlf=false push origin ("HEAD:refs/heads/" + $branch) 2>&1 | Select-Object -Last 2 | ForEach-Object { Write-Output $_ }
 if ($LASTEXITCODE -ne 0) { throw "push failed" }

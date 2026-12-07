@@ -4,32 +4,32 @@
   "product_head_file": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\product\\core\\manifest.json",
   "core_manifest_sha256": "770bc9d4ecf8218d5ffa91c2c797d2c58cbc5b95cfbd292d7033a567dbb5b184",
   "vn": {
-    "bundle": "3a34c134ee6222f45847e1bcbb58619b2e9ed271f087bb6bf243969530624f93",
+    "bundle": "e2972882e29b75977f7a5436b052b29dcd4ff9cd1a1c0cea23c17f2c795948c3",
     "revision": "2026.12.07-r1"
   },
   "vn_plus_one": {
-    "bundle": "3c71dfd4e316ce0b6a6891a30715c2cbdd65767a1339960c3337058f6f5de7fa",
+    "bundle": "c9a8bf9f98cc6ada8f057ba155024b4da1c8d808be0105cee85b59e39162be80",
     "revision": "2026.12.07-r1+selfhost",
-    "assurance_receipt": "95e2ad46285d2f6dba6406d87f88ffad0e33962e847c042b7dc2c8edb95f958f"
+    "assurance_receipt": "bef282853c6a19fa0968012fac008b2c961b0f4702f2d144284ee2aeb2b20bf6"
   },
   "steps": {
     "vn_validated": {
-      "digest": "3a34c134ee6222f45847e1bcbb58619b2e9ed271f087bb6bf243969530624f93",
+      "digest": "e2972882e29b75977f7a5436b052b29dcd4ff9cd1a1c0cea23c17f2c795948c3",
       "revision": "2026.12.07-r1"
     },
     "revise": {
-      "digest": "3c71dfd4e316ce0b6a6891a30715c2cbdd65767a1339960c3337058f6f5de7fa",
-      "base_digest": "3a34c134ee6222f45847e1bcbb58619b2e9ed271f087bb6bf243969530624f93",
+      "digest": "c9a8bf9f98cc6ada8f057ba155024b4da1c8d808be0105cee85b59e39162be80",
+      "base_digest": "e2972882e29b75977f7a5436b052b29dcd4ff9cd1a1c0cea23c17f2c795948c3",
       "affected": [
         "SRC04:P0-01",
         "SRC04:P0-04"
       ]
     },
     "import": {
-      "bundle_digest": "3c71dfd4e316ce0b6a6891a30715c2cbdd65767a1339960c3337058f6f5de7fa",
-      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\b5-selfhost\\exec\\imports\\3c71dfd4e316ce0b",
+      "bundle_digest": "c9a8bf9f98cc6ada8f057ba155024b4da1c8d808be0105cee85b59e39162be80",
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\b5-selfhost\\exec\\imports\\c9a8bf9f98cc6ada",
       "files": 7,
-      "dag_ref": "imports/3c71dfd4e316ce0b/dag.tsv"
+      "dag_ref": "imports/c9a8bf9f98cc6ada/dag.tsv"
     },
     "execute": {
       "status": "COMPLETE",
@@ -41,7 +41,7 @@
     },
     "deliver": {
       "version": "0.1.0",
-      "dist_digest": "7ecb414d41324ef1bf4ac692799374a8654b5fa257a24185632f943f769bbf74",
+      "dist_digest": "c6dba07ccd951197da8e2107249cfaf63325d69c4583888b1d994a271dd73b9f",
       "readback": true
     },
     "vn_preserved": {

@@ -3,8 +3,8 @@
   "kind": "PAASES_INSTALL_RECEIPT",
   "version": "0.1.0",
   "core_version": "core/2026.12.07-r1",
-  "dist_digest": "6d3db36990e32a9c59b07c0a00a44a3850dd973531143718f4ea24498c8038ad",
-  "installed_at": "2026-12-07T20:19:42+0800",
+  "dist_digest": "cdcef69777691406256f0e5e389eaba20d6a5436ac4886d4051e05e6eb3d143e",
+  "installed_at": "2026-12-07T20:47:07+0800",
   "dest": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\clean-rebuild\\..\\clean-chain\\private-staging",
   "previous_lkg": null,
   "readback": [
@@ -181,6 +181,10 @@
       "ok": true
     },
     {
+      "path": "delivery/ADAPTERS.md",
+      "ok": true
+    },
+    {
       "path": "delivery/CHANGE-REQUEST-product-qualification-seam.md",
       "ok": true
     },
@@ -201,11 +205,19 @@
       "ok": true
     },
     {
+      "path": "delivery/OWNER-INSTALL.md",
+      "ok": true
+    },
+    {
       "path": "delivery/RESUME-template.md",
       "ok": true
     },
     {
       "path": "delivery/ROLLBACK.md",
+      "ok": true
+    },
+    {
+      "path": "delivery/SCOPE-DETERMINATION.md",
       "ok": true
     },
     {
@@ -217,5 +229,5 @@
       "ok": true
     }
   ],
-  "file_count": 52
+  "file_count": 55
 }

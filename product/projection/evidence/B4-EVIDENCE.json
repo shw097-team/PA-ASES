@@ -1,13 +1,13 @@
 {
   "kind": "B4_POC0_LOCAL_EVIDENCE",
-  "generated_at": "2026-12-07T20:19:44.4060530+08:00",
+  "generated_at": "2026-12-07T20:47:09.8758644+08:00",
   "oracle_cases": 50,
   "pytest": {
-    "log": "pytest-b4.txt",
-    "exit": 0
+    "exit": 0,
+    "log": "pytest-b4.txt"
   },
   "poc0": {
-    "exit": 0,
+    "subject_tree_digest": "90a1c751afda831e09c2a3267ecf546f3ae032e86e41d6b5626dce7be3752b90",
     "exact_set": [
       "SRC04:P0-01",
       "SRC04:P0-02",
@@ -60,15 +60,15 @@
       "SRC04:P0-49",
       "SRC04:P0-50"
     ],
-    "subject_tree_digest": "8bf3527d29dcc3dc26d55ee58a4ee4c3bd81b6f744b3b331a218435a30123b47",
-    "receipt_digest": "f7aafcf18179bf8c7b15ecea906bdf313f95d0fff4a2e755f5b4ede9a7c86709",
+    "exit": 0,
+    "failures": [],
     "verdict": "PASS",
-    "failures": []
+    "receipt_digest": "042a4550fbda17d9b6f73104f7db915afb6e847e388e5d82ff7daf03fa5cc063"
   },
   "clean_rebuild": {
+    "pytest_exit": 0,
     "note": "source copied without .git/caches into empty dir; tests and thin chain re-run",
-    "chain_exit": 0,
-    "pytest_exit": 0
+    "chain_exit": 0
   },
   "qualification": "TEST_ENV_ONLY"
 }

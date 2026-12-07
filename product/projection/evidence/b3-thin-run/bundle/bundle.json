@@ -62,9 +62,9 @@
     {
       "path": "discovery.json",
       "role": "discovery",
-      "sha256": "90396a453e248bbfc0a8d45ae9ecef15cf556ddc9c2f2f2f294fd031608ac7ce"
+      "sha256": "719afdfc1e4f70068498be9c9f4a81d2317bb7386dd725b4c823c0e022030cc6"
     }
   ],
-  "created_at": "2026-12-07T20:18:47+0800",
-  "bundle_digest": "3a34c134ee6222f45847e1bcbb58619b2e9ed271f087bb6bf243969530624f93"
+  "created_at": "2026-12-07T20:46:10+0800",
+  "bundle_digest": "e2972882e29b75977f7a5436b052b29dcd4ff9cd1a1c0cea23c17f2c795948c3"
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "mission_id": "PA-ASES-NATIVE-CONSTRUCTION",
   "revision": "2026.12.07-r1+selfhost",
-  "base_ref": "3a34c134ee6222f45847e1bcbb58619b2e9ed271f087bb6bf243969530624f93",
+  "base_ref": "e2972882e29b75977f7a5436b052b29dcd4ff9cd1a1c0cea23c17f2c795948c3",
   "target_ref": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
   "acceptance_ref": "acceptance/cases.tsv",
   "scope_ref": "B3-thin:SRC06/9 + SRC04/6",
@@ -66,14 +66,14 @@
     {
       "path": "discovery.json",
       "role": "discovery",
-      "sha256": "90396a453e248bbfc0a8d45ae9ecef15cf556ddc9c2f2f2f294fd031608ac7ce"
+      "sha256": "719afdfc1e4f70068498be9c9f4a81d2317bb7386dd725b4c823c0e022030cc6"
     },
     {
       "path": "revision.json",
       "role": "revision",
-      "sha256": "c89ca2b572fba87385e8f519e7507b11bd9db32cdf12922a9a9a0c7c78bd1235"
+      "sha256": "b22b54ce0ec5db1559408ed8ed99dc9807768831c6cb277b73868bbb292f8e26"
     }
   ],
-  "created_at": "2026-12-07T20:20:18+0800",
-  "bundle_digest": "3c71dfd4e316ce0b6a6891a30715c2cbdd65767a1339960c3337058f6f5de7fa"
+  "created_at": "2026-12-07T20:47:44+0800",
+  "bundle_digest": "c9a8bf9f98cc6ada8f057ba155024b4da1c8d808be0105cee85b59e39162be80"
 }

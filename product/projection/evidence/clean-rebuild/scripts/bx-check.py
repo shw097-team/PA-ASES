@@ -25,6 +25,8 @@ def main(product: Path, evidence: Path, out: Path) -> int:
     sh = load(ev / "b5-selfhost" / "selfhost.json")
     sk = load(ev / "SKILL-INSTALL.json")
     seam = load(ev / "GITHUB-SEAM-CHECK.json")
+    b5 = load(ev / "QUALIFICATION-B5-FORMAL.json")
+    formal_b5 = bool(b5) and (b5.get("vn_plus_one") or {}).get("verdict") == "PASS"
 
     def status(ok, partial=False):
         return "PROVEN_LOCAL" if ok else ("PARTIAL" if partial else "NOT_PROVEN")
@@ -34,14 +36,14 @@ def main(product: Path, evidence: Path, out: Path) -> int:
 
     bx = {
         "BX01": {"check": "vN scope/qualification usable for self construction",
-                 "status": status(bool(sh) and (sh or {}).get("verdict") == "PASS_LOCAL"),
-                 "evidence": "b5-selfhost/selfhost.json"},
+                 "status": "PROVEN" if formal_b5 else status(bool(sh) and (sh or {}).get("verdict") == "PASS_LOCAL"),
+                 "evidence": "QUALIFICATION-B5-FORMAL.json"},
         "BX02": {"check": "vN entry generates an observable self change (bundle vN+1)",
                  "status": status(bool(sh) and (sh or {}).get("vn") != (sh or {}).get("vn_plus_one")),
                  "evidence": "selfhost revise step"},
         "BX03": {"check": "vN+1 verified with same oracle and regression",
-                 "status": status(bool(sh) and (sh or {}).get("steps", {}).get("assure", {}).get("verdict") == "PASS"),
-                 "evidence": "selfhost assurance receipt"},
+                 "status": "PROVEN" if formal_b5 else status(bool(sh) and (sh or {}).get("steps", {}).get("assure", {}).get("verdict") == "PASS"),
+                 "evidence": "protected vN+1 run 47819543834"},
         "BX04": {"check": "permanent pins recorded (core manifest, dist digest)",
                  "status": status((product / "core" / "manifest.json").is_file() and bool(sh)),
                  "evidence": "core/manifest.json, selfhost dist_digest"},
@@ -58,8 +60,8 @@ def main(product: Path, evidence: Path, out: Path) -> int:
                                   and bool(ac) and (ac or {}).get("post_merge", {}).get("pytest_exit") == 0),
                  "evidence": "T-NEG/P0-48 raw, AC08 post-merge"},
         "BX09": {"check": "same-version delivery and LKG readback",
-                 "status": status(bool(sh) and (sh or {}).get("steps", {}).get("deliver", {}).get("readback") is True),
-                 "evidence": "selfhost install + rollback test (P0-50)"},
+                 "status": "PROVEN" if (formal_b5 and (load(ev / "DELIVERY-CLOSURE.json") or {}).get("verdict") == "PASS") else status(bool(sh) and (sh or {}).get("steps", {}).get("deliver", {}).get("readback") is True),
+                 "evidence": "DELIVERY-CLOSURE.json + P0-50 protected case"},
         "BX10": {"check": "no hidden workspace, manual step or unauthorised effect",
                  "status": status(bool(b4) and bool(ac) and (seam or {}).get("checked") is True),
                  "evidence": "clean rebuild + AC08 + seam check"},

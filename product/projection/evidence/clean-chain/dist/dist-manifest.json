@@ -106,8 +106,8 @@
     },
     {
       "path": "src/pa_ases/adapters.py",
-      "sha256": "c072b770d691934f63e8f91a0d1bedb1d8eb993d4fcb1012949df95810c016f7",
-      "bytes": 4562
+      "sha256": "3a1a56399cab7c675f7588862179f22f94092550c245ce807f85744519ae4dff",
+      "bytes": 4550
     },
     {
       "path": "src/pa_ases/assure.py",
@@ -131,8 +131,8 @@
     },
     {
       "path": "src/pa_ases/cli.py",
-      "sha256": "2fbc4a32b5f027731fca257f1deaa5c70d1758da2a3b2313af42ffab7170e884",
-      "bytes": 9932
+      "sha256": "e8bb759e410968269c0eb5cc034f906590e6ea888f6d730562524f6024b20856",
+      "bytes": 10247
     },
     {
       "path": "src/pa_ases/compiler.py",
@@ -171,8 +171,8 @@
     },
     {
       "path": "src/pa_ases/poc0/store.py",
-      "sha256": "b75f768c95f0eb112f7a4fe2f9675853588d006b871a8403e59fcac15c9e46eb",
-      "bytes": 21088
+      "sha256": "4ec254dbf7fbcd8aa0b29e087a79c8786baebbf6709f27aa7c1452949817afc3",
+      "bytes": 21481
     },
     {
       "path": "src/pa_ases/poc0_cases.py",
@@ -216,8 +216,13 @@
     },
     {
       "path": "delivery/ACCEPTANCE-REPORT.md",
-      "sha256": "5fe5b58d9f84e7f71a6e2ee28f4e2d401c8be0d6d479a75d16727c554161e005",
-      "bytes": 6816
+      "sha256": "3955b268e2547693e717509db34ba7082d4c0d9aac61d8ac7ca2b2649c94ac1c",
+      "bytes": 8564
+    },
+    {
+      "path": "delivery/ADAPTERS.md",
+      "sha256": "c3afd55a20b5bc0352503c30224b63eb086babd0998779c78a5510de662c82b7",
+      "bytes": 1466
     },
     {
       "path": "delivery/CHANGE-REQUEST-product-qualification-seam.md",
@@ -226,13 +231,13 @@
     },
     {
       "path": "delivery/CLOSURE-REPORT.md",
-      "sha256": "32b0bf1b5d19d726b6fbc1f8451ddd8bebbe778b9cfed89cee926a1793fe9431",
-      "bytes": 2457
+      "sha256": "09b972f0eb8b7dc527524ad61d5f6b7fe74ef73368a37bd372ba06984c37f433",
+      "bytes": 2843
     },
     {
       "path": "delivery/KNOWN-LIMITATIONS.md",
-      "sha256": "7c07267f3991658f63bc460dfe5ed5c6a5f7cc1e8e50b5d4e599fc487d1d211c",
-      "bytes": 927
+      "sha256": "c80e5b6a31d18b2579dd5e3dead668b27f30f0cb657fc8b8f0bc45b3b63235f2",
+      "bytes": 1308
     },
     {
       "path": "delivery/LICENSE",
@@ -245,6 +250,11 @@
       "bytes": 221
     },
     {
+      "path": "delivery/OWNER-INSTALL.md",
+      "sha256": "d25fba44d8863fcbd5736ba6ebdcb4d4391b08d142c4bb8126c026eac514934b",
+      "bytes": 1244
+    },
+    {
       "path": "delivery/RESUME-template.md",
       "sha256": "e74c3f910f36543b60de6f4a62dfe1b830753025ef4336b2ac4a8de5e0a3537e",
       "bytes": 756
@@ -253,6 +263,11 @@
       "path": "delivery/ROLLBACK.md",
       "sha256": "81fe976958c6b91b88d404d91daf3d7803c4671003f89356c10408d5e53b4290",
       "bytes": 560
+    },
+    {
+      "path": "delivery/SCOPE-DETERMINATION.md",
+      "sha256": "c819783bb79a99cb9590a13015e981ef4efc1d35e39b3e0a096516c9d349522f",
+      "bytes": 868
     },
     {
       "path": "delivery/START-HERE.md",
@@ -265,7 +280,7 @@
       "bytes": 1050
     }
   ],
-  "file_count": 52,
-  "created_at": "2026-12-07T20:19:41+0800",
-  "dist_digest": "6d3db36990e32a9c59b07c0a00a44a3850dd973531143718f4ea24498c8038ad"
+  "file_count": 55,
+  "created_at": "2026-12-07T20:47:07+0800",
+  "dist_digest": "cdcef69777691406256f0e5e389eaba20d6a5436ac4886d4051e05e6eb3d143e"
 }

@@ -272,6 +272,13 @@ def test_history_records_each_revision(store):
     assert versions[0]["content_sha256"] == versions[2]["content_sha256"]
 
 
+def test_integrity_check_reports_ok(store):
+    store.create_document(content=A, file_name="a.txt", title="臺北")
+    result = store.integrity()
+    assert result["integrity"] == "ok"
+    assert result["counts"]["documents_active"] == 1
+
+
 def test_p0_33_refresh_state_matches_data(store):
     doc = store.create_document(content=A, file_name="a.txt", title="臺北")
     first = store.list_documents()

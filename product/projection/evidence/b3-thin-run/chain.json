@@ -1,17 +1,17 @@
 {
   "status": "COMPLETE",
-  "at": "2026-12-07T20:18:52+0800",
+  "at": "2026-12-07T20:46:16+0800",
   "steps": [
     {
       "step": "compiler",
-      "bundle": "3a34c134ee6222f45847e1bcbb58619b2e9ed271f087bb6bf243969530624f93"
+      "bundle": "e2972882e29b75977f7a5436b052b29dcd4ff9cd1a1c0cea23c17f2c795948c3"
     },
     {
       "step": "import",
-      "bundle_digest": "3a34c134ee6222f45847e1bcbb58619b2e9ed271f087bb6bf243969530624f93",
-      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\b3-thin-run\\exec\\imports\\3a34c134ee6222f4",
+      "bundle_digest": "e2972882e29b75977f7a5436b052b29dcd4ff9cd1a1c0cea23c17f2c795948c3",
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence\\b3-thin-run\\exec\\imports\\e2972882e29b7597",
       "files": 6,
-      "dag_ref": "imports/3a34c134ee6222f4/dag.tsv"
+      "dag_ref": "imports/e2972882e29b7597/dag.tsv"
     },
     {
       "step": "execute",
@@ -34,10 +34,10 @@
     }
   ],
   "summary": {
-    "bundle_digest": "3a34c134ee6222f45847e1bcbb58619b2e9ed271f087bb6bf243969530624f93",
+    "bundle_digest": "e2972882e29b75977f7a5436b052b29dcd4ff9cd1a1c0cea23c17f2c795948c3",
     "assurance_verdict": "PASS",
     "installed_version": "0.1.0",
-    "dist_digest": "48368e8c4af1187a531abb242a6535a209db93ebc89ceee26a31310113c45c73",
-    "subject_tree_digest": "fde86b3bac7cefdc49ef3779939736fb26c0ffb44a8757d04163e811bd477cf5"
+    "dist_digest": "f33ce68b33675b653a2ac93602b48587a06dce112d6af7c9cc8a4c5aefe9357c",
+    "subject_tree_digest": "3e9378b51caba5fd3aac2b4982c608bb8dd2e97660d25407c085b262ede24041"
   }
 }
