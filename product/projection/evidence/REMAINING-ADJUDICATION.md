@@ -7,13 +7,12 @@
 - `SRC05:G3` — depends on remaining domain cases（證據：195/291 executed）
 - `SRC05:G8` — depends on all gates and zero blocking CR（證據：—）
 
-## EVIDENCE_AVAILABLE（11）
+## EVIDENCE_AVAILABLE（10）
 
 - `SRC05:G2` — formal gate adjudication pending（證據：B4 clean rebuild (pytest+chain)）
 - `SRC06:G-INDEPENDENCE` — fresh independent review pending（證據：trust-root verifier + protected run）
 - `SRC06:G-EVIDENCE` — open findings closure pending（證據：manifest bindings + raw）
 - `SRC06:G-UX` — owner walkthrough not witnessed（證據：T14/AC17 docs+serve）
-- `SRC06:T-WRITER` — co-change negative pending（證據：PathGuard/digest rejection）
 - `SRC06:T-DENY` — host-level publish denial not exercised（證據：path/network/secret denial）
 - `SRC06:T-INDEP` — independent principal evidence session-level（證據：trust-root separation）
 - `SRC06:T-UX` — owner walkthrough pending（證據：T14/AC17）
@@ -78,9 +77,9 @@
 - `CTRL01:G05` — independent trust domain/JQ（證據：—）
 - `CTRL01:G07` — matched A/B measurement（證據：—）
 
-## PARTIAL_EVIDENCE（21）
+## PARTIAL_EVIDENCE（22）
 
-- `SRC04:T20` — negative co-change-of-oracle test not executed（證據：trust-root branch + protected verifier）
+- `SRC04:T20` — protected-ref co-change of the spec file is not yet in the negative set（證據：metamorphic negatives: oracle+known-good+manifest, cases.tsv, exact-set; run 47877742201）
 - `SRC04:T21` — trusted producer chain not independently adjudicated（證據：manifest scope/subject bindings）
 - `SRC04:T29` — aggregate SHA/source adjudication not performed（證據：workflow required checks）
 - `SRC05:AC-018` — two-PoC comparison and twelve metrics not recorded（證據：PoC0+Poc1+Poc2）
@@ -94,7 +93,8 @@
 - `SRC05:T17` — admin-bypass probe not run（證據：trusted verifier blocks tamper）
 - `SRC06:G-INTENT` — independent RDR review not performed（證據：discovery trace (AC01/T01)）
 - `SRC06:G-HOST` — per-host install/trigger evidence is session-level（證據：probe T06/AC-003）
-- `SRC06:T-CI` — cancel/skip/fake-check scenarios not exercised（證據：dispatch runs）
+- `SRC06:T-WRITER` — frozen spec file negative still pending（證據：co-change negatives for oracle/manifest/cases/exact-set (run 47877742201)）
+- `SRC06:T-CI` — admin-bypass probe not run（證據：promotion requires run success AND every job success (run 47877742201)）
 - `CTRL01:PB-G02` — reviewer independent reverse-check pending（證據：AC01 trace）
 - `CTRL01:PB-G06` — native artifact roundtrip pending（證據：T14/AC16）
 - `CTRL01:PB-G08` — A0-A6/profile boundary audit pending（證據：four packs/AC01）

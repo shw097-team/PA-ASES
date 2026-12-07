@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-08T01:19:05+0800",
+  "created_at": "2026-12-08T01:23:57+0800",
   "files": [
     {
       "path": "evidence/ac08-chain/assurance/index.jsonl",
@@ -22139,6 +22139,26 @@
       "bytes": 18194
     },
     {
+      "path": "evidence/promotion-212-r2/CALIBRATION-EXTENDED.json",
+      "sha256": "64e87b6ae27a75e69de2006044613cbe4883d456ac284b3d00146bb98064768c",
+      "bytes": 1589
+    },
+    {
+      "path": "evidence/promotion-212-r2/candidate-result.zip",
+      "sha256": "a411f7701c3ac821bcf250c9b635b4f749ffafd9a8e5f5e19510e5fab9d0c802",
+      "bytes": 5608
+    },
+    {
+      "path": "evidence/promotion-212-r2/protected-receipt.json",
+      "sha256": "2a556b01336ba7fdde988638d36b2921c9d8777f4aa36f611e6a2b9d561f02f2",
+      "bytes": 2584
+    },
+    {
+      "path": "evidence/promotion-212-r2/RESULT-MANIFEST.json",
+      "sha256": "d96175afaf4056b017be855540e73bba6b2e3be1b99739fb274cb1f4683b6ace",
+      "bytes": 18328
+    },
+    {
       "path": "evidence/PROMOTION-RECEIPT-195.json",
       "sha256": "0f13f68d9a3dfaab136e37b4f25e008b7dc74dd457c0317c40aef8bbdbdbb601",
       "bytes": 985
@@ -22177,6 +22197,11 @@
       "path": "evidence/PROMOTION-RECEIPT-211.json",
       "sha256": "c848b6ceef7a0f769a8c1b1deef8a15eabf96eb114a1916b334600896eab3d23",
       "bytes": 985
+    },
+    {
+      "path": "evidence/PROMOTION-RECEIPT-212-R2.json",
+      "sha256": "c375446bf53cc03fcb4eace69c965fdef06bf44a7be03e24edf1c05b8e677421",
+      "bytes": 1151
     },
     {
       "path": "evidence/PROMOTION-RECEIPT-212.json",
@@ -22787,6 +22812,11 @@
       "path": "evidence/QUALIFICATION-B7-FORMAL-211.json",
       "sha256": "d8c8379f258846859ba998b3951756eb519e9588cf191494793c28b19b77b109",
       "bytes": 1244
+    },
+    {
+      "path": "evidence/QUALIFICATION-B7-FORMAL-212-R2.json",
+      "sha256": "d3939902379c812652599794f8172f9657721e530d5d66957408325c097c516a",
+      "bytes": 1556
     },
     {
       "path": "evidence/QUALIFICATION-B7-FORMAL-212.json",
@@ -23505,13 +23535,13 @@
     },
     {
       "path": "evidence/REMAINING-ADJUDICATION.json",
-      "sha256": "fd652762594cf4fb5e4c75df2c7840390e4e9675cc267769d2f1554ef61fc840",
-      "bytes": 25509
+      "sha256": "a14f2f85480f2db8024cdb9b4c91b11faafc8c4a291a215224fbf5b83bcbfa1c",
+      "bytes": 25679
     },
     {
       "path": "evidence/REMAINING-ADJUDICATION.md",
-      "sha256": "46ee45378cd5cb29770ecda2629b61b87bf896694e37b09126426998c9689b67",
-      "bytes": 7651
+      "sha256": "2cdceef68408ebd533a5532f902382599404922496074c6607ed3142aa8e1df3",
+      "bytes": 7823
     },
     {
       "path": "evidence/REMAINING-COVERAGE.md",
@@ -24229,6 +24259,11 @@
       "bytes": 1925
     },
     {
+      "path": "session/prep_promo11.py",
+      "sha256": "f422a659473f96f4196a3c8d16dde7208e4f8c7a9d4daaea373b903591055d32",
+      "bytes": 1727
+    },
+    {
       "path": "session/prep_promo2.py",
       "sha256": "67c2a3962cc6ea38b6ad34dbbf03c30ce02e2878863a6f67d9b9045fdf3dd164",
       "bytes": 1649
@@ -24464,6 +24499,11 @@
       "bytes": 373
     },
     {
+      "path": "session/show_r11.py",
+      "sha256": "667cf8e4692ff326c2ffd6b778b0d0fced994f03546affeb70a2474242266318",
+      "bytes": 463
+    },
+    {
       "path": "session/show_r5.py",
       "sha256": "bc61fe783b22e3cfed62dcb2e44f51e00d38502e1ac5178563e3d6a71ba3afa7",
       "bytes": 258
@@ -24547,6 +24587,11 @@
       "path": "session/token-scope-check.ps1",
       "sha256": "ecffce4a359820b7fe274f82fd34431603b7d70ff0587d8e7e40f341596d28ce",
       "bytes": 1081
+    },
+    {
+      "path": "session/upd_212r2.py",
+      "sha256": "6177f96cc5bce0e7ef86916cf6585946d1911069dce9e4cf943206bd04e60b52",
+      "bytes": 3507
     },
     {
       "path": "session/upd_cal185.py",
@@ -24692,6 +24737,11 @@
       "path": "session/write_212.py",
       "sha256": "6697e9e1f1203e2ce58bde8ac478d36aef9b8946c4f4ed666ab44007a717b7ba",
       "bytes": 1327
+    },
+    {
+      "path": "session/write_212r2.py",
+      "sha256": "b59d697908a93e39e9cb7e09e7e5f9d38ff7ab75d98eb1b00ed90ade45ba365c",
+      "bytes": 1483
     },
     {
       "path": "session/write_b5_docs.py",

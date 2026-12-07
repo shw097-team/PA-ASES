@@ -6,8 +6,8 @@
   "remaining": 79,
   "counts": {
     "HUMAN_REQUIRED": 18,
-    "PARTIAL_EVIDENCE": 21,
-    "EVIDENCE_AVAILABLE": 11,
+    "PARTIAL_EVIDENCE": 22,
+    "EVIDENCE_AVAILABLE": 10,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
     "EXECUTED_ELSEWHERE": 19,
@@ -27,8 +27,8 @@
       "expected": "trusted source 不受 PR 控制，負測同改 Oracle",
       "class": "GOVERNANCE",
       "status": "PARTIAL_EVIDENCE",
-      "evidence": "trust-root branch + protected verifier",
-      "blocker": "negative co-change-of-oracle test not executed"
+      "evidence": "metamorphic negatives: oracle+known-good+manifest, cases.tsv, exact-set; run 47877742201",
+      "blocker": "protected-ref co-change of the spec file is not yet in the negative set"
     },
     {
       "case_id": "SRC04:T21",
@@ -322,9 +322,9 @@
       "case_id": "SRC06:T-WRITER",
       "expected": "maker／外部 SDD 嘗試修改凍結 spec/oracle 被拒；合法 CR 才變更",
       "class": "SECURITY",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "PathGuard/digest rejection",
-      "blocker": "co-change negative pending"
+      "status": "PARTIAL_EVIDENCE",
+      "evidence": "co-change negatives for oracle/manifest/cases/exact-set (run 47877742201)",
+      "blocker": "frozen spec file negative still pending"
     },
     {
       "case_id": "SRC06:T-SURFACE",
@@ -411,8 +411,8 @@
       "expected": "PR/update、push、merge_group 若啟用、dispatch；取消／skip／錯 SHA／偽造 check / bypass 均不發布",
       "class": "CI",
       "status": "PARTIAL_EVIDENCE",
-      "evidence": "dispatch runs",
-      "blocker": "cancel/skip/fake-check scenarios not exercised"
+      "evidence": "promotion requires run success AND every job success (run 47877742201)",
+      "blocker": "admin-bypass probe not run"
     },
     {
       "case_id": "CTRL01:PB-G01",
