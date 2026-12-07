@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "FINDING",
+  "id": "FINDING-EXPECTED-DRIFT",
+  "severity": "HIGH",
+  "status": "FIXED",
+  "found_at": "2026-12-08T02:05:00+08:00",
+  "summary": "Trusted oracle text had drifted from the frozen acceptance table for six cases; SRC04:P0-50 was materially weakened. No pipeline check compared the two.",
+  "affected_cases": {
+    "SRC06:T-E2E": "dropped the trailing clause about G-VERIFY FAIL",
+    "SRC04:P0-50": "weakened: '實體 artifact、guide、version、備份還原證據' -> '同版交付可復原'",
+    "SRC05:T01": "dropped the leading '有'",
+    "SRC05:AC-019": "dropped the 'AC-019：' prefix",
+    "SRC05:AC-020": "dropped the 'AC-020：' prefix",
+    "SRC05:AC-022": "dropped the 'AC-022：' prefix"
+  },
+  "detection": "Diff of qualification/product/oracle.json against the baseline-pinned acceptance/cases.tsv and b2/oracle/expected.json of candidate 8aedcdd6cb448d77f48daf88a4ca855aaaed2819 (0 drift after the fix).",
+  "fix": {
+    "trust_root": "b528c42c41c5218e7327dd8254390385db53a585",
+    "run": "47888290470",
+    "change": [
+      "restored the six expected entries in qualification/product/oracle.json",
+      "added trace_integrity.expected_matches_frozen (trusted oracle == frozen cases.tsv == baseline expected.json)"
+    ],
+    "verification": "run 47888290470 PASS, 216/216 checks, trace_integrity 6/6 true"
+  },
+  "negative_drill": "delivery/probes/expected-frozen-drill.json"
+}

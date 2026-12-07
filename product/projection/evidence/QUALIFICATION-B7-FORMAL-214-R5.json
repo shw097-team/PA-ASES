@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "QUALIFICATION_PRODUCT_SUBJECT_FORMAL",
+  "generated_at": "2026-12-08T02:16:30+08:00",
+  "verdict": "PASS",
+  "scope": "product-thin",
+  "candidate_sha": "8aedcdd6cb448d77f48daf88a4ca855aaaed2819",
+  "run": {
+    "id": "47888290470",
+    "url": "https://github.com/shw097-team/PA-ASES/actions/runs/47888290470"
+  },
+  "trust_root": {
+    "commit": "b528c42c41c5218e7327dd8254390385db53a585",
+    "exact_set": 214
+  },
+  "product_subject": {
+    "ok": true,
+    "checks": 216,
+    "all_true": true
+  },
+  "required_checks": {
+    "candidate_map": true,
+    "metamorphic": true,
+    "trace_integrity": true,
+    "structural": true,
+    "behaviour": true,
+    "extended_calibration": true,
+    "product_subject": true
+  },
+  "jq": {
+    "J1_exact_set": true,
+    "J2_oracle_immutable": true,
+    "J3_raw_adjudication": true,
+    "J4_required_checks": true,
+    "J5_independent_authority": "PENDING_INDEPENDENT_SIGNOFF"
+  },
+  "trace_integrity": {
+    "ok": true,
+    "checks": {
+      "count_291": true,
+      "unique": true,
+      "required_columns": true,
+      "links_resolve": true,
+      "phases_resolve": true,
+      "expected_matches_frozen": true
+    },
+    "cases": 291,
+    "links": 324,
+    "phases": 291,
+    "drift": []
+  },
+  "trusted_workflow_sha256": "83307b26e4eac7921a4f1c094c425bebb95f0e7cb0bd2b99637ec178e0a36a91",
+  "trusted_oracle_sha256": "2faaf401a4b37ced9c54b277ab94ca5ea1fb6db579d6a88d22eea2e2c3efb83a",
+  "metamorphic_negatives": [
+    "co_tampered_oracle_known_good_manifest_rejected",
+    "control_accepted",
+    "fixture_artifact_path_mismatch_rejected",
+    "fixture_missing_rejected",
+    "freeze_digest_mismatch_rejected",
+    "tampered_cases_tsv_rejected",
+    "tampered_exact_set_rejected",
+    "tampered_spec_rejected"
+  ],
+  "manifest_sha256": "950a7f2684b719779102399ab708bab32a0a722b908baca38bbeb4551ab8a8d4",
+  "promotion": {
+    "old": "564762952bb6c2ff047d714eec3ac83450e87acf",
+    "new": "b528c42c41c5218e7327dd8254390385db53a585",
+    "receipt": "evidence/PROMOTION-RECEIPT-214-R5.json"
+  }
+}
