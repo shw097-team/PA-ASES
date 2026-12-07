@@ -50,7 +50,9 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC05:T05", "SRC05:T06", "SRC05:T07",
         "SRC05:AC-Q01", "SRC05:AC-Q03", "SRC05:AC-Q04",
         "SRC05:AC-Q06", "SRC05:AC-Q07", "SRC05:AC-Q08",
-        "SRC05:AC-Q11"]
+        "SRC05:AC-Q11",
+        "SRC05:AC-S01", "SRC05:AC-S02", "SRC05:AC-S04",
+        "SRC05:AC-S07", "SRC05:AC-S08", "SRC05:AC-S11"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -125,6 +127,75 @@ elif op == "q08":
 elif op == "q11":
     pep = quant.RiskPEP(Decimal("10"), Decimal("100"), live_authorized=False)
     out["live"] = pep.check(quant.Order("x","A",Decimal("1")), Decimal("1"), has_live_key=True)["code"]
+print(json.dumps(out, ensure_ascii=False))
+"""
+
+SDRV = r"""
+import json, shutil, sys
+from pathlib import Path
+from pa_ases import semantic
+op, work = sys.argv[1], Path(sys.argv[2])
+work.mkdir(parents=True, exist_ok=True)
+out = {}
+cap = {"agent": {"tools": ["set-label"], "scopes": ["entity:P1"]}}
+if op == "s01":
+    w = semantic.World(work / "s01.json")
+    a = w.add_entity("P1", "person", "王小明", ["小明"])
+    b = w.add_entity("P2", "person", "王小明", ["小王"])
+    bad = False
+    try: w.add_entity("X1", "robot", "x")
+    except Exception: bad = True
+    out = {"ids": [a["id"], b["id"]], "alias1": w.resolve("小明"),
+           "alias2": w.resolve("小王"), "bad_type": bad}
+elif op == "s02":
+    w = semantic.World(work / "s02.json")
+    w.add_entity("P1", "person", "甲")
+    w.add_entity("O1", "org", "公司")
+    w.add_fact("P1", "works_at", "O1", valid_time="2025-01-01",
+               event_time="2024-12-31", recorded_at="2026-01-01", source="hr")
+    bad = False
+    try:
+        w.add_fact("O1", "works_at", "P1", valid_time="2025", event_time="2025",
+                   recorded_at="2026", source="hr")
+    except Exception:
+        bad = True
+    out = {"facts": len(w.query("works_at")), "bad_relation": bad}
+elif op == "s04":
+    out = {"fwd": semantic.migration_check("onto/1", "onto/2"),
+           "back": semantic.migration_check("onto/2", "onto/1")}
+elif op == "s07":
+    w = semantic.World(work / "s07.json")
+    w.add_entity("P1", "person", "甲")
+    v = w.state["version"]
+    ok = w.act(principal="agent", tool="set-label", entity_id="P1", label="A",
+               expected_version=v, key="k", capabilities=cap)
+    dup = w.act(principal="agent", tool="set-label", entity_id="P1", label="A",
+                expected_version=v, key="k", capabilities=cap)
+    deny = w.act(principal="nobody", tool="set-label", entity_id="P1", label="X",
+                 expected_version=w.state["version"], key="k2", capabilities=cap)
+    out = {"ok": ok["code"], "dup": dup["code"], "deny": deny["code"],
+           "post": ok.get("postcondition_verified")}
+elif op == "s08":
+    w = semantic.World(work / "s08.json")
+    w.add_entity("P1", "person", "甲")
+    v = w.state["version"]
+    a = w.act(principal="agent", tool="set-label", entity_id="P1", label="A3",
+              expected_version=v, key="a", capabilities=cap)
+    b = w.act(principal="agent", tool="set-label", entity_id="P1", label="B3",
+              expected_version=v, key="b", capabilities=cap)
+    w2 = semantic.World(work / "s08.json")
+    out = {"a": a["code"], "b": b["code"],
+           "reload_version": w2.state["version"], "label": w2.state["labels"].get("P1")}
+elif op == "s11":
+    w = semantic.World(work / "s11.json")
+    w.add_entity("P1", "person", "甲")
+    w.add_entity("O1", "org", "公司")
+    fact = w.add_fact("P1", "works_at", "O1", valid_time="2025-01-01",
+                      event_time="2024-12-31", recorded_at="2026-01-01", source="hr")
+    w.delete_entity("P1")
+    rep = w.replay()
+    out = {"source": bool(fact.get("source")), "times": [fact.get("valid_time"), fact.get("event_time"), fact.get("recorded_at")],
+           "visible_facts": len(w.query("works_at")), "tombstones": rep["tombstones"]}
 print(json.dumps(out, ensure_ascii=False))
 """
 
@@ -881,6 +952,49 @@ class Harness:
         rc, d, _ = self.qdrv("q11")
         self.record("SRC05:AC-Q11", rc == 0 and d.get("live") == "NO_LIVE_AUTH", d)
 
+    def sdrv(self, op):
+        script = self.work / "sdrv.py"
+        if not script.exists():
+            script.write_text(SDRV, encoding="utf-8")
+        rc, out, err = self.py(str(script), op, str(self.work / "sem"))
+        data = None
+        if out.strip():
+            try:
+                data = json.loads(out.strip().splitlines()[-1])
+            except Exception:
+                data = None
+        return rc, data or {}, err
+
+    def case_src05_s(self):
+        rc, d, _ = self.sdrv("s01")
+        self.record("SRC05:AC-S01",
+                    rc == 0 and d.get("ids") == ["P1", "P2"] and d.get("alias1") == "P1"
+                    and d.get("alias2") == "P2" and d.get("bad_type") is True, d)
+
+        rc, d, _ = self.sdrv("s02")
+        self.record("SRC05:AC-S02",
+                    rc == 0 and d.get("facts") == 1 and d.get("bad_relation") is True, d)
+
+        rc, d, _ = self.sdrv("s04")
+        self.record("SRC05:AC-S04",
+                    rc == 0 and (d.get("fwd") or {}).get("allowed") is True
+                    and (d.get("back") or {}).get("allowed") is False, d)
+
+        rc, d, _ = self.sdrv("s07")
+        self.record("SRC05:AC-S07",
+                    rc == 0 and d.get("ok") == "APPLIED" and d.get("dup") == "DUPLICATE"
+                    and d.get("deny") == "DENIED_TOOL" and d.get("post") is True, d)
+
+        rc, d, _ = self.sdrv("s08")
+        self.record("SRC05:AC-S08",
+                    rc == 0 and d.get("a") == "APPLIED" and d.get("b") == "VERSION_CONFLICT"
+                    and d.get("reload_version", 0) >= 2 and d.get("label") == "A3", d)
+
+        rc, d, _ = self.sdrv("s11")
+        self.record("SRC05:AC-S11",
+                    rc == 0 and d.get("source") is True and len(d.get("times") or []) == 3
+                    and d.get("visible_facts") == 0 and d.get("tombstones") == ["P1"], d)
+
     def serve(self, subject: Path, db: Path, patch: bool = False, port: int | None = None):
         port = port or free_port()
         env = {"PYTHONPATH": str(subject / "src")}
@@ -1054,6 +1168,7 @@ class Harness:
         self.case_p0_batch3()
         self.case_src05()
         self.case_src05_q()
+        self.case_src05_s()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()

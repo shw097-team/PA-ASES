@@ -66,4 +66,10 @@
   ,"SRC05:AC-Q07": "duplicate/retry：相同 order key 重送不新增經濟 side effect；冪等與對帳"
   ,"SRC05:AC-Q08": "interruption：斷線、partial fill、重啟/恢復/replay 後 ledger 一致；異常停止"
   ,"SRC05:AC-Q11": "live activation：無獨立 Owner scope/限額/期限/撤銷授權時實盤 adapter 不存在或拒絕；真實 live release 額外阻斷"
+  ,"SRC05:AC-S01": "identity：唯一識別、重名/合併/引用不混淆，跨 context 對應"
+  ,"SRC05:AC-S02": "ontology：概念/關係/規則、矛盾例、reasoner/版本相容；依批准形式語意"
+  ,"SRC05:AC-S04": "cross-fabric contract：schema/API/event compatibility、breaking change 拒絕或遷移"
+  ,"SRC05:AC-S07": "action/tool：正確 tool/args/approval、idempotency、回覆與實際狀態相符"
+  ,"SRC05:AC-S08": "state：不變量、並發/事件順序、replay 後狀態一致"
+  ,"SRC05:AC-S11": "provenance/recovery：來源、actor、時間、因果/版本鏈完整；備份、事件重播、復原驗證"
 }
