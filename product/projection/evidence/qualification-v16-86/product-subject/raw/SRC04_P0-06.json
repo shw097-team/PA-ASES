@@ -1,0 +1,12 @@
+{
+  "case_id": "SRC04:P0-06",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "新分類可選取",
+  "observed": {
+    "category": 1,
+    "doc": 3
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:23+0000"
+}

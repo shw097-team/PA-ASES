@@ -1,0 +1,13 @@
+{
+  "case_id": "SRC04:P0-31",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "真 browser 可操作",
+  "observed": {
+    "home": true,
+    "upload_status": 303,
+    "rows": 1
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:38+0000"
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "SRC04:P0-39",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "按規格處理、不 crash",
+  "observed": {
+    "empty": 1,
+    "ws": 1
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:25+0000"
+}

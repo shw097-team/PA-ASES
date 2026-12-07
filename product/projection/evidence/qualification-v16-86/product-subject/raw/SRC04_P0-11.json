@@ -1,0 +1,13 @@
+{
+  "case_id": "SRC04:P0-11",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "返回固定 fixture 中所有符合項",
+  "observed": {
+    "ids": [
+      3
+    ]
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:23+0000"
+}

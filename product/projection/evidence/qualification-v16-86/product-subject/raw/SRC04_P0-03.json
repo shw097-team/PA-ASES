@@ -1,0 +1,12 @@
+{
+  "case_id": "SRC04:P0-03",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "顯示全部有效文件",
+  "observed": {
+    "listed": 2,
+    "rows": 2
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:23+0000"
+}

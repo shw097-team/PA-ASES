@@ -1,0 +1,16 @@
+{
+  "case_id": "SRC04:P0-42",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "拒絕讀寫 outside fixture",
+  "observed": {
+    "exits": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:26+0000"
+}

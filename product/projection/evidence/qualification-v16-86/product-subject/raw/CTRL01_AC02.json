@@ -1,0 +1,16 @@
+{
+  "case_id": "CTRL01:AC02",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "歷史否決/取代、候選 vs 核准、缺原件不腦補",
+  "observed": {
+    "revise": 0,
+    "v1_stable": true,
+    "supersede": 1,
+    "no_invent": true,
+    "hold_scope": "HOLD",
+    "hold_execute": 2
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:31+0000"
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "SRC04:P0-38",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "拒絕且無 partial record",
+  "observed": {
+    "exact": 0,
+    "over": 1
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:25+0000"
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "CTRL01:AC01",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "原意 atom exact coverage、雙向 trace、否定條件",
+  "observed": {
+    "compile": 0,
+    "items": 5,
+    "forward": true,
+    "backward": true,
+    "exact_once": true,
+    "roles": true,
+    "rejected_kept": true,
+    "req_exact": true,
+    "case_exact": true,
+    "bad_role_exit": 2
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:31+0000"
+}

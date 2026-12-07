@@ -1,0 +1,16 @@
+{
+  "case_id": "SRC05:AC-022",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "small/medium/large 三個 fixture；G1/G4",
+  "observed": {
+    "sizes": [
+      true,
+      true,
+      true
+    ],
+    "over": 1
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:29+0000"
+}

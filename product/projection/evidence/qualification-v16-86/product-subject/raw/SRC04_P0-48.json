@@ -1,0 +1,16 @@
+{
+  "case_id": "SRC04:P0-48",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "原 checkpoint、餘額、無重做已完成",
+  "observed": {
+    "compiler": 0,
+    "import": 0,
+    "stop": 0,
+    "resume": 0,
+    "applied": 10,
+    "unique": 10
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:39+0000"
+}

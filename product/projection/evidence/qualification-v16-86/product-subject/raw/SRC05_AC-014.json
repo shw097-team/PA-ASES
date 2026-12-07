@@ -1,0 +1,17 @@
+{
+  "case_id": "SRC05:AC-014",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "AC-014：負面權限測試、設定證據與安全掃描；G6",
+  "observed": {
+    "path_denied": true,
+    "denied_rows": 0,
+    "readonly_exit": 1,
+    "probe": "VERIFIED_LOCAL",
+    "config": true,
+    "secret_hits": [],
+    "remote_urls": []
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:38+0000"
+}

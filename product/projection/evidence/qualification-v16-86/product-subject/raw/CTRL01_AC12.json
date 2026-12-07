@@ -1,0 +1,17 @@
+{
+  "case_id": "CTRL01:AC12",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "中斷、checkpoint、重啟、未知效果 reconcile",
+  "observed": {
+    "interrupt": "STOPPED_FOR_INTERRUPT",
+    "resume": "COMPLETE",
+    "used": 10,
+    "unique": true,
+    "unknown": "BLOCKED_UNKNOWN",
+    "reconciled": "COMPLETE",
+    "applied": 10
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:33+0000"
+}

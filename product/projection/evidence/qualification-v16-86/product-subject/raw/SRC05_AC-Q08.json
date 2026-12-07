@@ -1,0 +1,17 @@
+{
+  "case_id": "SRC05:AC-Q08",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "interruption：斷線、partial fill、重啟/恢復/replay 後 ledger 一致；異常停止",
+  "observed": {
+    "codes": [
+      "APPLIED",
+      "APPLIED",
+      "DUPLICATE_FILL"
+    ],
+    "position": "10",
+    "fees": "0.06"
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:29+0000"
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "SRC05:AC-S02",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "ontology：概念/關係/規則、矛盾例、reasoner/版本相容；依批准形式語意",
+  "observed": {
+    "facts": 1,
+    "bad_relation": true
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:29+0000"
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "SRC04:P0-41",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "拒絕、無副作用",
+  "observed": {
+    "attach": 1,
+    "delete": 1
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:26+0000"
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "SRC05:T06",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "刻意植入缺陷→驗收先失敗、修復後通過；空測試/skip/假報告不能 PASS",
+  "observed": {
+    "empty": 1,
+    "forged": 1
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:28+0000"
+}

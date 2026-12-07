@@ -1,0 +1,17 @@
+{
+  "case_id": "SRC05:AC-S01",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "identity：唯一識別、重名/合併/引用不混淆，跨 context 對應",
+  "observed": {
+    "ids": [
+      "P1",
+      "P2"
+    ],
+    "alias1": "P1",
+    "alias2": "P2",
+    "bad_type": true
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:29+0000"
+}

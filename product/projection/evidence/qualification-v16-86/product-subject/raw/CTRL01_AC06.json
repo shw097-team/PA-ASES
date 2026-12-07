@@ -1,0 +1,12 @@
+{
+  "case_id": "CTRL01:AC06",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "單一 Writer，非法修改與重複規格拒絕",
+  "observed": {
+    "imports": 2,
+    "tamper_import": 2
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:31+0000"
+}

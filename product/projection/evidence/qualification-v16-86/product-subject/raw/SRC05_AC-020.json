@@ -1,0 +1,14 @@
+{
+  "case_id": "SRC05:AC-020",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "檔案 UTF-8、區塊可解析、三表一致；G1",
+  "observed": {
+    "cases": 291,
+    "links": 324,
+    "phases": 291,
+    "dangling": 0
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:29+0000"
+}

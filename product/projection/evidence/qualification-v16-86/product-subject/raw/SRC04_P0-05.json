@@ -1,0 +1,11 @@
+{
+  "case_id": "SRC04:P0-05",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "只變更該筆標題",
+  "observed": {
+    "revision": 2
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:23+0000"
+}

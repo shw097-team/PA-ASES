@@ -1,0 +1,12 @@
+{
+  "case_id": "SRC05:AC-019",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "可解析 source ledger，未驗證不得釋出；G1/G8",
+  "observed": {
+    "mapped": true,
+    "scope": "HOLD"
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:29+0000"
+}

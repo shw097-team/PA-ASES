@@ -1,0 +1,12 @@
+{
+  "case_id": "SRC04:P0-21",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "只允許核准轉換",
+  "observed": {
+    "exit": 1,
+    "state": "deleted"
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:24+0000"
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "SRC04:P0-23",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "輸出 ID/欄位/內容與核准資料一致",
+  "observed": {
+    "doc_id": 3
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:24+0000"
+}

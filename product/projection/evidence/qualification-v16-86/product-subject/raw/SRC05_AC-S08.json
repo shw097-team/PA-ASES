@@ -1,0 +1,14 @@
+{
+  "case_id": "SRC05:AC-S08",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "state：不變量、並發/事件順序、replay 後狀態一致",
+  "observed": {
+    "a": "APPLIED",
+    "b": "VERSION_CONFLICT",
+    "reload_version": 2,
+    "label": "A3"
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:29+0000"
+}

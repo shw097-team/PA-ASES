@@ -1,0 +1,11 @@
+{
+  "case_id": "SRC05:T03",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "每 surface 安裝/掛載/讀寫/Goal 能力測試；不支援時安全降級",
+  "observed": {
+    "probe": "VERIFIED_LOCAL"
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:27+0000"
+}

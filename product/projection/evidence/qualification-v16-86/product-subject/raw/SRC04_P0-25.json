@@ -1,0 +1,20 @@
+{
+  "case_id": "SRC04:P0-25",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "關聯保留",
+  "observed": {
+    "category": {
+      "id": 1,
+      "label": "工作"
+    },
+    "tags": [
+      {
+        "id": 2,
+        "label": "次要"
+      }
+    ]
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:24+0000"
+}

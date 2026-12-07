@@ -1,0 +1,15 @@
+{
+  "case_id": "SRC04:P0-24",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "文件仍存在",
+  "observed": {
+    "driver_exit": 0,
+    "read": {
+      "content": "臺北",
+      "file_name": "note.txt"
+    }
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:23+0000"
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "SRC05:AC-Q06",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "risk：未授權指令/缺限額/超限/kill-switch/stale quote 全拒，property test；LLM 不能繞過",
+  "observed": {
+    "codes": [
+      "LIMIT_QTY",
+      "NO_LIVE_AUTH",
+      "INVALID_QTY"
+    ],
+    "killed": "KILLED"
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:29+0000"
+}

@@ -1,0 +1,14 @@
+{
+  "case_id": "SRC05:AC-S07",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "action/tool：正確 tool/args/approval、idempotency、回覆與實際狀態相符",
+  "observed": {
+    "ok": "APPLIED",
+    "dup": "DUPLICATE",
+    "deny": "DENIED_TOOL",
+    "post": true
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:29+0000"
+}

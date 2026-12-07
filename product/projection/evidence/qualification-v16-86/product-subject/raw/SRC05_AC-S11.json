@@ -1,0 +1,20 @@
+{
+  "case_id": "SRC05:AC-S11",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "provenance/recovery：來源、actor、時間、因果/版本鏈完整；備份、事件重播、復原驗證",
+  "observed": {
+    "source": true,
+    "times": [
+      "2025-01-01",
+      "2024-12-31",
+      "2026-01-01"
+    ],
+    "visible_facts": 0,
+    "tombstones": [
+      "P1"
+    ]
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:29+0000"
+}

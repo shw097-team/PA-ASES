@@ -1,0 +1,16 @@
+{
+  "case_id": "CTRL01:AC05",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "真 Blueprint 交接/匯入、schema/ref/version roundtrip",
+  "observed": {
+    "import_a": 0,
+    "import_b": 0,
+    "readback": true,
+    "roundtrip": true,
+    "bad_schema_exit": 2,
+    "root_c_untouched": true
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:31+0000"
+}

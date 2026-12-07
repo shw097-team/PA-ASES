@@ -1,0 +1,11 @@
+{
+  "case_id": "SRC04:P0-49",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "新需求與完整必要 regression 同時通過",
+  "observed": {
+    "revision": 3
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:27+0000"
+}

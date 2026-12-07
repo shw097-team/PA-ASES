@@ -1,0 +1,22 @@
+{
+  "case_id": "SRC05:AC-S04",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "cross-fabric contract：schema/API/event compatibility、breaking change 拒絕或遷移",
+  "observed": {
+    "fwd": {
+      "allowed": true,
+      "reason": "additive",
+      "direction": "onto/1->onto/2",
+      "reversible": true
+    },
+    "back": {
+      "allowed": false,
+      "reason": "breaking",
+      "direction": "onto/2->onto/1",
+      "reversible": false
+    }
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:29+0000"
+}

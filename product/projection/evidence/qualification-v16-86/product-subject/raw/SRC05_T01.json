@@ -1,0 +1,12 @@
+{
+  "case_id": "SRC05:T01",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "多輪對話、重複附件、矛盾設計→compile→原意完整、歷史決策 supersedes、推論不當明示",
+  "observed": {
+    "compile": 0,
+    "conflicts": 1
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:27+0000"
+}

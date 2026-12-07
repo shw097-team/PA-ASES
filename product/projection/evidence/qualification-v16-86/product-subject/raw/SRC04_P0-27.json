@@ -1,0 +1,19 @@
+{
+  "case_id": "SRC04:P0-27",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "核准範圍資料與 manifest 可讀",
+  "observed": {
+    "fields": [
+      "byte_count",
+      "counts",
+      "created_at",
+      "db_sha256",
+      "schema_version",
+      "store_id",
+      "store_revision"
+    ]
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:24+0000"
+}

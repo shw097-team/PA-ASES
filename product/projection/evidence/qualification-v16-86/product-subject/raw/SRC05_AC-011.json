@@ -1,0 +1,16 @@
+{
+  "case_id": "SRC05:AC-011",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "AC-011：每切片可執行、可驗證、可回退；G1/G2/G7",
+  "observed": {
+    "slices": 10,
+    "of": 10,
+    "status_ok": true,
+    "once_each": true,
+    "idempotent": true,
+    "rollback": true
+  },
+  "detail": "",
+  "at": "2026-12-07T15:40:37+0000"
+}

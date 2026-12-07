@@ -1,0 +1,14 @@
+{
+  "case_id": "SRC06:T-RAW",
+  "subject_sha": "2128bed29531cb6a0a76ade2f60094d14c70267a",
+  "exit": 0,
+  "expected": "raw fail/exit ≠ 0，即使外層 summary PASS 也拒",
+  "observed": {
+    "problems": [
+      "SUMMARY_CLAIMED_PASS",
+      "RAW_NONZERO"
+    ]
+  },
+  "detail": "summary PASS with raw exit 3 must be rejected",
+  "at": "2026-12-07T15:40:43+0000"
+}
