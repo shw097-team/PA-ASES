@@ -19,8 +19,6 @@ on:
       scope:
         required: false
         type: string
-  push:
-    branches: [trust-root]
 permissions:
   contents: read
 concurrency:
