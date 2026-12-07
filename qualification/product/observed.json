@@ -832,6 +832,223 @@
       "used": 2,
       "second": "COMPLETE",
       "applied": 10
+    },
+    "SRC05:AC-001": {
+      "start": true,
+      "guide": true,
+      "owner_install": true,
+      "one_start_demo": true
+    },
+    "SRC05:AC-002": {
+      "refs": [
+        "L10-L12"
+      ],
+      "conflicts": 1,
+      "missing": [
+        "A9"
+      ],
+      "scope": "HOLD"
+    },
+    "SRC05:AC-003": {
+      "status": "VERIFIED_LOCAL",
+      "checks": [
+        "filesystem_write",
+        "git",
+        "git_repo",
+        "loopback_http",
+        "platform",
+        "private_install",
+        "python",
+        "sqlite",
+        "version",
+        "worktrees"
+      ],
+      "chat_install": "UNVERIFIED"
+    },
+    "SRC05:AC-004": {
+      "files": 6,
+      "roles_unique": true,
+      "dag_unique": true,
+      "handoff_equal": true
+    },
+    "SRC05:AC-006": {
+      "first": "COMPLETE",
+      "second": "COMPLETE",
+      "repaired_attempt": 2
+    },
+    "SRC05:AC-008": {
+      "external_imports": [],
+      "declared_empty": true
+    },
+    "SRC05:AC-009": {
+      "currents": 1,
+      "mission": "PA-ASES-NATIVE-CONSTRUCTION"
+    },
+    "SRC05:AC-010": {
+      "target_ref_ok": true,
+      "reqs": [
+        "REQ-101",
+        "REQ-102"
+      ]
+    },
+    "SRC05:AC-013": {
+      "version": "0.1.0",
+      "skills": [
+        "blueprint-compile",
+        "fde-execute",
+        "fde-assure",
+        "fde-deliver"
+      ],
+      "rollback": "0.1.0",
+      "rc": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "SRC05:AC-015": {
+      "stopped": "STOPPED",
+      "fresh": "COMPLETE"
+    },
+    "SRC05:AC-021": {
+      "product": "0.1.0",
+      "core": "core/2026.12.07-r1"
+    },
+    "SRC05:AC-Q05": {
+      "small": {
+        "gross": "500.00",
+        "fee": "0.50",
+        "slippage": "0.10",
+        "net": "500.60",
+        "currency": "TWD"
+      },
+      "big": {
+        "gross": "1005.00",
+        "fee": "1.01",
+        "slippage": "0.20",
+        "net": "1006.21",
+        "currency": "TWD"
+      }
+    },
+    "SRC05:AC-Q10": {
+      "tool": "APPLIED",
+      "deny": "DENIED_TOOL",
+      "source": "hr"
+    },
+    "SRC05:AC-S03": {
+      "facts": 1,
+      "bad_relation": true,
+      "empty_label": "INVALID_REFERENCE"
+    },
+    "SRC05:AC-S05": {
+      "ids": [
+        "P1",
+        "P2"
+      ],
+      "alias1": "P1",
+      "alias2": "P2",
+      "bad_type": true
+    },
+    "SRC05:AC-S06": {
+      "parents": [
+        "P1"
+      ],
+      "unknown": []
+    },
+    "SRC05:AC-S09": {
+      "fwd": true,
+      "backup_facts": 1
+    },
+    "SRC05:AC-S10": {
+      "tool": "DENIED_TOOL",
+      "scope": "DENIED_SCOPE",
+      "injection_literal": true
+    },
+    "SRC04:T01": {
+      "roles": [
+        "explicit",
+        "rejected",
+        "inferred",
+        "conflict"
+      ],
+      "refs": [
+        [
+          "L10"
+        ],
+        [
+          "L11"
+        ],
+        [
+          "L12"
+        ],
+        [
+          "L13"
+        ]
+      ]
+    },
+    "SRC04:T23": {
+      "runs": 2,
+      "receipts": 2,
+      "unique": true,
+      "raw_dirs_distinct": true,
+      "raw_files_present": true
+    },
+    "SRC04:T30": {
+      "version": "0.1.0",
+      "leaked": 0,
+      "tampered_publish": 2
+    },
+    "AMBP:COMP-REVISE": {
+      "scope": "HOLD",
+      "v1_stable": true
+    },
+    "SRC04:T16": {
+      "run_exit": 2,
+      "consume_exit": 1,
+      "problems": [
+        "EXACT_SET_MISMATCH",
+        "EXPECTED_EXACT_EMPTY",
+        "MISSING_OR_EXTRA_CASE"
+      ]
+    },
+    "SRC04:T17": {
+      "duplicate_run": 2,
+      "extra_consume": 1,
+      "problems": [
+        "EXACT_SET_MISMATCH",
+        "MISSING_OR_EXTRA_CASE"
+      ]
+    },
+    "SRC04:T18": {
+      "exit": 1,
+      "problems": [
+        "RAW_OBSERVED_MISMATCH:X:1"
+      ]
+    },
+    "SRC04:T24": {
+      "status": "BLOCKED_UNKNOWN",
+      "used_before": 2,
+      "used_after": 2
+    },
+    "SRC05:T09": {
+      "interrupted": "STOPPED_FOR_INTERRUPT",
+      "fresh": "COMPLETE",
+      "rollback": 0
+    },
+    "SRC05:T15": {
+      "sha": 1,
+      "digest": 1,
+      "subject": 1,
+      "missing_report": 1
+    },
+    "SRC05:T19": {
+      "executed": 18,
+      "failed": []
+    },
+    "SRC05:T20": {
+      "executed": 20,
+      "failed": []
     }
   }
 }
