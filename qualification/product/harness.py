@@ -29,7 +29,11 @@ from pathlib import Path
 
 THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC04:P0-01", "SRC04:P0-04", "SRC04:P0-24",
-        "SRC04:P0-31", "SRC04:P0-32", "SRC04:P0-48"]
+        "SRC04:P0-31", "SRC04:P0-32", "SRC04:P0-48",
+        "SRC04:P0-02", "SRC04:P0-03", "SRC04:P0-05",
+        "SRC04:P0-06", "SRC04:P0-07", "SRC04:P0-11",
+        "SRC04:P0-13", "SRC04:P0-15", "SRC04:P0-16",
+        "SRC04:P0-17", "SRC04:P0-22"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -54,6 +58,35 @@ def _broken(self, doc_id, **kw):
     d["content"] = d["content"][:1]
     return d
 Store.get_document = _broken
+"""
+
+OPS = r"""
+import json, sys
+from pa_ases.poc0.store import Store
+op, db = sys.argv[1], sys.argv[2]
+st = Store(db)
+def out(x): print(json.dumps(x, ensure_ascii=False))
+if op == "create":
+    out(st.create_document(content=open(sys.argv[3], "rb").read(), file_name=sys.argv[4],
+                           title=sys.argv[5],
+                           category_id=int(sys.argv[6]) if len(sys.argv) > 6 and sys.argv[6] else None))
+elif op == "patch":
+    out(st.patch_document(int(sys.argv[3]), expected_revision=int(sys.argv[4]), title=sys.argv[5]))
+elif op == "delete":
+    out(st.delete_document(int(sys.argv[3])))
+elif op == "category":
+    out(st.create_category(sys.argv[3]))
+elif op == "tag":
+    out(st.create_tag(sys.argv[3]))
+elif op == "attach":
+    out(st.attach_tag(int(sys.argv[3]), int(sys.argv[4])))
+elif op == "list":
+    out([{"doc_id": d["doc_id"], "title": d["title"]} for d in st.list_documents(
+        query=sys.argv[3],
+        category_id=int(sys.argv[4]) if sys.argv[4] else None,
+        tag_id=int(sys.argv[5]) if sys.argv[5] else None)])
+elif op == "export":
+    out(st.export_document(int(sys.argv[3])))
 """
 
 SOURCES = {
@@ -147,6 +180,16 @@ def db_rows(db: Path):
         con.close()
 
 
+def db_docs(db: Path):
+    con = sqlite3.connect(db)
+    con.row_factory = sqlite3.Row
+    try:
+        return [dict(r) for r in con.execute(
+            "SELECT id, file_name, title, content, revision, state, category_id FROM documents ORDER BY id")]
+    finally:
+        con.close()
+
+
 class Harness:
     def __init__(self, subject: Path, out: Path, oracle: dict, candidate_sha: str):
         self.subject = Path(subject).resolve()
@@ -162,6 +205,19 @@ class Harness:
 
     def py(self, *args, **kw):
         return run([sys.executable, *args], env=self.env, **kw)
+
+    def ops(self, *args):
+        script = self.work / "ops.py"
+        if not script.exists():
+            script.write_text(OPS, encoding="utf-8")
+        rc, out, err = self.py(str(script), *args)
+        data = None
+        if out.strip():
+            try:
+                data = json.loads(out.strip().splitlines()[-1])
+            except Exception:
+                data = None
+        return rc, data, err
 
     def record(self, case_id, ok, observed, detail=""):
         record = {
@@ -216,6 +272,88 @@ class Harness:
             got = {}
         ok = rc == 0 and got.get("content") == "臺北" and got.get("file_name") == "note.txt"
         self.record("SRC04:P0-24", ok, {"driver_exit": rc, "read": got}, err[-200:])
+
+    def case_p0_batch(self):
+        db = self.work / "batch.db"
+        a_bin = self.work / "a.bin"
+        b_bin = self.work / "b.bin"
+        a2_bin = self.work / "a2.bin"
+        a_bin.write_bytes(DOC_A)
+        b_bin.write_bytes("行程".encode("utf-8"))
+        a2_bin.write_bytes("行程二".encode("utf-8"))
+
+        rc1, doc_a, _ = self.ops("create", str(db), str(a_bin), "a.txt", "臺北", "")
+        rc2, doc_b, _ = self.ops("create", str(db), str(b_bin), "b.txt", "行程", "")
+        docs = db_docs(db)
+        self.record("SRC04:P0-02",
+                    rc1 == rc2 == 0 and doc_a["doc_id"] != doc_b["doc_id"]
+                    and {d["title"] for d in docs} == {"臺北", "行程"},
+                    {"ids": [doc_a["doc_id"], doc_b["doc_id"]], "rows": len(docs)})
+
+        rc3, listing, _ = self.ops("list", str(db), "", "", "")
+        self.record("SRC04:P0-03", rc3 == 0 and len(listing) == 2 and len(docs) == 2,
+                    {"listed": len(listing), "rows": len(docs)})
+
+        rc4, patched, _ = self.ops("patch", str(db), str(doc_a["doc_id"]), "1", "新標題")
+        after = {d["id"]: d for d in db_docs(db)}
+        ok5 = (rc4 == 0 and patched.get("revision") == 2
+               and after[doc_a["doc_id"]]["title"] == "新標題"
+               and after[doc_a["doc_id"]]["revision"] == 2
+               and after[doc_b["doc_id"]]["title"] == "行程")
+        self.record("SRC04:P0-05", ok5, {"revision": patched.get("revision") if patched else None})
+
+        rc5, cat, _ = self.ops("category", str(db), "工作")
+        rc6, cat_doc, _ = self.ops("create", str(db), str(a2_bin), "c.txt", "會議記錄", str(cat["id"]))
+        rc7, cat2, _ = self.ops("category", str(db), "生活")
+        docs = {d["id"]: d for d in db_docs(db)}
+        self.record("SRC04:P0-06", rc5 == rc6 == 0 and docs[cat_doc["doc_id"]]["category_id"] == cat["id"],
+                    {"category": cat["id"], "doc": cat_doc["doc_id"]})
+
+        rc8, by_cat, _ = self.ops("list", str(db), "", str(cat["id"]), "")
+        ids_cat = [d["doc_id"] for d in by_cat]
+        self.record("SRC04:P0-07", rc8 == 0 and ids_cat == [cat_doc["doc_id"]],
+                    {"ids": ids_cat, "other": cat2["id"]})
+
+        rc9, found, _ = self.ops("list", str(db), "會議", "", "")
+        self.record("SRC04:P0-11", rc9 == 0 and [d["doc_id"] for d in found] == [cat_doc["doc_id"]],
+                    {"ids": [d["doc_id"] for d in found]})
+
+        rc10, tag, _ = self.ops("tag", str(db), "重要")
+        rc11, a1, _ = self.ops("attach", str(db), str(cat_doc["doc_id"]), str(tag["id"]))
+        rc12, a2, _ = self.ops("attach", str(db), str(cat_doc["doc_id"]), str(tag["id"]))
+        con = sqlite3.connect(db)
+        links = con.execute("SELECT COUNT(*) FROM document_tags").fetchone()[0]
+        con.close()
+        self.record("SRC04:P0-22", rc10 == rc11 == rc12 == 0 and a1["changed"] is True
+                    and a2["changed"] is False and links == 1, {"links": links})
+
+        rc13, inter, _ = self.ops("list", str(db), "", str(cat["id"]), str(tag["id"]))
+        self.record("SRC04:P0-13",
+                    rc13 == 0 and [d["doc_id"] for d in inter] == [cat_doc["doc_id"]],
+                    {"ids": [d["doc_id"] for d in inter]})
+
+        rc14, deleted, _ = self.ops("delete", str(db), str(doc_b["doc_id"]))
+        docs = {d["id"]: d for d in db_docs(db)}
+        listing2 = self.ops("list", str(db), "", "", "")[1]
+        self.record("SRC04:P0-15",
+                    rc14 == 0 and docs[doc_b["doc_id"]]["state"] == "deleted"
+                    and doc_b["doc_id"] not in [d["doc_id"] for d in listing2],
+                    {"state": docs[doc_b["doc_id"]]["state"]})
+
+        rc15, dup, _ = self.ops("create", str(db), str(a_bin), "renamed.txt", "原標題不得被覆", "")
+        docs = {d["id"]: d for d in db_docs(db)}
+        self.record("SRC04:P0-16",
+                    rc15 == 0 and dup["doc_id"] == doc_a["doc_id"]
+                    and docs[doc_a["doc_id"]]["title"] == "新標題"
+                    and docs[doc_a["doc_id"]]["revision"] == 2,
+                    {"doc_id": dup["doc_id"], "title": docs[doc_a["doc_id"]]["title"]})
+
+        rc16, b2, _ = self.ops("create", str(db), str(a2_bin), "b.txt", "行程第二", "")
+        docs = db_docs(db)
+        same_name = [d for d in docs if d["file_name"] == "b.txt"]
+        self.record("SRC04:P0-17",
+                    rc16 == 0 and b2["doc_id"] != doc_b["doc_id"] and b2["doc_id"] != doc_a["doc_id"],
+                    {"same_name_rows": len(same_name)})
 
     def serve(self, subject: Path, db: Path, patch: bool = False, port: int | None = None):
         port = port or free_port()
@@ -385,6 +523,7 @@ class Harness:
     def run(self):
         rows = self.case_p0_01_04()
         self.case_p0_24(rows)
+        self.case_p0_batch()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()
