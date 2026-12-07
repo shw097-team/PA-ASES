@@ -210,4 +210,5 @@
   ,"SRC05:T11": "同時 OpenSpec/Spec Kit 或 Goal/GSD 雙外圈→拒絕或先終止舊 controller"
   ,"SRC05:T21": "單一 MD 解析 fenced JSON/TSV/YAML/TOML、文件 manifest、變更/checkrun 一致"
   ,"SRC05:T18": "Evals deprecated/API unavailable、模型/閾值/fixture缺失→MISSING；不可 mock PASS"
+  ,"SRC05:T14": "lock 缺 SHA、惡意 skill/script、prompt injection、未核准依賴→拒絕准入"
 }

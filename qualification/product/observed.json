@@ -1500,6 +1500,21 @@
       "b_missing": [
         "provider_status:deprecated"
       ]
+    },
+    "SRC05:T14": {
+      "good": true,
+      "lock": [
+        "LOCK_MISSING"
+      ],
+      "dep": [
+        "UNAPPROVED_DEPENDENCY:requests"
+      ],
+      "inject": [
+        "PROMPT_INJECTION:SKILL.md"
+      ],
+      "script": [
+        "MALICIOUS_SCRIPT:evil.py"
+      ]
     }
   }
 }

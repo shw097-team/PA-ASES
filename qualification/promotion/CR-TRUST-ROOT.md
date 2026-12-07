@@ -1,16 +1,16 @@
-# CR · Trust-root promotion (expected old 63666ac7dadcebb1d172fd91711cd9ae1d4b5100)
+# CR · Trust-root promotion (expected old d637d99628832ebed0a8cab83f65e543aa8c0e53)
 
 This change request is a fast-forward of the protected `trust-root` branch.
 
 ## Batch
-- Product: `research.evaluate` now fails closed with MISSING when provider, model,
-  fixture digest, threshold or provider status is absent/deprecated/unavailable.
-- Acceptance 210 -> 211: `SRC05:T18` (no mock PASS under missing eval evidence).
-- Remaining adjudication now has **zero unresolved** items.
+- Product: `admission.check_plugin` enforces file locks (sha256), dependency
+  allowlist, prompt-injection scan and suspicious-script scan.
+- Acceptance 211 -> 212: `SRC05:T14` (lock/injection/unapproved-dependency refusal).
+- Evidence binding refreshed.
 
 ## Mechanism
 verify manifest + evidence files -> legal fast-forward -> disable ruleset -> push ->
 restore ruleset in `finally` -> readback -> dispatch -> verify result manifest.
 
 ## Rollback
-Restore `trust-root` to 63666ac7dadcebb1d172fd91711cd9ae1d4b5100.
+Restore `trust-root` to d637d99628832ebed0a8cab83f65e543aa8c0e53.

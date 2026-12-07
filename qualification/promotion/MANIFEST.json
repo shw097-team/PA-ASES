@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "kind": "PROMOTION_MANIFEST",
-  "expected_old": "63666ac7dadcebb1d172fd91711cd9ae1d4b5100",
-  "candidate_sha": "be7631238123dbea187db77abe686700a22db575",
-  "harness_cases": 211,
-  "observed_sha256": "1b6088f8c9294e6fc307662346251f7ac5cdc6b5efeedd8de374f6bd725f3af0",
-  "oracle_sha256": "026ef4bee7b0e4987e6d5b49889cbb372559bef554e146ca780378329c6cfb44",
-  "harness_sha256": "4916550d00fe5ad30b648738603b1b656aa554f4c5b04a36942273fa2971003a",
-  "cr_sha256": "ab51ebfc06cec63f80742c1faea10ee8d780328dfdb3c2372fc94a704970b98f",
+  "expected_old": "d637d99628832ebed0a8cab83f65e543aa8c0e53",
+  "candidate_sha": "8aedcdd6cb448d77f48daf88a4ca855aaaed2819",
+  "harness_cases": 212,
+  "observed_sha256": "bdd2168f06399c251db8c27da5b2ce19bdf1f15aba384c2464071097ae7e0748",
+  "oracle_sha256": "a06cbbd4ea59b2fd404dcebd6fb6c93cc77bdcdba4dabf3006bb1df624e59423",
+  "harness_sha256": "5cae12a8fd3528bc41be533d033dabd6dc87d1810a84e3345ca3056d20330e9a",
+  "cr_sha256": "7d0b33e19d275097bedae6ee2a752da5006f35309a08515e65a9b85333acf8f1",
   "calibration": "PASS_LOCAL",
-  "evidence": "qualification/evidence/QUALIFICATION-B7-FORMAL-210.json",
+  "evidence": "qualification/evidence/QUALIFICATION-B7-FORMAL-211.json",
   "evidence_files": {
     "qualification/evidence/B7-CLOSING-PACKAGE.json": "2b39cfcd934910892587ba6fbf85d6840d0822571ed8844b9d0224dbeebd5ce6",
     "qualification/evidence/PROMOTION-RECEIPT-200.json": "d071a824d9c4893dc3005e08debf1bd05bbcbbeadda8688c54bbced51fc49c39",
@@ -18,11 +18,13 @@
     "qualification/evidence/PROMOTION-RECEIPT-208-R2.json": "66b3a482912dd2a426a2df9cbf1295c58f3dd719dacbaeee79352708716e3f80",
     "qualification/evidence/PROMOTION-RECEIPT-208.json": "639c6c46771165e8f0d77eb79ae5c529b3910c2a1a5b142ee36de1824689b44b",
     "qualification/evidence/PROMOTION-RECEIPT-210.json": "5562ef5bb4fe552ceb2ed4605e4b1be6442083c00ff200b2aced948f467b4d04",
+    "qualification/evidence/PROMOTION-RECEIPT-211.json": "c848b6ceef7a0f769a8c1b1deef8a15eabf96eb114a1916b334600896eab3d23",
     "qualification/evidence/QUALIFICATION-B7-FORMAL-200.json": "00462e6670d2512e4e4fb029f75dc24e1ad19feed3905d9ac103910a84b98195",
     "qualification/evidence/QUALIFICATION-B7-FORMAL-203.json": "ec56b9ae539c76883c459eb03f54cb1197a8f312569a4a682923fd967793d09f",
     "qualification/evidence/QUALIFICATION-B7-FORMAL-205.json": "945e45696dd2471a01274f236aad6c056c59c59a60be6622807529783c6db3fe",
     "qualification/evidence/QUALIFICATION-B7-FORMAL-208.json": "7e6eabadefc255c765a5bb8e9a0292edc4f99b869a1774e8740f27a4c65330a9",
     "qualification/evidence/QUALIFICATION-B7-FORMAL-210.json": "c3376c1dd5be7a0f958f9f982bc41d96074d91bee27e738c6cd18b641ce08898",
-    "qualification/evidence/REMAINING-ADJUDICATION.json": "eeeede6398f495a6d5bf420301a0c2ea8f31e2105c9281f1018fd41d35a0012b"
+    "qualification/evidence/QUALIFICATION-B7-FORMAL-211.json": "8628982e67d86f25e7503c716f148296232574203d94f87f7792471a4880ac6d",
+    "qualification/evidence/REMAINING-ADJUDICATION.json": "f60020d9de065d63cfdbd597c9bd8ee5908979bf53723e786955d5f5ff3d1370"
   }
 }
