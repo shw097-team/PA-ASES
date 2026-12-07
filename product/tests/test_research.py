@@ -38,8 +38,12 @@ def test_trial_cap_and_holdout_once(tmp_path):
 
 def test_evaluate_uses_frozen_threshold(tmp_path):
     r = reg(tmp_path)
-    assert r.evaluate({"primary": 0.49})["verdict"] == "FAIL"
-    assert r.evaluate({"primary": 0.50})["verdict"] == "PASS"
+    base = {"provider": "synthetic", "model": "m1", "fixture_digest": "a" * 64}
+    assert r.evaluate({**base, "primary": 0.49})["verdict"] == "FAIL"
+    assert r.evaluate({**base, "primary": 0.50})["verdict"] == "PASS"
+    assert r.evaluate({"primary": 0.9})["verdict"] == "MISSING"
+    assert r.evaluate({**base, "primary": 0.9,
+                       "provider_status": "deprecated"})["verdict"] == "MISSING"
     with pytest.raises(PaAsesError):
         r.amend({"reason": ""})
     assert r.amend({"reason": "new hypothesis"})["effective"] == "NEW_REGISTRATION_ONLY"

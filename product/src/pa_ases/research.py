@@ -84,6 +84,23 @@ class Registry:
         if self._digest({k: v for k, v in reg.items() if k not in ("digest", "registered_at")}) != reg["digest"]:
             raise PaAsesError("TAMPER", "預登記內容已變更")
         rule = reg["decision_rule"]
+        missing = []
+        if rule.get("threshold") is None:
+            missing.append("threshold")
+        if not metrics.get("provider"):
+            missing.append("provider")
+        if not metrics.get("model"):
+            missing.append("model")
+        if not metrics.get("fixture_digest"):
+            missing.append("fixture_digest")
+        status = str(metrics.get("provider_status") or "available").lower()
+        if status in ("deprecated", "unavailable"):
+            missing.append("provider_status:" + status)
+        if missing:
+            return {"verdict": "MISSING", "missing": missing,
+                    "registration_digest": reg["digest"],
+                    "trials": len(self.data["trials"]),
+                    "note": "證據不足不得 mock PASS"}
         passed = metrics.get("primary") is not None and metrics["primary"] >= rule.get("threshold", 0)
         return {"verdict": "PASS" if passed else "FAIL",
                 "threshold": rule.get("threshold"), "metric": metrics.get("primary"),

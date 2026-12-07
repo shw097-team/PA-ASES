@@ -2,15 +2,14 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 210,
-  "remaining": 81,
+  "executed": 211,
+  "remaining": 80,
   "counts": {
     "HUMAN_REQUIRED": 18,
     "PARTIAL_EVIDENCE": 22,
     "EVIDENCE_AVAILABLE": 11,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
-    "UNRESOLVED": 1,
     "EXECUTED_ELSEWHERE": 19,
     "EXCLUDED_SCOPE": 2
   },
@@ -190,14 +189,6 @@
       "status": "PARTIAL_EVIDENCE",
       "evidence": "trusted verifier blocks tamper",
       "blocker": "admin-bypass probe not run"
-    },
-    {
-      "case_id": "SRC05:T18",
-      "expected": "Evals deprecated/API unavailable、模型/閾值/fixture缺失→MISSING；不可 mock PASS",
-      "class": "GOVERNANCE",
-      "status": "UNRESOLVED",
-      "evidence": "—",
-      "blocker": "eval provider unavailability not modelled"
     },
     {
       "case_id": "SRC06:G-INTENT",
