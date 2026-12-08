@@ -124,6 +124,11 @@
       "bytes": 5280
     },
     {
+      "path": "evidence/BX01-10-R25.json",
+      "sha256": "c0e285df062109ed11c3e4cb45006d8e3ffc60aac4df0af58c7644cab4b7aa92",
+      "bytes": 1849
+    },
+    {
       "path": "evidence/BX08-TASKREF-FAULT-R25.json",
       "sha256": "66660c3cc012785ecc0f5dfd830a019d9482655a654f953d4c777c650e30a837",
       "bytes": 1221
@@ -457,6 +462,11 @@
       "path": "evidence/PB-G01-AUDIT.json",
       "sha256": "651b16a07d8b7bf480b754fb8912d7fb34b7a61d2a4226973168f48bcd653bc6",
       "bytes": 5391
+    },
+    {
+      "path": "evidence/PINS-R25-VNEXT.json",
+      "sha256": "8e6cafd24b64f2eb0f723c40258027163c3ddb6cdc5b05efcc3b12955f44599a",
+      "bytes": 1408
     },
     {
       "path": "evidence/PINS-V34B.json",
