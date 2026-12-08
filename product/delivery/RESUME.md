@@ -132,3 +132,9 @@
 - 證據 `evidence/MAINLINE-DELIVERY-R25.json`；與 B6 的 `612e6516…` 不同，原因為 B6 重建的是較早的 product-tree 快照，之後交付文件有變；各自樹內皆具決定性（已如實記錄）。
 - 事故與處置：一次安裝腳本誤用 PowerShell 唯讀變數 `$HOME`，導致 `Remove-Item` 指向 `C:\Users\user`；指令因「使用中」失敗。已即時核對：使用者根目錄無 `core/src/delivery/scripts`、無 `install-receipt.json`，`Documents`／`.codex` 完好，**無任何檔案被寫入或刪除**；隨後以白名單前綴守衛重做成功。
 - `verify_all`：PASS 5/5。公開 head：`e716656`。
+
+
+## R25 續九（2026-12-09）— 受保護負測與凍結 digest 逐案綁定
+- `evidence/NEGATIVE-TESTS-R25.json`：受保護 run `48127261693` 的 8 項 metamorphic negative（spec／cases／exact set／fixture／freeze／oracle+manifest 竄改皆拒、control 接受）與 11 項凍結 digest（oracle、cases、exact set…expected==actual）逐項綁定。
+- 綁定到 `SRC04:T20`、`SRC05:T17`、`SRC06:T-INDEP`、`SRC06:G-INDEPENDENCE`、`SRC06:G-VERIFY`，把原本「間接」的敘述改為可核對的逐項結果。
+- docket 與簽署表同步重建（65/65 證據齊備）。`verify_all`：PASS 5/5。公開 head：`300ff73`。
