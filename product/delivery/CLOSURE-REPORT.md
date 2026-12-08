@@ -41,6 +41,7 @@
 - `QUALIFICATION-V34B-R23.json`、`PROMOTION-CANDIDATE-V34B.json`、`candidate-v34b/RAW-RECOMPARE.json`
 - `REBUILD-V34B.json`、`DOC-EXEC-V34B.json`（v34b 重建與交付實測）
 - `BX10-EVIDENCE.json`、`PINS-V34B.json`（隱藏 workspace 隔離真跑與固定 pins）
+- `CHAT-WORK-FUNCTIONAL-PREP.json`（Chat／Work 同件功能測試前置與 runbook 自測）
 - `O2D-REGISTRY-R23.json`、`O2D-REPORT-R23.json`（MEASURED：9 runs、12 指標）
 - `RAW-RECOMPARE-R23.json`（226 份 artifact raw 與本機重判全一致）
 

@@ -1,0 +1,36 @@
+{
+  "kind": "CHAT_WORK_FUNCTIONAL_PREP",
+  "fixture": "delivery/chat-work-fixture.md",
+  "fixture_version": "cw-fixture/1",
+  "atoms": [
+    "A1",
+    "A2",
+    "A3"
+  ],
+  "hosts": {
+    "chat": {
+      "installed": true,
+      "readonly_trigger": true,
+      "functional": false,
+      "acceptance": "pa_ases import + assure-readiness on returned bundle"
+    },
+    "work": {
+      "installed": true,
+      "readonly_trigger": true,
+      "functional": false,
+      "acceptance": "pa_ases status + events idempotence on returned state"
+    }
+  },
+  "owner_actions": [
+    "Chat 產出四 PACK zip",
+    "Work 執行並回報 state 路徑"
+  ],
+  "verdict": "READY_PENDING_OWNER",
+  "runbook_selftest": {
+    "bundle": "c09f1adba9a2dff08b71b4a264d7f2fc8fc3861c0164b711c06fbf20de2c972a",
+    "import_ok": true,
+    "dag_rows": 10,
+    "status_tasks": 10,
+    "verdict": "PASS"
+  }
+}

@@ -69,3 +69,9 @@
 - 隔離真跑：在含空白與中文的外部目錄、只給 `PYTHONPATH=src` 執行 `python -m pa_ases chain` → COMPLETE，bundle `c09f1adb…`；樹 digest 前後不變。
 - pins：Python 3.11、stdlib only、tree `8befdeca…`、core manifest 與兩個 dist digest；`evidence/PINS-V34B.json`。
 - 證據：`evidence/BX10-EVIDENCE.json`。
+
+## Chat／Work 同件功能測試前置（READY_PENDING_OWNER）
+- 固定 fixture `delivery/chat-work-fixture.md`（`cw-fixture/1`，atoms A1–A3）：Chat 與 Work 必須用同一份輸入。
+- Runbook `delivery/CHAT-WORK-FUNCTIONAL-TEST.md`：Chat 產出四 PACK zip → 主控以 `pa_ases import` 驗；Work 執行並回 state → 主控以 `pa_ases status` 驗。
+- runbook 自測：對既有 bundle `c09f1adb…` 實跑 `import` + `status`，10 切片、10 tasks，PASS。
+- 證據：`evidence/CHAT-WORK-FUNCTIONAL-PREP.json`；真功能仍待 Owner 登入操作（不得以唯讀觸發記 PROVEN）。
