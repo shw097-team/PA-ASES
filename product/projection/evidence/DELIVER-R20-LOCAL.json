@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "DELIVER_ROUNDTRIP_LOCAL",
+  "scope": "TEST_ENV_ONLY",
+  "source_file": "C:\\Users\\user\\Documents\\Codex\\2026-12-08\\pa-ases-session-prompt\\work\\install-verify-r20\\INSTALL-VERIFY.json",
+  "source_sha256": "04ad6197d327146a71432cfea797ac348a64da4fa42ac2133867383428dc0484",
+  "install_verify": {
+    "schema_version": 1,
+    "kind": "INSTALL_VERIFY",
+    "checks": {
+      "install": true,
+      "dist_digest": true,
+      "ui_start": true,
+      "upload": true,
+      "backup": true,
+      "restore": true,
+      "rollback": true,
+      "version": true
+    },
+    "version": "0.1.0",
+    "dist_digest": "5fbed2313f97a5eafb2ffef4dd9e9b971771de5d2e66361aa13b1e7af29248a8",
+    "verdict": "PASS"
+  },
+  "candidate": "79850e1ecb96fc270e0a7a1943a74a8954001c34",
+  "product_head": "770bc9d4ecf8218d5ffa91c2c797d2c58cbc5b95cfbd292d7033a567dbb5b184",
+  "checks": {
+    "install": true,
+    "ui_cjk_upload": true,
+    "backup": true,
+    "restore": true,
+    "rollback": true,
+    "same_version": true
+  },
+  "verdict": "PASS",
+  "limitations": [
+    "local isolated dest; not a formal Owner delivery",
+    "does not by itself satisfy D01-D18 or AC16/17 evidence"
+  ]
+}
