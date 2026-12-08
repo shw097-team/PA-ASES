@@ -55,6 +55,11 @@ python delivery/tools/jq_packet_check.py --packet delivery/JQ-J5-PACKET.md `
   --receipt evidence/PROMOTION-RECEIPT-226-R2.json
 ```
 
+```powershell
+# 一次跑完本機檢查（status/JQ/dossier/provenance/guide）
+python delivery/tools/verify_all.py --base <PA-ASES-NATIVE-CONSTRUCTION>
+```
+
 `gh run download 47958454241 -n candidate-result` 需要具權限的認證；本 session 未下載 artifact bytes（見 §6）。
 
 離線副本：`evidence/promotion-226-r2/{RESULT-MANIFEST.json,protected-receipt.json,CALIBRATION-EXTENDED.json}`、`evidence/QUALIFICATION-B7-FORMAL-226-R2.json`、`evidence/PROMOTION-RECEIPT-226-R2.json`、`evidence/GUARD-R20.json`、`evidence/BINDINGS-R20.json`、`evidence/CALIBRATION-R20-LOCAL.json`。
@@ -95,6 +100,8 @@ Exact set：226（分母 291）   checks：228（=226+2）
 ```
 
 ## 6. 裁決者必讀限制
+
+- 平台 `pa-ase/qualified` 尚未強制（W1）：ruleset 無 required check、Maker 無 checks/workflow 權限。PRODUCT_QUALIFIED 前必須成立，見 `W1-REQUIRED-CHECK-R23.md`。
 
 - run `47958454241` 的三個 artifact 已下載並核對 SHA256（見 `ARTIFACT-CONSUME-R22.json`）；`BINDINGS-R22.json` 為 **32/32 PASS**，artifact digest 與 GitHub API 一致。
 - bundle/dist digest 目前含 `created_at`，兩次建置身分不同；修正 CR 已備（`CHANGE-REQUEST-determinism-r21.md`），未套用。
