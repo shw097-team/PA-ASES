@@ -1,4 +1,4 @@
-# CLOSED 檢查清單（最後一哩，R20 2026-12-08T10:32:34+08:00）
+# CLOSED 檢查清單（最後一哩，R20 2026-12-08T10:34:43+08:00）
 
 ## 0. 現況（權威）
 
@@ -28,16 +28,16 @@
 
 ## 證據在手、待正式裁決（12）
 
-- `SRC04:T20` — 未來正式裁決需 JQ J5 獨立確認（證據：8 metamorphic negatives incl. tampered_spec_rejected and co_tampered_oracle_known_good_manifest_rejected (run 47882943051); ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), bypass probe executed at c44da83 (historical); protection re-read 2026-12-08 at fb7c1a6c18c3cd5935067404e375d32cc0eecdbd: ruleset 28907936 active, bypass_actors [], ruleset 28907936 active）
+- `SRC04:T20` — 未來正式裁決需 JQ J5 獨立確認（證據：8 metamorphic negatives incl. tampered_spec_rejected and co_tampered_oracle_known_good_manifest_rejected (run 47882943051); ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), bypass probe executed at c44da83 (historical); protection re-read 2026-12-08 at fb7c1a6c18c3cd5935067404e375d32cc0eecdbd: ruleset 28907936 active, bypass_actors []）
 - `SRC05:G1` — REQ->AC->VER 鏈已由 protected trace_integrity 驗證，待獨立裁決（證據：trace_integrity in the protected run: 291 unique cases, 324 links and 291 phases resolve, expected text equals the frozen table (6/6 checks, run 47888290470)）
-- `SRC05:T17` — 未來正式裁決需 JQ J5 獨立確認（證據：ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), bypass probe executed at c44da83 (historical); protection re-read 2026-12-08 at fb7c1a6c18c3cd5935067404e375d32cc0eecdbd: ruleset 28907936 active, bypass_actors [], ruleset 28907936 active）
+- `SRC05:T17` — 未來正式裁決需 JQ J5 獨立確認（證據：ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), bypass probe executed at c44da83 (historical); protection re-read 2026-12-08 at fb7c1a6c18c3cd5935067404e375d32cc0eecdbd: ruleset 28907936 active, bypass_actors []）
 - `SRC06:G-INDEPENDENCE` — fresh independent review pending（證據：trust-root verifier + protected run）
 - `SRC06:G-EVIDENCE` — open findings closure pending（證據：manifest bindings + raw）
 - `SRC06:G-UX` — owner walkthrough not witnessed（證據：T14/AC17 docs+serve）
 - `SRC06:T-DENY` — host-level publish denial not exercised（證據：path/network/secret denial）
 - `SRC06:T-INDEP` — independent principal evidence session-level（證據：trust-root separation）
 - `SRC06:T-UX` — owner walkthrough pending（證據：T14/AC17）
-- `SRC06:T-CI` — 未來正式裁決需 JQ J5 獨立確認（證據：ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), bypass probe executed at c44da83 (historical); protection re-read 2026-12-08 at fb7c1a6c18c3cd5935067404e375d32cc0eecdbd: ruleset 28907936 active, bypass_actors [], ruleset 28907936 active; promotion requires run success AND every job success (run 47882943051)）
+- `SRC06:T-CI` — 未來正式裁決需 JQ J5 獨立確認（證據：ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), bypass probe executed at c44da83 (historical); protection re-read 2026-12-08 at fb7c1a6c18c3cd5935067404e375d32cc0eecdbd: ruleset 28907936 active, bypass_actors []; promotion requires run success AND every job success (run 47882943051)）
 - `CTRL01:G10` — 機器綁定已成立；正式裁決待 JQ 五維獨立審查（證據：BINDINGS-R18.json: 18 binding checks PASS (candidate/oracle/harness/observed/CR digests, ruleset active, run+jobs success, exact set 226, raw refs, merge SHA, grant references the previous trust-root)）
 - `CTRL01:AC03` — formal host readback pending（證據：CHAT-WORK-INSTALL.json）
 
@@ -56,7 +56,7 @@
 - `SRC06:G-CROSS` — responsibility covered by executed case（證據：SRC06:T-CROSS）
 - `SRC06:G-OPS` — responsibility covered by executed case（證據：SRC06:T-OPS）
 - `SRC06:T-SOURCE` — missing evidence held, not promoted（證據：SRC04:T02 / SRC05:AC-019）
-- `SRC06:T-WRITER` — candidate tamper is rejected; legitimate change requires the protected promotion（證據：tamper negatives for spec/oracle/manifest/cases/exact-set (run 47882943051); ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), bypass probe executed at c44da83 (historical); protection re-read 2026-12-08 at fb7c1a6c18c3cd5935067404e375d32cc0eecdbd: ruleset 28907936 active, bypass_actors [], ruleset 28907936 active）
+- `SRC06:T-WRITER` — candidate tamper is rejected; legitimate change requires the protected promotion（證據：tamper negatives for spec/oracle/manifest/cases/exact-set (run 47882943051); ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), bypass probe executed at c44da83 (historical); protection re-read 2026-12-08 at fb7c1a6c18c3cd5935067404e375d32cc0eecdbd: ruleset 28907936 active, bypass_actors []）
 - `SRC06:T-RECOVERY` — resume, quota stop and reconcile covered（證據：CTRL01:AC12 / SRC04:T15 / SRC06:T-RERUN）
 - `CTRL01:PB-G07` — one writer/controller/state covered（證據：CTRL01:AC06）
 - `CTRL01:PB-G09` — target preflight, frozen state and authorization covered by controlled promotion（證據：evidence/PROMOTION-RECEIPT-212.json + evidence/promotion-212/RESULT-MANIFEST.json (212-case run, preflight fields)）

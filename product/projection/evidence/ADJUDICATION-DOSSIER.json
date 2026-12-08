@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "ADJUDICATION_DOSSIER",
-  "generated_at": "2026-12-08T10:32:34+08:00",
+  "generated_at": "2026-12-08T10:34:43+08:00",
   "scope": "TEST_ENV_ONLY (local raw) + protected run ACCEPTED",
   "based_on": {
     "run": "47958454241",
