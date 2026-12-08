@@ -11,45 +11,45 @@
   "files": [
     {
       "path": "core/manifest.json",
-      "sha256": "770bc9d4ecf8218d5ffa91c2c797d2c58cbc5b95cfbd292d7033a567dbb5b184",
-      "bytes": 539
+      "sha256": "bb832eea9604e380e29db2c1d451427d79f3c06b4bbf46734f3919ae7e691e74",
+      "bytes": 546
     },
     {
       "path": "core/policies/authority.md",
-      "sha256": "5e25da4d8b9fd53deba201cba230c8ff4dc575c63184526f0c519fc7a2311420",
-      "bytes": 277
+      "sha256": "21afc353a6d4b646a9d50961a4499b792ebcb4c987caa90a48846cb846ef131d",
+      "bytes": 282
     },
     {
       "path": "core/policies/effects.md",
-      "sha256": "bfa4f0c650776850152f7010dcc95b01ef819a303ba4bee356c09cafe0abeb4f",
-      "bytes": 677
+      "sha256": "841dc13388c28dfff22ddeaa3380cb446e592b198ec4260350be6d13b4499c71",
+      "bytes": 685
     },
     {
       "path": "core/policies/qualification.md",
-      "sha256": "17b00d1094f81008f05edf941999c22059534726a71e70f21f9e02e2a1b79bed",
-      "bytes": 425
+      "sha256": "3ab20e74f4636974ac143c173670d7cb38597d4dc60b29e9ac6a9f0228a02e5c",
+      "bytes": 436
     },
     {
       "path": "core/skills/fde-assure/SKILL.md",
-      "sha256": "9f10f038882126353184bc6badc428f01b1b7d34520973ab91cd5ccc8adf7437",
-      "bytes": 1305
+      "sha256": "c1910ed9da3e7ee8bdc776ac9ff4f188e261e1f999a12ef23f210bc2a4d901c5",
+      "bytes": 1333
     },
     {
       "path": "core/skills/fde-deliver/SKILL.md",
-      "sha256": "d8ff9accae789a10760bac3304752d7c615d97d8e46564b26dc5d0664209257c",
-      "bytes": 1044
+      "sha256": "ffc848e9783ddedfa01dcac892d4cf9114019a2903eaf8eae362d3b204710620",
+      "bytes": 1069
     },
     {
       "path": "core/skills/fde-execute/SKILL.md",
-      "sha256": "64a1c4bf5d470daf8af3017377e434331547d38bf7fde8321a2dead02ffd5ad4",
-      "bytes": 1227
+      "sha256": "831fbf0921f1a0be017c08fe98de076c3a330939a60aacc9d492a6ff14459ced",
+      "bytes": 1254
     },
     {
       "path": "packages/fde-stack/SKILL.md",
-      "sha256": "a4088c93244bd2d91107cee76b0c34064a306d11c483e8625cceba89a9a6d443",
-      "bytes": 713
+      "sha256": "a425feab3a4ef473f62664b3313b9b53426961228973ef78b8b36e9c1d561320",
+      "bytes": 727
     }
   ],
   "file_count": 8,
-  "package_digest": "6d072912bc923961f4bde7592b9a518754993ca655761226aa1d9bd0e4dd89e6"
+  "package_digest": "b1b23f00667e9b4bbddecf78abd3db0a4ed0a28c7987a9b27dfc02a17820aaad"
 }

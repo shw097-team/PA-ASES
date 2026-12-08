@@ -36,3 +36,17 @@ W1：獨立管理面/Required Check 的候選實作與校準；W2：dossier/AC �
 ## W1 追加（R23）
 - Maker token 無 `workflow` scope（不能改 workflow），也無 `checks:write`（POST check-run 403）；producer 只能是受保護 Actions workflow。
 - 管理面需提供可部署 workflow 的身份（workflow scope）與 main ruleset 設定；Maker 只提交候選。
+
+
+## v34b 升格目標
+- 新候選 `78f34ea75fd05ef6dbeccc5710338e05d7fbbca6` 已有正式 226/226 PASS（run 47987479003）；Owner 可將其作為下一次受保護升格目標。
+
+
+## 一次性升格（v34b，已 dry-run）
+1. 在隔離管理環境取得 admin token，checkout 公開分支 `tr-v34b`（commit `82afacac4c0e8a097738fb64b159565d1f9751dc`）。
+2. 執行：
+```
+PAASES_ADMIN_TOKEN=... python -B b2/promotion/promote.py --repo shw097-team/PA-ASES   --target 82afacac4c0e8a097738fb64b159565d1f9751dc   --candidate 78f34ea75fd05ef6dbeccc5710338e05d7fbbca6   --cr qualification/promotion/CR-TRUST-ROOT.md   --manifest qualification/promotion/MANIFEST.json --scope product-thin
+```
+3. 完成後把 `PROMOTION-RECEIPT.json` 與 run id 交回；Maker 只做 guard/bindings/status 讀回。
+- 註：workflow_dispatch 的 source_ref=trust-root 會讀舊 MANIFEST；請用上述本地管理執行，或先由管理面更新受保護 workflow。

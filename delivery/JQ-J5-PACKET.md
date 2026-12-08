@@ -19,6 +19,8 @@
 | trusted harness sha256 | `8534a4454227e8a6cfa9eb8e0ebf28528ddb6b76f93ccc8eeb5c5b13b69b20ff` |
 | trusted workflow sha256 | `147197fac64b2d1e120442cab47df749599c48f641c27da8ded9499475210481` |
 
+- 另有新候選 `78f34ea75fd05ef6dbeccc5710338e05d7fbbca6`（v34b）於受保護 run `47987479003` 取得 226/226 PASS；尚未升格，故本簽署包仍以 `47958454241` 的 trust-root 主體 `79850e1` 為準。
+
 ## 2. J1–J5（驗收器自檢，非產品資格）
 
 1. **exact set**：`candidate_map=true`；226 個 case id 與 `RESULT-MANIFEST.product_subject.case_details` 完全一致，無增減重複。

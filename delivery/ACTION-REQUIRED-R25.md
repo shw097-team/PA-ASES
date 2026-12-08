@@ -1,0 +1,84 @@
+# ACTION-REQUIRED · R25（只列真正需要 Owner／獨立身分的事）
+
+日期：2026-12-08（Asia/Taipei）｜Mission：`PA-ASES-NATIVE-CONSTRUCTION`
+
+> Maker 已完成所有不需管理憑證的合法 READY。以下每一項都缺真正的隔離 principal 或真宿主操作，不能由 Maker 自核、代簽或降保護完成。
+
+## A. 管理面（A05／Required Check／正式升格）
+
+**為什麼不能由 Maker 做**：目前 Maker token 實測仍具 repo admin（F1），契約禁止 Maker 使用管理權限、停保護或自核升格；正式 promotion 必須由真正隔離且被授權的管理 principal 執行。
+
+**建議操作（GitHub 網頁）**
+
+1. 以獨立管理帳號登入 `https://github.com/shw097-team/PA-ASES`。
+2. `Settings` → `Rules` → `Rulesets`：
+   - 檢查 `28907936`（`refs/heads/trust-root`）仍為 Active、bypass 為空。
+   - 在 main 的 ruleset 加入 required status check `pa-ase/qualified`，integration 使用已校準的 GitHub App（15368）。
+3. 部署 `product/delivery/W1-qualified-check-job.yml` 為受保護 workflow 的 job；確認只在 `main`／`trust-root` 的核准 subject 上執行。
+4. 在隔離管理環境執行既有 `promote.py`：
+   - 目標分支 `tr-v34b` @ `82afaca`
+   - 候選 `78f34ea`
+   - 受保護 run `47987479003` attempt 1
+5. 成功讀回：main 的新 SHA、`pa-ase/qualified` check 的 exact subject/source/結論、ruleset 仍 Active、trust-root `fb7c1a6c…` 未被改寫。
+6. 拒絕影響：若 check 來源、SHA、manifest 或 signer 不符，必須 fail-closed；不得以 latest run 或 CI SUCCESS 代替。
+7. 回復：保留舊 main SHA 與 promotion receipt；若失敗，將 main 規則與 LKG 回到操作前狀態，不改 trust-root。
+
+## B. A08 errata 與再准入
+
+**現況**：已證實是原始 local.4 封裝內 `b2/manifest.json` 的自我索引過期；READINESS 實際 bytes 與原始 ZIP、root、governance manifest 一致。原 manifest 未被改寫。
+
+**需要**：由原 CR/ADR 的有權批准流程，对以下內容作正式 errata／readmission：
+
+- 原 ZIP member `b2/READINESS.md` 3658／`b305fcff…`
+- `b2/manifest.json` 宣告 3595／`b0790608…`
+- 受保護 runner 不消費該 `files` 索引項，canonical spec／291／oracle 未受影響
+- 不在原 manifest 上重算 hash 冒充閉合
+
+**成功讀回**：新 errata 記錄的 approval id、subject digest、受影響 consumer 清單與結論。**未成立前 A08 維持 HOLD。**
+
+## C. Chat／Work 真宿主功能（W3／S04／B7）
+
+**為什麼不能由 Maker 做**：Chat 與 Work 的真登入、同意、安裝與使用屬 Owner 私人宿主操作；Codex local 不能代替。
+
+**操作**
+
+1. 在 ChatGPT **Chat** 貼上 `product/delivery/chat-work-fixture.md` 的「需求」與「產出要求」，使用 `pa-ases-blueprint-compiler` 0.3.0；回傳四 PACK／bundle zip 或其路徑。
+2. 在 **Work** 使用同一 fixture，讓 Native Builder 執行；回傳 `state`／專案路徑。
+3. 主控收到後以 `pa_ases import`、`pa_ases status` 驗收；同一份 fixture 才算同件。
+
+**成功讀回**：兩邊的版本、bundle digest、import PASS、實際行為與停止／回復。**未完成前 S04、AC03/04、G03/G06、T-SURFACE、T10 等維持 HOST_REQUIRED。**
+
+## D. JQ 五維獨立裁決（OVE／RCV／IAQA／GACA／EIFS）
+
+**需要**：Maker 以外的獨立簽署者，對同一 trust-root 與同一 subject 完成：
+
+- OVE：同 fixture／模型／oracle／權限下的配對試驗，原定三次、十二指標；不得以 smoke 代替。
+- RCV：291 exact set 的逐案裁定與 raw 反查。
+- IAQA：架構／實作的獨立審查。
+- GACA：隔離管理與 promotion 的治理證據。
+- EIFS：raw／digest／manifest／receipt 的獨立可重判。
+
+**合取規則**：任一維 FAIL／MISSING／NOT_MEASURED，整體不得 PRODUCT_QUALIFIED；不得平均、不得事後 N/A。
+
+## E. 65 案逐案裁定
+
+**現況**：截至 R24，39/65 有可驗證綁定，26 案仍缺；所有裁定仍需 Maker 以外的獨立身分。
+
+**需要**：獨立裁決者依 `evidence/REMAINING-ADJUDICATION.json` 與 `ADJUDICATION-DOSSIER.json` 逐 ID 核定 exact subject／scope／fixture／oracle／runner／run／attempt／raw／freshness；缺、重複、foreign、skip、tamper、stale 一律 HOLD 受影響責任。
+
+**成功讀回**：新版 adjudication 的逐案 verdict、分母仍 291、無 UNRESOLVED。
+
+## F. Plugin 同版交付（建議決策）
+
+**現況**：Codex host 的 blueprint compiler 為 0.3.0，product `plugin-dist` 為 0.1.0；skill 正規化後語意相同，host 多 `agents/openai.yaml`，plugin.json 只差版本。
+
+**需要 Owner 決定**：
+
+- 以 host 0.3.0 為正式交付版本，受控重建 product dist 至 0.3.0 並重跑交付讀回；或
+- 保留 0.1.0 並在 host 另裝同版，避免 B7 同版落差。
+
+**未決定前**：B7 D01/D18 與 BX07 只算 PARTIAL，不宣告同版交付完成。
+
+## 目前不得宣告
+
+`PRODUCT_QUALIFIED`、`DELIVERED`、`CLOSED`、tasks 12/12、291/291 或 JQ PASS 均未成立。正式狀態以 `RESUME.md` 與 `CLOSEOUT-R25.md` 為準。

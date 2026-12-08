@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "R25_FLAT_CANDIDATE",
+  "recorded_at_taipei": "2026-12-08T23:55:00+08:00",
+  "base": "78f34ea75fd05ef6dbeccc5710338e05d7fbbca6 (v34b flat)",
+  "composition": [
+    "flat product layout at repo root (no nested product/ and no projection/)",
+    "current aligned product src/core/packages/plugin-dist/delivery/scripts/tests overlaid",
+    "acceptance/b2/openspec/qualification retained from the v34b flat baseline"
+  ],
+  "excluded": [
+    "product/projection (public evidence and session scratch)",
+    "files named with token/secret from projection/session that caused SRC05:T05 and SRC05:G6 to fail in the non-flat qualification attempt"
+  ],
+  "alignment": {
+    "core_version": "core/2026.12.08-r1",
+    "baseline_revision": "2026.12.08-local.5-step0a",
+    "spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+    "package_version": "0.1.0",
+    "blueprint_compiler_plugin_version": "0.3.0",
+    "blueprint_package_digest": "9ffdd94212e2e44251130cb8ce90ad9e8a0f28a33ed2df23dba1b346f159611a",
+    "fde_package_digest": "b1b23f00667e9b4bbddecf78abd3db0a4ed0a28c7987a9b27dfc02a17820aaad"
+  },
+  "hashes": {
+    "core/manifest.json": "bb832eea9604e380e29db2c1d451427d79f3c06b4bbf46734f3919ae7e691e74",
+    "core/skills/blueprint-compile/SKILL.md": "c51d9223899f181f6eb7ee7f7c11855ad904bbf1fbeb17192138b9288a81d267",
+    "plugin-dist/pa-ases-blueprint-compiler.zip": "7867a6efb6920a055ff8b5003e236b34e1c1924dfb211d256ea81d973a48329a",
+    "plugin-dist/pa-ases-fde-stack.zip": "e1e0fdc570ba7c08e0b8d64d157efd9768ac9a5e1e99582bd1b38462f84f6c4c"
+  },
+  "local_verification": {
+    "pytest": "PASS (71 tests, 0 failures, 1 skip)",
+    "trusted_harness": "PASS 226/226",
+    "harness_source": "trust-root fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "utf8_mode": true
+  },
+  "previous_failure_diagnosis": {
+    "non_flat_candidate": "c3ac647a4bd73ba7f9f0ae0e00195b0c75759a14",
+    "protected_run": 48079820118,
+    "verdict": "FAIL 226 cases",
+    "root_cause": "SRC05:T14 good-package admission failed because packages/blueprint-compiler/manifest.json still locked the old core hashes; SRC05:T05/G6 also saw projection/session files whose names contain token/secret.",
+    "repair": "rebuild package manifests after core/skill update; qualify a flat subject excluding projection/"
+  },
+  "verdict": "LOCAL_226_PASS_PENDING_PROTECTED_QUALIFICATION"
+}
