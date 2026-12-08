@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "DELIVERY_CONTENT_IDENTITY_R25",
+  "recorded_at_taipei": "2026-12-09T12:15:00+08:00",
+  "delivery_commit": "9cdf10a0ad7705671bf6417bafaf0e89b22a71e2",
+  "delivery_tree": "cb9f405dff4f96f8dcaba898b88b637ed02a0386",
+  "mainline_commit": "3743fc746123deb536827c1307eb228a85b9d02b",
+  "mainline_tree": "a19c5438bedc54a4191604c4f1f229f6e00e6fb0",
+  "builds": {
+    "delivery_content_digest": "a13dfaeff24bfb3b74bdb8c23cfad9f726fbe2ce04fb74e51bd39f5958eac845",
+    "mainline_content_digest": "a13dfaeff24bfb3b74bdb8c23cfad9f726fbe2ce04fb74e51bd39f5958eac845",
+    "content_equal": true,
+    "files": 135,
+    "delivery_dist_digest": "bc8dce15e22e13c870e44023852791bf0390710c8750d91d2f0a804bd0212f9e",
+    "mainline_dist_digest": "5d5a9c34ecf01b43a2df05eb9a13c28567add9158e9788d5296236cb5a8b1d53",
+    "dist_diff_reason": "created_at provenance only"
+  },
+  "tree_difference": {
+    "paths": [
+      ".github/",
+      "receipt-unpacked/",
+      "openspec/changes/build-private-ase-stack/tasks.md"
+    ],
+    "product_affected": false
+  },
+  "meaning": "PR #11 changes the repository, but its product content is byte-identical to the qualified subject; a protected run on the delivery commit itself also passed.",
+  "verdict": "DELIVERY_PRODUCT_IDENTICAL_TO_QUALIFIED"
+}
