@@ -5,12 +5,12 @@
     "D01": {
       "item": "Chat Blueprint Compiler private install/trigger",
       "status": "PARTIAL",
-      "evidence": "CHAT-WORK-INSTALL.json; metadata-only triggers are PARTIAL"
+      "evidence": "Real ChatGPT web Chat produced four PACKs+dag; receiver bundle ad6e62... imported PASS; installed plugin-specific trigger not proven"
     },
     "D02": {
       "item": "Work/Codex Builder private install/trigger",
       "status": "PARTIAL",
-      "evidence": "CODEX-HOST-INSTALL.json (Codex real); CHAT-WORK-INSTALL.json Work"
+      "evidence": "Codex TaskRef builder executed the Chat bundle T01-T03 and passed 3/3 tests; Work host still missing"
     },
     "D03": {
       "item": "single Portable Core version",
