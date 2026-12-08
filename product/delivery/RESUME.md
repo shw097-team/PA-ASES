@@ -200,3 +200,9 @@
 - 三者差異僅 `.github/`、`receipt-unpacked/`、`tasks.md`，**不影響產品內容**；且 `9cdf10a` 本身已有受保護 run `48135657381` PASS。
 - 重驗：PR #11 仍 open、mergeable、head `9cdf10a`；PR #10 已 closed。
 - 證據 `evidence/DELIVERY-CONTENT-IDENTITY-R25.json`。公開 head：`29adf45`。
+
+
+## R25 續十九（2026-12-09）— JQ 快照對齊交付 run
+- `evidence/JQ-5D-R25.json` 快照改指向交付 run `48135657381`／candidate `9cdf10a`／scope `product-r25-delivery`；維度判決**未變**（OVE MEASURED_PENDING_INDEPENDENT、RCV/IAQA/GACA/EIFS PARTIAL、合取 NOT_PASS）。
+- 同步補入交付證據：RCV/IAQA 加 run 48135657381、GACA 加 main ruleset 28904758（PR 規則、無 bypass、無 required check）、EIFS 加交付 artifact digests。
+- 公開 head：`0952e60`。外部狀態重驗：PR #11 仍 open、main 仍 `4652d8d`。
