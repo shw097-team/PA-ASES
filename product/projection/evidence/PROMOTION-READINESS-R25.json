@@ -48,11 +48,22 @@
     "promotion must run on the isolated management surface"
   ],
   "verdict": "NO_GO_ONLY_REQUIRED_CHECK",
-  "note": "Ancestry is resolved; the only remaining machine blocker is the platform required check.",
+  "note": "Live readback on 2026-12-09 shows main is protected by a pull_request rule; a direct ref PATCH would be rejected.",
   "executor": {
     "path": "product/delivery/tools/promote_apply.py",
-    "tests": "7/7 PASS",
+    "tests": "11/11 PASS",
     "evidence": "evidence/PROMOTE-APPLY-R25.json",
-    "guarantee": "verify GO -> live main == recorded -> ruleset active/no bypass -> fast-forward only (force=false) -> readback equality"
-  }
+    "guarantee": "verify GO -> live main == recorded -> ruleset active/no bypass/PR rule -> fast-forward -> PR head == candidate -> merge method merge -> main == merge commit and tree == qualified tree"
+  },
+  "live_ruleset": {
+    "id": 28904758,
+    "rules": [
+      "deletion",
+      "non_fast_forward",
+      "pull_request"
+    ],
+    "required_status_checks": false,
+    "bypass_actors": []
+  },
+  "strategy": "pull_request_merge"
 }

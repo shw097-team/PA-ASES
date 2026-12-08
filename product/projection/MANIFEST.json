@@ -509,6 +509,11 @@
       "bytes": 1246
     },
     {
+      "path": "evidence/MAIN-RULESET-R25.json",
+      "sha256": "8bb58509c34476371de90e757f869c34ec8bd471e05e844cefbefc25dadd8720",
+      "bytes": 2371
+    },
+    {
       "path": "evidence/MAINLINE-DELIVERY-R25.json",
       "sha256": "40c5b28906d462587e3ea2a6511c80642e096bcc44c4fbc2a37684b951a9364c",
       "bytes": 2068
@@ -600,8 +605,8 @@
     },
     {
       "path": "evidence/PROMOTE-APPLY-R25.json",
-      "sha256": "0af5af5b10efa8e8407e1f37e3d2fd605742289f2b1fc157774f9094ea9cc9ad",
-      "bytes": 1756
+      "sha256": "4b7a1f96e13e642da668412da81118d4980ea627ca92e5d114bf646109e31e10",
+      "bytes": 2398
     },
     {
       "path": "evidence/PROMOTION-CANDIDATE-V34B.json",
@@ -610,8 +615,8 @@
     },
     {
       "path": "evidence/PROMOTION-READINESS-R25.json",
-      "sha256": "18944b6a7804e495f23de557807d5ac6aaa9934bc0490d50b86e4a496b9a03bb",
-      "bytes": 2076
+      "sha256": "85eacf9c3b8501083d1cc6c6749d72b031f5963f92c1592415e83918175d9341",
+      "bytes": 2397
     },
     {
       "path": "evidence/PROMOTION-RECEIPT-195.json",

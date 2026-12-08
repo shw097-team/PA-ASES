@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "kind": "MAIN_RULESET_R25",
+  "recorded_at_taipei": "2026-12-09T10:00:00+08:00",
+  "readback": "GET /repos/shw097-team/PA-ASES/rulesets and /rulesets/{id}",
+  "rulesets": [
+    {
+      "id": 28904758,
+      "name": "PA-ASES protected main",
+      "enforcement": "active",
+      "target": "branch"
+    },
+    {
+      "id": 28907936,
+      "name": "PA-ASES trust root",
+      "enforcement": "active",
+      "target": "branch"
+    }
+  ],
+  "main_ruleset": {
+    "id": 28904758,
+    "name": "PA-ASES protected main",
+    "enforcement": "active",
+    "conditions": {
+      "ref_name": {
+        "exclude": [],
+        "include": [
+          "~DEFAULT_BRANCH"
+        ]
+      }
+    },
+    "rules": [
+      "deletion",
+      "non_fast_forward",
+      "pull_request"
+    ],
+    "bypass_actors": [],
+    "pull_request": {
+      "required_approving_review_count": 0,
+      "dismiss_stale_reviews_on_push": false,
+      "required_reviewers": [],
+      "require_code_owner_review": false,
+      "dismissal_restriction": {
+        "enabled": false,
+        "allowed_actors": []
+      },
+      "require_last_push_approval": false,
+      "required_review_thread_resolution": false,
+      "require_extra_approval_for_unattributed_changes": true,
+      "allowed_merge_methods": [
+        "merge",
+        "squash",
+        "rebase"
+      ]
+    },
+    "required_status_checks_rule_present": false
+  },
+  "trust_root_ruleset": {
+    "id": 28907936,
+    "name": "PA-ASES trust root",
+    "enforcement": "active",
+    "rules": [
+      "deletion",
+      "non_fast_forward",
+      "update"
+    ],
+    "bypass_actors": []
+  },
+  "branch_protection_api": "404 (ruleset-based protection, not legacy branch protection)",
+  "pull_request_8": {
+    "state": "open",
+    "head": "session-2026-12-07-product",
+    "base": "main",
+    "mergeable": null
+  },
+  "derived_strategy": {
+    "direct_ref_update_allowed": false,
+    "reason": "the main ruleset includes a pull_request rule; direct pushes to main are blocked",
+    "required_path": "open a pull request from the candidate branch to main and merge it with an allowed method",
+    "allowed_merge_methods": [
+      "merge",
+      "squash",
+      "rebase"
+    ],
+    "required_check_configured": false,
+    "implication": "promote_apply must use the PR merge API, not a ref PATCH"
+  },
+  "verdict": "PR_MERGE_REQUIRED"
+}

@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
-"""Fail-closed promotion executor for an isolated authorised management surface.
+"""Promotion executor matching the live ruleset: PR-only, fast-forward, tree-checked.
 
-Never disables or downgrades a ruleset, never force-pushes, never reads
-credentials itself: the token is taken from an environment variable by the
-caller.  The decision logic is injected with a client so it can be tested
-without network access.
-
-  python promote_apply.py --record RECORD.json --out RECEIPT.json
+The main branch is protected by a pull_request rule (no required status checks
+configured).  Therefore a direct ref update is rejected; promotion must open a
+pull request from the candidate branch and merge it.  This tool refuses unless
+every live condition matches the record.
 """
 from __future__ import annotations
 
@@ -22,16 +20,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from promote_safe import verify  # noqa: E402
 
 
-class Refused(Exception):
-    def __init__(self, code: str):
-        super().__init__(code)
-        self.code = code
-
-
 def apply(record: dict, client, now: str | None = None) -> dict:
     decision = verify(record)
     if decision["verdict"] != "GO":
         return {"verdict": "REFUSED", "stage": "verify", "reasons": decision["reasons"]}
+
+    candidate = record["candidate_sha"]
+    branch = record.get("branch")
+    expected_tree = record.get("expected_tree")
+    if not branch or not expected_tree:
+        return {"verdict": "REFUSED", "stage": "record", "reasons": ["MISSING_BRANCH_OR_TREE"]}
 
     live_main = client.get_ref("main")
     if live_main != record["main"]["current_sha"]:
@@ -42,25 +40,47 @@ def apply(record: dict, client, now: str | None = None) -> dict:
         return {"verdict": "REFUSED", "stage": "ruleset", "reasons": ["RULESET_NOT_ACTIVE_LIVE"]}
     if ruleset.get("bypass_actors"):
         return {"verdict": "REFUSED", "stage": "ruleset", "reasons": ["BYPASS_ACTORS_PRESENT_LIVE"]}
+    rule_types = [r.get("type") for r in ruleset.get("rules", [])]
+    if "pull_request" not in rule_types:
+        return {"verdict": "REFUSED", "stage": "ruleset", "reasons": ["PR_RULE_NOT_FOUND_LIVE"]}
 
-    candidate = record["candidate_sha"]
     if not client.is_ancestor(live_main, candidate):
         return {"verdict": "REFUSED", "stage": "ancestry", "reasons": ["NOT_FAST_FORWARD"]}
 
-    try:
-        client.update_ref("main", candidate, force=False)
-    except Exception as exc:  # pragma: no cover - surfaced to the operator
-        return {"verdict": "REFUSED", "stage": "update", "reasons": [f"UPDATE_FAILED:{exc}"]}
+    pr_number = client.find_pr(branch, "main")
+    created = False
+    if pr_number is None:
+        pr_number = client.create_pr(branch, "main", f"Promote {candidate[:12]} (qualified {record['run_id']})")
+        created = True
+    pr = client.get_pr(pr_number)
+    if pr.get("head_sha") != candidate:
+        return {"verdict": "REFUSED", "stage": "pr_head", "reasons": ["PR_HEAD_MISMATCH"],
+                "pr": pr_number, "head": pr.get("head_sha")}
+    if pr.get("mergeable") is False:
+        return {"verdict": "REFUSED", "stage": "pr_state", "reasons": ["PR_NOT_MERGEABLE"], "pr": pr_number}
 
-    if client.get_ref("main") != candidate:
-        return {"verdict": "REFUSED", "stage": "readback", "reasons": ["READBACK_MISMATCH"],
-                "old": live_main, "new": candidate}
+    try:
+        merged_sha = client.merge_pr(pr_number, method="merge", expected_head=candidate)
+    except Exception as exc:  # pragma: no cover
+        return {"verdict": "REFUSED", "stage": "merge", "reasons": [f"MERGE_FAILED:{exc}"], "pr": pr_number}
+
+    new_main = client.get_ref("main")
+    if new_main != merged_sha:
+        return {"verdict": "REFUSED", "stage": "readback", "reasons": ["MAIN_NOT_MERGE_COMMIT"],
+                "expected": merged_sha, "actual": new_main}
+    if client.get_tree(new_main) != expected_tree:
+        return {"verdict": "REFUSED", "stage": "tree", "reasons": ["TREE_MISMATCH"],
+                "expected": expected_tree, "actual": client.get_tree(new_main)}
     return {
         "schema_version": 1,
         "kind": "PROMOTE_APPLY_RECEIPT",
         "verdict": "APPLIED",
+        "strategy": "pull_request_merge",
+        "pr": pr_number,
+        "pr_created": created,
         "old_main": live_main,
-        "new_main": candidate,
+        "merge_commit": merged_sha,
+        "tree": expected_tree,
         "run_id": record["run_id"],
         "attempt": record["attempt"],
         "scope": record["qualification"]["scope"],
@@ -71,29 +91,23 @@ def apply(record: dict, client, now: str | None = None) -> dict:
 
 
 class GitHubClient:
-    """Minimal client; used only on an isolated surface with a real token."""
-
     def __init__(self, repo: str, token: str):
-        import urllib.request
-
         self._repo = repo
         self._token = token
-        self._urlopen = urllib.request.urlopen
 
     def _call(self, method: str, path: str, body: dict | None = None):
-        import json as _json
         import urllib.request
 
-        data = _json.dumps(body).encode() if body is not None else None
+        data = json.dumps(body).encode() if body is not None else None
         req = urllib.request.Request(
             f"https://api.github.com{path}", data=data, method=method,
             headers={"Authorization": f"token {self._token}",
                      "Accept": "application/vnd.github+json",
                      "Content-Type": "application/json"},
         )
-        with self._urlopen(req) as resp:
+        with urllib.request.urlopen(req) as resp:
             raw = resp.read()
-        return _json.loads(raw) if raw else {}
+        return json.loads(raw) if raw else {}
 
     def get_ref(self, ref: str) -> str:
         return self._call("GET", f"/repos/{self._repo}/git/ref/heads/{ref}")["object"]["sha"]
@@ -102,12 +116,27 @@ class GitHubClient:
         return self._call("GET", f"/repos/{self._repo}/rulesets/{ruleset_id}")
 
     def is_ancestor(self, base: str, head: str) -> bool:
-        res = self._call("GET", f"/repos/{self._repo}/compare/{base}...{head}")
-        return res.get("status") in ("ahead", "identical")
+        return self._call("GET", f"/repos/{self._repo}/compare/{base}...{head}").get("status") in ("ahead", "identical")
 
-    def update_ref(self, ref: str, sha: str, force: bool = False):
-        return self._call("PATCH", f"/repos/{self._repo}/git/refs/heads/{ref}",
-                          {"sha": sha, "force": bool(force)})
+    def find_pr(self, head: str, base: str):
+        items = self._call("GET", f"/repos/{self._repo}/pulls?state=open&head=shw097-team:{head}&base={base}")
+        return items[0]["number"] if items else None
+
+    def create_pr(self, head: str, base: str, title: str) -> int:
+        return self._call("POST", f"/repos/{self._repo}/pulls",
+                          {"head": head, "base": base, "title": title})["number"]
+
+    def get_pr(self, number: int) -> dict:
+        pr = self._call("GET", f"/repos/{self._repo}/pulls/{number}")
+        return {"head_sha": pr["head"]["sha"], "mergeable": pr.get("mergeable"), "state": pr.get("state")}
+
+    def merge_pr(self, number: int, method: str, expected_head: str) -> str:
+        res = self._call("PUT", f"/repos/{self._repo}/pulls/{number}/merge",
+                         {"merge_method": method, "sha": expected_head})
+        return res["sha"]
+
+    def get_tree(self, sha: str) -> str:
+        return self._call("GET", f"/repos/{self._repo}/commits/{sha}")["commit"]["tree"]["sha"]
 
 
 def main() -> int:
@@ -121,14 +150,12 @@ def main() -> int:
     token = os.environ.get(args.token_env, "")
     if not token or not args.repo:
         Path(args.out).write_text(json.dumps(
-            {"verdict": "REFUSED", "stage": "environment",
-             "reasons": ["MISSING_TOKEN_OR_REPO"]}, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8", newline="\n")
+            {"verdict": "REFUSED", "stage": "environment", "reasons": ["MISSING_TOKEN_OR_REPO"]},
+            ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
         print("REFUSED MISSING_TOKEN_OR_REPO")
         return 1
     result = apply(record, GitHubClient(args.repo, token))
-    Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
-                              encoding="utf-8", newline="\n")
+    Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(result["verdict"], result.get("stage", ""), result.get("reasons", []))
     return 0 if result["verdict"] == "APPLIED" else 1
 

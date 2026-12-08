@@ -4,13 +4,17 @@
   "recorded_at_taipei": "2026-12-09T09:20:00+08:00",
   "tool": {
     "path": "product/delivery/tools/promote_apply.py",
-    "sha256": "4593e1a232a19e36b674484bbfbb120612a5bf44a66406e655bb673ac7007776",
+    "sha256": "a47894ae71e42d90104c374a8e00d3d486d259143b8e221b3e5259621e025c69",
     "tests": "product/delivery/tools/tests/test_promote_apply.py",
-    "tests_sha256": "317b736bee128d9c32896dd8ddebf728a9a3a7592d038fc42a359b48cafe5166"
+    "tests_sha256": "65bff3fe471dd4cdf6280968b9c1c91cc26fe5396949706a47dac79708c0155b"
   },
   "unit_tests": [
     {
-      "test": "test_applies_fast_forward",
+      "test": "test_pr_merge_success",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_creates_pr_when_absent",
       "outcome": "PASS"
     },
     {
@@ -18,11 +22,19 @@
       "outcome": "PASS"
     },
     {
-      "test": "test_refuses_if_main_moved",
+      "test": "test_refuses_missing_branch_or_tree",
       "outcome": "PASS"
     },
     {
-      "test": "test_refuses_live_bypass_actors",
+      "test": "test_refuses_main_moved",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_refuses_without_pr_rule",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_refuses_bypass_actors",
       "outcome": "PASS"
     },
     {
@@ -30,11 +42,15 @@
       "outcome": "PASS"
     },
     {
-      "test": "test_refuses_update_failure",
+      "test": "test_refuses_pr_head_mismatch",
       "outcome": "PASS"
     },
     {
-      "test": "test_refuses_readback_mismatch",
+      "test": "test_refuses_tree_mismatch",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_refuses_main_not_merge_commit",
       "outcome": "PASS"
     }
   ],
@@ -50,10 +66,14 @@
     "verify() must return GO before any live call",
     "live main must equal the recorded current_sha",
     "live ruleset must stay active with no bypass actors",
+    "live ruleset must still contain the pull_request rule (PR-only promotion)",
     "live comparison must be fast-forward (no force)",
-    "update uses force=False and is followed by a readback equality check",
+    "the existing PR head must equal the candidate, or a PR is created",
+    "merge uses the PR API with method=merge and the exact expected head",
+    "readback requires main == merge commit and main tree == qualified tree",
     "the tool reads the token only from an environment variable and never writes it"
   ],
+  "strategy": "pull_request_merge (the main ruleset blocks direct ref updates)",
   "not_performed": "no live promotion was executed; this is the isolated-surface executor plus fail-closed tests",
   "verdict": "EXECUTOR_READY_FAIL_CLOSED"
 }
