@@ -3,8 +3,8 @@
   "kind": "JQ_5D",
   "note": "AMBP 04.5: the five dimensions OVE / RCV / IAQA / GACA / EIFS are a conjunction. They supersede the J1-J5 internal trust checks, which remain only as verifier self-checks and can never substitute for product qualification.",
   "snapshot": {
-    "trust_root": "7d717fbbf03c441a9a0378ad43c652e58f3abc6f",
-    "formal_run": "47950972675",
+    "trust_root": "3f1d447845ec88b4c9d4a8efe9b9b0e7ce42a0d5",
+    "formal_run": "47952325491",
     "candidate": "62bdca1ec814d63e4eb716f8d488d72ab60ca153",
     "exact_set": 221,
     "denominator": 291,
@@ -28,7 +28,7 @@
       "name": "Requirements conformance",
       "definition": "Every applicable REQ/AC is executed against the frozen exact set with the frozen expected text, raw re-adjudication and zero unresolved blocking findings.",
       "evidence": [
-        "protected run 47950972675: 222/291 formal, 224/224 checks",
+        "protected run 47952325491: 223/291 formal, 225/225 checks",
         "trace_integrity 6/6 (291 unique, links/phases resolve, expected == frozen table)"
       ],
       "missing": [

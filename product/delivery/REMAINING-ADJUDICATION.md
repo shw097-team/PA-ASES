@@ -1,4 +1,4 @@
-# 剩餘 69 案裁定（R8）
+# 剩餘 68 案裁定（R8）
 
 本檔逐案裁定剩餘責任；不是 PASS。
 
@@ -7,7 +7,7 @@
 - `SRC05:G3` — depends on remaining domain cases（證據：195/291 executed）
 - `SRC05:G8` — depends on all gates and zero blocking CR（證據：—）
 
-## EVIDENCE_AVAILABLE（12）
+## EVIDENCE_AVAILABLE（11）
 
 - `SRC04:T20` — 未來正式裁決需 JQ J5 獨立確認（證據：8 metamorphic negatives incl. tampered_spec_rejected and co_tampered_oracle_known_good_manifest_rejected (run 47882943051); ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), trust-root unchanged at c44da83, ruleset 28907936 active）
 - `SRC05:G1` — REQ->AC->VER 鏈已由 protected trace_integrity 驗證，待獨立裁決（證據：trace_integrity in the protected run: 291 unique cases, 324 links and 291 phases resolve, expected text equals the frozen table (6/6 checks, run 47888290470)）
@@ -20,7 +20,6 @@
 - `SRC06:T-UX` — owner walkthrough pending（證據：T14/AC17）
 - `SRC06:T-CI` — 未來正式裁決需 JQ J5 獨立確認（證據：ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), trust-root unchanged at c44da83, ruleset 28907936 active; promotion requires run success AND every job success (run 47882943051)）
 - `CTRL01:AC03` — formal host readback pending（證據：CHAT-WORK-INSTALL.json）
-- `CTRL01:AC09` — RCA narrative pending（證據：SRC06:T-NEG）
 
 ## EXCLUDED_SCOPE（2）
 

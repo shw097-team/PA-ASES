@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "CALIBRATION_LOCAL",
+  "generated_at": "2026-12-08T09:25:00+0800",
+  "scope": "product-thin",
+  "candidate_sha": "62bdca1ec814d63e4eb716f8d488d72ab60ca153",
+  "harness_cases": 223,
+  "verdict": "PASS",
+  "cases_passed": 223,
+  "new_case": {
+    "case_id": "CTRL01:AC09",
+    "exit": 0,
+    "observed": {
+      "red_ok": false,
+      "repaired": true,
+      "green_ok": true,
+      "err": ""
+    }
+  },
+  "environment": {
+    "os": "Windows",
+    "line_endings": "candidate materialised with LF normalisation"
+  }
+}

@@ -2,11 +2,11 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 222,
-  "remaining": 69,
+  "executed": 223,
+  "remaining": 68,
   "counts": {
     "HUMAN_REQUIRED": 15,
-    "EVIDENCE_AVAILABLE": 12,
+    "EVIDENCE_AVAILABLE": 11,
     "PARTIAL_EVIDENCE": 12,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
@@ -557,14 +557,6 @@
       "status": "EXECUTED_ELSEWHERE",
       "evidence": "SRC06:T-E2E",
       "blocker": "responsibility covered by executed E2E"
-    },
-    {
-      "case_id": "CTRL01:AC09",
-      "expected": "預埋缺陷 RED→RCA→repair→同 oracle GREEN",
-      "class": "DOMAIN",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "SRC06:T-NEG",
-      "blocker": "RCA narrative pending"
     }
   ],
   "note": "Status is an adjudication of the remaining responsibility, not a PASS."
