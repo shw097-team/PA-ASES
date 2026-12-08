@@ -5,7 +5,7 @@
 
 ## 主體與分母
 
-- 候選：`3743fc746123deb536827c1307eb228a85b9d02b`，受保護 run `48127261693`（scope `product-r25-mainline`），verdict `PASS`，226 案。
+- 候選：`9cdf10a0ad7705671bf6417bafaf0e89b22a71e2`，受保護 run `48135657381`（scope `product-r25-delivery`），verdict `PASS`，226 案。
 - 分母：291；已受保護裁決 226；本表待裁決 65。
 - JQ：J1–J4 true；J5 待獨立簽署。五維合取目前 **NOT_PASS**。
 - 釋出閘門：**NOT_RELEASABLE_FAIL_CLOSED**（未解 finding 不得被新 PASS 掩蓋）。

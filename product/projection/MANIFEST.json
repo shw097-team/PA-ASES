@@ -349,6 +349,11 @@
       "bytes": 446
     },
     {
+      "path": "evidence/DELIVERY-PR-R25.json",
+      "sha256": "4fc41de6ce7d9978645b576616ef12e23b9185581a4e9e73555b1ab8c3443d4d",
+      "bytes": 689
+    },
+    {
       "path": "evidence/DETERMINISM-R21-EXPERIMENT.json",
       "sha256": "0ff2cf1a4a7d655e3f8c582199969fa42f8aa643ae3a5b75ed93efdad944315e",
       "bytes": 2649
@@ -804,6 +809,11 @@
       "bytes": 1547
     },
     {
+      "path": "evidence/QUALIFICATION-R25-DELIVERY.json",
+      "sha256": "862b66a895274360fea3e8dd2cf64540406983e787be85999b326c03b3eb0c03",
+      "bytes": 2742
+    },
+    {
       "path": "evidence/QUALIFICATION-R25-FLAT-FINAL.json",
       "sha256": "a7b54ea5e6d289c8ebd7ce765b52b1eb2a4c247f9a338bde836cbfe40b0baf80",
       "bytes": 2545
@@ -880,8 +890,8 @@
     },
     {
       "path": "evidence/RELEASE-GATE-R25.json",
-      "sha256": "0a4d1f65195e3240d423022a9c8ec2970948efb94d03e2e94ef2f8a551d3e9a4",
-      "bytes": 13580
+      "sha256": "7ba6161c16dc8e147e74d22d6b0445890c471748d5cfd1379269513acba01791",
+      "bytes": 13575
     },
     {
       "path": "evidence/REMAINING-ADJUDICATION.json",

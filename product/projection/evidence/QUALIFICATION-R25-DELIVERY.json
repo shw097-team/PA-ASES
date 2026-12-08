@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "kind": "PRODUCT_QUALIFICATION_R25_DELIVERY",
+  "recorded_at_taipei": "2026-12-09T11:50:00+08:00",
+  "subject": {
+    "candidate_sha": "9cdf10a0ad7705671bf6417bafaf0e89b22a71e2",
+    "branch": "delivery-mainline",
+    "tree": "cb9f405dff4f96f8dcaba898b88b637ed02a0386",
+    "parent": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+    "purpose": "product delivery on top of main, preserving main's workflows and receipt-unpacked"
+  },
+  "run": {
+    "id": 48135657381,
+    "attempt": 1,
+    "event": "repository_dispatch",
+    "conclusion": "success",
+    "scope": "product-r25-delivery",
+    "trusted_ref": "shw097-team/PA-ASES/.github/workflows/qualification-trigger.yml@refs/heads/main",
+    "trusted_harness_sha256": "8534a4454227e8a6cfa9eb8e0ebf28528ddb6b76f93ccc8eeb5c5b13b69b20ff",
+    "trusted_workflow_sha256": "147197fac64b2d1e120442cab47df749599c48f641c27da8ded9499475210481"
+  },
+  "result": {
+    "verdict": "PASS",
+    "cases": 226,
+    "trace_integrity": {
+      "ok": true,
+      "checks": {
+        "count_291": true,
+        "unique": true,
+        "required_columns": true,
+        "links_resolve": true,
+        "phases_resolve": true,
+        "expected_matches_frozen": true
+      },
+      "cases": 291,
+      "links": 324,
+      "phases": 291,
+      "drift": []
+    },
+    "required_checks": {
+      "candidate_map": true,
+      "metamorphic": true,
+      "trace_integrity": true,
+      "structural": true,
+      "behaviour": true,
+      "extended_calibration": true,
+      "product_subject": true
+    },
+    "product_subject": {
+      "required": true,
+      "ok": true,
+      "required_checks_ok": true
+    },
+    "jq": {
+      "J1_exact_set": true,
+      "J2_oracle_immutable": true,
+      "J3_raw_adjudication": true,
+      "J4_required_checks": true,
+      "J5_independent_authority": "PENDING_INDEPENDENT_SIGNOFF"
+    }
+  },
+  "artifacts": {
+    "candidate-result": {
+      "bytes": 6079,
+      "sha256": "d4fedf8e0fa47772720ca3fe15570516d0b01f3633656b72fbad8860b0315fb2"
+    },
+    "attested-result": {
+      "bytes": 6079,
+      "sha256": "2745bb4151d5a2ea797b8334f0e239f74337505159785f1f53057925bd94b538"
+    },
+    "product-subject": {
+      "bytes": 17241266,
+      "sha256": "a7f5f4766ee8df8d048b9f854291fc28b468c8e9e130e4165bb19891851f144f"
+    }
+  },
+  "diff_vs_main": {
+    "files": 192,
+    "insertions": 16254,
+    "deletions": 15,
+    "deleted_files": 0,
+    "modified_files": [
+      "openspec/changes/build-private-ase-stack/tasks.md"
+    ],
+    "workflow_changes": 0,
+    "receipt_unchanged": true
+  },
+  "verdict": "PRODUCT_SCOPE_226_PASS_DELIVERY",
+  "limitations": [
+    "J5 independent authority pending",
+    "65 cases remain",
+    "required check not configured"
+  ]
+}

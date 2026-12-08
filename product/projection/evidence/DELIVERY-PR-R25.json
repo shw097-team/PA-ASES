@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "kind": "DELIVERY_PR_R25",
+  "recorded_at_taipei": "2026-12-09T11:55:00+08:00",
+  "pr": {
+    "number": 11,
+    "url": "https://github.com/shw097-team/PA-ASES/pull/11",
+    "head": "delivery-mainline",
+    "head_sha": "9cdf10a0ad7705671bf6417bafaf0e89b22a71e2",
+    "base": "main",
+    "state": "open"
+  },
+  "superseded_pr": {
+    "number": 10,
+    "state": "closed",
+    "reason": "would change two workflow files by one whitespace line and delete receipt-unpacked/protected-receipt.json"
+  },
+  "why_safe": "no workflow change, no file deletion, only the product added plus a tasks.md correction",
+  "not_merged": true,
+  "verdict": "DELIVERY_PR_OPEN_SAFE"
+}
