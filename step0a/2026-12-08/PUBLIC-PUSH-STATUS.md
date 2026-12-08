@@ -5,7 +5,8 @@
 | 項目 | 實際值 |
 |---|---|
 | 候選分支 | `step0a/repair-2026-12-08` |
-| 本地 commit | `7d87efaa6ee1f9075857ad1d7dcff998f63bdb5b` |
+| 本地 deliverable commit | `7d87efaa6ee1f9075857ad1d7dcff998f63bdb5b` |
+| 本地分支 head | 以本地 `git log -1` 為準（deliverable commit `7d87efa`；其後為本 push HOLD 記錄） |
 | commit 標題 | `STEP0A: AMBP contract delta candidates, r2.1 control pack, GOAL and thin prompt` |
 | 基礎 | `origin/main` `4652d8dd7031fcf6ce9c62fa814868107aa91444` |
 | 遠端寫入 | **未發生** |

@@ -18,7 +18,7 @@
 | ③ | 唯一 GOAL | `控制包 ＋ 薄 PROMPT\PA-ASES_新SESSION_GOAL.md` | 1307 | `099ba035c86140951e1d2855fcd71e03e9474c67a07a1c9185b18e5227b0cb7b` |
 | ④ | 續工薄 PROMPT | `控制包 ＋ 薄 PROMPT\PA-ASES_新SESSION_啟動薄PROMPT.md` | 2623 | `02df2665fd5b21813f56677247b179ffb2d7e23362ae03e560d4d673f912828f` |
 
-以上②–④同時留存於 `_construction\PA-ASES-NATIVE-CONSTRUCTION\STEP0A-REPAIR-2026-12-08\delivery\`，供追溯與回復；正式 active 位置為上表。
+以上②–④本次先存於 `_construction\PA-ASES-NATIVE-CONSTRUCTION\STEP0A-REPAIR-2026-12-08\delivery\`；上表為 Owner 採用後應放置的 active 位置。本次未覆寫 active GOAL／薄 PROMPT／r2，r2.1 仍標 `待採用`。
 
 ## 2. AMBP 差量候選（PROPOSED，不啟用）
 
@@ -100,7 +100,8 @@
 | 項目 | 實際值 |
 |---|---|
 | 本地候選分支 | `step0a/repair-2026-12-08` |
-| 本地 commit | `7d87efa`（`STEP0A: AMBP contract delta candidates, r2.1 control pack, GOAL and thin prompt`） |
+| 本地 deliverable commit | `7d87efa`（`STEP0A: AMBP contract delta candidates, r2.1 control pack, GOAL and thin prompt`） |
+| 本地分支 head | 以本地 `git log -1` 為準（deliverable commit `7d87efa`；其後為 push HOLD 記錄） |
 | 分支基礎 | `origin/main` `4652d8dd7031fcf6ce9c62fa814868107aa91444` |
 | 遠端狀態 | **未推送**；本次 push 被執行環境自動審查拒絕（敏感外部上傳需 Owner 對本次具體 payload 明示核准），未建立遠端分支、未改 main／trust-root |
 | 可推送備份 | `delivery\step0a-2026-12-08.bundle`、`delivery\public-patch\0001-step0a.patch` |
