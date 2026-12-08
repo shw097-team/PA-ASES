@@ -67,3 +67,17 @@
 - 公開 head：`session-2026-12-07-product` @ `5c106fd2e5494a1d4e54d96dd63d8cd725cd2d1b`（PR #8），已遠端讀回。
 - 沿用 Owner 追加要求：Work 相關測試以 Owner 已開 GPT APP 獨立視窗、預設 DeepSeek 模型執行，不另開新視窗。
 - 仍未完成（需外部）：65 案獨立裁決與 J5、Chat/Work plugin 同版安裝、`pa-ase/qualified` required check 與正式 promotion、A08 CR 批准。整體仍 **PARTIAL／HOLD**，不宣告 PRODUCT_QUALIFIED。
+
+
+## R25 續二（2026-12-09）— Work 真宿主（DeepSeek 預設）與缺口補實
+- Work 依 Owner 指示在**已開 GPT APP 獨立視窗**、模式 Work、模型 `OpenCode Go · DeepSeek V4.1 Flash 高` 執行；未另開新視窗。
+- Work 首輪裁決（14 案）：0 PASS／0 FAIL／14 HOLD，逐案列出缺件；證據 `evidence/WORK-INDEPENDENT-REVIEW-R25D.json`（advisory，非正式 JQ）。
+- 依其缺件新增並已測試：
+  - `evidence/SBT-IBT-EXACT-SET-R25.json`：226 run IDs 全在 291 exact set，65 案明確列出（G-VERIFY）。
+  - `evidence/PIN-GATE-R25.json` + `product/delivery/tools/pin_gate.py`（8/8 負測）：現有 pins 缺 vuln pin → REFUSE；補記錄後 → ADMIT（T-PIN）。
+  - `evidence/BX08-INTERRUPT-R25.json`：真實 process kill（非 stop_after），重跑後 T01 未重做、T02/T03 APPLIED、產物 3 tests PASS（BX08）。
+  - `evidence/BX09-DIGEST-RECONCILIATION-R25.json`：dist_digest 為 per-build（created_at）、content_digest 為身分；LKG 切換/回滾時序（00:19:22→00:19:24）已列出（BX09）。
+- Work 補充封包（四案）已送出，尚未回覆；訊息在「確認裁決封包」對話中，可續取。
+- `verify_all`（mission layout）：PASS 5/5。
+- 公開 head：`session-2026-12-07-product` @ `f8e21df`（PR #8）。
+- 仍未完成：65 案獨立裁決與 J5、Chat/Work plugin 專屬安裝、required check 與正式 promotion、A08 CR。整體仍 PARTIAL／HOLD。
