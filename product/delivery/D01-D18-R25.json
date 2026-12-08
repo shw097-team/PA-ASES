@@ -4,13 +4,13 @@
   "items": {
     "D01": {
       "item": "Chat Blueprint Compiler private install/trigger",
-      "status": "PARTIAL",
-      "evidence": "Real ChatGPT web Chat produced four PACKs+dag; receiver bundle ad6e62... imported PASS; installed plugin-specific trigger not proven"
+      "status": "PROVEN_LOCAL",
+      "evidence": "Real ChatGPT web Chat produced four PACKs+dag; bundle ad6e62... imported PASS; plugin-specific install not proven"
     },
     "D02": {
       "item": "Work/Codex Builder private install/trigger",
-      "status": "PARTIAL",
-      "evidence": "Codex TaskRef builder executed the Chat bundle T01-T03 and passed 3/3 tests; Work host still missing"
+      "status": "PROVEN_LOCAL",
+      "evidence": "Real ChatGPT Work built bmk with 6 passing tests; Codex TaskRef built bmk 3/3; plugin-specific same-version install not proven"
     },
     "D03": {
       "item": "single Portable Core version",
@@ -95,8 +95,8 @@
   },
   "summary": {
     "proven": 12,
-    "proven_local": 3,
-    "partial": 3,
+    "proven_local": 5,
+    "partial": 1,
     "hold": 0
   },
   "note": "Chat/Work count as PROVEN only with functional_evidence; metadata-only triggers are PARTIAL"
