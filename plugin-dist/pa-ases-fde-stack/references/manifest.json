@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "core_version": "core/2026.12.08-r1",
+  "core_version": "core/2026.12.07-r1",
   "mission": "PA-ASES-NATIVE-CONSTRUCTION",
   "baseline": {
     "revision": "2026.12.08-local.5-step0a",
@@ -17,3 +17,4 @@
   "contracts": ["bundle", "task", "receipt"],
   "product_claim": null
 }
+

@@ -7,4 +7,5 @@ and the delivery helper all run on the Python standard library.
 """
 
 __version__ = "0.1.0"
-CORE_VERSION = "core/2026.12.08-r1"
+CORE_VERSION = "core/2026.12.07-r1"
+
