@@ -27,6 +27,8 @@ def main(product: Path, evidence: Path, out: Path) -> int:
     sh20run = load(ev / "SELFHOST-R20-RUN.json")
     clean = load(ev / "CLEAN-REBUILD-R23.json")
     v34b = load(ev / "QUALIFICATION-V34B-R23.json")
+    bx10 = load(ev / "BX10-EVIDENCE.json")
+    sh34 = load(ev / "SELFHOST-V34B.json")
     sk = load(ev / "SKILL-INSTALL.json")
     seam = load(ev / "GITHUB-SEAM-CHECK.json")
     b5 = load(ev / "QUALIFICATION-B5-FORMAL.json")
@@ -34,7 +36,7 @@ def main(product: Path, evidence: Path, out: Path) -> int:
     v34b_ok = bool(v34b) and v34b.get("manifest", {}).get("verdict") == "PASS" \
         and v34b.get("candidate") == "78f34ea75fd05ef6dbeccc5710338e05d7fbbca6" \
         and v34b.get("manifest", {}).get("cases") == 226
-    selfhost_ok = bool(sh) or bool(sh20)
+    selfhost_ok = bool(sh) or bool(sh20) or bool(sh34)
     bx02_ok = bool(sh and (sh.get("vn") != sh.get("vn_plus_one"))) or bool(
         sh20 and (sh20.get("vn") or {}).get("bundle")
         != (sh20.get("vn_plus_one") or {}).get("bundle")
@@ -42,7 +44,8 @@ def main(product: Path, evidence: Path, out: Path) -> int:
         sh20run and (sh20run.get("vn") or {}).get("bundle")
         != (sh20run.get("vn_plus_one") or {}).get("bundle")
         and sh20run.get("verdict") == "PASS_LOCAL")
-    dist_pin = ((sh20run or {}).get("steps") or {}).get("deliver", {}).get("dist_digest") \
+    dist_pin = (sh34 or {}).get("steps", {}).get("deliver", {}).get("dist_digest") \
+        or ((sh20run or {}).get("steps") or {}).get("deliver", {}).get("dist_digest") \
         or ((sh20 or {}).get("steps") or {}).get("deliver", {}).get("dist_digest")
     bx04_ok = (product / "core" / "manifest.json").is_file() and selfhost_ok and bool(
         dist_pin or (sh or {}).get("vn_plus_one", {}).get("assurance_receipt"))
@@ -84,8 +87,9 @@ def main(product: Path, evidence: Path, out: Path) -> int:
                  "status": "PROVEN" if (formal_b5 and (load(ev / "DELIVERY-CLOSURE.json") or {}).get("verdict") == "PASS") else status(bool(sh) and (sh or {}).get("steps", {}).get("deliver", {}).get("readback") is True),
                  "evidence": "DELIVERY-CLOSURE.json + P0-50 protected case"},
         "BX10": {"check": "no hidden workspace, manual step or unauthorised effect",
-                 "status": status(bool(b4) and bool(ac) and (seam or {}).get("checked") is True),
-                 "evidence": "clean rebuild + AC08 + seam check"},
+                 "status": status(bool(bx10) and bx10.get("verdict") == "PASS_LOCAL"
+                                  and bool(b4) and bool(ac) and (seam or {}).get("checked") is True),
+                 "evidence": "BX10-EVIDENCE.json (isolated run + code scan) + AC08 + seam check"},
     }
 
     files = {p.name for p in (product / "delivery").glob("*.md")}
@@ -113,8 +117,10 @@ def main(product: Path, evidence: Path, out: Path) -> int:
                 "evidence": "B4-EVIDENCE 50/50"},
         "D10": {"item": "PoC1/2 or explicit no-qualification", "status": "NOT_EXECUTED",
                 "evidence": "profiles quant/semantic NOT_EXECUTED"},
-        "D11": {"item": "real vN to vN+1", "status": status(bool(sh) and (sh or {}).get("verdict") == "PASS_LOCAL"),
-                "evidence": "b5-selfhost selfhost.json"},
+        "D11": {"item": "real vN to vN+1", "status": status(
+            bool(sh34) and sh34.get("verdict") == "PASS_LOCAL"
+            and (sh34.get("vn") or {}).get("bundle") != (sh34.get("vn_plus_one") or {}).get("bundle")),
+            "evidence": "SELFHOST-V34B.json (vn c09f1adb to vn1 bbb07983)"},
         "D12": {"item": "BX readback", "status": status(all(v["status"] == "PROVEN_LOCAL" for v in bx.values())),
                 "evidence": "this matrix"},
         "D13": {"item": "delivery/START-HERE.md private entry", "status": status("START-HERE.md" in files),

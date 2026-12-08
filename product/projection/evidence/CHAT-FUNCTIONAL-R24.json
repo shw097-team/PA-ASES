@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "CHAT_FUNCTIONAL_TEST",
+  "host": "chat",
+  "plugin": "PA-ASES Blueprint Compiler",
+  "model_ui": "ChatGPT web (default)",
+  "fixture": "cw-fixture/1",
+  "outputs": [
+    {
+      "path": "bundle.json",
+      "sha256": "4276cda9926b3ddbcc52d0ab345c7726bdb7946ea38d0aba17b6bf606faf858b",
+      "bytes": 768
+    },
+    {
+      "path": "packs/01-intent-outcomes.md",
+      "sha256": "37a590dffd25594bca96973290ad0f08986589eb1944b13707a745ec18c54a33",
+      "bytes": 1105
+    },
+    {
+      "path": "packs/02-domain-requirements.md",
+      "sha256": "c6533bb9250fd0746f4117ccc134912cdd4bdf937bfb3006b255325f57cece18",
+      "bytes": 923
+    },
+    {
+      "path": "packs/03-architecture-contracts.md",
+      "sha256": "b3c4c532bf6ee4093e78a04a3d1c15587a356cc2ad3e7c2a099e25ace3fdaec7",
+      "bytes": 1394
+    },
+    {
+      "path": "packs/04-implementation-verification.md",
+      "sha256": "caaae24cddb484cb9a76d376426092da6974b05c629cbc47537f24b7b6967ee4",
+      "bytes": 1722
+    }
+  ],
+  "checks": {
+    "four_packs": true,
+    "bundle_json": true,
+    "declared_sha256_all_match_recomputed": true,
+    "content_digest_match": true,
+    "atoms_present": {
+      "A1": true,
+      "A2": true,
+      "A3": true
+    },
+    "import": {
+      "ok": false,
+      "code": "SCHEMA_UNSUPPORTED",
+      "message": "bundle 缺少 revision"
+    }
+  },
+  "notes": [
+    "assistant stated it computed SHA-256 with Python hashlib; all four hashes and the content_digest were reproduced locally from its bytes",
+    "bundle uses integer revision and omits base_ref/target_ref/acceptance_ref/scope_ref/dag.tsv, so the product importer rejects it",
+    "skill SKILL.md does not pin the bundle.json schema; importer message confuses wrong type with missing"
+  ],
+  "verdict": "PARTIAL",
+  "conversation_ref": "private chat title: 編譯書籤工具規格 (link withheld)"
+}

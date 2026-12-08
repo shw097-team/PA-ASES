@@ -16,19 +16,55 @@ Owner 在 Chat 描述成果、禁區、可接受程度，或要修改既有藍�
 ## 三步
 - **DISCOVERY**：逐輪標記 `explicit / inferred / missing / conflict / rejected / delegation`。
   先選 A 後拒 A 的兩輪都要保留，記 `supersedes`。AI 建議不得升為 Owner 明示。
-- **COMPILE**：輸出四 PACK（意圖、領域、架構、施工驗收）＋ `dag.tsv`。
+- **COMPILE**：輸出四 PACK（意圖、領域、架構、施工驗收）＋ `dag.tsv` ＋ `bundle.json`。
   只投影 OpenSpec `spec.md` / `tasks.md`，不得另創第二份行為規格。
 - **REVISE**：讀舊 bundle digest，記變更理由與受影響案例，產生 vN+1；舊版保留不動。
 
-## 產出
-執行（在可跑 Python 的宿主）：
-
+## 產出（可跑 Python 的宿主優先）
 ```text
 python -m pa_ases compile --sources <sources.json> --out <bundle_dir>
 python -m pa_ases revise  --base <vN> --change <change.json> --out <vN+1>
 ```
-
 `sources.json` 至少含 `mission_id, revision, target_ref, turns[], attachments[], requirements[], dag[]`。
+
+## bundle.json 合約（沒有 Python 時必須手寫，匯入器逐項驗證）
+
+必填欄位與型別：
+
+| 欄位 | 型別 | 規則 |
+|---|---|---|
+| `schema_version` | 數字 | 必須是 `1` |
+| `mission_id` | 非空字串 | 例 `bmk-local-cli` |
+| `revision` | **非空字串** | 例 `2026.12.08-bmk-1`；整數 `1` 會被 `SCHEMA_UNSUPPORTED` 拒絕 |
+| `base_ref` | 非空字串 | 首版填 `none`；修訂填前一版 `bundle_digest` |
+| `target_ref` | 非空字串 | 例 `refs/heads/main` |
+| `acceptance_ref` | 非空字串 | 例 `openspec:build-private-ase-stack` |
+| `scope_ref` | 非空字串 | 例 `cw-fixture/1` |
+| `files` | 陣列 | 四個 PACK ＋ `dag.tsv`，每項 `{path, sha256}`；sha256 必須是實際 bytes |
+| `bundle_digest` | 64 hex | `sha256(canonical_json(去掉 bundle_digest 的自身))` |
+| `content_digest` | 64 hex（選填） | `sha256(canonical_json(去掉 bundle_digest/content_digest/created_at))` |
+
+`canonical_json(obj)` = `json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))`。
+
+嚴格性：
+- bundle 目錄只能有 `bundle.json`、四個 PACK、`dag.tsv`；多一個檔案就是 `UNEXPECTED_MEMBER`。
+- 任一 `sha256` 不符即 `DIGEST_MISMATCH`；缺 `bundle_digest` 亦拒絕。
+- 沒有可執行的 Python 時，digest 寫 `UNCOMPUTED` 並明確說「不可匯入」，不得捏造。
+
+## dag.tsv 合約
+第一列為 tab 分隔表頭，至少：
+```text
+task_id	depends_on
+T01	-
+T02	T01
+```
+`depends_on` 以逗號分隔且必須存在於表中；可再加 `write_scope`、`expected` 欄。`T01` 的依賴可寫 `-`。
+
+## 自我檢查（輸出前）
+1. 重算四個 PACK 與 `dag.tsv` 的 sha256，逐一比對 `files`。
+2. 重算 `bundle_digest`（去掉自身）與 `content_digest`。
+3. 確認 `revision` 是字串、五個 ref 欄位皆非空。
+4. 任何一項不成立就修正後再輸出，不要把失敗留給下游。
 
 ## 拒絕
 - 缺 required 來源：不產生 bundle，回 `MISSING_MEMBER` 與缺件清單。
