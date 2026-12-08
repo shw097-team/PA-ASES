@@ -46,6 +46,8 @@ python -m pa_ases revise  --base <vN> --change <change.json> --out <vN+1>
 
 `canonical_json(obj)` = `json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))`。
 
+**計算順序（重要）**：先把 `content_digest` 算好放進 bundle，再算 `bundle_digest`；`bundle_digest` 會涵蓋 `content_digest`。順序顛倒會得到 `DIGEST_MISMATCH`。
+
 嚴格性：
 - bundle 目錄只能有 `bundle.json`、四個 PACK、`dag.tsv`；多一個檔案就是 `UNEXPECTED_MEMBER`。
 - 任一 `sha256` 不符即 `DIGEST_MISMATCH`；缺 `bundle_digest` 亦拒絕。

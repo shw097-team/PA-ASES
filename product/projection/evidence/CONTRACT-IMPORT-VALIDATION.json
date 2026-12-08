@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "kind": "CONTRACT_IMPORT_VALIDATION",
+  "purpose": "prove the bundle.json contract written into the blueprint-compile skill is sufficient for pa_ases import",
+  "fixture": "cw-fixture/1 minimal bundle (4 packs + dag.tsv)",
+  "bundle_digest": "fc7de69261d145a33a39a0c1edc65b48686013e4c59b68e6edaf652f9788c243",
+  "content_digest": "015884db6dd13222e17bdd2432affbc8e0a120496bb009cdb69895d18595e7bf",
+  "files": 5,
+  "import": {
+    "ok": true,
+    "files": 5,
+    "dag_ref": "imports/fc7de69261d145a3/dag.tsv"
+  },
+  "ordering_rule": "bundle_digest must be computed after content_digest is present; computing it first yields DIGEST_MISMATCH",
+  "verdict": "PASS"
+}
