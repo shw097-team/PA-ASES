@@ -160,3 +160,10 @@
 - 證據 `evidence/PROMOTE-APPLY-R25.json`；`PROMOTION-READINESS-R25.json` 已加 executor 欄位。
 - 註：此工具屬「管理面執行器」，不改變已合格的 subject `3743fc7`（subject 仍以該 commit 為準）。
 - `verify_all`：PASS 5/5。公開 head：`6819f48`。
+
+
+## R25 續十三（2026-12-09）— main 規則實地讀回與 PR 執行器
+- 實讀 `rulesets`：除 trust-root `28907936` 外，另有 **`28904758 PA-ASES protected main`（active）**，規則含 `pull_request`（核准 0、允許 merge/squash/rebase）、`non_fast_forward`、`deletion`；**無 required_status_checks**；bypass 為空；舊 branch protection API 404。
+- 影響：**直接更新 main ref 會被拒**；promotion 必須走 PR 合併。原 `promote_apply.py`（ref PATCH）不適用，已改寫為 PR 流程並加 tree 檢查——**11/11 測試**、無憑證 dry-run REFUSED。
+- 證據：`evidence/MAIN-RULESET-R25.json`、`evidence/PROMOTE-APPLY-R25.json`；`PROMOTION-READINESS-R25.json` 與 ACTION-REQUIRED §H 已更新策略。
+- `verify_all`：PASS 5/5。公開 head：`3ac3974`。
