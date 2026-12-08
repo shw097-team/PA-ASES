@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "kind": "B2_FROZEN",
+  "freeze_class": "ATTESTED_STRUCTURAL",
+  "repository": "shw097-team/PA-ASES",
+  "protected_ref": "refs/heads/trust-root",
+  "ruleset_id": "28907936",
+  "ruleset_name": "PA-ASES trust root",
+  "bypass_actors": [],
+  "environment": "qualification",
+  "environment_branch_policy": [
+    "trust-root"
+  ],
+  "run_id": "47762244680",
+  "run_attempt": "1",
+  "candidate_sha": "885be4c419b50aa233d7f1f58a3436fc43804153",
+  "workflow_ref": "shw097-team/PA-ASES/.github/workflows/qualification.yml@refs/heads/trust-root",
+  "receipt_sha256": "b782a7d590fef5268e64ca9f789ffaa5ab43060bb5aea165da6281a00dbd52e0",
+  "attestation": {
+    "readback_status": 200,
+    "dsse_signature": true,
+    "chain": "Fulcio v1 root",
+    "set_verified": true,
+    "checkpoint_verified": true,
+    "inclusion_proof_index_mismatch": true,
+    "certificate_san": "https://github.com/shw097-team/PA-ASES/.github/workflows/qualification.yml@refs/heads/trust-root",
+    "environment_extension": "repo:shw097-team@261346351/PA-ASES@1486440514:environment:qualification"
+  },
+  "frozen_inputs": {
+    "b2/exact-set.tsv": "759138f1614c69feba1f0a0a29f0b6a52516f73f4f3dff35d7ce7eea8a6a9e12",
+    "b2/oracle/expected.json": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+    "b2/runner/run_acceptance.py": "ca7d5b4248765dba84b1abb34414fac1fe927547a1bcffe55745497860d724da",
+    "acceptance/cases.tsv": "d28a04a46a1c3dcecd71ba392705c4c3eb2fcaec23380851c523fba4ce450b91",
+    "b2/fixtures/fixture-manifest.json": "61228db09b61978002baeb4e82b57ba9d0c2c155038d1f2a02138b67a823b6fe",
+    "b2/manifest.json": "49b7dca258aefcb9ad3a51e4ee4d61b139424cd56ba5f3020d6a4d71fecfaec8",
+    "b2/synthetic/known-good.json": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+    "b2/synthetic/known-bad.json": "6c028c03c4a3426287c09885814989ec5539baa9af5b51dd82b2956edcfa3539"
+  },
+  "case_count": 291,
+  "structural_errors": [],
+  "product_claim": null,
+  "b3_started": false,
+  "note": "The trust root is a bypass-free protected ref. A user-level bypass was tested and rejected because the Maker token belongs to the same user. Candidate files stay untrusted by design.",
+  "trigger": "repository_dispatch from Maker; reusable workflow pinned on trust-root",
+  "tlog_index": "4285721636",
+  "tlog_integrated_time": "1796624100",
+  "result_manifest_sha256": "d16dfca99b3c75d42252b4219106495d8b05333371c549cdcad0204b2a72e556",
+  "attested_subject": "RESULT-MANIFEST.json",
+  "entry": "candidate baseline verification + 4 metamorphic negatives + structural + behaviour + extended calibration"
+}

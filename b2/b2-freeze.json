@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "kind": "B2_PUBLIC_CANDIDATE",
+  "subject_spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+  "exact_set_sha256": "759138f1614c69feba1f0a0a29f0b6a52516f73f4f3dff35d7ce7eea8a6a9e12",
+  "oracle_sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+  "case_count": 291,
+  "state": "PUBLIC_CANDIDATE_UNTRUSTED",
+  "freeze_id": null,
+  "protected_runner": null,
+  "product_claim": null
+}

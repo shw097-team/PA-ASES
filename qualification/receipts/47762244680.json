@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "scope": "B2 candidate structural/self-check only; not product execution",
+  "runner_sha256": "ca7d5b4248765dba84b1abb34414fac1fe927547a1bcffe55745497860d724da",
+  "manifest_sha256": "49b7dca258aefcb9ad3a51e4ee4d61b139424cd56ba5f3020d6a4d71fecfaec8",
+  "exact_set_sha256": "759138f1614c69feba1f0a0a29f0b6a52516f73f4f3dff35d7ce7eea8a6a9e12",
+  "oracle_sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+  "cases_tsv_sha256": "d28a04a46a1c3dcecd71ba392705c4c3eb2fcaec23380851c523fba4ce450b91",
+  "fixture_manifest_sha256": "61228db09b61978002baeb4e82b57ba9d0c2c155038d1f2a02138b67a823b6fe",
+  "known_good_sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+  "known_bad_sha256": "6c028c03c4a3426287c09885814989ec5539baa9af5b51dd82b2956edcfa3539",
+  "checked_count": 291,
+  "case_count": 291,
+  "expected_count": 291,
+  "structural_errors": [],
+  "known_good_errors": [],
+  "known_bad_errors": [
+    "KNOWN_MISMATCH:SRC04:T01"
+  ],
+  "mutants": {
+    "missing_case": true,
+    "duplicate_case": true,
+    "changed_expected": true,
+    "empty_set": true,
+    "unknown_case": true,
+    "false_status": true,
+    "wrong_digest": true
+  },
+  "status": "ATTESTED_STRUCTURAL",
+  "trust_state": "GITHUB_HOSTED_UNPROTECTED",
+  "product_claim": null,
+  "repository": "shw097-team/PA-ASES",
+  "run_id": "47762244680",
+  "run_attempt": "1",
+  "candidate_sha": "885be4c419b50aa233d7f1f58a3436fc43804153",
+  "workflow_ref": "shw097-team/PA-ASES/.github/workflows/qualification-trigger.yml@refs/heads/main",
+  "trusted_runner_sha256": "ca7d5b4248765dba84b1abb34414fac1fe927547a1bcffe55745497860d724da",
+  "trusted_entry_sha256": "32d8dd4b81712150be31d58047c6c6ca7ca7f1486076b5963e62bde25055b788",
+  "trusted_cases_sha256": "d28a04a46a1c3dcecd71ba392705c4c3eb2fcaec23380851c523fba4ce450b91",
+  "protected_context": false,
+  "note": "Baseline verification plus four metamorphic negatives, structural, behavioural and extended calibration."
+}

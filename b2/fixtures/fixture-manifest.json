@@ -1,0 +1,1463 @@
+{
+  "schema_version": 1,
+  "kind": "B2_FIXTURE_PLAN_ONLY",
+  "fixture_count": 291,
+  "fixtures": [
+    {
+      "fixture_id": "fixture:SRC04:T01",
+      "case_id": "SRC04:T01",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T02",
+      "case_id": "SRC04:T02",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T03",
+      "case_id": "SRC04:T03",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T04",
+      "case_id": "SRC04:T04",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T05",
+      "case_id": "SRC04:T05",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T06",
+      "case_id": "SRC04:T06",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T07",
+      "case_id": "SRC04:T07",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T08",
+      "case_id": "SRC04:T08",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T09",
+      "case_id": "SRC04:T09",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T10",
+      "case_id": "SRC04:T10",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T11",
+      "case_id": "SRC04:T11",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T12",
+      "case_id": "SRC04:T12",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T13",
+      "case_id": "SRC04:T13",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T14",
+      "case_id": "SRC04:T14",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T15",
+      "case_id": "SRC04:T15",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T16",
+      "case_id": "SRC04:T16",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T17",
+      "case_id": "SRC04:T17",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T18",
+      "case_id": "SRC04:T18",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T19",
+      "case_id": "SRC04:T19",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T20",
+      "case_id": "SRC04:T20",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T21",
+      "case_id": "SRC04:T21",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T22",
+      "case_id": "SRC04:T22",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T23",
+      "case_id": "SRC04:T23",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T24",
+      "case_id": "SRC04:T24",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T25",
+      "case_id": "SRC04:T25",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T26",
+      "case_id": "SRC04:T26",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T27",
+      "case_id": "SRC04:T27",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T28",
+      "case_id": "SRC04:T28",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T29",
+      "case_id": "SRC04:T29",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:T30",
+      "case_id": "SRC04:T30",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-01",
+      "case_id": "SRC04:P0-01",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-02",
+      "case_id": "SRC04:P0-02",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-03",
+      "case_id": "SRC04:P0-03",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-04",
+      "case_id": "SRC04:P0-04",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-05",
+      "case_id": "SRC04:P0-05",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-06",
+      "case_id": "SRC04:P0-06",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-07",
+      "case_id": "SRC04:P0-07",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-08",
+      "case_id": "SRC04:P0-08",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-09",
+      "case_id": "SRC04:P0-09",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-10",
+      "case_id": "SRC04:P0-10",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-11",
+      "case_id": "SRC04:P0-11",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-12",
+      "case_id": "SRC04:P0-12",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-13",
+      "case_id": "SRC04:P0-13",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-14",
+      "case_id": "SRC04:P0-14",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-15",
+      "case_id": "SRC04:P0-15",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-16",
+      "case_id": "SRC04:P0-16",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-17",
+      "case_id": "SRC04:P0-17",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-18",
+      "case_id": "SRC04:P0-18",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-19",
+      "case_id": "SRC04:P0-19",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-20",
+      "case_id": "SRC04:P0-20",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-21",
+      "case_id": "SRC04:P0-21",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-22",
+      "case_id": "SRC04:P0-22",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-23",
+      "case_id": "SRC04:P0-23",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-24",
+      "case_id": "SRC04:P0-24",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-25",
+      "case_id": "SRC04:P0-25",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-26",
+      "case_id": "SRC04:P0-26",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-27",
+      "case_id": "SRC04:P0-27",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-28",
+      "case_id": "SRC04:P0-28",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-29",
+      "case_id": "SRC04:P0-29",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-30",
+      "case_id": "SRC04:P0-30",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-31",
+      "case_id": "SRC04:P0-31",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-32",
+      "case_id": "SRC04:P0-32",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-33",
+      "case_id": "SRC04:P0-33",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-34",
+      "case_id": "SRC04:P0-34",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-35",
+      "case_id": "SRC04:P0-35",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-36",
+      "case_id": "SRC04:P0-36",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-37",
+      "case_id": "SRC04:P0-37",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-38",
+      "case_id": "SRC04:P0-38",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-39",
+      "case_id": "SRC04:P0-39",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-40",
+      "case_id": "SRC04:P0-40",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-41",
+      "case_id": "SRC04:P0-41",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-42",
+      "case_id": "SRC04:P0-42",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-43",
+      "case_id": "SRC04:P0-43",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-44",
+      "case_id": "SRC04:P0-44",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-45",
+      "case_id": "SRC04:P0-45",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-46",
+      "case_id": "SRC04:P0-46",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-47",
+      "case_id": "SRC04:P0-47",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-48",
+      "case_id": "SRC04:P0-48",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-49",
+      "case_id": "SRC04:P0-49",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:P0-50",
+      "case_id": "SRC04:P0-50",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:Q01",
+      "case_id": "SRC04:Q01",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:Q02",
+      "case_id": "SRC04:Q02",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:Q03",
+      "case_id": "SRC04:Q03",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:Q04",
+      "case_id": "SRC04:Q04",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:Q05",
+      "case_id": "SRC04:Q05",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:Q06",
+      "case_id": "SRC04:Q06",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:Q07",
+      "case_id": "SRC04:Q07",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:Q08",
+      "case_id": "SRC04:Q08",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:Q09",
+      "case_id": "SRC04:Q09",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:Q10",
+      "case_id": "SRC04:Q10",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:Q11",
+      "case_id": "SRC04:Q11",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:Q12",
+      "case_id": "SRC04:Q12",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:semantic:S01",
+      "case_id": "SRC04:semantic:S01",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:semantic:S02",
+      "case_id": "SRC04:semantic:S02",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:semantic:S03",
+      "case_id": "SRC04:semantic:S03",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:semantic:S04",
+      "case_id": "SRC04:semantic:S04",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:semantic:S05",
+      "case_id": "SRC04:semantic:S05",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:semantic:S06",
+      "case_id": "SRC04:semantic:S06",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:semantic:S07",
+      "case_id": "SRC04:semantic:S07",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:semantic:S08",
+      "case_id": "SRC04:semantic:S08",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:semantic:S09",
+      "case_id": "SRC04:semantic:S09",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:semantic:S10",
+      "case_id": "SRC04:semantic:S10",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:semantic:S11",
+      "case_id": "SRC04:semantic:S11",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC04:semantic:S12",
+      "case_id": "SRC04:semantic:S12",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-001",
+      "case_id": "SRC05:AC-001",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-002",
+      "case_id": "SRC05:AC-002",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-003",
+      "case_id": "SRC05:AC-003",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-004",
+      "case_id": "SRC05:AC-004",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-005",
+      "case_id": "SRC05:AC-005",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-006",
+      "case_id": "SRC05:AC-006",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-007",
+      "case_id": "SRC05:AC-007",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-008",
+      "case_id": "SRC05:AC-008",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-009",
+      "case_id": "SRC05:AC-009",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-010",
+      "case_id": "SRC05:AC-010",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-011",
+      "case_id": "SRC05:AC-011",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-012",
+      "case_id": "SRC05:AC-012",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-013",
+      "case_id": "SRC05:AC-013",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-014",
+      "case_id": "SRC05:AC-014",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-015",
+      "case_id": "SRC05:AC-015",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-018",
+      "case_id": "SRC05:AC-018",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-019",
+      "case_id": "SRC05:AC-019",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-020",
+      "case_id": "SRC05:AC-020",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-021",
+      "case_id": "SRC05:AC-021",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-022",
+      "case_id": "SRC05:AC-022",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-Q01",
+      "case_id": "SRC05:AC-Q01",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-Q02",
+      "case_id": "SRC05:AC-Q02",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-Q03",
+      "case_id": "SRC05:AC-Q03",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-Q04",
+      "case_id": "SRC05:AC-Q04",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-Q05",
+      "case_id": "SRC05:AC-Q05",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-Q06",
+      "case_id": "SRC05:AC-Q06",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-Q07",
+      "case_id": "SRC05:AC-Q07",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-Q08",
+      "case_id": "SRC05:AC-Q08",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-Q09",
+      "case_id": "SRC05:AC-Q09",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-Q10",
+      "case_id": "SRC05:AC-Q10",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-Q11",
+      "case_id": "SRC05:AC-Q11",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-S01",
+      "case_id": "SRC05:AC-S01",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-S02",
+      "case_id": "SRC05:AC-S02",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-S03",
+      "case_id": "SRC05:AC-S03",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-S04",
+      "case_id": "SRC05:AC-S04",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-S05",
+      "case_id": "SRC05:AC-S05",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-S06",
+      "case_id": "SRC05:AC-S06",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-S07",
+      "case_id": "SRC05:AC-S07",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-S08",
+      "case_id": "SRC05:AC-S08",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-S09",
+      "case_id": "SRC05:AC-S09",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-S10",
+      "case_id": "SRC05:AC-S10",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:AC-S11",
+      "case_id": "SRC05:AC-S11",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:G0",
+      "case_id": "SRC05:G0",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:G1",
+      "case_id": "SRC05:G1",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:G2",
+      "case_id": "SRC05:G2",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:G3",
+      "case_id": "SRC05:G3",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:G4",
+      "case_id": "SRC05:G4",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:G5",
+      "case_id": "SRC05:G5",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:G6",
+      "case_id": "SRC05:G6",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:G7",
+      "case_id": "SRC05:G7",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:GQ",
+      "case_id": "SRC05:GQ",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:GS",
+      "case_id": "SRC05:GS",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:G8",
+      "case_id": "SRC05:G8",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T01",
+      "case_id": "SRC05:T01",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T02",
+      "case_id": "SRC05:T02",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T03",
+      "case_id": "SRC05:T03",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T04",
+      "case_id": "SRC05:T04",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T05",
+      "case_id": "SRC05:T05",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T06",
+      "case_id": "SRC05:T06",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T07",
+      "case_id": "SRC05:T07",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T08",
+      "case_id": "SRC05:T08",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T09",
+      "case_id": "SRC05:T09",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T10",
+      "case_id": "SRC05:T10",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T11",
+      "case_id": "SRC05:T11",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T12",
+      "case_id": "SRC05:T12",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T13",
+      "case_id": "SRC05:T13",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T14",
+      "case_id": "SRC05:T14",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T15",
+      "case_id": "SRC05:T15",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T16",
+      "case_id": "SRC05:T16",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T17",
+      "case_id": "SRC05:T17",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T18",
+      "case_id": "SRC05:T18",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T19",
+      "case_id": "SRC05:T19",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T20",
+      "case_id": "SRC05:T20",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T21",
+      "case_id": "SRC05:T21",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC05:T22",
+      "case_id": "SRC05:T22",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:G-INTENT",
+      "case_id": "SRC06:G-INTENT",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:G-BASELINE",
+      "case_id": "SRC06:G-BASELINE",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:G-HOST",
+      "case_id": "SRC06:G-HOST",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:G-INDEPENDENCE",
+      "case_id": "SRC06:G-INDEPENDENCE",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:G-VERIFY",
+      "case_id": "SRC06:G-VERIFY",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:G-EVIDENCE",
+      "case_id": "SRC06:G-EVIDENCE",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:G-PROVIDER",
+      "case_id": "SRC06:G-PROVIDER",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:G-RECOVERY",
+      "case_id": "SRC06:G-RECOVERY",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:G-UX",
+      "case_id": "SRC06:G-UX",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:G-PILOTS",
+      "case_id": "SRC06:G-PILOTS",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:G-QUANT",
+      "case_id": "SRC06:G-QUANT",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:G-SEM",
+      "case_id": "SRC06:G-SEM",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:G-CROSS",
+      "case_id": "SRC06:G-CROSS",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:G-OPS",
+      "case_id": "SRC06:G-OPS",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:G-LIVE",
+      "case_id": "SRC06:G-LIVE",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:G-RELEASE",
+      "case_id": "SRC06:G-RELEASE",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-TRACE",
+      "case_id": "SRC06:T-TRACE",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-SOURCE",
+      "case_id": "SRC06:T-SOURCE",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-WRITER",
+      "case_id": "SRC06:T-WRITER",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-REVIEW",
+      "case_id": "SRC06:T-REVIEW",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-ROUTE",
+      "case_id": "SRC06:T-ROUTE",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-SURFACE",
+      "case_id": "SRC06:T-SURFACE",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-DENY",
+      "case_id": "SRC06:T-DENY",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-INDEP",
+      "case_id": "SRC06:T-INDEP",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-E2E",
+      "case_id": "SRC06:T-E2E",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-NEG",
+      "case_id": "SRC06:T-NEG",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-SET",
+      "case_id": "SRC06:T-SET",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-SKIP",
+      "case_id": "SRC06:T-SKIP",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-STALE",
+      "case_id": "SRC06:T-STALE",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-EMPTY",
+      "case_id": "SRC06:T-EMPTY",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-ASSET",
+      "case_id": "SRC06:T-ASSET",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-RAW",
+      "case_id": "SRC06:T-RAW",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-RERUN",
+      "case_id": "SRC06:T-RERUN",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-JQ",
+      "case_id": "SRC06:T-JQ",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-PIN",
+      "case_id": "SRC06:T-PIN",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-RECOVERY",
+      "case_id": "SRC06:T-RECOVERY",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-UX",
+      "case_id": "SRC06:T-UX",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-LEGACY",
+      "case_id": "SRC06:T-LEGACY",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-PILOTS",
+      "case_id": "SRC06:T-PILOTS",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-Q-TIME",
+      "case_id": "SRC06:T-Q-TIME",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-Q-SCI",
+      "case_id": "SRC06:T-Q-SCI",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-Q-RISK",
+      "case_id": "SRC06:T-Q-RISK",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-Q-IDEM",
+      "case_id": "SRC06:T-Q-IDEM",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-Q-RECON",
+      "case_id": "SRC06:T-Q-RECON",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-Q-PAPER",
+      "case_id": "SRC06:T-Q-PAPER",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-S-FACT",
+      "case_id": "SRC06:T-S-FACT",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-S-TIME",
+      "case_id": "SRC06:T-S-TIME",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-S-INJECT",
+      "case_id": "SRC06:T-S-INJECT",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-S-POLICY",
+      "case_id": "SRC06:T-S-POLICY",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-S-RECEIPT",
+      "case_id": "SRC06:T-S-RECEIPT",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-CROSS",
+      "case_id": "SRC06:T-CROSS",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-OPS",
+      "case_id": "SRC06:T-OPS",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:SRC06:T-CI",
+      "case_id": "SRC06:T-CI",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-G01",
+      "case_id": "CTRL01:PB-G01",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-G02",
+      "case_id": "CTRL01:PB-G02",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-G03",
+      "case_id": "CTRL01:PB-G03",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-G04",
+      "case_id": "CTRL01:PB-G04",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-G05",
+      "case_id": "CTRL01:PB-G05",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-G06",
+      "case_id": "CTRL01:PB-G06",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-G07",
+      "case_id": "CTRL01:PB-G07",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-G08",
+      "case_id": "CTRL01:PB-G08",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-G09",
+      "case_id": "CTRL01:PB-G09",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-G10",
+      "case_id": "CTRL01:PB-G10",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:BX01",
+      "case_id": "CTRL01:BX01",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:BX02",
+      "case_id": "CTRL01:BX02",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:BX03",
+      "case_id": "CTRL01:BX03",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:BX04",
+      "case_id": "CTRL01:BX04",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:BX05",
+      "case_id": "CTRL01:BX05",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:BX06",
+      "case_id": "CTRL01:BX06",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:BX07",
+      "case_id": "CTRL01:BX07",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:BX08",
+      "case_id": "CTRL01:BX08",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:BX09",
+      "case_id": "CTRL01:BX09",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:BX10",
+      "case_id": "CTRL01:BX10",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:G01",
+      "case_id": "CTRL01:G01",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:G02",
+      "case_id": "CTRL01:G02",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:G03",
+      "case_id": "CTRL01:G03",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:G04",
+      "case_id": "CTRL01:G04",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:G05",
+      "case_id": "CTRL01:G05",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:G06",
+      "case_id": "CTRL01:G06",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:G07",
+      "case_id": "CTRL01:G07",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:G08",
+      "case_id": "CTRL01:G08",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:G09",
+      "case_id": "CTRL01:G09",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:G10",
+      "case_id": "CTRL01:G10",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC01",
+      "case_id": "CTRL01:AC01",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC02",
+      "case_id": "CTRL01:AC02",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC03",
+      "case_id": "CTRL01:AC03",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC04",
+      "case_id": "CTRL01:AC04",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC05",
+      "case_id": "CTRL01:AC05",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC06",
+      "case_id": "CTRL01:AC06",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC07",
+      "case_id": "CTRL01:AC07",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC08",
+      "case_id": "CTRL01:AC08",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC09",
+      "case_id": "CTRL01:AC09",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC10",
+      "case_id": "CTRL01:AC10",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC11",
+      "case_id": "CTRL01:AC11",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC12",
+      "case_id": "CTRL01:AC12",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC13",
+      "case_id": "CTRL01:AC13",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC14",
+      "case_id": "CTRL01:AC14",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC15",
+      "case_id": "CTRL01:AC15",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC16",
+      "case_id": "CTRL01:AC16",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC17",
+      "case_id": "CTRL01:AC17",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:AC18",
+      "case_id": "CTRL01:AC18",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-N01",
+      "case_id": "CTRL01:PB-N01",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-N02",
+      "case_id": "CTRL01:PB-N02",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-N03",
+      "case_id": "CTRL01:PB-N03",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-N04",
+      "case_id": "CTRL01:PB-N04",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-N05",
+      "case_id": "CTRL01:PB-N05",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-N06",
+      "case_id": "CTRL01:PB-N06",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-N07",
+      "case_id": "CTRL01:PB-N07",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-N08",
+      "case_id": "CTRL01:PB-N08",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-N09",
+      "case_id": "CTRL01:PB-N09",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:CTRL01:PB-N10",
+      "case_id": "CTRL01:PB-N10",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    },
+    {
+      "fixture_id": "fixture:AMBP:COMP-REVISE",
+      "case_id": "AMBP:COMP-REVISE",
+      "status": "PLAN_ONLY_NOT_MATERIALIZED"
+    }
+  ],
+  "note": "Public plan only; no product fixture bytes."
+}

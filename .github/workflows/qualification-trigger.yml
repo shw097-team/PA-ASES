@@ -1,0 +1,17 @@
+name: qualification-trigger
+on:
+  repository_dispatch:
+    types: [ambp-qualify]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    uses: shw097-team/PA-ASES/.github/workflows/qualification.yml@trust-root
+    with:
+      candidate_sha: ${{ github.event.client_payload.candidate_sha }}
+      scope: ${{ github.event.client_payload.scope }}
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      actions: read
