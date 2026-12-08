@@ -138,3 +138,9 @@
 - `evidence/NEGATIVE-TESTS-R25.json`：受保護 run `48127261693` 的 8 項 metamorphic negative（spec／cases／exact set／fixture／freeze／oracle+manifest 竄改皆拒、control 接受）與 11 項凍結 digest（oracle、cases、exact set…expected==actual）逐項綁定。
 - 綁定到 `SRC04:T20`、`SRC05:T17`、`SRC06:T-INDEP`、`SRC06:G-INDEPENDENCE`、`SRC06:G-VERIFY`，把原本「間接」的敘述改為可核對的逐項結果。
 - docket 與簽署表同步重建（65/65 證據齊備）。`verify_all`：PASS 5/5。公開 head：`300ff73`。
+
+
+## R25 續十（2026-12-09）— BX 矩陣對齊主體
+- `evidence/BX01-10-R25.json` 重建：候選改為升格主體 `3743fc7`（同樹 `5a4fa07`），逐項改綁新證據（BX03 回歸、BX08 真實中斷、BX09 digest 對帳、Work 補充 PASS）。
+- 現況：**8 PROVEN＋1 PROVEN_MACHINE（BX03，J5 待簽）＋1 PARTIAL（BX07 Chat/Work plugin）**。
+- 任務台帳同步（BX 列更新）。`verify_all`：PASS 5/5。公開 head：`1bcd5d7`。
