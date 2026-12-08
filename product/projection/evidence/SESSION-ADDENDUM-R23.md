@@ -26,3 +26,7 @@
 - 直接執行安裝後的 `scripts/start-poc0.ps1`：UI 啟動、中文上傳成功、停止後資料仍在。
 - `backup-poc0.ps1` 與 `restore-poc0.ps1` 均成功；restore 後 DB 有 1 筆文件。
 - 修正：三個 .ps1 加 UTF-8 BOM（PS5.1 Big5 解碼會吞掉結尾引號）。證據：`evidence/DOC-EXEC-R23.json`（本地）。
+
+## O2D/OVE 試驗器
+- `o2d_trial.py`：凍結協議（A/B-core/B-qualified、每組 3 次、12 指標、硬 gate），拒絕缺案/重複/fixture 不符。
+- 協議 digest `7e695970…`；目前 0 trials，報告 **NOT_MEASURED**（不假造 PASS）。

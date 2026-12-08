@@ -17,7 +17,8 @@
       "definition": "Matched A/B (and C when needed) trials on the same fixture, model, oracle, permissions, environment and limits, recording the twelve AMBP comparison metrics; small smoke samples are NOT_MEASURED.",
       "evidence": [
         "src/pa_ases/bench.py (paired trial, twelve metrics, NOT_MEASURED rule)",
-        "src/pa_ases/compare.py (same dataset/run/version gate, judge cannot mask a hard fail)"
+        "src/pa_ases/compare.py (same dataset/run/version gate, judge cannot mask a hard fail)",
+        "delivery/tools/o2d_trial.py + frozen protocol (3 lanes x 3 runs, 12 metrics; verdict NOT_MEASURED until executed)"
       ],
       "missing": [
         "baseline B0/B1 measurement for Owner interventions, cost and time",
