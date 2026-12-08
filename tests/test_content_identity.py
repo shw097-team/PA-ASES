@@ -1,0 +1,87 @@
+"""R23: stable content identity alongside the historical digests."""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from pa_ases.bundle import build_bundle, content_digest, content_matches, validate_bundle
+from pa_ases.compiler import revise
+from pa_ases.deliver import build_dist, content_dist_digest, install, verify_install
+from pa_ases.util import PaAsesError, canonical_json, sha256_bytes
+
+PRODUCT = Path(__file__).resolve().parents[1]
+PACKS = {f"pack0{i}": f"# pack {i}\n" for i in range(1, 5)}
+DAG = [{"task_id": "S01", "depends_on": "", "write_scope": "a", "expected": "x"}]
+
+
+def make(out):
+    return build_bundle(
+        out, mission_id="M", revision="r1", base_ref="empty", target_ref="t",
+        acceptance_ref="a", scope_ref="s", packs=PACKS, dag_rows=DAG,
+        source_refs=[{"turn": "T1", "role": "explicit"}])
+
+
+def test_compile_twice_same_content(tmp_path):
+    a = make(tmp_path / "a")
+    b = make(tmp_path / "b")
+    assert a["content_digest"] == b["content_digest"]
+    assert validate_bundle(tmp_path / "a")["content_digest"] == a["content_digest"]
+
+
+def test_revise_twice_same_content(tmp_path):
+    base = tmp_path / "base"
+    make(base)
+    change = {"reason": "r", "affected_cases": ["X"], "revision": "r1+1",
+              "source_refs": ["R"]}
+    first = revise(base, change, tmp_path / "v1")
+    second = revise(base, change, tmp_path / "v2")
+    assert first["bundle"]["content_digest"] == second["bundle"]["content_digest"]
+    assert (tmp_path / "v1/revision.json").read_bytes() == \
+        (tmp_path / "v2/revision.json").read_bytes()
+
+
+def test_legacy_bundle_without_content_digest_validates(tmp_path):
+    out = tmp_path / "legacy"
+    doc = make(out)
+    doc.pop("content_digest")
+    doc.pop("bundle_digest")
+    doc["bundle_digest"] = sha256_bytes(canonical_json(doc).encode())
+    (out / "bundle.json").write_text(
+        json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    assert validate_bundle(out)["bundle_digest"] == doc["bundle_digest"]
+
+
+def test_stale_content_digest_is_detectable(tmp_path):
+    out = tmp_path / "t"
+    doc = make(out)
+    doc["content_digest"] = "0" * 64
+    doc.pop("bundle_digest")
+    doc["bundle_digest"] = sha256_bytes(canonical_json(doc).encode())
+    (out / "bundle.json").write_text(
+        json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    validated = validate_bundle(out)
+    assert content_matches(validated) is False
+
+
+def test_dist_content_stable_and_install_works(tmp_path):
+    first = build_dist(PRODUCT, tmp_path / "d1")
+    second = build_dist(PRODUCT, tmp_path / "d2")
+    assert first["content_digest"] == second["content_digest"]
+    receipt = install(tmp_path / "d1", tmp_path / "home")
+    assert all(r["ok"] for r in receipt["readback"])
+    assert verify_install(tmp_path / "home")["ok"] is True
+
+
+def test_stale_dist_content_digest_is_detectable(tmp_path):
+    build_dist(PRODUCT, tmp_path / "d")
+    mpath = tmp_path / "d/dist-manifest.json"
+    doc = json.loads(mpath.read_text(encoding="utf-8"))
+    doc["content_digest"] = "0" * 64
+    doc.pop("dist_digest")
+    doc["dist_digest"] = sha256_bytes(canonical_json(doc).encode())
+    mpath.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+    install(tmp_path / "d", tmp_path / "home")
+    assert content_dist_digest(doc) != doc["content_digest"]
