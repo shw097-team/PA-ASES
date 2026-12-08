@@ -117,3 +117,9 @@
 - `evidence/SECURITY-POSTURE-R25.json`：零第三方執行期依賴、stdlib-only、6 項安全測試（路徑攻擊、secret 不入 log、無網路、UTF-8、大小上限、錯誤訊息）全 PASS、host 拒絕證據；殘餘為離線無法做外部 CVE 掃描與 rights 簽署。
 - `verify_all`：PASS 5/5。公開 head：`09ae97d`（PR #8），已讀回。
 - 仍未完成：65 案獨立裁決與 J5、Chat/Work plugin 專屬安裝、required check 部署＋隔離管理面 promotion、A08 CR。整體 **PARTIAL／HOLD**。
+
+
+## R25 續七（2026-12-09）— 任務台帳（逐需求證據）
+- `evidence/MISSION-AUDIT-R25.json`：22 項需求逐項列狀態與證據；8 PROVEN、2 PROVEN_LOCAL、1 EVIDENCE_COMPLETE、8 PARTIAL、3 BLOCKED_EXTERNAL；總判定 **NOT_COMPLETE**。
+- 台帳明確標示：正式 226/291、JQ NOT_PASS、product_stage PARTIAL_HOLD、deliverable=false；外部阻擋五項（65 案＋J5、required check＋promotion、A08 CR、Chat/Work plugin 安裝、Owner 使用見證）。
+- `verify_all`：PASS 5/5。公開 head：`367f730`（PR #8），已讀回。
