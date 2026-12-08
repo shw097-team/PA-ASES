@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "kind": "PROMOTION_MANIFEST",
-  "expected_old": "1c5944e18799fe4c0efaaca4be0138889c80e747",
-  "candidate_sha": "59a685cb851b15474ceb4f9aa5ca5bcd833e662b",
+  "expected_old": "7fff1d5f1259f979f0a9092cc2cc9f4648618050",
+  "candidate_sha": "79850e1ecb96fc270e0a7a1943a74a8954001c34",
   "harness_cases": 226,
   "observed_sha256": "0fa82bd3c1dcd62a24c2acc8c036556cd979ef1884d6a3c973100c2a4b0ab0ff",
   "oracle_sha256": "9971e8fb4ab10fd3783ce1ca1092c10313d74a3f16d0d765ef274ebb05eeb2d9",
   "harness_sha256": "8534a4454227e8a6cfa9eb8e0ebf28528ddb6b76f93ccc8eeb5c5b13b69b20ff",
-  "cr_sha256": "1223d9bb0a2454748191bdfbcdb803d86ecbd866f29e8b11ca404e8968818922",
+  "cr_sha256": "96ba9128fe4f17e953cbc624924b16163d0d68cd83440d56c8f5a8b19cf3b182",
   "calibration": "PASS_LOCAL",
   "evidence": "qualification/evidence/QUALIFICATION-B7-FORMAL-215.json",
   "evidence_files": {
