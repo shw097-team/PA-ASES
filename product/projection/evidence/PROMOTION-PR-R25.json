@@ -27,5 +27,20 @@
   "not_merged": true,
   "handoff": "the authorised surface reviews and merges; the executor (promote_apply.py) performs the same steps mechanically",
   "checks": "0 check runs on the candidate SHA at readback time; pa-ase/qualified is not yet a required status check",
-  "verdict": "PROMOTION_PR_OPEN"
+  "verdict": "PROMOTION_PR_OPEN",
+  "description_revised": true,
+  "reviewer_comment_id": 7527354938,
+  "reviewer_guide": "evidence map in the PR comment; points to PR #8 branch files",
+  "revalidated_at_taipei": "2026-12-09T10:40:00+08:00",
+  "revalidation": {
+    "pr_state": "open",
+    "merged": false,
+    "mergeable": true,
+    "head": "3743fc746123deb536827c1307eb228a85b9d02b",
+    "main": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+    "rulesets": [
+      28904758,
+      28907936
+    ]
+  }
 }
