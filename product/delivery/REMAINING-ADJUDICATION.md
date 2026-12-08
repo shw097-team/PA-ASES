@@ -1,4 +1,4 @@
-# 剩餘 68 案裁定（R8）
+# 剩餘 67 案裁定（R8）
 
 本檔逐案裁定剩餘責任；不是 PASS。
 
@@ -76,9 +76,8 @@
 - `CTRL01:G05` — independent trust domain/JQ（證據：—）
 - `CTRL01:G07` — matched A/B measurement（證據：—）
 
-## PARTIAL_EVIDENCE（12）
+## PARTIAL_EVIDENCE（11）
 
-- `SRC04:T21` — trusted producer chain not independently adjudicated（證據：manifest scope/subject bindings）
 - `SRC05:G0` — two-independent-support matrix incomplete（證據：probe VERIFIED_LOCAL）
 - `SRC05:G4` — incremental benefit/cost not measured（證據：single current pointer; skill manifests）
 - `SRC05:GQ` — paper/live evidence out of scope（證據：Q01-Q12 executed）

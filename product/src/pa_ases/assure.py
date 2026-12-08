@@ -251,3 +251,22 @@ def check_aggregate(checks: dict) -> dict:
     if missing:
         return {"ok": False, "verdict": "HOLD", "missing": missing, "aggregate": aggregate}
     return {"ok": True, "verdict": "PASS", "missing": [], "aggregate": aggregate}
+
+
+def verify_producer(receipt: dict, *, expected_producer: str, expected_subject: str,
+                    expected_scope: str, enforcement: str = "independent-verifier") -> dict:
+    """Producer, subject, scope and enforcement must all be explicit (SRC04:T21)."""
+    problems = []
+    prod = receipt.get("producer") or {}
+    if prod.get("tool") != expected_producer:
+        problems.append("PRODUCER_MISMATCH")
+    if prod.get("enforcement") != enforcement:
+        problems.append("ENFORCEMENT_UNVERIFIED")
+    if receipt.get("subject_tree_digest") != expected_subject:
+        problems.append("SUBJECT_MISMATCH")
+    if receipt.get("scope") != expected_scope:
+        problems.append("SCOPE_MISMATCH")
+    if receipt.get("product_claim") is not None:
+        problems.append("SELF_CLAIM_PRESENT")
+    return {"ok": not problems, "problems": problems,
+            "producer": prod.get("tool"), "enforcement": prod.get("enforcement")}
