@@ -152,3 +152,11 @@
   **凍結預期逐字等於權威 expected**、權威錨點一致、證據全存在、簽署表 65 列且 ID 集合相同、spec sha 與 ACTIVE-TARGET 相符。
 - 意義：Owner／獨立裁決者要簽的那份表，已用獨立程式驗證沒有轉錄錯誤或漏案。
 - `verify_all`：PASS 5/5。公開 head：`c291696`。
+
+
+## R25 續十二（2026-12-09）— 隔離管理面用的 fail-closed 升格執行器
+- 新增 `product/delivery/tools/promote_apply.py`＋`tests/test_promote_apply.py`（**7/7 PASS**）：`verify()` 必須 GO → live main 必須等於記錄值 → live ruleset 必須 active 且無 bypass → 必須 fast-forward → `force=False` 更新 → **readback 相等**；token 只從環境變數讀、不落檔。
+- 無憑證 dry-run：**REFUSED MISSING_TOKEN_OR_REPO**（證明不會自行取用憑證）。
+- 證據 `evidence/PROMOTE-APPLY-R25.json`；`PROMOTION-READINESS-R25.json` 已加 executor 欄位。
+- 註：此工具屬「管理面執行器」，不改變已合格的 subject `3743fc7`（subject 仍以該 commit 為準）。
+- `verify_all`：PASS 5/5。公開 head：`6819f48`。
