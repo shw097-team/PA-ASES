@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "kind": "CHAT_WORK_HOST_UPDATE",
+  "chat": {
+    "plugin": "PA-ASES Blueprint Compiler",
+    "published_versions": [
+      "0.2.0",
+      "0.3.0"
+    ],
+    "skill_contract_added": [
+      "bundle.json schema",
+      "digest ordering",
+      "dag empty depends_on",
+      "references/manifest optional"
+    ],
+    "run1": {
+      "packs": 4,
+      "bundle": true,
+      "sha256_all_match": true,
+      "content_digest_match": true,
+      "import": {
+        "ok": false,
+        "code": "SCHEMA_UNSUPPORTED"
+      }
+    },
+    "run2": {
+      "status": "BLOCKED_MISSING_MEMBER",
+      "cause": "skill required core/manifest.json not present in Chat"
+    },
+    "run3": {
+      "revision_string": "2026.12.08-bmk-1",
+      "self_reported": {
+        "content_digest": "PASS",
+        "bundle_digest": "PASS",
+        "manifest": "MISSING",
+        "importer": "NOT_RUN"
+      }
+    }
+  },
+  "work": {
+    "host": "local GPT app (OpenCode Go · DeepSeek V4.1 Flash)",
+    "root": "contract-import2",
+    "task": "T01",
+    "status": "APPLIED",
+    "checks": 2,
+    "files": [
+      "products/__init__.py",
+      "products/__main__.py",
+      "products/cli.py",
+      "products/main.py"
+    ],
+    "events": 2,
+    "raw": "state/raw/T01.json",
+    "engine_proven": false
+  },
+  "contract_fixture": {
+    "bundle_digest": "176957b5cff06a13",
+    "import": "PASS",
+    "status": "PENDING tasks listed",
+    "note": "fixed dag.tsv: empty depends_on instead of '-'"
+  },
+  "verdict": "CHAT_CONTENT_IMPORT_OK / WORK_ARTIFACTS_UNVERIFIED_ENGINE",
+  "engine_check": {
+    "command": "pa_ases execute --root contract-import3 --max-tasks 1",
+    "result": "MISSING_MEMBER: 沒有實作任務 T01",
+    "finding": "executor only runs tasks registered in the product task registry; arbitrary DAG ids (T01/T02) have no implementation",
+    "implication": "the Work host's task-T01.json cannot be assumed to be produced by pa_ases execute; host-level execution path is unverified"
+  }
+}
