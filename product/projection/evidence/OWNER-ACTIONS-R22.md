@@ -31,3 +31,8 @@ Maker 已完成 W0：取得並消費原始 Artifact、完成 32/32 binding、推
 ## Maker 下一步（不需 Owner）
 
 W1：獨立管理面/Required Check 的候選實作與校準；W2：dossier/AC 觀測補強；W4：B 軌 OVE；W5：隔離自舉與交付準備。真正身份/秘密/批准才集中回報。
+
+
+## W1 追加（R23）
+- Maker token 無 `workflow` scope（不能改 workflow），也無 `checks:write`（POST check-run 403）；producer 只能是受保護 Actions workflow。
+- 管理面需提供可部署 workflow 的身份（workflow scope）與 main ruleset 設定；Maker 只提交候選。

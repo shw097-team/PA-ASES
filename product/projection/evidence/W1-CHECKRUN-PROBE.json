@@ -1,0 +1,19 @@
+{
+  "kind": "CHECKRUN_API_PROBE",
+  "repo": "shw097-team/PA-ASES",
+  "attempts": [
+    {
+      "action": "push workflow file to probe branch",
+      "result": "REJECTED",
+      "detail": "refusing to allow a Personal Access Token to create or update workflow without workflow scope"
+    },
+    {
+      "action": "POST /repos/.../check-runs with Maker PAT",
+      "result": "HTTP 403 Forbidden",
+      "detail": "fine-grained token lacks checks:write"
+    }
+  ],
+  "conclusion": "Maker cannot publish the qualified check; the producer must be the protected GitHub Actions workflow with checks:write. Consumer must require app.id=15368.",
+  "consumed": false,
+  "created_check": false
+}

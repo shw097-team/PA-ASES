@@ -73,3 +73,13 @@
 
 本輪已提供 producer/consumer 工具與 10 個負測（`qualified_check.py`），並以實際 ruleset
 證明尚未強制。未建立 main ruleset、未建立 `pa-ase/qualified` check、未修改受保護 workflow。
+
+
+## 9. 實測（R23）
+
+1. 以 Maker PAT push 含 workflow 的候選分支 → **被拒**：
+   `refusing to allow a Personal Access Token to create or update workflow ... without workflow scope`。
+2. 以 Maker PAT `POST /check-runs` → **HTTP 403**（fine-grained token 無 `checks:write`）。
+3. 因此正式 producer 只能是受保護 GitHub Actions workflow；consumer 必須要求 `app.id=15368`。
+
+證據：`W1-CHECKRUN-PROBE.json`。Maker token 雖顯示 repo admin:true，仍不能發布 check；更證明不可用於信任面。
