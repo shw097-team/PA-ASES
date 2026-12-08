@@ -769,6 +769,11 @@
       "bytes": 1735
     },
     {
+      "path": "evidence/S11-TASKREF-RESUME-R25.json",
+      "sha256": "514e7bfaefc3629ca205bf65d2fee8c4d8a9dcb1c668674f4aa46bdb4c7b4b32",
+      "bytes": 1353
+    },
+    {
       "path": "evidence/SELFHOST-R20.json",
       "sha256": "53c4a550268bdc34fead3377330854affd7093abc0fc55a33da24454b5d382fd",
       "bytes": 1700
