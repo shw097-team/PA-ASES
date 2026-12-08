@@ -21,3 +21,10 @@
 - 資料只留在本機 `private-data`。
 - 不接受路徑字串當檔名；不執行文件內容。
 - 錯誤訊息不含檔案內容或憑證。
+
+## 施工包快速檢查（vN+1）
+在已安裝的 `src` 路徑可用以下唯讀命令確認施工包：
+```powershell
+python -m pa_ases bundle-info --bundle <施工包資料夾>
+```
+它只驗證並顯示 mission、revision、bundle_digest、file_count，不會修改任何 current 或檔案。
