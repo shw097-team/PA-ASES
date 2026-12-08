@@ -1,5 +1,8 @@
 # CHANGE REQUEST · 可重建的 bundle / dist 身分（R21）
 
+> **R23 更新：SUPERSEDED。** 已改用加法式設計：保留既有 `bundle_digest`/`dist_digest`（含 `created_at`，凍結 harness 不變），另加穩定的 `content_digest`（排除時間與 digest 欄位），並移除 `discovery.json` 的 `discovered_at`。以受保護 harness 重跑 **226/226 PASS**，無需修改 harness 或凍結資產。證據：`CONTENT-IDENTITY-R23.json`。以下原 CR 保留為歷史。
+
+
 狀態：**PROPOSED · 未套用**（需獨立 authority 核准；Maker 不得自行修改受保護 harness 或核心身分語意）。
 基準：product `5f09d33`、trust-root `fb7c1a6c18c3cd5935067404e375d32cc0eecdbd`、正式 226/291。
 

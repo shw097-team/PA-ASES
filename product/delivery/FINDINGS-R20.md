@@ -14,7 +14,7 @@
 | F-R20-08 | HIGH | OPEN | 升格 blocked：ruleset 無 bypass，Maker 不得停用；需 Owner 獨立管理面。 |
 | F-R20-09 | LOW | FIXED | PROMOTION.md 硬編「195 案數」。 |
 | F-R20-10 | MEDIUM | FIXED | 交付工具不完整/脆弱：product 缺 status_consistency；guard 需 admin token（已加 guard_public）；bindings 以 checks-2 推論 exact set（已改 case_details＋run/attempt/head/name/path）。 |
-| F-R20-11 | MEDIUM | OPEN | bundle/dist digest 含 created_at，同一輸入重跑身分不同（vN+1 c9a8bf9f→cb8eba15，兩次 PASS_LOCAL）。修正 CR 已備並本地驗證（修正 harness 後 226/226），未套用。 |
+| F-R20-11 | MEDIUM | FIXED | R23 以加法式 `content_digest`（排除時間）解決穩定身分，保留舊 digest 相容；移除 `discovery.discovered_at`。compile/build 兩次 content 相同，226/226 PASS，無需改 harness。見 `CONTENT-IDENTITY-R23.json`。 |
 | F-R22-01 | HIGH | FIXED | build_dist 只打包 core/src/delivery，但 START-HERE 要使用者跑 scripts\start-poc0.ps1；安裝版無啟動器，私人入口不可用。已打包 scripts/*.ps1、加測試與 guide_check。 |
 | F-R22-02 | HIGH | FIXED | d-report 把 Chat/Work 的 metadata-only trigger 當 PROVEN；已要求 functional_evidence=true，D01/D02/D05 降為 PARTIAL，D 矩陣重算 11/3/4。 |
 | F-R22-03 | MEDIUM | FIXED | FINDINGS-R20.md 內含控制字元（\x08/\x0b/\x0c/\x0d）造成字串缺字；已整檔重寫並掃描為 0。 |

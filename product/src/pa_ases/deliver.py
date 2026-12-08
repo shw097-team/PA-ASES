@@ -11,6 +11,13 @@ from .bundle import validate_bundle
 from .util import PaAsesError, canonical_json, now_iso, read_json, sha256_bytes, sha256_file, write_json
 
 MANIFEST = "dist-manifest.json"
+DIST_CONTENT_SKIP = {"dist_digest", "content_digest", "created_at"}
+
+
+def content_dist_digest(manifest: dict) -> str:
+    """Stable distribution identity; legacy ``dist_digest`` is unchanged."""
+    return sha256_bytes(canonical_json(
+        {k: v for k, v in manifest.items() if k not in DIST_CONTENT_SKIP}).encode("utf-8"))
 
 
 def _rename(src: Path, dst: Path, attempts: int = 40) -> None:
@@ -57,6 +64,14 @@ def build_dist(product_root: Path, out_dir: Path) -> dict:
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(path, dst)
             included.append({"path": rel, "sha256": sha256_file(dst), "bytes": dst.stat().st_size})
+    # User-facing launchers referenced by START-HERE.md must exist in the
+    # installed distribution, not only in the source checkout.
+    for path in sorted((product_root / "scripts").glob("*.ps1")):
+        rel = path.relative_to(product_root).as_posix()
+        dst = out_dir / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, dst)
+        included.append({"path": rel, "sha256": sha256_file(dst), "bytes": dst.stat().st_size})
     manifest = {
         "schema_version": 1,
         "product": "PA-ASES GPT 首版",
@@ -66,6 +81,7 @@ def build_dist(product_root: Path, out_dir: Path) -> dict:
         "file_count": len(included),
         "created_at": now_iso(),
     }
+    manifest["content_digest"] = content_dist_digest(manifest)
     manifest["dist_digest"] = sha256_bytes(canonical_json(manifest).encode("utf-8"))
     write_json(out_dir / MANIFEST, manifest)
     return manifest

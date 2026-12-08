@@ -18,12 +18,24 @@ from .util import (
 
 SCHEMA_VERSION = 1
 BUNDLE_FILES = "bundle.json"
+CONTENT_SKIP = {"bundle_digest", "content_digest", "created_at"}
 PACK_ROLES = {
     "packs/01-intent-outcomes.md": "pack01",
     "packs/02-domain-requirements.md": "pack02",
     "packs/03-architecture-contracts.md": "pack03",
     "packs/04-implementation-verification.md": "pack04",
 }
+
+
+def content_digest(bundle: dict) -> str:
+    """Stable semantic identity: excludes wall-clock and digest fields.
+
+    ``bundle_digest`` keeps the historical definition (all fields except
+    itself).  ``content_digest`` is additive so existing bundles, the frozen
+    harness and historical evidence stay valid.
+    """
+    return sha256_bytes(canonical_json(
+        {k: v for k, v in bundle.items() if k not in CONTENT_SKIP}).encode("utf-8"))
 
 
 def build_bundle(
@@ -79,6 +91,7 @@ def build_bundle(
         "files": files,
         "created_at": now_iso(),
     }
+    bundle["content_digest"] = content_digest(bundle)
     bundle["bundle_digest"] = sha256_bytes(canonical_json(bundle).encode("utf-8"))
     write_json(out_dir / BUNDLE_FILES, bundle)
     return bundle
@@ -127,6 +140,12 @@ def validate_bundle(bundle_dir: Path) -> dict:
     if digest != sha256_bytes(canonical_json(recomputed).encode("utf-8")):
         raise PaAsesError("DIGEST_MISMATCH", "bundle 自身 digest 不符")
     return bundle
+
+
+def content_matches(bundle: dict) -> bool:
+    """Consumers that need stable identity compare this against the declared field."""
+    declared = bundle.get("content_digest")
+    return declared is None or declared == content_digest(bundle)
 
 
 def import_bundle(bundle_dir: Path, root: Path, *, approval: dict | None = None,

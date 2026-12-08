@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .bundle import build_bundle, validate_bundle
+from .bundle import build_bundle, content_digest, validate_bundle
 from .util import PaAsesError, now_iso, read_json, write_json
 
 ROLES = ("explicit", "inferred", "missing", "conflict", "rejected", "delegation")
@@ -51,7 +51,6 @@ def discover(sources: dict) -> dict:
     return {
         "schema_version": 1,
         "mission_id": sources.get("mission_id", "PA-ASES-NATIVE-CONSTRUCTION"),
-        "discovered_at": now_iso(),
         "items": items,
         "missing": missing,
         "conflicts": conflicts,
@@ -179,7 +178,6 @@ def revise(base_bundle_dir: Path, change: dict, out_dir: Path) -> dict:
         "resolution": change.get("resolution"),
         "missing": change.get("missing", []),
         "scope_state": "HOLD" if change.get("missing") else change.get("scope_state", "OPEN"),
-        "created_at": now_iso(),
     }
     if not record["reason"] or not record["affected_cases"]:
         raise PaAsesError("INVALID_REFERENCE", "REVISE 需原因與受影響案例")
@@ -211,6 +209,7 @@ def revise(base_bundle_dir: Path, change: dict, out_dir: Path) -> dict:
         "files": files,
         "created_at": now_iso(),
     }
+    bundle["content_digest"] = content_digest(bundle)
     bundle["bundle_digest"] = sha256_bytes(canonical_json(bundle).encode("utf-8"))
     wj(out_dir / "bundle.json", bundle)
     return {"bundle": bundle, "revision_record": record}

@@ -7,3 +7,9 @@
 - 交付分支 fast-forward `04cb5f5 → 47e8e6e`；PR #8 head 已更新；遠端讀回報告 bytes 相符。
 - 文件更新：JQ 簽署包 32/32、CLOSED-CHECKLIST/ACCEPTANCE、FINDINGS 05/06、OWNER-ACTIONS。
 - 下一步：W1 管理面候選/Required Check；W2 dossier/AC 補強；W4 B 軌 OVE；W5 隔離自舉。
+
+## Content identity
+- 新增 `content_digest`（bundle 與 dist）：排除時間與 digest 欄位，legacy digest 不變。
+- 移除 `discovery.json` 的 `discovered_at`。
+- 同輸入 compile/build 兩次：bundle `0eab4c52…`、dist `e332894a…` 相同；legacy 仍不同。
+- 受保護 harness 226/226 PASS；舊 determinism CR superseded。

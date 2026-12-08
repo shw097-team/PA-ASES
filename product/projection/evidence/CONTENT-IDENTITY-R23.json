@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "CONTENT_IDENTITY",
+  "scope": "TEST_ENV_ONLY",
+  "design": "additive content_digest excludes created_at/content_digest/*_digest; legacy bundle_digest/dist_digest unchanged",
+  "bundle": {
+    "compile_twice": {
+      "content_same": true,
+      "content_digest": "0eab4c52216a39c4f0e589a9b18f082af1b4067f0546fde41a8e120e665ccb5c",
+      "legacy_differs": true
+    }
+  },
+  "dist": {
+    "build_twice": {
+      "content_same": true,
+      "content_digest": "e332894a015aa336898c57a96f35e34c0f055e12cbaab33cde8d8993e38496bd",
+      "legacy_differs": true,
+      "files": 103
+    }
+  },
+  "removed_volatility": "discovery.discovered_at removed from discovery.json member (bundle.created_at keeps the compile time)",
+  "protected_harness": {
+    "verdict": "PASS",
+    "cases": 226,
+    "summary_sha256": "56b6de35b5ff78bcafe834a210552a4b09f3296eddb9c1565bf2adfa00a04e36"
+  },
+  "compatibility": {
+    "legacy_bundles_validate": true,
+    "legacy_dist_install": true,
+    "bx04_pb_g06_pass": true
+  },
+  "verdict": "PASS"
+}
