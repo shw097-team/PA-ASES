@@ -123,3 +123,12 @@
 - `evidence/MISSION-AUDIT-R25.json`：22 項需求逐項列狀態與證據；8 PROVEN、2 PROVEN_LOCAL、1 EVIDENCE_COMPLETE、8 PARTIAL、3 BLOCKED_EXTERNAL；總判定 **NOT_COMPLETE**。
 - 台帳明確標示：正式 226/291、JQ NOT_PASS、product_stage PARTIAL_HOLD、deliverable=false；外部阻擋五項（65 案＋J5、required check＋promotion、A08 CR、Chat/Work plugin 安裝、Owner 使用見證）。
 - `verify_all`：PASS 5/5。公開 head：`367f730`（PR #8），已讀回。
+
+
+## R25 續八（2026-12-09）— 以升格主體實測建置／安裝／回復
+- 由 `3743fc7` 全新 detached checkout：兩次 `deliver build` → **content_digest 相同**（`a13dfaef…`）、dist 僅 created_at 不同；135 檔。
+- `deliver install` → 135/135 readback ok；再安裝第二份 → LKG 輪替；`deliver rollback` → 還原 `5d5a9c34…`（0.1.0）。
+- `pytest tests`：**72 passed / 1 skipped**（環境 skip）。
+- 證據 `evidence/MAINLINE-DELIVERY-R25.json`；與 B6 的 `612e6516…` 不同，原因為 B6 重建的是較早的 product-tree 快照，之後交付文件有變；各自樹內皆具決定性（已如實記錄）。
+- 事故與處置：一次安裝腳本誤用 PowerShell 唯讀變數 `$HOME`，導致 `Remove-Item` 指向 `C:\Users\user`；指令因「使用中」失敗。已即時核對：使用者根目錄無 `core/src/delivery/scripts`、無 `install-receipt.json`，`Documents`／`.codex` 完好，**無任何檔案被寫入或刪除**；隨後以白名單前綴守衛重做成功。
+- `verify_all`：PASS 5/5。公開 head：`e716656`。
