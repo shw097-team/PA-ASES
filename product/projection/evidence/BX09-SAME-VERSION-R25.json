@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "BX09_SAME_VERSION_LKG_DETAIL",
+  "recorded_at_taipei": "2026-12-09T02:15:00+08:00",
+  "version": "0.1.0",
+  "same_version": true,
+  "same_content_digest": true,
+  "content_digest": "1bab34ee323021103acc794ec3baa914184ce88e0eb6a5f100a15c8deb88b4c3",
+  "dist_digest_current": "6d4d4fede0e0c87efa6638201e5aa7710a892c3d040a5adaf214716c12b45d9d",
+  "dist_digest_lkg": "39a5c7e4b813e2689eff0410bdb278cacda70ccc4b6b6defdc3a1885e747ee40",
+  "dist_digest_diff_reason": "created_at provenance; content_digest is identical",
+  "current_install": {
+    "file_count": 134,
+    "bad": [],
+    "all_match": true
+  },
+  "lkg_install": {
+    "file_count": 134,
+    "bad": [],
+    "all_match": true
+  },
+  "readback": {
+    "current_manifest_version": "0.1.0",
+    "lkg_manifest_version": "0.1.0",
+    "current_file_count": 134,
+    "lkg_file_count": 134
+  },
+  "verdict": "SAME_VERSION_CONTENT_EQUAL_LKG_READBACK"
+}

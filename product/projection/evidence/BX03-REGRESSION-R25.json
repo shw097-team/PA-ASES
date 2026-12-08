@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "BX03_VNEXT_INDEPENDENT_REGRESSION",
+  "recorded_at_taipei": "2026-12-09T02:50:00+08:00",
+  "vn": {
+    "candidate": "c86e658234d050f2262f52d8ac030074f9b6503d",
+    "run": "48101949380",
+    "scope": "product-r25-taskref",
+    "verdict": "PASS"
+  },
+  "vn_plus_one": {
+    "candidate": "5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e",
+    "run": "48105580467",
+    "scope": "product-r25-vnext",
+    "verdict": "PASS"
+  },
+  "same_oracle_and_runner": {
+    "fields": {
+      "trusted_ref": true,
+      "trusted_entry_sha256": true,
+      "trusted_runner_sha256": true,
+      "trusted_harness_sha256": true,
+      "trusted_observed_sha256": true,
+      "baseline_sha256": true,
+      "trusted_workflow_sha256": true
+    },
+    "all_equal": true,
+    "note": "vN+1 was qualified by the same trusted workflow/runner/harness/observed digests and baseline as vN, so the Oracle is the same or legally unchanged."
+  },
+  "jq": {
+    "J1_exact_set": true,
+    "J2_oracle_immutable": true,
+    "J3_raw_adjudication": true,
+    "J4_required_checks": true,
+    "J5_independent_authority": "PENDING_INDEPENDENT_SIGNOFF"
+  },
+  "required_checks_vnext": {
+    "candidate_map": true,
+    "metamorphic": true,
+    "trace_integrity": true,
+    "structural": true,
+    "behaviour": true,
+    "extended_calibration": true,
+    "product_subject": true
+  },
+  "cases": {
+    "count_vn": 226,
+    "count_vnext": 226,
+    "exact_set_equal": true,
+    "only_in_vn": [],
+    "only_in_vnext": [],
+    "verdict_changes": []
+  },
+  "regression": {
+    "changed_case_outcomes": 0,
+    "regressions_to_fail": [],
+    "all_prior_accepted_cases_still_accepted": true
+  },
+  "manifests": {
+    "vn": {
+      "path": "evidence\\promotion-r25-taskref\\candidate-result\\RESULT-MANIFEST.json",
+      "sha256": "22c04530b98cad98883469419e0fbee529647597907416db884a8100ff3fe6b4"
+    },
+    "vnext": {
+      "path": "evidence\\promotion-r25-vnext\\candidate-result\\RESULT-MANIFEST.json",
+      "sha256": "a5b85675142670efddf3eee3a3cdbad5fed472280d32efe63fc73c94940ff180"
+    }
+  },
+  "verdict": "VNEXT_INDEPENDENTLY_QUALIFIED_SAME_ORACLE_NO_REGRESSION",
+  "limitation": "Independent adjudicator signature (BX03) still required; this artifact binds the machine facts."
+}

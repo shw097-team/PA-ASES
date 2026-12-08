@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "kind": "AC_TEST_MATRIX_R25",
+  "recorded_at_taipei": "2026-12-09T02:45:00+08:00",
+  "source": {
+    "junit": "pytest-r25.xml",
+    "junit_sha256": "67d46e3a3c7707862edf0dedc34b0b1d660a9ccb0bd18c544abe9a39069c082d",
+    "command": "python -m pytest product/tests -q",
+    "tree": "worktrees/r25-2026-12-08 (PR #8 branch session-2026-12-07-product @ cbae14c)"
+  },
+  "totals": {
+    "tests": 72,
+    "pass": 71,
+    "fail": 0,
+    "skip": 1
+  },
+  "skip_detail": [
+    {
+      "test": "test_thin_chain_end_to_end",
+      "reason": "loopback socket denied by sandbox; the thin chain runs in the escalated acceptance path (evidence/ac08-chain, evidence/clean-chain)",
+      "covered_elsewhere": true,
+      "critical": false
+    }
+  ],
+  "requirements": {
+    "REQ-004": {
+      "tests": [
+        "test_bundle_info_summary",
+        "test_compile_twice_same_content",
+        "test_revise_twice_same_content",
+        "test_legacy_bundle_without_content_digest_validates",
+        "test_stale_content_digest_is_detectable",
+        "test_dist_content_stable_and_install_works",
+        "test_stale_dist_content_digest_is_detectable",
+        "test_compile_creates_four_packs_and_valid_bundle",
+        "test_bundle_rejects_tamper_duplicate_and_escape",
+        "test_import_is_atomic_on_rejection",
+        "test_import_and_current_pointer",
+        "test_revise_keeps_base_and_records_affected_cases"
+      ],
+      "pass": 12,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-023": {
+      "tests": [
+        "test_bundle_info_summary",
+        "test_compile_twice_same_content",
+        "test_revise_twice_same_content",
+        "test_thin_chain_end_to_end"
+      ],
+      "pass": 3,
+      "fail": 0,
+      "skip": 1,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-012": {
+      "tests": [
+        "test_stale_content_digest_is_detectable",
+        "test_stale_dist_content_digest_is_detectable",
+        "test_exact_set_rejects_missing_and_duplicates",
+        "test_verdict_and_consumer_detects_stale_and_tamper",
+        "test_readiness_holds_when_oracle_inside_subject",
+        "test_p0_04_catches_truncated_content",
+        "test_p0_16_catches_missing_dedupe",
+        "test_evaluate_uses_frozen_threshold"
+      ],
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-021": {
+      "tests": [
+        "test_dist_content_stable_and_install_works"
+      ],
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-002": {
+      "tests": [
+        "test_discovery_classifies_and_blocks_on_blocking_missing"
+      ],
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-014": {
+      "tests": [
+        "test_bundle_rejects_tamper_duplicate_and_escape",
+        "test_verdict_and_consumer_detects_stale_and_tamper",
+        "test_p0_18_invalid_category_rejected",
+        "test_p0_21_illegal_state_rejected",
+        "test_p0_36_errors_plain_language_no_secrets",
+        "test_p0_37_invalid_utf8_zero_write",
+        "test_p0_38_size_limit_exact_and_plus_one",
+        "test_p0_41_unknown_ids_rejected",
+        "test_p0_42_44_path_and_filename_attacks",
+        "test_p0_45_secret_not_in_logs",
+        "test_semantic_action_pep_and_idempotency"
+      ],
+      "pass": 11,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-015": {
+      "tests": [
+        "test_import_is_atomic_on_rejection",
+        "test_unknown_blocks_until_reconciled",
+        "test_same_cause_brake_and_retry_exhaustion",
+        "test_p0_24_persistence_across_reopen",
+        "test_p0_25_relations_survive_restart",
+        "test_p0_26_30_backup_restore_and_corrupt_rejected",
+        "test_p0_46_47_48_no_network_idempotent_resume",
+        "test_p0_50_delivery_recoverable"
+      ],
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-010": {
+      "tests": [
+        "test_import_and_current_pointer"
+      ],
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-024": {
+      "tests": [
+        "test_revise_keeps_base_and_records_affected_cases",
+        "test_new_project_taskref_registry",
+        "test_metadata_only_is_partial",
+        "test_functional_evidence_promotes",
+        "test_guide_without_check_is_partial",
+        "test_p0_49_regression_after_change"
+      ],
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-011": {
+      "tests": [
+        "test_dag_rejects_cycles"
+      ],
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-006": {
+      "tests": [
+        "test_executor_stops_and_resumes_without_redo",
+        "test_thin_chain_end_to_end",
+        "test_same_cause_brake_and_retry_exhaustion"
+      ],
+      "pass": 2,
+      "fail": 0,
+      "skip": 1,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-007": {
+      "tests": [
+        "test_executor_stops_and_resumes_without_redo"
+      ],
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-025": {
+      "tests": [
+        "test_new_project_taskref_registry"
+      ],
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-026": {
+      "tests": [
+        "test_p0_04_catches_truncated_content",
+        "test_p0_16_catches_missing_dedupe",
+        "test_p0_01_create_saves_bytes_name_and_id",
+        "test_p0_02_two_documents_queryable",
+        "test_p0_03_list_all_active",
+        "test_p0_04_detail_matches_original_bytes",
+        "test_p0_05_patch_title_only_that_document",
+        "test_p0_06_to_09_categories_and_tags",
+        "test_p0_10_other_links_untouched",
+        "test_p0_11_13_search_and_filters",
+        "test_p0_14_export_contract",
+        "test_p0_15_soft_delete_hidden",
+        "test_p0_16_same_bytes_deduplicated_and_metadata_kept",
+        "test_p0_17_same_name_different_bytes_not_merged",
+        "test_p0_18_invalid_category_rejected",
+        "test_p0_19_20_no_phantom_rows",
+        "test_p0_21_illegal_state_rejected",
+        "test_p0_22_23_tag_unique_and_export_consistent",
+        "test_p0_24_persistence_across_reopen",
+        "test_p0_25_relations_survive_restart",
+        "test_p0_26_30_backup_restore_and_corrupt_rejected",
+        "test_p0_31_32_http_ui_operable",
+        "test_ui_category_and_filter",
+        "test_history_records_each_revision",
+        "test_integrity_check_reports_ok",
+        "test_p0_33_refresh_state_matches_data",
+        "test_p0_34_fixed_fixture_results",
+        "test_p0_35_export_file_reopenable",
+        "test_p0_36_errors_plain_language_no_secrets",
+        "test_p0_37_invalid_utf8_zero_write",
+        "test_p0_38_size_limit_exact_and_plus_one",
+        "test_p0_39_empty_and_whitespace_rejected",
+        "test_p0_41_unknown_ids_rejected",
+        "test_p0_42_44_path_and_filename_attacks",
+        "test_p0_45_secret_not_in_logs",
+        "test_p0_46_47_48_no_network_idempotent_resume",
+        "test_p0_49_regression_after_change",
+        "test_p0_50_delivery_recoverable"
+      ],
+      "pass": 38,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-001": {
+      "tests": [
+        "test_p0_31_32_http_ui_operable",
+        "test_ui_category_and_filter",
+        "test_p0_36_errors_plain_language_no_secrets"
+      ],
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-005": {
+      "tests": [
+        "test_p0_46_47_48_no_network_idempotent_resume"
+      ],
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-016": {
+      "tests": [
+        "test_point_in_time_and_replay",
+        "test_fill_dedupe_and_kill",
+        "test_idempotent_quant_state"
+      ],
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-017": {
+      "tests": [
+        "test_point_in_time_and_replay",
+        "test_semantic_types_aliases_and_times",
+        "test_semantic_action_pep_and_idempotency",
+        "test_semantic_migration_and_delete"
+      ],
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-027": {
+      "tests": [
+        "test_fill_dedupe_and_kill"
+      ],
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    },
+    "REQ-018": {
+      "tests": [
+        "test_preregister_required_fields",
+        "test_trial_cap_and_holdout_once",
+        "test_evaluate_uses_frozen_threshold"
+      ],
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "critical_fail": 0,
+      "executed": true,
+      "required_tests_positive": true
+    }
+  },
+  "requirements_without_direct_test": [
+    "REQ-003",
+    "REQ-008",
+    "REQ-009",
+    "REQ-013",
+    "REQ-019",
+    "REQ-020",
+    "REQ-022"
+  ],
+  "unmapped_tests": [],
+  "aggregate": {
+    "critical_fail": 0,
+    "critical_skip": 0,
+    "every_requirement_with_direct_test": false,
+    "note": "Requirements without a direct unit/integration test are covered by protected product-subject cases and host evidence; see CASE-DOCKET-R25."
+  },
+  "verdict": "AGGREGATE_TESTS_EXECUTED"
+}

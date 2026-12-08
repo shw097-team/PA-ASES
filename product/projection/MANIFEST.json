@@ -9,6 +9,11 @@
       "bytes": 4028
     },
     {
+      "path": "evidence/AC-TEST-MATRIX-R25.json",
+      "sha256": "01223088b7c4f7e6a29d36b2ec2389d50aabad0c61dac78e53a21d7b85fbc891",
+      "bytes": 10410
+    },
+    {
       "path": "evidence/AC08-EVIDENCE.json",
       "sha256": "4cff06511e9442a4a5cb6f86e3ccae9c87ec04f1be6fe5e7a3b40ffa54bc4a1e",
       "bytes": 1126
@@ -129,9 +134,24 @@
       "bytes": 1849
     },
     {
+      "path": "evidence/BX03-REGRESSION-R25.json",
+      "sha256": "7188b6d60b23bf673ff6d24f32697e4a397b6dfff8b4044332ad448c9404d713",
+      "bytes": 2261
+    },
+    {
+      "path": "evidence/BX08-REPAIR-DIFF-R25.json",
+      "sha256": "3784fbea367c631f671ec6964af6aa5cb5e6d4e91a9087c312cf4ca8aff372d5",
+      "bytes": 1976
+    },
+    {
       "path": "evidence/BX08-TASKREF-FAULT-R25.json",
       "sha256": "66660c3cc012785ecc0f5dfd830a019d9482655a654f953d4c777c650e30a837",
       "bytes": 1221
+    },
+    {
+      "path": "evidence/BX09-SAME-VERSION-R25.json",
+      "sha256": "eaf75faf44a3cd1f43b6b4a839a8828ed19c86140232bb0d78b40507a31e349b",
+      "bytes": 935
     },
     {
       "path": "evidence/BX09-TASKREF-LKG.json",
@@ -177,6 +197,16 @@
       "path": "evidence/CANDIDATE.json",
       "sha256": "4d68e1e26b939dda62782097402e982ecb583cbeff5a5abb1a49d6ced898b2ee",
       "bytes": 2003
+    },
+    {
+      "path": "evidence/CASE-DOCKET-R25.json",
+      "sha256": "3999811f4b4ecfe280a35b67a75bfe5f9bee77e8dd6b5ff089fe43f3d9f260b3",
+      "bytes": 84012
+    },
+    {
+      "path": "evidence/CASE-DOCKET-R25.md",
+      "sha256": "e72e2db0e69ec69cdec66e79d7b5c13a3614f3f15269b232695b40f17f5639e7",
+      "bytes": 37317
     },
     {
       "path": "evidence/CHANGE-REQUEST-determinism-r21.md",
@@ -469,6 +499,11 @@
       "bytes": 2898
     },
     {
+      "path": "evidence/OWNER-INTERVENTION-R25.json",
+      "sha256": "82a1f846dd74c300bfdaecae0f4514c4d71127a35e6fb29b3223a5379bcfa28a",
+      "bytes": 1990
+    },
+    {
       "path": "evidence/PB-G01-AUDIT.json",
       "sha256": "651b16a07d8b7bf480b754fb8912d7fb34b7a61d2a4226973168f48bcd653bc6",
       "bytes": 5391
@@ -742,6 +777,11 @@
       "path": "evidence/REBUILD-V34B.json",
       "sha256": "cf44a14c71ac25e567cc9f7c1a106f4aa3aaab6a895411ec941178ac4a71b459",
       "bytes": 1775
+    },
+    {
+      "path": "evidence/RELEASE-GATE-R25.json",
+      "sha256": "6cee7a85f5eb1159162545b021c480705778ea36490d84c0bf030f4ef2987640",
+      "bytes": 13424
     },
     {
       "path": "evidence/REMAINING-ADJUDICATION.json",

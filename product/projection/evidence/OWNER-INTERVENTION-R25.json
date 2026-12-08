@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "kind": "OWNER_INTERVENTION_MEASUREMENT",
+  "recorded_at_taipei": "2026-12-09T02:55:00+08:00",
+  "instrument": {
+    "unit": "executor event",
+    "source": "state/events.jsonl per autopilot run",
+    "intervention_event_kinds": [
+      "ApprovalRequest",
+      "AwaitingOwner",
+      "HumanRequired",
+      "NeedsInput",
+      "OwnerIntervention"
+    ],
+    "rule": "an owner intervention exists only when the executor emits a human-input/approval event; technical delegation never emits one"
+  },
+  "runs": [
+    {
+      "run": "cw-bmk-native/exec",
+      "events": {
+        "RunStarted": 3,
+        "TaskApplied": 3
+      },
+      "task_statuses": {
+        "T01": "APPLIED",
+        "T02": "APPLIED",
+        "T03": "APPLIED"
+      },
+      "completed": true,
+      "owner_interventions": 0
+    },
+    {
+      "run": "cw-bmk-native/exec-interrupt",
+      "events": {
+        "RunStarted": 3,
+        "TaskApplied": 3
+      },
+      "task_statuses": {
+        "T01": "APPLIED",
+        "T02": "APPLIED",
+        "T03": "APPLIED"
+      },
+      "completed": true,
+      "owner_interventions": 0
+    },
+    {
+      "run": "cw-bmk-native/exec-fault",
+      "events": {
+        "RunStarted": 4,
+        "TaskApplied": 3,
+        "TaskFailed": 1
+      },
+      "task_statuses": {
+        "T01": "APPLIED",
+        "T02": "APPLIED",
+        "T03": "APPLIED"
+      },
+      "completed": true,
+      "owner_interventions": 0
+    }
+  ],
+  "totals": {
+    "runs_measured": 3,
+    "events": 20,
+    "owner_interventions": 0,
+    "runs_completed_without_intervention": 3
+  },
+  "session_level": {
+    "owner_turns_during_autonomous_construction": 0,
+    "note": "The continuation turn that produced this measurement had no Owner message; Owner input was limited to adoption/authorization statements."
+  },
+  "verdict": "MEASURED_ZERO_OWNER_INTERVENTIONS",
+  "limitation": "Adjudication of the instrument against the frozen rule remains with the independent authority."
+}

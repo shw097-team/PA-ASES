@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "kind": "BX08_TASKREF_FAULT_REPAIR_DETAIL",
+  "recorded_at_taipei": "2026-12-09T02:18:00+08:00",
+  "candidate": "c86e658234d050f2262f52d8ac030074f9b6503d",
+  "fault": {
+    "task": "T02",
+    "code": "raise RuntimeError('seeded fault: bmk CLI writer failed')"
+  },
+  "repair": {
+    "task": "T02",
+    "code": "(project / 'bmk.py').write_bytes((TEMPLATES / 'bmk.py').read_bytes())",
+    "scope": "T02 implementation only; fixture/oracle unchanged"
+  },
+  "checkpoint_after_repair": {
+    "task": "T02",
+    "status": "APPLIED",
+    "attempt": 2,
+    "input_digest": "1f743c3b74a9af8d4dfd1aa27ec4e779dad36f7f312a62daf52f0afee5cb6a7e",
+    "detail": {
+      "ok": true,
+      "task": "T02",
+      "wrote": [
+        "bmk.py"
+      ]
+    },
+    "at": "2026-12-09T00:18:36+0800"
+  },
+  "events": [
+    {
+      "at": "2026-12-09T00:18:26+0800",
+      "attempt": 1,
+      "event": "RunStarted",
+      "task": "T01"
+    },
+    {
+      "at": "2026-12-09T00:18:26+0800",
+      "attempt": 1,
+      "event": "TaskApplied",
+      "task": "T01"
+    },
+    {
+      "at": "2026-12-09T00:18:26+0800",
+      "attempt": 1,
+      "event": "RunStarted",
+      "task": "T02"
+    },
+    {
+      "at": "2026-12-09T00:18:26+0800",
+      "attempt": 1,
+      "error": "RuntimeError: seeded fault: bmk CLI writer failed",
+      "event": "TaskFailed",
+      "task": "T02"
+    },
+    {
+      "at": "2026-12-09T00:18:36+0800",
+      "attempt": 2,
+      "event": "RunStarted",
+      "task": "T02"
+    },
+    {
+      "at": "2026-12-09T00:18:36+0800",
+      "attempt": 2,
+      "event": "TaskApplied",
+      "task": "T02"
+    },
+    {
+      "at": "2026-12-09T00:18:36+0800",
+      "attempt": 1,
+      "event": "RunStarted",
+      "task": "T03"
+    },
+    {
+      "at": "2026-12-09T00:18:36+0800",
+      "attempt": 1,
+      "event": "TaskApplied",
+      "task": "T03"
+    }
+  ],
+  "tests": "bmk A1-A3 3/3 PASS after repair",
+  "verdict": "FAULT_REPAIR_CONTENT_AND_EVENTS_RECORDED"
+}
