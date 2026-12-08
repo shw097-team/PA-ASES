@@ -10,6 +10,7 @@ from pathlib import Path
 from . import __version__, cases
 from .assure import consume, readiness, run_exact_set
 from .bundle import import_bundle, validate_bundle
+from .bundle_info import summary
 from .chain import THIN, run_thin_chain
 from .compiler import compile_bundle, revise
 from .deliver import build_dist, install, rollback
@@ -59,6 +60,9 @@ def main(argv=None) -> int:
 
     s = sub.add_parser("status", help="讀回 checkpoints")
     s.add_argument("--root", required=True)
+
+    bi = sub.add_parser("bundle-info", help="讀回 bundle 摘要")
+    bi.add_argument("--bundle", required=True)
 
     ar = sub.add_parser("assure-readiness", help="切片開工前的 readiness 檢查")
     ar.add_argument("--bundle", required=True)
@@ -136,6 +140,8 @@ def main(argv=None) -> int:
             _print(Executor(root / "state", task_map,
                             Budget(a.max_tasks, a.max_seconds)).run(
                 dag, current["bundle_digest"], stop_after=a.stop_after))
+        elif a.cmd == "bundle-info":
+            _print(summary(Path(a.bundle)))
         elif a.cmd == "status":
             root = Path(a.root)
             current = read_json(root / "current.json")
