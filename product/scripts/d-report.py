@@ -31,6 +31,7 @@ def build(product: Path, evidence: Path) -> dict:
     cw_plugins = cw.get("plugins") or []
     guide = load(ev / "GUIDE-CHECK.json") or {}
     deliver = load(ev / "DELIVER-R22-LOCAL.json") or {}
+    d10 = load(ev / "D10-SCOPE-DECISION.json") or {}
 
     def triggered(name, surface):
         return any(p.get("name") == name and p.get("surface") == surface
@@ -87,7 +88,11 @@ def build(product: Path, evidence: Path) -> dict:
                 "status": "PROVEN" if formal_50 else "PARTIAL",
                 "evidence": "QUALIFICATION-B5-FORMAL.json (53 protected cases incl. P0-01..50)"},
         "D10": {"item": "PoC1/2 or explicit no-qualification",
-                "status": "PARTIAL", "evidence": "QS synthetic; live/real-asset scope not applicable"},
+                "status": "PROVEN" if (
+                    ((d10.get("decision") or {}).get("synthetic") or {}).get("status") == "IN_SCOPE"
+                    and ((d10.get("decision") or {}).get("live") or {}).get("status") == "OUT_OF_SCOPE"
+                    and formal_thin) else "PARTIAL",
+                "evidence": "D10-SCOPE-DECISION.json (synthetic IN_SCOPE, live OUT_OF_SCOPE)"},
         "D11": {"item": "real vN to vN+1",
                 "status": "PROVEN" if (b5 and b5.get("vn_plus_one")) else "HOLD",
                 "evidence": "vN 04e3230 -> vN+1 a6a7339; both protected PASS"},
