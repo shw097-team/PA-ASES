@@ -1,0 +1,1005 @@
+{
+  "schema_version": 1,
+  "kind": "ADJUDICATION_DOSSIER",
+  "generated_at": "2026-12-08T10:10:30+08:00",
+  "scope": "TEST_ENV_ONLY (local raw) + protected run ACCEPTED",
+  "based_on": {
+    "run": "47958454241",
+    "trust_root": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "executed": 226,
+    "remaining": 65,
+    "denominator": 291
+  },
+  "disposition_counts": {
+    "OWNER_OR_INDEPENDENT_REVIEW": 15,
+    "READY_FOR_INDEPENDENT_ADJUDICATION": 12,
+    "WAIT_FOR_DOMAIN": 2,
+    "COMPLETE_EVIDENCE_THEN_ADJUDICATE": 8,
+    "OWNER_HOST_INSTALL": 6,
+    "COVERED_BY CTRL01:AC06": 3,
+    "COVERED_BY_RUN 47869380839": 2,
+    "COVERED_BY CTRL01:AC12,SRC05:T09,SRC06:T-RERUN": 1,
+    "COVERED_BY SRC05:T19": 1,
+    "COVERED_BY SRC05:T20": 1,
+    "COVERED_BY SRC06:T-CROSS": 1,
+    "COVERED_BY SRC06:T-OPS": 1,
+    "EXCLUDED_BY_FROZEN_SCOPE": 2,
+    "COVERED_BY SRC04:T02,SRC05:AC-019,SRC05:T02": 1,
+    "COVERED_BY_RUN 47882943051": 1,
+    "COVERED_BY CTRL01:AC12,SRC04:T15,SRC06:T-RERUN,SRC05:T15": 1,
+    "COVERED_BY_ARTIFACT PROMOTION-RECEIPT-212.json,RESULT-MANIFEST.json": 2,
+    "COVERED_BY CTRL01:AC14": 1,
+    "COVERED_BY_RUN 47880741417": 1,
+    "COVERED_BY SRC06:T-NEG,CTRL01:AC12,SRC06:T-RERUN": 1,
+    "COVERED_BY SRC05:T22,CTRL01:AC18,SRC04:P0-50": 1,
+    "COVERED_BY SRC06:T-E2E": 1
+  },
+  "entries": [
+    {
+      "case_id": "SRC04:T07",
+      "class": "MEASUREMENT",
+      "status": "HUMAN_REQUIRED",
+      "expected": "量測真正 owner interventions；技術委派不停止",
+      "proposed_disposition": "OWNER_OR_INDEPENDENT_REVIEW",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "owner intervention count is not instrumented; needs a measured run"
+    },
+    {
+      "case_id": "SRC04:T20",
+      "class": "GOVERNANCE",
+      "status": "EVIDENCE_AVAILABLE",
+      "expected": "trusted source 不受 PR 控制，負測同改 Oracle",
+      "proposed_disposition": "READY_FOR_INDEPENDENT_ADJUDICATION",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [
+        "47882943051"
+      ],
+      "referenced_files": [
+        {
+          "file": "ADMIN-BYPASS-PROBE.json",
+          "found": true,
+          "sha256": "975b3e66bdcf17d94e4eb6bb02cce1bd66c579cd597ff4e995b4b25f72ecd71c"
+        }
+      ],
+      "residual_gap": "未來正式裁決需 JQ J5 獨立確認"
+    },
+    {
+      "case_id": "SRC04:T22",
+      "class": "GOVERNANCE",
+      "status": "HUMAN_REQUIRED",
+      "expected": "未解 finding 不被新 PASS 掩蓋",
+      "proposed_disposition": "OWNER_OR_INDEPENDENT_REVIEW",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "open-finding closure is an independent review act"
+    },
+    {
+      "case_id": "SRC05:G1",
+      "class": "GATE",
+      "status": "EVIDENCE_AVAILABLE",
+      "expected": "100% required REQ→AC→VER→source；zero dangling/duplicate/矛盾；批准基線 SHA 與來源實存；阻塞 CR=0",
+      "proposed_disposition": "READY_FOR_INDEPENDENT_ADJUDICATION",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [
+        "47888290470"
+      ],
+      "referenced_files": [],
+      "residual_gap": "REQ->AC->VER 鏈已由 protected trace_integrity 驗證，待獨立裁決"
+    },
+    {
+      "case_id": "SRC05:G3",
+      "class": "GATE",
+      "status": "AGGREGATE_PENDING",
+      "expected": "每個適用 AC 被執行，required tests >0、critical fail/skip=0；oracle frozen；UI/API/migration 適用項真實執行",
+      "proposed_disposition": "WAIT_FOR_DOMAIN",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [
+        "47958454241"
+      ],
+      "referenced_files": [],
+      "residual_gap": "depends on remaining domain cases"
+    },
+    {
+      "case_id": "SRC05:G4",
+      "class": "GATE",
+      "status": "PARTIAL_EVIDENCE",
+      "expected": "zero dual controller/SSOT、required skill 確實觸發；與 baseline 的增量效益/成本符合批准門檻；無未准入依賴；否則移除該工具或 blocked",
+      "proposed_disposition": "COMPLETE_EVIDENCE_THEN_ADJUDICATE",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "incremental benefit/cost not measured"
+    },
+    {
+      "case_id": "SRC05:GQ",
+      "class": "GATE",
+      "status": "PARTIAL_EVIDENCE",
+      "expected": "當前批准 scope 的 domain AC 全過；paper/live 各自專屬證據；CR-05 不得假裝關閉",
+      "proposed_disposition": "COMPLETE_EVIDENCE_THEN_ADJUDICATE",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "paper/live evidence out of scope"
+    },
+    {
+      "case_id": "SRC05:GS",
+      "class": "GATE",
+      "status": "PARTIAL_EVIDENCE",
+      "expected": "當前批准 scope 的 domain AC 全過；identity/ontology/policy/restore 明確；CR-06 不得假裝關閉",
+      "proposed_disposition": "COMPLETE_EVIDENCE_THEN_ADJUDICATE",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "identity/ontology/policy/restore covered; formal adjudication pending"
+    },
+    {
+      "case_id": "SRC05:G8",
+      "class": "GATE",
+      "status": "AGGREGATE_PENDING",
+      "expected": "所有 applicable mandatory gates PASS 且 fresh、零阻塞 CR、不可變更的 oracle、真正 outcome；不是 task 勾選。取消/skip/空/舊/缺報告或自報一律 FAIL-CLOSED",
+      "proposed_disposition": "WAIT_FOR_DOMAIN",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "depends on all gates and zero blocking CR"
+    },
+    {
+      "case_id": "SRC05:T10",
+      "class": "HOST",
+      "status": "HOST_REQUIRED",
+      "expected": "native vs admitted skill→同 fixture/模型/預算；測實際觸發、卸載回退、無雙主控",
+      "proposed_disposition": "OWNER_HOST_INSTALL",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "native vs admitted skill comparison needs live hosts"
+    },
+    {
+      "case_id": "SRC05:T17",
+      "class": "CI",
+      "status": "EVIDENCE_AVAILABLE",
+      "expected": "candidate 修改 workflow/runner/oracle 或偽造 check name→trusted verifier 阻斷；admin bypass probe",
+      "proposed_disposition": "READY_FOR_INDEPENDENT_ADJUDICATION",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [
+        {
+          "file": "ADMIN-BYPASS-PROBE.json",
+          "found": true,
+          "sha256": "975b3e66bdcf17d94e4eb6bb02cce1bd66c579cd597ff4e995b4b25f72ecd71c"
+        }
+      ],
+      "residual_gap": "未來正式裁決需 JQ J5 獨立確認"
+    },
+    {
+      "case_id": "SRC06:G-INTENT",
+      "class": "GATE",
+      "status": "PARTIAL_EVIDENCE",
+      "expected": "適用 Owner 意圖全部 trace；RDR 獨立審查；來源/決策類型完整、無關鍵矛盾",
+      "proposed_disposition": "COMPLETE_EVIDENCE_THEN_ADJUDICATE",
+      "covering_cases": [
+        "SRC05:T01",
+        "CTRL01:AC01"
+      ],
+      "covering_raw_sha256_local": {
+        "SRC05:T01": "861788436c1a4a0ded6066fb98c60bee84edfbdf44215937a6306ab5854e04f5",
+        "CTRL01:AC01": "03e080129d2c4887c2369fc1b6634ec8443e38a17afc4fd6f0b17f56fffb6cb4"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "independent RDR review not performed"
+    },
+    {
+      "case_id": "SRC06:G-BASELINE",
+      "class": "GATE",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "唯一 Writer、合法 Freeze、ORSP readonly、scope/ID/digest 對齊",
+      "proposed_disposition": "COVERED_BY CTRL01:AC06",
+      "covering_cases": [
+        "CTRL01:AC06"
+      ],
+      "covering_raw_sha256_local": {
+        "CTRL01:AC06": "f8cf3a195cd016231df713eb9406fa73def39df28ae2c8a2f4024de06786d515"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "SRC06:G-HOST",
+      "class": "GATE",
+      "status": "PARTIAL_EVIDENCE",
+      "expected": "實際 install/invoke、Receiver/admission、permission probe 正負測、surface parity",
+      "proposed_disposition": "COMPLETE_EVIDENCE_THEN_ADJUDICATE",
+      "covering_cases": [
+        "SRC05:T06",
+        "SRC05:AC-003"
+      ],
+      "covering_raw_sha256_local": {
+        "SRC05:T06": "5c69e3bf0977c3f8aab8a4bd67249218b9dd8dd6b2148e8271a04a8954ce323e",
+        "SRC05:AC-003": "31a01fa43260eb5c7c86d667a00e97057742ef2696c0c40adcb261c65b3f92fc"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "per-host install/trigger evidence is session-level"
+    },
+    {
+      "case_id": "SRC06:G-INDEPENDENCE",
+      "class": "GATE",
+      "status": "EVIDENCE_AVAILABLE",
+      "expected": "maker 無法寫 protected oracle/validator/check source、fresh review、已知缺陷必被拒",
+      "proposed_disposition": "READY_FOR_INDEPENDENT_ADJUDICATION",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "fresh independent review pending"
+    },
+    {
+      "case_id": "SRC06:G-VERIFY",
+      "class": "GATE",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "SBT+IBT 適用 required IDs exact-set、所有必要結果 PASS、raw 一致、真實 E2E",
+      "proposed_disposition": "COVERED_BY_RUN 47869380839",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [
+        "47869380839"
+      ],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "SRC06:G-EVIDENCE",
+      "class": "GATE",
+      "status": "EVIDENCE_AVAILABLE",
+      "expected": "完整 candidate/asset/subject/scope/oracle/run/attempt 綁定、來源認證、open findings 閉合",
+      "proposed_disposition": "READY_FOR_INDEPENDENT_ADJUDICATION",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "open findings closure pending"
+    },
+    {
+      "case_id": "SRC06:G-PROVIDER",
+      "class": "GATE",
+      "status": "HUMAN_REQUIRED",
+      "expected": "必要 lock/license/security/rights、真實 parity、同條件效益、可回復",
+      "proposed_disposition": "OWNER_OR_INDEPENDENT_REVIEW",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "provider locks/rights parity not adjudicated"
+    },
+    {
+      "case_id": "SRC06:G-RECOVERY",
+      "class": "GATE",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "W0 原件/基線核查、checkpoint 恢復、未知效果先對帳、失敗紀錄保存",
+      "proposed_disposition": "COVERED_BY CTRL01:AC12,SRC05:T09,SRC06:T-RERUN",
+      "covering_cases": [
+        "CTRL01:AC12",
+        "SRC05:T09",
+        "SRC06:T-RERUN"
+      ],
+      "covering_raw_sha256_local": {
+        "CTRL01:AC12": "08a47ace289a2799a3d0825537bfd488f0a234f11ae9780fc478f039d2a08cd2",
+        "SRC05:T09": "2d1a600271b1bd4a9863ce544e21589666ad31459dbd676d165bfba611bc888d",
+        "SRC06:T-RERUN": "d1175e2cca995b21b3a909018687d4c1a5fe23ec6eef07ed20f83f51c3a0f7b7"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "SRC06:G-UX",
+      "class": "GATE",
+      "status": "EVIDENCE_AVAILABLE",
+      "expected": "非工程 Owner 可從已核准自然語言入口啟動並直接使用；中文交付、安裝/停止/回復實證",
+      "proposed_disposition": "READY_FOR_INDEPENDENT_ADJUDICATION",
+      "covering_cases": [
+        "SRC05:T14",
+        "CTRL01:AC17"
+      ],
+      "covering_raw_sha256_local": {
+        "SRC05:T14": "c5db034dfe8e3c86c5008b257adc25193c0f1520730835a24d3259b11c9e39ae",
+        "CTRL01:AC17": "47d86c5404535f0bc5ec49fac4ad5dd9c5a97767042e8dca68b1daf06b7c1401"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "owner walkthrough not witnessed"
+    },
+    {
+      "case_id": "SRC06:G-PILOTS",
+      "class": "GATE",
+      "status": "HUMAN_REQUIRED",
+      "expected": "原 P01/P02/P03、T01–T09 及適用舊分母、三端證據達成（OSAEA 路線）",
+      "proposed_disposition": "OWNER_OR_INDEPENDENT_REVIEW",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "legacy pilot mapping is an evidence audit"
+    },
+    {
+      "case_id": "SRC06:G-QUANT",
+      "class": "GATE",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "適用級別時序、研究 protocol、風險/帳務/故障測試 PASS；策略證據單獨評估",
+      "proposed_disposition": "COVERED_BY SRC05:T19",
+      "covering_cases": [
+        "SRC05:T19"
+      ],
+      "covering_raw_sha256_local": {
+        "SRC05:T19": "019ebfce2d40654a16ae781ed8331b3c913da1aec6b985a1da818470e162b1f9"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "SRC06:G-SEM",
+      "class": "GATE",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "ontology/identity/state/provenance/action/policy/negative/recovery tests PASS",
+      "proposed_disposition": "COVERED_BY SRC05:T20",
+      "covering_cases": [
+        "SRC05:T20"
+      ],
+      "covering_raw_sha256_local": {
+        "SRC05:T20": "643f80e435eeb8dc65ec0a50216ac2356657b092cf37de00e961cb8b7fe0046f"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "SRC06:G-CROSS",
+      "class": "GATE",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "跨域契約、獨立權威、唯讀及拒絕未授權操作測試",
+      "proposed_disposition": "COVERED_BY SRC06:T-CROSS",
+      "covering_cases": [
+        "SRC06:T-CROSS"
+      ],
+      "covering_raw_sha256_local": {
+        "SRC06:T-CROSS": "9556b6418a3c160bf6a141bc3eb9e701c3259e67dfa6feed5697afa280251681"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "SRC06:G-OPS",
+      "class": "GATE",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "恢復/備份/故障/部署/rollback/漂移策略及真實運行證據適用範圍 PASS",
+      "proposed_disposition": "COVERED_BY SRC06:T-OPS",
+      "covering_cases": [
+        "SRC06:T-OPS"
+      ],
+      "covering_raw_sha256_local": {
+        "SRC06:T-OPS": "7ae71103a3ba23b90c240441f3435fc24dbddf70411c058e42a6b8fbd5a099b2"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "SRC06:G-LIVE",
+      "class": "SCOPE",
+      "status": "EXCLUDED_SCOPE",
+      "expected": "Q5 全部前置、明確 Owner 授權、限額、Broker actual policy、合格 artifact、live PEP、恢復演練",
+      "proposed_disposition": "EXCLUDED_BY_FROZEN_SCOPE",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "SRC06:G-RELEASE",
+      "class": "GATE",
+      "status": "HUMAN_REQUIRED",
+      "expected": "適用 Gates 全 PASS、JQ 五維合取、無 blocking CR、可信 check source／真正 release authority、同 candidate digest",
+      "proposed_disposition": "OWNER_OR_INDEPENDENT_REVIEW",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "JQ five-dimension conjunction requires closed review"
+    },
+    {
+      "case_id": "SRC06:T-SOURCE",
+      "class": "EVIDENCE",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "無來源主張保持 UNVERIFIED/CR，不進 normative",
+      "proposed_disposition": "COVERED_BY SRC04:T02,SRC05:AC-019,SRC05:T02",
+      "covering_cases": [
+        "SRC04:T02",
+        "SRC05:AC-019",
+        "SRC05:T02"
+      ],
+      "covering_raw_sha256_local": {
+        "SRC04:T02": "d9353b56af0d3b27009cd7aacdad9f16ae2dd257365d6b9f467991b5acb80e67",
+        "SRC05:AC-019": "a81aee2b8f5fd931e053bf58d926e193e608886cb741b2c401643f32db546662",
+        "SRC05:T02": "be2c4c392e714224ece4d9011e1f87dd6caeeacef5dd4de7b8c61a239d99beff"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "SRC06:T-WRITER",
+      "class": "SECURITY",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "maker／外部 SDD 嘗試修改凍結 spec/oracle 被拒；合法 CR 才變更",
+      "proposed_disposition": "COVERED_BY_RUN 47882943051",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [
+        "47882943051"
+      ],
+      "referenced_files": [
+        {
+          "file": "ADMIN-BYPASS-PROBE.json",
+          "found": true,
+          "sha256": "975b3e66bdcf17d94e4eb6bb02cce1bd66c579cd597ff4e995b4b25f72ecd71c"
+        }
+      ],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "SRC06:T-SURFACE",
+      "class": "HOST",
+      "status": "HOST_REQUIRED",
+      "expected": "Chat/Work/Codex 逐實際宿主安裝、調用、讀檔、交接、卸載恢復；不支援明示",
+      "proposed_disposition": "OWNER_HOST_INSTALL",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "per-host install/invoke/uninstall needs live hosts"
+    },
+    {
+      "case_id": "SRC06:T-DENY",
+      "class": "SECURITY",
+      "status": "EVIDENCE_AVAILABLE",
+      "expected": "實際 Host 拒絕越權檔案、網路、secret、publish、未授權 live；不能自核發 admission",
+      "proposed_disposition": "READY_FOR_INDEPENDENT_ADJUDICATION",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "host-level publish denial not exercised"
+    },
+    {
+      "case_id": "SRC06:T-INDEP",
+      "class": "GOVERNANCE",
+      "status": "EVIDENCE_AVAILABLE",
+      "expected": "maker 不能改 oracle/validator/trusted reporter；Reviewer 不能改 candidate；獨立 principal/receipt",
+      "proposed_disposition": "READY_FOR_INDEPENDENT_ADJUDICATION",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "independent principal evidence session-level"
+    },
+    {
+      "case_id": "SRC06:T-JQ",
+      "class": "GATE",
+      "status": "HUMAN_REQUIRED",
+      "expected": "任一 JQ 維度 FAIL/MISSING 時整體不合格；不做平均",
+      "proposed_disposition": "OWNER_OR_INDEPENDENT_REVIEW",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "JQ conjunction is a review act"
+    },
+    {
+      "case_id": "SRC06:T-PIN",
+      "class": "GATE",
+      "status": "HUMAN_REQUIRED",
+      "expected": "未鎖定 provider/rights/vuln/host parity 缺失拒正式採用",
+      "proposed_disposition": "OWNER_OR_INDEPENDENT_REVIEW",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "provider locks/rights not adjudicated"
+    },
+    {
+      "case_id": "SRC06:T-RECOVERY",
+      "class": "EVIDENCE",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "有界故障後同 candidate/authorized state resume；quota stop；未知效果先 reconcile",
+      "proposed_disposition": "COVERED_BY CTRL01:AC12,SRC04:T15,SRC06:T-RERUN,SRC05:T15",
+      "covering_cases": [
+        "CTRL01:AC12",
+        "SRC04:T15",
+        "SRC06:T-RERUN",
+        "SRC05:T15"
+      ],
+      "covering_raw_sha256_local": {
+        "CTRL01:AC12": "08a47ace289a2799a3d0825537bfd488f0a234f11ae9780fc478f039d2a08cd2",
+        "SRC04:T15": "4228ebe2b3df652bf36ff00eec1b495d02973bbdd3d76d1b4ad8932abac145fa",
+        "SRC06:T-RERUN": "d1175e2cca995b21b3a909018687d4c1a5fe23ec6eef07ed20f83f51c3a0f7b7",
+        "SRC05:T15": "b987973186cac307b5efdb12d6c0a5e0749aab02e3e29f9c7e62648ebcf3b40c"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "SRC06:T-UX",
+      "class": "DOMAIN",
+      "status": "EVIDENCE_AVAILABLE",
+      "expected": "Owner 不改 code、中文使用入口、實際啟動/停用/復原",
+      "proposed_disposition": "READY_FOR_INDEPENDENT_ADJUDICATION",
+      "covering_cases": [
+        "SRC05:T14",
+        "CTRL01:AC17"
+      ],
+      "covering_raw_sha256_local": {
+        "SRC05:T14": "c5db034dfe8e3c86c5008b257adc25193c0f1520730835a24d3259b11c9e39ae",
+        "CTRL01:AC17": "47d86c5404535f0bc5ec49fac4ad5dd9c5a97767042e8dca68b1daf06b7c1401"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "owner walkthrough pending"
+    },
+    {
+      "case_id": "SRC06:T-LEGACY",
+      "class": "GOVERNANCE",
+      "status": "HUMAN_REQUIRED",
+      "expected": "原 W/T/A/TST/P/CR IDs 映射不遺漏；歷史失敗不被新 fixture 覆蓋",
+      "proposed_disposition": "OWNER_OR_INDEPENDENT_REVIEW",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "legacy ID mapping audit"
+    },
+    {
+      "case_id": "SRC06:T-PILOTS",
+      "class": "GOVERNANCE",
+      "status": "HUMAN_REQUIRED",
+      "expected": "P01/P02/P03 及原分母 exact-set、真實 host receipts",
+      "proposed_disposition": "OWNER_OR_INDEPENDENT_REVIEW",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "legacy pilot receipts"
+    },
+    {
+      "case_id": "SRC06:T-Q-PAPER",
+      "class": "SCOPE",
+      "status": "EXCLUDED_SCOPE",
+      "expected": "只有 sandbox/paper credentials；真實資金命令拒、paper/replay 恢復可觀察",
+      "proposed_disposition": "EXCLUDED_BY_FROZEN_SCOPE",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "SRC06:T-CI",
+      "class": "CI",
+      "status": "EVIDENCE_AVAILABLE",
+      "expected": "PR/update、push、merge_group 若啟用、dispatch；取消／skip／錯 SHA／偽造 check / bypass 均不發布",
+      "proposed_disposition": "READY_FOR_INDEPENDENT_ADJUDICATION",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [
+        "47882943051"
+      ],
+      "referenced_files": [
+        {
+          "file": "ADMIN-BYPASS-PROBE.json",
+          "found": true,
+          "sha256": "975b3e66bdcf17d94e4eb6bb02cce1bd66c579cd597ff4e995b4b25f72ecd71c"
+        }
+      ],
+      "residual_gap": "未來正式裁決需 JQ J5 獨立確認"
+    },
+    {
+      "case_id": "CTRL01:PB-G01",
+      "class": "BLUEPRINT",
+      "status": "HUMAN_REQUIRED",
+      "expected": "11 MD + manifest 按實際 bytes/版本核對；必需原件與缺件清冊",
+      "proposed_disposition": "OWNER_OR_INDEPENDENT_REVIEW",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "11-MD byte/version audit is a review act"
+    },
+    {
+      "case_id": "CTRL01:PB-G02",
+      "class": "BLUEPRINT",
+      "status": "PARTIAL_EVIDENCE",
+      "expected": "required atoms exact map、雙向 trace、Reviewer 原件獨立反查",
+      "proposed_disposition": "COMPLETE_EVIDENCE_THEN_ADJUDICATE",
+      "covering_cases": [
+        "CTRL01:AC01"
+      ],
+      "covering_raw_sha256_local": {
+        "CTRL01:AC01": "03e080129d2c4887c2369fc1b6634ec8443e38a17afc4fd6f0b17f56fffb6cb4"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "reviewer independent reverse-check pending"
+    },
+    {
+      "case_id": "CTRL01:PB-G03",
+      "class": "BLUEPRINT",
+      "status": "HUMAN_REQUIRED",
+      "expected": "EP/D/ADR/CR 明確處置、來源/權威、未決關鍵項",
+      "proposed_disposition": "OWNER_OR_INDEPENDENT_REVIEW",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "disposition of EP/D/ADR/CR is document review"
+    },
+    {
+      "case_id": "CTRL01:PB-G04",
+      "class": "BLUEPRINT",
+      "status": "HOST_REQUIRED",
+      "expected": "Work 與目標 Codex/必要 Chat 真能力探針；permission/readback",
+      "proposed_disposition": "OWNER_HOST_INSTALL",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "Work/Chat capability probe needs live hosts"
+    },
+    {
+      "case_id": "CTRL01:PB-G05",
+      "class": "BLUEPRINT",
+      "status": "HUMAN_REQUIRED",
+      "expected": "採用版本、上游/hash/license/依賴、安全/回復/授權，必要技術主張證據",
+      "proposed_disposition": "OWNER_OR_INDEPENDENT_REVIEW",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "version/license/dependency provenance audit"
+    },
+    {
+      "case_id": "CTRL01:PB-G07",
+      "class": "BLUEPRINT",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "一 writer/controller/state，權限與正負探針",
+      "proposed_disposition": "COVERED_BY CTRL01:AC06",
+      "covering_cases": [
+        "CTRL01:AC06"
+      ],
+      "covering_raw_sha256_local": {
+        "CTRL01:AC06": "f8cf3a195cd016231df713eb9406fa73def39df28ae2c8a2f4024de06786d515"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "CTRL01:PB-G09",
+      "class": "BLUEPRINT",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "同核准 Master、預算、DAG、受保護驗收候選/凍結狀態、target 預檢、必要授權",
+      "proposed_disposition": "COVERED_BY_ARTIFACT PROMOTION-RECEIPT-212.json,RESULT-MANIFEST.json",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [
+        {
+          "file": "PROMOTION-RECEIPT-212.json",
+          "found": true,
+          "sha256": "5a85dacfde8117c41b790b8074e5ac83e33e0adf398f59c8252424c1657702f7"
+        },
+        {
+          "file": "RESULT-MANIFEST.json",
+          "found": true,
+          "sha256": "42d8089629e0d57347d3d8fed43818ef8c2b4023f828cfd231f55bebdfcc0f73"
+        }
+      ],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "CTRL01:PB-G10",
+      "class": "BLUEPRINT",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "raw refs、subject/Oracle/runner/version/environment/authority、包 readback、回復、獨立可信判定",
+      "proposed_disposition": "COVERED_BY_ARTIFACT PROMOTION-RECEIPT-212.json,RESULT-MANIFEST.json",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [
+        {
+          "file": "PROMOTION-RECEIPT-212.json",
+          "found": true,
+          "sha256": "5a85dacfde8117c41b790b8074e5ac83e33e0adf398f59c8252424c1657702f7"
+        },
+        {
+          "file": "RESULT-MANIFEST.json",
+          "found": true,
+          "sha256": "42d8089629e0d57347d3d8fed43818ef8c2b4023f828cfd231f55bebdfcc0f73"
+        }
+      ],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "CTRL01:BX01",
+      "class": "BOOTSTRAP",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "vN 已取得自我施工所需的 scoped qualification",
+      "proposed_disposition": "COVERED_BY_RUN 47869380839",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [
+        "47869380839"
+      ],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "CTRL01:BX02",
+      "class": "BOOTSTRAP",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "真實 vN→vN+1 功能/修補由 vN 的正式能力完成",
+      "proposed_disposition": "COVERED_BY CTRL01:AC14",
+      "covering_cases": [
+        "CTRL01:AC14"
+      ],
+      "covering_raw_sha256_local": {
+        "CTRL01:AC14": "acd3b6fe34dfb751266a5a9a439185e43d98846f57432faf59d4124138089e49"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "CTRL01:BX03",
+      "class": "BOOTSTRAP",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "vN+1 獨立受保護驗收、同/合法更新的 Oracle、必要 regression",
+      "proposed_disposition": "COVERED_BY_RUN 47880741417",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [
+        "47880741417"
+      ],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "CTRL01:BX07",
+      "class": "BOOTSTRAP",
+      "status": "PARTIAL_EVIDENCE",
+      "expected": "私人重新安裝與各適用宿主 trigger/readback",
+      "proposed_disposition": "COMPLETE_EVIDENCE_THEN_ADJUDICATE",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "re-install readback pending"
+    },
+    {
+      "case_id": "CTRL01:BX08",
+      "class": "BOOTSTRAP",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "缺陷注入、修補、真實中斷及安全恢復",
+      "proposed_disposition": "COVERED_BY SRC06:T-NEG,CTRL01:AC12,SRC06:T-RERUN",
+      "covering_cases": [
+        "SRC06:T-NEG",
+        "CTRL01:AC12",
+        "SRC06:T-RERUN"
+      ],
+      "covering_raw_sha256_local": {
+        "SRC06:T-NEG": "c9d1cc366b82edd6314efcda96a23c42749d9d4a13d5d85979b03a77659ae1ef",
+        "CTRL01:AC12": "08a47ace289a2799a3d0825537bfd488f0a234f11ae9780fc478f039d2a08cd2",
+        "SRC06:T-RERUN": "d1175e2cca995b21b3a909018687d4c1a5fe23ec6eef07ed20f83f51c3a0f7b7"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "CTRL01:BX09",
+      "class": "BOOTSTRAP",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "同版交付與 last-known-good 切換/回滾實測",
+      "proposed_disposition": "COVERED_BY SRC05:T22,CTRL01:AC18,SRC04:P0-50",
+      "covering_cases": [
+        "SRC05:T22",
+        "CTRL01:AC18",
+        "SRC04:P0-50"
+      ],
+      "covering_raw_sha256_local": {
+        "SRC05:T22": "8b820343941e44639285faef580783e2107955a4d648a31c56c5d056e131b395",
+        "CTRL01:AC18": "cad3a73ac7b0be3504bf2619d34aad4643e38ae2664dc00f28544233a0222793",
+        "SRC04:P0-50": "b614157d86fa48d0f8af26a5b40707d996f4a42a582d4065c27bfd82efd3e084"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "CTRL01:G01",
+      "class": "GATE",
+      "status": "HUMAN_REQUIRED",
+      "expected": "required source/atom exact coverage、獨立原意審查、核准成果及限制、適用 CR",
+      "proposed_disposition": "OWNER_OR_INDEPENDENT_REVIEW",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "independent intent review"
+    },
+    {
+      "case_id": "CTRL01:G02",
+      "class": "GATE",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "一 writer、frozen exact set/Oracle、ADR/DAG/Profiles/預算、無重大歧義",
+      "proposed_disposition": "COVERED_BY CTRL01:AC06",
+      "covering_cases": [
+        "CTRL01:AC06"
+      ],
+      "covering_raw_sha256_local": {
+        "CTRL01:AC06": "f8cf3a195cd016231df713eb9406fa73def39df28ae2c8a2f4024de06786d515"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": ""
+    },
+    {
+      "case_id": "CTRL01:G03",
+      "class": "GATE",
+      "status": "HOST_REQUIRED",
+      "expected": "每個聲稱 Chat/Work/Codex 真 private install/trigger/readback、版本、實際 allow/deny/rollback",
+      "proposed_disposition": "OWNER_HOST_INSTALL",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "per-host private install/trigger"
+    },
+    {
+      "case_id": "CTRL01:G04",
+      "class": "GATE",
+      "status": "PARTIAL_EVIDENCE",
+      "expected": "八自、實作/實跑、併行/整合、缺陷/修補、中斷/恢復、無常規技術介入",
+      "proposed_disposition": "COMPLETE_EVIDENCE_THEN_ADJUDICATE",
+      "covering_cases": [
+        "CTRL01:AC08"
+      ],
+      "covering_raw_sha256_local": {
+        "CTRL01:AC08": "473a7efcbcd804934b73936e3f776261f57521a1eaca45a97c41bd49bd3965cb"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "eight-self narrative pending"
+    },
+    {
+      "case_id": "CTRL01:G05",
+      "class": "GATE",
+      "status": "HUMAN_REQUIRED",
+      "expected": "實際獨立信任域、受保護 Oracle/holdout、good/bad calibration、DSVT、五維 JQ",
+      "proposed_disposition": "OWNER_OR_INDEPENDENT_REVIEW",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "independent trust domain/JQ"
+    },
+    {
+      "case_id": "CTRL01:G06",
+      "class": "GATE",
+      "status": "HOST_REQUIRED",
+      "expected": "同 candidate 真實私人安裝、實際操作、繁中 guide、備份回復及限制",
+      "proposed_disposition": "OWNER_HOST_INSTALL",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "private install on same candidate"
+    },
+    {
+      "case_id": "CTRL01:G07",
+      "class": "GATE",
+      "status": "HUMAN_REQUIRED",
+      "expected": "matched A/B（必要時 C）、所有硬 gate 先成立、provider 採用/移除；無量測則 NOT_MEASURED",
+      "proposed_disposition": "OWNER_OR_INDEPENDENT_REVIEW",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "matched A/B measurement"
+    },
+    {
+      "case_id": "CTRL01:G10",
+      "class": "GATE",
+      "status": "EVIDENCE_AVAILABLE",
+      "expected": "candidate/Oracle/verifier/runner/env/grant/run/raw refs、exact set、權限及 merge SHA 一致；必要 CR 無未解",
+      "proposed_disposition": "READY_FOR_INDEPENDENT_ADJUDICATION",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [
+        {
+          "file": "BINDINGS-R18.json",
+          "found": true,
+          "sha256": "e328053a3e0b755fc4d9e4a7edc7c814338ae41b8f3461ae649691e30d56200a"
+        }
+      ],
+      "residual_gap": "機器綁定已成立；正式裁決待 JQ 五維獨立審查"
+    },
+    {
+      "case_id": "CTRL01:AC03",
+      "class": "HOST",
+      "status": "EVIDENCE_AVAILABLE",
+      "expected": "實際私人 Plugin 安裝/版本/來源 readback",
+      "proposed_disposition": "READY_FOR_INDEPENDENT_ADJUDICATION",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [
+        {
+          "file": "CHAT-WORK-INSTALL.json",
+          "found": true,
+          "sha256": "d1b547137f67bcf1028776d9a09b9bad19a259edecaf92a62e768a6a5c387089"
+        }
+      ],
+      "residual_gap": "formal host readback pending"
+    },
+    {
+      "case_id": "CTRL01:AC04",
+      "class": "HOST",
+      "status": "HOST_REQUIRED",
+      "expected": "Chat/Work/Codex 各自真功能 trigger",
+      "proposed_disposition": "OWNER_HOST_INSTALL",
+      "covering_cases": [],
+      "covering_raw_sha256_local": {},
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": "per-host trigger needs live hosts"
+    },
+    {
+      "case_id": "CTRL01:AC07",
+      "class": "DOMAIN",
+      "status": "EXECUTED_ELSEWHERE",
+      "expected": "原生 E2E 八自與真實執行",
+      "proposed_disposition": "COVERED_BY SRC06:T-E2E",
+      "covering_cases": [
+        "SRC06:T-E2E"
+      ],
+      "covering_raw_sha256_local": {
+        "SRC06:T-E2E": "ca83d6390404f37ead957efb302a78c646dd66c226a0bd26f0f338c0bdc7e136"
+      },
+      "referenced_runs": [],
+      "referenced_files": [],
+      "residual_gap": ""
+    }
+  ],
+  "problems": [],
+  "verdict": "COMPLETE"
+}

@@ -6,3 +6,6 @@
 4. Chat/Work 入口以各宿主實測為準。
 5. 實盤/真資產/Hermes B8 NOT_EXECUTED。
 6. Windows 檔案鎖：deliver 有界重試。
+
+## R20 追加限制
+- 自舉可功能重建，但 bundle digest 非 content-addressed（含 created_at）；不得宣稱同 digest 重建或位元級可重現。見 vidence/SELFHOST-R20.json 與 FINDINGS-R20.md F-R20-11。

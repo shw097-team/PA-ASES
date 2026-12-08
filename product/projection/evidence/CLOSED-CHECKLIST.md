@@ -1,4 +1,4 @@
-# CLOSED 檢查清單（最後一哩，R20 2026-12-08T10:00:36+08:00）
+# CLOSED 檢查清單（最後一哩，R20 2026-12-08T10:10:29+08:00）
 
 ## 0. 現況（權威）
 
@@ -59,8 +59,8 @@
 - `SRC06:T-WRITER` — candidate tamper is rejected; legitimate change requires the protected promotion（證據：tamper negatives for spec/oracle/manifest/cases/exact-set (run 47882943051); ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), bypass probe executed at c44da83 (historical); protection re-read 2026-12-08 at fb7c1a6c18c3cd5935067404e375d32cc0eecdbd: ruleset 28907936 active, bypass_actors [], ruleset 28907936 active）
 - `SRC06:T-RECOVERY` — resume, quota stop and reconcile covered（證據：CTRL01:AC12 / SRC04:T15 / SRC06:T-RERUN）
 - `CTRL01:PB-G07` — one writer/controller/state covered（證據：CTRL01:AC06）
-- `CTRL01:PB-G09` — target preflight, frozen state and authorization covered by controlled promotion（證據：PROMOTION-RECEIPT-212 / manifest preflight）
-- `CTRL01:PB-G10` — candidate/oracle/authority/raw bindings covered by the promotion receipt（證據：PROMOTION-RECEIPT-212 / RESULT-MANIFEST-212）
+- `CTRL01:PB-G09` — target preflight, frozen state and authorization covered by controlled promotion（證據：evidence/PROMOTION-RECEIPT-212.json + evidence/promotion-212/RESULT-MANIFEST.json (212-case run, preflight fields)）
+- `CTRL01:PB-G10` — candidate/oracle/authority/raw bindings covered by the promotion receipt（證據：evidence/PROMOTION-RECEIPT-212.json + evidence/promotion-212/RESULT-MANIFEST.json (212-case run, candidate/oracle/authority/raw bindings)）
 - `CTRL01:BX01` — scoped qualification obtained（證據：run 47869380839）
 - `CTRL01:BX02` — vN->vN+1 change executed and qualified（證據：CTRL01:AC14 + formal run）
 - `CTRL01:BX03` — vN+1 independently qualified under the frozen 214-case oracle（證據：run 47880741417 on candidate v22 (same oracle, vN+1 regression)）

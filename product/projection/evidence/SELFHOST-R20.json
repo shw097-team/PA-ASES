@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "SELFHOST_REPRODUCTION_CHECK",
+  "scope": "TEST_ENV_ONLY",
+  "vn_bundle": {
+    "bundle": "e2972882e29b75977f7a5436b052b29dcd4ff9cd1a1c0cea23c17f2c795948c3",
+    "revision": "2026.12.07-r1"
+  },
+  "runs": [
+    {
+      "label": "B5 evidence (earlier)",
+      "verdict": "PASS_LOCAL",
+      "vn_plus_one": {
+        "bundle": "c9a8bf9f98cc6ada8f057ba155024b4da1c8d808be0105cee85b59e39162be80",
+        "revision": "2026.12.07-r1+selfhost",
+        "assurance_receipt": "bef282853c6a19fa0968012fac008b2c961b0f4702f2d144284ee2aeb2b20bf6"
+      },
+      "source": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\product\\projection\\evidence\\b5-selfhost\\selfhost.json"
+    },
+    {
+      "label": "R20 re-run",
+      "verdict": "PASS_LOCAL",
+      "vn_plus_one": {
+        "bundle": "cb8eba15290c4ecec23401ff77e4f27b06a8336520210aef496c21aa4f5a8cc7",
+        "revision": "2026.12.07-r1+selfhost",
+        "assurance_receipt": "35af79832ba05ce4f919960706c2d1ba3348053baa1470149a6622f09a6405d8"
+      },
+      "source": "C:\\Users\\user\\Documents\\Codex\\2026-12-08\\pa-ases-session-prompt\\work\\selfhost-r20\\selfhost.json"
+    }
+  ],
+  "observed": {
+    "same_vn_input": true,
+    "same_vn_plus_one_digest": false,
+    "both_pass_local": true
+  },
+  "root_cause": "bundle.json created_at is included in bundle_digest; revision.json created_at is hashed as a member file",
+  "impact": "functional rebuild is reproducible (PASS_LOCAL) but bundle identity is not content-addressed across rebuilds; do not claim bit-identical rebuilds or same-digest regeneration",
+  "verdict": "REPRODUCIBLE_FUNCTIONALLY_NOT_BY_DIGEST"
+}

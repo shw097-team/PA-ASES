@@ -32,3 +32,8 @@ F-R20-05/06/07/08 不由 Maker 自行關閉：
 - 06 需 Owner 更新薄 PROMPT；
 - 07 需在下一次合法投影時把 main tasks.md 同步為工作副本的真實 0/12，或補齊真退出證據；
 - 08 見 `ACTION-REQUIRED-promotion.md`。
+
+## 追加 finding（自舉重跑）
+- **F-R20-11（MEDIUM，OPEN）**：bundle 身分不是 content-addressed。undle.json 的 created_at 與 evision.json 的 created_at 都進入 digest；以同一 vN 重跑自舉，vN+1 由 c9a8bf9f… 變成 cb8eba15…（兩次都 PASS_LOCAL）。
+  影響：功能可重建，但不可宣稱「同 digest 重建」或位元級重現。證據：vidence/SELFHOST-R20.json。
+  建議修法（未施工、需升格）：以 digest_scheme 將 volatile 欄位排除於 digest，保留 legacy 驗證；屬核心身分語意變更，未經受保護資格不應直接改。

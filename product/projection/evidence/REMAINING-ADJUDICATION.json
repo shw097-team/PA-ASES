@@ -387,7 +387,7 @@
       "expected": "同核准 Master、預算、DAG、受保護驗收候選/凍結狀態、target 預檢、必要授權",
       "class": "BLUEPRINT",
       "status": "EXECUTED_ELSEWHERE",
-      "evidence": "PROMOTION-RECEIPT-212 / manifest preflight",
+      "evidence": "evidence/PROMOTION-RECEIPT-212.json + evidence/promotion-212/RESULT-MANIFEST.json (212-case run, preflight fields)",
       "blocker": "target preflight, frozen state and authorization covered by controlled promotion"
     },
     {
@@ -395,7 +395,7 @@
       "expected": "raw refs、subject/Oracle/runner/version/environment/authority、包 readback、回復、獨立可信判定",
       "class": "BLUEPRINT",
       "status": "EXECUTED_ELSEWHERE",
-      "evidence": "PROMOTION-RECEIPT-212 / RESULT-MANIFEST-212",
+      "evidence": "evidence/PROMOTION-RECEIPT-212.json + evidence/promotion-212/RESULT-MANIFEST.json (212-case run, candidate/oracle/authority/raw bindings)",
       "blocker": "candidate/oracle/authority/raw bindings covered by the promotion receipt"
     },
     {
@@ -536,7 +536,7 @@
     }
   ],
   "note": "Status is an adjudication of the remaining responsibility, not a PASS.",
-  "updated_at": "2026-12-08T10:00:36+08:00",
+  "updated_at": "2026-12-08T10:10:29+08:00",
   "based_on": {
     "run": "47958454241",
     "trust_root": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",

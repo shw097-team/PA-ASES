@@ -41,3 +41,8 @@
 
 - 正式 226/291；JQ 五維合取 NOT_PASS；tasks 0/12。
 - 不宣稱 PRODUCT_QUALIFIED / DELIVERED / CLOSED。
+
+## 6. 自舉與逐案 dossier（R20 追加）
+- B5 自舉重跑：PASS_LOCAL；vN 2972882… → vN+1 cb8eba15…（舊證據為 c9a8bf9f…）；功能可重建、digest 不可重建（F-R20-11）。
+- vidence/ADJUDICATION-DOSSIER.json/.md：65 案全部綁定，0 problems；20 個交叉覆蓋案都指向已執行案例、run 或實際 artifact。
+- 15 個 HUMAN_REQUIRED 與 6 個 HOST_REQUIRED 已標明 Owner/獨立身分所需動作，未由 Maker 自簽。
