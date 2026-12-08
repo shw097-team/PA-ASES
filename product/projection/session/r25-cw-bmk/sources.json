@@ -1,0 +1,90 @@
+{
+  "mission_id": "bmk-local-cli",
+  "revision": "2026.12.08-bmk-1",
+  "base_ref": "none",
+  "target_ref": "refs/heads/main",
+  "acceptance_ref": "cw-fixture/1",
+  "scope_ref": "cw-fixture/1",
+  "turns": [
+    {
+      "id": "T1",
+      "speaker": "Owner",
+      "role": "explicit",
+      "text": "我要一個本機 CLI 書籤工具 bmk，只使用 Python 標準函式庫，資料存 SQLite。",
+      "refs": ["chat-work-fixture.md"]
+    },
+    {
+      "id": "T2",
+      "speaker": "Owner",
+      "role": "explicit",
+      "text": "A1：bmk add <url> <title> 新增一筆書籤並回傳 id；重複 URL 需回傳既有 id，不新增第二筆。",
+      "refs": ["chat-work-fixture.md"]
+    },
+    {
+      "id": "T3",
+      "speaker": "Owner",
+      "role": "explicit",
+      "text": "A2：bmk list 依建立時間列出所有書籤（id、title、url）。",
+      "refs": ["chat-work-fixture.md"]
+    },
+    {
+      "id": "T4",
+      "speaker": "Owner",
+      "role": "explicit",
+      "text": "A3：bmk export --json 輸出單一 JSON 陣列到 stdout；空資料庫輸出 []。",
+      "refs": ["chat-work-fixture.md"]
+    },
+    {
+      "id": "T5",
+      "speaker": "Owner",
+      "role": "explicit",
+      "text": "非目標：網路同步、瀏覽器擴充、多使用者。",
+      "refs": ["chat-work-fixture.md"]
+    },
+    {
+      "id": "T6",
+      "speaker": "Owner",
+      "role": "explicit",
+      "text": "產出四個 PACK、bundle.json（含四個 PACK 的 sha256 與 content_digest）；不得引用本機絕對路徑、不得捏造未執行的測試結果。",
+      "refs": ["chat-work-fixture.md"]
+    }
+  ],
+  "attachments": [],
+  "requirements": [
+    {"id": "A1", "text": "bmk add <url> <title> adds a bookmark and returns its id; a duplicate URL returns the existing id and adds no second row."},
+    {"id": "A2", "text": "bmk list lists bookmarks by creation time with id, title and url."},
+    {"id": "A3", "text": "bmk export --json writes one JSON array to stdout; an empty database writes []."}
+  ],
+  "non_goals": [
+    "network synchronization",
+    "browser extension",
+    "multi-user support"
+  ],
+  "domain_terms": [
+    {"term": "bookmark", "meaning": "a unique URL with a human title and a creation order"}
+  ],
+  "components": [
+    {"name": "bmk CLI", "role": "argument parsing for add/list/export"},
+    {"name": "SQLite store", "role": "durable local storage with unique URL constraint"}
+  ],
+  "contracts": [
+    {"name": "add", "rule": "INSERT OR IGNORE on URL; return the existing or new row id"},
+    {"name": "list", "rule": "ORDER BY created_at, id ascending"},
+    {"name": "export", "rule": "stdout contains exactly one JSON array, UTF-8"}
+  ],
+  "hosts": [
+    {"host": "Codex", "role": "builder", "state": "VERIFIED"},
+    {"host": "Chat", "role": "compiler", "state": "LIMITED"},
+    {"host": "Work", "role": "builder", "state": "LIMITED"}
+  ],
+  "acceptance_cases": [
+    {"id": "A1", "expected": "first add returns an id; duplicate add returns the same id and row count stays 1"},
+    {"id": "A2", "expected": "list shows id/title/url in creation order"},
+    {"id": "A3", "expected": "empty database export is []; populated export is a JSON array"}
+  ],
+  "dag": [
+    {"task_id": "T01", "depends_on": "", "expected": "sqlite schema and unique URL store"},
+    {"task_id": "T02", "depends_on": "T01", "expected": "add/list commands"},
+    {"task_id": "T03", "depends_on": "T02", "expected": "export --json and tests"}
+  ]
+}

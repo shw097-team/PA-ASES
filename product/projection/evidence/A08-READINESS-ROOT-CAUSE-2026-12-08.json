@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "kind": "A08_READINESS_MANIFEST_ROOT_CAUSE",
+  "recorded_at_taipei": "2026-12-08T22:05:00+08:00",
+  "subject_revision": "2026.12.08-local.5-step0a",
+  "subject_spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+  "observation": {
+    "b2_manifest_declares": {
+      "path": "b2/READINESS.md",
+      "bytes": 3595,
+      "sha256": "b07906086ddd69039e328362ade4f54570d387c40fbbed3bf1116eddddb3cbc0"
+    },
+    "actual_revision_member": {
+      "bytes": 3658,
+      "sha256": "b305fcff1a26fae47f5742bf2d5a47d8280f20b40d8e0e2bf664e982cfd78800"
+    },
+    "root_projection_member": {
+      "bytes": 3658,
+      "sha256": "b305fcff1a26fae47f5742bf2d5a47d8280f20b40d8e0e2bf664e982cfd78800"
+    },
+    "original_local4_body_zip_member": {
+      "zip": "<R>\\_ambp_work\\PA-ASES-AMBP-REPAIR\\delivery\\local.4\\PA-ASES_AMBP_2026.12.05-local.4_正文.zip",
+      "entry": "b2/READINESS.md",
+      "bytes": 3658,
+      "sha256": "b305fcff1a26fae47f5742bf2d5a47d8280f20b40d8e0e2bf664e982cfd78800"
+    },
+    "original_local4_zip_b2_manifest": {
+      "entry": "b2/manifest.json",
+      "bytes": 9212,
+      "sha256": "2a80280aadb0148ca7c700406818cbdfb5d52ce40b4e85d62e1fb988fbb6b197",
+      "same_as_working_copy": true
+    },
+    "governance_manifest_member": {
+      "path": "b2/READINESS.md",
+      "bytes": 3658,
+      "sha256": "b305fcff1a26fae47f5742bf2d5a47d8280f20b40d8e0e2bf664e982cfd78800",
+      "agrees_with_actual": true
+    }
+  },
+  "root_cause": {
+    "finding": "STALE_SELF_INDEX_IN_ORIGINAL_B2_PACKAGE",
+    "detail": "The original local.4 body ZIP already contains the 3658/b305fcff READINESS.md together with the 3595/b0790608 declaration inside b2/manifest.json. The mismatch therefore predates STEP 0A and is not local drift, not a working-copy modification, and not caused by the new revision.",
+    "surviving_3595_byte_copy_found": false,
+    "searched": [
+      "revisions/2026.12.08-local.5-step0a/b2/READINESS.md",
+      "root PA-ASES_AMBP/b2/READINESS.md",
+      "revisions/_archive/2026.12.05-local.4/b2/READINESS.md",
+      "original local.4 body ZIP member",
+      "full local backup tree"
+    ]
+  },
+  "impact_analysis": {
+    "canonical_spec_changed": false,
+    "exact_set_changed": false,
+    "oracle_changed": false,
+    "cases_changed": false,
+    "fixtures_changed": false,
+    "b2_freeze_directly_binds_readiness": false,
+    "consumer_usage": "b2/runner/run_acceptance.py and b2/runner/protected_qualify.py consume the manifest's exact_set_sha256, oracle_sha256 and related digest fields; they do not read the manifest 'files' entry for READINESS. The READINESS bytes are descriptive readiness documentation.",
+    "protected_qualification_effect": "NO_SEMANTIC_EFFECT_ON_EXACT_SET_OR_ORACLE; the manifest file itself remains byte-identical to the original ZIP and must not be rewritten because its digest is recorded in B2 freeze/attestation lineage."
+  },
+  "contract_constraint": {
+    "rule": "Original ZIP, original manifest, approval/grant and historical READINESS bytes must not be overwritten; recomputing a hash alone cannot declare closure.",
+    "compliant_action_taken": "Recorded root cause and impact only. Did not modify b2/manifest.json, b2/READINESS.md, canonical spec, ACTIVE-TARGET, approval or grant."
+  },
+  "proposed_disposition": {
+    "status": "ERRATA_PROPOSED_READMISSION_HOLD",
+    "action": "Add a separately identified errata/readmission record through the original CR/ADR and the unique OpenSpec Writer, binding: original ZIP member digest, actual revision member digest, governance manifest agreement, consumer non-use of the stale index entry, and the approving authority.",
+    "not_done_here": "Formal approval and readmission require the original CR/ADR authority; this Maker record cannot self-approve.",
+    "residual_hold": "A08 remains HOLD for formal readmission; no product qualification or B7 closeout may rely on this record as approval."
+  },
+  "verdict": "ROOT_CAUSE_CONFIRMED_APPROVAL_PENDING"
+}

@@ -1,0 +1,8 @@
+bmk add https://example.com Example => 1
+bmk add duplicate => 1
+bmk add https://two.example Two => 3
+bmk list:
+1	Example	https://example.com
+3	Two	https://two.example
+bmk export --json:
+[{"id": 1, "title": "Example", "url": "https://example.com"}, {"id": 3, "title": "Two", "url": "https://two.example"}]

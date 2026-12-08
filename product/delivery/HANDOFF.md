@@ -69,3 +69,10 @@ bindings、status 與文件更新；不使用 admin PAT、不停用 ruleset。
 - 執行器：`execute --bundle … --max-tasks 3` 可依 DAG 推進 S01→S02→S03；**不給 `--bundle` 時 S02 會 `MISSING_MEMBER: 沒有 bundle`**；重跑同一根不會重複套用 S01。
 - Work：本地 GPT App（OpenCode Go · DeepSeek V4.1 Flash）有產物，但自訂 `T01` 不在註冊表，**引擎路徑未證**；需改以正式切片＋`--bundle` 重跑。
 - 證據：`CHAT-FUNCTIONAL-R24.json`、`CHAT-WORK-HOST-UPDATE-R24.json`、`RESUME-IDEMPOTENCE-R24.json`、`CONTRACT-IMPORT-VALIDATION.json`。
+
+## R25 W0 讀回與新增證據（2026-12-08）
+- W0 PASS：158/158、spec/root 同 hash、無 Writer/lock/UNKNOWN；基線 verify_all PASS。
+- A08 已定位為原始 local.4 封裝的 b2/manifest.json 自我索引過期；READINESS 實際 bytes 與原始 ZIP、root、governance manifest 一致；未改原 manifest，正式 errata／再准入待批准。
+- Codex host readback：fde-stack 0.1.0 對齊；blueprint compiler host 0.3.0 vs product dist 0.1.0，skill 正規化後語意相同，版本落差待受控重建。
+- 新專案：cw-fixture/1 → compile bundle 1f743c3b… → import PASS → bmk（stdlib＋SQLite）3/3 PASS；證據 NEW-PROJECT-BMK-R25.json。
+- 下一步：A05/A08 由有權管理面處理；Owner 跑 Chat/Work 同 fixture；獨立簽署 OVE/JQ；不得勾 tasks 或宣告產品資格。

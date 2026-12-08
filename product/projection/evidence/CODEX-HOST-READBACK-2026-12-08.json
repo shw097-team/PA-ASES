@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "kind": "CODEX_HOST_PLUGIN_READBACK",
+  "recorded_at_taipei": "2026-12-08T22:20:00+08:00",
+  "host": "Codex desktop app (local)",
+  "install_root": "<USER_HOME>\\.codex\\plugins\\cache\\created-by-me-remote",
+  "plugins": {
+    "pa-ases-fde-stack": {
+      "remote_plugin_id": "Plugin_650313b688448191aae95f0c809c4919",
+      "installed_versions": [
+        "0.1.0"
+      ],
+      "versions": {
+        "0.1.0": {
+          "plugin_name": "pa-ases-fde-stack",
+          "plugin_version": "0.1.0",
+          "file_count": 9,
+          "tree_digest": "52d77bde2f3fe0e4e10f3a887d6fce4b4742623f0a26c0117cd2a75e6b396af5",
+          "files": {
+            ".codex-plugin/plugin.json": "93f78700516609dabb5d14cf1e431e1327ee56f317eee06c50732287e687feb1",
+            "plugin.json": "b70bd10e4c7939731d10c424c81167795a55725b892cee8c94091f865221e42b",
+            "references/authority.md": "5e25da4d8b9fd53deba201cba230c8ff4dc575c63184526f0c519fc7a2311420",
+            "references/effects.md": "bfa4f0c650776850152f7010dcc95b01ef819a303ba4bee356c09cafe0abeb4f",
+            "references/manifest.json": "770bc9d4ecf8218d5ffa91c2c797d2c58cbc5b95cfbd292d7033a567dbb5b184",
+            "references/qualification.md": "17b00d1094f81008f05edf941999c22059534726a71e70f21f9e02e2a1b79bed",
+            "skills/fde-assure/SKILL.md": "c1910ed9da3e7ee8bdc776ac9ff4f188e261e1f999a12ef23f210bc2a4d901c5",
+            "skills/fde-deliver/SKILL.md": "ffc848e9783ddedfa01dcac892d4cf9114019a2903eaf8eae362d3b204710620",
+            "skills/fde-execute/SKILL.md": "831fbf0921f1a0be017c08fe98de076c3a330939a60aacc9d492a6ff14459ced"
+          }
+        }
+      },
+      "local_dist": {
+        "plugin_name": "pa-ases-fde-stack",
+        "plugin_version": "0.1.0",
+        "file_count": 8,
+        "tree_digest": "2ff110960c72b1882bcf1b42db6d07d2595acbd541c44d158d043987f6a87864",
+        "files": {
+          "plugin.json": "b70bd10e4c7939731d10c424c81167795a55725b892cee8c94091f865221e42b",
+          "references/authority.md": "5e25da4d8b9fd53deba201cba230c8ff4dc575c63184526f0c519fc7a2311420",
+          "references/effects.md": "bfa4f0c650776850152f7010dcc95b01ef819a303ba4bee356c09cafe0abeb4f",
+          "references/manifest.json": "770bc9d4ecf8218d5ffa91c2c797d2c58cbc5b95cfbd292d7033a567dbb5b184",
+          "references/qualification.md": "17b00d1094f81008f05edf941999c22059534726a71e70f21f9e02e2a1b79bed",
+          "skills/fde-assure/SKILL.md": "c1910ed9da3e7ee8bdc776ac9ff4f188e261e1f999a12ef23f210bc2a4d901c5",
+          "skills/fde-deliver/SKILL.md": "ffc848e9783ddedfa01dcac892d4cf9114019a2903eaf8eae362d3b204710620",
+          "skills/fde-execute/SKILL.md": "831fbf0921f1a0be017c08fe98de076c3a330939a60aacc9d492a6ff14459ced"
+        }
+      },
+      "compare_newest_installed_to_dist": {
+        "installed_version": "0.1.0",
+        "diff_count": 1,
+        "diffs": [
+          {
+            "path": ".codex-plugin/plugin.json",
+            "installed_sha256": "93f78700516609dabb5d14cf1e431e1327ee56f317eee06c50732287e687feb1",
+            "dist_sha256": null
+          }
+        ]
+      }
+    },
+    "pa-ases-blueprint-compiler": {
+      "remote_plugin_id": "Plugin_b3dea8e0a438819199e3f89805784735",
+      "installed_versions": [
+        "0.3.0"
+      ],
+      "versions": {
+        "0.3.0": {
+          "plugin_name": "pa-ases-blueprint-compiler",
+          "plugin_version": "0.3.0",
+          "file_count": 7,
+          "tree_digest": "d53ca65246fd54b915e3fd266d4128d8901fea40ae208fc23b9378b49aca0b9a",
+          "files": {
+            ".codex-plugin/plugin.json": "402e63beed20f4c7b7c9faeea92490867a58903bc3be3bf40e1675aa1c31af28",
+            "plugin.json": "628fa210b49c67e352b3f850e63c530ce5bddca305e99e042863ac7858fe4675",
+            "references/authority.md": "5e25da4d8b9fd53deba201cba230c8ff4dc575c63184526f0c519fc7a2311420",
+            "references/manifest.json": "770bc9d4ecf8218d5ffa91c2c797d2c58cbc5b95cfbd292d7033a567dbb5b184",
+            "references/qualification.md": "17b00d1094f81008f05edf941999c22059534726a71e70f21f9e02e2a1b79bed",
+            "skills/blueprint-compile/agents/openai.yaml": "c9cc7c59121959712500050fb740431cbbf75f0f2e091cae331d86df85404400",
+            "skills/blueprint-compile/SKILL.md": "c51d9223899f181f6eb7ee7f7c11855ad904bbf1fbeb17192138b9288a81d267"
+          }
+        }
+      },
+      "local_dist": {
+        "plugin_name": "pa-ases-blueprint-compiler",
+        "plugin_version": "0.1.0",
+        "file_count": 5,
+        "tree_digest": "10b8bf56e4ce11cf2344a2e8b37cacc9d7ab09326abc8e01b23b8971c97d8985",
+        "files": {
+          "plugin.json": "82f2542c168df2b687b1b4c0749795a9bcd033a8f5ec8aa189d8f2e46f83e3a1",
+          "references/authority.md": "5e25da4d8b9fd53deba201cba230c8ff4dc575c63184526f0c519fc7a2311420",
+          "references/manifest.json": "770bc9d4ecf8218d5ffa91c2c797d2c58cbc5b95cfbd292d7033a567dbb5b184",
+          "references/qualification.md": "17b00d1094f81008f05edf941999c22059534726a71e70f21f9e02e2a1b79bed",
+          "skills/blueprint-compile/SKILL.md": "7af24f8e7c7b493d5c8c9f558adbce02286127f760e5f94c3e3acc3377e418cd"
+        }
+      },
+      "compare_newest_installed_to_dist": {
+        "installed_version": "0.3.0",
+        "diff_count": 4,
+        "diffs": [
+          {
+            "path": ".codex-plugin/plugin.json",
+            "installed_sha256": "402e63beed20f4c7b7c9faeea92490867a58903bc3be3bf40e1675aa1c31af28",
+            "dist_sha256": null
+          },
+          {
+            "path": "plugin.json",
+            "installed_sha256": "628fa210b49c67e352b3f850e63c530ce5bddca305e99e042863ac7858fe4675",
+            "dist_sha256": "82f2542c168df2b687b1b4c0749795a9bcd033a8f5ec8aa189d8f2e46f83e3a1"
+          },
+          {
+            "path": "skills/blueprint-compile/SKILL.md",
+            "installed_sha256": "c51d9223899f181f6eb7ee7f7c11855ad904bbf1fbeb17192138b9288a81d267",
+            "dist_sha256": "7af24f8e7c7b493d5c8c9f558adbce02286127f760e5f94c3e3acc3377e418cd"
+          },
+          {
+            "path": "skills/blueprint-compile/agents/openai.yaml",
+            "installed_sha256": "c9cc7c59121959712500050fb740431cbbf75f0f2e091cae331d86df85404400",
+            "dist_sha256": null
+          }
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Chat and Work surfaces were not accessible from this Codex-local session.",
+    "Uninstall/reinstall of the host-managed remote plugin cache was not exercised; no destructive cache mutation was performed.",
+    "The installed blueprint compiler is 0.3.0 while the local build tree is 0.1.0; content comparison is recorded instead of claiming byte identity."
+  ]
+}

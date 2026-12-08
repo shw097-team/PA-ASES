@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "kind": "NEW_PROJECT_BUILDER_RECEIPT",
+  "mission_id": "bmk-local-cli",
+  "revision": "2026.12.08-bmk-1",
+  "fixture": {
+    "path": "<R>\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\product\\delivery\\chat-work-fixture.md",
+    "sha256": "649870b0bd232f89ef0970e824475e15a98585d6ac7c8003d9be6d7b6202cef9"
+  },
+  "bundle": {
+    "bundle_digest": "1f743c3b74a9af8d4dfd1aa27ec4e779dad36f7f312a62daf52f0afee5cb6a7e",
+    "content_digest": "5bf6ea0ce39cdb1da380a1e4fefdb3c607dcb8932ce4a30c22a9d0d4e22f7490",
+    "member_hashes": {
+      "packs/01-intent-outcomes.md": "dad76ad54ecd7ea876bfe3603d8c7b61fe350f05745652438f9683520575cb40",
+      "packs/02-domain-requirements.md": "c9c4df4871d5d1cf6d39f2a3b2a196d36d0a62be37eaff23bf8ae2e259923b5e",
+      "packs/03-architecture-contracts.md": "5c46a0d02e2d823e76f1e2d308e299f6de27b90e23e714f763400aea1a60851a",
+      "packs/04-implementation-verification.md": "c40639c4f1dc482e999c7c0a2d2a00344928f41df6b92c4b9de1a87e728aa75c",
+      "dag.tsv": "548b3b6dc034e98f7548a624d4b4a60778ccb8f8dea36f0d37c535be25567d0e",
+      "discovery.json": "cf784a1d888286262b8300fa74f756597a65d6e0b10a77a5e425c8d86ac94767"
+    },
+    "member_hashes_match": true
+  },
+  "builder": {
+    "host": "Codex desktop app (local)",
+    "root": "<R>\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\work\\cw-bmk\\project",
+    "implementation": {
+      "bmk.py": "40bdf220a24671aa5ececce3e7f15be0c8fdc9bb6b64cfd545a164ac69787e3e",
+      "tests/test_bmk.py": "b47552cf2f60604d472ec5e133fc7ef63efa0377682221660b5c68056f710802",
+      "README.md": "27791035c2b17d47be4b847186e2ab7dd9707db8fad2b0cfb01950301047cc98"
+    },
+    "stdlib_only": true,
+    "test_run": {
+      "cmd": [
+        "<USER_HOME>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_a1_add_and_duplicate (test_bmk.BmkAcceptance.test_a1_add_and_duplicate) ... ok\ntest_a2_list_creation_order (test_bmk.BmkAcceptance.test_a2_list_creation_order) ... ok\ntest_a3_export_empty_and_populated (test_bmk.BmkAcceptance.test_a3_export_empty_and_populated) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.880s\n\nOK"
+    },
+    "empty_export": {
+      "cmd": [
+        "<USER_HOME>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "bmk.py",
+        "--db",
+        "<R>\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\work\\cw-bmk\\empty-evidence.db",
+        "export",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "[]",
+      "stderr": ""
+    },
+    "behavior_transcript": "bmk add https://example.com Example => 1\nbmk add duplicate => 1\nbmk add https://two.example Two => 3\nbmk list:\n1\tExample\thttps://example.com\n3\tTwo\thttps://two.example\nbmk export --json:\n[{\"id\": 1, \"title\": \"Example\", \"url\": \"https://example.com\"}, {\"id\": 3, \"title\": \"Two\", \"url\": \"https://two.example\"}]\n"
+  },
+  "acceptance": {
+    "A1": "PASS: duplicate URL returned the same id and export contained one row",
+    "A2": "PASS: list printed id/title/url in creation order",
+    "A3": "PASS: empty export []; populated export a JSON array"
+  },
+  "limitations": [
+    "This exercises the local compiler, bundle import and the Codex native Builder path.",
+    "It does not exercise the real ChatGPT Chat or Work host entry; those remain LIMITED.",
+    "Formal product qualification and independent adjudication are not claimed."
+  ],
+  "verdict": "PASS_LOCAL_NEW_PROJECT"
+}

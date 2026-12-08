@@ -1,8 +1,13 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-08T01:44:26+0800",
+  "created_at": "2026-12-08T22:04:33+08:00",
   "files": [
+    {
+      "path": "evidence/A08-READINESS-ROOT-CAUSE-2026-12-08.json",
+      "sha256": "71110f8105bb32c626775c95e3802ad3d64c4eb0796f9fc7fe384731052b73cd",
+      "bytes": 4028
+    },
     {
       "path": "evidence/AC08-EVIDENCE.json",
       "sha256": "4cff06511e9442a4a5cb6f86e3ccae9c87ec04f1be6fe5e7a3b40ffa54bc4a1e",
@@ -189,6 +194,11 @@
       "bytes": 7558
     },
     {
+      "path": "evidence/CODEX-HOST-READBACK-2026-12-08.json",
+      "sha256": "eca556d6d889c1a55f5805901219319b86323b2003e4b5471c010dd933d64c32",
+      "bytes": 6643
+    },
+    {
       "path": "evidence/CONTENT-IDENTITY-R23.json",
       "sha256": "5f3edf39275df82e0f82cbd80d7649cb0bccf295d2ced11e4ed2418dc4f1e808",
       "bytes": 1056
@@ -362,6 +372,11 @@
       "path": "evidence/KNOWN-LIMITATIONS.md",
       "sha256": "aa485a98bad7d6b36119e70ea6fa2a96ae17245677f72129505b9a4dbdf1d5b7",
       "bytes": 1246
+    },
+    {
+      "path": "evidence/NEW-PROJECT-BMK-R25.json",
+      "sha256": "5550e7d7d2c4c1881b7be3359245385f0ede41e0bdb3e4b796e84edbe3e7e760",
+      "bytes": 3627
     },
     {
       "path": "evidence/O2D-REGISTRY-R23.json",
@@ -802,6 +817,16 @@
       "path": "evidence/VERIFY-ALL-R23.json",
       "sha256": "9a9b196eedb3963340594e82237c8042cef5eb18ce9df657902ec36c4b061038",
       "bytes": 871
+    },
+    {
+      "path": "evidence/W0-READBACK-2026-12-08.json",
+      "sha256": "2a2e5421b9eb6189a1183c6be9fec81e5323d407df972a45bcc6402e60cf4904",
+      "bytes": 3233
+    },
+    {
+      "path": "evidence/W0-READBACK-2026-12-08.md",
+      "sha256": "1f8f12ab0434dc429eff1ace9377366e59ad6c1cae10aea042b276e6be8ef361",
+      "bytes": 5515
     },
     {
       "path": "evidence/W1-CHECKRUN-PROBE.json",
@@ -24902,6 +24927,66 @@
       "path": "session/qualify-v2.ps1",
       "sha256": "fdca32b7d7634096d7162b6ed9868bd20ee4fd7106bcd4e9b30c758d9fdadb73",
       "bytes": 4790
+    },
+    {
+      "path": "session/r25-cw-bmk/behavior.txt",
+      "sha256": "1077cb62def1fa041c1640c1f8152b191d943b738fb4e380a493840c9cb1c0a1",
+      "bytes": 313
+    },
+    {
+      "path": "session/r25-cw-bmk/bundle/bundle.json",
+      "sha256": "a7c15a71fe8d6441a217ad1a1fa25dc34ddcfb7de6868ac448cf17322c5231a7",
+      "bytes": 1829
+    },
+    {
+      "path": "session/r25-cw-bmk/bundle/dag.tsv",
+      "sha256": "548b3b6dc034e98f7548a624d4b4a60778ccb8f8dea36f0d37c535be25567d0e",
+      "bytes": 141
+    },
+    {
+      "path": "session/r25-cw-bmk/bundle/discovery.json",
+      "sha256": "cf784a1d888286262b8300fa74f756597a65d6e0b10a77a5e425c8d86ac94767",
+      "bytes": 1708
+    },
+    {
+      "path": "session/r25-cw-bmk/bundle/packs/01-intent-outcomes.md",
+      "sha256": "dad76ad54ecd7ea876bfe3603d8c7b61fe350f05745652438f9683520575cb40",
+      "bytes": 884
+    },
+    {
+      "path": "session/r25-cw-bmk/bundle/packs/02-domain-requirements.md",
+      "sha256": "c9c4df4871d5d1cf6d39f2a3b2a196d36d0a62be37eaff23bf8ae2e259923b5e",
+      "bytes": 502
+    },
+    {
+      "path": "session/r25-cw-bmk/bundle/packs/03-architecture-contracts.md",
+      "sha256": "5c46a0d02e2d823e76f1e2d308e299f6de27b90e23e714f763400aea1a60851a",
+      "bytes": 487
+    },
+    {
+      "path": "session/r25-cw-bmk/bundle/packs/04-implementation-verification.md",
+      "sha256": "c40639c4f1dc482e999c7c0a2d2a00344928f41df6b92c4b9de1a87e728aa75c",
+      "bytes": 506
+    },
+    {
+      "path": "session/r25-cw-bmk/project/README.md",
+      "sha256": "27791035c2b17d47be4b847186e2ab7dd9707db8fad2b0cfb01950301047cc98",
+      "bytes": 397
+    },
+    {
+      "path": "session/r25-cw-bmk/project/bmk.py",
+      "sha256": "40bdf220a24671aa5ececce3e7f15be0c8fdc9bb6b64cfd545a164ac69787e3e",
+      "bytes": 2226
+    },
+    {
+      "path": "session/r25-cw-bmk/project/tests/test_bmk.py",
+      "sha256": "b47552cf2f60604d472ec5e133fc7ef63efa0377682221660b5c68056f710802",
+      "bytes": 2061
+    },
+    {
+      "path": "session/r25-cw-bmk/sources.json",
+      "sha256": "544ffd47dbdaae09b59b32b5969ebab65b2b47d5bf6df52fc7db0c93912ac733",
+      "bytes": 3481
     },
     {
       "path": "session/read-qualification.ps1",

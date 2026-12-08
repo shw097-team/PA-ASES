@@ -17,3 +17,11 @@
 3. main tasks.md 與工作副本對齊（0/12）或補真退出證據。
 4. HUMAN_REQUIRED 機械化審計包（PB-G01/G03/G05），裁決仍留獨立身分。
 5. Chat/Work 宿主由 Owner 實機；Codex 已證。
+
+## R25 W0 接管讀回（2026-12-08）
+- W0 READBACK PASS：控制包 r3 bbbde6b9…、AMBP 2026.12.08-local.5-step0a、spec 7e647814…、manifest 158/158、root 投影同 hash、舊 local.4 只在 archive。
+- 無常駐 Writer／git lock／UNKNOWN 效果；pytest 71（0 fail／1 skip）、status CONSISTENT 0、verify_all PASS、raw MATCH 226/226。
+- A08 根因：原始 local.4 ZIP 內 READINESS 3658/b305fcff，但 b2/manifest.json 宣告 3595/b0790608；屬原始封裝自我索引過期，未改原 manifest，正式 errata／再准入仍 HOLD。
+- Codex 宿主讀回：fde-stack 0.1.0 對齊（僅生成 .codex-plugin）；blueprint compiler host 0.3.0 vs dist 0.1.0，skill 語意相同但版本與 agents 檔有差，列 finding。
+- 新專案縱貫：fixture cw-fixture/1 → bundle 1f743c3b… → import PASS → bmk 實作 3/3 tests PASS；證據 NEW-PROJECT-BMK-R25.json。
+- 正式仍 226/291、JQ NOT_PASS、tasks 0/12；A05／A08／Chat-Work／獨立 JQ／65 案仍 HOLD。

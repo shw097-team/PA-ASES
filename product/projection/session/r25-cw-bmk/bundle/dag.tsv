@@ -1,0 +1,4 @@
+task_id	depends_on	write_scope	expected
+T01			sqlite schema and unique URL store
+T02	T01		add/list commands
+T03	T02		export --json and tests

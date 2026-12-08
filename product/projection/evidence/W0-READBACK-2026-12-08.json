@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "W0_READBACK",
+  "mission": "PA-ASES-NATIVE-CONSTRUCTION",
+  "readback_at_taipei": "2026-12-08T21:55:00+08:00",
+  "grant": {
+    "start_taipei": "2026-12-08T20:01:15+08:00",
+    "deadline_taipei": "2026-12-09T08:01:15+08:00",
+    "max_hours": 12,
+    "extra_budget_ntd": 0,
+    "max_active_native_subagents": 3,
+    "max_repair_strategies_per_rca": 2,
+    "quota_reset": false,
+    "usage_limited_observed": false
+  },
+  "control_pack": {
+    "path": "<R>\\控制包 ＋ 薄 PROMPT\\PA-ASES_施工實作_ODD-SDD_工作流控制包_r3.md",
+    "sha256": "bbbde6b99f2290a6ce99257e0136de4b985c41566db46f3f25a8a58f91538425",
+    "matches_active_control_pack": true
+  },
+  "ambp": {
+    "active_target": "2026.12.08-local.5-step0a",
+    "spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+    "requirements": 27,
+    "scenarios": 156,
+    "cases": 291,
+    "bindings": 291,
+    "slices": 12,
+    "manifest_files": 158,
+    "manifest_verified": 158,
+    "manifest_failures": 0,
+    "governance_manifest_sha256": "1eb4066d13171472c2d44f8366bcf46d7956e2efaf8573473d28d6472c8321e6",
+    "approval_sha256": "ef762a85059208ca2a823c7accfe05db73bc7d905e08b0d4fde1d6e97aaf9eb9",
+    "root_projection_matches_revision": true,
+    "old_local4_only_in_archive": true,
+    "pb": "BOOTSTRAP_READY",
+    "product": "PRODUCT_HOLD"
+  },
+  "writer_and_git": {
+    "old_writer_processes": 0,
+    "git_index_lock": false,
+    "git_head_lock": false,
+    "repo": "product",
+    "branch": "session-2026-12-07-construction",
+    "head": "cee9ed566ddc2871c02d6c7060688238afef797b",
+    "remote_tracking_equal": true,
+    "dirty_tracked": ["delivery/HANDOFF.md"],
+    "untracked_temporary": ["STATUS-DRIFT.json", "work-pytest.xml", "pycache"],
+    "unknown_effects": []
+  },
+  "baseline": {
+    "pytest": {"tests": 71, "failures": 0, "errors": 0, "skipped": 1},
+    "status_consistency": "CONSISTENT 0",
+    "verify_all": {"verdict": "PASS", "ran": 6, "failed": []},
+    "jq_packet": "17/17",
+    "dossier": "10/10",
+    "provenance": "7/7 third_party=none",
+    "guide": "4/4",
+    "raw_recompare": "MATCH 226/226"
+  },
+  "held": {
+    "A05": "isolated authorized management surface, promotion and pa-ase/qualified required check still absent",
+    "A08": "b2/manifest.json self-index stale for b2/READINESS.md; actual bytes and original local.4 ZIP agree at 3658/b305fcff; formal errata/readmission still requires original CR/ADR approval",
+    "JQ": "five-dimension conjunction NOT_PASS",
+    "hosts": "Chat/Work real functional use LIMITED; Codex host installed and read back",
+    "tasks": "0/12 checked; slice exit observations 9/12 but applicable cases not independently adjudicated"
+  },
+  "resolved": {
+    "TARGET": "ACTIVE-TARGET.json and ACTIVE-TARGET.md both BOOTSTRAP_READY / PRODUCT_HOLD"
+  },
+  "verdict": "W0_READBACK_PASS",
+  "next_safe_ready": [
+    "Maker-authorized public evidence checkpoint and push/readback",
+    "A08 impact and errata evidence without rewriting the original manifest",
+    "Codex host reinstall/uninstall/readback for BX07 partial",
+    "compiler->bundle->import->builder new-project vertical test",
+    "update RESUME/HANDOFF and ACTION-REQUIRED"
+  ]
+}
