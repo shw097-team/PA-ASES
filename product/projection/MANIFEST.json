@@ -184,6 +184,11 @@
       "bytes": 3724
     },
     {
+      "path": "evidence/CHAT-COMPILER-NATIVE-R25.json",
+      "sha256": "15df7a11f0576144faf651dfb697e1c9f1c8fd11c1b55a9523628524d31fbfdb",
+      "bytes": 2472
+    },
+    {
       "path": "evidence/CHAT-FUNCTIONAL-R24.json",
       "sha256": "f422bff90024ce1aa9f703cb79c8dd31c0943a2e02b423deba7e07cc06c5005c",
       "bytes": 2186
