@@ -167,3 +167,11 @@
 - 內容：合格樹 `a19c543…`（同 `5a4fa07`）；合併後 main 會由「僅資格骨架」變成含完整產品
 - 未合併：交有權管理面審核與合併；`promote_apply.py` 可在隔離面執行同一流程並驗證 tree
 - 證據：`evidence/PROMOTION-PR-R25.json`
+
+
+### 更新（2026-12-09 11:55）：改以 PR #11 交付（PR #10 已關閉）
+
+- **PR #11**：`delivery-mainline`（`9cdf10a0ad7705671bf6417bafaf0e89b22a71e2`）→ `main`，受保護 run `48135657381`（scope `product-r25-delivery`）**PASS**：226 案、trace 291、product_subject 全 true、J1–J4 true。
+- 與 main 的差異：192 檔、+16,254／−15、**0 刪除**、**未改任何 workflow**、`receipt-unpacked` 保留；唯一修改是 `tasks.md`（把無證據的 9/12 改為有依據的 0/12＋退出審計）。
+- 原 PR #10（精確合格樹）已關閉：它會改兩個 workflow 各一行空白並刪除 `receipt-unpacked/protected-receipt.json`，屬不必要風險。
+- 證據：`evidence/QUALIFICATION-R25-DELIVERY.json`、`evidence/DELIVERY-PR-R25.json`、`evidence/PR10-MERGE-IMPACT-R25.json`。

@@ -186,3 +186,10 @@
 - `evidence/PLUGIN-ORIGIN-R25.json`：Codex 已安裝 `pa-ases-fde-stack` 0.1.0（remote id `Plugin_650313b688448191aae95f0c809c4919`、9 檔含 SHA256），來源為 Owner 自己的 remote marketplace；Chat／Work 安裝仍待 Owner。
 - 嘗試以 UI 讀取 Work 外掛商店時因視窗幾何不可用失敗（未進行任何安裝）；已改用檔案系統證據記錄來源。
 - 公開 head：`91dc94f`。
+
+
+## R25 續十七（2026-12-09）— 安全交付 commit 合格，PR #11
+- 發現 PR #10 合併會：改兩個 workflow 各一行（空白）＋刪除 `receipt-unpacked/protected-receipt.json`；已關閉 #10。
+- 以 main 為父、保留 main 的 `.github` 與 `receipt-unpacked`，疊加合格產品 → `9cdf10a`（tree `cb9f405…`），差異 192 檔、+16,254／−15、**0 刪除**、**0 workflow 變更**。
+- 受保護 run `48135657381`（scope `product-r25-delivery`）**PASS**：226 案、trace 291、product_subject 全 true、J1–J4 true、J5 待簽。
+- 已開 **PR #11**（open，未合併）；#10 已關閉並留說明。公開 head：`4f4950d`。
