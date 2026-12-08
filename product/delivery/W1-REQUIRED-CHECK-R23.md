@@ -91,3 +91,9 @@
 - check run 必須同時綁定 `repo`、`subject`、`scope`、`run`、`attempt`、`manifest_sha256`、`cases`、`verdict`；任一不符即拒。
 - `conclusion` 只接受 `success`；`neutral`／`skipped`／`failure` 一律拒（平台 skip/neutral 風險）。
 - 負測已覆蓋：錯 repo、錯 run/attempt、external manifest 竄改、Maker app id、ruleset 無 integration_id。
+
+## R24 補充：v34b 正向／負向校準與 ruleset payload
+
+- 正向：`W1-READY-V34B.json`（subject `78f34ea`、run 47987479003/1、manifest `161fe542…`）→ 通過。
+- 負向：app id 非 15368、manifest 不符皆被拒（`APP_NOT_TRUSTED`／`MANIFEST_MISMATCH`）。
+- `RULESET-UPDATE-PLAN-28907936.json`：保留既有三條規則，新增 required check；對現行 ruleset 仍正確回報 `RULESET_MISSING_REQUIRED_CHECK`。

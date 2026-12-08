@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "RULESET_UPDATE_PLAN",
+  "ruleset_id": 28907936,
+  "current_rule_types": [
+    "deletion",
+    "non_fast_forward",
+    "update"
+  ],
+  "proposed_rule_types": [
+    "deletion",
+    "non_fast_forward",
+    "update",
+    "required_status_checks"
+  ],
+  "preserved": [
+    "deletion",
+    "non_fast_forward",
+    "update"
+  ],
+  "added": [
+    "required_status_checks (pa-ase/qualified, integration_id 15368, strict)"
+  ],
+  "validation": {
+    "against_proposed": {
+      "ok": true,
+      "problems": []
+    },
+    "against_current": {
+      "ok": false,
+      "problems": [
+        "CONTEXT_NOT_REQUIRED",
+        "RULESET_MISSING_REQUIRED_CHECK"
+      ]
+    }
+  },
+  "apply": {
+    "method": "PUT",
+    "endpoint": "https://api.github.com/repos/shw097-team/PA-ASES/rulesets/28907936",
+    "body": {
+      "name": "PA-ASES trust root",
+      "target": "branch",
+      "enforcement": "active",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "refs/heads/trust-root"
+          ]
+        }
+      },
+      "rules": [
+        {
+          "type": "deletion"
+        },
+        {
+          "type": "non_fast_forward"
+        },
+        {
+          "type": "update"
+        },
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "strict_required_status_checks_policy": true,
+            "required_status_checks": [
+              {
+                "context": "pa-ase/qualified",
+                "integration_id": 15368
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "note": "Owner/admin only; do not use the Maker token. Verify with GET afterwards."
+  },
+  "verdict": "PAYLOAD_VALIDATED"
+}

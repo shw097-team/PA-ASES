@@ -55,3 +55,15 @@
 ## 7. Maker 邊界
 
 本檔與 `W1-*` 候選、`qualified_check.py` 與負測已完成；Maker 未建立 ruleset、未配置秘密、未修改受保護 workflow、未自簽 `pa-ase/qualified`。
+
+## R24：管理面接線已完成到「只差 Owner 按鈕」
+
+- **Workflow**：`W1-qualified-check-job.yml` 已備（producer 只在 trust-root、app id 15368）。
+- **Required Check 校準（v34b 綁定）**：`W1-READY-V34B.json`
+  - 正向：subject `78f34ea`、run 47987479003/1、manifest `161fe542…` → `ok=true`。
+  - 負向：app 非 15368 → `APP_NOT_TRUSTED`；manifest 不符 → `MANIFEST_MISMATCH`。
+- **Ruleset 更新 payload**：`RULESET-UPDATE-PLAN-28907936.json`（`PAYLOAD_VALIDATED`）
+  - 保留 deletion／non_fast_forward／update，新增 `required_status_checks`（`pa-ase/qualified`、integration_id 15368、strict）。
+  - 對 proposed 驗證 `ok=true`；對現行 ruleset 驗證 `RULESET_MISSING_REQUIRED_CHECK`。
+- **升格**：`PROMOTION-CANDIDATE-V34B.json`（target `82afaca`、candidate `78f34ea`、dry-run OK）。
+- **Owner 只剩三件事**：套 workflow、PUT ruleset、在隔離管理環境跑 `promote.py`。Maker 不持有管理憑證。

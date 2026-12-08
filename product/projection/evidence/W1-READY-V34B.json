@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "W1_READY_V34B",
+  "subject": "78f34ea75fd05ef6dbeccc5710338e05d7fbbca6",
+  "run": 47987479003,
+  "attempt": 1,
+  "manifest_sha256": "161fe542dc46859a8b9c99c51ee9efe8d3d6e3f64fb4e241de1fef3af128db39",
+  "ruleset": "delivery/W1-ruleset-main.json (proposed)",
+  "positive": {
+    "ok": true,
+    "problems": [],
+    "required": null
+  },
+  "negative_app": {
+    "ok": false,
+    "problems": [
+      "APP_NOT_TRUSTED"
+    ]
+  },
+  "negative_manifest": {
+    "ok": false,
+    "problems": [
+      "MANIFEST_MISMATCH"
+    ]
+  },
+  "calibrated": true,
+  "verdict": "WIRING_READY"
+}
