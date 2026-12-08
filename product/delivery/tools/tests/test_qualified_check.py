@@ -68,6 +68,17 @@ def test_external_tamper_rejected():
     assert "MANIFEST_MISMATCH" in out["problems"]
 
 
+def test_repo_run_attempt_bound():
+    out = qc.verify_check(check(), subject=SHA, repo="shw097-team/PA-ASES",
+                          run=47958454241, attempt=1)
+    assert out["ok"] is True, out["problems"]
+    bad = qc.verify_check(check(), subject=SHA, repo="other/repo",
+                          run=1, attempt=2)
+    assert "REPO_MISMATCH" in bad["problems"]
+    assert "RUN_MISMATCH" in bad["problems"]
+    assert "ATTEMPT_MISMATCH" in bad["problems"]
+
+
 def test_required_pass():
     out = qc.verify_required(ruleset(), [check()], subject=SHA, scope="product-thin")
     assert out["ok"] is True, out["problems"]
@@ -80,6 +91,14 @@ def test_missing_required_rule():
 
 def test_required_source_must_be_actions():
     out = qc.verify_required(ruleset(integration=999), [check()], subject=SHA)
+    assert "REQUIRED_SOURCE_NOT_ACTIONS" in out["problems"]
+
+
+def test_required_source_cannot_be_empty():
+    rs = {"rules": [{"type": "required_status_checks",
+                     "parameters": {"required_status_checks": [
+                         {"context": qc.NAME}]}}]}
+    out = qc.verify_required(rs, [check()], subject=SHA)
     assert "REQUIRED_SOURCE_NOT_ACTIONS" in out["problems"]
 
 

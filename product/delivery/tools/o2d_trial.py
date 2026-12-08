@@ -75,6 +75,23 @@ def report(registry):
     trials = registry["trials"]
     reasons = []
     counts = {lane: sum(1 for t in trials if t["lane"] == lane) for lane in LANES}
+    per_lane = {}
+    for lane in LANES:
+        lane_trials = [t for t in trials if t["lane"] == lane]
+        complete = [m for m in METRICS
+                    if len(lane_trials) == RUNS
+                    and all(isinstance((t["metrics"] or {}).get(m), (int, float))
+                            for t in lane_trials)]
+        per_lane[lane] = {
+            "runs": len(lane_trials),
+            "metrics_measured": sorted(complete),
+            "metrics_not_measured": sorted(set(METRICS) - set(complete)),
+            "durations": [t.get("duration_seconds") for t in lane_trials],
+            "integration_overhead": [(t["metrics"] or {}).get("integration_overhead")
+                                     for t in lane_trials],
+            "hard_gates_all": all(all(v for v in (t.get("hard_gates") or {}).values())
+                                  for t in lane_trials) if lane_trials else False,
+        }
     for lane, n in counts.items():
         if n != RUNS:
             reasons.append(f"RUNS:{lane}={n}/{RUNS}")
@@ -97,6 +114,7 @@ def report(registry):
     return {"kind": "O2D_REPORT", "protocol_digest": registry["protocol_digest"],
             "counts": counts, "measured_metrics": sorted(measured),
             "not_measured": not_measured, "reasons": reasons,
+            "per_lane": per_lane,
             "verdict": verdict}
 
 

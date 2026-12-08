@@ -83,3 +83,11 @@
 3. 因此正式 producer 只能是受保護 GitHub Actions workflow；consumer 必須要求 `app.id=15368`。
 
 證據：`W1-CHECKRUN-PROBE.json`。Maker token 雖顯示 repo admin:true，仍不能發布 check；更證明不可用於信任面。
+
+
+## 10. R23 consumer 收緊
+
+- `integration_id` 必須**恰為 15368**；缺少或不同一律 `REQUIRED_SOURCE_NOT_ACTIONS`（不再允許 None）。
+- check run 必須同時綁定 `repo`、`subject`、`scope`、`run`、`attempt`、`manifest_sha256`、`cases`、`verdict`；任一不符即拒。
+- `conclusion` 只接受 `success`；`neutral`／`skipped`／`failure` 一律拒（平台 skip/neutral 風險）。
+- 負測已覆蓋：錯 repo、錯 run/attempt、external manifest 竄改、Maker app id、ruleset 無 integration_id。

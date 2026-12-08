@@ -44,3 +44,7 @@
 
 ## verify_all 含 raw 重比對
 - `verify_all.py --raw-dir ...` 現會執行 `raw_recompare.py`；實跑 PASS 6/6（status/JQ/dossier/provenance/guide/raw）。
+
+## O2D 首批結果
+- A 3/3、B-core 3/3 完成，每 run 8/8 測試、12 指標、phase2 恢復成功；B-qualified 0/3。
+- 整體 OVE 仍 NOT_MEASURED；詳見 `O2D-SUMMARY-R23.md`。

@@ -18,7 +18,8 @@
       "evidence": [
         "src/pa_ases/bench.py (paired trial, twelve metrics, NOT_MEASURED rule)",
         "src/pa_ases/compare.py (same dataset/run/version gate, judge cannot mask a hard fail)",
-        "delivery/tools/o2d_trial.py + frozen protocol (3 lanes x 3 runs, 12 metrics; verdict NOT_MEASURED until executed)"
+        "delivery/tools/o2d_trial.py + frozen protocol (3 lanes x 3 runs, 12 metrics; verdict NOT_MEASURED until executed)",
+        "O2D first batch: A 3/3 and B-core 3/3 with 12 metrics each; B-qualified 0/3 -> OVE NOT_MEASURED (O2D-SUMMARY-R23.md)"
       ],
       "missing": [
         "baseline B0/B1 measurement for Owner interventions, cost and time",

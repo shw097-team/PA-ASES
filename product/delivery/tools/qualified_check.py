@@ -49,7 +49,7 @@ def build_payload(*, subject, scope, run, attempt, manifest_sha256, cases,
 
 
 def verify_check(check, *, subject, scope=None, app_id=ACTIONS_APP_ID,
-                 manifest_sha256=None) -> dict:
+                 manifest_sha256=None, repo=None, run=None, attempt=None) -> dict:
     problems = []
     if check.get("name") != NAME:
         problems.append("NAME_MISMATCH")
@@ -66,11 +66,18 @@ def verify_check(check, *, subject, scope=None, app_id=ACTIONS_APP_ID,
     except Exception:
         problems.append("EXTERNAL_ID_UNPARSEABLE")
         ext = {}
-    for key in ("subject", "scope", "run", "attempt", "manifest_sha256", "cases", "verdict"):
+    for key in ("repo", "subject", "scope", "run", "attempt", "manifest_sha256",
+                "cases", "verdict"):
         if key not in ext:
             problems.append(f"EXTERNAL_MISSING:{key}")
+    if repo is not None and ext.get("repo") != repo:
+        problems.append("REPO_MISMATCH")
     if ext.get("subject") != subject:
         problems.append("EXTERNAL_SUBJECT_MISMATCH")
+    if run is not None and str(ext.get("run")) != str(run):
+        problems.append("RUN_MISMATCH")
+    if attempt is not None and str(ext.get("attempt")) != str(attempt):
+        problems.append("ATTEMPT_MISMATCH")
     if scope is not None and ext.get("scope") != scope:
         problems.append("SCOPE_MISMATCH")
     if manifest_sha256 is not None and ext.get("manifest_sha256") != manifest_sha256:
@@ -81,7 +88,7 @@ def verify_check(check, *, subject, scope=None, app_id=ACTIONS_APP_ID,
 
 
 def verify_required(ruleset, checks, *, subject, scope=None,
-                    manifest_sha256=None) -> dict:
+                    manifest_sha256=None, repo=None, run=None, attempt=None) -> dict:
     problems = []
     rules = ruleset.get("rules") or []
     required = None
@@ -96,10 +103,11 @@ def verify_required(ruleset, checks, *, subject, scope=None,
     match = next((e for e in entries if e.get("context") == NAME), None)
     if match is None:
         problems.append("CONTEXT_NOT_REQUIRED")
-    elif match.get("integration_id") not in (ACTIONS_APP_ID, None):
+    elif match.get("integration_id") != ACTIONS_APP_ID:
         problems.append("REQUIRED_SOURCE_NOT_ACTIONS")
     verified = [verify_check(c, subject=subject, scope=scope,
-                             manifest_sha256=manifest_sha256) for c in checks
+                             manifest_sha256=manifest_sha256, repo=repo,
+                             run=run, attempt=attempt) for c in checks
                 if c.get("name") == NAME]
     if not verified:
         problems.append("NO_QUALIFIED_CHECK")
@@ -127,6 +135,9 @@ def main():
     v.add_argument("--subject", required=True)
     v.add_argument("--scope", default="")
     v.add_argument("--manifest-sha256", default="")
+    v.add_argument("--repo", default="")
+    v.add_argument("--run", default="")
+    v.add_argument("--attempt", default="")
     v.add_argument("--out", default="verify.json")
     args = ap.parse_args()
     if args.cmd == "build":
@@ -142,7 +153,10 @@ def main():
     ruleset = json.loads(Path(args.ruleset).read_text(encoding="utf-8"))
     out = verify_required(ruleset, [check], subject=args.subject,
                           scope=args.scope or None,
-                          manifest_sha256=args.manifest_sha256 or None)
+                          manifest_sha256=args.manifest_sha256 or None,
+                          repo=args.repo or None,
+                          run=args.run or None,
+                          attempt=args.attempt or None)
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8", newline="\n")
     print(json.dumps({"ok": out["ok"], "problems": out["problems"]}))

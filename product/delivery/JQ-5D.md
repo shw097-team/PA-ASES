@@ -7,7 +7,7 @@
 ## OVE · Value / outcome evidence — **NOT_MEASURED**
 
 - 定義：Matched A/B (and C when needed) trials on the same fixture, model, oracle, permissions, environment and limits, recording the twelve AMBP comparison metrics; small smoke samples are NOT_MEASURED.
-- 證據：delivery/tools/o2d_trial.py（協議已凍結，尚未執行 → NOT_MEASURED）；src/pa_ases/bench.py (paired trial, twelve metrics, NOT_MEASURED rule)；src/pa_ases/compare.py (same dataset/run/version gate, judge cannot mask a hard fail)
+- 證據：O2D first batch A 3/3、B-core 3/3（12 指標）；B-qualified 0/3；delivery/tools/o2d_trial.py（協議已凍結，尚未執行 → NOT_MEASURED）；src/pa_ases/bench.py (paired trial, twelve metrics, NOT_MEASURED rule)；src/pa_ases/compare.py (same dataset/run/version gate, judge cannot mask a hard fail)
 - 缺口：baseline B0/B1 measurement for Owner interventions, cost and time；three runs per group on the frozen fixture with the AMBP twelve metrics
 
 ## RCV · Requirements conformance — **PARTIAL**
