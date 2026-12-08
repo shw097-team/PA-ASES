@@ -33,5 +33,25 @@
     "r31_has_closed": true,
     "no_product_change": true
   },
-  "all_pass": true
+  "all_pass": true,
+  "public_readback": {
+    "branch": "step0a/repair-2026-12-08",
+    "head": "9bbf9e3ce0a05d9dd55ee366a8b0b3e0ad375353",
+    "r3_1_sanitized_sha256": "8de16cafc695d6036f8634c50cf5f5ae8977efe3d4cd2378ce416c86a21f38eb",
+    "thin_sanitized_sha256": "b089feacfb4f0cf2743b7c8477d7daa5edb0efaf835b0533d15cf429b93e4d90",
+    "ambp_manifest_158_158": true
+  },
+  "diff": {
+    "path": "r3-to-r3.1.diff",
+    "sha256": "445784691248964eff132bfddab566058dd158b6af21f337af983b657885518e",
+    "additions": 33,
+    "deletions": 6
+  },
+  "read_path": {
+    "goal": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\控制包 ＋ 薄 PROMPT\\PA-ASES_新SESSION_GOAL.md",
+    "thin": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\控制包 ＋ 薄 PROMPT\\PA-ASES_新SESSION_啟動薄PROMPT.md",
+    "control_pack": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\控制包 ＋ 薄 PROMPT\\PA-ASES_施工實作_ODD-SDD_工作流控制包_r3.1.md",
+    "active_target": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\PA-ASES_AMBP\\ACTIVE-TARGET.json",
+    "active_revision": "2026.12.08-local.5-step0a"
+  }
 }
