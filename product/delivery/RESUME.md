@@ -109,3 +109,11 @@
 - `promote_safe` 以新候選重跑：ancestor=true、fast-forward 可行；**NO_GO 僅剩 required check**（`REQUIRED_CHECK_NOT_ENFORCED/NOT_SUCCESS/SOURCE/SUBJECT`），補上後即 **GO**（`evidence/PROMOTION-READINESS-R25.json`）。
 - 公開 branch 已推 `candidate-r25-mainline`；文件 head `0aa4ffe`（PR #8）。
 - 仍未完成：65 案獨立裁決與 J5、Chat/Work plugin 專屬安裝、required check 部署＋隔離管理面 promotion、A08 CR。整體 **PARTIAL／HOLD**。
+
+
+## R25 續六（2026-12-09）— 授權鏈與安全態勢
+- `evidence/GRANT-CHAIN-R25.json`：Owner delegation → approval（`…STEP0A`，subject `7e647814…`）→ ACTIVE-TARGET baseline → live trust-root `fb7c1a6c…`（ls-remote 讀回）→ 受保護 run `48127261693` → 三件 artifact digest。
+- 發現 `GRANT-01`（MEDIUM）：ACTIVE-TARGET 記錄的 `trust_root.commit=3f6795b6…` 已過期，live 為 `fb7c1a6c…`；需 Writer 以讀回證據刷新指標（未自行改動）。
+- `evidence/SECURITY-POSTURE-R25.json`：零第三方執行期依賴、stdlib-only、6 項安全測試（路徑攻擊、secret 不入 log、無網路、UTF-8、大小上限、錯誤訊息）全 PASS、host 拒絕證據；殘餘為離線無法做外部 CVE 掃描與 rights 簽署。
+- `verify_all`：PASS 5/5。公開 head：`09ae97d`（PR #8），已讀回。
+- 仍未完成：65 案獨立裁決與 J5、Chat/Work plugin 專屬安裝、required check 部署＋隔離管理面 promotion、A08 CR。整體 **PARTIAL／HOLD**。
