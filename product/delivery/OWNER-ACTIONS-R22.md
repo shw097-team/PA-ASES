@@ -36,3 +36,7 @@ W1：獨立管理面/Required Check 的候選實作與校準；W2：dossier/AC �
 ## W1 追加（R23）
 - Maker token 無 `workflow` scope（不能改 workflow），也無 `checks:write`（POST check-run 403）；producer 只能是受保護 Actions workflow。
 - 管理面需提供可部署 workflow 的身份（workflow scope）與 main ruleset 設定；Maker 只提交候選。
+
+
+## v34b 升格目標
+- 新候選 `78f34ea75fd05ef6dbeccc5710338e05d7fbbca6` 已有正式 226/226 PASS（run 47987479003）；Owner 可將其作為下一次受保護升格目標。
