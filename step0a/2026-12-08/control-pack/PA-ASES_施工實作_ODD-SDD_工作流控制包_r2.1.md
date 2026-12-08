@@ -15,7 +15,7 @@
 ## 2. 恢復與最小上下文
 
 - `R = <R>`；`M = R\_construction\PA-ASES-NATIVE-CONSTRUCTION`。沿用既有合法產品工作副本、公開 clone、唯讀 trust-root clone、evidence、delivery、worktrees 與 RESUME，不因新 Session 另建競爭 repo。全部任務工件、建置、下載、暫存及回復資料留 R；例外僅為宿主/工具官方管理的安裝及原生 Session 狀態、原憑證位置。不依賴舊 Session 私有暫存樹才能重建。
-- 一次恢復：讀本檔、最新 `RESUME.md`（如有）、`PA-ASES-SESSION-REPORT-R24.md`、`HANDOFF-R24.md`、`CLOSEOUT-R24.md`、R24 任務交接報告 §5/8/10 或更晚合法交接；歷史摘要不取代實地權威；解析 `R\PA-ASES_AMBP\ACTIVE-TARGET.json` → 核准 revision `A` → `BOOTSTRAP-START.md`/`MASTER-BLUEPRINT.md`、target/manifest/approval/grant 與 `openspec/changes/build-private-ase-stack`。local.4 為預期來源而非強制回退值；若有合法新 lineage 則承接。確認舊 Writer 停止、工作副本與遠端 HEAD/tree/dirty/未推 commit、原生 Goal、grant/配額、現行保護與未決效果。先保全未提交成果；UNKNOWN 外部效果先權威對帳再重試。不為對齊歷史 SHA 回退最新合法成果。
+- 一次恢復：讀本檔、最新 `RESUME.md`（如有）、`M\evidence\SESSION-REPORT-R24.md`、`M\delivery\HANDOFF.md`、`M\evidence\CLOSEOUT-R24.md`、R24 任務交接報告（若實際存在）或更晚合法交接；歷史摘要不取代實地權威；解析 `R\PA-ASES_AMBP\ACTIVE-TARGET.json` → 核准 revision `A` → `BOOTSTRAP-START.md`/`MASTER-BLUEPRINT.md`、target/manifest/approval/grant 與 `openspec/changes/build-private-ase-stack`。local.4 為預期來源而非強制回退值；若有合法新 lineage 則承接。確認舊 Writer 停止、工作副本與遠端 HEAD/tree/dirty/未推 commit、原生 Goal、grant/配額、現行保護與未決效果。先保全未提交成果；UNKNOWN 外部效果先權威對帳再重試。不為對齊歷史 SHA 回退最新合法成果。
 - W0 先完成 STEP0 已編制候選的實地對齊：讀實際 ACTIVE-TARGET、唯一 working change、grant、原始 artifact、當前 refs；已核准且有效的差量直接繼承，未合法落盤的差量按原 CR/ADR 由唯一 Writer 寫入、核驗及合法再准入。不得以文件候選取代正式規格。先保全 R24 舊 Session 必需工件至 R、核 hash/CRC/原始路徑、更新現行 RESUME；未決外部效果先對帳。不用舊 Thread 上下文或過時 R20 RESUME 當權威。舊 Writer 未停止或實際 grant/資源未知時，只做允許的安全準備或無相依責任，不重置歷史、不中途擴權。
 
 - 只補已失效或未完成的 PB/B1/B2 入場責任，不重做 Seed/R01。原 B2 未閉 findings（子清冊、exact-set、raw/attestation、信任隔離及真產品 seam）仍依實際證據處理；既有結構校準不等同產品資格。前置不成立時僅做合法隔離候選/準備或無相依工作，不越級取得正式資格或開始受阻的產品效果。
@@ -40,7 +40,7 @@
 | 工作面 | 任務與實際退出 |
 |---|---|
 | W0 接管／恢復操作 | 先完成 STEP 0A 候選的實地對齊：停舊 Writer、保全 R 與未推成果、核 grant／期限／餘額／dirty／UNKNOWN、讀 ACTIVE-TARGET／唯一 working change／原始 artifact／當前 refs；已核准且有效的差量直接繼承，未合法落盤者按原 CR/ADR 由唯一 Writer 寫入、核驗及再准入。恢復 Maker 認證，安全上推、讀回既有交付分支/PR；取得並消費原始 Artifact。解除日常操作阻斷不等待管理升格。 |
-| W1 信任治理（S09，B2 差量） | 處理 F1–F6、F-R20-05/06/08。完成真正隔離管理與獨立裁決接縫、可信 promotion/consumer、平台 `pa-ase/qualified` Required Check（T29/G10）；對歷史偏離及受影響資格獨立再准入，保留全部歷史。歷史 `OWNER-ACTIONS-R24.md`、舊 R22/R23 promotion 命令及 payload 不得原樣執行：28907936 是 trust-root，main 之歷史 API ruleset 為 28904758；接管必讀當前 actual default/ref/規則、可信 producer、PR merge subject 與 ancestry，不能以 trust SHA 當 main 讀回。舊 `promote.py` 停保護再 push／latest run 路徑禁止正式使用；保護持續有效、固定已核准可信程式、候選作資料，真正獨立有權面安全升格。 |
+| W1 信任治理（S09，B2 差量） | 處理 F1–F6、F-R20-05/06/08。完成真正隔離管理與獨立裁決接縫、可信 promotion/consumer、平台 `pa-ase/qualified` Required Check（T29/G10）；對歷史偏離及受影響資格獨立再准入，保留全部歷史。歷史 `OWNER-ACTIONS-R24.md`、舊 R22/R23 promotion 命令及 payload 不得原樣執行：28907936 是保護 `refs/heads/trust-root` 的 ruleset，main 之歷史 API ruleset 為 28904758；接管必讀當前 actual default/ref/規則、可信 producer、PR merge subject 與 ancestry，不能以 trust SHA 當 main 讀回。舊 `promote.py` 停保護再 push／latest run 路徑禁止正式使用；保護持續有效、固定已核准可信程式、候選作資料，真正獨立有權面安全升格。 |
 | W2 產品與證據（S01–S03、S06–S11 適用責任） | 承接既有 226 案 raw、65 案 dossier、最新工作副本；先修真 Chat Compiler DISCOVERY/COMPILE/REVISE → 四 PACK/Bundle → Native receiver；producer/adapter/importer 依同一契約，保留 PACK 原 bytes／來源，缺角色／DAG／digest／approval／target／scope／grant/host 拒施工 import，候選驗證不更新 current/tasks。不得補假 T01／target／acceptance；合法舊 schema 只作有 lineage 的遷移。消費有效證據、補原 observed 語義與必要負測、聚合。修正 Determinism CR、交付入口與同件 identity；處理 tasks/報告漂移。只在真缺陷時修 checker，不再擴張報告體系。 |
 | W3 真宿主（S04/S05，B3/B4） | 使用既有兩 Plugin、Portable Core、四 Skills、GPT adapters，完成各適用 Chat/Work/Codex 同版私裝、真功能、bundle 交接、Native Goal/Plan/DAG/併行、allow/deny、中斷及恢復。同時驗真正新專案任務由 host native Goal/Plan/Task 執行並可實際觀測及恢復。metadata、byte-identical 或其他宿主成功不代替真使用。 |
 | W4 OVE 與領域（B4） | 按 PACK04 §04.6 執行原定同條件 A native/B-core/B-qualified 配對試驗（C 僅單缺口），每組原定三次、十二指標、保留全嘗試及失敗；先啟動合法 READY 的 A/B-core，B-qualified 等所需 scoped 資格，不將整組交給 Owner。先消費原 O2D registry、9 runs 全原始證據與原五段、12 指標、matched controls，缺段按原配對規則補測；B-qualified 先證所需 scoped 資格。JQ 逐維同件獨立裁定，Mandatory 未量 HOLD，事後不 N/A。PoC0 全 50 及原適用 PoC1/2、G07/D10；paper 真資格須原定 in-mode 證據，synthetic 不冒充 paper，N/A 依事前批准 scope，live 不擴張。 |
@@ -82,7 +82,7 @@ F-R20-06 為原路徑不可用，不預設檔已刪除。先核指定檔的存�
 
 歷史 F2 須保留、獨立反查原始凍結規格/Oracle/runner/receipt lineage、合法再准入與重新裁定受影響證據；現時 ACTIVE 不能追溯證明過去一直隔離。T29/G10 按 `acceptance/checkrun-contract.tsv` 由可信 producer 對原定實際 subject/merge SHA 發出平台 `pa-ase/qualified`，主線實際強制預期來源；負測缺失、錯 SHA/來源、skip/cancel 等。不以 Manifest 內部七項 checks 或 check_aggregate 的欄位存在代替平台強制。
 
-歷史 `OWNER-ACTIONS-R24.md`、舊 R22/R23 promotion 命令及 payload 不得原樣執行：28907936 是 trust-root，main 之歷史 API ruleset 為 28904758；接管必讀當前 actual default/ref/規則、可信 producer、PR merge subject 與 ancestry，不能以 trust SHA 當 main 讀回。舊 `promote.py` 停保護再 push／latest run 路徑禁止正式使用；保護持續有效、固定已核准可信程式、候選作資料，真正獨立有權面安全升格。部署 workflow 若改 expected-old，重做合法 lineage/calibration/批准，不硬推過期候選。`product-thin PASS` 不得冒完整 main G01–10 check；以 exact scope/subject/merge SHA/run/attempt/manifest/attestation/可信 workflow identity/有效性發布，app ID 單獨不足。真 main enforce 與缺失、錯來源、錯 SHA、薄資格、skip/cancel、stale/tamper 負測；歷史 F2 必要獨立再准入。無安全路徑保護不降、只 HOLD 相依資格。
+歷史 `OWNER-ACTIONS-R24.md`、舊 R22/R23 promotion 命令及 payload 不得原樣執行：28907936 是保護 `refs/heads/trust-root` 的 ruleset，main 之歷史 API ruleset 為 28904758；接管必讀當前 actual default/ref/規則、可信 producer、PR merge subject 與 ancestry，不能以 trust SHA 當 main 讀回。舊 `promote.py` 停保護再 push／latest run 路徑禁止正式使用；保護持續有效、固定已核准可信程式、候選作資料，真正獨立有權面安全升格。部署 workflow 若改 expected-old，重做合法 lineage/calibration/批准，不硬推過期候選。`product-thin PASS` 不得冒完整 main G01–10 check；以 exact scope/subject/merge SHA/run/attempt/manifest/attestation/可信 workflow identity/有效性發布，app ID 單獨不足。真 main enforce 與缺失、錯來源、錯 SHA、薄資格、skip/cancel、stale/tamper 負測；歷史 F2 必要獨立再准入。無安全路徑保護不降、只 HOLD 相依資格。
 
 ## 5. 證據消費與產品同件（僅差量）
 
@@ -102,7 +102,9 @@ F-R20-11 determinism：沿用既有 `CHANGE-REQUEST-determinism-r21.md` 與實�
 
 依 RB ACTION-REQUIRED 與 WI P4 集中真正必要 Owner 操作：A 認證/信任設定與批准、B 必要私人宿主登入/安裝/同意、C WI P5a/P5b/P6 真實使用及收件。Agent 先完成所有合法準備，給繁中實際 App/頁面/按鈕、精確版本/作用域、費用/權限、成功讀回、拒絕影響與回復；回覆後查真效果。Owner 不逐案讀碼、不替代獨立技術裁決、不冒簽本人見證。日常量測／65 案技術整理非 Owner 必做，真獨立裁定須隔離身份而非第二真人；新安全／實質 scope／付費仍需明示合法決策，原 WI P5a/b/P6 真見證保留。若已發安全事故依原契約隔離/撤銷、保證據及獨立再准入，不以普通 GREEN 解事故。
 
-有意義 checkpoint 沿用 Git、原 Plan、證據、RESUME：記候選/同件、原生 tasks refs、raw/run/attempt、未決效果 APPLIED/NOT_APPLIED/UNKNOWN、實際資源、LKG 與下一安全責任。只從同一權威狀態同步既有交付文件/公開投影，不新增平行狀態體系。結案前依原 PACK04/RB/WI 驗 B3–B7、S01–S12、原291案全部適用 G/AC/BX/D01–D18、OVE/RCV/IAQA/GACA/EIFS 真實合取、同件私人入口/繁中指南/實際使用及收件。`PRODUCT_QUALIFIED`、`DELIVERED`、`CLOSED` 各按原條件成立；僅最後成立才完成 Native Goal，否則如實 PARTIAL/HOLD/BLOCKED 並保存 RESUME。
+有意義 checkpoint 沿用 Git、原 Plan、證據、RESUME：記候選/同件、原生 tasks refs、raw/run/attempt、未決效果 APPLIED/NOT_APPLIED/UNKNOWN、實際資源、LKG 與下一安全責任。只從同一權威狀態同步既有交付文件/公開投影，不新增平行狀態體系。
+
+每個可觀測切片結束及接近實際資源停止前留可獨立恢復的最薄工件；原始證據在 R，未提交成果先保全，不為減 context 刪證。結案前依原 PACK04/RB/WI 驗 B3–B7、S01–S12、原291案全部適用 G/AC/BX/D01–D18、OVE/RCV/IAQA/GACA/EIFS 真實合取、同件私人入口/繁中指南/實際使用及收件。`PRODUCT_QUALIFIED`、`DELIVERED`、`CLOSED` 各按原條件成立；僅最後成立才完成 Native Goal，否則如實 PARTIAL/HOLD/BLOCKED 並保存 RESUME。
 
 ---
 
@@ -112,7 +114,7 @@ R20–R22 報告所載：正式 Run `47958454241` attempt 1，trust-root `fb7c1a
 
 ### STEP 0A 修補編制（2026.12.08）
 
-- 來源：本方案 `e9fd0b54…`、r2 控制包 `cb8e70b8…`、GOAL `98497cec…`、本次啟動薄 PROMPT `a7b0d952…`；S 附錄 A 的來源版本已核對。
+- 來源：本方案 `e9fd0b54…`、r2 控制包 `cb8e70b8…`、GOAL `98497cec…`、本次修補啟動薄 PROMPT（`PA-ASES_啟動修補薄PROMPT.md`）`a7b0d952…`；S 附錄 A 的來源版本已核對。
 - AMBP local.4：canonical spec `7e647814…`；27 REQ／156 scenarios／291 cases／291 bindings／12 slices；OpenSpec 2.0.0 `validate --strict` PASS。
 - `b2/manifest.json` 51／52 members 相符；`b2/READINESS.md` 實際 3658 bytes／`b305fcff…`，manifest 宣告 3595 bytes／`b0790608…`，維持 A08 HOLD。
 - `ACTIVE-TARGET.json` `pb=BOOTSTRAP_READY` 與 `ACTIVE-TARGET.md` `PRE_BOOTSTRAP_HOLD` 不一致；已記 finding，未改指標。
@@ -126,4 +128,4 @@ R20–R22 報告所載：正式 Run `47958454241` attempt 1，trust-root `fb7c1a
 | 16122297774 `candidate-result-47958454241.zip` | `be9d580ff8e7211a3443fbac5fb3237fc4bf682e23ff3d591663c25a0ecf5eb4` |
 | 16121438322 `product-subject-47958454241.zip` | `ec23746846d29bd2ecda172ec20c58038f80d92f16ecc99d9496ec9dd1ae3e3f` |
 
-前輪證據核驗為 ZIP/CRC、manifest 及 226 案 raw 綁定，未完成完整密碼學 Attestation 或 R22 新候選正式資格。以上 ZIP 不包含於本版控制包；本機缺件按 §4.2 取得。本次 STEP 0A 編制重讀 r2、GOAL、啟動薄 PROMPT、S、AMBP local.4 的 design/PACK03/PACK04、acceptance 與 b2 manifest；完成 A01–A08 候選裁決、CP01–08 套用、原分母／OpenSpec validate／hash 核驗及公開候選上推。未部署獨立管理面、未改 REPO/Ruleset/AMBP/Goal；真正平台狀態、憑證、候選及授權由 W0 施工時讀回。
+前輪證據核驗為 ZIP/CRC、manifest 及 226 案 raw 綁定，未完成完整密碼學 Attestation 或 R22 新候選正式資格。以上 ZIP 不包含於本版控制包；本機缺件按 §4.2 取得。本次 STEP 0A 編制重讀 r2、GOAL、啟動薄 PROMPT、S、AMBP local.4 的 design/PACK03/PACK04、acceptance 與 b2 manifest；完成 A01–A08 候選裁決、CP01–08 套用、原分母／OpenSpec validate／hash 核驗；公開候選已備本地 commit／bundle／patch，尚未推送（待 Owner 核准）。未部署獨立管理面、未改 REPO/Ruleset/AMBP/Goal；真正平台狀態、憑證、候選及授權由 W0 施工時讀回。

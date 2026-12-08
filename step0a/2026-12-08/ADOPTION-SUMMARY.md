@@ -9,16 +9,18 @@
 - 工件狀態：`PROPOSED`／待 Owner 明示採用；未核准的 AMBP 差量不啟用 `ACTIVE-TARGET`。
 - 未開始 W1–W5 產品施工、未升格 trust-root、未改 Ruleset、未配置管理秘密。
 
-## 1. 四類交付（R 內實際位置）
+## 1. 四類交付（候選位置）
 
-| # | 工件 | 實際位置 | bytes | SHA-256 |
+| # | 工件 | 候選位置 | bytes | SHA-256 |
 |---|---|---|---|---|
 | ① | AMBP 必要原生差量候選 | `PA-ASES_AMBP\candidates\2026.12.08-STEP0A-r1\` | — | 見 §2 |
-| ② | 施工控制包完整替換版 | `控制包 ＋ 薄 PROMPT\PA-ASES_施工實作_ODD-SDD_工作流控制包_r2.1.md` | 28518 | `917a982b3b967d58e5de18eba7034d0a5a6b7ebc4b8bcd040a1ac2c4ed60b278` |
-| ③ | 唯一 GOAL | `控制包 ＋ 薄 PROMPT\PA-ASES_新SESSION_GOAL.md` | 1307 | `099ba035c86140951e1d2855fcd71e03e9474c67a07a1c9185b18e5227b0cb7b` |
-| ④ | 續工薄 PROMPT | `控制包 ＋ 薄 PROMPT\PA-ASES_新SESSION_啟動薄PROMPT.md` | 2623 | `02df2665fd5b21813f56677247b179ffb2d7e23362ae03e560d4d673f912828f` |
+| ② | 施工控制包完整替換版 | `_construction\PA-ASES-NATIVE-CONSTRUCTION\STEP0A-REPAIR-2026-12-08\delivery\PA-ASES_施工實作_ODD-SDD_工作流控制包_r2.1.md` | 28893 | `2975947e9d9ce441632583502d4e778dbc5b1465f6f98d47fb1036838d17b7b5` |
+| ③ | 唯一 GOAL | `_construction\PA-ASES-NATIVE-CONSTRUCTION\STEP0A-REPAIR-2026-12-08\delivery\PA-ASES_新SESSION_GOAL.md` | 1358 | `2acaa4b56a4961e2398986eafb1cffa5bb0de7c73c8d93604db137246d602703` |
+| ④ | 續工薄 PROMPT | `_construction\PA-ASES-NATIVE-CONSTRUCTION\STEP0A-REPAIR-2026-12-08\delivery\PA-ASES_新SESSION_啟動薄PROMPT.md` | 2829 | `07ff336c66e06cb092cd280c83ed276295f821094f85ed3222a29e46c9b6d368` |
 
-以上②–④本次先存於 `_construction\PA-ASES-NATIVE-CONSTRUCTION\STEP0A-REPAIR-2026-12-08\delivery\`；上表為 Owner 採用後應放置的 active 位置。本次未覆寫 active GOAL／薄 PROMPT／r2，r2.1 仍標 `待採用`。
+以上②–④本次先存於 `_construction\PA-ASES-NATIVE-CONSTRUCTION\STEP0A-REPAIR-2026-12-08\delivery\`；Owner 採用後建議放置於 `控制包 ＋ 薄 PROMPT\`（r2.1、GOAL、薄 PROMPT 同名）。本次未覆寫 active GOAL／薄 PROMPT／r2，r2.1 仍標 `待採用`。GOAL／薄 PROMPT 內的執行路徑已指向本 `delivery` 候選，故未搬移前也可安全試跑；搬移後以實際唯一 active 路徑為準。
+
+**hash 範圍**：§1／§2 的 hash 是**私有交付原件**（含本機路徑，未去敏）。公開投影 `delivery\public\step0a-2026-12-08\` 已去敏，hash 不同且以該目錄 `SHA256SUMS.txt` 為準；Git bundle／patch 對應去敏 commit `7d87efa`，本地分支 head `d2f5ff7`。兩者不是 byte-identical，這是「本地原件 vs 公開投影」的刻意分離，不是漂移。
 
 ## 2. AMBP 差量候選（PROPOSED，不啟用）
 
@@ -59,8 +61,8 @@
 | CP-R24-01 | 版本行、§2 | 版本 r2.1；R24 交接；W0 先對齊 STEP 0A 候選、停舊 Writer、保全、UNKNOWN 對帳；local.4 非強制回退 |
 | CP-R24-02 | §3 W2／W3 | 真 Chat Compiler→Bundle→Native receiver；候選唯讀、施工 import 嚴格驗證；真新專案 native 任務 |
 | CP-R24-03 | §3 表後、§4.1 | Sxx 不是通用 Builder；真 native 併行／worktree／整合回歸；子代理路由 Alpha/Beta/Gamma |
-| CP-R24-04 | §4.1、§4.9 | input identity／durable checkpoint／UNKNOWN reconcile／資源不擴權／同 RCA 兩策略 |
-| CP-R24-05 | §3 W1、§4.3 | 28907936=trust-root、main 歷史 ruleset 28904758；舊 promote.py 禁正式使用；可信 required check |
+| CP-R24-04 | §4.1、§6 checkpoint | input identity／durable checkpoint／UNKNOWN reconcile／資源不擴權／同 RCA 兩策略 |
+| CP-R24-05 | §3 W1、§4.3 | 28907936 是保護 `refs/heads/trust-root` 的 ruleset；main 歷史 ruleset 28904758；舊 promote.py 禁正式使用；可信 required check |
 | CP-R24-06 | §5 | 65 案逐案消費；291 exact set；公開 manifest 逐 member 讀回；ADJUDICATION-BINDINGS 留本地 |
 | CP-R24-07 | §3 W4／W5 | 原 O2D 9 runs／五段／12 指標；合格 vN 真入口 vN+1；BX01–10；S09/S10 分期 |
 | CP-R24-08 | §6、附錄 | 先做解除真接縫的 READY；Owner 停點；R24 錨點；本次編制來源與限制 |
@@ -71,10 +73,10 @@
 
 | 項目 | 結果 |
 |---|---|
-| 來源 hash | S `e9fd0b54…`、r2 `cb8e70b8…`、GOAL `98497cec…`、本次啟動薄 PROMPT `a7b0d952…` 均與 S 附錄 A／原件相符 |
+| 來源 hash | S `e9fd0b54…`、r2 `cb8e70b8…`、GOAL `98497cec…`、本次修補啟動薄 PROMPT（`PA-ASES_啟動修補薄PROMPT.md`）`a7b0d952…` 均與 S 附錄 A／原件相符 |
 | AMBP canonical spec | `7e647814…`；27 REQ、156 scenarios、291 cases、291 bindings、12 slices |
 | cases exact set | 291／291；`cases.tsv` 與 `b2/exact-set.tsv` case_id 集合相等 |
-| OpenSpec | 2.0.0；local.4 與候選 `design.md` 的 `validate build-private-ase-stack --strict` 均 PASS |
+| OpenSpec | 2.0.0；local.4 完整 change PASS；將候選 `design.md` 套入完整 change 副本後亦 PASS（候選目錄單獨不是完整 change） |
 | b2 manifest | 51／52 members 相符；`b2/READINESS.md` 實際 3658 bytes／`b305fcff…`，manifest 宣告 3595 bytes／`b0790608…` |
 | ACTIVE-TARGET | `pb=BOOTSTRAP_READY` 與 `ACTIVE-TARGET.md` `PRE_BOOTSTRAP_HOLD` 不一致；已記錄，未改 |
 | diff／placeholder／secret scan | 三檔 diff 已產；未見 TODO／TBD／PLACEHOLDER；未見 token pattern |
@@ -92,7 +94,7 @@
 
 - 原件備份：`_construction\PA-ASES-NATIVE-CONSTRUCTION\STEP0A-REPAIR-2026-12-08\originals\`（r2、舊 GOAL、舊薄 PROMPT，byte-exact）。
 - AMBP 原件：`PA-ASES_AMBP\revisions\2026.12.05-local.4\` 未修改；候選另存 `PA-ASES_AMBP\candidates\2026.12.08-STEP0A-r1\`。
-- 回復 active 文件：以 originals 覆回 `控制包 ＋ 薄 PROMPT\` 三個檔名即可；不影響 local.4、ACTIVE-TARGET 或 Git 歷史。
+- 本次未覆寫 active GOAL／薄 PROMPT／r2，故無需回復；若 Owner 採用後要退回，以 `originals\` 的 byte-exact 備份覆回 `控制包 ＋ 薄 PROMPT\` 三個檔名即可。不影響 local.4、ACTIVE-TARGET 或 Git 歷史。
 - 若已正式落盤 AMBP 差量，依原 CR／rollback 回復，不直接覆寫 `ACTIVE-TARGET`。
 
 ## 7. Git／公開上推
