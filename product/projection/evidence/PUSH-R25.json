@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "kind": "PUBLIC_PUSH_READBACK",
+  "recorded_at_taipei": "2026-12-08T22:45:00+08:00",
+  "repository": "https://github.com/shw097-team/PA-ASES",
+  "branch": "session-2026-12-07-product",
+  "before": "56c8e81358064b94be4c529474093c6d67740af3",
+  "pushed_commit": "2d8d0c2f5957bf12ddbc6326f6c37333f581d03d",
+  "remote_head_readback": "2d8d0c2f5957bf12ddbc6326f6c37333f581d03d",
+  "remote_head_matches": true,
+  "pull_request": {
+    "number": 8,
+    "state": "open",
+    "head_ref": "session-2026-12-07-product",
+    "head_sha": "2d8d0c2f5957bf12ddbc6326f6c37333f581d03d"
+  },
+  "evidence_readback": {
+    "path": "product/projection/evidence/W0-READBACK-2026-12-08.json",
+    "bytes": 3233,
+    "github_blob_sha": "571786684e5f3b7118dc40932818556470385d2b"
+  },
+  "pushed_content": [
+    "W0 readback JSON/MD",
+    "A08 root cause evidence",
+    "Codex host plugin readback",
+    "new-project bmk receipt and source/tests/bundle",
+    "RESUME/HANDOFF/CLOSEOUT-R25 updates",
+    "projection MANIFEST refresh"
+  ],
+  "credential_findings": {
+    "maker_identity_repo_permissions_admin": true,
+    "admin_endpoints_used": false,
+    "ruleset_or_trust_root_changed": false,
+    "token_in_argv_or_url": false,
+    "token_readback_in_output": false
+  },
+  "scan": {
+    "new_text_files_scanned": 17,
+    "private_key_markers": 0,
+    "token_or_password_assignments": 0,
+    "absolute_user_or_workspace_paths_in_published_evidence": 0
+  },
+  "force_push": false,
+  "verdict": "PUSHED_AND_READBACK"
+}
