@@ -44,6 +44,7 @@
 - `CHAT-WORK-FUNCTIONAL-PREP.json`（Chat／Work 同件功能測試前置與 runbook 自測）
 - `PREQUAL-V34B.json`（升格前 GO_PENDING_OWNER 聚合判定）
 - `ADJUDICATION-BINDINGS-R24.json`（65 案逐案綁定與漂移檢查：36 有／29 無）
+- `SLICE-EXIT-AUDIT-R24.json`（修正 exit token 解析：退出 9/12、EXIT_READY 0/12）
 - `O2D-REGISTRY-R23.json`、`O2D-REPORT-R23.json`（MEASURED：9 runs、12 指標）
 - `RAW-RECOMPARE-R23.json`（226 份 artifact raw 與本機重判全一致）
 

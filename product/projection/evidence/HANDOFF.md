@@ -12,7 +12,7 @@
 | 交付分支 | `session-2026-12-07-product` @ `062e1d2`（PR #8 open） |
 | ruleset | 28907936 `active`、bypass `[]`；`pa-ase/qualified` 未列 required |
 | JQ | 五維合取 NOT_PASS（OVE 已量測待裁決；其餘 PARTIAL） |
-| tasks.md | 工作副本 0/12；slice audit 0/12 |
+| tasks.md | 工作副本 0/12；R24 稽核：退出觀測 9/12 已達、EXIT_READY 0/12（剩餘案件未裁定） |
 
 ### 1b. vN+1 候選（未升格）
 
