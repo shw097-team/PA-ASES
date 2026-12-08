@@ -93,7 +93,7 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "CTRL01:PB-N07", "CTRL01:PB-N08",
         "CTRL01:BX04", "CTRL01:BX05", "CTRL01:BX10",
         "SRC05:T11", "SRC05:T21", "SRC05:T18", "SRC05:T14",
-        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08", "SRC05:T13", "SRC05:T16", "SRC04:T27", "SRC04:T28", "CTRL01:PB-G06", "SRC04:T29", "CTRL01:AC09", "SRC04:T21"]
+        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08", "SRC05:T13", "SRC05:T16", "SRC04:T27", "SRC04:T28", "CTRL01:PB-G06", "SRC04:T29", "CTRL01:AC09", "SRC04:T21", "CTRL01:PB-G08"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -746,6 +746,43 @@ print(json.dumps({
     "bad_subject": verify_producer(dict(base, subject_tree_digest="e" * 64), **kw),
     "bad_scope": verify_producer(dict(base, scope="other"), **kw),
 }))
+"""
+
+
+B8DRV = r"""
+import json, shutil, sys
+from pathlib import Path
+from pa_ases.bundle import build_bundle, validate_bundle
+from pa_ases.profiles import ROUTES
+base = Path(sys.argv[1])
+if base.exists():
+    shutil.rmtree(base)
+base.mkdir(parents=True)
+out = base / "bundle"
+packs = {f"pack0{i}": f"# PACK 0{i}\n" for i in range(1, 5)}
+dag = [{"task_id": f"S{i:02d}", "depends_on": ""} for i in range(1, 13)]
+refs = [{"id": "SRC05:L56", "kind": "owner_line"},
+        {"id": "REQ-018", "kind": "requirement"}]
+build_bundle(out, mission_id="m1", revision="v1", base_ref="b", target_ref="t",
+             acceptance_ref="a", scope_ref="s", packs=packs, dag_rows=dag, source_refs=refs)
+v = validate_bundle(out)
+profiles = sorted(ROUTES)
+hermes = [p for p in profiles if "hermes" in p.lower()]
+(out / "packs/02-domain-requirements.md").unlink()
+try:
+    validate_bundle(out)
+    tamper = "ACCEPTED"
+except Exception as exc:
+    tamper = type(exc).__name__ + ":" + str(getattr(exc, "code", ""))
+print(json.dumps({
+    "packs": [f["role"] for f in v["files"] if f["path"].startswith("packs/")],
+    "dag_rows": len([l for l in (out / "dag.tsv").read_text(encoding="utf-8").splitlines()[1:] if l.strip()]),
+    "profiles": len(profiles),
+    "hermes": hermes,
+    "source_ids": [r["id"] for r in (v.get("source_refs") or [])],
+    "tamper": tamper,
+    "digest_len": len(v["bundle_digest"]),
+}, ensure_ascii=False))
 """
 
 OPS = r"""
@@ -4687,6 +4724,33 @@ class Harness:
         self.record("SRC04:T21", ok, d,
                     "producer, enforcement, subject and scope are all required; self claims are refused")
 
+
+    def b8drv(self):
+        script = self.work / "b8drv.py"
+        if not script.exists():
+            script.write_text(B8DRV, encoding="utf-8")
+        rc, out, err = self.py(str(script), str(self.work / "pbg08"))
+        data = None
+        if out.strip():
+            try:
+                data = json.loads(out.strip().splitlines()[-1])
+            except Exception:
+                data = None
+        return rc, data or {}, err
+
+    def case_pbg08(self):
+        rc, d, _ = self.b8drv()
+        ok = (rc == 0
+              and d.get("packs") == ["pack01", "pack02", "pack03", "pack04"]
+              and d.get("dag_rows") == 12
+              and d.get("profiles") == 7
+              and d.get("hermes") == []
+              and d.get("source_ids") == ["SRC05:L56", "REQ-018"]
+              and d.get("tamper") == "PaAsesError:MISSING_MEMBER"
+              and d.get("digest_len") == 64)
+        self.record("CTRL01:PB-G08", ok, d,
+                    "four packs, twelve slices, seven profiles, no Hermes boundary leak, original IDs kept")
+
     def run(self):
         rows = self.case_p0_01_04()
         self.case_p0_24(rows)
@@ -4723,6 +4787,7 @@ class Harness:
         self.case_t29()
         self.case_ac09()
         self.case_t21()
+        self.case_pbg08()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()
