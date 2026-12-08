@@ -14,7 +14,7 @@
 | # | 工件 | 候選位置 | bytes | SHA-256 |
 |---|---|---|---|---|
 | ① | AMBP 必要原生差量候選 | `PA-ASES_AMBP\candidates\2026.12.08-STEP0A-r1\` | — | 見 §2 |
-| ② | 施工控制包完整替換版 | `_construction\PA-ASES-NATIVE-CONSTRUCTION\STEP0A-REPAIR-2026-12-08\delivery\PA-ASES_施工實作_ODD-SDD_工作流控制包_r2.1.md` | 28893 | `2975947e9d9ce441632583502d4e778dbc5b1465f6f98d47fb1036838d17b7b5` |
+| ② | 施工控制包完整替換版 | `_construction\PA-ASES-NATIVE-CONSTRUCTION\STEP0A-REPAIR-2026-12-08\delivery\PA-ASES_施工實作_ODD-SDD_工作流控制包_r2.1.md` | 28586 | `51675bc7aa7701cb4929531e3470dc3e946c248987fc6b55d28d962c1fe80520` |
 | ③ | 唯一 GOAL | `_construction\PA-ASES-NATIVE-CONSTRUCTION\STEP0A-REPAIR-2026-12-08\delivery\PA-ASES_新SESSION_GOAL.md` | 1358 | `2acaa4b56a4961e2398986eafb1cffa5bb0de7c73c8d93604db137246d602703` |
 | ④ | 續工薄 PROMPT | `_construction\PA-ASES-NATIVE-CONSTRUCTION\STEP0A-REPAIR-2026-12-08\delivery\PA-ASES_新SESSION_啟動薄PROMPT.md` | 2829 | `07ff336c66e06cb092cd280c83ed276295f821094f85ed3222a29e46c9b6d368` |
 
