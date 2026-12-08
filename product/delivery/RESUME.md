@@ -81,3 +81,14 @@
 - `verify_all`（mission layout）：PASS 5/5。
 - 公開 head：`session-2026-12-07-product` @ `f8e21df`（PR #8）。
 - 仍未完成：65 案獨立裁決與 J5、Chat/Work plugin 專屬安裝、required check 與正式 promotion、A08 CR。整體仍 PARTIAL／HOLD。
+
+
+## R25 續三（2026-12-09）— Work 補充裁決 2 PASS 與五項缺口補實
+- Work 補充裁決（同視窗、DeepSeek 預設）：**2 PASS（CTRL01:BX08、CTRL01:BX09）／0 FAIL／2 HOLD（SRC06:G-VERIFY、SRC06:T-PIN）**；`evidence/WORK-INDEPENDENT-REVIEW-R25E.json`。
+- T-PIN：逐維度實跑 `pin_gate.py`——provider/runtime 缺、rights/licence 缺、host parity 缺、host parity UNKNOWN、vuln 缺、candidate 格式錯，各自 **REFUSE（exit 1）**；完整記錄 **ADMIT（exit 0）**；8 個測試逐名列出（`PIN-GATE-MATRIX-R25.json`）。
+- GQ/GS：`AC-QS-MAPPING-R25.json` 顯示 **AC-Q01–Q11 與 AC-S01–S11 共 22/22 在受保護 run 皆 ACCEPTED**；餘下為 paper/live 分離與 CR-05/CR-06 治理狀態。
+- AC04：`HOST-TRIGGER-OUTPUT-R25.json` 把 Chat（四 PACK＋dag，bundle/回應 digest）、Work（bmk.py/test/README，6 tests）、Codex（TaskRef T01–T03，3 tests）逐一綁定 trigger→output→verification。
+- G-RECOVERY：`W0-RECONCILIATION-R25.json`—W0 三件 artifact digest、raw recompare **MATCH 226/226**、UNKNOWN 先對帳、失敗紀錄 `events.jsonl` 與 task state 逐檔 SHA256。
+- G-EVIDENCE：`FINDINGS-CLOSURE-R25.json`—14 項 finding **12 FIXED／2 OPEN**（F-R20-07 tasks.md、F-R20-08 升格），每項附依據或外部依賴。
+- `verify_all`：PASS 5/5。公開 head：`fe0c378`（PR #8），已讀回。
+- 仍未完成（需外部）：65 案獨立裁決（Work 只給 2 PASS 建議，未計入正式）、J5、Chat/Work plugin 專屬安裝、required check 與正式 promotion、A08 CR。整體 **PARTIAL／HOLD**。
