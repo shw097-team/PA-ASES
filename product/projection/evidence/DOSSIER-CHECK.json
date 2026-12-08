@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "ADJUDICATION_DOSSIER_CHECK",
+  "checks": {
+    "entries_unique": true,
+    "matches_adjudication": true,
+    "statuses_match": true,
+    "no_executed_case": true,
+    "denominator": true,
+    "expected_present": true,
+    "covering_cases_executed": true,
+    "citations_resolve": true,
+    "run_ids_well_formed": true,
+    "executed_elsewhere_resolvable": true
+  },
+  "detail": {
+    "covering_bad": [],
+    "citation_bad": [],
+    "unresolved": [],
+    "run_bad": [],
+    "entries": 65,
+    "executed": 226
+  },
+  "verdict": "PASS"
+}

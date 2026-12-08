@@ -63,3 +63,8 @@ dispatch、guard、bindings、status 與文件更新。
 ## 7. R21 交付物
 - JQ-J5-PACKET.md：修正 215→226、錯誤 manifest/trust-root 值、workflow hash 與簽署模板；加入 R20/R21 驗證與 artifact bytes 限制。
 - CHANGE-REQUEST-determinism-r21.md：digest 可重建 CR（本地以修正 harness 驗證 226/226，未套用）。
+
+## 8. R22 驗證工具
+- delivery/tools/jq_packet_check.py：JQ 簽署包 17 項綁定（已 PASS）。
+- delivery/tools/dossier_check.py：65 案 dossier 與裁決/manifest/引用檔案一致（已 PASS 10/10）。
+- 交付工具測試合計 39 passed。
