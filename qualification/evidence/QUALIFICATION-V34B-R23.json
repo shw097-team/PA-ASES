@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "kind": "QUALIFICATION_CANDIDATE_FORMAL",
+  "candidate": "78f34ea75fd05ef6dbeccc5710338e05d7fbbca6",
+  "candidate_sha": "78f34ea75fd05ef6dbeccc5710338e05d7fbbca6",
+  "scope": "product-thin",
+  "run": {
+    "id": 47987479003,
+    "attempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/shw097-team/PA-ASES/actions/runs/47987479003"
+  },
+  "jobs": {
+    "product subject (unprivileged)": "success",
+    "trusted evaluation": "success",
+    "attested result": "success"
+  },
+  "artifacts": [
+    {
+      "name": "candidate-result",
+      "id": 16135536791,
+      "bytes": 6076,
+      "sha256": "7ced7eee11d2b14f54c213739a2a5d5e25c9ecf25cbfaf8a9f233f22c2fcf7f9"
+    },
+    {
+      "name": "attested-result",
+      "id": 16135059738,
+      "bytes": 6076,
+      "sha256": "757d6b0b26f4ae89196e37110cd2091325f499b3a8902a72ff0f2467a0a9965b"
+    },
+    {
+      "name": "product-subject",
+      "id": 16135531491,
+      "bytes": 14576565,
+      "sha256": "a4c1f482456f46438d4a5483d7b5b6e5a51192f0980fe67c40dc1d9b223603d3"
+    }
+  ],
+  "manifest": {
+    "sha256": "161fe542dc46859a8b9c99c51ee9efe8d3d6e3f64fb4e241de1fef3af128db39",
+    "verdict": "PASS",
+    "cases": 226,
+    "checks": 228,
+    "required_checks": {
+      "candidate_map": true,
+      "metamorphic": true,
+      "trace_integrity": true,
+      "structural": true,
+      "behaviour": true,
+      "extended_calibration": true,
+      "product_subject": true
+    }
+  },
+  "raw_recompare": {
+    "verdict": "MATCH",
+    "compared": 226,
+    "cases": 226
+  },
+  "trust_root": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+  "coverage": "226/291 exact set (not full product qualification)",
+  "promotion_pending": true,
+  "note": "new candidate formally qualified at protected run; trust-root unchanged; promotion still needs the independent admin surface"
+}

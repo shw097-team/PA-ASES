@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "kind": "PROMOTION_MANIFEST",
-  "expected_old": "7fff1d5f1259f979f0a9092cc2cc9f4648618050",
-  "candidate_sha": "79850e1ecb96fc270e0a7a1943a74a8954001c34",
+  "expected_old": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+  "candidate_sha": "78f34ea75fd05ef6dbeccc5710338e05d7fbbca6",
   "harness_cases": 226,
   "observed_sha256": "0fa82bd3c1dcd62a24c2acc8c036556cd979ef1884d6a3c973100c2a4b0ab0ff",
   "oracle_sha256": "9971e8fb4ab10fd3783ce1ca1092c10313d74a3f16d0d765ef274ebb05eeb2d9",
   "harness_sha256": "8534a4454227e8a6cfa9eb8e0ebf28528ddb6b76f93ccc8eeb5c5b13b69b20ff",
-  "cr_sha256": "96ba9128fe4f17e953cbc624924b16163d0d68cd83440d56c8f5a8b19cf3b182",
+  "cr_sha256": "52f367777a0bd834b66fd329b1e71cfe2e8dcec22850a29d5dd8cd37d7c90b24",
   "calibration": "PASS_LOCAL",
-  "evidence": "qualification/evidence/QUALIFICATION-B7-FORMAL-215.json",
+  "evidence": "qualification/evidence/QUALIFICATION-V34B-R23.json",
   "evidence_files": {
     "qualification/evidence/ADMIN-BYPASS-PROBE.json": "73a1615f1b38733b3c350e588b17ba2e108c94d96a836260120631a2c0f74f47",
     "qualification/evidence/AUDIT-PROMOTION-PRIVILEGE.json": "51e87087002a3b1219b85a146db1086d6df6d0fea0f285950d45087311e40bd1",
@@ -57,6 +57,7 @@
     "qualification/evidence/promotion-214-r4/CALIBRATION-EXTENDED.json": "64e87b6ae27a75e69de2006044613cbe4883d456ac284b3d00146bb98064768c",
     "qualification/evidence/promotion-214-r4/RESULT-MANIFEST.json": "e9c55046eb0592d5ffae5b4f5875a5139a56e75302d9da874b06cb62b694f00a",
     "qualification/evidence/promotion-215/CALIBRATION-EXTENDED.json": "64e87b6ae27a75e69de2006044613cbe4883d456ac284b3d00146bb98064768c",
-    "qualification/evidence/promotion-215/RESULT-MANIFEST.json": "8db0af88b2ccd9f23066de2da6bbcfac12cc938bb51e0c82d67e623762381c8a"
+    "qualification/evidence/promotion-215/RESULT-MANIFEST.json": "8db0af88b2ccd9f23066de2da6bbcfac12cc938bb51e0c82d67e623762381c8a",
+    "qualification/evidence/QUALIFICATION-V34B-R23.json": "7afa89b955f0fc2037e292bd69e0ced1e53bd72cc23f1d369a554db4f429da0b"
   }
 }
