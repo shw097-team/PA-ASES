@@ -92,9 +92,9 @@
 
 ## 65 案裁決綁定（獨立裁定輸入）
 - 新增 `evidence/ADJUDICATION-BINDINGS-R24.json`：逐案重算三類綁定（referenced file sha256、covering case raw sha256、run id）。
-- 結果：65 案中 36 案有綁定、29 案目前無任何綁定；檔案與 raw 皆 0 漂移、0 缺件。
+- 結果：65 案中 39 案有綁定、26 案目前無任何綁定；檔案與 raw 皆 0 漂移、0 缺件。
 - 重要：raw sha256 是 **run-scoped**（同一案的 raw 在 r20/r21/r22/r23 各不相同），裁決時必須固定同一 run，否則會誤判漂移。
-- 29 個無綁定案即獨立審查者的優先清單（多為 OWNER/HOST/WAIT/DOMAIN）。
+- 26 個無綁定案即獨立審查者的優先清單（多為 OWNER/HOST/WAIT/DOMAIN）。
 
 ## Slice 退出稽核修正（R24）
 - 舊稽核把 `SRC04:T01/T02/T03` 的後兩項誤判 UNMAPPED，使「0/12」被誤讀為退出未執行。
