@@ -89,6 +89,11 @@
       "bytes": 1171
     },
     {
+      "path": "evidence/B6-VNEXT-REBUILD.json",
+      "sha256": "2dd22dfc5426c28dfee4d19e3a777d45eca8e4bf8e89fd4bed726c68c9c558ca",
+      "bytes": 837
+    },
+    {
       "path": "evidence/B7-CLOSING-PACKAGE.json",
       "sha256": "67c9daed295dc87d3a162456f7bd9e2c6e5e66178b3a2a0e6d01170c8d4832a8",
       "bytes": 6577
