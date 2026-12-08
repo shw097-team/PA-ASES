@@ -19,6 +19,8 @@
 | F-R22-02 | HIGH | FIXED | d-report 把 Chat/Work 的 metadata-only trigger 當 PROVEN；已要求 functional_evidence=true，D01/D02/D05 降為 PARTIAL，D 矩陣重算 11/3/4。 |
 | F-R22-03 | MEDIUM | FIXED | FINDINGS-R20.md 內含控制字元（\x08/\x0b/\x0c/\x0d）造成字串缺字；已整檔重寫並掃描為 0。 |
 
+| F-R23-02 | HIGH | FIXED | `scripts/*.ps1` 以 UTF-8 無 BOM 儲存；Windows PowerShell 5.1 以 ANSI/Big5 解讀，`restore-poc0.ps1` 全角括號尾 byte 與結尾引號被併成雙位元字元，parse error，安裝版無法還原。已加 BOM；安裝版 start/UI/中文上傳/資料持久/backup/restore PASS。 |
+
 ## 可重跑證據
 
 - `STATUS-DRIFT-R20.json`（24）→ `STATUS-DRIFT-R20-POST.json`（0）

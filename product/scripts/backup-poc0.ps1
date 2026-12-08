@@ -1,4 +1,4 @@
-param([string]$DataDir = "$PSScriptRoot\..\private-data")
+﻿param([string]$DataDir = "$PSScriptRoot\..\private-data")
 $ErrorActionPreference = "Stop"
 $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
 $env:PYTHONPATH = Join-Path $PSScriptRoot "..\src"

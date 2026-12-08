@@ -1,4 +1,4 @@
-param([int]$Port = 8765, [string]$DataDir = "$PSScriptRoot\..\private-data")
+﻿param([int]$Port = 8765, [string]$DataDir = "$PSScriptRoot\..\private-data")
 $ErrorActionPreference = "Stop"
 $db = Join-Path $DataDir "poc0.db"
 New-Item -ItemType Directory -Force -Path $DataDir | Out-Null

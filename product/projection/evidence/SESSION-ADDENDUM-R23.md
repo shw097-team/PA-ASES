@@ -21,3 +21,8 @@
 
 ## 單一驗收 gate
 - `verify_all.py`：status、JQ packet、dossier、provenance、guide 一次執行；實跑 PASS 5/5。required check 未成立時顯示 SKIP/FAIL，不假裝 PASS。
+
+## 安裝版繁中入口實測
+- 直接執行安裝後的 `scripts/start-poc0.ps1`：UI 啟動、中文上傳成功、停止後資料仍在。
+- `backup-poc0.ps1` 與 `restore-poc0.ps1` 均成功；restore 後 DB 有 1 筆文件。
+- 修正：三個 .ps1 加 UTF-8 BOM（PS5.1 Big5 解碼會吞掉結尾引號）。證據：`evidence/DOC-EXEC-R23.json`（本地）。
