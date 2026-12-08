@@ -93,3 +93,5 @@
 
 
 
+
+- 部署準備：`delivery/PROMOTE-SAFE-PREP.md` 與 `delivery/tools/promote_safe.py`（9/9 tests PASS）；只做 fail-closed 驗證，不連網、不停保護、不讀憑證。實際 GO 仍須隔離管理面以真實 ruleset/main/check 資料執行。
