@@ -20,7 +20,7 @@
 
 以上②–④本次先存於 `_construction\PA-ASES-NATIVE-CONSTRUCTION\STEP0A-REPAIR-2026-12-08\delivery\`；Owner 採用後建議放置於 `控制包 ＋ 薄 PROMPT\`（r2.1、GOAL、薄 PROMPT 同名）。本次未覆寫 active GOAL／薄 PROMPT／r2，r2.1 仍標 `待採用`。GOAL／薄 PROMPT 內的執行路徑已指向本 `delivery` 候選，故未搬移前也可安全試跑；搬移後以實際唯一 active 路徑為準。
 
-**hash 範圍**：§1／§2 的 hash 是**私有交付原件**（含本機路徑，未去敏）。公開投影 `delivery\public\step0a-2026-12-08\` 已去敏，hash 不同且以該目錄 `SHA256SUMS.txt` 為準；Git bundle／patch 對應去敏 commit `7d87efa`，本地分支 head `d2f5ff7`。兩者不是 byte-identical，這是「本地原件 vs 公開投影」的刻意分離，不是漂移。
+**hash 範圍**：§1／§2 的 hash 是**私有交付原件**（含本機路徑，未去敏）。公開投影 `delivery\public\step0a-2026-12-08\` 已去敏，hash 不同且以該目錄 `SHA256SUMS.txt` 為準；Git bundle／patch 對應去敏 commit series（以 `git log -1` 為準）。兩者不是 byte-identical，這是「本地原件 vs 公開投影」的刻意分離，不是漂移。
 
 ## 2. AMBP 差量候選（PROPOSED，不啟用）
 
@@ -103,7 +103,7 @@
 |---|---|
 | 本地候選分支 | `step0a/repair-2026-12-08` |
 | 本地 deliverable commit | `7d87efa`（`STEP0A: AMBP contract delta candidates, r2.1 control pack, GOAL and thin prompt`） |
-| 本地分支 head | 以本地 `git log -1` 為準（deliverable commit `7d87efa`；其後為 push HOLD 記錄） |
+| 本地分支 head | 以本地 `git log -1` 為準（deliverable commit `7d87efa`；其後為 push HOLD 與 review 修正） |
 | 分支基礎 | `origin/main` `4652d8dd7031fcf6ce9c62fa814868107aa91444` |
 | 遠端狀態 | **未推送**；本次 push 被執行環境自動審查拒絕（敏感外部上傳需 Owner 對本次具體 payload 明示核准），未建立遠端分支、未改 main／trust-root |
 | 可推送備份 | `delivery\step0a-2026-12-08.bundle`、`delivery\public-patch\0001-step0a.patch` |
