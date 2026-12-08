@@ -93,7 +93,7 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "CTRL01:PB-N07", "CTRL01:PB-N08",
         "CTRL01:BX04", "CTRL01:BX05", "CTRL01:BX10",
         "SRC05:T11", "SRC05:T21", "SRC05:T18", "SRC05:T14",
-        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08", "SRC05:T13", "SRC05:T16", "SRC04:T27", "SRC04:T28", "CTRL01:PB-G06", "SRC04:T29"]
+        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08", "SRC05:T13", "SRC05:T16", "SRC04:T27", "SRC04:T28", "CTRL01:PB-G06", "SRC04:T29", "CTRL01:AC09"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -686,6 +686,46 @@ print(json.dumps({
     "missing_source": check_aggregate({"a": good["a"], "b": {"sha256": "2" * 64}}),
     "empty": check_aggregate({}),
 }))
+"""
+
+
+AC9DRV = r"""
+import json, shutil, subprocess, sys
+from pathlib import Path
+subject = Path(sys.argv[1]); work = Path(sys.argv[2])
+if work.exists():
+    shutil.rmtree(work)
+work.mkdir(parents=True)
+mut = work / "mutant"
+shutil.copytree(subject, mut, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
+store = mut / "src/pa_ases/poc0/store.py"
+orig = store.read_text(encoding="utf-8")
+target = 'out["content"] = bytes(row["content"]).decode("utf-8", errors="strict")'
+if target not in orig:
+    print(json.dumps({"error": "SEED_TARGET_MISSING"}))
+    raise SystemExit(0)
+store.write_text(orig.replace(target, target + "[:-1]", 1), encoding="utf-8")
+RUN = ("import json,sys; from pathlib import Path; from pa_ases import cases; "
+       "from pa_ases.pte_helpers import Ctx; "
+       "print(json.dumps(cases.p0_01(Ctx('SRC04:P0-01', Path(sys.argv[1])))))")
+def run(root, wd):
+    p = subprocess.run([sys.executable, "-c", RUN, str(wd)],
+                       env={"PYTHONPATH": str(root / "src"), "PYTHONUTF8": "1"},
+                       capture_output=True, text=True)
+    try:
+        return json.loads(p.stdout.strip().splitlines()[-1])
+    except Exception:
+        return {"ok": None, "err": p.stderr[-300:]}
+red = run(mut, work / "red")
+repaired = False
+pristine = subject / "src/pa_ases/poc0/store.py"
+if pristine.is_file():
+    shutil.copyfile(pristine, store)
+    repaired = True
+green = run(mut, work / "green")
+print(json.dumps({"red_ok": red.get("ok"), "repaired": repaired,
+                  "green_ok": green.get("ok"),
+                  "err": (red.get("err", "") + green.get("err", ""))}, ensure_ascii=False))
 """
 
 OPS = r"""
@@ -4577,6 +4617,29 @@ class Harness:
         self.record("SRC04:T29", ok, d,
                     "required checks bind exact SHA and source into an aggregate; missing binds HOLD")
 
+
+    def ac9drv(self):
+        script = self.work / "ac9drv.py"
+        if not script.exists():
+            script.write_text(AC9DRV, encoding="utf-8")
+        rc, out, err = self.py(str(script), str(self.subject), str(self.work / "ac09"))
+        data = None
+        if out.strip():
+            try:
+                data = json.loads(out.strip().splitlines()[-1])
+            except Exception:
+                data = None
+        return rc, data or {}, err
+
+    def case_ac09(self):
+        rc, d, _ = self.ac9drv()
+        ok = (rc == 0 and d.get("error") is None
+              and d.get("red_ok") is False
+              and d.get("repaired") is True
+              and d.get("green_ok") is True)
+        self.record("CTRL01:AC09", ok, d,
+                    "seeded defect turns the same case RED, repair restores it GREEN")
+
     def run(self):
         rows = self.case_p0_01_04()
         self.case_p0_24(rows)
@@ -4611,6 +4674,7 @@ class Harness:
         self.case_t27_t28()
         self.case_pbg06()
         self.case_t29()
+        self.case_ac09()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()
