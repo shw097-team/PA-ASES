@@ -24,5 +24,26 @@
     ]
   },
   "calibrated": true,
-  "verdict": "WIRING_READY"
+  "verdict": "WIRING_READY",
+  "workflow_payload": {
+    "source": "delivery/workflows/qualification.yml (complete trust-root file)",
+    "yaml_valid": true,
+    "jobs": [
+      "product-subject",
+      "evaluate",
+      "attest",
+      "publish-qualified-check"
+    ],
+    "evaluate_outputs_added": [
+      "sha"
+    ],
+    "manifest_sha256": "161fe542dc46859a8b9c99c51ee9efe8d3d6e3f64fb4e241de1fef3af128db39",
+    "cases": 226,
+    "simulated_verify_against_proposed_ruleset": {
+      "ok": true,
+      "problems": []
+    },
+    "file_sha256": "6e37c42eeb6e6f3b1eddf836fa90730854c1bb75a12513c7c111e73331362fe6",
+    "patch": "delivery/workflows/qualification.patch"
+  }
 }

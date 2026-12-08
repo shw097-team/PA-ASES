@@ -3,13 +3,13 @@
 > 這三件事都必須在**隔離管理身分**下完成；Maker 不持有管理憑證、不代行。
 > 全部做完後，正式狀態會變成「v34b 為 trust-root 且 required check 生效」。
 
-## 1. 部署合格檢查 workflow（改 main 的受保護 workflow）
+## 1. 部署合格檢查 workflow（trust-root）
 
-- 目標：`.github/workflows/` 內既有的受保護評估 workflow。
-- evaluate job 需輸出兩個值：`sha`（被驗證的 candidate）與 `manifest_sha256`（`RESULT-MANIFEST.json` 的 sha256）。
-- 再加入 `delivery/W1-qualified-check-job.yml` 的 `publish-qualified-check` job。
-- 權限只需 `contents: read`、`checks: write`。
+- 直接把 trust-root 的 `.github/workflows/qualification.yml` 換成 `delivery/workflows/qualification.yml`（完整檔，已驗 YAML）。
+- 差異只有兩處：evaluate 新增 `sha` 輸出；新增 `publish-qualified-check` job（權限 `contents: read`、`checks: write`）。
+- 差異檔：`delivery/workflows/qualification.patch`（71 行）。
 - 驗證：對 `candidate-v34b-flat` 手動 dispatch；成功後應出現一筆 `pa-ase/qualified`，其 `external_id` 內含 subject/run/attempt/manifest。
+- 已用真實 manifest 模擬該 job 的 payload，對 proposed ruleset 驗證 `ok=true`（226 案、manifest `161fe542…`）。
 
 ## 2. 把 `pa-ase/qualified` 設成 main 的 required check
 
