@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "kind": "PRODUCT_QUALIFICATION_R25_FLAT_FINAL",
+  "recorded_at_taipei": "2026-12-09T00:15:00+08:00",
+  "subject": {
+    "candidate_sha": "4765ad129dfc34542bda19543abd944c478f2670",
+    "branch": "candidate-r25-flat",
+    "scope": "product-r25-flat-final",
+    "core_version": "core/2026.12.07-r1",
+    "baseline_revision": "2026.12.08-local.5-step0a",
+    "blueprint_compiler_plugin_version": "0.3.0"
+  },
+  "run": {
+    "id": 48086973977,
+    "attempt": 1,
+    "event": "repository_dispatch",
+    "conclusion": "success",
+    "trusted_ref": "shw097-team/PA-ASES/.github/workflows/qualification-trigger.yml@refs/heads/main",
+    "trusted_workflow_sha256": "147197fac64b2d1e120442cab47df749599c48f641c27da8ded9499475210481",
+    "trusted_harness_sha256": "8534a4454227e8a6cfa9eb8e0ebf28528ddb6b76f93ccc8eeb5c5b13b69b20ff"
+  },
+  "result": {
+    "verdict": "PASS",
+    "cases": 226,
+    "required_checks": {
+      "candidate_map": true,
+      "metamorphic": true,
+      "trace_integrity": true,
+      "structural": true,
+      "behaviour": true,
+      "extended_calibration": true,
+      "product_subject": true
+    },
+    "product_subject": {
+      "required": true,
+      "ok": true,
+      "required_checks_ok": true,
+      "rejected_cases": []
+    },
+    "jq": {
+      "J1_exact_set": true,
+      "J2_oracle_immutable": true,
+      "J3_raw_adjudication": true,
+      "J4_required_checks": true,
+      "J5_independent_authority": "PENDING_INDEPENDENT_SIGNOFF"
+    }
+  },
+  "artifacts": {
+    "candidate-result": {
+      "bytes": 6084,
+      "sha256": "53cdf96f135e10184f6c3241b5162816fa5d59541bc7d031b6cd0abbc62f0922"
+    },
+    "product-subject": {
+      "bytes": 17078992,
+      "sha256": "d005c6a9554f8580afd75cc429136ad0cb44e2caf202badcaaf317c006521f2f"
+    },
+    "attested-result": {
+      "bytes": 6084,
+      "sha256": "0893f00d11b4272838057793d6a6fd98788aaac6911759bfbe7d181d06b3472c"
+    }
+  },
+  "receipt": {
+    "sha256": "cc15d07bae70e50561afe22ba98c376676b0580ec088ecdfe2b4b425d7ba15da",
+    "checked_count": 291,
+    "structural_errors": [],
+    "status": "ATTESTED_STRUCTURAL"
+  },
+  "limitations": [
+    "JQ J5 independent authority signoff is still pending; J1-J4 are true.",
+    "The 65 remaining cases outside the 226-case product harness are not adjudicated here.",
+    "Chat/Work real host use remains Owner-side.",
+    "Local Fulcio/Rekor re-verification of the attestation was not performed; the attested artifact is digest-bound to the run."
+  ],
+  "verdict": "PRODUCT_SCOPE_226_PASS_FINAL"
+}

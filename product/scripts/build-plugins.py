@@ -20,6 +20,7 @@ PLUGINS = {
                             "DISCOVERY / COMPILE / REVISE modes."),
         "category": "Developer Tools",
         "defaultPrompt": "Compile my requirements into a PA-ASES blueprint bundle.",
+        "version": "0.3.0",
         "skills": [("blueprint-compile", "core/skills/blueprint-compile/SKILL.md")],
         "refs": ["core/policies/authority.md", "core/policies/qualification.md", "core/manifest.json"],
     },
@@ -31,6 +32,7 @@ PLUGINS = {
                             "private delivery with LKG rollback."),
         "category": "Developer Tools",
         "defaultPrompt": "Run fde-execute on the imported bundle and report the next READY slice.",
+        "version": "0.1.0",
         "skills": [
             ("fde-execute", "core/skills/fde-execute/SKILL.md"),
             ("fde-assure", "core/skills/fde-assure/SKILL.md"),
@@ -64,7 +66,7 @@ def main() -> int:
         manifest = {
             "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
             "name": name,
-            "version": "0.1.0",
+            "version": spec.get("version", "0.1.0"),
             "description": spec["longDescription"],
             "author": {"name": "PA-ASES Owner"},
             "extensions": {
@@ -90,6 +92,9 @@ def main() -> int:
             text = src.read_text(encoding="utf-8")
             text = text.replace(f"name: {skill_name}", f"name: {skill_name}", 1)
             dst.write_text(text, encoding="utf-8")
+            agent_dir = src.parent / "agents"
+            if agent_dir.is_dir():
+                shutil.copytree(agent_dir, dst.parent / "agents")
             ok, detail = frontmatter_ok(dst)
             if not ok:
                 print(f"INVALID {dst}: {detail}")

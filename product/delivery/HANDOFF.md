@@ -76,3 +76,9 @@ bindings、status 與文件更新；不使用 admin PAT、不停用 ruleset。
 - Codex host readback：fde-stack 0.1.0 對齊；blueprint compiler host 0.3.0 vs product dist 0.1.0，skill 正規化後語意相同，版本落差待受控重建。
 - 新專案：cw-fixture/1 → compile bundle 1f743c3b… → import PASS → bmk（stdlib＋SQLite）3/3 PASS；證據 NEW-PROJECT-BMK-R25.json。
 - 下一步：A05/A08 由有權管理面處理；Owner 跑 Chat/Work 同 fixture；獨立簽署 OVE/JQ；不得勾 tasks 或宣告產品資格。
+
+## R25 FINAL PRODUCT-SCOPE QUALIFICATION（2026-12-09）
+- candidate-r25-flat @ 4765ad1；受保護 run 48086973977 attempt 1，scope product-r25-flat-final，verdict PASS。
+- product_subject.required=true、ok=true、required_checks_ok=true，226 案 0 rejected；JQ J1–J4 全 true，J5 待獨立簽署。
+- 真修補：package lock 改 LF 正規化（修 SRC05:T14）、扁平候選排除 projection token/secret 檔名（修 T05/G6）、保留凍結 core/2026.12.07-r1、baseline 更新 local.5-step0a、compiler plugin 0.3.0。
+- 仍未完成：65 案獨立裁定、J5、Chat/Work 真宿主、required check 部署與正式 promotion。

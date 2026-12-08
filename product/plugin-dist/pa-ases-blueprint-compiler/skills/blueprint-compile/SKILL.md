@@ -9,7 +9,7 @@ description: 把 Owner 的多輪中文對話與附件編譯成四 PACK 與可匯
 Owner 在 Chat 描述成果、禁區、可接受程度，或要修改既有藍圖時。
 
 ## 先讀
-1. `core/manifest.json`（版本與 pin）
+1. `references/manifest.json`（外掛內附的版本 pin；若真的沒有，記 `manifest: missing` 並繼續，不因此阻擋）
 2. 前一個 bundle 的 `bundle.json`（若存在）
 3. 本次對話中的所有 Owner 原話與附件；缺 bytes/hash 的附件標 `missing`，不得補寫。
 
@@ -57,10 +57,10 @@ python -m pa_ases revise  --base <vN> --change <change.json> --out <vN+1>
 第一列為 tab 分隔表頭，至少：
 ```text
 task_id	depends_on
-T01	-
+T01	
 T02	T01
 ```
-`depends_on` 以逗號分隔且必須存在於表中；可再加 `write_scope`、`expected` 欄。`T01` 的依賴可寫 `-`。
+`depends_on` 以逗號分隔且必須存在於表中；**無依賴時留空欄位，不要寫 `-`**（`-` 會被讀成未知依賴）。可再加 `write_scope`、`expected` 欄。
 
 ## 自我檢查（輸出前）
 1. 重算四個 PACK 與 `dag.tsv` 的 sha256，逐一比對 `files`。
@@ -69,6 +69,7 @@ T02	T01
 4. 任何一項不成立就修正後再輸出，不要把失敗留給下游。
 
 ## 拒絕
-- 缺 required 來源：不產生 bundle，回 `MISSING_MEMBER` 與缺件清單。
+- 缺 required 來源（Owner 原話或附件 bytes）：不產生 bundle，回 `MISSING_MEMBER` 與缺件清單。
+- `references/manifest.json` 不在時是可記錄的缺口，不得因此拒絕整份 COMPILE。
 - 無權讀取或未經核准的附件：不讀、不猜。
 - 不得自行施工、不得冒充 Builder 收據、不得標示產品合格。

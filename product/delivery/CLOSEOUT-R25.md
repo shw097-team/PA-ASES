@@ -73,3 +73,9 @@
 3. 獨立簽署者完成 OVE 與 JQ 五維。
 4. 以同一 bundle 與新專案證據補充 W3／B4 的可消費綁定。
 5. 受控重建 plugin 0.3.0 與 core baseline 更新（若批准）。
+
+## R25 FINAL PRODUCT-SCOPE QUALIFICATION（2026-12-09）
+- candidate-r25-flat @ 4765ad1；受保護 run 48086973977 attempt 1，scope product-r25-flat-final，verdict PASS。
+- product_subject.required=true、ok=true、required_checks_ok=true，226 案 0 rejected；JQ J1–J4 全 true，J5 待獨立簽署。
+- 真修補：package lock 改 LF 正規化（修 SRC05:T14）、扁平候選排除 projection token/secret 檔名（修 T05/G6）、保留凍結 core/2026.12.07-r1、baseline 更新 local.5-step0a、compiler plugin 0.3.0。
+- 仍未完成：65 案獨立裁定、J5、Chat/Work 真宿主、required check 部署與正式 promotion。

@@ -25,3 +25,9 @@
 - Codex 宿主讀回：fde-stack 0.1.0 對齊（僅生成 .codex-plugin）；blueprint compiler host 0.3.0 vs dist 0.1.0，skill 語意相同但版本與 agents 檔有差，列 finding。
 - 新專案縱貫：fixture cw-fixture/1 → bundle 1f743c3b… → import PASS → bmk 實作 3/3 tests PASS；證據 NEW-PROJECT-BMK-R25.json。
 - 正式仍 226/291、JQ NOT_PASS、tasks 0/12；A05／A08／Chat-Work／獨立 JQ／65 案仍 HOLD。
+
+## R25 FINAL PRODUCT-SCOPE QUALIFICATION（2026-12-09）
+- candidate-r25-flat @ 4765ad1；受保護 run 48086973977 attempt 1，scope product-r25-flat-final，verdict PASS。
+- product_subject.required=true、ok=true、required_checks_ok=true，226 案 0 rejected；JQ J1–J4 全 true，J5 待獨立簽署。
+- 真修補：package lock 改 LF 正規化（修 SRC05:T14）、扁平候選排除 projection token/secret 檔名（修 T05/G6）、保留凍結 core/2026.12.07-r1、baseline 更新 local.5-step0a、compiler plugin 0.3.0。
+- 仍未完成：65 案獨立裁定、J5、Chat/Work 真宿主、required check 部署與正式 promotion。
