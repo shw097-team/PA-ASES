@@ -158,3 +158,12 @@
 2. 執行器已改為 PR 流程：`promote_apply.py`（11/11 測試）——verify GO → live main 相符 → ruleset active／無 bypass／含 PR 規則 → fast-forward → PR head 等於候選 → `merge_method=merge` → 讀回 main 等於 merge commit 且 **tree 等於合格樹**。
 3. `pa-ase/qualified` 目前**不在** ruleset 中；若要成為 required check，需管理面新增規則（此為治理決定，非 Maker 可代）。
 4. 證據：`evidence/MAIN-RULESET-R25.json`、`evidence/PROMOTE-APPLY-R25.json`、`evidence/PROMOTION-READINESS-R25.json`。
+
+
+### 更新（2026-12-09 10:20）：升格 PR 已開立（未合併）
+
+- **PR #10**：`candidate-r25-mainline` → `main`，https://github.com/shw097-team/PA-ASES/pull/10
+- 讀回：open、`mergeable=true`、`mergeable_state=clean`、1 commit、+16,256/−57、195 files、候選 SHA 上 0 check runs
+- 內容：合格樹 `a19c543…`（同 `5a4fa07`）；合併後 main 會由「僅資格骨架」變成含完整產品
+- 未合併：交有權管理面審核與合併；`promote_apply.py` 可在隔離面執行同一流程並驗證 tree
+- 證據：`evidence/PROMOTION-PR-R25.json`

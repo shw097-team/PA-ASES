@@ -167,3 +167,9 @@
 - 影響：**直接更新 main ref 會被拒**；promotion 必須走 PR 合併。原 `promote_apply.py`（ref PATCH）不適用，已改寫為 PR 流程並加 tree 檢查——**11/11 測試**、無憑證 dry-run REFUSED。
 - 證據：`evidence/MAIN-RULESET-R25.json`、`evidence/PROMOTE-APPLY-R25.json`；`PROMOTION-READINESS-R25.json` 與 ACTION-REQUIRED §H 已更新策略。
 - `verify_all`：PASS 5/5。公開 head：`3ac3974`。
+
+
+## R25 續十四（2026-12-09）— 升格 PR #10 開立（未合併）
+- 開立 `candidate-r25-mainline → main` 的 PR #10；讀回 open／mergeable=true／clean／195 files。
+- 未合併、未停保護、未 force；交有權面審核合併。證據 `evidence/PROMOTION-PR-R25.json`。
+- 公開 head：`366615d`。
