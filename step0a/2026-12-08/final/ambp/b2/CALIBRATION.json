@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "scope": "B2 candidate structural/self-check only; not product execution",
+  "runner_sha256": "9380d24e657704f048d375596a102c363209943bbd71fd1e42202dbb999d820a",
+  "manifest_sha256": "3a9c422b6ddd94c11796e764838fc14523c15a38b06cfbccdd324371781f3cf6",
+  "exact_set_sha256": "166bc9e0a2de526854b45d6d61cf40e0b56dd945778dc0b2486cb019eb9f9780",
+  "oracle_sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+  "cases_tsv_sha256": "8fb09dc5d604fc482fa2fbba2e16977ac95f9330b0d841e48fbaa912106bee03",
+  "fixture_manifest_sha256": "039fe9b4cd4311361fa91dd06eb424ae122f13f97f7b975777243c2200641b4b",
+  "known_good_sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+  "known_bad_sha256": "6c028c03c4a3426287c09885814989ec5539baa9af5b51dd82b2956edcfa3539",
+  "checked_count": 291,
+  "case_count": 291,
+  "expected_count": 291,
+  "structural_errors": [],
+  "known_good_errors": [],
+  "known_bad_errors": [
+    "KNOWN_MISMATCH:SRC04:T01"
+  ],
+  "mutants": {
+    "missing_case": true,
+    "duplicate_case": true,
+    "changed_expected": true,
+    "empty_set": true,
+    "unknown_case": true,
+    "false_status": true,
+    "wrong_digest": true
+  },
+  "status": "UNTRUSTED_SELF_CHECK",
+  "trust_state": "BLOCKED_NO_PROTECTED_PRINCIPAL",
+  "product_claim": null
+}
