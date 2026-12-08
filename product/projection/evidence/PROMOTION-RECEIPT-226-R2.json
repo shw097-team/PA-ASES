@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "PROMOTION_RECEIPT",
+  "plan": {
+    "repository": "shw097-team/PA-ASES",
+    "old": "7fff1d5f1259f979f0a9092cc2cc9f4648618050",
+    "new": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "candidate": "79850e1ecb96fc270e0a7a1943a74a8954001c34",
+    "harness_cases": 226,
+    "scope": "product-thin",
+    "ruleset": 28907936
+  },
+  "started_at": "2026-12-08T10:40:00+0800",
+  "readback": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+  "ruleset": "active",
+  "run": {
+    "id": 47958454241,
+    "conclusion": "success"
+  },
+  "jobs": {
+    "qualify / product subject (unprivileged)": "success",
+    "qualify / trusted evaluation": "success",
+    "qualify / attested result": "success"
+  },
+  "result": {
+    "run_id": "47958454241",
+    "checks": 228,
+    "required_checks": {
+      "candidate_map": true,
+      "metamorphic": true,
+      "trace_integrity": true,
+      "structural": true,
+      "behaviour": true,
+      "extended_calibration": true,
+      "product_subject": true
+    },
+    "manifest_sha256": "733a7c0264352bed6560192c22cceb0bc60d6d5ac63abfdbcfbdf23fcdd15f97"
+  },
+  "finished_at": "2026-12-08T10:46:00+0800",
+  "verdict": "PASS",
+  "guard": "GUARD-R19.json",
+  "note": "doc-only candidate refresh (openspec tasks synced); exact set unchanged"
+}
