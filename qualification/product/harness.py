@@ -93,7 +93,7 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "CTRL01:PB-N07", "CTRL01:PB-N08",
         "CTRL01:BX04", "CTRL01:BX05", "CTRL01:BX10",
         "SRC05:T11", "SRC05:T21", "SRC05:T18", "SRC05:T14",
-        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08", "SRC05:T13", "SRC05:T16", "SRC04:T27", "SRC04:T28", "CTRL01:PB-G06", "SRC04:T29", "CTRL01:AC09", "SRC04:T21", "CTRL01:PB-G08"]
+        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08", "SRC05:T13", "SRC05:T16", "SRC04:T27", "SRC04:T28", "CTRL01:PB-G06", "SRC04:T29", "CTRL01:AC09", "SRC04:T21", "CTRL01:PB-G08", "SRC05:G0"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -782,6 +782,28 @@ print(json.dumps({
     "source_ids": [r["id"] for r in (v.get("source_refs") or [])],
     "tamper": tamper,
     "digest_len": len(v["bundle_digest"]),
+}, ensure_ascii=False))
+"""
+
+
+G0DRV = r"""
+import json, sys
+from pathlib import Path
+from pa_ases.capabilities import verify_matrix
+from pa_ases.poc0.store import Store
+subject = Path(sys.argv[1]); work = Path(sys.argv[2])
+work.mkdir(parents=True, exist_ok=True)
+st = Store(work / "probe.db")
+doc = st.create_document(content="臺北".encode("utf-8"), file_name="p.txt", title="t")
+probe = st.get_document(doc["doc_id"])["content"] == "臺北"
+print(json.dumps({
+    "probe": probe,
+    "base": verify_matrix(subject, surface_probe_passed=probe),
+    "weak": verify_matrix(subject, surface_probe_passed=True,
+                          matrix={"x": [("impl", "src/pa_ases/quant.py")]}),
+    "noprobe": verify_matrix(subject, surface_probe_passed=False),
+    "tools": verify_matrix(subject, surface_probe_passed=True,
+                           unadmitted_tools=["requests"]),
 }, ensure_ascii=False))
 """
 
@@ -4751,6 +4773,46 @@ class Harness:
         self.record("CTRL01:PB-G08", ok, d,
                     "four packs, twelve slices, seven profiles, no Hermes boundary leak, original IDs kept")
 
+
+    def g0drv(self):
+        script = self.work / "g0drv.py"
+        if not script.exists():
+            script.write_text(G0DRV, encoding="utf-8")
+        rc, out, err = self.py(str(script), str(self.subject), str(self.work / "g0"))
+        data = None
+        if out.strip():
+            try:
+                data = json.loads(out.strip().splitlines()[-1])
+            except Exception:
+                data = None
+        return rc, data or {}, err
+
+    def case_g0(self):
+        rc, d, _ = self.g0drv()
+        base = d.get("base") or {}
+        weak = d.get("weak") or {}
+        noprobe = d.get("noprobe") or {}
+        tools = d.get("tools") or {}
+        weak_reasons = [m.get("reason") for m in (weak.get("missing") or [])]
+        noprobe_reasons = [m.get("reason") for m in (noprobe.get("missing") or [])]
+        tools_reasons = [m.get("reason") for m in (tools.get("missing") or [])]
+        ok = (rc == 0 and d.get("probe") is True
+              and base.get("ok") is True and base.get("verdict") == "READY"
+              and base.get("capabilities") == 7 and base.get("missing") == []
+              and weak.get("verdict") == "MISSING"
+              and "LESS_THAN_TWO_INDEPENDENT_SUPPORTS" in weak_reasons
+              and noprobe.get("verdict") == "MISSING" and "PROBE_NOT_PASSED" in noprobe_reasons
+              and tools.get("verdict") == "MISSING"
+              and any(str(r).startswith("UNADMITTED") for r in tools_reasons))
+        self.record("SRC05:G0", ok,
+                    {"probe": d.get("probe"),
+                     "capabilities": base.get("capabilities"),
+                     "base": base.get("verdict"),
+                     "weak": weak.get("verdict"), "weak_reasons": weak_reasons,
+                     "noprobe": noprobe.get("verdict"),
+                     "tools": tools.get("verdict"), "tools_reasons": tools_reasons},
+                    "two independent supports, real surface probe, no unadmitted tools; any gap is MISSING")
+
     def run(self):
         rows = self.case_p0_01_04()
         self.case_p0_24(rows)
@@ -4788,6 +4850,7 @@ class Harness:
         self.case_ac09()
         self.case_t21()
         self.case_pbg08()
+        self.case_g0()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()

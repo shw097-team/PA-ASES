@@ -1790,6 +1790,20 @@
       ],
       "tamper": "PaAsesError:MISSING_MEMBER",
       "digest_len": 64
+    },
+    "SRC05:G0": {
+      "probe": true,
+      "capabilities": 7,
+      "base": "READY",
+      "weak": "MISSING",
+      "weak_reasons": [
+        "LESS_THAN_TWO_INDEPENDENT_SUPPORTS"
+      ],
+      "noprobe": "MISSING",
+      "tools": "MISSING",
+      "tools_reasons": [
+        "UNADMITTED:requests"
+      ]
     }
   }
 }
