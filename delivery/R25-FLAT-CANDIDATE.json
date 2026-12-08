@@ -13,19 +13,19 @@
     "files named with token/secret from projection/session that caused SRC05:T05 and SRC05:G6 to fail in the non-flat qualification attempt"
   ],
   "alignment": {
-    "core_version": "core/2026.12.08-r1",
+    "core_version": "core/2026.12.07-r1",
     "baseline_revision": "2026.12.08-local.5-step0a",
     "spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
     "package_version": "0.1.0",
     "blueprint_compiler_plugin_version": "0.3.0",
-    "blueprint_package_digest": "9ffdd94212e2e44251130cb8ce90ad9e8a0f28a33ed2df23dba1b346f159611a",
-    "fde_package_digest": "b1b23f00667e9b4bbddecf78abd3db0a4ed0a28c7987a9b27dfc02a17820aaad"
+    "blueprint_package_digest": "757677c665c19bafb538d62c0c8908bf809a98e1f198e562a6f8ca74f99207f1",
+    "fde_package_digest": "db66f27933ce7dd9e4707a0c0e8f9fcb46573987a4fe35d9bdf510d15ec7f795"
   },
   "hashes": {
-    "core/manifest.json": "bb832eea9604e380e29db2c1d451427d79f3c06b4bbf46734f3919ae7e691e74",
+    "core/manifest.json": "8ada3b4de8ffb094e47b5d2d3e983032a922c58055ec098f719f0de35a1b02e9",
     "core/skills/blueprint-compile/SKILL.md": "c51d9223899f181f6eb7ee7f7c11855ad904bbf1fbeb17192138b9288a81d267",
-    "plugin-dist/pa-ases-blueprint-compiler.zip": "7867a6efb6920a055ff8b5003e236b34e1c1924dfb211d256ea81d973a48329a",
-    "plugin-dist/pa-ases-fde-stack.zip": "e1e0fdc570ba7c08e0b8d64d157efd9768ac9a5e1e99582bd1b38462f84f6c4c"
+    "plugin-dist/pa-ases-blueprint-compiler.zip": "16a31a2dd370cc9f5b7621b0ff3f77e841427526fd70c65a86fac741a5f9111e",
+    "plugin-dist/pa-ases-fde-stack.zip": "117c903a2be9c910841f4de076064168655493dc1459871affea8c2a94246bd6"
   },
   "local_verification": {
     "pytest": "PASS (71 tests, 0 failures, 1 skip)",
