@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "ARTIFACT_CONSUME",
+  "run": 47958454241,
+  "attempt": 1,
+  "candidate": "79850e1ecb96fc270e0a7a1943a74a8954001c34",
+  "trust_root": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+  "artifacts": [
+    {
+      "id": 16122915799,
+      "name": "attested-result",
+      "file": "attested-result-47958454241.zip",
+      "bytes": 6068,
+      "sha256": "73aed58be8268c5c4debd67e01162e950b4ba1e338b61abdcd9919c8e6f2590b",
+      "sha_match_control_pack": true
+    },
+    {
+      "id": 16122297774,
+      "name": "candidate-result",
+      "file": "candidate-result-47958454241.zip",
+      "bytes": 6068,
+      "sha256": "be9d580ff8e7211a3443fbac5fb3237fc4bf682e23ff3d591663c25a0ecf5eb4",
+      "sha_match_control_pack": true
+    },
+    {
+      "id": 16121438322,
+      "name": "product-subject",
+      "file": "product-subject-47958454241.zip",
+      "bytes": 10430942,
+      "sha256": "ec23746846d29bd2ecda172ec20c58038f80d92f16ecc99d9496ec9dd1ae3e3f",
+      "sha_match_control_pack": true
+    }
+  ],
+  "checks": {
+    "zip_crc_ok": true,
+    "manifest_sha256": "733a7c0264352bed6560192c22cceb0bc60d6d5ac63abfdbcfbdf23fcdd15f97",
+    "manifest_matches_local": true,
+    "manifest_matches_qualification": true,
+    "candidate_and_run_match": true,
+    "product_subject_members": 6844
+  },
+  "binding": {
+    "file": "evidence/BINDINGS-R22.json",
+    "verdict": "PASS",
+    "checks": "32/32",
+    "artifact_digest": "sha256:be9d580ff8e7211a3443fbac5fb3237fc4bf682e23ff3d591663c25a0ecf5eb4"
+  },
+  "verdict": "PASS",
+  "publication": {
+    "policy": "no artifact bytes are published to the delivery branch in this session; only SHA256 and binding evidence are public",
+    "bytes_location": "local evidence/promotion-226-r2 (R) and GitHub Actions artifacts for run 47958454241 (authenticated download)",
+    "reason": "artifact archives contain work trees; publishing them requires per-file review and explicit approval"
+  }
+}

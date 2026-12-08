@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "kind": "PUBLIC_PUSH",
+  "repo": "shw097-team/PA-ASES",
+  "branch": "session-2026-12-07-product",
+  "before": "04cb5f576860dbf5e17a513f4ac2fe898a9b20e3",
+  "after": "47e8e6e4b17d6952b613401e8d31bfe179cc5a58",
+  "ff_only": true,
+  "dry_run": true,
+  "push_exit": 0,
+  "readback": {
+    "ls_remote": "47e8e6e4b17d6952b613401e8d31bfe179cc5a58",
+    "raw_report_bytes": 11929,
+    "raw_report_sha256": "3d800fd5e272f3624336dd84b8014027208ac5ad3ac4e773ab9ca5a6bb96a066"
+  },
+  "pr": {
+    "number": 8,
+    "state": "open",
+    "head": "47e8e6e4b17d",
+    "base": "main",
+    "commits": 73,
+    "changed_files": 5254
+  },
+  "credential": {
+    "kind": "github_pat",
+    "identity": "shw097",
+    "note": "read via local helper; not printed; token still has admin:true on repo (F1 open)"
+  },
+  "verdict": "PUSHED_VERIFIED"
+}

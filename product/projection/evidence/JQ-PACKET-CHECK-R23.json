@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "JQ_PACKET_CHECK",
+  "checks": {
+    "row:trust-root commit": true,
+    "row:protected run": true,
+    "row:product candidate": true,
+    "row:exact set": true,
+    "row:product_subject checks": true,
+    "row:result-manifest sha256": true,
+    "row:trusted harness sha256": true,
+    "row:trusted workflow sha256": true,
+    "manifest_file_sha_matches_qualification": true,
+    "receipt_new_is_trust_root": true,
+    "receipt_candidate": true,
+    "receipt_cases": true,
+    "metamorphic_names": true,
+    "metamorphic_all_ok": true,
+    "template_exact_set": true,
+    "template_checks": true,
+    "no_stale_values": true
+  },
+  "detail": {
+    "parsed": {
+      "trust-root commit": "`fb7c1a6c18c3cd5935067404e375d32cc0eecdbd`",
+      "protected run": "`47958454241`，attempt `1`，conclusion `success`",
+      "product candidate": "`79850e1ecb96fc270e0a7a1943a74a8954001c34`",
+      "exact set": "**226**（分母 291，未縮減）",
+      "product_subject checks": "**228**（= 226 + 2），全 true",
+      "result-manifest sha256": "`733a7c0264352bed6560192c22cceb0bc60d6d5ac63abfdbcfbdf23fcdd15f97`",
+      "trusted harness sha256": "`8534a4454227e8a6cfa9eb8e0ebf28528ddb6b76f93ccc8eeb5c5b13b69b20ff`",
+      "trusted workflow sha256": "`147197fac64b2d1e120442cab47df749599c48f641c27da8ded9499475210481`"
+    },
+    "truth": {
+      "trust-root commit": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+      "protected run": "47958454241",
+      "product candidate": "79850e1ecb96fc270e0a7a1943a74a8954001c34",
+      "exact set": 226,
+      "product_subject checks": 228,
+      "result-manifest sha256": "733a7c0264352bed6560192c22cceb0bc60d6d5ac63abfdbcfbdf23fcdd15f97",
+      "trusted harness sha256": "8534a4454227e8a6cfa9eb8e0ebf28528ddb6b76f93ccc8eeb5c5b13b69b20ff",
+      "trusted workflow sha256": "147197fac64b2d1e120442cab47df749599c48f641c27da8ded9499475210481"
+    },
+    "metamorphic_expected": [
+      "co_tampered_oracle_known_good_manifest_rejected",
+      "control_accepted",
+      "fixture_artifact_path_mismatch_rejected",
+      "fixture_missing_rejected",
+      "freeze_digest_mismatch_rejected",
+      "tampered_cases_tsv_rejected",
+      "tampered_exact_set_rejected",
+      "tampered_spec_rejected"
+    ],
+    "metamorphic_found": [
+      "JQ SIGN-OFF（五維合取）\n\n簽署者：____________________（角色：Owner / IV&V；與 Maker 分離）\n日期：______________________\n受驗 run：47958454241   attempt 1   trust-root：fb7c1a6c18c3cd5935067404e375d32cc0eecdbd\nRESULT-MANIFEST sha256：733a7c0264352bed6560192c22cceb0bc60d6d5ac63abfdbcfbdf23fcdd15f97\nExact set：226（分母 291）   checks：228（=226+2）\n\n[ ] J1 exact set = 226，與 case_details 一致\n[ ] J2 八項 metamorphic 全拒\n[ ] J3 raw 重判一致、per-run 保存\n[ ] J4 七項 required checks 全 true；trace_integrity 291/324/291、6/6\n[ ] J5 現行保護讀回 active、無 bypass；Maker 未能寫入 trust-root/oracle\n\n五維：\n[ ] OVE  [ ] RCV  [ ] IAQA  [ ] GACA  [ ] EIFS   （每項各寫 PASS / PARTIAL / NOT_MEASURED）\n\n合取：PASS / NOT_PASS（劃除一項）\n備註：__________________________________________\n簽章：______________________",
+      "RESULT-MANIFEST.product_subject.case_details",
+      "bypass_actors []",
+      "candidate_map",
+      "candidate_map=true",
+      "co_tampered_oracle_known_good_manifest_rejected",
+      "control_accepted",
+      "expected_matches_frozen",
+      "extended_calibration",
+      "fixture_artifact_path_mismatch_rejected",
+      "fixture_missing_rejected",
+      "freeze_digest_mismatch_rejected",
+      "powershell\n# 公開 guard（無 admin token）\npython delivery/tools/guard_public.py --repo shw097-team/PA-ASES",
+      "powershell\n# 簽署包自身綁定（17 項）\npython delivery/tools/jq_packet_check.py --packet delivery/JQ-J5-PACKET.md",
+      "product_subject",
+      "tampered_cases_tsv_rejected",
+      "tampered_exact_set_rejected",
+      "tampered_spec_rejected",
+      "trace_integrity",
+      "。\n\n## 4. 五維合取（真正的產品資格）\n\n| 維度 | 現況 | 裁決者需確認 |\n|---|---|---|\n| OVE | NOT_MEASURED | 同 fixture/model/oracle/權限/預算的 A/B（必要時 C）配對，每組原定 3 次、AMBP 12 指標；未量即 NOT_MEASURED |\n| RCV | PARTIAL（226/291） | 每案 expected 與凍結表一致、raw 可重判、無未解 blocking finding |\n| IAQA | PARTIAL | 獨立架構/實作審查、per-host surface 實證 |\n| GACA | PARTIAL | 獨立 admin 身分、environment reviewers、升格路徑不使用同一帳號 |\n| EIFS | PARTIAL | 逐 run raw/digest/綁定在新鮮時點可重判；artifact bytes 需實際下載 |\n\n## 5. 簽署模板（填妥後放回"
+    ],
+    "stale": []
+  },
+  "verdict": "PASS",
+  "packet": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\product\\delivery\\JQ-J5-PACKET.md"
+}

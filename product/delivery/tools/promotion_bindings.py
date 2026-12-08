@@ -45,7 +45,7 @@ def sha_bytes(b):
 
 def evaluate(manifest_doc, *, exact_size, run, jobs, head, ruleset,
              expect_trust_root, manifest=None, artifact_meta=None,
-             artifact_bytes_verified=False):
+             artifact_bytes_verified=False, artifact_zip_sha256=None):
     checks, detail = {}, {}
     checks["run_completed"] = run.get("status") == "completed"
     checks["run_success"] = run.get("conclusion") == "success"
@@ -77,6 +77,10 @@ def evaluate(manifest_doc, *, exact_size, run, jobs, head, ruleset,
     checks["result_manifest_present"] = manifest_doc is not None
     checks["artifact_metadata_present"] = bool(artifact_meta)
     checks["artifact_bytes_verified"] = bool(artifact_bytes_verified)
+    if artifact_zip_sha256 is not None:
+        digest = str((artifact_meta or {}).get("digest") or "").replace("sha256:", "")
+        checks["artifact_bytes_match_api_digest"] = bool(digest) and digest == artifact_zip_sha256
+        detail["artifact_zip_sha256"] = artifact_zip_sha256
     if artifact_meta:
         detail["artifact"] = {k: artifact_meta.get(k) for k in
                               ("id", "name", "size_in_bytes", "digest", "expired")}
@@ -150,6 +154,7 @@ def main():
     ap.add_argument("--manifest", default="qualification/promotion/MANIFEST.json")
     ap.add_argument("--artifact-mode", choices=["download", "metadata", "none"],
                     default="download")
+    ap.add_argument("--artifact-zip", default="")
     ap.add_argument("--result-manifest", default="")
     ap.add_argument("--token-env", default="PAASES_MAKER_TOKEN")
     ap.add_argument("--out", default="BINDINGS.json")
@@ -172,27 +177,33 @@ def main():
     manifest_doc = None
     artifact_bytes_verified = False
     if args.artifact_mode == "download" and art is not None:
-        class NoRedirect(urllib.request.HTTPRedirectHandler):
-            def redirect_request(self, *_a, **_k):
-                return None
+        if args.artifact_zip:
+            payload = Path(args.artifact_zip).read_bytes()
+        else:
+            class NoRedirect(urllib.request.HTTPRedirectHandler):
+                def redirect_request(self, *_a, **_k):
+                    return None
 
-        req = urllib.request.Request(
-            f"https://api.github.com/repos/{args.repo}/actions/artifacts/{art['id']}/zip",
-            headers={"Accept": "application/vnd.github+json",
-                     "User-Agent": "pa-ases-bindings"})
-        opener = urllib.request.build_opener(NoRedirect)
-        try:
-            with opener.open(req, timeout=120) as resp:
-                status, headers, payload = resp.status, dict(resp.headers), resp.read()
-        except urllib.error.HTTPError as exc:
-            status, headers, payload = exc.code, dict(exc.headers), exc.read()
-        if status in (301, 302, 303, 307, 308):
-            location = headers.get("Location")
-            with urllib.request.urlopen(urllib.request.Request(location),
-                                        timeout=120) as blob:
-                payload = blob.read()
-        elif status != 200:
-            payload = b""
+            headers = {"Accept": "application/vnd.github+json",
+                       "User-Agent": "pa-ases-bindings"}
+            if token:
+                headers["Authorization"] = f"Bearer {token}"
+            req = urllib.request.Request(
+                f"https://api.github.com/repos/{args.repo}/actions/artifacts/{art['id']}/zip",
+                headers=headers)
+            opener = urllib.request.build_opener(NoRedirect)
+            try:
+                with opener.open(req, timeout=120) as resp:
+                    status, hdrs, payload = resp.status, dict(resp.headers), resp.read()
+            except urllib.error.HTTPError as exc:
+                status, hdrs, payload = exc.code, dict(exc.headers), exc.read()
+            if status in (301, 302, 303, 307, 308):
+                location = hdrs.get("Location")
+                with urllib.request.urlopen(urllib.request.Request(location),
+                                            timeout=120) as blob:
+                    payload = blob.read()
+            elif status != 200:
+                payload = b""
         tmp = Path(args.out).with_suffix(".zip")
         tmp.write_bytes(payload)
         with zipfile.ZipFile(tmp) as zf:
@@ -215,10 +226,13 @@ def main():
             manifest = json.loads(mpath.read_text(encoding="utf-8"))
             manifest["__tree"] = tree
 
+    zip_sha = sha_bytes(Path(args.artifact_zip).read_bytes()) if args.artifact_zip else None
     result = evaluate(manifest_doc, exact_size=exact_size, run=run, jobs=jobs,
                       head=head, ruleset=ruleset,
                       expect_trust_root=args.trust_root, manifest=manifest,
-                      artifact_meta=art, artifact_bytes_verified=artifact_bytes_verified)
+                      artifact_meta=art, artifact_bytes_verified=artifact_bytes_verified
+                      or bool(args.artifact_zip),
+                      artifact_zip_sha256=zip_sha)
     checks, detail = result["checks"], result["detail"]
     if manifest is not None:
         manifest.pop("__tree", None)

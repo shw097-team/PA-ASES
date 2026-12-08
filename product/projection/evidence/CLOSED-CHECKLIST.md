@@ -1,4 +1,4 @@
-# CLOSED 檢查清單（最後一哩，R20 2026-12-08T10:34:43+08:00）
+# CLOSED 檢查清單（最後一哩，R20 2026-12-08T11:40:01+08:00）
 
 ## 0. 現況（權威）
 
@@ -17,7 +17,7 @@
 3. `evidence/promotion-226-r2/RESULT-MANIFEST.json`
 4. `evidence/ADMIN-BYPASS-PROBE.json`（c44da83 時點的歷史負測）
 5. `evidence/CALIBRATION-226-LOCAL.json`、`evidence/CALIBRATION-R20-LOCAL.json`
-6. `BINDINGS-R20.json`（exact set 明示、run/attempt/head/name/path 綁定）
+6. `BINDINGS-R22.json`（32/32，artifact bytes 與 API digest 相符）
 
 簽署內容：exact set 226、raw 重判一致、8 個攻擊負測全拒、required check 全 true、JQ J1–J4 成立、Maker 未能寫入受保護 oracle/validator 或 trust-root。
 

@@ -34,10 +34,10 @@
 python delivery/tools/guard_public.py --repo shw097-team/PA-ASES `
   --expect-sha fb7c1a6c18c3cd5935067404e375d32cc0eecdbd --run 47958454241 --expect-attempt 1
 
-# 升格綁定（30/31；artifact bytes 需另行下載）
+# 升格綁定（32/32；artifact bytes 已驗）
 python delivery/tools/promotion_bindings.py --repo shw097-team/PA-ASES `
   --run 47958454241 --trust-root fb7c1a6c18c3cd5935067404e375d32cc0eecdbd `
-  --artifact-mode metadata --result-manifest evidence/promotion-226-r2/RESULT-MANIFEST.json
+  --artifact-zip evidence/promotion-226-r2/candidate-result-47958454241.zip
 
 # 文件現況一致性
 python delivery/tools/status_consistency.py --root delivery `
@@ -96,7 +96,7 @@ Exact set：226（分母 291）   checks：228（=226+2）
 
 ## 6. 裁決者必讀限制
 
-- run `47958454241` 的 artifact bytes 尚未在本 session 獨立下載；`BINDINGS-R20.json` 為 PARTIAL（30/31，`artifact_bytes_verified=false`）。簽署前需下載並核對 zip digest 與 manifest。
+- run `47958454241` 的三個 artifact 已下載並核對 SHA256（見 `ARTIFACT-CONSUME-R22.json`）；`BINDINGS-R22.json` 為 **32/32 PASS**，artifact digest 與 GitHub API 一致。
 - bundle/dist digest 目前含 `created_at`，兩次建置身分不同；修正 CR 已備（`CHANGE-REQUEST-determinism-r21.md`），未套用。
 - `main@4652d8d` tasks.md 勾 9/12，但工作副本與稽核為 0/12；不得以勾選代替退出證據。
 - 本包不代替 D01–D18、真宿主使用見證或交付驗收。

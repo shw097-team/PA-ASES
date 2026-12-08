@@ -235,3 +235,17 @@ def test_bindings_reject_run_attempt_and_name():
         expect_trust_root=A)
     assert out["checks"]["run_attempt_bound"] is False
     assert out["checks"]["run_name_expected"] is False
+
+
+def test_bindings_artifact_digest_must_match_meta():
+    meta={"id":1,"digest":"sha256:"+"d"*64}
+    good=promotion_bindings.evaluate(
+        _manifest_doc(), exact_size=1, run=_run(), jobs=[{"conclusion":"success"}],
+        head=A, ruleset=_ruleset(), expect_trust_root=A, artifact_meta=meta,
+        artifact_bytes_verified=True, artifact_zip_sha256="d"*64)
+    assert good["checks"]["artifact_bytes_match_api_digest"] is True
+    bad=promotion_bindings.evaluate(
+        _manifest_doc(), exact_size=1, run=_run(), jobs=[{"conclusion":"success"}],
+        head=A, ruleset=_ruleset(), expect_trust_root=A, artifact_meta=meta,
+        artifact_bytes_verified=True, artifact_zip_sha256="e"*64)
+    assert bad["checks"]["artifact_bytes_match_api_digest"] is False

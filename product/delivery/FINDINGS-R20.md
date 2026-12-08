@@ -8,8 +8,8 @@
 | F-R20-02 | HIGH | FIXED | CLOSED-CHECKLIST 把 11 個已執行案例仍列為待辦（T27/T28/T08/AC09/T21/T29/G0/T13/T16/PB-G06/PB-G08）；G10 分類錯置。 |
 | F-R20-03 | MEDIUM | FIXED | JQ-5D snapshot 221/70、JQ-5D.md 剩餘 70、ACCEPTANCE-REPORT 214 案/77/88、REMAINING-COVERAGE 91 案，全部過期。 |
 | F-R20-04 | HIGH | FIXED | 4 案證據宣稱「trust-root unchanged at c44da83」（T20/T17/T-CI/T-WRITER，兩份文件 8 處）；現行為 fb7c1a6。 |
-| F-R20-05 | MEDIUM | OPEN | run 47958454241 的 artifact bytes 未下載；BINDINGS-R20 為 PARTIAL（30/31）。下載需認證；Maker 憑證自動使用被平台政策拒絕。 |
-| F-R20-06 | MEDIUM | OPEN | 薄 PROMPT §4 的 Maker 憑證路徑不存在；實際為同目錄 `PA-ASES Maker (restricted)_API.txt`。未讀取內容。 |
+| F-R20-05 | MEDIUM | FIXED | R23 以 Maker 認證下載三個 artifact，SHA256 與控制包表完全相符；BINDINGS-R22 32/32 PASS（artifact digest 與 API 一致）。 |
+| F-R20-06 | MEDIUM | FIXED | 指定 Maker 檔存在於 `API KEY\PA-ASES Maker (restricted).txt`（與 R 根 `_API.txt` 同 token）；身份 shw097。注意該 token 仍具 repo admin:true，F1 未解。 |
 | F-R20-07 | HIGH | OPEN | main@4652d8d tasks.md 勾 9/12；R20 稽核 0/12 具退出證據；工作副本 0/12。 |
 | F-R20-08 | HIGH | OPEN | 升格 blocked：ruleset 無 bypass，Maker 不得停用；需 Owner 獨立管理面。 |
 | F-R20-09 | LOW | FIXED | PROMOTION.md 硬編「195 案數」。 |

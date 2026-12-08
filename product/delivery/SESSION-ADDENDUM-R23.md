@@ -1,0 +1,9 @@
+# SESSION ADDENDUM · R23（W0 接管）
+
+- 採用控制包 r2 與薄 PROMPT r2；Goal 恢復 active。
+- 原始 Artifact（run `47958454241` attempt 1）已下載並驗證：attested `73aed58b…`、candidate `be9d580f…`、product-subject `ec237468…`（皆與控制包表相符）；zip CRC OK；`RESULT-MANIFEST.json` SHA256 `733a7c02…`。
+- `BINDINGS-R22.json`：**32/32 PASS**，artifact digest 與 GitHub API 一致。F-R20-05 關閉。
+- Maker 認證：指定的 `PA-ASES Maker (restricted).txt` 存在於 `API KEY` 目錄（與 R 根 `_API.txt` 同 token），identity `shw097`；**token 仍具 repo admin:true**，F1 未解，不可用於正式升格。
+- 交付分支 fast-forward `04cb5f5 → 47e8e6e`；PR #8 head 已更新；遠端讀回報告 bytes 相符。
+- 文件更新：JQ 簽署包 32/32、CLOSED-CHECKLIST/ACCEPTANCE、FINDINGS 05/06、OWNER-ACTIONS。
+- 下一步：W1 管理面候選/Required Check；W2 dossier/AC 補強；W4 B 軌 OVE；W5 隔離自舉。

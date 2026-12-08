@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "STATUS_CONSISTENCY",
+  "truth": {
+    "executed": 226,
+    "remaining": 65,
+    "trust_root": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "run": "47958454241",
+    "checks": "228",
+    "candidate": "79850e1ecb96fc270e0a7a1943a74a8954001c34",
+    "runner_sha": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "manifest_run": "47958454241",
+    "manifest_attempt": "1",
+    "exact_cases": 226,
+    "manifest_checks": 228
+  },
+  "documents": [
+    "CLOSED-CHECKLIST.md",
+    "ACCEPTANCE-REPORT.md",
+    "JQ-5D.md",
+    "JQ-5D.json",
+    "CLOSURE-REPORT.md",
+    "REMAINING-ADJUDICATION.md",
+    "HANDOFF.md",
+    "REMAINING-COVERAGE.md",
+    "KNOWN-LIMITATIONS.md",
+    "SESSION-REPORT.md",
+    "CLOSEOUT.md"
+  ],
+  "findings": [],
+  "verdict": "CONSISTENT"
+}

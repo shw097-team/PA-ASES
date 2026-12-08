@@ -1,4 +1,4 @@
-# 驗收報告（R20 2026-12-08T10:34:43+08:00）
+# 驗收報告（R20 2026-12-08T11:40:01+08:00）
 
 ## 1. 受保護狀態
 
@@ -31,7 +31,7 @@
 ## 5. 機器證據（可重跑）
 
 - `GUARD-R20.json`：公開唯讀 guard（ruleset/ref/run/attempt/head/name/path）13/13 PASS
-- `BINDINGS-R20.json`：30/31 PASS，`artifact_bytes_verified=false`（見限制）
+- `BINDINGS-R22.json`：32/32 PASS（artifact bytes verified；digest 與 API 相符）
 - `STATUS-DRIFT-R20.json`：修正前 24 findings → 修正後 CONSISTENT
 - `SLICE-EXIT-AUDIT.json`：0/12 slice 可退出
 
