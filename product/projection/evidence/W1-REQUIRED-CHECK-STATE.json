@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "problems": [
+    "CONTEXT_NOT_REQUIRED",
+    "NO_QUALIFIED_CHECK",
+    "RULESET_MISSING_REQUIRED_CHECK"
+  ],
+  "required_entry": null,
+  "checked": 0
+}

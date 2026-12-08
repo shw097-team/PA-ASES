@@ -13,3 +13,8 @@
 - 移除 `discovery.json` 的 `discovered_at`。
 - 同輸入 compile/build 兩次：bundle `0eab4c52…`、dist `e332894a…` 相同；legacy 仍不同。
 - 受保護 harness 226/226 PASS；舊 determinism CR superseded。
+
+## W1 Required Check（R23 準備）
+- qualified_check.py：producer payload 與 consumer 驗證（app.id=15368、exact SHA、external manifest），10 個負測。
+- 實際 ruleset 判定：CONTEXT_NOT_REQUIRED / NO_QUALIFIED_CHECK / RULESET_MISSING_REQUIRED_CHECK。
+- 交付：W1-REQUIRED-CHECK-R23.md、W1-ruleset-main.json、W1-qualified-check-job.yml；待 Owner 套用 workflow 與 main ruleset。

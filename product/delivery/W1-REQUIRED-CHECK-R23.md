@@ -1,0 +1,75 @@
+# W1 · 平台 Required Check `pa-ase/qualified`（R23）
+
+## 1. 現況（實查）
+
+| 項 | 值 |
+|---|---|
+| `acceptance/checkrun-contract.tsv` | `pa-ase/qualified` status **MISSING**（producer：尚無可信發布身份） |
+| ruleset 28907936 | `active`；rules 只有 `deletion` / `non_fast_forward` / `update`；**無 required_status_checks** |
+| environments | `promotion`、`qualification` 存在 |
+| Maker token | identity `shw097`，repo permissions 仍含 **admin:true**（F1 未解） |
+
+`W1-REQUIRED-CHECK-STATE.json` 由 `qualified_check.py` 對實際 ruleset 判定：
+`CONTEXT_NOT_REQUIRED`、`NO_QUALIFIED_CHECK`、`RULESET_MISSING_REQUIRED_CHECK`。
+
+## 2. 目標設計
+
+- **Producer**：trust-root 上的受保護 workflow（GitHub Actions），候選只作不可信資料。
+- **Subject**：check run 掛在**精確候選 SHA**（不是 trust-root SHA），`external_id` 綁
+  `subject / scope / run / attempt / manifest_sha256 / cases / verdict`。
+- **Consumer**：`delivery/tools/qualified_check.py`，要求
+  `name=pa-ase/qualified`、`head_sha=subject`、`app.id=15368`（GitHub Actions）、
+  `completed/success`、external_id 與 expected manifest 相符。
+- **Enforcement**：main 的 ruleset 新增 `required_status_checks`（context `pa-ase/qualified`，
+  `integration_id=15368`，strict up-to-date）。Maker 用 PAT 建立的 check 不會被計入。
+
+## 3. Workflow 變更（候選，需受保護升格）
+
+1. `evaluate` job 增加輸出：
+```yaml
+    outputs:
+      receipt_sha256: ${{ steps.hash.outputs.receipt_sha256 }}
+      manifest_sha256: ${{ steps.hash.outputs.manifest_sha256 }}
+      verdict: ${{ steps.hash.outputs.verdict }}
+      sha: ${{ steps.resolve.outputs.sha }}
+```
+2. 新增 job（完整內容見 `W1-qualified-check-job.yml`）：
+   需 `evaluate`、`attest`；`permissions: checks: write`；下載 `candidate-result`；
+   以 `github.token` POST `/repos/{repo}/check-runs`；失敗即 job 失敗。
+
+## 4. Ruleset 變更（Owner/獨立管理面）
+
+`W1-ruleset-main.json` 為 `POST /repos/shw097-team/PA-ASES/rulesets` 的完整 payload。
+重點：
+
+- target `branch`，include `refs/heads/main`
+- `required_status_checks.strict_required_status_checks_policy=true`
+- `context=pa-ase/qualified`、`integration_id=15368`
+
+## 5. 負測（必須全部成立）
+
+1. 相同 subject 但無 check → merge 被拒。
+2. check 掛錯 SHA → 拒。
+3. Maker PAT 建立的同名 check（app.id≠15368）→ 拒。
+4. `conclusion` 為 neutral/skipped/failure → 拒。
+5. `external_id` 的 manifest 或 scope 被改 → consumer 拒（`MANIFEST_MISMATCH`/`SCOPE_MISMATCH`）。
+6. 舊 attempt 或 stale run → external_id 不符 → 拒。
+7. ruleset 未含 required check → `RULESET_MISSING_REQUIRED_CHECK`（現況）。
+
+## 6. 身份隔離（Owner 一次性）
+
+1. 輪替 Maker token 為最小權限：`contents:write`、`pull_requests:write`、`actions:read`、
+   `checks:read`；**移除 administration/workflows**。現行 token 仍具 admin，不得用於升格。
+2. 管理 token 留在真正隔離的管理面/environment `promotion`，設 reviewers。
+3. 套用 workflow 變更與 main ruleset；之後 Maker 只需 push/PR/dispatch。
+
+## 7. 回復
+
+- 移除 main ruleset 或停用 required check → 立即回到現況（不改 trust-root）。
+- check run 為 append-only；錯誤 check 以新的 failure/neutral 覆蓋顯示，不刪歷史。
+- workflow 變更若失敗，保留舊 qualification workflow，不改 trust-root digest。
+
+## 8. Maker 邊界
+
+本輪已提供 producer/consumer 工具與 10 個負測（`qualified_check.py`），並以實際 ruleset
+證明尚未強制。未建立 main ruleset、未建立 `pa-ase/qualified` check、未修改受保護 workflow。

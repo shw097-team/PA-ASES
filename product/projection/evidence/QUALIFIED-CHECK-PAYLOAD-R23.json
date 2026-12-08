@@ -1,0 +1,11 @@
+{
+  "name": "pa-ase/qualified",
+  "head_sha": "79850e1ecb96fc270e0a7a1943a74a8954001c34",
+  "status": "completed",
+  "conclusion": "success",
+  "external_id": "{\"attempt\":1,\"cases\":226,\"manifest_sha256\":\"733a7c0264352bed6560192c22cceb0bc60d6d5ac63abfdbcfbdf23fcdd15f97\",\"repo\":\"shw097-team/PA-ASES\",\"run\":47958454241,\"scope\":\"product-thin\",\"subject\":\"79850e1ecb96fc270e0a7a1943a74a8954001c34\",\"verdict\":\"PASS\"}",
+  "output": {
+    "title": "PA-ASES qualified: product-thin",
+    "summary": "subject 79850e1ecb96 · run 47958454241/1 · 226 cases · manifest 733a7c026435"
+  }
+}

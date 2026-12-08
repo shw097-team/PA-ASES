@@ -1,0 +1,40 @@
+{
+  "id": 28907936,
+  "name": "PA-ASES trust root",
+  "target": "branch",
+  "source_type": "Repository",
+  "source": "shw097-team/PA-ASES",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": [
+        "refs/heads/trust-root"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "deletion"
+    },
+    {
+      "type": "non_fast_forward"
+    },
+    {
+      "type": "update"
+    }
+  ],
+  "node_id": "RRS_lACqUmVwb3NpdG9yec5YmUhCzgG5GaA",
+  "created_at": "2026-12-07T12:14:12.336+08:00",
+  "updated_at": "2026-12-08T08:57:57.026+08:00",
+  "bypass_actors": [],
+  "current_user_can_bypass": "never",
+  "_links": {
+    "self": {
+      "href": "https://api.github.com/repos/shw097-team/PA-ASES/rulesets/28907936"
+    },
+    "html": {
+      "href": "https://github.com/shw097-team/PA-ASES/rules/28907936"
+    }
+  }
+}
