@@ -234,6 +234,11 @@
       "bytes": 3225
     },
     {
+      "path": "evidence/D01-D18-R25.json",
+      "sha256": "1ce89d9c3913c7ef10a6dce434c7f3b84f4cb8fd5f9a655e3d5a2d4c47ed57c2",
+      "bytes": 3225
+    },
+    {
       "path": "evidence/D01-D18.json",
       "sha256": "03815062678ccf84a3299670e64990564f191d1fc8ddc5f8d7c5c311540dd41c",
       "bytes": 3053
