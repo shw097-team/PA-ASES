@@ -139,6 +139,11 @@
       "bytes": 2261
     },
     {
+      "path": "evidence/BX08-INTERRUPT-R25.json",
+      "sha256": "faef4b3d751ec97dbab8fbf8197bbe1166c38c9eff933e1c4a8d030eab65f0ee",
+      "bytes": 2432
+    },
+    {
       "path": "evidence/BX08-REPAIR-DIFF-R25.json",
       "sha256": "3784fbea367c631f671ec6964af6aa5cb5e6d4e91a9087c312cf4ca8aff372d5",
       "bytes": 1976
@@ -147,6 +152,11 @@
       "path": "evidence/BX08-TASKREF-FAULT-R25.json",
       "sha256": "66660c3cc012785ecc0f5dfd830a019d9482655a654f953d4c777c650e30a837",
       "bytes": 1221
+    },
+    {
+      "path": "evidence/BX09-DIGEST-RECONCILIATION-R25.json",
+      "sha256": "6eb73389989222fb17ddf963f52f7af91604477291fa0d31547585e45d05196e",
+      "bytes": 3335
     },
     {
       "path": "evidence/BX09-SAME-VERSION-R25.json",
@@ -200,13 +210,13 @@
     },
     {
       "path": "evidence/CASE-DOCKET-R25.json",
-      "sha256": "3999811f4b4ecfe280a35b67a75bfe5f9bee77e8dd6b5ff089fe43f3d9f260b3",
-      "bytes": 84012
+      "sha256": "18a3929e7096ec0349da3a76536ccbf33008a0ee3e27ed51fa71b25e606ed306",
+      "bytes": 85015
     },
     {
       "path": "evidence/CASE-DOCKET-R25.md",
-      "sha256": "e72e2db0e69ec69cdec66e79d7b5c13a3614f3f15269b232695b40f17f5639e7",
-      "bytes": 37317
+      "sha256": "428da670f8a45d5f5161769888b65e117927c59d90129255eda4be5367530283",
+      "bytes": 37619
     },
     {
       "path": "evidence/CHANGE-REQUEST-determinism-r21.md",
@@ -404,6 +414,11 @@
       "bytes": 1907
     },
     {
+      "path": "evidence/HOST-PARITY-R25.json",
+      "sha256": "7c4fb6a3b28a709d648a7170166a38a22623147899a19b7bd5dcb3df62a0a7b2",
+      "bytes": 76
+    },
+    {
       "path": "evidence/HOST-PROBE-CODEX.json",
       "sha256": "d5631ac89a56df2e2127aa0fb12ed9a541c83541ccbb3d55482a3d53f5d825c6",
       "bytes": 1858
@@ -507,6 +522,11 @@
       "path": "evidence/PB-G01-AUDIT.json",
       "sha256": "651b16a07d8b7bf480b754fb8912d7fb34b7a61d2a4226973168f48bcd653bc6",
       "bytes": 5391
+    },
+    {
+      "path": "evidence/PIN-GATE-R25.json",
+      "sha256": "7adda53e5481a378a7c4f48d80baa9158ff03c722125c8e5088f7132d611b73e",
+      "bytes": 1185
     },
     {
       "path": "evidence/PINS-R25-VNEXT.json",
@@ -859,6 +879,11 @@
       "bytes": 1353
     },
     {
+      "path": "evidence/SBT-IBT-EXACT-SET-R25.json",
+      "sha256": "40aeab3c96337926b291e8a3d46400f419680bafd5e0bc2d3b086f1f96e10ff5",
+      "bytes": 30316
+    },
+    {
       "path": "evidence/SELFHOST-R20.json",
       "sha256": "53c4a550268bdc34fead3377330854affd7093abc0fc55a33da24454b5d382fd",
       "bytes": 1700
@@ -1012,6 +1037,11 @@
       "path": "evidence/WORK-INDEPENDENT-REVIEW-R25.json",
       "sha256": "93a9b4928aa0778ae71ea07619651b5ceedab8f2e7c1a3caf48a7a9563091aa3",
       "bytes": 2987
+    },
+    {
+      "path": "evidence/WORK-INDEPENDENT-REVIEW-R25D.json",
+      "sha256": "781679bc7cbed87d3ecd2b85f634eb0a54f1e0f80a668502ad2e5e83ab4d0d42",
+      "bytes": 7737
     },
     {
       "path": "evidence/ac08-chain/assurance/index.jsonl",

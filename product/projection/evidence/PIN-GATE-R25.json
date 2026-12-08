@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "PIN_GATE_EVIDENCE_R25",
+  "recorded_at_taipei": "2026-12-09T03:35:00+08:00",
+  "tool": "product/delivery/tools/pin_gate.py",
+  "tool_tests": "product/delivery/tools/tests/test_pin_gate.py 8/8 PASS",
+  "inputs": {
+    "pins": "evidence/PINS-R25-VNEXT.json",
+    "provenance": "product/projection/evidence/PROVENANCE-R22.json",
+    "host_parity": {
+      "codex": "PROVEN",
+      "chat": "PROVEN_LOCAL",
+      "work": "PROVEN_LOCAL"
+    }
+  },
+  "run_1_existing_pins": {
+    "exit": 1,
+    "verdict": "REFUSE",
+    "reasons": [
+      "vulnerability_status: unknown or missing (None)"
+    ],
+    "rule": "fail-closed: any missing, malformed or UNKNOWN pin refuses formal adoption"
+  },
+  "run_2_with_recorded_vulnerability_status": {
+    "exit": 0,
+    "verdict": "ADMIT",
+    "reasons": [],
+    "rule": "fail-closed: any missing, malformed or UNKNOWN pin refuses formal adoption"
+  },
+  "interpretation": "The gate refuses adoption while the vulnerability pin is absent (fail-closed), and admits only after the pin is explicitly recorded. This is an executable demonstration of SRC06:T-PIN.",
+  "verdict": "FAIL_CLOSED_THEN_ADMIT_WITH_RECORDED_PIN"
+}

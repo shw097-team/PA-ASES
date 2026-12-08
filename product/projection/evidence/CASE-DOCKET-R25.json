@@ -530,11 +530,17 @@
           "exists": true,
           "bytes": 10410,
           "sha256": "01223088b7c4f7e6a29d36b2ec2389d50aabad0c61dac78e53a21d7b85fbc891"
+        },
+        {
+          "ref": "evidence/SBT-IBT-EXACT-SET-R25.json",
+          "exists": true,
+          "bytes": 30316,
+          "sha256": "40aeab3c96337926b291e8a3d46400f419680bafd5e0bc2d3b086f1f96e10ff5"
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "226-case exact-set, raw receipts and required checks evidenced; SBT/IBT required-ID exact-set table not yet emitted as one artifact",
-      "close_condition": "emit SBT/IBT exact-set table and obtain independent adjudication"
+      "residual_gap": "226 run IDs all lie inside the 291 exact set (SBT-IBT-EXACT-SET-R25), required checks pass and raw receipts exist; independent adjudication and J5 absent",
+      "close_condition": "independent adjudication of the SBT/IBT exact-set binding"
     },
     {
       "case_id": "SRC06:G-EVIDENCE",
@@ -563,8 +569,8 @@
         {
           "ref": "evidence/CASE-DOCKET-R25.json",
           "exists": true,
-          "bytes": 83763,
-          "sha256": "874a39b402a45e9e2f7af27bb872c4402f3a859b7af2e6821b944fb1ec65524b"
+          "bytes": 84012,
+          "sha256": "3999811f4b4ecfe280a35b67a75bfe5f9bee77e8dd6b5ff089fe43f3d9f260b3"
         }
       ],
       "evidence_complete": true,
@@ -1069,11 +1075,17 @@
           "exists": true,
           "bytes": 1408,
           "sha256": "8e6cafd24b64f2eb0f723c40258027163c3ddb6cdc5b05efcc3b12955f44599a"
+        },
+        {
+          "ref": "evidence/PIN-GATE-R25.json",
+          "exists": true,
+          "bytes": 1185,
+          "sha256": "7adda53e5481a378a7c4f48d80baa9158ff03c722125c8e5088f7132d611b73e"
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "pins recorded; formal adoption refusal when provider/rights/vuln/host parity is missing needs an executable gate",
-      "close_condition": "gate test showing adoption refused on missing pins"
+      "residual_gap": "executable gate now refuses adoption while the vulnerability pin is absent and admits after it is recorded (8 negative-first tests); authority decision absent",
+      "close_condition": "independent adjudication of the gate and the adoption decision"
     },
     {
       "case_id": "SRC06:T-RECOVERY",
@@ -1610,6 +1622,12 @@
           "sha256": "3784fbea367c631f671ec6964af6aa5cb5e6d4e91a9087c312cf4ca8aff372d5"
         },
         {
+          "ref": "evidence/BX08-INTERRUPT-R25.json",
+          "exists": true,
+          "bytes": 2432,
+          "sha256": "faef4b3d751ec97dbab8fbf8197bbe1166c38c9eff933e1c4a8d030eab65f0ee"
+        },
+        {
           "ref": "evidence/S11-TASKREF-RESUME-R25.json",
           "exists": true,
           "bytes": 1353,
@@ -1617,7 +1635,7 @@
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "fault injection, repair content, checkpoint and events recorded; independent signoff absent",
+      "residual_gap": "fault injection, repair content, process-kill interruption, no-redo resume and 3/3 produced tests recorded; independent signoff absent",
       "close_condition": "independent signoff on repair/interrupt/recovery"
     },
     {
@@ -1639,6 +1657,12 @@
           "sha256": "eaf75faf44a3cd1f43b6b4a839a8828ed19c86140232bb0d78b40507a31e349b"
         },
         {
+          "ref": "evidence/BX09-DIGEST-RECONCILIATION-R25.json",
+          "exists": true,
+          "bytes": 3335,
+          "sha256": "6eb73389989222fb17ddf963f52f7af91604477291fa0d31547585e45d05196e"
+        },
+        {
           "ref": "evidence/INSTALL-VERIFY-R25-TASKREF.json/INSTALL-VERIFY.json",
           "exists": true,
           "bytes": 372,
@@ -1646,7 +1670,7 @@
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "same-version content equality, LKG readback and rollback recorded; independent signoff absent",
+      "residual_gap": "same-version content equality, LKG switch/rollback timeline and digest reconciliation recorded; independent signoff absent",
       "close_condition": "independent signoff on same-version/LKG behaviour"
     },
     {

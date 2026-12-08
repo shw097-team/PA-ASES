@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_INDEPENDENT_REVIEW_R25D",
+  "recorded_at_taipei": "2026-12-09T03:45:00+08:00",
+  "host": {
+    "app": "ChatGPT desktop app (independent window)",
+    "mode": "Work",
+    "model_display": "OpenCode Go · DeepSeek V4.1 Flash 高",
+    "conversation_title": "確認裁決封包",
+    "input": "WORK-PACKET-R25D.txt (13,093 chars) pasted as a text attachment",
+    "owner_directive": "Work-related testing must use this already-open window with the preset DeepSeek model"
+  },
+  "packet": {
+    "file": "WORK-PACKET-R25D.txt",
+    "chars": 13093
+  },
+  "result": {
+    "cases": [
+      {
+        "case_id": "CTRL01:BX03",
+        "verdict": "HOLD",
+        "basis": "保護執行 48105580467 判 PASS、226 案、trusted_digests 全為 true、J2 oracle_immutable=true；bx03 的 same_oracle_all_equal=true、exact_set_equal=true、226/226、verdict_changes 為空。",
+        "missing": "缺少 J5 獨立權威簽署（狀態為 PENDING_INDEPENDENT_SIGNOFF）；也未提供獨立受保護驗收的簽署檔。因此，「獨立受保護驗收」尚無直接證據。"
+      },
+      {
+        "case_id": "CTRL01:BX08",
+        "verdict": "HOLD",
+        "basis": "T02 注入 seeded RuntimeError 後，attempt 1 出現 TaskFailed；修補僅重寫 T02 實作（fixture/oracle 未動）；attempt 2 RunStarted→TaskApplied，checkpoint 為 APPLIED；其後 T03 續行；修補後 bmk A1-A3 3/3 PASS。",
+        "missing": "缺少獨立簽署；目前只有任務層級的例外交錯與重試，尚無「真實中斷」的直接證據（例如程序／主機中斷、重啟後續跑）；事件僅到 TaskApplied，未見最終結果的收斂紀錄。"
+      },
+      {
+        "case_id": "CTRL01:BX09",
+        "verdict": "HOLD",
+        "basis": "same_version=true、same_content_digest=true；current 與 LKG 安裝各 134 檔且 all_match、bad 為空；readback 兩者皆為 0.1.0／134；INSTALL_VERIFY 的 backup/restore/rollback 皆為 true、判 PASS。",
+        "missing": "缺少獨立簽署；dist_digest_current 與 dist_digest_lkg 不同，且皆不等於 INSTALL_VERIFY 的 dist_digest（以 created_at provenance 解釋），因此跨檔 digest 一致性未證；LKG 切換—回滾的實際切換點與回滾後 re-readback 時序未見。"
+      },
+      {
+        "case_id": "SRC05:GQ",
+        "verdict": "HOLD",
+        "basis": "O2D 報告 verdict=MEASURED、protocol_digest 已記錄；D10 記載 synthetic 為 IN_SCOPE、live 為 OUT_OF_SCOPE；paper-scope Q 證據與 O2D 量測存在。",
+        "missing": "缺少 live 範圍專屬 Q 證據，或缺少經核准的 scope-exclusion CR（CR-05 仍未閉合，不能視為關閉）；AC-Q01–Q11 逐項 PASS 對應表與獨立 quant verifier 簽署未提供。"
+      },
+      {
+        "case_id": "SRC05:GS",
+        "verdict": "HOLD",
+        "basis": "O2D 已量測；D01–D18 狀態為 12 PROVEN、6 PROVEN_LOCAL，並附對應證據字串。",
+        "missing": "identity/ontology/policy/restore 對 AC-S01–S11 的逐項對應尚未形式化裁定；缺少獨立 semantic verifier 簽署；CR-06 狀態未提供。"
+      },
+      {
+        "case_id": "SRC06:G-BASELINE",
+        "verdict": "HOLD",
+        "basis": "pins 已記錄（candidate 5a4fa07、spec_sha256、trust_root）、rebuild content_equal=true；AMBP/b2/manifest 存在。",
+        "missing": "缺少 ORSP read-only 的直接證明；缺少唯一 Writer 與合法 Freeze 的紀錄證明；pins／rebuild／install 之間 dist digest 不一致，scope/ID/digest 對齊未證。"
+      },
+      {
+        "case_id": "SRC06:G-VERIFY",
+        "verdict": "HOLD",
+        "basis": "226 案 exact set、required_checks 全 true、product_subject.ok=true、J3 raw_adjudication=true、case_count vn/vnext 皆 226。",
+        "missing": "SBT/IBT 適用 required-ID exact-set 尚未以單一 artifact 輸出；J5 獨立權威簽署為 PENDING_INDEPENDENT_SIGNOFF；真實 E2E 的執行體（非彙總）證據未見。"
+      },
+      {
+        "case_id": "SRC06:G-EVIDENCE",
+        "verdict": "HOLD",
+        "basis": "RESULT-MANIFEST 與 protected-receipt 顯示 candidate/run/oracle/digest 綁定；226 案與 required checks 有紀錄。",
+        "missing": "CASE-DOCKET 的 open findings 閉合證據未提供；綁定來源的認證（authored/signed 來源）未證；attempt 級綁定的完整性未見逐項核對。"
+      },
+      {
+        "case_id": "SRC06:G-RECOVERY",
+        "verdict": "HOLD",
+        "basis": "T02 失敗後 attempt 2 checkpoint APPLIED、事件序列保留 TaskFailed 與後續 TaskApplied，T03 續行，未重跑已套用的 T01。",
+        "missing": "W0 原件／基線核查未提供；UNKNOWN-RETRY-R25 的未知效果對帳內容未呈現；失敗紀錄保存的 artifact 身分與完整性未驗；缺少獨立簽署。"
+      },
+      {
+        "case_id": "SRC06:G-PROVIDER",
+        "verdict": "HOLD",
+        "basis": "pins 已記錄；license/provenance/lock 依卷宗有證據；D01–D18 顯示多宿主實際建置。",
+        "missing": "真實 host parity 與同條件效益僅部分（Chat/Work 探測為 LIMITED）；security/vuln 處置與 rights 核准簽署未提供；可回復性未在 provider 變更情境下實測。"
+      },
+      {
+        "case_id": "SRC06:T-PIN",
+        "verdict": "HOLD",
+        "basis": "PINS-R25-VNEXT 記錄 candidate、core_version、spec_sha256、trust_root，verdict=PINS_RECORDED。",
+        "missing": "缺少可執行的正式採用拒絕閘（當 provider/rights/vuln/host parity 缺失時自動拒絕）之實作與測試；人類核准／拒絕決定未見。"
+      },
+      {
+        "case_id": "CTRL01:G10",
+        "verdict": "HOLD",
+        "basis": "RESULT-MANIFEST 與 protected-receipt 具 candidate/run/oracle/raw refs 與 226 案 exact set；pins 已記錄；trusted digests 全 true。",
+        "missing": "grant-to-trust-root 授權鏈證據缺失；merge SHA 簽署缺失；必要 CR 的未解狀態未提供，故「權限及 merge SHA 一致、必要 CR 無未解」未證。"
+      },
+      {
+        "case_id": "CTRL01:AC03",
+        "verdict": "HOLD",
+        "basis": "CODEX-HOST-READBACK-R25-FINAL 與 CODEX-HOST-INSTALL 顯示 Codex 上私人 plugin 的安裝、版本與來源 readback。",
+        "missing": "Chat/Work 的 plugin 安裝、版本與來源 readback 未提供；D01/D02 明載 plugin-specific install not proven，故跨宿主實際安裝未證。"
+      },
+      {
+        "case_id": "CTRL01:AC04",
+        "verdict": "HOLD",
+        "basis": "彙總顯示 Chat 產出四 PACK+dag、Work 建置 bmk 6 tests、Codex TaskRef bmk 3/3，並記錄宿主探測差異（Chat/Work LIMITED、Codex VERIFIED）。",
+        "missing": "CHAT-COMPILER-NATIVE-R25、CHAT-WORK-HOST-R25、NATIVE-TASKREF-BMK-R25 的 trigger→output 綁定內容未呈現；宿主探測為 LIMITED，各宿主「真功能 trigger」缺直接執行證據。"
+      }
+    ],
+    "summary": {
+      "pass": 0,
+      "fail": 0,
+      "hold": 14
+    }
+  },
+  "summary": {
+    "pass": 0,
+    "fail": 0,
+    "hold": 14
+  },
+  "addressed_since_review": {
+    "SRC06:T-PIN": "evidence/PIN-GATE-R25.json + product/delivery/tools/pin_gate.py with 8 negative-first tests (REFUSE when the vulnerability pin is absent, ADMIT after it is recorded)",
+    "SRC06:G-VERIFY": "evidence/SBT-IBT-EXACT-SET-R25.json (226 run IDs all inside the 291 exact set; 65 remaining enumerated)"
+  },
+  "note": "Advisory independent technical review from a real Work host. It is not formal JQ/authority signoff; the formal verdict remains 226/291 and the 65 cases are not added.",
+  "raw_verdict_sha256": "343fe131435b430f32bb18d277ea4ccd6b7db5d2fd4f72473793965d4bae5f6e"
+}

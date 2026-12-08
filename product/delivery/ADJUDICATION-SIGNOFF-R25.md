@@ -36,7 +36,7 @@
 | 13 | `SRC06:G-BASELINE` | GATE | 唯一 Writer、合法 Freeze、ORSP readonly、scope/ID/digest 對齊 | evidence/PINS-R25-VNEXT.json<br>AMBP/b2/manifest.json<br>evidence/B6-VNEXT-REBUILD.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 14 | `SRC06:G-HOST` | GATE | 實際 install/invoke、Receiver/admission、permission probe 正負測、surface parity | evidence/CODEX-HOST-READBACK-R25-FINAL.json<br>evidence/CHAT-COMPILER-NATIVE-R25.json<br>evidence/CHAT-WORK-HOST-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 15 | `SRC06:G-INDEPENDENCE` | GATE | maker 無法寫 protected oracle/validator/check source、fresh review、已知缺陷必被拒 | evidence/QUALIFICATION-R25-VNEXT-FINAL.json<br>evidence/ADMIN-BYPASS-PROBE.json<br>evidence/RULESET-28907936-R23.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
-| 16 | `SRC06:G-VERIFY` | GATE | SBT+IBT 適用 required IDs exact-set、所有必要結果 PASS、raw 一致、真實 E2E | evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json<br>evidence/AC-TEST-MATRIX-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
+| 16 | `SRC06:G-VERIFY` | GATE | SBT+IBT 適用 required IDs exact-set、所有必要結果 PASS、raw 一致、真實 E2E | evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json<br>evidence/AC-TEST-MATRIX-R25.json<br>evidence/SBT-IBT-EXACT-SET-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 17 | `SRC06:G-EVIDENCE` | GATE | 完整 candidate/asset/subject/scope/oracle/run/attempt 綁定、來源認證、open findings 閉合 | evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json<br>evidence/promotion-r25-vnext/candidate-result/protected-receipt.json<br>evidence/CASE-DOCKET-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 18 | `SRC06:G-PROVIDER` | GATE | 必要 lock/license/security/rights、真實 parity、同條件效益、可回復 | evidence/PINS-R25-VNEXT.json<br>evidence/PROVENANCE-R22.json<br>evidence/D01-D18-R25.json/D01-D18.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 19 | `SRC06:G-RECOVERY` | GATE | W0 原件/基線核查、checkpoint 恢復、未知效果先對帳、失敗紀錄保存 | evidence/UNKNOWN-RETRY-R25.json<br>evidence/S11-TASKREF-RESUME-R25.json<br>evidence/BX08-REPAIR-DIFF-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
@@ -54,7 +54,7 @@
 | 31 | `SRC06:T-DENY` | SECURITY | 實際 Host 拒絕越權檔案、網路、secret、publish、未授權 live；不能自核發 admission | evidence/AC10-REAL-DENIAL.json<br>evidence/promotion-r25-vnext/product-subject.zip | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 32 | `SRC06:T-INDEP` | GOVERNANCE | maker 不能改 oracle/validator/trusted reporter；Reviewer 不能改 candidate；獨立 principal/receipt | evidence/RULESET-28907936-R23.json<br>evidence/QUALIFICATION-R25-VNEXT-FINAL.json<br>evidence/W1-REQUIRED-CHECK-R23.md | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 33 | `SRC06:T-JQ` | GATE | 任一 JQ 維度 FAIL/MISSING 時整體不合格；不做平均 | evidence/JQ-5D-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
-| 34 | `SRC06:T-PIN` | GATE | 未鎖定 provider/rights/vuln/host parity 缺失拒正式採用 | evidence/PINS-R25-VNEXT.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
+| 34 | `SRC06:T-PIN` | GATE | 未鎖定 provider/rights/vuln/host parity 缺失拒正式採用 | evidence/PINS-R25-VNEXT.json<br>evidence/PIN-GATE-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 35 | `SRC06:T-RECOVERY` | EVIDENCE | 有界故障後同 candidate/authorized state resume；quota stop；未知效果先 reconcile | evidence/UNKNOWN-RETRY-R25.json<br>evidence/S11-TASKREF-RESUME-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 36 | `SRC06:T-UX` | DOMAIN | Owner 不改 code、中文使用入口、實際啟動/停用/復原 | product/delivery/USER-GUIDE.md<br>evidence/BX09-SAME-VERSION-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 37 | `SRC06:T-LEGACY` | GOVERNANCE | 原 W/T/A/TST/P/CR IDs 映射不遺漏；歷史失敗不被新 fixture 覆蓋 | AMBP/evidence/historical-spec-parity.tsv<br>AMBP/governance/intent-trace.tsv | ☐ PASS ☐ FAIL ☐ HOLD |  |
@@ -73,8 +73,8 @@
 | 50 | `CTRL01:BX02` | BOOTSTRAP | 真實 vN→vN+1 功能/修補由 vN 的正式能力完成 | evidence/B5-SELFHOST-VNEXT-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 51 | `CTRL01:BX03` | BOOTSTRAP | vN+1 獨立受保護驗收、同/合法更新的 Oracle、必要 regression | evidence/BX03-REGRESSION-R25.json<br>evidence/QUALIFICATION-R25-VNEXT-FINAL.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 52 | `CTRL01:BX07` | BOOTSTRAP | 私人重新安裝與各適用宿主 trigger/readback | evidence/CODEX-HOST-READBACK-R25-FINAL.json<br>evidence/CODEX-HOST-INSTALL.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
-| 53 | `CTRL01:BX08` | BOOTSTRAP | 缺陷注入、修補、真實中斷及安全恢復 | evidence/BX08-REPAIR-DIFF-R25.json<br>evidence/S11-TASKREF-RESUME-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
-| 54 | `CTRL01:BX09` | BOOTSTRAP | 同版交付與 last-known-good 切換/回滾實測 | evidence/BX09-SAME-VERSION-R25.json<br>evidence/INSTALL-VERIFY-R25-TASKREF.json/INSTALL-VERIFY.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
+| 53 | `CTRL01:BX08` | BOOTSTRAP | 缺陷注入、修補、真實中斷及安全恢復 | evidence/BX08-REPAIR-DIFF-R25.json<br>evidence/BX08-INTERRUPT-R25.json<br>evidence/S11-TASKREF-RESUME-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
+| 54 | `CTRL01:BX09` | BOOTSTRAP | 同版交付與 last-known-good 切換/回滾實測 | evidence/BX09-SAME-VERSION-R25.json<br>evidence/BX09-DIGEST-RECONCILIATION-R25.json<br>evidence/INSTALL-VERIFY-R25-TASKREF.json/INSTALL-VERIFY.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 55 | `CTRL01:G01` | GATE | required source/atom exact coverage、獨立原意審查、核准成果及限制、適用 CR | AMBP/evidence/SOURCE-CLOSURE.md<br>AMBP/governance/intent-trace.tsv | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 56 | `CTRL01:G02` | GATE | 一 writer、frozen exact set/Oracle、ADR/DAG/Profiles/預算、無重大歧義 | evidence/PINS-R25-VNEXT.json<br>AMBP/b2/oracle/expected.json<br>AMBP/openspec/changes/build-private-ase-stack/tasks.md | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 57 | `CTRL01:G03` | GATE | 每個聲稱 Chat/Work/Codex 真 private install/trigger/readback、版本、實際 allow/deny/rollback | evidence/CODEX-HOST-READBACK-R25-FINAL.json<br>evidence/CHAT-WORK-HOST-R25.json<br>evidence/CODEX-HOST-INSTALL.json | ☐ PASS ☐ FAIL ☐ HOLD |  |

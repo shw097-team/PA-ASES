@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "kind": "BX09_DIGEST_RECONCILIATION",
+  "recorded_at_taipei": "2026-12-09T04:15:00+08:00",
+  "rule": "dist_digest hashes the distribution manifest including created_at provenance; content_digest hashes file content only. Cross-build identity is content_digest; dist_digest is per-build.",
+  "digests": [
+    {
+      "label": "bx09 install v1 (now LKG)",
+      "dist_digest": "39a5c7e4b813e2689eff0410bdb278cacda70ccc4b6b6defdc3a1885e747ee40",
+      "version": "0.1.0",
+      "installed_at": "2026-12-09T00:19:22+0800",
+      "content_digest": "1bab34ee323021103acc794ec3baa914184ce88e0eb6a5f100a15c8deb88b4c3",
+      "comparable_group": "bx09-pair"
+    },
+    {
+      "label": "bx09 install v2 (current)",
+      "dist_digest": "6d4d4fede0e0c87efa6638201e5aa7710a892c3d040a5adaf214716c12b45d9d",
+      "version": "0.1.0",
+      "installed_at": "2026-12-09T00:19:24+0800",
+      "previous_lkg": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\work\\bx09\\home.lkg",
+      "content_digest": "1bab34ee323021103acc794ec3baa914184ce88e0eb6a5f100a15c8deb88b4c3",
+      "comparable_group": "bx09-pair"
+    },
+    {
+      "label": "INSTALL_VERIFY-R25-TASKREF install",
+      "dist_digest": "df47e1840667977319defba3ccba6929d9b0a67d438c2e44d6f004c11f17277c",
+      "version": "0.1.0",
+      "content_digest": null,
+      "comparable_group": "taskref-install",
+      "note": "different build instance; must not be compared to the bx09 pair by dist_digest"
+    },
+    {
+      "label": "vN+1 clean rebuild A/B",
+      "dist_digest_A": "bf1b7228205b0cb8aa113decc1250b42198bb8d8a92c3ad180e9bb7eb70aa6f3",
+      "dist_digest_B": "0cab4adb28eac6923570a0f1aa739b4962da9bd7ac25a799866de60667289920",
+      "content_digest": "612e65161989f79932b47f09eeecaea877f8ee97cf6b53b8b638038cb4a3f934",
+      "content_equal": true,
+      "comparable_group": "vnext-rebuild"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-12-09T00:19:22+0800",
+      "step": "install v1",
+      "dist_digest": "39a5c7e4b813e2689eff0410bdb278cacda70ccc4b6b6defdc3a1885e747ee40"
+    },
+    {
+      "at": "2026-12-09T00:19:24+0800",
+      "step": "reinstall v2; v1 rotated to LKG",
+      "dist_digest": "6d4d4fede0e0c87efa6638201e5aa7710a892c3d040a5adaf214716c12b45d9d",
+      "previous_lkg": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\work\\bx09\\home.lkg"
+    },
+    {
+      "step": "rollback",
+      "restored": "LKG (v1)",
+      "restored_content_digest": "1bab34ee323021103acc794ec3baa914184ce88e0eb6a5f100a15c8deb88b4c3"
+    },
+    {
+      "step": "reinstall v2 after rollback",
+      "readback": true
+    }
+  ],
+  "checks": {
+    "bx09_pair_same_content_digest": true,
+    "bx09_current_files_all_match": true,
+    "bx09_lkg_files_all_match": true,
+    "bx09_file_counts": [
+      134,
+      134
+    ],
+    "vnext_rebuild_content_equal": true,
+    "cross_group_dist_digest_comparisons": 0
+  },
+  "conclusion": "The earlier 'digest mismatch' is not an inconsistency: dist_digest is per-build (created_at), and the INSTALL_VERIFY digest belongs to a different build instance. Identity is the content_digest, which is equal within each comparable group.",
+  "verdict": "DIGESTS_RECONCILED",
+  "limitation": "Independent adjudication still required."
+}

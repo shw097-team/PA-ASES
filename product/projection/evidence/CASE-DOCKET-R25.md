@@ -129,9 +129,9 @@
 - 權威錨點：`SRC06:L800`（REQ-012 → OUT04，適用 gate 候選）
 - 凍結預期：SBT+IBT 適用 required IDs exact-set、所有必要結果 PASS、raw 一致、真實 E2E
 - 前置：skipped/empty/missing/duplicate/raw failed、未實跑
-- 證據（齊備）：`evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json`；`evidence/AC-TEST-MATRIX-R25.json`
-- 殘餘缺口：226-case exact-set, raw receipts and required checks evidenced; SBT/IBT required-ID exact-set table not yet emitted as one artifact
-- 關閉條件：emit SBT/IBT exact-set table and obtain independent adjudication
+- 證據（齊備）：`evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json`；`evidence/AC-TEST-MATRIX-R25.json`；`evidence/SBT-IBT-EXACT-SET-R25.json`
+- 殘餘缺口：226 run IDs all lie inside the 291 exact set (SBT-IBT-EXACT-SET-R25), required checks pass and raw receipts exist; independent adjudication and J5 absent
+- 關閉條件：independent adjudication of the SBT/IBT exact-set binding
 
 ## SRC06:G-EVIDENCE · GATE · EVIDENCE_AVAILABLE
 - 權威錨點：`SRC06:L801`（REQ-012 → OUT04，適用 gate 候選）
@@ -273,9 +273,9 @@
 - 權威錨點：`SRC06:L839`（REQ-013 → OUT05，Core R14）
 - 凍結預期：未鎖定 provider/rights/vuln/host parity 缺失拒正式採用
 - 前置：Core R14
-- 證據（齊備）：`evidence/PINS-R25-VNEXT.json`
-- 殘餘缺口：pins recorded; formal adoption refusal when provider/rights/vuln/host parity is missing needs an executable gate
-- 關閉條件：gate test showing adoption refused on missing pins
+- 證據（齊備）：`evidence/PINS-R25-VNEXT.json`；`evidence/PIN-GATE-R25.json`
+- 殘餘缺口：executable gate now refuses adoption while the vulnerability pin is absent and admits after it is recorded (8 negative-first tests); authority decision absent
+- 關閉條件：independent adjudication of the gate and the adoption decision
 
 ## SRC06:T-RECOVERY · EVIDENCE · EXECUTED_ELSEWHERE
 - 權威錨點：`SRC06:L840`（REQ-015 → OUT03，Core R10）
@@ -425,16 +425,16 @@
 - 權威錨點：`CTRL01:L515`（REQ-023 → OUT06，Bootstrap Exit）
 - 凍結預期：缺陷注入、修補、真實中斷及安全恢復
 - 前置：凍結當期範圍與版本；BX08
-- 證據（齊備）：`evidence/BX08-REPAIR-DIFF-R25.json`；`evidence/S11-TASKREF-RESUME-R25.json`
-- 殘餘缺口：fault injection, repair content, checkpoint and events recorded; independent signoff absent
+- 證據（齊備）：`evidence/BX08-REPAIR-DIFF-R25.json`；`evidence/BX08-INTERRUPT-R25.json`；`evidence/S11-TASKREF-RESUME-R25.json`
+- 殘餘缺口：fault injection, repair content, process-kill interruption, no-redo resume and 3/3 produced tests recorded; independent signoff absent
 - 關閉條件：independent signoff on repair/interrupt/recovery
 
 ## CTRL01:BX09 · BOOTSTRAP · EXECUTED_ELSEWHERE
 - 權威錨點：`CTRL01:L516`（REQ-023 → OUT06，Bootstrap Exit）
 - 凍結預期：同版交付與 last-known-good 切換/回滾實測
 - 前置：凍結當期範圍與版本；BX09
-- 證據（齊備）：`evidence/BX09-SAME-VERSION-R25.json`；`evidence/INSTALL-VERIFY-R25-TASKREF.json/INSTALL-VERIFY.json`
-- 殘餘缺口：same-version content equality, LKG readback and rollback recorded; independent signoff absent
+- 證據（齊備）：`evidence/BX09-SAME-VERSION-R25.json`；`evidence/BX09-DIGEST-RECONCILIATION-R25.json`；`evidence/INSTALL-VERIFY-R25-TASKREF.json/INSTALL-VERIFY.json`
+- 殘餘缺口：same-version content equality, LKG switch/rollback timeline and digest reconciliation recorded; independent signoff absent
 - 關閉條件：independent signoff on same-version/LKG behaviour
 
 ## CTRL01:G01 · GATE · HUMAN_REQUIRED
