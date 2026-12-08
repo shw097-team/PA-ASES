@@ -15,7 +15,7 @@ from .compiler import compile_bundle, revise
 from .deliver import build_dist, install, rollback
 from .execution import Budget, Executor, read_dag
 from .pte_helpers import Ctx
-from .tasks import TaskContext, registry
+from .tasks import TaskContext, load_registry, registry
 from .util import PaAsesError, read_json, write_json
 
 
@@ -52,6 +52,7 @@ def main(argv=None) -> int:
     e.add_argument("--root", required=True)
     e.add_argument("--sources", required=True)
     e.add_argument("--bundle")
+    e.add_argument("--registry", help="專案 TaskRef registry 的 Python 檔案")
     e.add_argument("--max-tasks", type=int, default=12)
     e.add_argument("--max-seconds", type=float, default=3600)
     e.add_argument("--stop-after", type=int)
@@ -131,7 +132,8 @@ def main(argv=None) -> int:
             sources = _load_sources(a.sources)
             dag = read_dag(root / current["dag_ref"])
             tc = TaskContext(root, sources, Path(a.bundle) if a.bundle else None)
-            _print(Executor(root / "state", registry(tc),
+            task_map = load_registry(Path(a.registry), tc) if a.registry else registry(tc)
+            _print(Executor(root / "state", task_map,
                             Budget(a.max_tasks, a.max_seconds)).run(
                 dag, current["bundle_digest"], stop_after=a.stop_after))
         elif a.cmd == "status":

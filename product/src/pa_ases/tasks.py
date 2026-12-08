@@ -10,6 +10,9 @@ from .execution import Budget, Executor, read_dag
 from .pte_helpers import Ctx
 from .util import PaAsesError, now_iso, read_json, write_json
 
+import importlib.util
+import sys
+
 
 class TaskContext:
     def __init__(self, root: Path, sources: dict, bundle_dir: Path | None = None):
@@ -27,6 +30,34 @@ class TaskContext:
         path = self.artifacts / f"{name}.json"
         write_json(path, {"created_at": now_iso(), **data})
         return path.relative_to(self.root).as_posix()
+
+
+def load_registry(path: Path, tc: TaskContext) -> dict:
+    """Load a project-specific TaskRef registry from a Python file.
+
+    The module may expose ``registry(tc)`` returning a dict of task id ->
+    callable, or a module-level ``TASKS`` dict.  This is the Native Builder
+    seam for new projects: fixed S01-S12 do not have to cover every DAG.
+    """
+    path = Path(path).resolve()
+    if not path.is_file():
+        raise PaAsesError("MISSING_MEMBER", f"沒有 registry 模組 {path}")
+    spec = importlib.util.spec_from_file_location(f"pa_ases_registry_{path.stem}", path)
+    if spec is None or spec.loader is None:
+        raise PaAsesError("SCHEMA_UNSUPPORTED", f"registry 無法載入 {path}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    factory = getattr(module, "registry", None)
+    if callable(factory):
+        result = factory(tc)
+    else:
+        result = getattr(module, "TASKS", None)
+    if not isinstance(result, dict) or not result:
+        raise PaAsesError("SCHEMA_UNSUPPORTED", "registry 必須回傳非空 dict")
+    if not all(callable(fn) for fn in result.values()):
+        raise PaAsesError("SCHEMA_UNSUPPORTED", "registry 每個 task 必須可呼叫")
+    return result
 
 
 def registry(tc: TaskContext) -> dict:

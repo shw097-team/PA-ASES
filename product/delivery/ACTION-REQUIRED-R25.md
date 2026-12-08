@@ -8,20 +8,27 @@
 
 **為什麼不能由 Maker 做**：目前 Maker token 實測仍具 repo admin（F1），契約禁止 Maker 使用管理權限、停保護或自核升格；正式 promotion 必須由真正隔離且被授權的管理 principal 執行。
 
-**建議操作（GitHub 網頁）**
+**明確禁止**
 
-1. 以獨立管理帳號登入 `https://github.com/shw097-team/PA-ASES`。
-2. `Settings` → `Rules` → `Rulesets`：
-   - 檢查 `28907936`（`refs/heads/trust-root`）仍為 Active、bypass 為空。
-   - 在 main 的 ruleset 加入 required status check `pa-ase/qualified`，integration 使用已校準的 GitHub App（15368）。
-3. 部署 `product/delivery/W1-qualified-check-job.yml` 為受保護 workflow 的 job；確認只在 `main`／`trust-root` 的核准 subject 上執行。
-4. 在隔離管理環境執行既有 `promote.py`：
-   - 目標分支 `tr-v34b` @ `82afaca`
-   - 候選 `78f34ea`
-   - 受保護 run `47987479003` attempt 1
-5. 成功讀回：main 的新 SHA、`pa-ase/qualified` check 的 exact subject/source/結論、ruleset 仍 Active、trust-root `fb7c1a6c…` 未被改寫。
-6. 拒絕影響：若 check 來源、SHA、manifest 或 signer 不符，必須 fail-closed；不得以 latest run 或 CI SUCCESS 代替。
-7. 回復：保留舊 main SHA 與 promotion receipt；若失敗，將 main 規則與 LKG 回到操作前狀態，不改 trust-root。
+- 不得執行歷史 `promote.py` 或其停保護再 push 路徑。
+- 不得暫時停用／降級 ruleset、不得以 Maker 自核 hash、latest run 或 CI SUCCESS 代替精確 subject。
+- 不得用 `scope=r25-flat-eol` 這類未要求 product_subject 的薄 scope 冒充完整 product qualification。
+
+**已具備的完整 product-scope 資格**
+
+- 候選：`candidate-r25-taskref` @ `c86e658234d050f2262f52d8ac030074f9b6503d`
+- 受保護 run：`48101949380` attempt 1，verdict **PASS**
+- scope：`product-r25-taskref`；`product_subject.required=true`、`ok=true`、`required_checks_ok=true`，226 案無 rejected
+- JQ：J1/J2/J3/J4 全 true；J5 仍待獨立簽署
+
+**建議操作（獨立管理面）**
+
+1. 以真正隔離的管理 principal 登入 `https://github.com/shw097-team/PA-ASES`；不沿用 Maker token。
+2. 讀回目前實際 default/ref、main 與 trust-root ruleset、required checks、environment reviewers 與 ancestry；確認 `28907936` 仍 Active、bypass 為空。
+3. 以已核准的固定可信程式處理 promotion：只接受精確 candidate `6799fcd…`、run `48101949380`、artifact digest 與 `RESULT-MANIFEST`；在受保護環境完成 ancestry/序列化/ref 更新，不得由輸入 ref 決定持秘密執行的程式。
+4. 部署 `product/delivery/W1-qualified-check-job.yml` 與平台 `pa-ase/qualified` required check；required check 必須綁 exact subject/source/merge SHA，並以缺 check、錯來源、錯 SHA、skip/cancel、stale/tamper 負測。
+5. 成功讀回：main 新 SHA、`pa-ase/qualified` 的 exact subject/source/結論、ruleset 仍 Active、trust-root 未被改寫、LKG 可回復。
+6. 失敗或 Unknown：保留保護與舊 LKG，先 reconcile 再重試；不得為排除失敗而停保護。
 
 ## B. A08 errata 與再准入
 
@@ -84,4 +91,4 @@
 `PRODUCT_QUALIFIED`、`DELIVERED`、`CLOSED`、tasks 12/12、291/291 或 JQ PASS 均未成立。正式狀態以 `RESUME.md` 與 `CLOSEOUT-R25.md` 為準。
 
 
-- 候選 CR：`delivery/A08-ERRATA-CR.md`（PROPOSED；未套入 active，待有權批准）。
+

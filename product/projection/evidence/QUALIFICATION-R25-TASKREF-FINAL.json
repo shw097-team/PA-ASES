@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "kind": "PRODUCT_QUALIFICATION_R25_TASKREF_FINAL",
+  "recorded_at_taipei": "2026-12-09T00:20:00+08:00",
+  "subject": {
+    "candidate_sha": "c86e658234d050f2262f52d8ac030074f9b6503d",
+    "branch": "candidate-r25-taskref",
+    "scope": "product-r25-taskref",
+    "feature": "generic project-specific TaskRef registry for new-project DAG execution"
+  },
+  "run": {
+    "id": 48101949380,
+    "attempt": 1,
+    "event": "repository_dispatch",
+    "conclusion": "success",
+    "trusted_ref": "shw097-team/PA-ASES/.github/workflows/qualification-trigger.yml@refs/heads/main",
+    "trusted_harness_sha256": "8534a4454227e8a6cfa9eb8e0ebf28528ddb6b76f93ccc8eeb5c5b13b69b20ff"
+  },
+  "result": {
+    "verdict": "PASS",
+    "cases": 226,
+    "required_checks": {
+      "candidate_map": true,
+      "metamorphic": true,
+      "trace_integrity": true,
+      "structural": true,
+      "behaviour": true,
+      "extended_calibration": true,
+      "product_subject": true
+    },
+    "product_subject": {
+      "required": true,
+      "ok": true,
+      "required_checks_ok": true,
+      "rejected_cases": []
+    },
+    "jq": {
+      "J1_exact_set": true,
+      "J2_oracle_immutable": true,
+      "J3_raw_adjudication": true,
+      "J4_required_checks": true,
+      "J5_independent_authority": "PENDING_INDEPENDENT_SIGNOFF"
+    }
+  },
+  "artifacts": {
+    "candidate-result": {
+      "bytes": 6083,
+      "sha256": "0aed449b871dd82c464a4f09e1b27b6262e8bd54da1858072854743f86a8e20b"
+    },
+    "product-subject": {
+      "bytes": 17201954,
+      "sha256": "ea73e4dfe987d0fa675a6c97e682eebd74f27dda6791afb607572b43a4ec56dd"
+    },
+    "attested-result": {
+      "bytes": 6083,
+      "sha256": "c97f8a2319cf4cfc0038f4aa6a62b7bae5da67a4565a6f3bcf9cfe77f175a541"
+    }
+  },
+  "receipt": {
+    "sha256": "7c648182e1bf5ed5d0338b4f3c2e575d368fe0a5258c422df1e60d8d2c70984b",
+    "checked_count": 291,
+    "structural_errors": [],
+    "status": "ATTESTED_STRUCTURAL"
+  },
+  "local_native_build": {
+    "entry": "python -m pa_ases execute --registry registry_bmk.py",
+    "bundle_digest": "1f743c3b74a9af8d4dfd1aa27ec4e779dad36f7f312a62daf52f0afee5cb6a7e",
+    "checkpoints": [
+      "T01 APPLIED",
+      "T02 APPLIED",
+      "T03 APPLIED"
+    ],
+    "tests": "bmk A1-A3 3/3 PASS",
+    "evidence": "NATIVE-TASKREF-BMK-R25.json"
+  },
+  "limitations": [
+    "J5 independent authority signoff remains pending.",
+    "The 65 cases outside the 226-case product harness remain unadjudicated.",
+    "Chat/Work host use remains Owner-side.",
+    "TaskRef registry functions are host-authored templates; this proves the seam, not an external model's code generation."
+  ],
+  "verdict": "PRODUCT_SCOPE_226_PASS_WITH_TASKREF"
+}
