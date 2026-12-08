@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "PROVENANCE_CHECK",
+  "checks": {
+    "pyproject_present": true,
+    "runtime_dependencies_empty": true,
+    "no_syntax_errors": true,
+    "no_third_party_imports": true,
+    "license_present": true,
+    "notice_present": true,
+    "notice_states_stdlib_only": true
+  },
+  "detail": {
+    "third_party_imports": {},
+    "stdlib_imports": [
+      "__future__",
+      "argparse",
+      "base64",
+      "binascii",
+      "contextlib",
+      "csv",
+      "dataclasses",
+      "datetime",
+      "decimal",
+      "hashlib",
+      "html",
+      "http",
+      "io",
+      "json",
+      "os",
+      "pathlib",
+      "platform",
+      "re",
+      "secrets",
+      "shutil",
+      "socket",
+      "sqlite3",
+      "stat",
+      "subprocess",
+      "sys",
+      "tempfile",
+      "threading",
+      "time",
+      "tomllib",
+      "tracemalloc",
+      "unicodedata",
+      "urllib"
+    ],
+    "files_scanned": 30,
+    "license": {
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\product\\LICENSE",
+      "sha256": "9328e27af7348bc2f33cc55cb37ab5e7385eb6e3603ebcb1491d4ff30d724aca"
+    },
+    "notice": {
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\product\\NOTICE",
+      "sha256": "417cc24a7480aa2ae6f07e89bb676509dbfdfa3de098727f6a2037aff5273308"
+    },
+    "dependencies": [],
+    "optional_dependencies": {
+      "dev": [
+        "pytest>=8"
+      ]
+    },
+    "host_parity": "NOT_ASSESSED (Codex install evidence is separate; Chat/Work unexercised)"
+  },
+  "verdict": "PASS"
+}

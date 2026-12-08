@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "ADJUDICATION_DOSSIER",
-  "generated_at": "2026-12-08T10:10:30+08:00",
+  "generated_at": "2026-12-08T10:32:34+08:00",
   "scope": "TEST_ENV_ONLY (local raw) + protected run ACCEPTED",
   "based_on": {
     "run": "47958454241",
@@ -284,7 +284,18 @@
       "covering_cases": [],
       "covering_raw_sha256_local": {},
       "referenced_runs": [],
-      "referenced_files": [],
+      "referenced_files": [
+        {
+          "file": "PROVENANCE-R22.json",
+          "found": true,
+          "sha256": "0a267bc244e987793dd0d3abed424384ff3c74979221bfaf2a68e3cf0e7368b7"
+        },
+        {
+          "file": "CODEX-HOST-INSTALL.json",
+          "found": true,
+          "sha256": "580d3f42008005f3dbc397500eacfffe788d91040f0bad65f6f5231d7dd46194"
+        }
+      ],
       "residual_gap": "provider locks/rights parity not adjudicated"
     },
     {
@@ -522,7 +533,18 @@
       "covering_cases": [],
       "covering_raw_sha256_local": {},
       "referenced_runs": [],
-      "referenced_files": [],
+      "referenced_files": [
+        {
+          "file": "PROVENANCE-R22.json",
+          "found": true,
+          "sha256": "0a267bc244e987793dd0d3abed424384ff3c74979221bfaf2a68e3cf0e7368b7"
+        },
+        {
+          "file": "CODEX-HOST-INSTALL.json",
+          "found": true,
+          "sha256": "580d3f42008005f3dbc397500eacfffe788d91040f0bad65f6f5231d7dd46194"
+        }
+      ],
       "residual_gap": "provider locks/rights not adjudicated"
     },
     {
@@ -682,7 +704,13 @@
       "covering_cases": [],
       "covering_raw_sha256_local": {},
       "referenced_runs": [],
-      "referenced_files": [],
+      "referenced_files": [
+        {
+          "file": "PROVENANCE-R22.json",
+          "found": true,
+          "sha256": "0a267bc244e987793dd0d3abed424384ff3c74979221bfaf2a68e3cf0e7368b7"
+        }
+      ],
       "residual_gap": "version/license/dependency provenance audit"
     },
     {

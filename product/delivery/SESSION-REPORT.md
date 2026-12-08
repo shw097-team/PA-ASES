@@ -47,3 +47,5 @@
 - vidence/ADJUDICATION-DOSSIER.json/.md：65 案全部綁定，0 problems；20 個交叉覆蓋案都指向已執行案例、run 或實際 artifact。
 - 15 個 HUMAN_REQUIRED 與 6 個 HOST_REQUIRED 已標明 Owner/獨立身分所需動作，未由 Maker 自簽。
 - 私人交付 roundtrip 重跑（vidence/DELIVER-R20-LOCAL.json）：install、dist digest、UI 啟動、繁中上傳、backup、restore、rollback、version 全 PASS（TEST_ENV_ONLY）。
+
+- R22 provenance：vidence/PROVENANCE-R22.json 由 AST 掃描與 sys.stdlib_module_names 證實 runtime dependencies=[]、0 個第三方 import、LICENSE/NOTICE 有 hash；PB-G05/T-PIN/G-PROVIDER 已綁此證據（狀態仍 HUMAN_REQUIRED）。

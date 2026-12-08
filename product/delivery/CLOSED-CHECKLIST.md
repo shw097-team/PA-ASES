@@ -1,4 +1,4 @@
-# CLOSED 檢查清單（最後一哩，R20 2026-12-08T10:10:29+08:00）
+# CLOSED 檢查清單（最後一哩，R20 2026-12-08T10:32:34+08:00）
 
 ## 0. 現況（權威）
 
@@ -82,16 +82,16 @@
 
 - `SRC04:T07` — owner intervention count is not instrumented; needs a measured run（證據：—）
 - `SRC04:T22` — open-finding closure is an independent review act（證據：—）
-- `SRC06:G-PROVIDER` — provider locks/rights parity not adjudicated（證據：LICENSE/NOTICE）
+- `SRC06:G-PROVIDER` — provider locks/rights parity not adjudicated（證據：evidence/PROVENANCE-R22.json (runtime stdlib-only, LICENSE/NOTICE hashes) + evidence/CODEX-HOST-INSTALL.json; rights parity for runtime deps is empty; Chat/Work parity pending）
 - `SRC06:G-PILOTS` — legacy pilot mapping is an evidence audit（證據：—）
 - `SRC06:G-RELEASE` — JQ five-dimension conjunction requires closed review（證據：—）
 - `SRC06:T-JQ` — JQ conjunction is a review act（證據：—）
-- `SRC06:T-PIN` — provider locks/rights not adjudicated（證據：—）
+- `SRC06:T-PIN` — provider locks/rights not adjudicated（證據：evidence/PROVENANCE-R22.json (runtime stdlib-only, LICENSE/NOTICE hashes) + evidence/CODEX-HOST-INSTALL.json (Codex plugins byte-identical); Chat/Work host parity unexercised）
 - `SRC06:T-LEGACY` — legacy ID mapping audit（證據：—）
 - `SRC06:T-PILOTS` — legacy pilot receipts（證據：—）
 - `CTRL01:PB-G01` — 11-MD byte/version audit is a review act（證據：bundle files）
 - `CTRL01:PB-G03` — disposition of EP/D/ADR/CR is document review（證據：—）
-- `CTRL01:PB-G05` — version/license/dependency provenance audit（證據：—）
+- `CTRL01:PB-G05` — version/license/dependency provenance audit（證據：evidence/PROVENANCE-R22.json: runtime dependencies [] and 0 third-party imports (sys.stdlib_module_names); LICENSE/NOTICE sha256 recorded; pytest is dev-only）
 - `CTRL01:G01` — independent intent review（證據：—）
 - `CTRL01:G05` — independent trust domain/JQ（證據：—）
 - `CTRL01:G07` — matched A/B measurement（證據：—）
