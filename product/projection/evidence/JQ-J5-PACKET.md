@@ -47,6 +47,14 @@ python delivery/tools/status_consistency.py --root delivery `
   --manifest evidence/promotion-226-r2/RESULT-MANIFEST.json
 ```
 
+```powershell
+# 簽署包自身綁定（17 項）
+python delivery/tools/jq_packet_check.py --packet delivery/JQ-J5-PACKET.md `
+  --qualification evidence/QUALIFICATION-B7-FORMAL-226-R2.json `
+  --manifest evidence/promotion-226-r2/RESULT-MANIFEST.json `
+  --receipt evidence/PROMOTION-RECEIPT-226-R2.json
+```
+
 `gh run download 47958454241 -n candidate-result` 需要具權限的認證；本 session 未下載 artifact bytes（見 §6）。
 
 離線副本：`evidence/promotion-226-r2/{RESULT-MANIFEST.json,protected-receipt.json,CALIBRATION-EXTENDED.json}`、`evidence/QUALIFICATION-B7-FORMAL-226-R2.json`、`evidence/PROMOTION-RECEIPT-226-R2.json`、`evidence/GUARD-R20.json`、`evidence/BINDINGS-R20.json`、`evidence/CALIBRATION-R20-LOCAL.json`。
