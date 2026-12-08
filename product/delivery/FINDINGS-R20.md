@@ -56,3 +56,8 @@ F-R20-05/06/07/08 不由 Maker 自行關閉：
 | F-R22-01 | HIGH | FIXED | uild_dist 只打包 core/src/delivery，但 START-HERE 要使用者執行 .\scripts\start-poc0.ps1；安裝版沒有啟動器，私人使用入口實際不可用。已改為一併打包 scripts/*.ps1（dev .py 仍排除），新增 	est_dist_launchers.py 與 guide_check（PASS 6/6）。 |
 
 - F-R22-01 驗證：以新候選樹重跑受保護 harness **226/226 PASS**（CALIBRATION-R22-LOCAL.json，TEST_ENV_ONLY）；exact set 與 run 47958454241 相同。此為本地回歸，不構成正式資格；正式仍為 79850e1。
+
+## R22 finding 2
+| ID | 嚴重度 | 狀態 | 摘要 |
+|---|---|---|---|
+| F-R22-02 | HIGH | FIXED | d-report.py 把 Chat/Work 的「installed+triggered」當成 PROVEN，但 CHAT-WORK-INSTALL.json 的回覆只是讀取技能定義（無真實功能）。已要求 unctional_evidence: true 才算 PROVEN；metadata-only 降為 PARTIAL。D13/D14 也改為需 GUIDE-CHECK.json PASS。重算：11 PROVEN / 3 PROVEN_LOCAL / 4 PARTIAL。 |

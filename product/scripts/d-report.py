@@ -16,7 +16,7 @@ def load(p):
     return read_json(p) if Path(p).is_file() else None
 
 
-def main(product: Path, evidence: Path, out: Path) -> int:
+def build(product: Path, evidence: Path) -> dict:
     product = Path(product)
     ev = Path(evidence)
     delivery = product / "delivery"
@@ -29,10 +29,19 @@ def main(product: Path, evidence: Path, out: Path) -> int:
     installed = load(ev / "INSTALL-VERIFY.json") or {}
     cw = load(ev / "CHAT-WORK-INSTALL.json") or {}
     cw_plugins = cw.get("plugins") or []
+    guide = load(ev / "GUIDE-CHECK.json") or {}
+    deliver = load(ev / "DELIVER-R22-LOCAL.json") or {}
 
     def triggered(name, surface):
         return any(p.get("name") == name and p.get("surface") == surface
                    and p.get("installed") is True and p.get("triggered") is True
+                   for p in cw_plugins)
+
+    def functional(name, surface):
+        """A real use, not a skill-list readback."""
+        return any(p.get("name") == name and p.get("surface") == surface
+                   and p.get("installed") is True and p.get("triggered") is True
+                   and p.get("functional_evidence") is True
                    for p in cw_plugins)
     core = load(product / "core" / "manifest.json")
 
@@ -47,19 +56,21 @@ def main(product: Path, evidence: Path, out: Path) -> int:
 
     d = {
         "D01": {"item": "Chat Blueprint Compiler private install/trigger",
-                "status": "PROVEN" if triggered("PA-ASES Blueprint Compiler", "chat") else ("PARTIAL" if pkg_ok else "HOLD"),
-                "evidence": "CHAT-WORK-INSTALL.json (Plugin_b3dea8e0…)"},
+                "status": "PROVEN" if functional("PA-ASES Blueprint Compiler", "chat")
+                else ("PARTIAL" if (triggered("PA-ASES Blueprint Compiler", "chat") or pkg_ok) else "HOLD"),
+                "evidence": "CHAT-WORK-INSTALL.json; metadata-only triggers are PARTIAL"},
         "D02": {"item": "Work/Codex Builder private install/trigger",
-                "status": "PROVEN" if triggered("PA-ASES FDE Stack", "work") else ("PARTIAL" if codex_installed else "HOLD"),
-                "evidence": "CHAT-WORK-INSTALL.json (Work trigger)"},
+                "status": "PROVEN" if (functional("PA-ASES FDE Stack", "work") and codex_installed)
+                else ("PARTIAL" if (triggered("PA-ASES FDE Stack", "work") or codex_installed) else "HOLD"),
+                "evidence": "CODEX-HOST-INSTALL.json (Codex real); CHAT-WORK-INSTALL.json Work"},
         "D03": {"item": "single Portable Core version", "status": status(core is not None),
                 "evidence": "core/manifest.json"},
         "D04": {"item": "four skills real function",
                 "status": "PROVEN_LOCAL" if (core and pkg_ok and formal_thin) else "HOLD",
                 "evidence": "harness thin cases + package manifests"},
         "D05": {"item": "GPT adapter differences and fallback",
-                "status": "PROVEN" if (triggered("PA-ASES Blueprint Compiler", "chat")
-                                       and triggered("PA-ASES FDE Stack", "work")) else "PARTIAL",
+                "status": "PROVEN" if (functional("PA-ASES Blueprint Compiler", "chat")
+                                       and functional("PA-ASES FDE Stack", "work")) else "PARTIAL",
                 "evidence": "CHAT-WORK-INSTALL.json; HOST-PROBE-CODEX.json"},
         "D06": {"item": "approved blueprint + native spec/ADR/trace",
                 "status": status((product / "openspec" / "changes" / "build-private-ase-stack" / "specs"
@@ -83,9 +94,15 @@ def main(product: Path, evidence: Path, out: Path) -> int:
         "D12": {"item": "BX readback", "status": "PROVEN_LOCAL" if bx else "HOLD",
                 "evidence": "BX-D-CROSSWALK.json"},
         "D13": {"item": "delivery/START-HERE.md private entry",
-                "status": status("START-HERE.md" in files), "evidence": "delivery/START-HERE.md"},
+                "status": "PROVEN" if (guide.get("verdict") == "PASS"
+                                       and "START-HERE.md" in files) else
+                ("PARTIAL" if "START-HERE.md" in files else "HOLD"),
+                "evidence": "delivery/START-HERE.md + GUIDE-CHECK.json"},
         "D14": {"item": "USER-GUIDE three modes, stop and cost",
-                "status": status("USER-GUIDE.md" in files), "evidence": "delivery/USER-GUIDE.md"},
+                "status": "PROVEN" if (guide.get("verdict") == "PASS"
+                                       and "USER-GUIDE.md" in files) else
+                ("PARTIAL" if "USER-GUIDE.md" in files else "HOLD"),
+                "evidence": "delivery/USER-GUIDE.md + GUIDE-CHECK.json"},
         "D15": {"item": "ACCEPTANCE-REPORT bound to exact set/JQ/raw",
                 "status": "PROVEN_LOCAL" if ("ACCEPTANCE-REPORT.md" in files and formal_thin) else "HOLD",
                 "evidence": "ACCEPTANCE-REPORT.md + RESULT-MANIFEST"},
@@ -93,7 +110,8 @@ def main(product: Path, evidence: Path, out: Path) -> int:
                 "status": status("KNOWN-LIMITATIONS.md" in files), "evidence": "delivery/KNOWN-LIMITATIONS.md"},
         "D17": {"item": "ROLLBACK with LKG and readback",
                 "status": status("ROLLBACK.md" in files and bool(closure)
-                                 and installed.get("verdict") == "PASS"),
+                                 and (installed.get("verdict") == "PASS"
+                                      or deliver.get("verdict") == "PASS")),
                 "evidence": "ROLLBACK.md + DELIVERY-CLOSURE.json + INSTALL-VERIFY.json"},
         "D18": {"item": "CLOSURE-REPORT",
                 "status": status("CLOSURE-REPORT.md" in files), "evidence": "delivery/CLOSURE-REPORT.md"},
@@ -104,12 +122,17 @@ def main(product: Path, evidence: Path, out: Path) -> int:
         "partial": sum(1 for v in d.values() if v["status"] == "PARTIAL"),
         "hold": sum(1 for v in d.values() if v["status"] == "HOLD"),
     }
+    return {"schema_version": 1, "kind": "D01_D18_MATRIX", "items": d, "summary": summary,
+            "note": "Chat/Work count as PROVEN only with functional_evidence; "
+                    "metadata-only triggers are PARTIAL"}
+
+
+def main(product: Path, evidence: Path, out: Path) -> int:
+    record = build(Path(product), Path(evidence))
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    record = {"schema_version": 1, "kind": "D01_D18_MATRIX", "items": d, "summary": summary,
-              "note": "Chat/Work install and live-domain scopes remain Owner/platform gated"}
     write_json(out / "D01-D18.json", record)
-    print(json.dumps(summary, ensure_ascii=False))
+    print(json.dumps(record["summary"], ensure_ascii=False))
     return 0
 
 

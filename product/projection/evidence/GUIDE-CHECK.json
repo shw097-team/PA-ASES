@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "GUIDE_CHECK",
+  "checks": {
+    "documents_present": true,
+    "has_launcher_reference": true,
+    "product_has_scripts": true,
+    "product_has_referenced_docs": true,
+    "dist_has_scripts": true,
+    "dist_has_referenced_docs": true
+  },
+  "detail": {
+    "missing_documents": [],
+    "scripts": [
+      "scripts/backup-poc0.ps1",
+      "scripts/restore-poc0.ps1",
+      "scripts/start-poc0.ps1"
+    ],
+    "doc_refs": [
+      "ROLLBACK.md"
+    ],
+    "loopback_ports": [
+      "8765"
+    ],
+    "product_missing_scripts": [],
+    "product_missing_docs": [],
+    "dist_missing_scripts": [],
+    "dist_missing_docs": []
+  },
+  "verdict": "PASS"
+}

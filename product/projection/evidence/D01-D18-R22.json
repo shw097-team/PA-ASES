@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "kind": "D01_D18_MATRIX",
+  "items": {
+    "D01": {
+      "item": "Chat Blueprint Compiler private install/trigger",
+      "status": "PARTIAL",
+      "evidence": "CHAT-WORK-INSTALL.json; metadata-only triggers are PARTIAL"
+    },
+    "D02": {
+      "item": "Work/Codex Builder private install/trigger",
+      "status": "PARTIAL",
+      "evidence": "CODEX-HOST-INSTALL.json (Codex real); CHAT-WORK-INSTALL.json Work"
+    },
+    "D03": {
+      "item": "single Portable Core version",
+      "status": "PROVEN",
+      "evidence": "core/manifest.json"
+    },
+    "D04": {
+      "item": "four skills real function",
+      "status": "PROVEN_LOCAL",
+      "evidence": "harness thin cases + package manifests"
+    },
+    "D05": {
+      "item": "GPT adapter differences and fallback",
+      "status": "PARTIAL",
+      "evidence": "CHAT-WORK-INSTALL.json; HOST-PROBE-CODEX.json"
+    },
+    "D06": {
+      "item": "approved blueprint + native spec/ADR/trace",
+      "status": "PROVEN",
+      "evidence": "openspec imported from AMBP local.4"
+    },
+    "D07": {
+      "item": "private repo/source commit, hash, license/NOTICE",
+      "status": "PROVEN",
+      "evidence": "LICENSE, NOTICE, git head"
+    },
+    "D08": {
+      "item": "dependencies, versions, uninstall/restore",
+      "status": "PROVEN",
+      "evidence": "DELIVERY-CLOSURE.json + INSTALL-VERIFY.json; stdlib-only runtime"
+    },
+    "D09": {
+      "item": "PoC0 full function and 50 cases",
+      "status": "PROVEN",
+      "evidence": "QUALIFICATION-B5-FORMAL.json (53 protected cases incl. P0-01..50)"
+    },
+    "D10": {
+      "item": "PoC1/2 or explicit no-qualification",
+      "status": "PARTIAL",
+      "evidence": "QS synthetic; live/real-asset scope not applicable"
+    },
+    "D11": {
+      "item": "real vN to vN+1",
+      "status": "PROVEN",
+      "evidence": "vN 04e3230 -> vN+1 a6a7339; both protected PASS"
+    },
+    "D12": {
+      "item": "BX readback",
+      "status": "PROVEN_LOCAL",
+      "evidence": "BX-D-CROSSWALK.json"
+    },
+    "D13": {
+      "item": "delivery/START-HERE.md private entry",
+      "status": "PROVEN",
+      "evidence": "delivery/START-HERE.md + GUIDE-CHECK.json"
+    },
+    "D14": {
+      "item": "USER-GUIDE three modes, stop and cost",
+      "status": "PROVEN",
+      "evidence": "delivery/USER-GUIDE.md + GUIDE-CHECK.json"
+    },
+    "D15": {
+      "item": "ACCEPTANCE-REPORT bound to exact set/JQ/raw",
+      "status": "PROVEN_LOCAL",
+      "evidence": "ACCEPTANCE-REPORT.md + RESULT-MANIFEST"
+    },
+    "D16": {
+      "item": "KNOWN-LIMITATIONS",
+      "status": "PROVEN",
+      "evidence": "delivery/KNOWN-LIMITATIONS.md"
+    },
+    "D17": {
+      "item": "ROLLBACK with LKG and readback",
+      "status": "PROVEN",
+      "evidence": "ROLLBACK.md + DELIVERY-CLOSURE.json + INSTALL-VERIFY.json"
+    },
+    "D18": {
+      "item": "CLOSURE-REPORT",
+      "status": "PROVEN",
+      "evidence": "delivery/CLOSURE-REPORT.md"
+    }
+  },
+  "summary": {
+    "proven": 11,
+    "proven_local": 3,
+    "partial": 4,
+    "hold": 0
+  },
+  "note": "Chat/Work count as PROVEN only with functional_evidence; metadata-only triggers are PARTIAL"
+}

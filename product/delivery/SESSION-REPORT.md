@@ -51,3 +51,5 @@
 - R22 provenance：vidence/PROVENANCE-R22.json 由 AST 掃描與 sys.stdlib_module_names 證實 runtime dependencies=[]、0 個第三方 import、LICENSE/NOTICE 有 hash；PB-G05/T-PIN/G-PROVIDER 已綁此證據（狀態仍 HUMAN_REQUIRED）。
 
 - 交付入口修正：發行包現在包含 3 個啟動器；GUIDE-CHECK-R22.json PASS 6/6，DELIVER-R22-LOCAL.json install/UI/backup/restore/rollback 全 PASS（TEST_ENV_ONLY）。
+
+- D01–D18 重算（D01-D18-R22.json）：11 PROVEN / 3 PROVEN_LOCAL / 4 PARTIAL；D01/D02/D05 因 Chat/Work 僅 metadata 觸發而降級，不再虛報。
