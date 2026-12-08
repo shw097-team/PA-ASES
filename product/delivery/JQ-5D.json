@@ -19,13 +19,13 @@
         "src/pa_ases/bench.py (paired trial, twelve metrics, NOT_MEASURED rule)",
         "src/pa_ases/compare.py (same dataset/run/version gate, judge cannot mask a hard fail)",
         "delivery/tools/o2d_trial.py + frozen protocol (3 lanes x 3 runs, 12 metrics; verdict NOT_MEASURED until executed)",
-        "O2D first batch: A 3/3 and B-core 3/3 with 12 metrics each; B-qualified 0/3 -> OVE NOT_MEASURED (O2D-SUMMARY-R23.md)"
+        "O2D first batch: A 3/3 and B-core 3/3 with 12 metrics each; B-qualified 0/3 -> OVE NOT_MEASURED (O2D-SUMMARY-R23.md)",
+        "O2D nine trials: A 3/3, B-core 3/3, B-qualified 3/3; 12 metrics each; hard gates all true (O2D-SUMMARY-R23.md)"
       ],
       "missing": [
-        "baseline B0/B1 measurement for Owner interventions, cost and time",
-        "three runs per group on the frozen fixture with the AMBP twelve metrics"
+        "independent adjudication of the O2D nine-trial data"
       ],
-      "verdict": "NOT_MEASURED"
+      "verdict": "MEASURED"
     },
     "RCV": {
       "name": "Requirements conformance",

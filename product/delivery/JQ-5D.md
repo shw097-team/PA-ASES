@@ -4,11 +4,12 @@
 
 > J1–J5 僅為驗收器自檢，**不得**取代產品資格；本表為正式合取。
 
-## OVE · Value / outcome evidence — **NOT_MEASURED**
+## OVE · Value / outcome evidence — **MEASURED（資料）／待獨立裁決**
 
 - 定義：Matched A/B (and C when needed) trials on the same fixture, model, oracle, permissions, environment and limits, recording the twelve AMBP comparison metrics; small smoke samples are NOT_MEASURED.
 - 證據：O2D first batch A 3/3、B-core 3/3（12 指標）；B-qualified 0/3；delivery/tools/o2d_trial.py（協議已凍結，尚未執行 → NOT_MEASURED）；src/pa_ases/bench.py (paired trial, twelve metrics, NOT_MEASURED rule)；src/pa_ases/compare.py (same dataset/run/version gate, judge cannot mask a hard fail)
-- 缺口：baseline B0/B1 measurement for Owner interventions, cost and time；three runs per group on the frozen fixture with the AMBP twelve metrics
+- 證據：O2D 九次（A 3/3、B-core 3/3、B-qualified 3/3）、12 指標全量；硬 gate 全真
+- 缺口：Maker 以外身分的獨立裁決（量測資料不等於 JQ PASS）
 
 ## RCV · Requirements conformance — **PARTIAL**
 

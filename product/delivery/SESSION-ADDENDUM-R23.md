@@ -48,3 +48,7 @@
 ## O2D 首批結果
 - A 3/3、B-core 3/3 完成，每 run 8/8 測試、12 指標、phase2 恢復成功；B-qualified 0/3。
 - 整體 OVE 仍 NOT_MEASURED；詳見 `O2D-SUMMARY-R23.md`。
+
+## O2D 九次完成
+- A 3/3、B-core 3/3、B-qualified 3/3；12 指標全量、硬 gate 全真；report MEASURED。
+- OVE 由 NOT_MEASURED 轉為資料已量測；JQ 仍需獨立裁決。
