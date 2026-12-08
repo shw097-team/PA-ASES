@@ -44,6 +44,11 @@
       "bytes": 23575
     },
     {
+      "path": "evidence/ADJUDICATION-BINDINGS-R25.json",
+      "sha256": "5790cf381e894a68edabb251aafccba65cac023eb465c7aa1a1585de4ba5d8a3",
+      "bytes": 3637
+    },
+    {
       "path": "evidence/ADJUDICATION-DOSSIER.json",
       "sha256": "de785b98eb1d3721aebbb33b8db7a844a7f6fe764acf5d9d576a501411d57bea",
       "bytes": 39118
