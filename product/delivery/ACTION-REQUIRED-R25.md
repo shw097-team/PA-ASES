@@ -83,3 +83,5 @@
 
 `PRODUCT_QUALIFIED`、`DELIVERED`、`CLOSED`、tasks 12/12、291/291 或 JQ PASS 均未成立。正式狀態以 `RESUME.md` 與 `CLOSEOUT-R25.md` 為準。
 
+
+- 候選 CR：`delivery/A08-ERRATA-CR.md`（PROPOSED；未套入 active，待有權批准）。
