@@ -59,3 +59,7 @@ dispatch、guard、bindings、status 與文件更新。
 - `git push` 未完成：本機 git 無已存憑證（`fatal: unable to get password from user`）；
   依政策未讀取 Maker 憑證檔。Owner 可用既有 Maker 流程推送 PR #8，或授權後由主控推送。
 - 推送前已掃描：無 token/secret 字串。
+
+## 7. R21 交付物
+- JQ-J5-PACKET.md：修正 215→226、錯誤 manifest/trust-root 值、workflow hash 與簽署模板；加入 R20/R21 驗證與 artifact bytes 限制。
+- CHANGE-REQUEST-determinism-r21.md：digest 可重建 CR（本地以修正 harness 驗證 226/226，未套用）。

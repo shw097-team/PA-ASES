@@ -1,0 +1,156 @@
+diff --git "a/C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\product/src/pa_ases/bundle.py" "b/C:\\Users\\user\\Documents\\Codex\\2026-12-08\\pa-ases-session-prompt\\work/prod-r21/src/pa_ases/bundle.py"
+index 1e96718..a0a818d 100644
+--- "a/C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\product/src/pa_ases/bundle.py"
++++ "b/C:\\Users\\user\\Documents\\Codex\\2026-12-08\\pa-ases-session-prompt\\work/prod-r21/src/pa_ases/bundle.py"
+@@ -18,6 +18,8 @@ from .util import (
+ 
+ SCHEMA_VERSION = 1
+ BUNDLE_FILES = "bundle.json"
++DIGEST_SCHEME = "content-v2"
++VOLATILE_FIELDS = {"bundle_digest", "created_at"}
+ PACK_ROLES = {
+     "packs/01-intent-outcomes.md": "pack01",
+     "packs/02-domain-requirements.md": "pack02",
+@@ -26,6 +28,27 @@ PACK_ROLES = {
+ }
+ 
+ 
++def digest_payload(bundle: dict) -> dict:
++    """Fields that define bundle identity.
++
++    ``content-v2`` excludes the wall-clock ``created_at`` so the same inputs
++    always produce the same digest.  Bundles created before the scheme existed
++    (no ``digest_scheme``) keep the legacy behaviour, which hashed every field
++    except ``bundle_digest`` itself.
++    """
++    scheme = bundle.get("digest_scheme")
++    skip = {"bundle_digest"}
++    if scheme == DIGEST_SCHEME:
++        skip |= VOLATILE_FIELDS
++    elif scheme not in (None, ""):
++        raise PaAsesError("SCHEMA_UNSUPPORTED", f"未知 digest_scheme {scheme}")
++    return {k: v for k, v in bundle.items() if k not in skip}
++
++
++def compute_digest(bundle: dict) -> str:
++    return sha256_bytes(canonical_json(digest_payload(bundle)).encode("utf-8"))
++
++
+ def build_bundle(
+     out_dir: Path,
+     *,
+@@ -77,9 +100,10 @@ def build_bundle(
+         "source_refs": source_refs,
+         "scope_state": scope_state,
+         "files": files,
++        "digest_scheme": DIGEST_SCHEME,
+         "created_at": now_iso(),
+     }
+-    bundle["bundle_digest"] = sha256_bytes(canonical_json(bundle).encode("utf-8"))
++    bundle["bundle_digest"] = compute_digest(bundle)
+     write_json(out_dir / BUNDLE_FILES, bundle)
+     return bundle
+ 
+@@ -122,9 +146,8 @@ def validate_bundle(bundle_dir: Path) -> dict:
+             continue
+         raise PaAsesError("UNEXPECTED_MEMBER", f"未宣告成員 {rel}")
+ 
+-    recomputed = dict(bundle)
+-    digest = recomputed.pop("bundle_digest", None)
+-    if digest != sha256_bytes(canonical_json(recomputed).encode("utf-8")):
++    digest = bundle.get("bundle_digest")
++    if digest != compute_digest(bundle):
+         raise PaAsesError("DIGEST_MISMATCH", "bundle 自身 digest 不符")
+     return bundle
+ 
+diff --git "a/C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\product/src/pa_ases/compiler.py" "b/C:\\Users\\user\\Documents\\Codex\\2026-12-08\\pa-ases-session-prompt\\work/prod-r21/src/pa_ases/compiler.py"
+index dc1bcf1..a1647fb 100644
+--- "a/C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\product/src/pa_ases/compiler.py"
++++ "b/C:\\Users\\user\\Documents\\Codex\\2026-12-08\\pa-ases-session-prompt\\work/prod-r21/src/pa_ases/compiler.py"
+@@ -4,7 +4,7 @@ from __future__ import annotations
+ 
+ from pathlib import Path
+ 
+-from .bundle import build_bundle, validate_bundle
++from .bundle import DIGEST_SCHEME, build_bundle, compute_digest, validate_bundle
+ from .util import PaAsesError, now_iso, read_json, write_json
+ 
+ ROLES = ("explicit", "inferred", "missing", "conflict", "rejected", "delegation")
+@@ -179,7 +179,6 @@ def revise(base_bundle_dir: Path, change: dict, out_dir: Path) -> dict:
+         "resolution": change.get("resolution"),
+         "missing": change.get("missing", []),
+         "scope_state": "HOLD" if change.get("missing") else change.get("scope_state", "OPEN"),
+-        "created_at": now_iso(),
+     }
+     if not record["reason"] or not record["affected_cases"]:
+         raise PaAsesError("INVALID_REFERENCE", "REVISE 需原因與受影響案例")
+@@ -209,8 +208,9 @@ def revise(base_bundle_dir: Path, change: dict, out_dir: Path) -> dict:
+         "source_refs": base["source_refs"] + [{"turn": r, "role": "revision"} for r in record["source_refs"]],
+         "scope_state": record["scope_state"],
+         "files": files,
++        "digest_scheme": DIGEST_SCHEME,
+         "created_at": now_iso(),
+     }
+-    bundle["bundle_digest"] = sha256_bytes(canonical_json(bundle).encode("utf-8"))
++    bundle["bundle_digest"] = compute_digest(bundle)
+     wj(out_dir / "bundle.json", bundle)
+     return {"bundle": bundle, "revision_record": record}
+diff --git "a/C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\product/src/pa_ases/deliver.py" "b/C:\\Users\\user\\Documents\\Codex\\2026-12-08\\pa-ases-session-prompt\\work/prod-r21/src/pa_ases/deliver.py"
+index 0b28a26..c8066b7 100644
+--- "a/C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\product/src/pa_ases/deliver.py"
++++ "b/C:\\Users\\user\\Documents\\Codex\\2026-12-08\\pa-ases-session-prompt\\work/prod-r21/src/pa_ases/deliver.py"
+@@ -11,6 +11,22 @@ from .bundle import validate_bundle
+ from .util import PaAsesError, canonical_json, now_iso, read_json, sha256_bytes, sha256_file, write_json
+ 
+ MANIFEST = "dist-manifest.json"
++DIST_DIGEST_SCHEME = "content-v2"
++
++
++def dist_digest_payload(manifest: dict) -> dict:
++    """Distribution identity; ``content-v2`` excludes the wall-clock time."""
++    scheme = manifest.get("digest_scheme")
++    skip = {"dist_digest"}
++    if scheme == DIST_DIGEST_SCHEME:
++        skip |= {"created_at"}
++    elif scheme not in (None, ""):
++        raise PaAsesError("SCHEMA_UNSUPPORTED", f"未知 digest_scheme {scheme}")
++    return {k: v for k, v in manifest.items() if k not in skip}
++
++
++def compute_dist_digest(manifest: dict) -> str:
++    return sha256_bytes(canonical_json(dist_digest_payload(manifest)).encode("utf-8"))
+ 
+ 
+ def _rename(src: Path, dst: Path, attempts: int = 40) -> None:
+@@ -64,9 +80,10 @@ def build_dist(product_root: Path, out_dir: Path) -> dict:
+         "core_version": CORE_VERSION,
+         "files": included,
+         "file_count": len(included),
++        "digest_scheme": DIST_DIGEST_SCHEME,
+         "created_at": now_iso(),
+     }
+-    manifest["dist_digest"] = sha256_bytes(canonical_json(manifest).encode("utf-8"))
++    manifest["dist_digest"] = compute_dist_digest(manifest)
+     write_json(out_dir / MANIFEST, manifest)
+     return manifest
+ 
+@@ -74,8 +91,7 @@ def build_dist(product_root: Path, out_dir: Path) -> dict:
+ def install(dist_dir: Path, dest: Path) -> dict:
+     dist_dir = Path(dist_dir)
+     manifest = read_json(dist_dir / MANIFEST)
+-    body = {k: v for k, v in manifest.items() if k != "dist_digest"}
+-    if sha256_bytes(canonical_json(body).encode("utf-8")) != manifest.get("dist_digest"):
++    if compute_dist_digest(manifest) != manifest.get("dist_digest"):
+         raise PaAsesError("DIGEST_MISMATCH", "發行包 digest 不符，拒絕安裝")
+     for item in manifest["files"]:
+         if sha256_file(dist_dir / item["path"]) != item["sha256"]:
+@@ -135,8 +151,7 @@ def verify_install(dest: Path) -> dict:
+     if not manifest_path.is_file():
+         return {"ok": False, "problem": "MANIFEST_MISSING", "version": None, "bad": []}
+     manifest = read_json(manifest_path)
+-    body = {k: v for k, v in manifest.items() if k != "dist_digest"}
+-    if sha256_bytes(canonical_json(body).encode("utf-8")) != manifest.get("dist_digest"):
++    if compute_dist_digest(manifest) != manifest.get("dist_digest"):
+         return {"ok": False, "problem": "MANIFEST_DIGEST",
+                 "version": manifest.get("version"), "bad": []}
+     bad = []

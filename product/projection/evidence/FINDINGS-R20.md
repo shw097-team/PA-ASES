@@ -37,3 +37,15 @@ F-R20-05/06/07/08 不由 Maker 自行關閉：
 - **F-R20-11（MEDIUM，OPEN）**：bundle 身分不是 content-addressed。undle.json 的 created_at 與 evision.json 的 created_at 都進入 digest；以同一 vN 重跑自舉，vN+1 由 c9a8bf9f… 變成 cb8eba15…（兩次都 PASS_LOCAL）。
   影響：功能可重建，但不可宣稱「同 digest 重建」或位元級重現。證據：vidence/SELFHOST-R20.json。
   建議修法（未施工、需升格）：以 digest_scheme 將 volatile 欄位排除於 digest，保留 legacy 驗證；屬核心身分語意變更，未經受保護資格不應直接改。
+
+### F-R20-11 追查（R21 實驗）
+- 在工作區副本實作 content-v2（undle_digest/dist_digest 排除 created_at），新增 7 個測試；全套 66 passed。
+- 以受保護 harness 重判 226 案：**FAIL 2**（CTRL01:BX04、CTRL01:PB-G06）。
+- 根因：受保護 harness 在 BX04 自行以舊公式重算 dist digest；PB-G06 使用產品的舊 erify_install。
+- 結論：determinism 修正必須同步更新**受保護 harness**與產品，並重新凍結/資格；Maker 不可單方完成。產品維持 5f09d33，不採用未協調變更。
+- 證據：vidence/DETERMINISM-R21-EXPERIMENT.json、epro-226-r21/。
+
+### F-R20-11 CR（R21）
+- 已備妥 delivery/CHANGE-REQUEST-determinism-r21.md：產品 3 檔＋1 測試、受保護 harness 2 處的 scheme-aware 修正。
+- 以**修正後的 harness 副本**重判 v34 候選：**PASS 226/226**；未修正 harness 則 FAIL 2（BX04、PB-G06）。
+- 結論：兩側同步修正足以解決；需獨立 authority 核准、套用至受保護面並走正式 promotion。產品與 trust-root 均未變更。

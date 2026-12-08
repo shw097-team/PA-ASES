@@ -1,8 +1,6 @@
-# JQ 五維獨立裁決包（PA-ASES B7 / 226 案）
+# JQ 五維獨立裁決包（PA-ASES · R21）
 
-本包供**與 Maker 分離**之獨立裁決者（Owner 或 IV&V）使用。Maker 不得自核。
-
-正式產品資格為 **JQ 五維合取 OVE／RCV／IAQA／GACA／EIFS**（見 \delivery/JQ-5D.md\）。下列 J1–J5 僅為驗收器自檢，**不得**取代五維合取。
+供**與 Maker 分離**之獨立裁決者（Owner 或 IV&V）使用。Maker 不得自核；J1–J5 僅為驗收器自檢，不等於產品資格。
 
 ## 1. 受驗對象（固定值）
 
@@ -11,56 +9,86 @@
 | Repository | `shw097-team/PA-ASES` |
 | Protected ref | `refs/heads/trust-root` |
 | Trust-root commit | `fb7c1a6c18c3cd5935067404e375d32cc0eecdbd` |
-| Protected run | `47958454241`（conclusion `success`） |
-| Ruleset | `28907936`（`active`） |
+| Protected run | `47958454241`，attempt `1`，conclusion `success` |
+| Workflow | `protected-qualification` / `.github/workflows/qualification.yml`，head `fb7c1a6` |
+| Ruleset | `28907936`，`active`，`bypass_actors []` |
 | Product candidate | `79850e1ecb96fc270e0a7a1943a74a8954001c34` |
-| Harness cases（exact set） | 226（分母 291，未縮減） |
-| product_subject checks | 228/228 true |
+| Exact set | **226**（分母 291，未縮減） |
+| product_subject checks | **228**（= 226 + 2），全 true |
 | RESULT-MANIFEST sha256 | `733a7c0264352bed6560192c22cceb0bc60d6d5ac63abfdbcfbdf23fcdd15f97` |
-| Trusted workflow sha256 | `83307b26e4eac7921a4f1c094c425bebb95f0e7cb0bd2b99637ec178e0a36a91` |
+| trusted harness sha256 | `8534a4454227e8a6cfa9eb8e0ebf28528ddb6b76f93ccc8eeb5c5b13b69b20ff` |
+| trusted workflow sha256 | `147197fac64b2d1e120442cab47df749599c48f641c27da8ded9499475210481` |
 
-## 2. 驗收器自檢五項（J1–J5，非產品資格）
+## 2. J1–J5（驗收器自檢，非產品資格）
 
-1. **exact set 綁定**：run 之 `candidate_map` 為 true，226 個 case id 與 trusted harness `THIN` 完全一致（無增、無減、無重複）。
-2. **oracle 不可竄改**：run 之 `metamorphic` 為 true，且下列 8 個負測全為 `ok: true`：
-   `co_tampered_oracle_known_good_manifest_rejected`、`control_accepted`、
-   `fixture_artifact_path_mismatch_rejected`、`fixture_missing_rejected`、
-   `freeze_digest_mismatch_rejected`、`tampered_cases_tsv_rejected`、
-   `tampered_exact_set_rejected`、`tampered_spec_rejected`。
-3. **raw 獨立重判**：`protected-receipt.json` 之 observed 與 `RESULT-MANIFEST.json` 之逐案 verdict 一致，且 raw 依 `run_id` 保存、未被改寫。
-4. **required checks**：`candidate_map`、`metamorphic`、`trace_integrity`、`structural`、`behaviour`、`extended_calibration`、`product_subject` 全為 true；`trace_integrity` 為 291 案唯一、324 links／291 phases 全解析、spec 雜湊相符。
-5. **信任邊界**：`ADMIN-BYPASS-PROBE.json` 顯示 Maker 憑證以「直推 verifier 竄改」與「force-push 回捲」兩種方式嘗試寫入 `trust-root` 均被平台以 GH013 拒絕，分支 SHA 未變、ruleset 於探測期間為 `active`；Maker 未取得 ruleset 或 secret 權限。
+1. **exact set**：`candidate_map=true`；226 個 case id 與 `RESULT-MANIFEST.product_subject.case_details` 完全一致，無增減重複。
+2. **oracle 不可竄改**：`metamorphic.ok=true`，8 項全 `ok`：`control_accepted`、`co_tampered_oracle_known_good_manifest_rejected`、`fixture_missing_rejected`、`fixture_artifact_path_mismatch_rejected`、`freeze_digest_mismatch_rejected`、`tampered_cases_tsv_rejected`、`tampered_exact_set_rejected`、`tampered_spec_rejected`。
+3. **raw 獨立重判**：`protected-receipt.json` 的 observed 與 manifest 逐案 verdict 一致；raw 依 run/attempt 保存。本 session 另以受保護 harness 本機重跑 226/226 PASS（`CALIBRATION-R20-LOCAL.json`，TEST_ENV_ONLY）。
+4. **required checks**：`candidate_map`、`metamorphic`、`trace_integrity`、`structural`、`behaviour`、`extended_calibration`、`product_subject` 全 true；`trace_integrity`：291 案唯一、324 links、291 phases、6/6 checks（含 `expected_matches_frozen`）。
+5. **信任邊界**：`ADMIN-BYPASS-PROBE` 在 `c44da83` 時點以直推 verifier 竄改與 force-push 回捲嘗試寫入，均被 GH013 拒絕。**現行**保護以公開讀回重新確認：`GUARD-R20.json` 13/13 PASS（ruleset active、bypass 空、ref/run/attempt/head/name/path 相符）。Maker 未持有 ruleset 或 secret 權限。
 
-## 3. 取得證據（唯讀）
+## 3. 取得與重驗（唯讀）
 
-```bash
-gh run view 47958454241 --repo shw097-team/PA-ASES --json conclusion,jobs
-gh run download 47958454241 --repo shw097-team/PA-ASES -n candidate-result -D ./j5
-sha256sum ./j5/RESULT-MANIFEST.json     # 應為 8db0af88…81c8a
-gh api repos/shw097-team/PA-ASES/rulesets/28907936 --jq .enforcement   # active
-gh api repos/shw097-team/PA-ASES/commits/trust-root --jq .sha          # d2dce0e…
+```powershell
+# 公開 guard（無 admin token）
+python delivery/tools/guard_public.py --repo shw097-team/PA-ASES `
+  --expect-sha fb7c1a6c18c3cd5935067404e375d32cc0eecdbd --run 47958454241 --expect-attempt 1
+
+# 升格綁定（30/31；artifact bytes 需另行下載）
+python delivery/tools/promotion_bindings.py --repo shw097-team/PA-ASES `
+  --run 47958454241 --trust-root fb7c1a6c18c3cd5935067404e375d32cc0eecdbd `
+  --artifact-mode metadata --result-manifest evidence/promotion-226-r2/RESULT-MANIFEST.json
+
+# 文件現況一致性
+python delivery/tools/status_consistency.py --root delivery `
+  --adjudication evidence/REMAINING-ADJUDICATION.json `
+  --qualification evidence/QUALIFICATION-B7-FORMAL-226-R2.json `
+  --receipt evidence/PROMOTION-RECEIPT-226-R2.json `
+  --manifest evidence/promotion-226-r2/RESULT-MANIFEST.json
 ```
 
-離線副本：`evidence/promotion-226-r2/RESULT-MANIFEST.json`、`evidence/promotion-226-r2/protected-receipt.json`、`evidence/QUALIFICATION-B7-FORMAL-226-R2.json`、`evidence/PROMOTION-RECEIPT-226-R2.json`、`evidence/ADMIN-BYPASS-PROBE.json`。
+`gh run download 47958454241 -n candidate-result` 需要具權限的認證；本 session 未下載 artifact bytes（見 §6）。
 
-## 4. 簽署模板
+離線副本：`evidence/promotion-226-r2/{RESULT-MANIFEST.json,protected-receipt.json,CALIBRATION-EXTENDED.json}`、`evidence/QUALIFICATION-B7-FORMAL-226-R2.json`、`evidence/PROMOTION-RECEIPT-226-R2.json`、`evidence/GUARD-R20.json`、`evidence/BINDINGS-R20.json`、`evidence/CALIBRATION-R20-LOCAL.json`。
+
+## 4. 五維合取（真正的產品資格）
+
+| 維度 | 現況 | 裁決者需確認 |
+|---|---|---|
+| OVE | NOT_MEASURED | 同 fixture/model/oracle/權限/預算的 A/B（必要時 C）配對，每組原定 3 次、AMBP 12 指標；未量即 NOT_MEASURED |
+| RCV | PARTIAL（226/291） | 每案 expected 與凍結表一致、raw 可重判、無未解 blocking finding |
+| IAQA | PARTIAL | 獨立架構/實作審查、per-host surface 實證 |
+| GACA | PARTIAL | 獨立 admin 身分、environment reviewers、升格路徑不使用同一帳號 |
+| EIFS | PARTIAL | 逐 run raw/digest/綁定在新鮮時點可重判；artifact bytes 需實際下載 |
+
+## 5. 簽署模板（填妥後放回 `delivery/`）
 
 ```
-JQ J5 SIGN-OFF
-簽署者：____________________（角色：Owner / IV&V，與 Maker 分離）
+JQ SIGN-OFF（五維合取）
+
+簽署者：____________________（角色：Owner / IV&V；與 Maker 分離）
 日期：______________________
-受驗 run：47958454241   trust-root：fb7c1a6c18c3cd5935067404e375d32cc0eecdbd
+受驗 run：47958454241   attempt 1   trust-root：fb7c1a6c18c3cd5935067404e375d32cc0eecdbd
 RESULT-MANIFEST sha256：733a7c0264352bed6560192c22cceb0bc60d6d5ac63abfdbcfbdf23fcdd15f97
+Exact set：226（分母 291）   checks：228（=226+2）
 
-[ ] 1 exact set = 215，與 THIN 一致
-[ ] 2 八個 metamorphic 負測全拒
-[ ] 3 raw 重判一致、per-run 保存
-[ ] 4 七項 required checks 全 true、trace_integrity 291×6（含 expected_matches_frozen）
-[ ] 5 Maker 未能寫入 trust-root／oracle（含 bypass probe）
+[ ] J1 exact set = 226，與 case_details 一致
+[ ] J2 八項 metamorphic 全拒
+[ ] J3 raw 重判一致、per-run 保存
+[ ] J4 七項 required checks 全 true；trace_integrity 291/324/291、6/6
+[ ] J5 現行保護讀回 active、無 bypass；Maker 未能寫入 trust-root/oracle
 
-結論：J5 = PASS / FAIL（劃除一項）
+五維：
+[ ] OVE  [ ] RCV  [ ] IAQA  [ ] GACA  [ ] EIFS   （每項各寫 PASS / PARTIAL / NOT_MEASURED）
+
+合取：PASS / NOT_PASS（劃除一項）
 備註：__________________________________________
 簽章：______________________
 ```
 
-簽署後請將本檔 §4 填妥版本提交至 `delivery/`，並在 `CLOSURE-REPORT.md` 引用；此即 CLOSED 之唯一決定性輸入。
+## 6. 裁決者必讀限制
+
+- run `47958454241` 的 artifact bytes 尚未在本 session 獨立下載；`BINDINGS-R20.json` 為 PARTIAL（30/31，`artifact_bytes_verified=false`）。簽署前需下載並核對 zip digest 與 manifest。
+- bundle/dist digest 目前含 `created_at`，兩次建置身分不同；修正 CR 已備（`CHANGE-REQUEST-determinism-r21.md`），未套用。
+- `main@4652d8d` tasks.md 勾 9/12，但工作副本與稽核為 0/12；不得以勾選代替退出證據。
+- 本包不代替 D01–D18、真宿主使用見證或交付驗收。

@@ -9,3 +9,5 @@
 
 ## R20 追加限制
 - 自舉可功能重建，但 bundle digest 非 content-addressed（含 created_at）；不得宣稱同 digest 重建或位元級可重現。見 vidence/SELFHOST-R20.json 與 FINDINGS-R20.md F-R20-11。
+
+- determinism 修正（排除 created_at）在現行受保護 oracle 下會使 BX04/PB-G06 失敗；需 coordinated CR 更新 harness＋產品後重新凍結。未套用。

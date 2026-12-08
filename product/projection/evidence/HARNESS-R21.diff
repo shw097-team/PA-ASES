@@ -1,0 +1,28 @@
+diff --git "a/C:\\Users\\user\\Documents\\Codex\\2026-12-07\\56\\work\\trustroot\\repo/qualification/product/harness.py" "b/C:\\Users\\user\\Documents\\Codex\\2026-12-08\\pa-ases-session-prompt\\work/tr-r21/qualification/product/harness.py"
+index 86d2142..1bd894e 100644
+--- "a/C:\\Users\\user\\Documents\\Codex\\2026-12-07\\56\\work\\trustroot\\repo/qualification/product/harness.py"
++++ "b/C:\\Users\\user\\Documents\\Codex\\2026-12-08\\pa-ases-session-prompt\\work/tr-r21/qualification/product/harness.py"
+@@ -635,7 +635,10 @@ r1 = install(base / "dist-a", base / "dest")
+ m2 = build_dist(b, base / "dist-b")
+ manifest = read_json(base / "dist-b/dist-manifest.json")
+ manifest["version"] = "0.2.0"
+-body = {k: v for k, v in manifest.items() if k != "dist_digest"}
++_skip = {"dist_digest"}
++if manifest.get("digest_scheme") == "content-v2":
++    _skip.add("created_at")
++body = {k: v for k, v in manifest.items() if k not in _skip}
+ manifest["dist_digest"] = sha256_bytes(canonical_json(body).encode("utf-8"))
+ write_json(base / "dist-b/dist-manifest.json", manifest)
+ r2 = install(base / "dist-b", base / "dest")
+@@ -4080,7 +4083,10 @@ class Harness:
+                                     "--out", str(dist12))
+         man12f = json.loads((dist12 / "dist-manifest.json").read_text(encoding="utf-8")) \
+             if (dist12 / "dist-manifest.json").is_file() else {}
+-        body12 = {k: v for k, v in man12f.items() if k != "dist_digest"}
++        skip12 = {"dist_digest"}
++        if man12f.get("digest_scheme") == "content-v2":
++            skip12.add("created_at")
++        body12 = {k: v for k, v in man12f.items() if k not in skip12}
+         recomputed12 = hashlib.sha256(canonical_json(body12).encode()).hexdigest()
+         core12 = json.loads((self.subject / "core" / "manifest.json").read_text(encoding="utf-8")) \
+             if (self.subject / "core" / "manifest.json").is_file() else {}

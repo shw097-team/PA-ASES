@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "kind": "DETERMINISM_CHANGE_EXPERIMENT",
+  "scope": "TEST_ENV_ONLY",
+  "proposal": "content-v2 digest: exclude created_at from bundle_digest and dist_digest; legacy bundles keep old formula",
+  "worktree": "C:\\Users\\user\\Documents\\Codex\\2026-12-08\\pa-ases-session-prompt\\work\\prod-r21",
+  "subject": "C:\\Users\\user\\Documents\\Codex\\2026-12-08\\pa-ases-session-prompt\\work\\cand-tree-v34",
+  "unit_tests": {
+    "command": "python -m pytest -q (prod-r21)",
+    "result": "66 passed, 2 skipped",
+    "new_tests": 7
+  },
+  "cli_check": {
+    "compile_twice_same_digest": true,
+    "digest": "f36956cc054a3312de1a8e920770340fa9c9891654b4251a1a64c42a88cbf408"
+  },
+  "protected_harness_local": {
+    "command": "harness.py --subject cand-tree-v34 --oracle trustroot oracle",
+    "verdict": "FAIL",
+    "cases": 226,
+    "failures": [
+      "CTRL01:BX04",
+      "CTRL01:PB-G06"
+    ]
+  },
+  "failure_detail": {
+    "CTRL01:BX04": "protected harness recomputes dist digest with the legacy formula (harness.py lines 4083-4084), so any scheme change fails until the frozen harness is updated",
+    "CTRL01:PB-G06": "product verify_install still used the legacy formula; updating it would fix this case but not BX04"
+  },
+  "conclusion": "a determinism fix requires a coordinated CR that updates the protected harness and the product, followed by a fresh freeze/qualification; neither can be done by Maker alone",
+  "decision": "not applied to the protected tree or the product; CR package prepared for independent approval",
+  "product_head": "5f09d33",
+  "artifacts": {
+    "bundle_py_sha256": "bc70a66bcb727f33e53fe3b7972ee3efeca573727dfb67dc9c28b66e49c60da3",
+    "compiler_py_sha256": "4f10b77c47e371b9c480ea6501893cbb3a7d0544b878e748007bc9988eebb4bd",
+    "deliver_py_sha256": "a3dcc5a1cadbcc7716e605344ebd12245dbfd0b9cc5aab78d88a87694713ac71",
+    "harness_sha256": "8534a4454227e8a6cfa9eb8e0ebf28528ddb6b76f93ccc8eeb5c5b13b69b20ff"
+  },
+  "verdict": "CR_VALIDATED_LOCALLY_PENDING_AUTHORITY",
+  "cr_validation": {
+    "patched_harness": "C:\\Users\\user\\Documents\\Codex\\2026-12-08\\pa-ases-session-prompt\\work\\tr-r21\\qualification\\product\\harness.py",
+    "patched_harness_sha256": "d47053c2a839e80c6019dbfe4a4404e75b0a8603f38bf7a3b48091e537c0a70b",
+    "subject": "C:\\Users\\user\\Documents\\Codex\\2026-12-08\\pa-ases-session-prompt\\work\\cand-tree-v34",
+    "command": "harness.py (patched copy) --subject cand-tree-v34 --oracle oracle.json",
+    "verdict": "PASS",
+    "cases": 226,
+    "failures": [],
+    "summary_sha256": "709b662bd17c010fd220ec7cc05b296092004f269dd1e58a50277beaba89acd3"
+  }
+}
