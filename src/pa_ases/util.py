@@ -38,6 +38,24 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+TEXT_SUFFIXES = {".md", ".json", ".txt", ".yaml", ".yml", ".toml", ".py", ".tsv",
+                 ".css", ".html", ".csv", ".ini", ".cfg"}
+
+
+def normalize_text_bytes(data: bytes) -> bytes:
+    """Return LF-normalized bytes for EOL-stable content hashing."""
+    return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
+def sha256_lf_file(path: Path) -> str:
+    data = Path(path).read_bytes()
+    return sha256_bytes(normalize_text_bytes(data))
+
+
+def lf_size(path: Path) -> int:
+    return len(normalize_text_bytes(Path(path).read_bytes()))
+
+
 def canonical_json(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 

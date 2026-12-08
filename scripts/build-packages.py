@@ -5,7 +5,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from pa_ases.util import canonical_json, sha256_bytes, sha256_file, write_json  # noqa: E402
+from pa_ases.util import (canonical_json, normalize_text_bytes, sha256_bytes,
+                          TEXT_SUFFIXES, write_json)  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = {
@@ -26,7 +27,10 @@ def collect(rel_paths):
     out = []
     for rel in rel_paths:
         path = ROOT / rel
-        out.append({"path": rel, "sha256": sha256_file(path), "bytes": path.stat().st_size})
+        data = path.read_bytes()
+        if path.suffix.lower() in TEXT_SUFFIXES:
+            data = normalize_text_bytes(data)
+        out.append({"path": rel, "sha256": sha256_bytes(data), "bytes": len(data)})
     return out
 
 

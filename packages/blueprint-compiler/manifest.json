@@ -14,13 +14,13 @@
     },
     {
       "path": "core/policies/authority.md",
-      "sha256": "21afc353a6d4b646a9d50961a4499b792ebcb4c987caa90a48846cb846ef131d",
-      "bytes": 282
+      "sha256": "5e25da4d8b9fd53deba201cba230c8ff4dc575c63184526f0c519fc7a2311420",
+      "bytes": 277
     },
     {
       "path": "core/policies/qualification.md",
-      "sha256": "3ab20e74f4636974ac143c173670d7cb38597d4dc60b29e9ac6a9f0228a02e5c",
-      "bytes": 436
+      "sha256": "17b00d1094f81008f05edf941999c22059534726a71e70f21f9e02e2a1b79bed",
+      "bytes": 425
     },
     {
       "path": "core/skills/blueprint-compile/SKILL.md",
@@ -29,10 +29,10 @@
     },
     {
       "path": "packages/blueprint-compiler/SKILL.md",
-      "sha256": "e38028bd6a974f2b6232b016bc88ba75c49cac151530f8f176d4a8f70f5b1f4a",
-      "bytes": 867
+      "sha256": "25d761aae56d91f933a818f7c67917ed441d7ded565f20b42b07a40a05b4ea0d",
+      "bytes": 849
     }
   ],
   "file_count": 5,
-  "package_digest": "9ffdd94212e2e44251130cb8ce90ad9e8a0f28a33ed2df23dba1b346f159611a"
+  "package_digest": "bbf2bfb37b7323117ae6ce973e30eb91e3ee53b4a886e082878de75ec1d32242"
 }

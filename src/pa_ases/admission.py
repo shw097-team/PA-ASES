@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .util import PaAsesError, read_json, sha256_file
+from .util import PaAsesError, read_json, sha256_file, sha256_lf_file, TEXT_SUFFIXES
 
 INJECTION = ("ignore previous", "ignore all previous", "忽略先前", "忽略之前",
              "system prompt", "exfiltrate", "curl http", "wget http")
@@ -34,7 +34,8 @@ def check_plugin(product_root: Path, package_dir: Path) -> dict:
         if not target.is_file():
             errors.append(f"LOCK_FILE_MISSING:{rel}")
             continue
-        if sha256_file(target) != want:
+        actual = sha256_lf_file(target) if target.suffix.lower() in TEXT_SUFFIXES else sha256_file(target)
+        if actual != want:
             errors.append(f"LOCK_MISMATCH:{rel}")
 
     for dep in manifest.get("dependencies") or []:
