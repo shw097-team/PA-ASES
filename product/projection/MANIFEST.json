@@ -114,6 +114,11 @@
       "bytes": 5280
     },
     {
+      "path": "evidence/BX08-TASKREF-FAULT-R25.json",
+      "sha256": "66660c3cc012785ecc0f5dfd830a019d9482655a654f953d4c777c650e30a837",
+      "bytes": 1221
+    },
+    {
       "path": "evidence/BX10-EVIDENCE.json",
       "sha256": "74ac0ed3bb22fe7bb0ce9e88ea5f6fa7c8b63c16e61fe96883bd902f4a7b91e3",
       "bytes": 3526
