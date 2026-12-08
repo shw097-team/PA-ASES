@@ -173,3 +173,9 @@
 - 開立 `candidate-r25-mainline → main` 的 PR #10；讀回 open／mergeable=true／clean／195 files。
 - 未合併、未停保護、未 force；交有權面審核合併。證據 `evidence/PROMOTION-PR-R25.json`。
 - 公開 head：`366615d`。
+
+
+## R25 續十五（2026-12-09）— PR #10 可供審核
+- 重新讀回：PR #10 仍 open、mergeable=true、head `3743fc7`；main 仍 `4652d8d`；rulesets 仍為 28904758／28907936（無新增 required check）。
+- 修正 PR 說明（原本錯誤指向本 PR 內不存在的 `product/projection/evidence/`），改指向 PR #8 分支的正確證據路徑；並加上 reviewer 證據地圖留言（comment `7527354938`）。
+- 證據 `evidence/PROMOTION-PR-R25.json` 已更新（description_revised、reviewer_comment_id、revalidation）。公開 head：`cf22ebd`。
