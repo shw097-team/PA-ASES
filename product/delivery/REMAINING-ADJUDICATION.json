@@ -2,13 +2,13 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 225,
-  "remaining": 66,
+  "executed": 226,
+  "remaining": 65,
   "counts": {
     "HUMAN_REQUIRED": 15,
     "EVIDENCE_AVAILABLE": 11,
-    "PARTIAL_EVIDENCE": 10,
     "AGGREGATE_PENDING": 2,
+    "PARTIAL_EVIDENCE": 9,
     "HOST_REQUIRED": 6,
     "EXECUTED_ELSEWHERE": 20,
     "EXCLUDED_SCOPE": 2
@@ -37,14 +37,6 @@
       "status": "HUMAN_REQUIRED",
       "evidence": "—",
       "blocker": "open-finding closure is an independent review act"
-    },
-    {
-      "case_id": "SRC05:G0",
-      "expected": "每項 required capability 有兩獨立支援/或缺口明列不得釋出，且實際 surface probe PASS；未准入工具不用；缺一即 MISSING",
-      "class": "GATE",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "probe VERIFIED_LOCAL",
-      "blocker": "two-independent-support matrix incomplete"
     },
     {
       "case_id": "SRC05:G1",

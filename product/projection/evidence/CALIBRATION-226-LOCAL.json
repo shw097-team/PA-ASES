@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "CALIBRATION_LOCAL",
+  "generated_at": "2026-12-08T10:10:00+0800",
+  "scope": "product-thin",
+  "candidate_sha": "59a685cb851b15474ceb4f9aa5ca5bcd833e662b",
+  "harness_cases": 226,
+  "verdict": "PASS",
+  "cases_passed": 226,
+  "new_case": {
+    "case_id": "SRC05:G0",
+    "exit": 0,
+    "observed": {
+      "probe": true,
+      "capabilities": 7,
+      "base": "READY",
+      "weak": "MISSING",
+      "weak_reasons": [
+        "LESS_THAN_TWO_INDEPENDENT_SUPPORTS"
+      ],
+      "noprobe": "MISSING",
+      "tools": "MISSING",
+      "tools_reasons": [
+        "UNADMITTED:requests"
+      ]
+    }
+  },
+  "environment": {
+    "os": "Windows",
+    "line_endings": "candidate materialised with LF normalisation"
+  }
+}

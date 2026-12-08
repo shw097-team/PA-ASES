@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "PROMOTION_RECEIPT",
+  "plan": {
+    "repository": "shw097-team/PA-ASES",
+    "old": "1c5944e18799fe4c0efaaca4be0138889c80e747",
+    "new": "7fff1d5f1259f979f0a9092cc2cc9f4648618050",
+    "candidate": "59a685cb851b15474ceb4f9aa5ca5bcd833e662b",
+    "harness_cases": 226,
+    "scope": "product-thin",
+    "ruleset": 28907936
+  },
+  "started_at": "2026-12-08T10:05:00+0800",
+  "readback": "7fff1d5f1259f979f0a9092cc2cc9f4648618050",
+  "ruleset": "active",
+  "run": {
+    "id": 47956264116,
+    "conclusion": "success"
+  },
+  "jobs": {
+    "qualify / product subject (unprivileged)": "success",
+    "qualify / trusted evaluation": "success",
+    "qualify / attested result": "success"
+  },
+  "result": {
+    "run_id": "47956264116",
+    "checks": 228,
+    "required_checks": {
+      "candidate_map": true,
+      "metamorphic": true,
+      "trace_integrity": true,
+      "structural": true,
+      "behaviour": true,
+      "extended_calibration": true,
+      "product_subject": true
+    },
+    "manifest_sha256": "a3c373e90fff61272b0e2715dffb75b7d2c5f3f5b7c0db968ee9278cb764b131"
+  },
+  "finished_at": "2026-12-08T10:11:00+0800",
+  "verdict": "PASS",
+  "guard": "GUARD-R18.json"
+}

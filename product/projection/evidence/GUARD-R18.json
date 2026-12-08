@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "kind": "PROMOTION_GUARD",
+  "repo": "shw097-team/PA-ASES",
+  "expect_sha": "7fff1d5f1259f979f0a9092cc2cc9f4648618050",
+  "ruleset": "active",
+  "trust_root": "7fff1d5f1259f979f0a9092cc2cc9f4648618050",
+  "run": {
+    "id": 47956264116,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "name": "protected-qualification"
+  },
+  "verdict": "PASS"
+}
