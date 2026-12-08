@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "PLUGIN_ORIGIN_R25",
+  "recorded_at_taipei": "2026-12-09T11:00:00+08:00",
+  "install_dir": "C:\\Users\\user\\.codex\\plugins\\cache\\created-by-me-remote\\pa-ases-fde-stack",
+  "remote_plugin_id": "Plugin_650313b688448191aae95f0c809c4919",
+  "plugin": {
+    "name": "pa-ases-fde-stack",
+    "version": "0.1.0",
+    "author": "PA-ASES Owner",
+    "display_name": "PA-ASES FDE Stack",
+    "category": "Developer Tools"
+  },
+  "files": [
+    {
+      "path": ".codex-plugin/plugin.json",
+      "bytes": 831,
+      "sha256": "93f78700516609dabb5d14cf1e431e1327ee56f317eee06c50732287e687feb1"
+    },
+    {
+      "path": "plugin.json",
+      "bytes": 970,
+      "sha256": "b70bd10e4c7939731d10c424c81167795a55725b892cee8c94091f865221e42b"
+    },
+    {
+      "path": "references/authority.md",
+      "bytes": 277,
+      "sha256": "5e25da4d8b9fd53deba201cba230c8ff4dc575c63184526f0c519fc7a2311420"
+    },
+    {
+      "path": "references/effects.md",
+      "bytes": 677,
+      "sha256": "bfa4f0c650776850152f7010dcc95b01ef819a303ba4bee356c09cafe0abeb4f"
+    },
+    {
+      "path": "references/manifest.json",
+      "bytes": 539,
+      "sha256": "770bc9d4ecf8218d5ffa91c2c797d2c58cbc5b95cfbd292d7033a567dbb5b184"
+    },
+    {
+      "path": "references/qualification.md",
+      "bytes": 425,
+      "sha256": "17b00d1094f81008f05edf941999c22059534726a71e70f21f9e02e2a1b79bed"
+    },
+    {
+      "path": "skills/fde-assure/SKILL.md",
+      "bytes": 1333,
+      "sha256": "c1910ed9da3e7ee8bdc776ac9ff4f188e261e1f999a12ef23f210bc2a4d901c5"
+    },
+    {
+      "path": "skills/fde-deliver/SKILL.md",
+      "bytes": 1069,
+      "sha256": "ffc848e9783ddedfa01dcac892d4cf9114019a2903eaf8eae362d3b204710620"
+    },
+    {
+      "path": "skills/fde-execute/SKILL.md",
+      "bytes": 1254,
+      "sha256": "831fbf0921f1a0be017c08fe98de076c3a330939a60aacc9d492a6ff14459ced"
+    }
+  ],
+  "files_count": 9,
+  "origin": "created-by-me-remote (the Owner's own remote marketplace)",
+  "implication": "the plugin is installed in the Codex host and is available from the Owner's marketplace; installing it on the Work/Chat surface is a UI action that needs the Owner",
+  "ac03": {
+    "codex": "PROVEN",
+    "chat": "PENDING_OWNER",
+    "work": "PENDING_OWNER"
+  },
+  "verdict": "PLUGIN_ORIGIN_RECORDED"
+}
