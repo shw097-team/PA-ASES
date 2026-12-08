@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "DOCKET_CONSISTENCY_CHECK_R25",
+  "recorded_at_taipei": "2026-12-09T09:00:00+08:00",
+  "checks": {
+    "entry_count_65": true,
+    "unique_ids": true,
+    "ids_match_remaining_set": true,
+    "all_ids_in_authority": true,
+    "none_executed_in_run": true,
+    "frozen_text_verbatim": true,
+    "anchors_present": true,
+    "evidence_all_exist": true,
+    "evidence_complete_65": true,
+    "signoff_rows_65": true,
+    "signoff_ids_match_docket": true,
+    "authority_spec_matches_target": true
+  },
+  "failed": [],
+  "counts": {
+    "docket": 65,
+    "authority_cases": 291,
+    "executed_in_run": 226,
+    "signoff_ids": 65
+  },
+  "verdict": "PASS"
+}
