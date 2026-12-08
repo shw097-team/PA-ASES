@@ -4,7 +4,7 @@
 
 ## 0. 判定
 
-- 本次 STEP 0A：**COMPLETE（待公開上推讀回後維持）**。
+- 本次 STEP 0A：**PARTIAL** — 四類工件、核驗及本地候選 commit 已完成；公開上推待 Owner 對本次具體 payload 明示核准（自動審查已拒絕一次，未發生遠端寫入）。
 - 原產品 Goal：**未完成**，保留 `PRODUCT_HOLD`；本次不宣告 `PRODUCT_QUALIFIED → DELIVERED → CLOSED`。
 - 工件狀態：`PROPOSED`／待 Owner 明示採用；未核准的 AMBP 差量不啟用 `ACTIVE-TARGET`。
 - 未開始 W1–W5 產品施工、未升格 trust-root、未改 Ruleset、未配置管理秘密。
@@ -97,14 +97,23 @@
 
 ## 7. Git／公開上推
 
-- 本地候選 commit／branch／push 結果：**待本摘要產生後填入**。
-- 公開範圍：本次文件、diff、測試／核驗摘要及可公開證據；不含管理秘密、私料、holdout、`ADJUDICATION-BINDINGS-R24.json` 或原 ZIP bytes。
-- 未推或讀回失敗時，保留本地 commit 與原因，不報 `PUSHED`。
+| 項目 | 實際值 |
+|---|---|
+| 本地候選分支 | `step0a/repair-2026-12-08` |
+| 本地 commit | `7d87efa`（`STEP0A: AMBP contract delta candidates, r2.1 control pack, GOAL and thin prompt`） |
+| 分支基礎 | `origin/main` `4652d8dd7031fcf6ce9c62fa814868107aa91444` |
+| 遠端狀態 | **未推送**；本次 push 被執行環境自動審查拒絕（敏感外部上傳需 Owner 對本次具體 payload 明示核准），未建立遠端分支、未改 main／trust-root |
+| 可推送備份 | `delivery\step0a-2026-12-08.bundle`、`delivery\public-patch\0001-step0a.patch` |
+
+公開範圍：本次文件、diff、核驗摘要及可公開證據；不含管理秘密、私料、holdout、`ADJUDICATION-BINDINGS-R24.json` 或原 ZIP bytes。公開投影已將本機憑證路徑去敏為 `<R>`／`<LOCAL-CREDENTIAL-STORE>`。
+
+下一合法動作：Owner 明示核准本次公開 payload 後，以 Maker 認證執行
+`git push origin step0a/repair-2026-12-08`，再讀回 branch head、commit 與檔案 hash；未完成前不報 `PUSHED`。
 
 ## 8. 下一步
 
 1. Owner 核閱本摘要、四類工件及實際 hash；必要時指定檔案位置／命名。
-2. Owner 明示採用 STEP 0A 成果及限域續工委派。
+2. Owner 明示核准公開推送（或自行以 bundle／patch 推送）並明示採用 STEP 0A 成果及限域續工委派。
 3. 新 Native Session 使用 `PA-ASES_新SESSION_GOAL.md` 與新版薄 PROMPT 進 W0（STEP 0B）：停舊 Writer、保全、真權威／grant／UNKNOWN 對帳、AMBP 差量合法落盤。
 4. W0 完成後才按 r2.1 W1–W5 續工；未達原產品條件前不宣告 CLOSED。
 
