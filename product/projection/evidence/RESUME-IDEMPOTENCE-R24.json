@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "RESUME_IDEMPOTENCE",
+  "root": "multi-test2 (fresh import of c09f1adb bundle)",
+  "runs": [
+    {
+      "cmd": "execute --sources ... --bundle <bundle> --max-tasks 3",
+      "applied": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "all_applied": true
+    },
+    {
+      "cmd": "execute --sources ... (no --bundle) --max-tasks 3",
+      "applied": [
+        "S01"
+      ],
+      "failed": [
+        {
+          "task": "S02",
+          "error": "MISSING_MEMBER: 沒有 bundle"
+        }
+      ]
+    },
+    {
+      "cmd": "relaunch on the same root",
+      "note": "S01 not re-applied (attempt stayed 1)"
+    }
+  ],
+  "findings": [
+    "multi-task execution works when --bundle is supplied",
+    "without --bundle the compiler slice fails with MISSING_MEMBER: 沒有 bundle",
+    "remaining_tasks in the report is budget remainder, not DAG remainder"
+  ],
+  "verdict": "MULTI_TASK_OK_WITH_BUNDLE / IDEMPOTENT_ON_RELAUNCH"
+}
