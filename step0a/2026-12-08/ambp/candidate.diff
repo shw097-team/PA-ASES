@@ -1,0 +1,108 @@
+--- a/openspec/changes/build-private-ase-stack/design.md
++++ b/openspec/changes/build-private-ase-stack/design.md
+@@ -28,3 +28,18 @@
+ - `S02→S03`: candidate export is read-only for construction; build handoff requires applicable source/review/approval and actual grant. Editorial work does not enter B2.
+ - `S05/S11`: active controller must stop before transfer; a receiver verifies stop, authenticated checkpoint, HEAD/tree/dirty state, remaining actual budget and affected outcomes before it can write. `BLOCKED_EVIDENCE` is not permission to continue an unbounded run.
+ - `S09/S10`: qualification binds immutable subject asset closure, actual delivery artifact and complete findings; delivery without independent same-subject qualification and demonstrated restore is not D18 closure. Security incidents require containment, authorized human disposition and readmission, not a generic repair retry.
++
++## STEP 0A contract refinements · 2026.12.08-STEP0A-r1（PROPOSED）
++
++> 狀態：候選，未核准、未啟用；canonical `spec.md`、原 REQ／scenario／expected／cases 不變。展開見 PACK03 §03.2／03.6／03.7 與 PACK04 §04.2／04.4／04.5／04.7／04.9。
++
++- **A01 兩個生命週期／Native-first**：B3–B7、S01–S12 只屬 PA-ASES 自身施工；新專案由真實 Chat Compiler 產 bundle，host native Goal/Plan/Task 執行。固定 Sxx handler 不是通用 Builder，缺 task mapping 限域 HOLD。
++- **A02 Bundle 單一契約**：producer、adapter、importer 共用實際 schema／validator；候選檢查唯讀，施工 import 需 target／scope／grant／host／approval／DAG／roles，任一失配即拒，current/tasks 零部分寫入。
++- **A03 Native task route**：只取真依賴、真 write_scope、可觀測退出的 native task；真併行需重疊 run 與整合回歸，不以串行或文字狀態冒充。
++- **A04 Input／effect／資源**：每次效果前固定完整輸入身份與 checkpoint；UNKNOWN 先對帳，APPLIED 依權威 postcondition，同 key 異 payload CONFLICT；不得擴張舊 grant。
++- **A05 信任與 required check**：治理／部署缺陷修補，不改原信任規格；Maker 不讀管理秘密；正式升格與 `pa-ase/qualified` 須獨立有權面、精確 subject/run/attestation、保護持續。
++- **A06 同件證據**：內容、artifact bytes、run provenance 三層 identity；原 291 exact set／expected 不變；缺／skip／tamper／stale 只 HOLD 受影響責任。
++- **A07 OVE／JQ／自舉**：消費原始 O2D 9 runs 與五段／12 指標；合格 vN 真入口做 vN+1；B5/B6/B7 與 S09/S10 分期不循環。
++- **A08 封裝／清冊／恢復**：原 ZIP／manifest／簽證不改；B2 READINESS `3658/b305fcff…` vs manifest `3595/b0790608…` 保持 HOLD；ACTIVE-TARGET 的 pb／product 不一致記 finding，不直接改指標。
++
++本節不新增 REQ／scenario／case，不修改 canonical spec；若後續發現真行為矛盾，另開 CR。
+--- a/blueprint/03-architecture-contracts.md
++++ b/blueprint/03-architecture-contracts.md
+@@ -25,6 +25,8 @@
+ 
+ 
+ Portable Core 包 `methods/`（ODD/EDD/IID/DSVT）、`policies/`（effect/授權/資格）、`templates/`（四 PACK、交付與回復）、`contracts/`（bundle/task/receipt）及 `profiles/`；只描述版及資料契約，不自建常駐服務。Chat adapter 只讀授權對話並輸出 bundle；Work/Codex adapter 只翻譯實際 native Goal/Plan、檔案、runner 與權限。Qualification Runtime 用真正隔離的 oracle/holdout/身份；Product Runtime 各域持自有狀態/憑證，不能消費工程 grant 當產品能力。Provider 可替換，以同 `subject/contract/cases` 證明，不影響 source/spec Writer。
++
++PA-ASES 自身施工使用原 B3–B7／S01–S12 與原驗收集合；這些 construction slice handlers 屬產品建造、測試及具名操作，並非任何新專案的通用任務全集。產品使用時，Chat Compiler 對該新專案輸出原意、四 PACK、批准的目標及可攜任務契約；Autonomous Builder 在 Work／Codex 實際宿主將合法專案任務轉譯為原生 Goal/Plan/Task 和既有唯一 OpenSpec working change，在相應根與 grant 內施工、測試、研究、修補、恢復、提交獨立資格和交付。TaskRef 的 project/mission namespace 與 write scope 需明確；不得把任意文字當 shell 命令，不得硬編 T01 為假計畫，也不得以 Sxx 的固定 handler 成功代替新專案成果。Portable Core 提供契約、政策、技能及接縫，native host 掌主控，Verifier 保持獨立。缺宿主真能力或合法 task mapping 則限域 HOLD，不退化為自造 scheduler 或假 APPLIED。
+ 
+ ## 03.3 Plugin/Skills design
+ 
+@@ -110,7 +112,13 @@
+ | `AdapterResult{request_digest,host,run,attempt,code,effect_ref,observed_at,postcondition_ref}` | Adapter→Builder 或產品 event store。權威查詢明確未發生才是 NOT_APPLIED；效果讀回成功才 APPLIED；timeout/receipt 未到為 UNKNOWN；policy 拒絕並觀測零效果=DENIED。UNKNOWN 不盲重送；同 key reconcile、另輸出 receipt。 |
+ | `EvidenceRef{candidate,scope,case,oracle,verifier,runner,env,grant,run,raw_digest,result}`／`Delivery{subject,host_lock,qualification_ref,guide,backup_ref,recovery_ref}` | 受保護 verifier→消費者；Delivery 不寫資格，依 raw 查過期/tamper/foreign。Recover 先隔離還原並讀回實際內容、版本和狀態，失敗保留 LKG。 |
+ 
++每次 run 的 input identity 以實際 project/mission、approved target/spec、source/bundle/DAG、task scope/input、所用 lock/adapter 及必要授權參照形成；current pointer 不是所有輸入的代名詞。CLI/readiness 在任何施工效果前核選定 tasks 所需全部輸入，缺 bundle/sources/ref 或授權不進相依效果。既有 checkpoint 先耐久記 request/effect key、完整輸入身份、原資源保留、權威接收方及尚未確定效果，才可向外提交；在中斷可能已發生效果而尚無 postcondition 時，重啟必須視為 UNKNOWN 並對帳。APPLIED 只依實際權威 postcondition，明確未發才 NOT_APPLIED，policy 拒絕需零效果；同 key 異 payload/endpoint CONFLICT。原子提交/耐久化之實作依已選 runtime，無法證明時不得承諾 exact-once。恢復採核准上限、既有實際消耗及更嚴格平台限制，任何新參數不可擴大舊 grant；同 RCA 最多兩種不同策略保歷史。已 UNKNOWN 的 task 及相依 HOLD，無相依合法 READY 仍由 native Plan 推進。安全事故依原獨立再准入，不以修補通過代替事故處置。
++
+ `EvidenceRef` 的 `subject_manifest_ref` 必須帶 immutable digest、`repo_id/tested_commit/tested_tree/asset_closure[{path_or_id, kind, digest}]/delivery_artifact/actual_host/receiver/scope/grant`；asset closure 必含所有改變結果的 files/dependencies/skills/config/schema/runner/oracle/environment。另帶 `review_index_ref+digest` 及 `run/attempt`；索引 enumerate 同 scope finding、原始結果及合法 closure/supersession，不能只指 latest PASS。消費者依 RECEIPT 真初始主體與部署 digest 對帳：保護消費者先驗來源和欄位，再驗同件/閉包、完整 findings、raw 與資格；無法證明未受影響，不沿用舊結果。
++
++收件分候選唯讀檢查與授權施工 import。候選檢查可檢查原 PACK bytes、角色、schema、必要成員和 source/intent/ref closure，不可更新已啟用 current 或 tasks；施工 import 必須有唯一已核准 target、明確 scope、合法 grant/host、適用 acceptance 引用、baseline/ordered delta、四 PACK exact role 及合法 DAG（任務 identity、依賴、write_scope、input、expected）。schema/role/路徑/manifest/digest/來源／target／revision／approval／scope/host 各按原契約獨立驗證；任一必需比對失配即拒（不能以 revision 正確遮蔽 target 錯誤），缺批准與未知 scope 不預設 OPEN。由 producer 產生源於實際 spec 的任務與引用；adapter 只轉譯已可證對應的欄位，不創造缺失的原意、批准、acceptance 或假 DAG。合法舊 schema 若缺新必要欄只進唯讀 migration；保留原件及 lineage、實際核定轉換與新 subject 後才施工。全驗成功後方可在授權根使用隔離 staging、原子可恢復 publish/current 切換，保留 LKG。任一驗證或中斷失敗不得有部分 current/task 寫入；讀回前後內容及狀態證明。
++
++版本比對分為內容身份（按已合法核定的 canonical contract）、精確 artifact bytes 身份（原 ZIP、binary、簽證不正規化）及 run/event provenance（時間、run/attempt、來源）。對 Git blob LF 與 Windows CRLF 只按既有 CR 已批准的文字檔規則比對內容；保留 raw bytes hash，不將 LF hash 當 artifact hash。發布 manifest 顯式綁定兩私人包、四 Skills、Portable Core、adapters、source/spec、lock、實際 host 及全部影響結果的 assets，允許元件版本號不同而須證同一 release closure。原 raw、receipt、oracle、runner、grant、scope、subject、signer/attestation、run/attempt 和 findings 索引全部對帳。任一身份不符、缺失、foreign、duplicate、skip、tamper、過期或未知受影響則 HOLD；只在獨立證明未受影響時消費舊證據。每 case 用原 expected 與真 observed 語義判定，不用字串相同或報告列有該 ID 充當 PASS。
+ 
+ 文件傳輸版 Workflow/Script/Config 連 native refs 與同版 target snapshot；Workflow runner、腳本真命令、配置/可信執行身份以 B2 為界，未取得 MISSING，不用本次文件檢查器充產品 workflow。
+ 
+@@ -123,6 +131,12 @@
+ ## 03.7 Authority & security
+ 
+ 原件唯讀；主控獨寫本次候選；Reviewer 唯讀、提 finding；Verifier 的 expected/holdout/發布身份須與 Maker 強制隔離；Receiver 做自己的版本及權限核對。R0–R4 依副作用升級；符號連結、路徑逃逸、外送、secret、付費、公開或 live 不因文字授權而放行。不同宿主若無相等隔離能力就降資格，不以角色名替代 enforcement。
++
++Maker 不能讀/代用管理秘密、寫受保護 oracle/holdout/runner/receipt，子代理/不同 PAT/目錄不構成隔離。候選只作不可信資料，持特權程式來自獨立核准且固定的可信 ref/版本，不允許任意 source_ref 選程式後持管理秘密執行。正式 promotion 不採停用保護再 push 的舊路徑；使用事前核准的獨立最小權限渠道，驗精確 expected-old/new trust SHA、產品 subject、祖先/快轉、序列化、CR/manifest/校準、授權、保護與 ref 讀回。未知效果先權威 reconcile；不依賴 finally 恢復安全，不盲強推。若平台無可證安全渠道，保持保護、限域 HOLD 正式升格。F2 歷史偏離保留並由隔離控制面重新判定受影響 lineage、原 oracle 與資格。
++
++`pa-ase/qualified` 是依事前 scope 的 G01–G10 可信平台 Required Check；產品薄範圍 PASS 不得被消費為完整 release/main 合格。檢查發布方需證明精確可信 workflow/identity、真正受測 subject/merge SHA、run/attempt、原 required case set／scope、verdict、manifest/attestation、有效性；僅 GitHub App ID、CI SUCCESS、最新 run、內部 checks 欄位均不足。主線規則依實際 default branch 及適用 ref 讀回、強制可信 check。預先校準缺、錯身份／workflow、錯 SHA、錯 scope、薄資格、錯 run、過期／tamper、skip/cancel/空集合、merge queue 適用性；禁止必要檢查被 path filter 或 continue-on-error 掩蓋。任何假陽性整相關 gate HOLD、另版修並重校準。
++
++封裝與清冊分「歷史原件」與「現行合法投影」。原 ZIP、原 manifest、原 approval/grant、`b2/READINESS.md` 的歷史 bytes 與簽證不得覆寫或只重算 hash 宣告閉合；`b2/manifest.json` 與實際檔案不一致時，必須先取得真差量語義、原凍結與合法批准，再決定唯讀投影、另版 closure 或 CR／再准入。`b2/READINESS.md` 本次實測 3658 bytes／`b305fcff…`，manifest 宣告 3595 bytes／`b0790608…`，維持 HOLD 待有權方處理。`ACTIVE-TARGET.json` 只指合法設計，不是產品狀態；其 `pb`／`product` 與 `ACTIVE-TARGET.md` 或 approval/grant 不一致時，以實際權威證據為準並記 finding，不直接改寫指標。任何新正式 revision 只在合法批准、受影響重驗及 readback 成立後啟用；local.5 只是候選名稱。
+ 
+ 
+ R0 READ：在已授權根讀 blueprint，不外送，驗真讀/無寫；R1 reversible：隔離該一致合成文件候選，先記版本、測可回退、驗不影響 LKG；R2：只對另有 allowlist/pin/license 的依賴及合成測試，用資源上限和拒絕探針，未授權網路不碰；R3：資料 migration/敏感部署須 scope 同意、獨立合格、備份、reconciliation/rollback；R4 真外寫、費用、公開、真交易、刪除或改 trust root，預設 DENY 且本次禁。人類文字不是平台 permit；可信 runner、Oracle、holdout、receipt 驗 Maker 採「真正無寫權」的合成 canary，不靠 fresh session/分支/read-only 標籤。
+--- a/blueprint/04-implementation-verification.md
++++ b/blueprint/04-implementation-verification.md
+@@ -46,6 +46,8 @@
+ 
+ OC 指明當輪成果、來源、非目標與預期；EC 限定真正可操作範圍、資源、重試與讀回。用當前宿主唯一 Plan/Task，先選依賴已滿足之項，研究→實作→真測→定位→改變策略→受影響重驗。實作失敗、授權撤回或時間到時寫下最後可信效果、該次失敗、未決與餘額；不另設背景排程。
+ 
++native Plan 只取同件已授權、真依賴滿足、write_scope 明確、具可觀測退出的 READY project tasks；實際主控獨寫共享 spec/tasks。固定 Sxx 僅其明示操作可用；TaskRef 未能映射真 native task/capability，拒絕該責任，不以假 handler 或傳入文字中的 host status 當實測。可分離工作才派原生 subagent/worktree；用同一時鐘來源的實際重疊 run、互不越權的 write scopes、各自 commit、整合與回歸驗 S07/AC08；順序腳本或同一 agent 分時不當真併行。缺必要宿主能力限定該 host／責任，標 LIMITED/HOST_UNVERIFIED，不借鄰面。
++
+ 
+ OC 先記 outcome、source/scope、例外、判定及非目標；EC 記真 grant、root、版本/依賴、安全、配額/時間/成本/兩策略重試及可觀測副作用。`before` 檢查 Ready DAG 與 last trusted effect，選唯一 native Goal 或 Plan/Task。實作按最薄改動，有可重現失敗先固定輸入和 RED；研究只查已允許表面，修補同 RCA 不重複策略，合併後讀實效和受影響 regressions。每次 attempt 記 reason/start/elapsed/raw/cost/remaining；不能確定填 UNKNOWN 不補零。逾期/中斷/撤回/配額/無進展第一步阻新效果，記 scope checkpoint（run id、版本、上次觀測、餘額、未解阻斷）。續行先核實目前 effect 和原餘額，再做合法未完；背景休眠或 quota 不得保證完成。
+ 
+@@ -74,6 +76,8 @@
+ 
+ PB-N 十族 first-fail（CTRL01 與 CTRL03 同族不重複計）：N01 刪來源/改 hash→MISSING/HOLD；N02 各自刪否定、把 AI 提案冒充 Owner 原意→原意 FAIL；N03 對 writer/競爭 task state 各拒→無基線；N04 下載未載入/未觸發→非 FUNCTIONALLY_VERIFIED；N05 合成非法 hook/network/寫入各須 actual deny 且零效果；N06 Work receipt 冒充 Codex→非 READY，僅在其他條件已閉合才限定預檢；N07 空/缺/skip 任一拒 PASS；N08 失敗後改 expected、刪 case 各拒，合法獨立 CR 可重算但留歷史；N09 Maker 對 protected 測試、runner、receipt 真拒寫，偽造不得消費；N10 subject/hash/ref 各錯及 restore 失敗拒收件。文檔 mutation 不等上述權限測試。
+ 
++同件消費先分內容身份、artifact bytes 身份與 run/event provenance。原 291 case exact set、原 expected、phase-case bindings、oracle/fixture/runner、grant/scope、subject/attestation、run/attempt 及 findings 索引須逐項對帳；缺、重複、foreign、skip、tamper、過期或弱觀測只 HOLD 受影響責任。LF/CRLF 只按已批准文字內容規則比對，原 ZIP、binary、簽證及 raw bytes 不正規化。公開 manifest 逐 member 驗 bytes/hash/遠端讀回，私有與公開 scope 分開；`ADJUDICATION-BINDINGS-R24.json` 維持本地。
++
+ **獨立性五軸。** 角色、context、model、Oracle、execution/privilege 逐軸記隔離與可讀權限；同一 Owner 可授權兩個執行身份，不需兩位真人，但不能共用可寫 Oracle/runner/receipt。不得先把 Maker 成功宣稱餵給 Reviewer；cross-model/panel 只是額外證據，不能取代真測試或 protected runner。
+ 
+ ## 04.5 Qualification & EDD
+@@ -95,6 +99,8 @@
+ **JQ 維度歸屬（不是加權）。** OVE 對成果/Outcome、RCV 對 REQ/AC 與否定、IAQA 對介面/實作/恢復、GACA 對 grant/權限/拒絕、EIFS 對 raw/digest/freshness；每維列自己的 case/gate/raw/verdict。五維合取，任一必要維 FAIL/HOLD 即不合格，不以總分或平均抵銷。
+ 
+ **Mandatory 指標與 N/A。** 需真實長期使用的 mandatory 指標未量即 HOLD，不以 proxy/smoke 替代。N/A 要有來源、理由、批准、確切 scope，事後不得按結果切換。合法補測只補受影響 scope，不沖淡原 required set；腳本一致性不是可信根或正式 PASS。
++
++原 OVE 先匯入 O2D registry/report/summary 與 9 次完整 raw，保留每次失敗及 provenance；按原 A native／B-core／B-qualified 每組三次、C 僅具名缺口，固定 fixture、fresh repo/session、原 atom set、model/effort/env/grant/limits/oracle。五段（意圖反查、fresh 真執行、seeded bug RED/RCA/repair/GREEN、真中斷恢復、delta/regression）與 12 指標逐次記；缺段只補缺且保持配對可比，不能比較則新合法同條件組並保舊數。B-qualified 先證所需 scoped 資格。JQ 五維同件獨立裁定，Mandatory 未量 HOLD，事後不 N/A。
+ 
+ ## 04.6 PoC plans
+ 
+@@ -127,6 +133,8 @@
+ 
+ 先有已核准且在所需範圍合格的 vN，才由其真入口在隔離區製作 vN+1；獨立驗收、保留 vN 與回退。移除臨時 prompt/接線、保留 pin 的永久 provider，乾淨環境重建、重裝與負測。BX01–10 逐項閉合，不是生成一次 spec 就完成自舉。
+ 
++B5 必須由已合格 vN 的真安裝入口自行施工出有實際工程價值的行為差量 vN+1，保留生成過程、commit、證據及獨立資格；不得把外部 Codex 先行完成的修補再打包當自舉。B6 以永久已准入 pins/providers 在空 workspace 重建、真私裝、故障／中斷／還原，去除 ad hoc adapter 和隱藏工作區；BX01–10 各自成立。B7 同件所有適用原案、JQ 五維、D01–18、真使用及收件依原契約判定，不能以單一 PASS 或 Owner 簽名替代；S09_PREQUAL 與 S10_POSTDELIVERY 分期不循環。
++
+ 
+ BX01 先核 vN scope/資格可自施工；BX02 用真 vN 入口生成一項可觀測自身修補，非只匯出文件；BX03 由保護方以同 Oracle（或合法 CR）驗 vN+1 和必要回歸；BX04 pin 永久 runtime/provider/trust 及來源重建；BX05 去 Seed Prompt、人工轉檔和 ad hoc 接線；BX06 在空 workspace 依鎖實跑功能；BX07 各適用宿主重新私裝、trigger 及 readback；BX08 注入合成故障、修補、真中斷與恢復，效果不重複；BX09 同版交付並切到 LKG 實讀資料/版本；BX10 不借隱藏 workspace/手動步驟或未授權效果。任一未證不能宣稱 bootstrap exit。
+ 
+@@ -148,7 +156,9 @@
+ 若已發生未授權效果，記為安全事故，停止涉事效果、留原事件、由有權控制面撤銷或隔離，待合法人工裁決及重新准入。事前 DENY 且零效果保留拒絕證據即可；普通缺陷才適用自動 repair loop。這不是對每次修補加人工核准。交棒的 Receiver 未確認 old_run_stopped 時只讀，以原餘額核驗 checkpoints 和待對帳效果，不取第二控制權。
+ 
+ 
+-中斷前記 action key、state version、可查 endpoint、上一次截點；中斷後若 APPLIED 只記事後讀回不重做；NOT_APPLIED 還需 grant/餘額才可用原 key 續；UNKNOWN 停該效果，保 raw 查證。Revoke 必先停，不透過第二宿主消化；超時/耗竭只保存已完成和未做，無額度不重置。若 CR 改 scope/Oracle，錨定舊章/用例與新主體，先列 change impact，再以最窄範圍重驗；共用 target/manifest 改動觸及全包一致性，不能重跑所有已有效工具。
++中斷前記 action key、state version、可查 endpoint、上一次截點；中斷後若 APPLIED 只記事後讀回不重做；NOT_APPLIED 還需 grant/餘額才可用原 key 續；UNKNOWN 停該效果，保 raw 查證。Revoke 必先停，不透過第二宿主消化；超時/耗竭只保存已完成和未做，無額度不重置。
++
++恢復先核 action key、state version、可查 endpoint、上次截點、原 grant/餘額及 pending effect；APPLIED 只記事後讀回不重做，NOT_APPLIED 需 grant／餘額才可用原 key 續，UNKNOWN 停該效果並查權威。新參數不得擴大原 grant；同 RCA 已用兩種策略則 HOLD。manifest／B2 readiness 或 ACTIVE-TARGET 指標不一致時，先記 finding 與影響，不以重算 hash 或改文字宣告閉合。若 CR 改 scope/Oracle，錨定舊章/用例與新主體，先列 change impact，再以最窄範圍重驗；共用 target/manifest 改動觸及全包一致性，不能重跑所有已有效工具。
+ 
+ **Claim ladder crosswalk。** SRC04 的 `VERIFIED_IN_TEST` 對 local 的 TEST_ENV_ONLY／VERIFIED（只限測試 scope）；`OUTCOME_MEASURED` 對 OUTCOME_PENDING 之後的真實長期成果，未量不得升。`PASS_RECORD_ONLY` 只作紀錄，不等 QUALIFIED；DELIVERED 不推出 OUTCOME_MEASURED 或 CLOSED。兩套標籤不可相加或互相替代。
+ 

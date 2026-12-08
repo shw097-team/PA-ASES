@@ -1,0 +1,44 @@
+{
+  "candidate_id": "PA-ASES-AMBP-STEP0A-2026.12.08-r1",
+  "status": "PROPOSED",
+  "base_revision": "2026.12.05-local.4",
+  "base_spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+  "active_target_changed": false,
+  "canonical_spec_changed": false,
+  "preserved_counts": {
+    "requirements": 27,
+    "scenarios": 156,
+    "cases": 291,
+    "phase_case_bindings": 291,
+    "slices": 12
+  },
+  "files": [
+    {
+      "path": "openspec/changes/build-private-ase-stack/design.md",
+      "base_bytes": 3635,
+      "base_sha256": "9646c14ddf0293abe768d1bf2b8f94d0bb6746345a342cd2c9c23acef499226f",
+      "candidate_bytes": 5674,
+      "candidate_sha256": "a34e14557d8ea045fb7c1dbbac194705a945a67dd904d94d200a60be293de021"
+    },
+    {
+      "path": "blueprint/03-architecture-contracts.md",
+      "base_bytes": 32989,
+      "base_sha256": "f15605ebd7c40cdfe0300d62bca4f2e66ab929230c6c6d8909e1dd74c6b272bf",
+      "candidate_bytes": 39638,
+      "candidate_sha256": "2cba3afce00bd029f6a33ef1b3b25b22f9188c81269f2a695e12960a729141a0"
+    },
+    {
+      "path": "blueprint/04-implementation-verification.md",
+      "base_bytes": 28349,
+      "base_sha256": "b30ced4582137277418fad09ad4e25d19bcb720c2784b17be8b55a4b40bfdbd7",
+      "candidate_bytes": 31205,
+      "candidate_sha256": "3837fe4fcc5cf48f0e64ceeff59ba9b55a4e9f6f1bc8f766e5d1d9ad8846566a"
+    }
+  ],
+  "holds": [
+    "A05 formal promotion / required-check deployment requires an isolated authorized management surface",
+    "A08 b2/READINESS.md manifest mismatch requires authoritative cause, approval and readmission",
+    "ACTIVE-TARGET.json pb=BOOTSTRAP_READY conflicts with ACTIVE-TARGET.md PRE_BOOTSTRAP_HOLD; recorded, not edited",
+    "canonical spec change not attempted; any true behavioral contradiction needs a separate CR"
+  ]
+}
