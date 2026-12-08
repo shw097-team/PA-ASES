@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "AMBP_MANIFEST_VERIFY_R25",
+  "recorded_at_taipei": "2026-12-09T09:45:00+08:00",
+  "revision": "2026.12.08-local.5-step0a",
+  "status": "AMBP_APPROVED",
+  "entries": 158,
+  "matched": 158,
+  "mismatched": [],
+  "missing": [],
+  "cases_tsv": {
+    "path": "acceptance/cases.tsv",
+    "bytes": 134514,
+    "sha256": "8fb09dc5d604fc482fa2fbba2e16977ac95f9330b0d841e48fbaa912106bee03"
+  },
+  "active_target": {
+    "revision": "2026.12.08-local.5-step0a",
+    "spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+    "matches_revision": true
+  },
+  "verdict": "MANIFEST_MATCH"
+}

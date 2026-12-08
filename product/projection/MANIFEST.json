@@ -74,6 +74,11 @@
       "bytes": 371
     },
     {
+      "path": "evidence/AMBP-VERIFY-R25.json",
+      "sha256": "538f5a1c48ce555ee1041f1a37542ce1a5a2ea588ebf85c762d8fc56ec0b84af",
+      "bytes": 640
+    },
+    {
       "path": "evidence/ARTIFACT-CONSUME-R22.json",
       "sha256": "9bb5f59321bfce29388bd5e5ae1240cd3e6b947de7d5671942d3e84b8fa854d6",
       "bytes": 1948
