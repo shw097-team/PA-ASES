@@ -179,3 +179,10 @@
 - 重新讀回：PR #10 仍 open、mergeable=true、head `3743fc7`；main 仍 `4652d8d`；rulesets 仍為 28904758／28907936（無新增 required check）。
 - 修正 PR 說明（原本錯誤指向本 PR 內不存在的 `product/projection/evidence/`），改指向 PR #8 分支的正確證據路徑；並加上 reviewer 證據地圖留言（comment `7527354938`）。
 - 證據 `evidence/PROMOTION-PR-R25.json` 已更新（description_revised、reviewer_comment_id、revalidation）。公開 head：`cf22ebd`。
+
+
+## R25 續十六（2026-12-09）— 外掛來源與現況重驗
+- 重驗外部狀態：PR #10 仍 open／未合併；main 仍 `4652d8d`；rulesets 未變。
+- `evidence/PLUGIN-ORIGIN-R25.json`：Codex 已安裝 `pa-ases-fde-stack` 0.1.0（remote id `Plugin_650313b688448191aae95f0c809c4919`、9 檔含 SHA256），來源為 Owner 自己的 remote marketplace；Chat／Work 安裝仍待 Owner。
+- 嘗試以 UI 讀取 Work 外掛商店時因視窗幾何不可用失敗（未進行任何安裝）；已改用檔案系統證據記錄來源。
+- 公開 head：`91dc94f`。
