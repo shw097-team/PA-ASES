@@ -2,12 +2,12 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 221,
-  "remaining": 70,
+  "executed": 222,
+  "remaining": 69,
   "counts": {
     "HUMAN_REQUIRED": 15,
     "EVIDENCE_AVAILABLE": 12,
-    "PARTIAL_EVIDENCE": 13,
+    "PARTIAL_EVIDENCE": 12,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
     "EXECUTED_ELSEWHERE": 20,
@@ -45,14 +45,6 @@
       "status": "HUMAN_REQUIRED",
       "evidence": "—",
       "blocker": "open-finding closure is an independent review act"
-    },
-    {
-      "case_id": "SRC04:T29",
-      "expected": "實際 required check exact SHA/source/aggregate，缺即 HOLD",
-      "class": "GOVERNANCE",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "workflow required checks",
-      "blocker": "aggregate SHA/source adjudication not performed"
     },
     {
       "case_id": "SRC05:G0",

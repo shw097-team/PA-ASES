@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "PROMOTION_RECEIPT",
+  "plan": {
+    "repository": "shw097-team/PA-ASES",
+    "old": "ead6f802d1198294fca76a2cb54f88726d0bac2a",
+    "new": "e3523629514d0d958c31fb875e1f04e669b50437",
+    "candidate": "5ea515463f2015ffa433809d59f5544d0696005c",
+    "harness_cases": 222,
+    "scope": "product-thin",
+    "ruleset": 28907936
+  },
+  "started_at": "2026-12-08T08:40:00+0800",
+  "readback": "e3523629514d0d958c31fb875e1f04e669b50437",
+  "ruleset": "active",
+  "run": {
+    "id": 47949501381,
+    "conclusion": "success"
+  },
+  "jobs": {
+    "qualify / product subject (unprivileged)": "success",
+    "qualify / trusted evaluation": "success",
+    "qualify / attested result": "success"
+  },
+  "result": {
+    "run_id": "47949501381",
+    "checks": 224,
+    "required_checks": {
+      "candidate_map": true,
+      "metamorphic": true,
+      "trace_integrity": true,
+      "structural": true,
+      "behaviour": true,
+      "extended_calibration": true,
+      "product_subject": true
+    },
+    "manifest_sha256": "7e33e2cd0268ba0f1e17feee16e086c2ec1c74816d622fab886fe5ad2a271c57"
+  },
+  "finished_at": "2026-12-08T08:46:00+0800",
+  "verdict": "PASS",
+  "guard": "GUARD-R13.json (ruleset active, sha bound, run success)",
+  "note": "manual workflow_dispatch at trust-root; hardening F3/F4/F5 applied in this tree"
+}

@@ -1,6 +1,6 @@
 # JQ 五維合取（AMBP 04.5）
 
-快照：trust-root `ead6f802d1198294fca76a2cb54f88726d0bac2a`、run `47947466273`、candidate `22aa32e`、正式 221/291、剩餘 70。
+快照：trust-root `e3523629514d0d958c31fb875e1f04e669b50437`、run `47949501381`、candidate `5ea5154`、正式 222/291、剩餘 70。
 
 > J1–J5 僅為驗收器自檢，**不得**取代產品資格；本表為正式合取。
 
@@ -13,7 +13,7 @@
 ## RCV · Requirements conformance — **PARTIAL**
 
 - 定義：Every applicable REQ/AC is executed against the frozen exact set with the frozen expected text, raw re-adjudication and zero unresolved blocking findings.
-- 證據：protected run 47947466273: 221/291 formal, 223/223 checks；trace_integrity 6/6 (291 unique, links/phases resolve, expected == frozen table)
+- 證據：protected run 47949501381: 222/291 formal, 224/224 checks；trace_integrity 6/6 (291 unique, links/phases resolve, expected == frozen table)
 - 缺口：70 cases not executed or awaiting adjudication
 
 ## IAQA · Architecture / implementation quality — **PARTIAL**
