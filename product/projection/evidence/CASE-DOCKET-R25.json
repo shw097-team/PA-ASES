@@ -569,8 +569,8 @@
         {
           "ref": "evidence/CASE-DOCKET-R25.json",
           "exists": true,
-          "bytes": 84012,
-          "sha256": "3999811f4b4ecfe280a35b67a75bfe5f9bee77e8dd6b5ff089fe43f3d9f260b3"
+          "bytes": 85015,
+          "sha256": "18a3929e7096ec0349da3a76536ccbf33008a0ee3e27ed51fa71b25e606ed306"
         }
       ],
       "evidence_complete": true,
@@ -1081,11 +1081,17 @@
           "exists": true,
           "bytes": 1185,
           "sha256": "7adda53e5481a378a7c4f48d80baa9158ff03c722125c8e5088f7132d611b73e"
+        },
+        {
+          "ref": "evidence/PIN-GATE-MATRIX-R25.json",
+          "exists": true,
+          "bytes": 2427,
+          "sha256": "7a617117d1e525dbe3b3164d808c05f01a9687c9c98e45ac55e215d53358c0f3"
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "executable gate now refuses adoption while the vulnerability pin is absent and admits after it is recorded (8 negative-first tests); authority decision absent",
-      "close_condition": "independent adjudication of the gate and the adoption decision"
+      "residual_gap": "each dimension (provider/runtime, rights/licence, host parity missing, host parity UNKNOWN, vulnerability, malformed candidate) independently forces REFUSE with exit 1; complete record ADMITs; 8 named tests pass; authority decision absent",
+      "close_condition": "independent adjudication of the gate and the formal adoption decision"
     },
     {
       "case_id": "SRC06:T-RECOVERY",

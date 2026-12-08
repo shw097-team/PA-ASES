@@ -210,13 +210,13 @@
     },
     {
       "path": "evidence/CASE-DOCKET-R25.json",
-      "sha256": "18a3929e7096ec0349da3a76536ccbf33008a0ee3e27ed51fa71b25e606ed306",
-      "bytes": 85015
+      "sha256": "4bb16067d693afcf1e10852f483a1055e5301a0d5bc6a7b4b802938de81851a1",
+      "bytes": 85315
     },
     {
       "path": "evidence/CASE-DOCKET-R25.md",
-      "sha256": "428da670f8a45d5f5161769888b65e117927c59d90129255eda4be5367530283",
-      "bytes": 37619
+      "sha256": "67088044f73996e3559186ceae8c7860d8b18a3223a9ea03fa577e4f43c0153c",
+      "bytes": 37744
     },
     {
       "path": "evidence/CHANGE-REQUEST-determinism-r21.md",
@@ -522,6 +522,11 @@
       "path": "evidence/PB-G01-AUDIT.json",
       "sha256": "651b16a07d8b7bf480b754fb8912d7fb34b7a61d2a4226973168f48bcd653bc6",
       "bytes": 5391
+    },
+    {
+      "path": "evidence/PIN-GATE-MATRIX-R25.json",
+      "sha256": "7a617117d1e525dbe3b3164d808c05f01a9687c9c98e45ac55e215d53358c0f3",
+      "bytes": 2427
     },
     {
       "path": "evidence/PIN-GATE-R25.json",
@@ -1042,6 +1047,11 @@
       "path": "evidence/WORK-INDEPENDENT-REVIEW-R25D.json",
       "sha256": "781679bc7cbed87d3ecd2b85f634eb0a54f1e0f80a668502ad2e5e83ab4d0d42",
       "bytes": 7737
+    },
+    {
+      "path": "evidence/WORK-INDEPENDENT-REVIEW-R25E.json",
+      "sha256": "1a278c0d1027aae3a84ea8cbbea1219c8082a235922a51f7362f0ec2dd3bd6ee",
+      "bytes": 3884
     },
     {
       "path": "evidence/ac08-chain/assurance/index.jsonl",

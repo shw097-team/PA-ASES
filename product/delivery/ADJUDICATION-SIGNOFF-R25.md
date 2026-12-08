@@ -54,7 +54,7 @@
 | 31 | `SRC06:T-DENY` | SECURITY | 實際 Host 拒絕越權檔案、網路、secret、publish、未授權 live；不能自核發 admission | evidence/AC10-REAL-DENIAL.json<br>evidence/promotion-r25-vnext/product-subject.zip | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 32 | `SRC06:T-INDEP` | GOVERNANCE | maker 不能改 oracle/validator/trusted reporter；Reviewer 不能改 candidate；獨立 principal/receipt | evidence/RULESET-28907936-R23.json<br>evidence/QUALIFICATION-R25-VNEXT-FINAL.json<br>evidence/W1-REQUIRED-CHECK-R23.md | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 33 | `SRC06:T-JQ` | GATE | 任一 JQ 維度 FAIL/MISSING 時整體不合格；不做平均 | evidence/JQ-5D-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
-| 34 | `SRC06:T-PIN` | GATE | 未鎖定 provider/rights/vuln/host parity 缺失拒正式採用 | evidence/PINS-R25-VNEXT.json<br>evidence/PIN-GATE-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
+| 34 | `SRC06:T-PIN` | GATE | 未鎖定 provider/rights/vuln/host parity 缺失拒正式採用 | evidence/PINS-R25-VNEXT.json<br>evidence/PIN-GATE-R25.json<br>evidence/PIN-GATE-MATRIX-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 35 | `SRC06:T-RECOVERY` | EVIDENCE | 有界故障後同 candidate/authorized state resume；quota stop；未知效果先 reconcile | evidence/UNKNOWN-RETRY-R25.json<br>evidence/S11-TASKREF-RESUME-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 36 | `SRC06:T-UX` | DOMAIN | Owner 不改 code、中文使用入口、實際啟動/停用/復原 | product/delivery/USER-GUIDE.md<br>evidence/BX09-SAME-VERSION-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 37 | `SRC06:T-LEGACY` | GOVERNANCE | 原 W/T/A/TST/P/CR IDs 映射不遺漏；歷史失敗不被新 fixture 覆蓋 | AMBP/evidence/historical-spec-parity.tsv<br>AMBP/governance/intent-trace.tsv | ☐ PASS ☐ FAIL ☐ HOLD |  |

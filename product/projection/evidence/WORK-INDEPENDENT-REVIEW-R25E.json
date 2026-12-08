@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_INDEPENDENT_REVIEW_R25E",
+  "recorded_at_taipei": "2026-12-09T04:45:00+08:00",
+  "host": {
+    "app": "ChatGPT desktop app (independent window)",
+    "mode": "Work",
+    "model_display": "OpenCode Go · DeepSeek V4.1 Flash 高",
+    "conversation_title": "確認裁決封包",
+    "input": "WORK-PACKET-R25E.txt (7,957 chars) as a text attachment"
+  },
+  "scope": "follow-up on four cases whose evidence was strengthened after the first review",
+  "result": {
+    "cases": [
+      {
+        "case_id": "CTRL01:BX08",
+        "verdict": "PASS",
+        "basis": "以 TerminateProcess 在執行中 0.55 秒真實終止後，重跑同一命令：中斷前 T01 為 APPLIED；恢復後 T01 維持 attempt 1、未被重做（redone=[] ），T02/T03 以 attempt 1 APPLIED，final all_applied=true、7 個事件、pytest 3 passed。搭配先前的直接證據：以 seeded RuntimeError 缺陷注入使 T02 失敗，再只重寫 T02 實作完成修補（fixture/oracle 未動）。這四項均為直接證據。",
+        "missing": ""
+      },
+      {
+        "case_id": "CTRL01:BX09",
+        "verdict": "PASS",
+        "basis": "v1/v2 皆為同一版本 0.1.0，content_digest 同為 1bab34ee…；安裝 v2 時 v1 轉為 LKG（previous_lkg 路徑已記錄）；rollback 實際還原 LKG(v1)，restored_content_digest 與 v1 相同；rollback 後重裝 v2 並 readback；134/134 檔 all_match、bad 為空。dist_digest 差異已由 created_at provenance 規則解釋（跨 build 以 content_digest 判等），跨組 dist_digest 比較為 0，衝突已排除。",
+        "missing": ""
+      },
+      {
+        "case_id": "SRC06:G-VERIFY",
+        "verdict": "HOLD",
+        "basis": "SBT 226 個 ID 全在 exact set 內、無重複、exact_set 的總分母為 291；但 missing_from_run 列出 65 個適用 ID（例如 CTRL01 :BX03 、CTRL01 :G10 、SRC05 :GQ 、SRC06 :G-VERIFY 、SRC06 :T-PIN ），而 226+65=291。這表示適用 required IDs 尚未全數在 run 48105580467 產出結果。IBT 的 66 個有單元測試、225 個靠門檻裁定，也只是彙總計數，未見逐案結果與 raw 一致性。",
+        "missing": "65 個 missing_from_run ID 的實際執行結果或逐案裁定；或證明這些 ID 不屬本次適用範圍的權威排除；這些 ID 的 raw 一致性佐證；以及獨立簽署。"
+      },
+      {
+        "case_id": "SRC06:T-PIN",
+        "verdict": "HOLD",
+        "basis": "pin_gate.py 在 run_1 因 vulnerability_status 為 None 而 exit 1／REFUSE；run_2 補記該欄位後 exit 0／ADMIT，符合 fail-closed 原則。但實際執行的拒絕只在 vulnerability 單一維度被觸發。provider、rights、host parity 各自缺失時，未見實際 REFUSE 輸出；8/8 PASS 只是測試摘要的自述，未見逐案內容。",
+        "missing": "provider、rights、host parity 各自缺失或 UNKNOWN 時，pin_gate 實際執行並輸出 REFUSE（exit 1）的逐維度證據；host parity 目前僅部分成立時，對 ADMIT 判定是否安全的核對；8/8 測試的實際案例內容；正式採用或拒絕的簽署紀錄。"
+      }
+    ],
+    "summary": {
+      "pass": 2,
+      "fail": 0,
+      "hold": 2
+    }
+  },
+  "summary": {
+    "pass": 2,
+    "fail": 0,
+    "hold": 2
+  },
+  "delta_from_first_review": {
+    "CTRL01:BX08": "HOLD -> PASS (real process kill + no-redo resume accepted)",
+    "CTRL01:BX09": "HOLD -> PASS (digest reconciliation accepted)",
+    "SRC06:G-VERIFY": "HOLD -> HOLD (65 unexecuted IDs; aggregate IBT counts insufficient)",
+    "SRC06:T-PIN": "HOLD -> HOLD (only the vulnerability dimension was exercised)"
+  },
+  "note": "Advisory independent technical review from a real Work host (DeepSeek preset). Not formal JQ authority; the formal verdict remains 226/291.",
+  "raw_verdict_sha256": "6df7d312e0f0c38e5763a4e2cf92f587bc1e2cf7a0c30472b4b821d04c0d86f6"
+}

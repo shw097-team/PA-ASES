@@ -273,9 +273,9 @@
 - 權威錨點：`SRC06:L839`（REQ-013 → OUT05，Core R14）
 - 凍結預期：未鎖定 provider/rights/vuln/host parity 缺失拒正式採用
 - 前置：Core R14
-- 證據（齊備）：`evidence/PINS-R25-VNEXT.json`；`evidence/PIN-GATE-R25.json`
-- 殘餘缺口：executable gate now refuses adoption while the vulnerability pin is absent and admits after it is recorded (8 negative-first tests); authority decision absent
-- 關閉條件：independent adjudication of the gate and the adoption decision
+- 證據（齊備）：`evidence/PINS-R25-VNEXT.json`；`evidence/PIN-GATE-R25.json`；`evidence/PIN-GATE-MATRIX-R25.json`
+- 殘餘缺口：each dimension (provider/runtime, rights/licence, host parity missing, host parity UNKNOWN, vulnerability, malformed candidate) independently forces REFUSE with exit 1; complete record ADMITs; 8 named tests pass; authority decision absent
+- 關閉條件：independent adjudication of the gate and the formal adoption decision
 
 ## SRC06:T-RECOVERY · EVIDENCE · EXECUTED_ELSEWHERE
 - 權威錨點：`SRC06:L840`（REQ-015 → OUT03，Core R10）

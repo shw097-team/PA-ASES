@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "kind": "PIN_GATE_PER_DIMENSION_MATRIX",
+  "recorded_at_taipei": "2026-12-09T04:40:00+08:00",
+  "tool": "product/delivery/tools/pin_gate.py",
+  "rule": "each dimension must independently force REFUSE (exit 1) when missing/malformed/UNKNOWN; only a complete record ADMITs",
+  "rows": [
+    {
+      "case": "baseline-complete",
+      "exit": 0,
+      "verdict": "ADMIT",
+      "reasons": []
+    },
+    {
+      "case": "provider-runtime-missing",
+      "exit": 1,
+      "verdict": "REFUSE",
+      "reasons": [
+        "runtime: lock/provider pins missing"
+      ]
+    },
+    {
+      "case": "rights-license-missing",
+      "exit": 1,
+      "verdict": "REFUSE",
+      "reasons": [
+        "license: no licence record in provenance"
+      ]
+    },
+    {
+      "case": "host-parity-missing",
+      "exit": 1,
+      "verdict": "REFUSE",
+      "reasons": [
+        "host_parity: no host parity record"
+      ]
+    },
+    {
+      "case": "host-parity-unknown",
+      "exit": 1,
+      "verdict": "REFUSE",
+      "reasons": [
+        "host_parity[work]: unknown/absent parity ('UNKNOWN')"
+      ]
+    },
+    {
+      "case": "vuln-pin-missing",
+      "exit": 1,
+      "verdict": "REFUSE",
+      "reasons": [
+        "vulnerability_status: unknown or missing (None)"
+      ]
+    },
+    {
+      "case": "candidate-malformed",
+      "exit": 1,
+      "verdict": "REFUSE",
+      "reasons": [
+        "candidate: missing or not a 40-hex commit"
+      ]
+    }
+  ],
+  "dimensions_covered": [
+    "baseline",
+    "candidate",
+    "host",
+    "provider",
+    "rights",
+    "vuln"
+  ],
+  "all_mutations_refused": true,
+  "baseline_admits": true,
+  "unit_tests": [
+    {
+      "test": "test_complete_pins_admit",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_missing_host_parity_refuses",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_unknown_parity_refuses",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_missing_licence_refuses",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_unknown_vulnerability_refuses",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_malformed_candidate_refuses",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_missing_runtime_refuses",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_third_party_dependency_refuses",
+      "outcome": "PASS"
+    }
+  ],
+  "unit_tests_all_pass": true,
+  "verdict": "EACH_DIMENSION_FAIL_CLOSED"
+}
