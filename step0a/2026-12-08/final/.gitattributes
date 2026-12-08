@@ -1,5 +1,4 @@
+ambp/** -text
 control-pack/** text eol=lf
 pointers/** text eol=lf
-README.md text eol=lf
-CONTROL-SHA256.txt text eol=lf
-ambp/** -text
+*.md text eol=lf
