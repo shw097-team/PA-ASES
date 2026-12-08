@@ -53,3 +53,17 @@
 - 結果：2 PASS（CTRL01:BX01、BX02）、0 FAIL、63 HOLD。
 - 明細與每案 missing evidence：`delivery/WORK-INDEPENDENT-REVIEW-R25.json`。
 - 這是獨立技術意見，不是正式 JQ/authority 簽署；正式 verdict 仍 226/291，不把 2 PASS 逕行加計。
+
+
+## R25 續（2026-12-09）— 逐案凍結預期、可裁決材料與 fail-closed 閘門
+- 新增 `evidence/CASE-DOCKET-R25.json`／`.md`：65/65 案均含**逐字凍結預期**（權威 `acceptance/cases.tsv`）、權威錨點、證據清單（存在性＋SHA256 驗證）、殘餘缺口與關閉條件。
+- 新增 `delivery/ADJUDICATION-SIGNOFF-R25.md`：單一逐案簽署表（PASS/FAIL/HOLD＋依據＋簽署識別），供具權限之獨立裁決者使用。
+- 新增 `evidence/BX03-REGRESSION-R25.json`：vN `c86e658`／run `48101949380` 與 vN+1 `5a4fa07`／run `48105580467` 的 trusted/oracle digest 全同、226 案 exact set 相同、0 變更、全數 ACCEPTED。
+- 新增 `evidence/BX08-REPAIR-DIFF-R25.json`（故障碼、修補內容、T02 attempt 2 APPLIED、事件序列）與 `evidence/BX09-SAME-VERSION-R25.json`（同版 134/134 檔相符、content_digest 相同、LKG 讀回）。
+- 新增 `evidence/AC-TEST-MATRIX-R25.json`：72 測試、71 PASS、1 環境 skip（有替代覆蓋）、critical fail/skip=0、AC→測試對照。
+- 新增 `evidence/OWNER-INTERVENTION-R25.json`：3 個 TaskRef run、20 事件、owner interventions = 0。
+- 新增 `evidence/RELEASE-GATE-R25.json`：FAIL-CLOSED 釋出閘門，`releasable=false`；35 項必要 gate 皆待獨立裁決，未解 finding 不得被新 PASS 掩蓋。
+- `verify_all`（mission layout）：**PASS 5/5**（status CONSISTENT 0、jq 17/17、dossier 10/10、provenance 7/7、guide 4/4）。
+- 公開 head：`session-2026-12-07-product` @ `5c106fd2e5494a1d4e54d96dd63d8cd725cd2d1b`（PR #8），已遠端讀回。
+- 沿用 Owner 追加要求：Work 相關測試以 Owner 已開 GPT APP 獨立視窗、預設 DeepSeek 模型執行，不另開新視窗。
+- 仍未完成（需外部）：65 案獨立裁決與 J5、Chat/Work plugin 同版安裝、`pa-ase/qualified` required check 與正式 promotion、A08 CR 批准。整體仍 **PARTIAL／HOLD**，不宣告 PRODUCT_QUALIFIED。

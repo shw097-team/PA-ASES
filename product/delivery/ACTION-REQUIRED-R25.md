@@ -25,7 +25,7 @@
 
 1. 以真正隔離的管理 principal 登入 `https://github.com/shw097-team/PA-ASES`；不沿用 Maker token。
 2. 讀回目前實際 default/ref、main 與 trust-root ruleset、required checks、environment reviewers 與 ancestry；確認 `28907936` 仍 Active、bypass 為空。
-3. 以已核准的固定可信程式處理 promotion：只接受精確 candidate `6799fcd…`、run `48105580467`、artifact digest 與 `RESULT-MANIFEST`；在受保護環境完成 ancestry/序列化/ref 更新，不得由輸入 ref 決定持秘密執行的程式。
+3. 以已核准的固定可信程式處理 promotion：只接受 release authority 指定、且已受保護 PASS 的精確 candidate／run／artifact digest／`RESULT-MANIFEST`。目前合格主體（三者皆 J1–J4 true）：`5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e`／run `48105580467`（B5 自更新 vN+1，建議交付主體）、`c86e658234d050f2262f52d8ac030074f9b6503d`／run `48101949380`（vN）、`4765ad129dfc34542bda19543abd944c478f2670`／run `48086973977`（flat）。`6799fcd` 僅為歷史，不得作為主體；在受保護環境完成 ancestry/序列化/ref 更新，不得由輸入 ref 決定持秘密執行的程式。
 4. 部署 `product/delivery/W1-qualified-check-job.yml` 與平台 `pa-ase/qualified` required check；required check 必須綁 exact subject/source/merge SHA，並以缺 check、錯來源、錯 SHA、skip/cancel、stale/tamper 負測。
 5. 成功讀回：main 新 SHA、`pa-ase/qualified` 的 exact subject/source/結論、ruleset 仍 Active、trust-root 未被改寫、LKG 可回復。
 6. 失敗或 Unknown：保留保護與舊 LKG，先 reconcile 再重試；不得為排除失敗而停保護。
@@ -69,9 +69,9 @@
 
 ## E. 65 案逐案裁定
 
-**現況**：截至 R24，39/65 有可驗證綁定，26 案仍缺；所有裁定仍需 Maker 以外的獨立身分。
+**現況**：R25 已產出 `evidence/CASE-DOCKET-R25.json`／`.md`：65/65 均含**逐字凍結預期**（權威 `acceptance/cases.tsv`）、權威錨點、證據清單（存在性與 SHA256 已驗證）、殘餘缺口與關閉條件。簽署表：`delivery/ADJUDICATION-SIGNOFF-R25.md`。仍全部需 Maker 以外的獨立身分裁決。
 
-**需要**：獨立裁決者依 `evidence/REMAINING-ADJUDICATION.json` 與 `ADJUDICATION-DOSSIER.json` 逐 ID 核定 exact subject／scope／fixture／oracle／runner／run／attempt／raw／freshness；缺、重複、foreign、skip、tamper、stale 一律 HOLD 受影響責任。
+**需要**：獨立裁決者依 `evidence/CASE-DOCKET-R25.json`（含凍結預期與證據 digest）、`REMAINING-ADJUDICATION.json` 與 `ADJUDICATION-DOSSIER.json` 逐 ID 核定 exact subject／scope／fixture／oracle／runner／run／attempt／raw／freshness；缺、重複、foreign、skip、tamper、stale 一律 HOLD 受影響責任。
 
 **成功讀回**：新版 adjudication 的逐案 verdict、分母仍 291、無 UNRESOLVED。
 
@@ -101,3 +101,17 @@
 - 結果：2 PASS（CTRL01:BX01、BX02）、0 FAIL、63 HOLD。
 - 明細與每案 missing evidence：`delivery/WORK-INDEPENDENT-REVIEW-R25.json`。
 - 這是獨立技術意見，不是正式 JQ/authority 簽署；正式 verdict 仍 226/291，不把 2 PASS 逕行加計。
+
+
+## G. R25 新增可裁決材料（Maker 已完成，僅待獨立裁決）
+
+- `evidence/CASE-DOCKET-R25.json`／`.md`：65 案凍結預期＋證據＋缺口＋關閉條件（65/65 證據齊備）。
+- `delivery/ADJUDICATION-SIGNOFF-R25.md`：單一逐案簽署表（PASS/FAIL/HOLD＋依據＋簽署識別）。
+- `evidence/BX03-REGRESSION-R25.json`：vN/vN+1 受保護 run 的 trusted/oracle digest 全同、226 案 exact set 相同、0 變更。
+- `evidence/BX08-REPAIR-DIFF-R25.json`：注入故障碼、修補內容、T02 attempt 2 APPLIED、完整事件序列。
+- `evidence/BX09-SAME-VERSION-R25.json`：同版交付與安裝 134/134 檔逐檔相符、content_digest 相同、LKG 讀回。
+- `evidence/AC-TEST-MATRIX-R25.json`：72 測試（71 PASS／1 環境 skip 且有替代覆蓋）、AC→測試對照、critical fail/skip=0。
+- `evidence/OWNER-INTERVENTION-R25.json`：實測 3 個 TaskRef run、20 事件、owner interventions = 0。
+- `evidence/RELEASE-GATE-R25.json`：FAIL-CLOSED 釋出閘門；目前 `releasable=false`（未解 finding 不得被新 PASS 掩蓋）。
+
+公開 head：`session-2026-12-07-product` @ `5c106fd2e5494a1d4e54d96dd63d8cd725cd2d1b`（PR #8）。
