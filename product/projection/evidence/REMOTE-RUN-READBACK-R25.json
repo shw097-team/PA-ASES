@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "kind": "PROTECTED_RUN_READBACK",
+  "recorded_at_taipei": "2026-12-08T23:05:00+08:00",
+  "repository": "shw097-team/PA-ASES",
+  "run": {
+    "id": 47987479003,
+    "name": "qualification-trigger",
+    "event": "repository_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+    "head_branch": "main",
+    "run_attempt": 1,
+    "created_at": "2026-12-08T04:33:30Z",
+    "updated_at": "2026-12-08T04:34:53Z",
+    "html_url": "https://github.com/shw097-team/PA-ASES/actions/runs/47987479003"
+  },
+  "jobs": [
+    {
+      "name": "qualify / product subject (unprivileged)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T04:33:32Z",
+      "completed_at": "2026-12-08T04:34:20Z"
+    },
+    {
+      "name": "qualify / trusted evaluation",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T04:34:23Z",
+      "completed_at": "2026-12-08T04:34:36Z"
+    },
+    {
+      "name": "qualify / attested result",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T04:34:39Z",
+      "completed_at": "2026-12-08T04:34:52Z"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "candidate-result",
+      "size_in_bytes": 6076,
+      "digest": "sha256:7ced7eee11d2b14f54c213739a2a5d5e25c9ecf25cbfaf8a9f233f22c2fcf7f9",
+      "expired": false
+    },
+    {
+      "name": "product-subject",
+      "size_in_bytes": 14576565,
+      "digest": "sha256:a4c1f482456f46438d4a5483d7b5b6e5a51192f0980fe67c40dc1d9b223603d3",
+      "expired": false
+    },
+    {
+      "name": "attested-result",
+      "size_in_bytes": 6076,
+      "digest": "sha256:757d6b0b26f4ae89196e37110cd2091325f499b3a8902a72ff0f2467a0a9965b",
+      "expired": false
+    }
+  ],
+  "candidate_check_runs": [],
+  "candidate": "78f34ea75fd05ef6dbeccc5710338e05d7fbbca6",
+  "verdict": "PASS_READBACK"
+}
