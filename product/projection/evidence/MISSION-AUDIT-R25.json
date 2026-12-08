@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "kind": "MISSION_AUDIT_R25",
+  "recorded_at_taipei": "2026-12-09T07:30:00+08:00",
+  "objective": "PA-ASES-NATIVE-CONSTRUCTION: privately usable, host-buildable, independently verifiable, self-hosting, rebuildable, recoverable first version delivering PRODUCT_QUALIFIED -> DELIVERED -> CLOSED",
+  "rows": [
+    {
+      "requirement": "B3 native build",
+      "status": "PROVEN",
+      "evidence": [
+        "evidence/B3-EVIDENCE.json",
+        "evidence/chain-output.json"
+      ],
+      "note": ""
+    },
+    {
+      "requirement": "B4 PoC0 full 50",
+      "status": "PROVEN",
+      "evidence": [
+        "evidence/B4-EVIDENCE.json",
+        "evidence/QUALIFICATION-B4-78-FORMAL.json"
+      ],
+      "note": ""
+    },
+    {
+      "requirement": "B5 vN -> vN+1 self-update",
+      "status": "PROVEN",
+      "evidence": [
+        "evidence/B5-SELFHOST-VNEXT-R25.json",
+        "evidence/QUALIFICATION-R25-VNEXT-FINAL.json"
+      ],
+      "note": ""
+    },
+    {
+      "requirement": "B6 clean rebuild",
+      "status": "PROVEN",
+      "evidence": [
+        "evidence/B6-VNEXT-REBUILD.json"
+      ],
+      "note": ""
+    },
+    {
+      "requirement": "B7 closing package",
+      "status": "PARTIAL",
+      "evidence": [
+        "evidence/CLOSED-CHECKLIST.md",
+        "evidence/B7-CLOSING-PACKAGE.json"
+      ],
+      "note": "closing package exists; plugin-specific host delivery remains"
+    },
+    {
+      "requirement": "S01-S12 slices",
+      "status": "PARTIAL",
+      "evidence": [
+        "evidence/SLICE-EXIT-AUDIT-R25.json"
+      ],
+      "note": "chain complete ['S01', 'S02', 'S03', 'S06', 'S09']; missing ['S04', 'S05', 'S12']; dependency-blocked ['S07', 'S08', 'S10', 'S11']"
+    },
+    {
+      "requirement": "291-case denominator",
+      "status": "PARTIAL",
+      "evidence": [
+        "evidence/QUALIFICATION-R25-MAINLINE.json",
+        "evidence/CASE-DOCKET-R25.json"
+      ],
+      "note": "226 protected ACCEPTED + 65 docketed; formal verdict remains 226/291"
+    },
+    {
+      "requirement": "G/AC gates",
+      "status": "PARTIAL",
+      "evidence": [
+        "evidence/RELEASE-GATE-R25.json"
+      ],
+      "note": "fail-closed; 35 mandatory gates pending independent adjudication"
+    },
+    {
+      "requirement": "AC-Q/AC-S domain",
+      "status": "EVIDENCE_COMPLETE",
+      "evidence": [
+        "evidence/AC-QS-MAPPING-R25.json"
+      ],
+      "note": "22/22 ACCEPTED in the protected run; scope/CR decisions remain"
+    },
+    {
+      "requirement": "BX01-BX10",
+      "status": "PARTIAL",
+      "evidence": [
+        "evidence/BX01-10-R25.json",
+        "evidence/WORK-INDEPENDENT-REVIEW-R25E.json"
+      ],
+      "note": "9 proven/1 partial per matrix; Work advisory now PASS for BX08/BX09; BX03/BX07 remain"
+    },
+    {
+      "requirement": "D01-D18",
+      "status": "PARTIAL",
+      "evidence": [
+        "evidence/D01-D18-R25.json/D01-D18.json"
+      ],
+      "note": "counts {'proven': 12, 'proven_local': 6, 'partial': 0, 'hold': 0}; plugin-specific install not proven"
+    },
+    {
+      "requirement": "JQ five dimensions",
+      "status": "PARTIAL",
+      "evidence": [
+        "evidence/JQ-5D-R25.json"
+      ],
+      "note": "J1-J4 true; J5 PENDING_INDEPENDENT_SIGNOFF; conjunction NOT_PASS"
+    },
+    {
+      "requirement": "Chat compiler host",
+      "status": "PROVEN_LOCAL",
+      "evidence": [
+        "evidence/CHAT-COMPILER-NATIVE-R25.json"
+      ],
+      "note": ""
+    },
+    {
+      "requirement": "Work builder host",
+      "status": "PROVEN_LOCAL",
+      "evidence": [
+        "evidence/CHAT-WORK-HOST-R25.json"
+      ],
+      "note": "real Work build with 6 tests; plugin-specific install not proven"
+    },
+    {
+      "requirement": "Codex host",
+      "status": "PROVEN",
+      "evidence": [
+        "evidence/CODEX-HOST-READBACK-R25-FINAL.json",
+        "evidence/CODEX-HOST-INSTALL.json"
+      ],
+      "note": ""
+    },
+    {
+      "requirement": "vN->vN+1 qualified",
+      "status": "PROVEN",
+      "evidence": [
+        "evidence/QUALIFICATION-R25-VNEXT-FINAL.json"
+      ],
+      "note": ""
+    },
+    {
+      "requirement": "mainline promotion subject",
+      "status": "PROVEN",
+      "evidence": [
+        "evidence/QUALIFICATION-R25-MAINLINE.json"
+      ],
+      "note": "tree identical to vN+1; parented on main"
+    },
+    {
+      "requirement": "delivery install/rollback",
+      "status": "PROVEN",
+      "evidence": [
+        "evidence/INSTALL-VERIFY-R25-TASKREF.json/INSTALL-VERIFY.json",
+        "evidence/BX09-SAME-VERSION-R25.json"
+      ],
+      "note": ""
+    },
+    {
+      "requirement": "promotion",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": [
+        "evidence/PROMOTION-READINESS-R25.json"
+      ],
+      "note": "ancestry resolved; only pa-ase/qualified required check + isolated management surface remain"
+    },
+    {
+      "requirement": "A08 errata",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": [
+        "evidence/A08-READINESS-ROOT-CAUSE-2026-12-08.json"
+      ],
+      "note": "root cause identified; formal CR approval/readmission external"
+    },
+    {
+      "requirement": "findings",
+      "status": "PARTIAL",
+      "evidence": [
+        "evidence/FINDINGS-CLOSURE-R25.json"
+      ],
+      "note": "{'FIXED': 12, 'OPEN': 2}"
+    },
+    {
+      "requirement": "owner usability witness",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": [
+        "product/delivery/USER-GUIDE.md"
+      ],
+      "note": "non-engineer start-to-use witness is Owner-side"
+    }
+  ],
+  "counts": {
+    "PROVEN": 8,
+    "PARTIAL": 8,
+    "EVIDENCE_COMPLETE": 1,
+    "PROVEN_LOCAL": 2,
+    "BLOCKED_EXTERNAL": 3
+  },
+  "formal_state": {
+    "verdict": "226/291",
+    "jq": "NOT_PASS (J1-J4 true, J5 pending)",
+    "product_stage": "PARTIAL_HOLD",
+    "deliverable": false
+  },
+  "blocking_external": [
+    "authorised independent adjudication of the 65 cases and J5",
+    "pa-ase/qualified required check deployment and isolated management promotion",
+    "A08 errata CR approval",
+    "Chat/Work plugin-specific install (Owner consent)",
+    "Owner non-engineer usability witness"
+  ],
+  "verdict": "NOT_COMPLETE",
+  "rule": "no requirement is marked PROVEN without a referenced artifact; external dependencies are marked BLOCKED_EXTERNAL, never PASS"
+}
