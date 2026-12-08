@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "CALIBRATION_LOCAL",
+  "generated_at": "2026-12-08T09:55:00+0800",
+  "scope": "product-thin",
+  "candidate_sha": "63432c5ae982f137129459d59905b30521a8ef46",
+  "harness_cases": 225,
+  "verdict": "PASS",
+  "cases_passed": 225,
+  "new_case": {
+    "case_id": "CTRL01:PB-G08",
+    "exit": 0,
+    "observed": {
+      "packs": [
+        "pack01",
+        "pack02",
+        "pack03",
+        "pack04"
+      ],
+      "dag_rows": 12,
+      "profiles": 7,
+      "hermes": [],
+      "source_ids": [
+        "SRC05:L56",
+        "REQ-018"
+      ],
+      "tamper": "PaAsesError:MISSING_MEMBER",
+      "digest_len": 64
+    }
+  },
+  "environment": {
+    "os": "Windows",
+    "line_endings": "candidate materialised with LF normalisation"
+  }
+}

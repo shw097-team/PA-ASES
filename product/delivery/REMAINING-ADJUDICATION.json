@@ -2,12 +2,12 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 224,
-  "remaining": 67,
+  "executed": 225,
+  "remaining": 66,
   "counts": {
     "HUMAN_REQUIRED": 15,
     "EVIDENCE_AVAILABLE": 11,
-    "PARTIAL_EVIDENCE": 11,
+    "PARTIAL_EVIDENCE": 10,
     "AGGREGATE_PENDING": 2,
     "HOST_REQUIRED": 6,
     "EXECUTED_ELSEWHERE": 20,
@@ -389,14 +389,6 @@
       "status": "EXECUTED_ELSEWHERE",
       "evidence": "CTRL01:AC06",
       "blocker": "one writer/controller/state covered"
-    },
-    {
-      "case_id": "CTRL01:PB-G08",
-      "expected": "四 PACK、A0–A6、規格 refs、B/PB、profiles/Hermes 邊界、原始 ID",
-      "class": "BLUEPRINT",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "four packs/AC01",
-      "blocker": "A0-A6/profile boundary audit pending"
     },
     {
       "case_id": "CTRL01:PB-G09",
