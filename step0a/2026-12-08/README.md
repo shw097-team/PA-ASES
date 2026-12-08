@@ -12,6 +12,7 @@ Contents:
 - `control-pack/` — full replacement control pack `r2.1`, unique GOAL, continuation thin prompt
 - `ambp/` — A01–A08 design/contract candidate files, candidate CR, delta manifest, unified diff
 - `ADOPTION-SUMMARY.md` — adoption/verification summary, exact hashes, HOLDs, rollback
+- `W0-HANDOFF.md` / `ACTION-REQUIRED-public-push.md` / `VERIFICATION.json` — W0 takeover, push hold, machine-readable evidence
 
 This public projection is sanitized: local credential paths are replaced with
 `<R>` / `<LOCAL-CREDENTIAL-STORE>`. The exact private originals remain in the

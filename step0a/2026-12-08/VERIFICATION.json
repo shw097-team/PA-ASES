@@ -1,0 +1,90 @@
+{
+  "step": "STEP 0A",
+  "date": "2026-12-08",
+  "status": "PARTIAL",
+  "reason": "four artifacts, verification and local candidate commit complete; public push awaits Owner approval and has not occurred",
+  "source_hashes": {
+    "S": "e9fd0b54e96279f6936469f25afe793df4976041567910f121ec6ce5e4c6503d",
+    "r2_control_pack": "cb8e70b8b877156a1d39421845333fcfbd9637d63bff9cf4b8c029ca0f23b2fb",
+    "old_goal": "98497cecbe1d8eaa7880a0d1822e2140a2786126a52165400d7b5e2e570d459c",
+    "old_thin_prompt": "a96dd1de454e28677aab5a57939bf02f33e59ae13ea6d269a2e23b81302dfad1",
+    "repair_thin_prompt": "a7b0d952fa63b46dde4665411881ecf5ed0999023a1f8bab0b1a33e4ddd4b60f"
+  },
+  "ambp": {
+    "active_target_revision": "2026.12.05-local.4",
+    "active_target_pb": "BOOTSTRAP_READY",
+    "active_target_md_pb": "PRE_BOOTSTRAP_HOLD",
+    "canonical_spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+    "requirements": 27,
+    "scenarios": 156,
+    "cases": 291,
+    "unique_case_ids": 291,
+    "phase_case_bindings": 291,
+    "slices": 12
+  },
+  "b2_manifest": {
+    "ok": 51,
+    "total": 52,
+    "bad": [
+      {
+        "path": "b2/READINESS.md",
+        "expected": {
+          "bytes": 3595,
+          "sha256": "b07906086ddd69039e328362ade4f54570d387c40fbbed3bf1116eddddb3cbc0"
+        },
+        "actual": {
+          "bytes": 3658,
+          "sha256": "b305fcff1a26fae47f5742bf2d5a47d8280f20b40d8e0e2bf664e982cfd78800"
+        }
+      }
+    ]
+  },
+  "candidate": {
+    "root": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\PA-ASES_AMBP\\candidates\\2026.12.08-STEP0A-r1",
+    "status": "PROPOSED",
+    "canonical_spec_changed": false,
+    "active_target_changed": false,
+    "diff_applied_to_base_matches_candidate": true,
+    "diff_apply_note": "applied with git apply; hashes match after CRLF->LF normalization"
+  },
+  "delivery_hashes": {
+    "control_pack_r2.1": "51675bc7aa7701cb4929531e3470dc3e946c248987fc6b55d28d962c1fe80520",
+    "goal": "2acaa4b56a4961e2398986eafb1cffa5bb0de7c73c8d93604db137246d602703",
+    "thin_prompt": "07ff336c66e06cb092cd280c83ed276295f821094f85ed3222a29e46c9b6d368",
+    "adoption_summary": "de3cd79fc0badbfbbc9dfbb6a130c035ae57953a4462cd5b12ec419f1d59a91f"
+  },
+  "verification": {
+    "openspec_version": "2.0.0",
+    "openspec_local4": "PASS",
+    "openspec_candidate_design_in_full_change": "PASS",
+    "public_sums": {
+      "ok": 11,
+      "bad": 0
+    },
+    "secret_hits": 0,
+    "active_files_unchanged": {
+      "PA-ASES_施工實作_ODD-SDD_工作流控制包_r2.md": true,
+      "PA-ASES_新SESSION_GOAL.md": true,
+      "PA-ASES_新SESSION_啟動薄PROMPT.md": true
+    },
+    "bundle_verify": "ok; contains f021acc4b645fc5aa7c75620da1581323157591c; tree b339eb0e35a48d8a87571f5adb613349b382768d",
+    "patch_apply": "ok; 6 commits; tree b339eb0e35a48d8a87571f5adb613349b382768d"
+  },
+  "git": {
+    "branch": "step0a/repair-2026-12-08",
+    "head": "f021acc4b645fc5aa7c75620da1581323157591c",
+    "base": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+    "worktree": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\worktrees\\step0a-2026-12-08",
+    "remote_write": false,
+    "remote_main": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+    "remote_trust_root": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "remote_step0a_branch": "404 not found"
+  },
+  "holds": [
+    "public push awaits explicit Owner approval; no remote write occurred",
+    "A05 formal promotion and required-check deployment need an isolated authorized management surface",
+    "A08 b2/READINESS.md mismatch needs authoritative cause, approval and readmission",
+    "ACTIVE-TARGET.json pb=BOOTSTRAP_READY conflicts with ACTIVE-TARGET.md PRE_BOOTSTRAP_HOLD",
+    "canonical spec change not attempted; any true behavioral contradiction needs a separate CR"
+  ]
+}
