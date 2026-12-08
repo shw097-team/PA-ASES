@@ -61,3 +61,11 @@ bindings、status 與文件更新；不使用 admin PAT、不停用 ruleset。
 - 不縮 291 分母、不放寬 expected、不以案例數代替 slice 退出。
 - Maker 不得自核 Oracle、不得持有或使用管理憑證、不得宣稱 F1 已解。
 - Artifact bytes 不公開；只公開 SHA 與 binding 證據。
+
+## R24 宿主與接縫現況（2026-12-08 深夜）
+
+- Chat：外掛 **0.3.0** 已發布；產出的四 PACK 曾以 byte 級重算全部相符；`delivery/tools/chat_bundle.py` 以保留 PACK bytes、只補 envelope 的方式讓 `pa_ases import` PASS（bundle `4901dd05…`）。
+- 合約 fixture：`import` PASS（`176957b5…`）；`dag.tsv` 無依賴必須留空，寫 `-` 會被讀成未知依賴。
+- 執行器：`execute --bundle … --max-tasks 3` 可依 DAG 推進 S01→S02→S03；**不給 `--bundle` 時 S02 會 `MISSING_MEMBER: 沒有 bundle`**；重跑同一根不會重複套用 S01。
+- Work：本地 GPT App（OpenCode Go · DeepSeek V4.1 Flash）有產物，但自訂 `T01` 不在註冊表，**引擎路徑未證**；需改以正式切片＋`--bundle` 重跑。
+- 證據：`CHAT-FUNCTIONAL-R24.json`、`CHAT-WORK-HOST-UPDATE-R24.json`、`RESUME-IDEMPOTENCE-R24.json`、`CONTRACT-IMPORT-VALIDATION.json`。
