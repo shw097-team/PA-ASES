@@ -344,6 +344,11 @@
       "bytes": 1858
     },
     {
+      "path": "evidence/INSTALL-VERIFY-R25-TASKREF.json",
+      "sha256": "cf5dedabbe39398ac4a7a9c820199a05ff2d7c09caa1b46961772423ab26738b",
+      "bytes": 372
+    },
+    {
       "path": "evidence/INSTALL-VERIFY.json",
       "sha256": "8c7c9c028491b42c9c5d5b7bc94aa9bbbf577111617d25d9a08d73d51c07c5b5",
       "bytes": 372
