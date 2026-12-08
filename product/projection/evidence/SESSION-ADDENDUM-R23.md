@@ -52,3 +52,6 @@
 ## O2D 九次完成
 - A 3/3、B-core 3/3、B-qualified 3/3；12 指標全量、硬 gate 全真；report MEASURED。
 - OVE 由 NOT_MEASURED 轉為資料已量測；JQ 仍需獨立裁決。
+
+## vN→vN+1 同鏈證據
+- vN `79850e1`（run 47958454241）與 vN+1 `78f34ea`（run 47987479003）皆為受保護 226/226 PASS；D11/BX03 已消費此同鏈證據。

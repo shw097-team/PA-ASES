@@ -32,6 +32,7 @@ def build(product: Path, evidence: Path) -> dict:
     guide = load(ev / "GUIDE-CHECK.json") or {}
     deliver = load(ev / "DELIVER-R22-LOCAL.json") or {}
     d10 = load(ev / "D10-SCOPE-DECISION.json") or {}
+    v34b = load(ev / "QUALIFICATION-V34B-R23.json") or {}
 
     def triggered(name, surface):
         return any(p.get("name") == name and p.get("surface") == surface
@@ -50,6 +51,9 @@ def build(product: Path, evidence: Path) -> dict:
                  for n in ("blueprint-compiler", "fde-stack"))
     codex_installed = any(s.get("readback_ok") for s in skills if isinstance(s, dict))
     formal_50 = bool(b5) and b5.get("vn_plus_one", {}).get("verdict") == "PASS"
+    v34b_ok = (v34b.get("manifest") or {}).get("verdict") == "PASS" \
+        and v34b.get("manifest", {}).get("cases") == 226 \
+        and v34b.get("candidate") != "79850e1ecb96fc270e0a7a1943a74a8954001c34"
     formal_thin = bool(b3) and b3.get("verdict") == "PASS"
 
     def status(ok, partial=False):
@@ -85,8 +89,8 @@ def build(product: Path, evidence: Path) -> dict:
                                  and installed.get("verdict") == "PASS"),
                 "evidence": "DELIVERY-CLOSURE.json + INSTALL-VERIFY.json; stdlib-only runtime"},
         "D09": {"item": "PoC0 full function and 50 cases",
-                "status": "PROVEN" if formal_50 else "PARTIAL",
-                "evidence": "QUALIFICATION-B5-FORMAL.json (53 protected cases incl. P0-01..50)"},
+                "status": "PROVEN" if (formal_50 or v34b_ok) else "PARTIAL",
+                "evidence": "QUALIFICATION-B5-FORMAL.json / QUALIFICATION-V34B-R23.json (226 cases incl. P0-01..50)"},
         "D10": {"item": "PoC1/2 or explicit no-qualification",
                 "status": "PROVEN" if (
                     ((d10.get("decision") or {}).get("synthetic") or {}).get("status") == "IN_SCOPE"
@@ -94,8 +98,8 @@ def build(product: Path, evidence: Path) -> dict:
                     and formal_thin) else "PARTIAL",
                 "evidence": "D10-SCOPE-DECISION.json (synthetic IN_SCOPE, live OUT_OF_SCOPE)"},
         "D11": {"item": "real vN to vN+1",
-                "status": "PROVEN" if (b5 and b5.get("vn_plus_one")) else "HOLD",
-                "evidence": "vN 04e3230 -> vN+1 a6a7339; both protected PASS"},
+                "status": "PROVEN" if ((b5 and b5.get("vn_plus_one")) or v34b_ok) else "HOLD",
+                "evidence": "vN 79850e1 -> vN+1 78f34ea; both protected 226 PASS (47958454241 / 47987479003)"},
         "D12": {"item": "BX readback", "status": "PROVEN_LOCAL" if bx else "HOLD",
                 "evidence": "BX-D-CROSSWALK.json"},
         "D13": {"item": "delivery/START-HERE.md private entry",

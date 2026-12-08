@@ -26,10 +26,14 @@ def main(product: Path, evidence: Path, out: Path) -> int:
     sh20 = load(ev / "SELFHOST-R20.json")
     sh20run = load(ev / "SELFHOST-R20-RUN.json")
     clean = load(ev / "CLEAN-REBUILD-R23.json")
+    v34b = load(ev / "QUALIFICATION-V34B-R23.json")
     sk = load(ev / "SKILL-INSTALL.json")
     seam = load(ev / "GITHUB-SEAM-CHECK.json")
     b5 = load(ev / "QUALIFICATION-B5-FORMAL.json")
     formal_b5 = bool(b5) and (b5.get("vn_plus_one") or {}).get("verdict") == "PASS"
+    v34b_ok = bool(v34b) and v34b.get("manifest", {}).get("verdict") == "PASS" \
+        and v34b.get("candidate") == "78f34ea75fd05ef6dbeccc5710338e05d7fbbca6" \
+        and v34b.get("manifest", {}).get("cases") == 226
     selfhost_ok = bool(sh) or bool(sh20)
     bx02_ok = bool(sh and (sh.get("vn") != sh.get("vn_plus_one"))) or bool(
         sh20 and (sh20.get("vn") or {}).get("bundle")
@@ -53,14 +57,14 @@ def main(product: Path, evidence: Path, out: Path) -> int:
 
     bx = {
         "BX01": {"check": "vN scope/qualification usable for self construction",
-                 "status": "PROVEN" if formal_b5 else status(bool(sh) and (sh or {}).get("verdict") == "PASS_LOCAL"),
-                 "evidence": "QUALIFICATION-B5-FORMAL.json"},
+                 "status": "PROVEN" if (formal_b5 or v34b_ok) else status(bool(sh) and (sh or {}).get("verdict") == "PASS_LOCAL"),
+                 "evidence": "QUALIFICATION-B5-FORMAL.json / QUALIFICATION-V34B-R23.json"},
         "BX02": {"check": "vN entry generates an observable self change (bundle vN+1)",
                  "status": status(bx02_ok),
                  "evidence": "SELFHOST-R20.json / selfhost revise step"},
         "BX03": {"check": "vN+1 verified with same oracle and regression",
-                 "status": "PROVEN" if formal_b5 else status(bool(sh) and (sh or {}).get("steps", {}).get("assure", {}).get("verdict") == "PASS"),
-                 "evidence": "protected vN+1 run 47819543834"},
+                 "status": "PROVEN" if (formal_b5 or v34b_ok) else status(bool(sh) and (sh or {}).get("steps", {}).get("assure", {}).get("verdict") == "PASS"),
+                 "evidence": "protected vN+1 run 47819543834 / v34b run 47987479003"},
         "BX04": {"check": "permanent pins recorded (core manifest, dist digest)",
                  "status": status(bx04_ok),
                  "evidence": "core/manifest.json, SELFHOST-R20 dist_digest"},
