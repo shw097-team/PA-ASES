@@ -24,8 +24,8 @@
     },
     "D05": {
       "item": "GPT adapter differences and fallback",
-      "status": "PARTIAL",
-      "evidence": "CHAT-WORK-INSTALL.json; HOST-PROBE-CODEX.json"
+      "status": "PROVEN_LOCAL",
+      "evidence": "Real Chat web PACK JSON -> chat_bundle fallback; Work web workspace build; Codex TaskRef build; host probe differences recorded (Chat/Work LIMITED, Codex VERIFIED)"
     },
     "D06": {
       "item": "approved blueprint + native spec/ADR/trace",
@@ -95,8 +95,8 @@
   },
   "summary": {
     "proven": 12,
-    "proven_local": 5,
-    "partial": 1,
+    "proven_local": 6,
+    "partial": 0,
     "hold": 0
   },
   "note": "Chat/Work count as PROVEN only with functional_evidence; metadata-only triggers are PARTIAL"
