@@ -142,3 +142,19 @@
 - 受保護 run `48127261693`（scope `product-r25-mainline`）**PASS**：226 案、trace 291、product_subject required/ok/required_checks_ok 全 true、J1–J4 true。證據 `evidence/QUALIFICATION-R25-MAINLINE.json`。
 - `promote_safe` 以新候選重跑：**ancestor=true、fast-forward 可行**；NO_GO 僅剩 `REQUIRED_CHECK_NOT_ENFORCED/NOT_SUCCESS/SOURCE/SUBJECT`。加上 required check 後即 **GO**（`evidence/PROMOTION-READINESS-R25.json`）。
 - 根因：候選歷史根 `78f34ea` 與 main 根 `552040e` 不同（無共同祖先），故原本無法 fast-forward；以「同樹重掛父提交」解決，未改任何產品內容。
+
+
+### 更新（2026-12-09 10:00）：main 由 PR 規則保護，promotion 必須走 PR 合併
+
+實地讀回 `GET /repos/shw097-team/PA-ASES/rulesets/28904758`：
+
+- 規則：`deletion`、`non_fast_forward`、**`pull_request`**（必要核准 0；允許 merge／squash／rebase）
+- `bypass_actors: []`、`enforcement: active`、**沒有** `required_status_checks` 規則
+- 舊式 branch protection API 回 404（以 ruleset 為準）
+
+因此：
+
+1. **直接 PATCH `refs/heads/main` 會被拒**；必須從候選分支開 PR 再合併。
+2. 執行器已改為 PR 流程：`promote_apply.py`（11/11 測試）——verify GO → live main 相符 → ruleset active／無 bypass／含 PR 規則 → fast-forward → PR head 等於候選 → `merge_method=merge` → 讀回 main 等於 merge commit 且 **tree 等於合格樹**。
+3. `pa-ase/qualified` 目前**不在** ruleset 中；若要成為 required check，需管理面新增規則（此為治理決定，非 Maker 可代）。
+4. 證據：`evidence/MAIN-RULESET-R25.json`、`evidence/PROMOTE-APPLY-R25.json`、`evidence/PROMOTION-READINESS-R25.json`。
