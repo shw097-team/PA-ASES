@@ -144,3 +144,11 @@
 - `evidence/BX01-10-R25.json` 重建：候選改為升格主體 `3743fc7`（同樹 `5a4fa07`），逐項改綁新證據（BX03 回歸、BX08 真實中斷、BX09 digest 對帳、Work 補充 PASS）。
 - 現況：**8 PROVEN＋1 PROVEN_MACHINE（BX03，J5 待簽）＋1 PARTIAL（BX07 Chat/Work plugin）**。
 - 任務台帳同步（BX 列更新）。`verify_all`：PASS 5/5。公開 head：`1bcd5d7`。
+
+
+## R25 續十一（2026-12-09）— 裁決卷宗與簽署表一致性自檢
+- `evidence/DOCKET-CHECK-R25.json`：12 項檢查全 PASS——
+  65 筆、ID 唯一、與剩餘集完全相同、全部在權威 cases.tsv、與受保護 run 的 226 案**無交集**、
+  **凍結預期逐字等於權威 expected**、權威錨點一致、證據全存在、簽署表 65 列且 ID 集合相同、spec sha 與 ACTIVE-TARGET 相符。
+- 意義：Owner／獨立裁決者要簽的那份表，已用獨立程式驗證沒有轉錄錯誤或漏案。
+- `verify_all`：PASS 5/5。公開 head：`c291696`。
