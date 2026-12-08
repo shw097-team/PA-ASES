@@ -215,13 +215,13 @@
     },
     {
       "path": "evidence/CASE-DOCKET-R25.json",
-      "sha256": "504f009c39f3c1dd68742de820b535d41bcfac469dbc55db799cc56700a3a7bd",
-      "bytes": 86881
+      "sha256": "3f6156a6b91d1f551c497012a49571e901667fce09ad7c7e8228122c04162e70",
+      "bytes": 86841
     },
     {
       "path": "evidence/CASE-DOCKET-R25.md",
-      "sha256": "a2ee32b982574022b5259fdf32be02f963e7898ce97e3668cec01991732967bf",
-      "bytes": 38260
+      "sha256": "049403cb4d83ff80376df5e96b856226fdad75dc45f1fce74ac65399675eb036",
+      "bytes": 38221
     },
     {
       "path": "evidence/CHANGE-REQUEST-determinism-r21.md",
@@ -512,6 +512,11 @@
       "path": "evidence/NATIVE-TASKREF-BMK-R25.json",
       "sha256": "1b94e048d3adabe148da9842504d56b9959d8c814967a4f84b5876c728e1380c",
       "bytes": 2538
+    },
+    {
+      "path": "evidence/NEGATIVE-TESTS-R25.json",
+      "sha256": "58b7a1e0e7a74f0df6968e09864c3c79c8683b9799a2c23ac6fa4dc5034d950d",
+      "bytes": 7139
     },
     {
       "path": "evidence/NEW-PROJECT-BMK-R25.json",

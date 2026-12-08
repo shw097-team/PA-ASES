@@ -66,21 +66,21 @@
       "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
       "evidence": [
         {
+          "ref": "evidence/NEGATIVE-TESTS-R25.json",
+          "exists": true,
+          "bytes": 7139,
+          "sha256": "58b7a1e0e7a74f0df6968e09864c3c79c8683b9799a2c23ac6fa4dc5034d950d"
+        },
+        {
           "ref": "evidence/ADMIN-BYPASS-PROBE.json",
           "exists": true,
           "bytes": 1919,
           "sha256": "975b3e66bdcf17d94e4eb6bb02cce1bd66c579cd597ff4e995b4b25f72ecd71c"
-        },
-        {
-          "ref": "evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json",
-          "exists": true,
-          "bytes": 19933,
-          "sha256": "a5b85675142670efddf3eee3a3cdbad5fed472280d32efe63fc73c94940ff180"
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "trusted-source isolation is evidenced by identical trusted_* digests across vN/vN+1 runs; negative test that a PR-side oracle edit is ignored still advisory",
-      "close_condition": "independent adjudicator confirms trusted runner/oracle digests are authoritative"
+      "residual_gap": "co-tampered oracle/manifest and tampered exact set are explicitly rejected by the protected run; trusted digests are equal to the frozen values",
+      "close_condition": "independent adjudicator confirms the negative results"
     },
     {
       "case_id": "SRC04:T22",
@@ -357,20 +357,20 @@
       "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
       "evidence": [
         {
+          "ref": "evidence/NEGATIVE-TESTS-R25.json",
+          "exists": true,
+          "bytes": 7139,
+          "sha256": "58b7a1e0e7a74f0df6968e09864c3c79c8683b9799a2c23ac6fa4dc5034d950d"
+        },
+        {
           "ref": "evidence/ADMIN-BYPASS-PROBE.json",
           "exists": true,
           "bytes": 1919,
           "sha256": "975b3e66bdcf17d94e4eb6bb02cce1bd66c579cd597ff4e995b4b25f72ecd71c"
-        },
-        {
-          "ref": "evidence/QUALIFICATION-R25-VNEXT-FINAL.json",
-          "exists": true,
-          "bytes": 2478,
-          "sha256": "5c7c0cd00fcebcf63e650469485b398d31a2b5cfbb159a09d6a53d15a6d62a3f"
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "protected negatives and bypass probe exist; needs adjudication that they block forged check names",
+      "residual_gap": "all eight metamorphic negatives pass (spec/cases/exact-set/fixture/freeze/oracle-manifest tampering rejected) and the bypass probe rejected direct pushes",
       "close_condition": "independent adjudicator confirms all forgery paths are blocked"
     },
     {
@@ -491,10 +491,10 @@
       "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
       "evidence": [
         {
-          "ref": "evidence/QUALIFICATION-R25-VNEXT-FINAL.json",
+          "ref": "evidence/NEGATIVE-TESTS-R25.json",
           "exists": true,
-          "bytes": 2478,
-          "sha256": "5c7c0cd00fcebcf63e650469485b398d31a2b5cfbb159a09d6a53d15a6d62a3f"
+          "bytes": 7139,
+          "sha256": "58b7a1e0e7a74f0df6968e09864c3c79c8683b9799a2c23ac6fa4dc5034d950d"
         },
         {
           "ref": "evidence/ADMIN-BYPASS-PROBE.json",
@@ -510,7 +510,7 @@
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "maker cannot write protected oracle (ruleset + trusted digests); J5 independent principal not signed",
+      "residual_gap": "control accepted, eight tamper negatives rejected, bypass probe rejected; J5 independent principal not signed",
       "close_condition": "J5 independent principal signature"
     },
     {
@@ -581,8 +581,8 @@
         {
           "ref": "evidence/CASE-DOCKET-R25.json",
           "exists": true,
-          "bytes": 86636,
-          "sha256": "66d2a5915ad62121678f53fd3bb8850bad396fed3283d28cdfe81eb2ca094218"
+          "bytes": 86881,
+          "sha256": "504f009c39f3c1dd68742de820b535d41bcfac469dbc55db799cc56700a3a7bd"
         }
       ],
       "evidence_complete": true,
@@ -1049,10 +1049,10 @@
           "sha256": "9974d30849f3433337cbc4f1eba1b11090ed74cb9ed065cfd01ef36ed77521c6"
         },
         {
-          "ref": "evidence/QUALIFICATION-R25-VNEXT-FINAL.json",
+          "ref": "evidence/NEGATIVE-TESTS-R25.json",
           "exists": true,
-          "bytes": 2478,
-          "sha256": "5c7c0cd00fcebcf63e650469485b398d31a2b5cfbb159a09d6a53d15a6d62a3f"
+          "bytes": 7139,
+          "sha256": "58b7a1e0e7a74f0df6968e09864c3c79c8683b9799a2c23ac6fa4dc5034d950d"
         },
         {
           "ref": "evidence/W1-REQUIRED-CHECK-R23.md",
@@ -1062,7 +1062,7 @@
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "ruleset blocks maker writes; reviewer independence and receipt exist; J5 principal signature absent",
+      "residual_gap": "ruleset blocks maker writes; frozen oracle/cases digests equal expected; J5 principal signature absent",
       "close_condition": "independent principal signature"
     },
     {

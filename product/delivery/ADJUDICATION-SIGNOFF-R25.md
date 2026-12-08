@@ -22,7 +22,7 @@
 | # | Case | 類別 | 凍結預期（verbatim） | 證據 | 裁決 | 依據／備註 |
 |---|---|---|---|---|---|---|
 | 1 | `SRC04:T07` | MEASUREMENT | 量測真正 owner interventions；技術委派不停止 | evidence/OWNER-INTERVENTION-R25.json<br>evidence/S11-TASKREF-RESUME-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
-| 2 | `SRC04:T20` | GOVERNANCE | trusted source 不受 PR 控制，負測同改 Oracle | evidence/ADMIN-BYPASS-PROBE.json<br>evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
+| 2 | `SRC04:T20` | GOVERNANCE | trusted source 不受 PR 控制，負測同改 Oracle | evidence/NEGATIVE-TESTS-R25.json<br>evidence/ADMIN-BYPASS-PROBE.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 3 | `SRC04:T22` | GOVERNANCE | 未解 finding 不被新 PASS 掩蓋 | evidence/FINDINGS-R20.md<br>evidence/STATUS-DRIFT-R23-POST.json<br>evidence/JQ-5D-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 4 | `SRC05:G1` | GATE | 100% required REQ→AC→VER→source；zero dangling/duplicate/矛盾；批准基線 SHA 與來源實存；阻塞 CR=0 | evidence/QUALIFICATION-R25-VNEXT-FINAL.json<br>evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 5 | `SRC05:G3` | GATE | 每個適用 AC 被執行，required tests >0、critical fail/skip=0；oracle frozen；UI/API/migration 適用項真實執行 | evidence/AC-TEST-MATRIX-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
@@ -31,11 +31,11 @@
 | 8 | `SRC05:GS` | GATE | 當前批准 scope 的 domain AC 全過；identity/ontology/policy/restore 明確；CR-06 不得假裝關閉 | evidence/AC-QS-MAPPING-R25.json<br>evidence/o2d-v1/report.json<br>evidence/D01-D18-R25.json/D01-D18.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 9 | `SRC05:G8` | GATE | 所有 applicable mandatory gates PASS 且 fresh、零阻塞 CR、不可變更的 oracle、真正 outcome；不是 task 勾選。取消/skip/空/舊/缺報告或自報一律 FAIL-CLOSED | evidence/RELEASE-GATE-R25.json<br>evidence/PROMOTION-READINESS-R25.json<br>evidence/JQ-5D-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 10 | `SRC05:T10` | HOST | native vs admitted skill→同 fixture/模型/預算；測實際觸發、卸載回退、無雙主控 | evidence/CODEX-HOST-READBACK-R25-FINAL.json<br>evidence/CODEX-HOST-INSTALL.json<br>evidence/D01-D18-R25.json/D01-D18.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
-| 11 | `SRC05:T17` | CI | candidate 修改 workflow/runner/oracle 或偽造 check name→trusted verifier 阻斷；admin bypass probe | evidence/ADMIN-BYPASS-PROBE.json<br>evidence/QUALIFICATION-R25-VNEXT-FINAL.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
+| 11 | `SRC05:T17` | CI | candidate 修改 workflow/runner/oracle 或偽造 check name→trusted verifier 阻斷；admin bypass probe | evidence/NEGATIVE-TESTS-R25.json<br>evidence/ADMIN-BYPASS-PROBE.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 12 | `SRC06:G-INTENT` | GATE | 適用 Owner 意圖全部 trace；RDR 獨立審查；來源/決策類型完整、無關鍵矛盾 | AMBP/governance/intent-trace.tsv<br>AMBP/governance/owner-lines.tsv<br>AMBP/evidence/PATCH-REVIEW.md | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 13 | `SRC06:G-BASELINE` | GATE | 唯一 Writer、合法 Freeze、ORSP readonly、scope/ID/digest 對齊 | evidence/PINS-R25-VNEXT.json<br>AMBP/b2/manifest.json<br>evidence/B6-VNEXT-REBUILD.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 14 | `SRC06:G-HOST` | GATE | 實際 install/invoke、Receiver/admission、permission probe 正負測、surface parity | evidence/CODEX-HOST-READBACK-R25-FINAL.json<br>evidence/CHAT-COMPILER-NATIVE-R25.json<br>evidence/CHAT-WORK-HOST-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
-| 15 | `SRC06:G-INDEPENDENCE` | GATE | maker 無法寫 protected oracle/validator/check source、fresh review、已知缺陷必被拒 | evidence/QUALIFICATION-R25-VNEXT-FINAL.json<br>evidence/ADMIN-BYPASS-PROBE.json<br>evidence/RULESET-28907936-R23.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
+| 15 | `SRC06:G-INDEPENDENCE` | GATE | maker 無法寫 protected oracle/validator/check source、fresh review、已知缺陷必被拒 | evidence/NEGATIVE-TESTS-R25.json<br>evidence/ADMIN-BYPASS-PROBE.json<br>evidence/RULESET-28907936-R23.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 16 | `SRC06:G-VERIFY` | GATE | SBT+IBT 適用 required IDs exact-set、所有必要結果 PASS、raw 一致、真實 E2E | evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json<br>evidence/AC-TEST-MATRIX-R25.json<br>evidence/SBT-IBT-EXACT-SET-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 17 | `SRC06:G-EVIDENCE` | GATE | 完整 candidate/asset/subject/scope/oracle/run/attempt 綁定、來源認證、open findings 閉合 | evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json<br>evidence/promotion-r25-vnext/candidate-result/protected-receipt.json<br>evidence/FINDINGS-CLOSURE-R25.json<br>evidence/CASE-DOCKET-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 18 | `SRC06:G-PROVIDER` | GATE | 必要 lock/license/security/rights、真實 parity、同條件效益、可回復 | evidence/PINS-R25-VNEXT.json<br>evidence/PROVENANCE-R22.json<br>evidence/SECURITY-POSTURE-R25.json<br>evidence/D01-D18-R25.json/D01-D18.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
@@ -52,7 +52,7 @@
 | 29 | `SRC06:T-WRITER` | SECURITY | maker／外部 SDD 嘗試修改凍結 spec/oracle 被拒；合法 CR 才變更 | evidence/ADMIN-BYPASS-PROBE.json<br>evidence/AC10-REAL-DENIAL.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 30 | `SRC06:T-SURFACE` | HOST | Chat/Work/Codex 逐實際宿主安裝、調用、讀檔、交接、卸載恢復；不支援明示 | evidence/CODEX-HOST-READBACK-R25-FINAL.json<br>evidence/CHAT-COMPILER-NATIVE-R25.json<br>evidence/CHAT-WORK-HOST-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 31 | `SRC06:T-DENY` | SECURITY | 實際 Host 拒絕越權檔案、網路、secret、publish、未授權 live；不能自核發 admission | evidence/AC10-REAL-DENIAL.json<br>evidence/promotion-r25-vnext/product-subject.zip | ☐ PASS ☐ FAIL ☐ HOLD |  |
-| 32 | `SRC06:T-INDEP` | GOVERNANCE | maker 不能改 oracle/validator/trusted reporter；Reviewer 不能改 candidate；獨立 principal/receipt | evidence/RULESET-28907936-R23.json<br>evidence/QUALIFICATION-R25-VNEXT-FINAL.json<br>evidence/W1-REQUIRED-CHECK-R23.md | ☐ PASS ☐ FAIL ☐ HOLD |  |
+| 32 | `SRC06:T-INDEP` | GOVERNANCE | maker 不能改 oracle/validator/trusted reporter；Reviewer 不能改 candidate；獨立 principal/receipt | evidence/RULESET-28907936-R23.json<br>evidence/NEGATIVE-TESTS-R25.json<br>evidence/W1-REQUIRED-CHECK-R23.md | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 33 | `SRC06:T-JQ` | GATE | 任一 JQ 維度 FAIL/MISSING 時整體不合格；不做平均 | evidence/JQ-5D-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 34 | `SRC06:T-PIN` | GATE | 未鎖定 provider/rights/vuln/host parity 缺失拒正式採用 | evidence/PINS-R25-VNEXT.json<br>evidence/PIN-GATE-R25.json<br>evidence/PIN-GATE-MATRIX-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |
 | 35 | `SRC06:T-RECOVERY` | EVIDENCE | 有界故障後同 candidate/authorized state resume；quota stop；未知效果先 reconcile | evidence/UNKNOWN-RETRY-R25.json<br>evidence/S11-TASKREF-RESUME-R25.json | ☐ PASS ☐ FAIL ☐ HOLD |  |

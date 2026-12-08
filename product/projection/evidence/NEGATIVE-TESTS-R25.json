@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "kind": "NEGATIVE_TESTS_R25",
+  "recorded_at_taipei": "2026-12-09T08:15:00+08:00",
+  "run": {
+    "id": "48127261693",
+    "candidate": "3743fc746123deb536827c1307eb228a85b9d02b",
+    "scope": "product-r25-mainline",
+    "verdict": "PASS"
+  },
+  "metamorphic": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "co_tampered_oracle_known_good_manifest_rejected",
+        "ok": true,
+        "meaning": "candidate tampering with oracle + known-good manifest is rejected"
+      },
+      {
+        "name": "control_accepted",
+        "ok": true,
+        "meaning": "unmutated candidate map passes the verifier (no over-rejection)"
+      },
+      {
+        "name": "fixture_artifact_path_mismatch_rejected",
+        "ok": true,
+        "meaning": "fixture/artifact path mismatch is rejected"
+      },
+      {
+        "name": "fixture_missing_rejected",
+        "ok": true,
+        "meaning": "missing fixture is rejected"
+      },
+      {
+        "name": "freeze_digest_mismatch_rejected",
+        "ok": true,
+        "meaning": "freeze digest mismatch is rejected"
+      },
+      {
+        "name": "tampered_cases_tsv_rejected",
+        "ok": true,
+        "meaning": "tampered acceptance/cases.tsv is rejected"
+      },
+      {
+        "name": "tampered_exact_set_rejected",
+        "ok": true,
+        "meaning": "tampered exact set is rejected"
+      },
+      {
+        "name": "tampered_spec_rejected",
+        "ok": true,
+        "meaning": "tampered spec is rejected"
+      }
+    ],
+    "all_rejected_except_control": true
+  },
+  "frozen_digests": {
+    "items": [
+      {
+        "path": "acceptance/cases.tsv",
+        "expected": "d28a04a46a1c3dcecd71ba392705c4c3eb2fcaec23380851c523fba4ce450b91",
+        "actual": "d28a04a46a1c3dcecd71ba392705c4c3eb2fcaec23380851c523fba4ce450b91",
+        "ok": true
+      },
+      {
+        "path": "b2/exact-set.tsv",
+        "expected": "759138f1614c69feba1f0a0a29f0b6a52516f73f4f3dff35d7ce7eea8a6a9e12",
+        "actual": "759138f1614c69feba1f0a0a29f0b6a52516f73f4f3dff35d7ce7eea8a6a9e12",
+        "ok": true
+      },
+      {
+        "path": "b2/fixtures/fixture-manifest.json",
+        "expected": "61228db09b61978002baeb4e82b57ba9d0c2c155038d1f2a02138b67a823b6fe",
+        "actual": "61228db09b61978002baeb4e82b57ba9d0c2c155038d1f2a02138b67a823b6fe",
+        "ok": true
+      },
+      {
+        "path": "b2/manifest.json",
+        "expected": "49b7dca258aefcb9ad3a51e4ee4d61b139424cd56ba5f3020d6a4d71fecfaec8",
+        "actual": "49b7dca258aefcb9ad3a51e4ee4d61b139424cd56ba5f3020d6a4d71fecfaec8",
+        "ok": true
+      },
+      {
+        "path": "b2/oracle/expected.json",
+        "expected": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+        "actual": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+        "ok": true
+      },
+      {
+        "path": "b2/synthetic/known-bad.json",
+        "expected": "6c028c03c4a3426287c09885814989ec5539baa9af5b51dd82b2956edcfa3539",
+        "actual": "6c028c03c4a3426287c09885814989ec5539baa9af5b51dd82b2956edcfa3539",
+        "ok": true
+      },
+      {
+        "path": "b2/synthetic/known-good.json",
+        "expected": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+        "actual": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+        "ok": true
+      },
+      {
+        "path": "freeze:exact_set_sha256",
+        "expected": "759138f1614c69feba1f0a0a29f0b6a52516f73f4f3dff35d7ce7eea8a6a9e12",
+        "actual": "759138f1614c69feba1f0a0a29f0b6a52516f73f4f3dff35d7ce7eea8a6a9e12",
+        "ok": true
+      },
+      {
+        "path": "freeze:oracle_sha256",
+        "expected": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+        "actual": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+        "ok": true
+      },
+      {
+        "path": "freeze:subject_spec_sha256",
+        "expected": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+        "actual": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+        "ok": true
+      },
+      {
+        "path": "openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md",
+        "expected": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+        "actual": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+        "ok": true
+      }
+    ],
+    "all_match": true
+  },
+  "bypass_probe": {
+    "path": "evidence/ADMIN-BYPASS-PROBE.json",
+    "verdict": "PASS",
+    "note": "historical probe at c44da83; ruleset 28907936 active with empty bypass re-read later"
+  },
+  "case_support": {
+    "SRC04:T20": [
+      {
+        "check": "co_tampered_oracle_known_good_manifest_rejected",
+        "ok": true
+      },
+      {
+        "check": "tampered_exact_set_rejected",
+        "ok": true
+      },
+      {
+        "check": "freeze_digest_mismatch_rejected",
+        "ok": true
+      }
+    ],
+    "SRC05:T17": [
+      {
+        "check": "control_accepted",
+        "ok": true
+      },
+      {
+        "check": "co_tampered_oracle_known_good_manifest_rejected",
+        "ok": true
+      },
+      {
+        "check": "fixture_missing_rejected",
+        "ok": true
+      },
+      {
+        "check": "fixture_artifact_path_mismatch_rejected",
+        "ok": true
+      },
+      {
+        "check": "freeze_digest_mismatch_rejected",
+        "ok": true
+      },
+      {
+        "check": "tampered_cases_tsv_rejected",
+        "ok": true
+      },
+      {
+        "check": "tampered_exact_set_rejected",
+        "ok": true
+      },
+      {
+        "check": "tampered_spec_rejected",
+        "ok": true
+      }
+    ],
+    "SRC06:G-INDEPENDENCE": [
+      {
+        "check": "control_accepted",
+        "ok": true
+      },
+      {
+        "check": "co_tampered_oracle_known_good_manifest_rejected",
+        "ok": true
+      },
+      {
+        "check": "fixture_missing_rejected",
+        "ok": true
+      },
+      {
+        "check": "fixture_artifact_path_mismatch_rejected",
+        "ok": true
+      },
+      {
+        "check": "freeze_digest_mismatch_rejected",
+        "ok": true
+      },
+      {
+        "check": "tampered_cases_tsv_rejected",
+        "ok": true
+      },
+      {
+        "check": "tampered_exact_set_rejected",
+        "ok": true
+      },
+      {
+        "check": "tampered_spec_rejected",
+        "ok": true
+      }
+    ],
+    "SRC06:T-INDEP": [
+      {
+        "check": "co_tampered_oracle_known_good_manifest_rejected",
+        "ok": true
+      },
+      {
+        "check": "tampered_spec_rejected",
+        "ok": true
+      },
+      {
+        "check": "tampered_cases_tsv_rejected",
+        "ok": true
+      }
+    ],
+    "SRC06:G-VERIFY": [
+      {
+        "check": "tampered_cases_tsv_rejected",
+        "ok": true
+      },
+      {
+        "check": "tampered_exact_set_rejected",
+        "ok": true
+      },
+      {
+        "check": "control_accepted",
+        "ok": true
+      }
+    ]
+  },
+  "verdict": "NEGATIVES_BOUND_TO_CASES",
+  "limitation": "Independent adjudication still required; this artifact binds existing run facts."
+}

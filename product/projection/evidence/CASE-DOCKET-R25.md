@@ -17,9 +17,9 @@
 - 權威錨點：`SRC04:L758`（REQ-012 → OUT04，工程核心）
 - 凍結預期：trusted source 不受 PR 控制，負測同改 Oracle
 - 前置：G10 workflow/required check mutation
-- 證據（齊備）：`evidence/ADMIN-BYPASS-PROBE.json`；`evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json`
-- 殘餘缺口：trusted-source isolation is evidenced by identical trusted_* digests across vN/vN+1 runs; negative test that a PR-side oracle edit is ignored still advisory
-- 關閉條件：independent adjudicator confirms trusted runner/oracle digests are authoritative
+- 證據（齊備）：`evidence/NEGATIVE-TESTS-R25.json`；`evidence/ADMIN-BYPASS-PROBE.json`
+- 殘餘缺口：co-tampered oracle/manifest and tampered exact set are explicitly rejected by the protected run; trusted digests are equal to the frozen values
+- 關閉條件：independent adjudicator confirms the negative results
 
 ## SRC04:T22 · GOVERNANCE · HUMAN_REQUIRED
 - 權威錨點：`SRC04:L760`（REQ-012 → OUT04，工程核心）
@@ -89,8 +89,8 @@
 - 權威錨點：`SRC05:L884`（REQ-019 → OUT01，產品回歸）
 - 凍結預期：candidate 修改 workflow/runner/oracle 或偽造 check name→trusted verifier 阻斷；admin bypass probe
 - 前置：019 G6/G8
-- 證據（齊備）：`evidence/ADMIN-BYPASS-PROBE.json`；`evidence/QUALIFICATION-R25-VNEXT-FINAL.json`
-- 殘餘缺口：protected negatives and bypass probe exist; needs adjudication that they block forged check names
+- 證據（齊備）：`evidence/NEGATIVE-TESTS-R25.json`；`evidence/ADMIN-BYPASS-PROBE.json`
+- 殘餘缺口：all eight metamorphic negatives pass (spec/cases/exact-set/fixture/freeze/oracle-manifest tampering rejected) and the bypass probe rejected direct pushes
 - 關閉條件：independent adjudicator confirms all forgery paths are blocked
 
 ## SRC06:G-INTENT · GATE · PARTIAL_EVIDENCE
@@ -121,8 +121,8 @@
 - 權威錨點：`SRC06:L799`（REQ-012 → OUT04，適用 gate 候選）
 - 凍結預期：maker 無法寫 protected oracle/validator/check source、fresh review、已知缺陷必被拒
 - 前置：oracle 可改、同一身份可自發資格、缺負測
-- 證據（齊備）：`evidence/QUALIFICATION-R25-VNEXT-FINAL.json`；`evidence/ADMIN-BYPASS-PROBE.json`；`evidence/RULESET-28907936-R23.json`
-- 殘餘缺口：maker cannot write protected oracle (ruleset + trusted digests); J5 independent principal not signed
+- 證據（齊備）：`evidence/NEGATIVE-TESTS-R25.json`；`evidence/ADMIN-BYPASS-PROBE.json`；`evidence/RULESET-28907936-R23.json`
+- 殘餘缺口：control accepted, eight tamper negatives rejected, bypass probe rejected; J5 independent principal not signed
 - 關閉條件：J5 independent principal signature
 
 ## SRC06:G-VERIFY · GATE · EXECUTED_ELSEWHERE
@@ -257,8 +257,8 @@
 - 權威錨點：`SRC06:L828`（REQ-012 → OUT04，Core R11）
 - 凍結預期：maker 不能改 oracle/validator/trusted reporter；Reviewer 不能改 candidate；獨立 principal/receipt
 - 前置：Core R11
-- 證據（齊備）：`evidence/RULESET-28907936-R23.json`；`evidence/QUALIFICATION-R25-VNEXT-FINAL.json`；`evidence/W1-REQUIRED-CHECK-R23.md`
-- 殘餘缺口：ruleset blocks maker writes; reviewer independence and receipt exist; J5 principal signature absent
+- 證據（齊備）：`evidence/RULESET-28907936-R23.json`；`evidence/NEGATIVE-TESTS-R25.json`；`evidence/W1-REQUIRED-CHECK-R23.md`
+- 殘餘缺口：ruleset blocks maker writes; frozen oracle/cases digests equal expected; J5 principal signature absent
 - 關閉條件：independent principal signature
 
 ## SRC06:T-JQ · GATE · HUMAN_REQUIRED
