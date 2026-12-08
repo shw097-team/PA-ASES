@@ -49,3 +49,5 @@
 - 私人交付 roundtrip 重跑（vidence/DELIVER-R20-LOCAL.json）：install、dist digest、UI 啟動、繁中上傳、backup、restore、rollback、version 全 PASS（TEST_ENV_ONLY）。
 
 - R22 provenance：vidence/PROVENANCE-R22.json 由 AST 掃描與 sys.stdlib_module_names 證實 runtime dependencies=[]、0 個第三方 import、LICENSE/NOTICE 有 hash；PB-G05/T-PIN/G-PROVIDER 已綁此證據（狀態仍 HUMAN_REQUIRED）。
+
+- 交付入口修正：發行包現在包含 3 個啟動器；GUIDE-CHECK-R22.json PASS 6/6，DELIVER-R22-LOCAL.json install/UI/backup/restore/rollback 全 PASS（TEST_ENV_ONLY）。

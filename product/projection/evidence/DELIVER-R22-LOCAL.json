@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "DELIVER_ROUNDTRIP_LOCAL",
+  "scope": "TEST_ENV_ONLY",
+  "candidate": "79850e1ecb96fc270e0a7a1943a74a8954001c34",
+  "dist": {
+    "files": 100,
+    "digest": "a39d673eae27ce09ab4557d10a39130e0b09227c3e167938090f4dba6b8a1468",
+    "launchers": [
+      "scripts/backup-poc0.ps1",
+      "scripts/restore-poc0.ps1",
+      "scripts/start-poc0.ps1"
+    ]
+  },
+  "install_verify": {
+    "install": true,
+    "dist_digest": true,
+    "ui_start": true,
+    "upload": true,
+    "backup": true,
+    "restore": true,
+    "rollback": true,
+    "version": true
+  },
+  "guide_check": {
+    "documents_present": true,
+    "has_launcher_reference": true,
+    "product_has_scripts": true,
+    "product_has_referenced_docs": true,
+    "dist_has_scripts": true,
+    "dist_has_referenced_docs": true
+  },
+  "source_sha256": {
+    "install_verify": "9171eed78861442b2b72363a6a44cf3df7ba75cd5add3831e96b8c024bb0051b",
+    "dist_manifest": "d1f34f901b77e1db2f5eda50238080a380a29a47790ef0beca6be3eb9484695b",
+    "guide_check": "04f7ff9009adf6904263a48de022604633893b7be851fc916bc76ea90fee9f73"
+  },
+  "verdict": "PASS",
+  "limitations": [
+    "local isolated dest; not a formal Owner delivery",
+    "does not satisfy D01-D18 alone"
+  ]
+}
