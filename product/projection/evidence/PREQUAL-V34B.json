@@ -45,6 +45,11 @@
       "detail": "no hidden workspace / manual step"
     },
     {
+      "name": "required_check_wiring",
+      "ok": true,
+      "detail": "positive+negative calibration and ruleset payload"
+    },
+    {
       "name": "promotion_dry_run",
       "ok": true,
       "detail": "promote.py --dry-run from trust-root"

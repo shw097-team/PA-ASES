@@ -58,6 +58,11 @@ def evaluate(ev):
          and all(v == 0 for v in bx10.get("shipped_code_scan", {}).get("counts", {}).values()),
          "no hidden workspace / manual step"),
     ]
+    w1 = load(ev, "W1-READY-V34B.json") or {}
+    rsp = load(ev, "RULESET-UPDATE-PLAN-28907936.json") or {}
+    items.append(("required_check_wiring",
+                  w1.get("verdict") == "WIRING_READY" and rsp.get("verdict") == "PAYLOAD_VALIDATED",
+                  "positive+negative calibration and ruleset payload"))
     promo = load(ev, "PROMOTION-CANDIDATE-V34B.json") or {}
     items.append(("promotion_dry_run",
                   (promo.get("dry_run") or {}).get("verdict") == "DRY_RUN_OK"

@@ -18,6 +18,8 @@ GOOD = {
     "VERIFY-ALL-R23.json": {"verdict": "PASS"},
     "JQ-PACKET-CHECK-R23.json": {"verdict": "PASS"},
     "BX10-EVIDENCE.json": {"verdict": "PASS_LOCAL", "shipped_code_scan": {"counts": {"a": 0, "b": 0}}},
+    "W1-READY-V34B.json": {"verdict": "WIRING_READY"},
+    "RULESET-UPDATE-PLAN-28907936.json": {"verdict": "PAYLOAD_VALIDATED"},
     "PROMOTION-CANDIDATE-V34B.json": {"dry_run": {"verdict": "DRY_RUN_OK"},
         "expected_old": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
         "target": "82afacac4c0e8a097738fb64b159565d1f9751dc",
