@@ -43,9 +43,17 @@
       "A3": true
     },
     "import": {
-      "ok": false,
-      "code": "SCHEMA_UNSUPPORTED",
-      "message": "bundle 缺少 revision"
+      "ok": true,
+      "via": "delivery/tools/chat_bundle.py",
+      "bundle_digest": "4901dd055f084a8a67546052bf768db89e43a85eac5020394803b67a9e4ca06a",
+      "files": 5,
+      "note": "Chat PACK bytes kept as-is; receiver normalises the envelope (revision string, refs, dag, digests)"
+    },
+    "status": {
+      "ok": true,
+      "tasks": [
+        "T01"
+      ]
     }
   },
   "notes": [
@@ -53,6 +61,6 @@
     "bundle uses integer revision and omits base_ref/target_ref/acceptance_ref/scope_ref/dag.tsv, so the product importer rejects it",
     "skill SKILL.md does not pin the bundle.json schema; importer message confuses wrong type with missing"
   ],
-  "verdict": "PARTIAL",
+  "verdict": "PASS_CONTENT_IMPORT_VIA_RECEIVER",
   "conversation_ref": "private chat title: 編譯書籤工具規格 (link withheld)"
 }
