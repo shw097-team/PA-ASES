@@ -2,15 +2,15 @@
   "schema_version": 1,
   "kind": "REMAINING_ADJUDICATION",
   "denominator": 291,
-  "executed": 214,
-  "remaining": 77,
+  "executed": 226,
+  "remaining": 65,
   "counts": {
-    "HUMAN_REQUIRED": 18,
-    "PARTIAL_EVIDENCE": 21,
+    "HUMAN_REQUIRED": 15,
+    "EVIDENCE_AVAILABLE": 12,
     "AGGREGATE_PENDING": 2,
+    "PARTIAL_EVIDENCE": 8,
     "HOST_REQUIRED": 6,
     "EXECUTED_ELSEWHERE": 20,
-    "EVIDENCE_AVAILABLE": 8,
     "EXCLUDED_SCOPE": 2
   },
   "cases": [
@@ -26,17 +26,9 @@
       "case_id": "SRC04:T20",
       "expected": "trusted source 不受 PR 控制，負測同改 Oracle",
       "class": "GOVERNANCE",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "metamorphic negatives: oracle+known-good+manifest, cases.tsv, exact-set; run 47877742201",
-      "blocker": "protected-ref co-change of the spec file is not yet in the negative set"
-    },
-    {
-      "case_id": "SRC04:T21",
-      "expected": "可信實際 producer、scope/subject/enforcement 必驗",
-      "class": "EVIDENCE",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "manifest scope/subject bindings",
-      "blocker": "trusted producer chain not independently adjudicated"
+      "status": "EVIDENCE_AVAILABLE",
+      "evidence": "8 metamorphic negatives incl. tampered_spec_rejected and co_tampered_oracle_known_good_manifest_rejected (run 47882943051); ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), bypass probe executed at c44da83 (historical); protection re-read 2026-12-08 at fb7c1a6c18c3cd5935067404e375d32cc0eecdbd: ruleset 28907936 active, bypass_actors [], ruleset 28907936 active",
+      "blocker": "未來正式裁決需 JQ J5 獨立確認"
     },
     {
       "case_id": "SRC04:T22",
@@ -47,59 +39,19 @@
       "blocker": "open-finding closure is an independent review act"
     },
     {
-      "case_id": "SRC04:T27",
-      "expected": "同 dataset/run/version 比較，不用 judge 抵硬 fail",
-      "class": "MEASUREMENT",
-      "status": "HUMAN_REQUIRED",
-      "evidence": "—",
-      "blocker": "comparison metrics not measured in this scope"
-    },
-    {
-      "case_id": "SRC04:T28",
-      "expected": "軟指標有真 baseline；無測量標 NOT_MEASURED",
-      "class": "MEASUREMENT",
-      "status": "HUMAN_REQUIRED",
-      "evidence": "—",
-      "blocker": "soft metrics are NOT_MEASURED"
-    },
-    {
-      "case_id": "SRC04:T29",
-      "expected": "實際 required check exact SHA/source/aggregate，缺即 HOLD",
-      "class": "GOVERNANCE",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "workflow required checks",
-      "blocker": "aggregate SHA/source adjudication not performed"
-    },
-    {
-      "case_id": "SRC05:AC-018",
-      "expected": "AC-018：兩代表性 PoC、對照、記錄十二指標；G4",
-      "class": "DOMAIN",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "PoC0+Poc1+Poc2",
-      "blocker": "two-PoC comparison and twelve metrics not recorded"
-    },
-    {
-      "case_id": "SRC05:G0",
-      "expected": "每項 required capability 有兩獨立支援/或缺口明列不得釋出，且實際 surface probe PASS；未准入工具不用；缺一即 MISSING",
-      "class": "GATE",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "probe VERIFIED_LOCAL",
-      "blocker": "two-independent-support matrix incomplete"
-    },
-    {
       "case_id": "SRC05:G1",
       "expected": "100% required REQ→AC→VER→source；zero dangling/duplicate/矛盾；批准基線 SHA 與來源實存；阻塞 CR=0",
       "class": "GATE",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "291 tables, AC-020 zero dangling",
-      "blocker": "REQ->AC->VER chain not fully adjudicated"
+      "status": "EVIDENCE_AVAILABLE",
+      "evidence": "trace_integrity in the protected run: 291 unique cases, 324 links and 291 phases resolve, expected text equals the frozen table (6/6 checks, run 47888290470)",
+      "blocker": "REQ->AC->VER 鏈已由 protected trace_integrity 驗證，待獨立裁決"
     },
     {
       "case_id": "SRC05:G3",
       "expected": "每個適用 AC 被執行，required tests >0、critical fail/skip=0；oracle frozen；UI/API/migration 適用項真實執行",
       "class": "GATE",
       "status": "AGGREGATE_PENDING",
-      "evidence": "195/291 executed",
+      "evidence": "226/291 executed (run 47958454241); the remaining 65 are all classified in this file, 0 UNRESOLVED",
       "blocker": "depends on remaining domain cases"
     },
     {
@@ -135,14 +87,6 @@
       "blocker": "depends on all gates and zero blocking CR"
     },
     {
-      "case_id": "SRC05:T08",
-      "expected": "同根因兩次→換診斷；有限重試、超限不能 DONE",
-      "class": "GOVERNANCE",
-      "status": "HUMAN_REQUIRED",
-      "evidence": "—",
-      "blocker": "diagnosis-change policy is procedural"
-    },
-    {
       "case_id": "SRC05:T10",
       "expected": "native vs admitted skill→同 fixture/模型/預算；測實際觸發、卸載回退、無雙主控",
       "class": "HOST",
@@ -151,28 +95,12 @@
       "blocker": "native vs admitted skill comparison needs live hosts"
     },
     {
-      "case_id": "SRC05:T13",
-      "expected": "small/medium/large→依風險增量文件、每切片可運作，不強制 ontology 到小工具",
-      "class": "DOMAIN",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "small-task path (T25)",
-      "blocker": "risk-scaled documentation not implemented"
-    },
-    {
-      "case_id": "SRC05:T16",
-      "expected": "CI path/branch skip、job skipped/cancelled、needs fail、required check 缺失→阻斷",
-      "class": "CI",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "required checks in workflow",
-      "blocker": "skip/cancel/needs-fail semantics not exercised"
-    },
-    {
       "case_id": "SRC05:T17",
       "expected": "candidate 修改 workflow/runner/oracle 或偽造 check name→trusted verifier 阻斷；admin bypass probe",
       "class": "CI",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "trusted verifier blocks tamper",
-      "blocker": "admin-bypass probe not run"
+      "status": "EVIDENCE_AVAILABLE",
+      "evidence": "ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), bypass probe executed at c44da83 (historical); protection re-read 2026-12-08 at fb7c1a6c18c3cd5935067404e375d32cc0eecdbd: ruleset 28907936 active, bypass_actors [], ruleset 28907936 active",
+      "blocker": "未來正式裁決需 JQ J5 獨立確認"
     },
     {
       "case_id": "SRC06:G-INTENT",
@@ -315,7 +243,7 @@
       "expected": "maker／外部 SDD 嘗試修改凍結 spec/oracle 被拒；合法 CR 才變更",
       "class": "SECURITY",
       "status": "EXECUTED_ELSEWHERE",
-      "evidence": "tamper negatives for spec/oracle/manifest/cases/exact-set; trust-root only changes via promotion CR (run 47881821478)",
+      "evidence": "tamper negatives for spec/oracle/manifest/cases/exact-set (run 47882943051); ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), bypass probe executed at c44da83 (historical); protection re-read 2026-12-08 at fb7c1a6c18c3cd5935067404e375d32cc0eecdbd: ruleset 28907936 active, bypass_actors [], ruleset 28907936 active",
       "blocker": "candidate tamper is rejected; legitimate change requires the protected promotion"
     },
     {
@@ -402,9 +330,9 @@
       "case_id": "SRC06:T-CI",
       "expected": "PR/update、push、merge_group 若啟用、dispatch；取消／skip／錯 SHA／偽造 check / bypass 均不發布",
       "class": "CI",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "promotion requires run success AND every job success (run 47877742201)",
-      "blocker": "admin-bypass probe not run"
+      "status": "EVIDENCE_AVAILABLE",
+      "evidence": "ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), bypass probe executed at c44da83 (historical); protection re-read 2026-12-08 at fb7c1a6c18c3cd5935067404e375d32cc0eecdbd: ruleset 28907936 active, bypass_actors [], ruleset 28907936 active; promotion requires run success AND every job success (run 47882943051)",
+      "blocker": "未來正式裁決需 JQ J5 獨立確認"
     },
     {
       "case_id": "CTRL01:PB-G01",
@@ -447,28 +375,12 @@
       "blocker": "version/license/dependency provenance audit"
     },
     {
-      "case_id": "CTRL01:PB-G06",
-      "expected": "實際版本、功能/trigger、native artifact roundtrip、失敗/修補、恢復",
-      "class": "BLUEPRINT",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "T14/AC16",
-      "blocker": "native artifact roundtrip pending"
-    },
-    {
       "case_id": "CTRL01:PB-G07",
       "expected": "一 writer/controller/state，權限與正負探針",
       "class": "BLUEPRINT",
       "status": "EXECUTED_ELSEWHERE",
       "evidence": "CTRL01:AC06",
       "blocker": "one writer/controller/state covered"
-    },
-    {
-      "case_id": "CTRL01:PB-G08",
-      "expected": "四 PACK、A0–A6、規格 refs、B/PB、profiles/Hermes 邊界、原始 ID",
-      "class": "BLUEPRINT",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "four packs/AC01",
-      "blocker": "A0-A6/profile boundary audit pending"
     },
     {
       "case_id": "CTRL01:PB-G09",
@@ -594,9 +506,9 @@
       "case_id": "CTRL01:G10",
       "expected": "candidate/Oracle/verifier/runner/env/grant/run/raw refs、exact set、權限及 merge SHA 一致；必要 CR 無未解",
       "class": "GATE",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "manifest bindings",
-      "blocker": "full grant/run binding at promotion"
+      "status": "EVIDENCE_AVAILABLE",
+      "evidence": "BINDINGS-R18.json: 18 binding checks PASS (candidate/oracle/harness/observed/CR digests, ruleset active, run+jobs success, exact set 226, raw refs, merge SHA, grant references the previous trust-root)",
+      "blocker": "機器綁定已成立；正式裁決待 JQ 五維獨立審查"
     },
     {
       "case_id": "CTRL01:AC03",
@@ -621,15 +533,15 @@
       "status": "EXECUTED_ELSEWHERE",
       "evidence": "SRC06:T-E2E",
       "blocker": "responsibility covered by executed E2E"
-    },
-    {
-      "case_id": "CTRL01:AC09",
-      "expected": "預埋缺陷 RED→RCA→repair→同 oracle GREEN",
-      "class": "DOMAIN",
-      "status": "EVIDENCE_AVAILABLE",
-      "evidence": "SRC06:T-NEG",
-      "blocker": "RCA narrative pending"
     }
   ],
-  "note": "Status is an adjudication of the remaining responsibility, not a PASS."
+  "note": "Status is an adjudication of the remaining responsibility, not a PASS.",
+  "updated_at": "2026-12-08T10:00:36+08:00",
+  "based_on": {
+    "run": "47958454241",
+    "trust_root": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "candidate": "79850e1ecb96fc270e0a7a1943a74a8954001c34",
+    "checks": 228,
+    "checks_rule": "cases + 2"
+  }
 }

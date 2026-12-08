@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "kind": "SLICE_EXIT_AUDIT",
+  "generated_at": "2026-12-08T09:57:56+08:00",
+  "based_on": {
+    "run": "47958454241",
+    "trust_root": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "executed": 226,
+    "denominator": 291,
+    "tasks_md_checked": 0
+  },
+  "slices": [
+    {
+      "task": "1.1",
+      "slice": "S01",
+      "checked_in_tasks_md": false,
+      "depends_on": "B2",
+      "cases_total": 21,
+      "cases_executed": 12,
+      "cases_remaining": 9,
+      "remaining_by_class": {
+        "EXECUTED_ELSEWHERE": 1,
+        "HUMAN_REQUIRED": 6,
+        "PARTIAL_EVIDENCE": 2
+      },
+      "exit_cases": [
+        {
+          "case": "SRC04:T01",
+          "status": "EXECUTED"
+        },
+        {
+          "case": "T02",
+          "status": "UNMAPPED"
+        },
+        {
+          "case": "T03",
+          "status": "UNMAPPED"
+        }
+      ],
+      "exit_cases_ok": false,
+      "verdict": "HOLD",
+      "hold_reason": "exit cases not formally executed"
+    },
+    {
+      "task": "1.2",
+      "slice": "S02",
+      "checked_in_tasks_md": false,
+      "depends_on": "S01",
+      "cases_total": 11,
+      "cases_executed": 7,
+      "cases_remaining": 4,
+      "remaining_by_class": {
+        "EXECUTED_ELSEWHERE": 4
+      },
+      "exit_cases": [
+        {
+          "case": "CTRL01:AC01",
+          "status": "EXECUTED"
+        },
+        {
+          "case": "02；變更保留舊版",
+          "status": "UNMAPPED"
+        }
+      ],
+      "exit_cases_ok": false,
+      "verdict": "HOLD",
+      "hold_reason": "exit cases not formally executed"
+    },
+    {
+      "task": "1.3",
+      "slice": "S03",
+      "checked_in_tasks_md": false,
+      "depends_on": "S02",
+      "cases_total": 9,
+      "cases_executed": 8,
+      "cases_remaining": 1,
+      "remaining_by_class": {
+        "EVIDENCE_AVAILABLE": 1
+      },
+      "exit_cases": [
+        {
+          "case": "AC05；破壞引用必拒",
+          "status": "UNMAPPED"
+        }
+      ],
+      "exit_cases_ok": false,
+      "verdict": "HOLD",
+      "hold_reason": "exit cases not formally executed"
+    },
+    {
+      "task": "1.4",
+      "slice": "S04",
+      "checked_in_tasks_md": false,
+      "depends_on": "B2",
+      "cases_total": 35,
+      "cases_executed": 23,
+      "cases_remaining": 12,
+      "remaining_by_class": {
+        "EVIDENCE_AVAILABLE": 2,
+        "EXCLUDED_SCOPE": 1,
+        "HOST_REQUIRED": 4,
+        "HUMAN_REQUIRED": 3,
+        "PARTIAL_EVIDENCE": 2
+      },
+      "exit_cases": [
+        {
+          "case": "CTRL01:AC03",
+          "status": "EVIDENCE_AVAILABLE"
+        },
+        {
+          "case": "04；各面實際調用",
+          "status": "UNMAPPED"
+        }
+      ],
+      "exit_cases_ok": false,
+      "verdict": "HOLD",
+      "hold_reason": "exit cases not formally executed"
+    },
+    {
+      "task": "1.5",
+      "slice": "S05",
+      "checked_in_tasks_md": false,
+      "depends_on": "S03/S04",
+      "cases_total": 24,
+      "cases_executed": 16,
+      "cases_remaining": 8,
+      "remaining_by_class": {
+        "EVIDENCE_AVAILABLE": 1,
+        "EXECUTED_ELSEWHERE": 4,
+        "HOST_REQUIRED": 1,
+        "HUMAN_REQUIRED": 1,
+        "PARTIAL_EVIDENCE": 1
+      },
+      "exit_cases": [
+        {
+          "case": "CTRL01:AC07",
+          "status": "EXECUTED_ELSEWHERE"
+        },
+        {
+          "case": "13；資源耗盡停",
+          "status": "UNMAPPED"
+        }
+      ],
+      "exit_cases_ok": false,
+      "verdict": "HOLD",
+      "hold_reason": "exit cases not formally executed"
+    },
+    {
+      "task": "1.6",
+      "slice": "S06",
+      "checked_in_tasks_md": false,
+      "depends_on": "S03、protected oracle",
+      "cases_total": 140,
+      "cases_executed": 127,
+      "cases_remaining": 13,
+      "remaining_by_class": {
+        "AGGREGATE_PENDING": 1,
+        "EVIDENCE_AVAILABLE": 2,
+        "EXCLUDED_SCOPE": 2,
+        "EXECUTED_ELSEWHERE": 4,
+        "HUMAN_REQUIRED": 2,
+        "PARTIAL_EVIDENCE": 2
+      },
+      "exit_cases": [
+        {
+          "case": "SRC04:T09",
+          "status": "EXECUTED"
+        },
+        {
+          "case": "T10；SBT 與 IBT",
+          "status": "UNMAPPED"
+        }
+      ],
+      "exit_cases_ok": false,
+      "verdict": "HOLD",
+      "hold_reason": "exit cases not formally executed"
+    },
+    {
+      "task": "1.7",
+      "slice": "S07",
+      "checked_in_tasks_md": false,
+      "depends_on": "S05/S06",
+      "cases_total": 2,
+      "cases_executed": 1,
+      "cases_remaining": 1,
+      "remaining_by_class": {
+        "PARTIAL_EVIDENCE": 1
+      },
+      "exit_cases": [
+        {
+          "case": "AC08；合併後觀察回歸",
+          "status": "UNMAPPED"
+        }
+      ],
+      "exit_cases_ok": false,
+      "verdict": "HOLD",
+      "hold_reason": "exit cases not formally executed"
+    },
+    {
+      "task": "1.8",
+      "slice": "S08",
+      "checked_in_tasks_md": false,
+      "depends_on": "S05/S06",
+      "cases_total": 5,
+      "cases_executed": 4,
+      "cases_remaining": 1,
+      "remaining_by_class": {
+        "PARTIAL_EVIDENCE": 1
+      },
+      "exit_cases": [
+        {
+          "case": "AC09；同 oracle 修補前後",
+          "status": "UNMAPPED"
+        }
+      ],
+      "exit_cases_ok": false,
+      "verdict": "HOLD",
+      "hold_reason": "exit cases not formally executed"
+    },
+    {
+      "task": "1.9",
+      "slice": "S09",
+      "checked_in_tasks_md": false,
+      "depends_on": "S06",
+      "cases_total": 49,
+      "cases_executed": 33,
+      "cases_remaining": 16,
+      "remaining_by_class": {
+        "AGGREGATE_PENDING": 2,
+        "EVIDENCE_AVAILABLE": 7,
+        "EXECUTED_ELSEWHERE": 2,
+        "HOST_REQUIRED": 1,
+        "HUMAN_REQUIRED": 4
+      },
+      "exit_cases": [
+        {
+          "case": "CTRL01:AC10",
+          "status": "EXECUTED"
+        },
+        {
+          "case": "11；原始 FAIL 不得改判",
+          "status": "UNMAPPED"
+        }
+      ],
+      "exit_cases_ok": false,
+      "verdict": "HOLD",
+      "hold_reason": "exit cases not formally executed"
+    },
+    {
+      "task": "1.10",
+      "slice": "S10",
+      "checked_in_tasks_md": false,
+      "depends_on": "S08/S09",
+      "cases_total": 16,
+      "cases_executed": 10,
+      "cases_remaining": 6,
+      "remaining_by_class": {
+        "AGGREGATE_PENDING": 1,
+        "EVIDENCE_AVAILABLE": 2,
+        "EXECUTED_ELSEWHERE": 1,
+        "HOST_REQUIRED": 1,
+        "PARTIAL_EVIDENCE": 1
+      },
+      "exit_cases": [
+        {
+          "case": "CTRL01:AC16",
+          "status": "EXECUTED"
+        },
+        {
+          "case": "17；安裝後中文操作",
+          "status": "UNMAPPED"
+        }
+      ],
+      "exit_cases_ok": false,
+      "verdict": "HOLD",
+      "hold_reason": "exit cases not formally executed"
+    },
+    {
+      "task": "1.11",
+      "slice": "S11",
+      "checked_in_tasks_md": false,
+      "depends_on": "S05/S08/S09",
+      "cases_total": 23,
+      "cases_executed": 15,
+      "cases_remaining": 8,
+      "remaining_by_class": {
+        "EXECUTED_ELSEWHERE": 4,
+        "HUMAN_REQUIRED": 3,
+        "PARTIAL_EVIDENCE": 1
+      },
+      "exit_cases": [
+        {
+          "case": "CTRL01:AC12",
+          "status": "EXECUTED"
+        },
+        {
+          "case": "18；重啟且無重複效果",
+          "status": "UNMAPPED"
+        }
+      ],
+      "exit_cases_ok": false,
+      "verdict": "HOLD",
+      "hold_reason": "exit cases not formally executed"
+    },
+    {
+      "task": "1.12",
+      "slice": "S12",
+      "checked_in_tasks_md": false,
+      "depends_on": "S01–S11",
+      "cases_total": 12,
+      "cases_executed": 6,
+      "cases_remaining": 6,
+      "remaining_by_class": {
+        "EXECUTED_ELSEWHERE": 5,
+        "PARTIAL_EVIDENCE": 1
+      },
+      "exit_cases": [
+        {
+          "case": "BX01–10；乾淨環境重建並切回",
+          "status": "UNMAPPED"
+        }
+      ],
+      "exit_cases_ok": false,
+      "verdict": "HOLD",
+      "hold_reason": "exit cases not formally executed"
+    }
+  ],
+  "summary": {
+    "slices": 12,
+    "exit_ready": 0,
+    "hold": 12
+  }
+}

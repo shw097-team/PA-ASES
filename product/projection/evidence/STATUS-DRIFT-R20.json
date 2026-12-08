@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "kind": "STATUS_CONSISTENCY",
+  "truth": {
+    "executed": 226,
+    "remaining": 65,
+    "trust_root": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "run": "47958454241",
+    "checks": "228",
+    "candidate": "79850e1ecb96fc270e0a7a1943a74a8954001c34",
+    "runner_sha": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "manifest_run": "47958454241",
+    "manifest_attempt": "1",
+    "exact_cases": 226,
+    "manifest_checks": 228
+  },
+  "documents": [
+    "CLOSED-CHECKLIST.md",
+    "ACCEPTANCE-REPORT.md",
+    "JQ-5D.md",
+    "JQ-5D.json",
+    "CLOSURE-REPORT.md",
+    "REMAINING-ADJUDICATION.md",
+    "HANDOFF.md",
+    "REMAINING-COVERAGE.md",
+    "SESSION-REPORT.md",
+    "CLOSEOUT.md"
+  ],
+  "findings": [
+    {
+      "doc": "CLOSED-CHECKLIST.md",
+      "issue": "STALE_PROTECTION_CLAIM",
+      "value": "c44da83",
+      "expected": "fb7c1a6c18c3",
+      "line": "- `SRC04:T20` — 未來正式裁決需 JQ J5 獨立確認（證據：8 metamorphic negatives incl. tampered_spec_rejected"
+    },
+    {
+      "doc": "CLOSED-CHECKLIST.md",
+      "issue": "STALE_PROTECTION_CLAIM",
+      "value": "c44da83",
+      "expected": "fb7c1a6c18c3",
+      "line": "- `SRC05:T17` — 未來正式裁決需 JQ J5 獨立確認（證據：ADMIN-BYPASS-PROBE.json: Maker direct push of verifi"
+    },
+    {
+      "doc": "CLOSED-CHECKLIST.md",
+      "issue": "STALE_PROTECTION_CLAIM",
+      "value": "c44da83",
+      "expected": "fb7c1a6c18c3",
+      "line": "- `SRC06:T-CI` — 未來正式裁決需 JQ J5 獨立確認（證據：ADMIN-BYPASS-PROBE.json: Maker direct push of verif"
+    },
+    {
+      "doc": "CLOSED-CHECKLIST.md",
+      "issue": "STALE_PROTECTION_CLAIM",
+      "value": "c44da83",
+      "expected": "fb7c1a6c18c3",
+      "line": "- `SRC06:T-WRITER` — candidate tamper is rejected; legitimate change requires the protecte"
+    },
+    {
+      "doc": "CLOSED-CHECKLIST.md",
+      "issue": "EXECUTED_COUNT",
+      "value": 195,
+      "expected": 226,
+      "line": "- `SRC05:G3` — depends on remaining domain cases（證據：195/291 executed）"
+    },
+    {
+      "doc": "CLOSED-CHECKLIST.md",
+      "issue": "STALE_CASE_LISTED",
+      "case": "SRC04:T27",
+      "expected": "executed (remove)"
+    },
+    {
+      "doc": "CLOSED-CHECKLIST.md",
+      "issue": "STALE_CASE_LISTED",
+      "case": "SRC04:T28",
+      "expected": "executed (remove)"
+    },
+    {
+      "doc": "CLOSED-CHECKLIST.md",
+      "issue": "STALE_CASE_LISTED",
+      "case": "SRC05:T08",
+      "expected": "executed (remove)"
+    },
+    {
+      "doc": "CLOSED-CHECKLIST.md",
+      "issue": "STALE_CASE_LISTED",
+      "case": "CTRL01:AC09",
+      "expected": "executed (remove)"
+    },
+    {
+      "doc": "CLOSED-CHECKLIST.md",
+      "issue": "STALE_CASE_LISTED",
+      "case": "SRC04:T21",
+      "expected": "executed (remove)"
+    },
+    {
+      "doc": "CLOSED-CHECKLIST.md",
+      "issue": "STALE_CASE_LISTED",
+      "case": "SRC04:T29",
+      "expected": "executed (remove)"
+    },
+    {
+      "doc": "CLOSED-CHECKLIST.md",
+      "issue": "STALE_CASE_LISTED",
+      "case": "SRC05:G0",
+      "expected": "executed (remove)"
+    },
+    {
+      "doc": "CLOSED-CHECKLIST.md",
+      "issue": "STALE_CASE_LISTED",
+      "case": "SRC05:T13",
+      "expected": "executed (remove)"
+    },
+    {
+      "doc": "CLOSED-CHECKLIST.md",
+      "issue": "STALE_CASE_LISTED",
+      "case": "SRC05:T16",
+      "expected": "executed (remove)"
+    },
+    {
+      "doc": "CLOSED-CHECKLIST.md",
+      "issue": "STALE_CASE_LISTED",
+      "case": "CTRL01:PB-G06",
+      "expected": "executed (remove)"
+    },
+    {
+      "doc": "CLOSED-CHECKLIST.md",
+      "issue": "STALE_CASE_LISTED",
+      "case": "CTRL01:PB-G08",
+      "expected": "executed (remove)"
+    },
+    {
+      "doc": "CLOSED-CHECKLIST.md",
+      "issue": "CASE_SECTION_MISMATCH",
+      "case": "CTRL01:G10",
+      "expected": "EVIDENCE_AVAILABLE",
+      "value": "PARTIAL_EVIDENCE"
+    },
+    {
+      "doc": "JQ-5D.json",
+      "issue": "JSON_FIELD",
+      "field": "snapshot.exact_set",
+      "value": 221,
+      "expected": 226
+    },
+    {
+      "doc": "JQ-5D.json",
+      "issue": "JSON_FIELD",
+      "field": "snapshot.remaining",
+      "value": 70,
+      "expected": 65
+    },
+    {
+      "doc": "REMAINING-ADJUDICATION.md",
+      "issue": "EXECUTED_COUNT",
+      "value": 195,
+      "expected": 226,
+      "line": "- `SRC05:G3` — depends on remaining domain cases（證據：195/291 executed）"
+    },
+    {
+      "doc": "REMAINING-ADJUDICATION.md",
+      "issue": "STALE_PROTECTION_CLAIM",
+      "value": "c44da83",
+      "expected": "fb7c1a6c18c3",
+      "line": "- `SRC04:T20` — 未來正式裁決需 JQ J5 獨立確認（證據：8 metamorphic negatives incl. tampered_spec_rejected"
+    },
+    {
+      "doc": "REMAINING-ADJUDICATION.md",
+      "issue": "STALE_PROTECTION_CLAIM",
+      "value": "c44da83",
+      "expected": "fb7c1a6c18c3",
+      "line": "- `SRC05:T17` — 未來正式裁決需 JQ J5 獨立確認（證據：ADMIN-BYPASS-PROBE.json: Maker direct push of verifi"
+    },
+    {
+      "doc": "REMAINING-ADJUDICATION.md",
+      "issue": "STALE_PROTECTION_CLAIM",
+      "value": "c44da83",
+      "expected": "fb7c1a6c18c3",
+      "line": "- `SRC06:T-CI` — 未來正式裁決需 JQ J5 獨立確認（證據：ADMIN-BYPASS-PROBE.json: Maker direct push of verif"
+    },
+    {
+      "doc": "REMAINING-ADJUDICATION.md",
+      "issue": "STALE_PROTECTION_CLAIM",
+      "value": "c44da83",
+      "expected": "fb7c1a6c18c3",
+      "line": "- `SRC06:T-WRITER` — candidate tamper is rejected; legitimate change requires the protecte"
+    }
+  ],
+  "verdict": "DRIFT"
+}

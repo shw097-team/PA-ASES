@@ -27,7 +27,7 @@
       "expected": "trusted source 不受 PR 控制，負測同改 Oracle",
       "class": "GOVERNANCE",
       "status": "EVIDENCE_AVAILABLE",
-      "evidence": "8 metamorphic negatives incl. tampered_spec_rejected and co_tampered_oracle_known_good_manifest_rejected (run 47882943051); ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), trust-root unchanged at c44da83, ruleset 28907936 active",
+      "evidence": "8 metamorphic negatives incl. tampered_spec_rejected and co_tampered_oracle_known_good_manifest_rejected (run 47882943051); ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), bypass probe executed at c44da83 (historical); protection re-read 2026-12-08 at fb7c1a6c18c3cd5935067404e375d32cc0eecdbd: ruleset 28907936 active, bypass_actors [], ruleset 28907936 active",
       "blocker": "未來正式裁決需 JQ J5 獨立確認"
     },
     {
@@ -51,7 +51,7 @@
       "expected": "每個適用 AC 被執行，required tests >0、critical fail/skip=0；oracle frozen；UI/API/migration 適用項真實執行",
       "class": "GATE",
       "status": "AGGREGATE_PENDING",
-      "evidence": "195/291 executed",
+      "evidence": "226/291 executed (run 47958454241); the remaining 65 are all classified in this file, 0 UNRESOLVED",
       "blocker": "depends on remaining domain cases"
     },
     {
@@ -99,7 +99,7 @@
       "expected": "candidate 修改 workflow/runner/oracle 或偽造 check name→trusted verifier 阻斷；admin bypass probe",
       "class": "CI",
       "status": "EVIDENCE_AVAILABLE",
-      "evidence": "ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), trust-root unchanged at c44da83, ruleset 28907936 active",
+      "evidence": "ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), bypass probe executed at c44da83 (historical); protection re-read 2026-12-08 at fb7c1a6c18c3cd5935067404e375d32cc0eecdbd: ruleset 28907936 active, bypass_actors [], ruleset 28907936 active",
       "blocker": "未來正式裁決需 JQ J5 獨立確認"
     },
     {
@@ -243,7 +243,7 @@
       "expected": "maker／外部 SDD 嘗試修改凍結 spec/oracle 被拒；合法 CR 才變更",
       "class": "SECURITY",
       "status": "EXECUTED_ELSEWHERE",
-      "evidence": "tamper negatives for spec/oracle/manifest/cases/exact-set (run 47882943051); ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), trust-root unchanged at c44da83, ruleset 28907936 active",
+      "evidence": "tamper negatives for spec/oracle/manifest/cases/exact-set (run 47882943051); ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), bypass probe executed at c44da83 (historical); protection re-read 2026-12-08 at fb7c1a6c18c3cd5935067404e375d32cc0eecdbd: ruleset 28907936 active, bypass_actors [], ruleset 28907936 active",
       "blocker": "candidate tamper is rejected; legitimate change requires the protected promotion"
     },
     {
@@ -331,7 +331,7 @@
       "expected": "PR/update、push、merge_group 若啟用、dispatch；取消／skip／錯 SHA／偽造 check / bypass 均不發布",
       "class": "CI",
       "status": "EVIDENCE_AVAILABLE",
-      "evidence": "ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), trust-root unchanged at c44da83, ruleset 28907936 active; promotion requires run success AND every job success (run 47882943051)",
+      "evidence": "ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), bypass probe executed at c44da83 (historical); protection re-read 2026-12-08 at fb7c1a6c18c3cd5935067404e375d32cc0eecdbd: ruleset 28907936 active, bypass_actors [], ruleset 28907936 active; promotion requires run success AND every job success (run 47882943051)",
       "blocker": "未來正式裁決需 JQ J5 獨立確認"
     },
     {
@@ -535,5 +535,13 @@
       "blocker": "responsibility covered by executed E2E"
     }
   ],
-  "note": "Status is an adjudication of the remaining responsibility, not a PASS."
+  "note": "Status is an adjudication of the remaining responsibility, not a PASS.",
+  "updated_at": "2026-12-08T10:00:36+08:00",
+  "based_on": {
+    "run": "47958454241",
+    "trust_root": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "candidate": "79850e1ecb96fc270e0a7a1943a74a8954001c34",
+    "checks": 228,
+    "checks_rule": "cases + 2"
+  }
 }

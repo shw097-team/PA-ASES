@@ -1,20 +1,19 @@
-# CLOSEOUT — 本 SESSION 結案
+# CLOSEOUT — R20
 
 **狀態：PARTIAL（不可宣稱 CLOSED）。**
 
 ## 已完成
-- 正式覆蓋 214 → **226/291**（16 次受保護升格，全部 fail-closed、ruleset 恢復、run/jobs/manifest 綁定、guard PASS）。
-- 修復 5 類真實缺陷（push 觸發、expected drift、升格特權邊界、並行鍵淤塞、AC-018 指標錯配）。
-- 建立可重跑的機器保證：guard、binding（18 項）、status consistency、本機全量重現。
-- OpenSpec tasks 同步；D10 範圍裁定；JQ 五維復原並如實判定 NOT_PASS。
+- 獨立重判 226/291（本機 226/226 PASS，hash 與受保護 manifest 相同）。
+- 公開唯讀 guard 13/13；promotion bindings 30/31（artifact bytes 未下載）。
+- 修正 24 個 current-state drift；v2 checker 現為 CONSISTENT。
+- 補齊交付工具（status_consistency v2、guard_public、bindings v2）＋18 個測試。
+- Slice 退出稽核：0/12。
+- Codex 宿主 plugin readback：byte-identical。
 
-## 未完成（外部條件）
-- 真宿主 6 案、Owner 見證 15 案、獨立裁決 12 案、聚合 2 案。
-- OVE baseline A/B（需真人觀察）。
-- GACA 獨立 admin 身分與 environment 核准（Owner 操作）。
-
-## 移交
-見 `HANDOFF.md` 與 `SESSION-REPORT.md`；下一 SESSION 由 HANDOFF §3 的三項檢查開始。
+## 未完成
+- 剩餘 65 案（host/人工/獨立裁決/聚合）、OVE、GACA、真宿主、交付。
+- 新升格（ruleset 無 bypass；需 Owner 獨立管理面）。
+- main tasks.md 與工作副本不一致。
 
 ## 判定
-未達 PRODUCT_QUALIFIED → DELIVERED → CLOSED；保留真實 PARTIAL，不重設歷史、不擴張驗收責任。
+未達 PRODUCT_QUALIFIED → DELIVERED → CLOSED；保留 PARTIAL 與 RESUME。

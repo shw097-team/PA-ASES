@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "CALIBRATION_LOCAL",
+  "scope": "TEST_ENV_ONLY",
+  "generated_at": "2026-12-08T09:58:28+08:00",
+  "subject": {
+    "path": "C:\\Users\\user\\Documents\\Codex\\2026-12-07\\56\\work\\cand-tree-v33-lf",
+    "tree_digest": "9f36487e5f49ebc2d0346463332a732f731aac94edbc2b5bfffdbba6976969ae"
+  },
+  "harness": {
+    "path": "C:\\Users\\user\\Documents\\Codex\\2026-12-07\\56\\work\\trustroot\\repo\\qualification\\product\\harness.py",
+    "sha256": "8534a4454227e8a6cfa9eb8e0ebf28528ddb6b76f93ccc8eeb5c5b13b69b20ff"
+  },
+  "oracle": {
+    "path": "C:\\Users\\user\\Documents\\Codex\\2026-12-07\\56\\work\\trustroot\\repo\\qualification\\product\\oracle.json",
+    "sha256": "9971e8fb4ab10fd3783ce1ca1092c10313d74a3f16d0d765ef274ebb05eeb2d9"
+  },
+  "observed": {
+    "path": "C:\\Users\\user\\Documents\\Codex\\2026-12-07\\56\\work\\trustroot\\repo\\qualification\\product\\observed.json",
+    "sha256": "0fa82bd3c1dcd62a24c2acc8c036556cd979ef1884d6a3c973100c2a4b0ab0ff"
+  },
+  "run": {
+    "summary_sha256": "21c8a1877ad80ffd84d59020f42842b55deffb11a19f1470600c4c22a04a7eec",
+    "cases": 226,
+    "all_exit_zero": true,
+    "verdict": "PASS"
+  },
+  "binding": {
+    "exact_set_equals_run_226": true,
+    "local_harness_equals_trusted": true,
+    "local_harness_equals_result_manifest": true,
+    "local_observed_equals_promo": true,
+    "local_observed_equals_result_manifest": true,
+    "local_oracle_equals_promo": true
+  },
+  "note": "manifest.baseline_sha256 is the frozen baseline artifact, not oracle.json",
+  "limitations": [
+    "local environment; loopback server required; not a protected run",
+    "raw per-case outputs are new executions, not the bytes attached to run 47958454241",
+    "the remote artifact zip was not downloaded in this session"
+  ],
+  "verdict": "PASS",
+  "binding_ok": true
+}

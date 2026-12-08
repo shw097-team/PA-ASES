@@ -1,0 +1,34 @@
+# R20 Findings
+
+每個 finding 都有可重跑證據；修正前的 drift 由 v2 `status_consistency` 實際輸出。
+
+| ID | 嚴重度 | 狀態 | 摘要 |
+|---|---|---|---|
+| F-R20-01 | HIGH | FIXED | R19 status checker 有三個漏判：跳過「證據：」行、漏掃 HANDOFF/SESSION-REPORT/CLOSEOUT、未核對逐案分類清單。修正前 24 findings。 |
+| F-R20-02 | HIGH | FIXED | CLOSED-CHECKLIST 仍把 11 個已執行案例列為待辦：T27/T28/T08/AC09/T21/T29/G0/T13/T16/PB-G06/PB-G08；G10 放錯分類。 |
+| F-R20-03 | MEDIUM | FIXED | JQ-5D snapshot 221/70、JQ-5D.md 剩餘 70、ACCEPTANCE-REPORT 214 案/77 剩餘/88 案、REMAINING-COVERAGE 91 案，全部過期。 |
+| F-R20-04 | HIGH | FIXED | 4 案證據仍宣稱「trust-root unchanged at c44da83」（T20/T17/T-CI/T-WRITER，兩份文件共 8 處）；現行 trust-root 為 fb7c1a6c18c3cd5935067404e375d32cc0eecdbd。 |
+| F-R20-05 | MEDIUM | OPEN | run 47958454241 的 artifact bytes 本 session 未下載；`BINDINGS-R20.json` 為 PARTIAL（30/31），`artifact_bytes_verified=false`。下載需要認證，本 session 的 Maker 憑證自動使用被平台政策拒絕。 |
+| F-R20-06 | MEDIUM | OPEN | 薄 PROMPT §4 的 Maker 憑證路徑不存在；實際檔為同目錄 `PA-ASES Maker (restricted)_API.txt`。屬文件漂移，未讀取內容。 |
+| F-R20-07 | HIGH | OPEN | `main@4652d8d` 的 tasks.md 勾了 9/12 slices；R20 slice audit 顯示 0/12 具備退出證據；工作副本為 0/12。公開投影與工作清單不一致。 |
+| F-R20-08 | HIGH | OPEN | 升格 blocked：ruleset 無 bypass，Maker 不得停用；需 Owner 獨立管理面一次性執行。 |
+| F-R20-09 | LOW | FIXED | PROMOTION.md 硬編「195 案數」與現況不符。 |
+| F-R20-10 | MEDIUM | FIXED | 交付工具不完整/脆弱：product 缺 `status_consistency.py`；`guard.py` 需 admin token（已加 `guard_public.py`）；`promotion_bindings` 以 `checks-2` 推論 exact set（已改明示 `case_details` 並綁 run/attempt/head/name/path）。 |
+
+## 可重跑證據
+
+- `evidence/STATUS-DRIFT-R20.json`（修正前 24）與 `evidence/STATUS-DRIFT-R20-POST.json`（修正後 0）
+- `evidence/GUARD-R20.json`（13/13 PASS，公開唯讀）
+- `evidence/BINDINGS-R20.json`（PARTIAL，30/31）
+- `evidence/CALIBRATION-R20-LOCAL.json`（226/226 PASS，TEST_ENV_ONLY）
+- `evidence/SLICE-EXIT-AUDIT.json`（0/12 EXIT_READY）
+- `evidence/CODEX-HOST-INSTALL.json`（兩個 plugin byte-identical）
+- tools 測試：`python -m pytest -q` → 18 passed
+
+## 未解 finding 的處理
+
+F-R20-05/06/07/08 不由 Maker 自行關閉：
+- 05 需 Owner/Maker 授權的一次 artifact 下載或公開上傳；
+- 06 需 Owner 更新薄 PROMPT；
+- 07 需在下一次合法投影時把 main tasks.md 同步為工作副本的真實 0/12，或補齊真退出證據；
+- 08 見 `ACTION-REQUIRED-promotion.md`。

@@ -6,9 +6,10 @@
     "trust_root": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
     "formal_run": "47958454241",
     "candidate": "79850e1ecb96fc270e0a7a1943a74a8954001c34",
-    "exact_set": 221,
+    "exact_set": 226,
     "denominator": 291,
-    "remaining": 70
+    "remaining": 65,
+    "updated_at": "2026-12-08T10:00:36+08:00"
   },
   "dimensions": {
     "OVE": {
@@ -32,7 +33,7 @@
         "trace_integrity 6/6 (291 unique, links/phases resolve, expected == frozen table)"
       ],
       "missing": [
-        "70 cases not executed or awaiting adjudication"
+        "65 cases not executed or awaiting adjudication (226/291 formal)"
       ],
       "verdict": "PARTIAL"
     },

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "kind": "HOST_INSTALL_EVIDENCE",
+  "host": {
+    "surface": "Codex desktop app (local)",
+    "session": "R20"
+  },
+  "generated_at": "2026-12-08T09:58:58+08:00",
+  "candidate": "79850e1ecb96fc270e0a7a1943a74a8954001c34",
+  "plugins": [
+    {
+      "plugin": "pa-ases-fde-stack",
+      "dist_dir": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\product\\plugin-dist\\pa-ases-fde-stack",
+      "installed_dir": "C:\\Users\\user\\.codex\\plugins\\cache\\created-by-me-remote\\pa-ases-fde-stack\\0.1.0",
+      "zip": {
+        "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\product\\plugin-dist\\pa-ases-fde-stack.zip",
+        "sha256": "959ac2b1817ac5c2e26d106a80dc4c5aa2bfdd2b5bd4e45284dde80e12414fe3"
+      },
+      "dist_files": {
+        "plugin.json": "b70bd10e4c7939731d10c424c81167795a55725b892cee8c94091f865221e42b",
+        "references/authority.md": "5e25da4d8b9fd53deba201cba230c8ff4dc575c63184526f0c519fc7a2311420",
+        "references/effects.md": "bfa4f0c650776850152f7010dcc95b01ef819a303ba4bee356c09cafe0abeb4f",
+        "references/manifest.json": "770bc9d4ecf8218d5ffa91c2c797d2c58cbc5b95cfbd292d7033a567dbb5b184",
+        "references/qualification.md": "17b00d1094f81008f05edf941999c22059534726a71e70f21f9e02e2a1b79bed",
+        "skills/fde-assure/SKILL.md": "c1910ed9da3e7ee8bdc776ac9ff4f188e261e1f999a12ef23f210bc2a4d901c5",
+        "skills/fde-deliver/SKILL.md": "ffc848e9783ddedfa01dcac892d4cf9114019a2903eaf8eae362d3b204710620",
+        "skills/fde-execute/SKILL.md": "831fbf0921f1a0be017c08fe98de076c3a330939a60aacc9d492a6ff14459ced"
+      },
+      "installed_files": {
+        "plugin.json": "b70bd10e4c7939731d10c424c81167795a55725b892cee8c94091f865221e42b",
+        "references/authority.md": "5e25da4d8b9fd53deba201cba230c8ff4dc575c63184526f0c519fc7a2311420",
+        "references/effects.md": "bfa4f0c650776850152f7010dcc95b01ef819a303ba4bee356c09cafe0abeb4f",
+        "references/manifest.json": "770bc9d4ecf8218d5ffa91c2c797d2c58cbc5b95cfbd292d7033a567dbb5b184",
+        "references/qualification.md": "17b00d1094f81008f05edf941999c22059534726a71e70f21f9e02e2a1b79bed",
+        "skills/fde-assure/SKILL.md": "c1910ed9da3e7ee8bdc776ac9ff4f188e261e1f999a12ef23f210bc2a4d901c5",
+        "skills/fde-deliver/SKILL.md": "ffc848e9783ddedfa01dcac892d4cf9114019a2903eaf8eae362d3b204710620",
+        "skills/fde-execute/SKILL.md": "831fbf0921f1a0be017c08fe98de076c3a330939a60aacc9d492a6ff14459ced"
+      },
+      "readback_manifest": {
+        "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+        "name": "pa-ases-fde-stack",
+        "version": "0.1.0",
+        "description": "Runs the PA-ASES builder loop: DAG execution with checkpoints, exact-set assurance that rejects tampered or stale evidence, and private delivery with LKG rollback.",
+        "author": {
+          "name": "PA-ASES Owner"
+        },
+        "extensions": {
+          "com.openai": {
+            "interface": {
+              "displayName": "PA-ASES FDE Stack",
+              "shortDescription": "Autonomous build and assurance",
+              "longDescription": "Runs the PA-ASES builder loop: DAG execution with checkpoints, exact-set assurance that rejects tampered or stale evidence, and private delivery with LKG rollback.",
+              "developerName": "PA-ASES Owner",
+              "category": "Developer Tools",
+              "capabilities": [],
+              "defaultPrompt": "Run fde-execute on the imported bundle and report the next READY slice."
+            }
+          }
+        }
+      },
+      "dist_digest": "edf1a647043f303a84546352f62ce99d7a4d0eef488b4323ce46cf0d2047bbd5",
+      "installed_digest": "edf1a647043f303a84546352f62ce99d7a4d0eef488b4323ce46cf0d2047bbd5",
+      "byte_identical": true
+    },
+    {
+      "plugin": "pa-ases-blueprint-compiler",
+      "dist_dir": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\product\\plugin-dist\\pa-ases-blueprint-compiler",
+      "installed_dir": "C:\\Users\\user\\.codex\\plugins\\cache\\created-by-me-remote\\pa-ases-blueprint-compiler\\0.1.0",
+      "zip": {
+        "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\product\\plugin-dist\\pa-ases-blueprint-compiler.zip",
+        "sha256": "79b8cbbf45a9c3790b7634311a696057d7c3183a9bbc50234dc16e1ffb121f1b"
+      },
+      "dist_files": {
+        "plugin.json": "82f2542c168df2b687b1b4c0749795a9bcd033a8f5ec8aa189d8f2e46f83e3a1",
+        "references/authority.md": "5e25da4d8b9fd53deba201cba230c8ff4dc575c63184526f0c519fc7a2311420",
+        "references/manifest.json": "770bc9d4ecf8218d5ffa91c2c797d2c58cbc5b95cfbd292d7033a567dbb5b184",
+        "references/qualification.md": "17b00d1094f81008f05edf941999c22059534726a71e70f21f9e02e2a1b79bed",
+        "skills/blueprint-compile/SKILL.md": "2daaab7939a748790ce3236cf73d1304a9c80410f81fe755566c64b993b69828"
+      },
+      "installed_files": {
+        "plugin.json": "82f2542c168df2b687b1b4c0749795a9bcd033a8f5ec8aa189d8f2e46f83e3a1",
+        "references/authority.md": "5e25da4d8b9fd53deba201cba230c8ff4dc575c63184526f0c519fc7a2311420",
+        "references/manifest.json": "770bc9d4ecf8218d5ffa91c2c797d2c58cbc5b95cfbd292d7033a567dbb5b184",
+        "references/qualification.md": "17b00d1094f81008f05edf941999c22059534726a71e70f21f9e02e2a1b79bed",
+        "skills/blueprint-compile/SKILL.md": "2daaab7939a748790ce3236cf73d1304a9c80410f81fe755566c64b993b69828"
+      },
+      "readback_manifest": {
+        "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+        "name": "pa-ases-blueprint-compiler",
+        "version": "0.1.0",
+        "description": "Turns an Owner's multi-turn chat, attachments and decisions into four PACK documents, a digest-bound bundle and a DAG, with explicit DISCOVERY / COMPILE / REVISE modes.",
+        "author": {
+          "name": "PA-ASES Owner"
+        },
+        "extensions": {
+          "com.openai": {
+            "interface": {
+              "displayName": "PA-ASES Blueprint Compiler",
+              "shortDescription": "Compile chats into build packs",
+              "longDescription": "Turns an Owner's multi-turn chat, attachments and decisions into four PACK documents, a digest-bound bundle and a DAG, with explicit DISCOVERY / COMPILE / REVISE modes.",
+              "developerName": "PA-ASES Owner",
+              "category": "Developer Tools",
+              "capabilities": [],
+              "defaultPrompt": "Compile my requirements into a PA-ASES blueprint bundle."
+            }
+          }
+        }
+      },
+      "dist_digest": "c1d66be12654d2b047bcc4f8794be12bebbd06e0f412bbc745a18add102a9c41",
+      "installed_digest": "c1d66be12654d2b047bcc4f8794be12bebbd06e0f412bbc745a18add102a9c41",
+      "byte_identical": true
+    }
+  ],
+  "trigger": {
+    "mode": "instruction-only skills; no runtime hook",
+    "observed": "this session loaded fde-execute / fde-assure / fde-deliver and ran the documented assurance and delivery commands; outputs: SLICE-EXIT-AUDIT.json, CALIBRATION-R20-LOCAL.json, BINDINGS-R20.json",
+    "explicit_invocation": true
+  },
+  "uninstall": "NOT_EXERCISED (host-managed plugin cache; no write to ~/.codex this session)",
+  "limitations": [
+    "covers the Codex host only; Chat and Work surfaces are LIMITED and not exercised",
+    "instruction-only plugin: no per-invocation marker beyond the session transcript and outputs"
+  ]
+}

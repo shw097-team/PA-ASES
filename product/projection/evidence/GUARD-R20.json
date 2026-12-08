@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "PROMOTION_GUARD_PUBLIC",
+  "checks": {
+    "ruleset_id": true,
+    "ruleset_active": true,
+    "rules_present": true,
+    "covers_trust_root": true,
+    "no_bypass": true,
+    "ref_sha": true,
+    "run_completed": true,
+    "run_success": true,
+    "run_head_is_protected": true,
+    "run_attempt": true,
+    "run_event": true,
+    "run_name": true,
+    "run_path": true
+  },
+  "detail": {
+    "ruleset": {
+      "id": 28907936,
+      "enforcement": "active",
+      "rules": [
+        "deletion",
+        "non_fast_forward",
+        "update"
+      ],
+      "include": [
+        "refs/heads/trust-root"
+      ],
+      "bypass_actors": []
+    },
+    "head_sha": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "expect_sha": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "run": {
+      "id": 47958454241,
+      "attempt": 1,
+      "event": "workflow_dispatch",
+      "name": "protected-qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+      "head_branch": "trust-root",
+      "path": ".github/workflows/qualification.yml"
+    }
+  },
+  "verdict": "PASS",
+  "repo": "shw097-team/PA-ASES"
+}
