@@ -15,7 +15,7 @@
 - SRC04:T29 required-check aggregate binding；AC09 預埋缺陷修補；SRC04:T21 producer／enforcement；PB-G08 四 PACK／profiles 邊界；SRC05:G0 能力雙支撐矩陣。
 - R14 將 AC-018 對齊 AMBP 04.6 十二指標（regression_rate 明確 NOT_MEASURED）。
 - R15 起每次升格以 `guard.py` 驗 ruleset/SHA/run；G10 以 18 項 binding 檢查成立。
-- R19 將 OpenSpec tasks.md 同步至 226 案狀態（9 片勾選、3 片附缺口）。
+- R19 曾將 main 的 tasks.md 標成 9/12；R20 稽核顯示 0/12 具退出證據，工作副本維持 0/12，main 待同步。
 
 ## 剩餘分類（逐案見 CLOSED-CHECKLIST.md）
 - **AGGREGATE_PENDING（2）**：`SRC05:G3`、`SRC05:G8`

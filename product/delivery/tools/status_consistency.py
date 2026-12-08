@@ -27,7 +27,7 @@ from pathlib import Path
 # are scanned for counts only, never for run/SHA equality.
 DOCS = ["CLOSED-CHECKLIST.md", "ACCEPTANCE-REPORT.md", "JQ-5D.md", "JQ-5D.json",
         "CLOSURE-REPORT.md", "REMAINING-ADJUDICATION.md", "HANDOFF.md",
-        "REMAINING-COVERAGE.md"]
+        "REMAINING-COVERAGE.md", "KNOWN-LIMITATIONS.md"]
 HISTORICAL_DOCS = ["SESSION-REPORT.md", "CLOSEOUT.md"]
 
 SECTION_CLASSES = [
@@ -113,7 +113,7 @@ def scan_doc(name, text, truth, allowed, strict_runs, strict_counts=True):
                     findings.append({"doc": name, "issue": "REMAINING_COUNT", "value": v,
                                      "expected": truth["remaining"],
                                      "line": line.strip()[:90]})
-            if CASE_CONTEXT.search(line):
+            if CASE_CONTEXT.search(line) and "剩餘" not in line:
                 for mm in CASE_CLAIM_RE.finditer(line):
                     v = int(mm.group(1))
                     if v != int(truth["executed"]):
