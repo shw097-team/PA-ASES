@@ -17,3 +17,33 @@
 3. main tasks.md 與工作副本對齊（0/12）或補真退出證據。
 4. HUMAN_REQUIRED 機械化審計包（PB-G01/G03/G05），裁決仍留獨立身分。
 5. Chat/Work 宿主由 Owner 實機；Codex 已證。
+
+## 發佈
+- 本輪 checkpoint commit 已在 R（git log -1）；公開 clone 已有同內容 commit。
+- `git push` 未完成：無已存憑證；Owner 以既有 Maker 流程推送 PR #8，或授權後由主控推送。
+
+
+## R22
+- 新工具：jq_packet_check（17/17）、dossier_check（10/10）、provenance_check（7/7）；交付工具測試 36。
+- provenance：runtime deps []、0 第三方 import、LICENSE/NOTICE hash；PB-G05/T-PIN/G-PROVIDER 已綁證據（仍 HUMAN_REQUIRED）。
+- 公開 clone checkpoint：86c40d0（push 仍待憑證）。
+
+
+## R22 收斂
+- 所有剩餘動作集中於 product/delivery/OWNER-ACTIONS-R22.md（8 項，全部需 Owner／獨立權威／平台）。
+- 工作副本含未升格新候選：本地 226/226 PASS；正式仍 226/291（79850e1）。
+
+
+
+## R23（W0 接管）
+- Artifact 三件已下載、SHA256 與控制包相符；`BINDINGS-R22.json` 32/32 PASS。
+- 公開交付分支已 push：`47e8e6e4b17d6952b613401e8d31bfe179cc5a58`；PR #8 head 同步。
+- Maker token identity `shw097`，仍具 repo admin（F1 未解）；不得用於升格。
+- 正式仍 226/291、JQ NOT_PASS、tasks 0/12；下一步 W1/W2/W4/W5。
+
+## R23 續（r2）
+- W0：三 artifact 下載＋SHA 相符；BINDINGS-R22 32/32；交付分支已 push（c787f02），PR #8 head 同步。
+- 穩定身分：新增 content_digest；compile/build 兩次相同；226/226 PASS；舊 determinism CR superseded。
+- W1：qualified_check 工具＋10 負測；實測 Maker 無 workflow/checks 權限；producer 必須是受保護 Actions。
+- 待 Owner：token 輪替、workflow 部署、main ruleset、Chat/Work、JQ、OVE、promotion。
+
