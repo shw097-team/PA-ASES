@@ -30,3 +30,7 @@
 ## O2D/OVE 試驗器
 - `o2d_trial.py`：凍結協議（A/B-core/B-qualified、每組 3 次、12 指標、硬 gate），拒絕缺案/重複/fixture 不符。
 - 協議 digest `7e695970…`；目前 0 trials，報告 **NOT_MEASURED**（不假造 PASS）。
+
+## BX 矩陣消費（R23）
+- x-check.py 改為讀取 SELFHOST-R20-RUN 與 CLEAN-REBUILD-R23：BX02/BX04 由 NOT_PROVEN → PROVEN_LOCAL；BX06 使用空白重建證據。
+- 現況：BX01/03/09 PROVEN；BX02/04/05/06/08/10 PROVEN_LOCAL；BX07 PARTIAL（Chat/Work）。

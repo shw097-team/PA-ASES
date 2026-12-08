@@ -23,10 +23,27 @@ def main(product: Path, evidence: Path, out: Path) -> int:
     b4 = load(ev / "B4-EVIDENCE.json")
     ac = load(ev / "AC08-EVIDENCE.json")
     sh = load(ev / "b5-selfhost" / "selfhost.json")
+    sh20 = load(ev / "SELFHOST-R20.json")
+    sh20run = load(ev / "SELFHOST-R20-RUN.json")
+    clean = load(ev / "CLEAN-REBUILD-R23.json")
     sk = load(ev / "SKILL-INSTALL.json")
     seam = load(ev / "GITHUB-SEAM-CHECK.json")
     b5 = load(ev / "QUALIFICATION-B5-FORMAL.json")
     formal_b5 = bool(b5) and (b5.get("vn_plus_one") or {}).get("verdict") == "PASS"
+    selfhost_ok = bool(sh) or bool(sh20)
+    bx02_ok = bool(sh and (sh.get("vn") != sh.get("vn_plus_one"))) or bool(
+        sh20 and (sh20.get("vn") or {}).get("bundle")
+        != (sh20.get("vn_plus_one") or {}).get("bundle")
+        and sh20.get("verdict") == "PASS_LOCAL") or bool(
+        sh20run and (sh20run.get("vn") or {}).get("bundle")
+        != (sh20run.get("vn_plus_one") or {}).get("bundle")
+        and sh20run.get("verdict") == "PASS_LOCAL")
+    dist_pin = ((sh20run or {}).get("steps") or {}).get("deliver", {}).get("dist_digest") \
+        or ((sh20 or {}).get("steps") or {}).get("deliver", {}).get("dist_digest")
+    bx04_ok = (product / "core" / "manifest.json").is_file() and selfhost_ok and bool(
+        dist_pin or (sh or {}).get("vn_plus_one", {}).get("assurance_receipt"))
+    clean_ok = bool(clean) and clean.get("pytest_exit") == 0 and \
+        (clean.get("chain") or {}).get("status") == "COMPLETE" and bool(clean.get("tree_unchanged"))
 
     def status(ok, partial=False):
         return "PROVEN_LOCAL" if ok else ("PARTIAL" if partial else "NOT_PROVEN")
@@ -39,20 +56,20 @@ def main(product: Path, evidence: Path, out: Path) -> int:
                  "status": "PROVEN" if formal_b5 else status(bool(sh) and (sh or {}).get("verdict") == "PASS_LOCAL"),
                  "evidence": "QUALIFICATION-B5-FORMAL.json"},
         "BX02": {"check": "vN entry generates an observable self change (bundle vN+1)",
-                 "status": status(bool(sh) and (sh or {}).get("vn") != (sh or {}).get("vn_plus_one")),
-                 "evidence": "selfhost revise step"},
+                 "status": status(bx02_ok),
+                 "evidence": "SELFHOST-R20.json / selfhost revise step"},
         "BX03": {"check": "vN+1 verified with same oracle and regression",
                  "status": "PROVEN" if formal_b5 else status(bool(sh) and (sh or {}).get("steps", {}).get("assure", {}).get("verdict") == "PASS"),
                  "evidence": "protected vN+1 run 47819543834"},
         "BX04": {"check": "permanent pins recorded (core manifest, dist digest)",
-                 "status": status((product / "core" / "manifest.json").is_file() and bool(sh)),
-                 "evidence": "core/manifest.json, selfhost dist_digest"},
+                 "status": status(bx04_ok),
+                 "evidence": "core/manifest.json, SELFHOST-R20 dist_digest"},
         "BX05": {"check": "no Seed prompt or ad hoc wiring in shipped code",
                  "status": status(no_seed_prompt), "evidence": "src grep for seed prompt paths"},
         "BX06": {"check": "empty workspace rebuild runs tests and chain",
-                 "status": status(bool(b4) and (b4 or {}).get("clean_rebuild", {}).get("pytest_exit") == 0
-                                  and (b4 or {}).get("clean_rebuild", {}).get("chain_exit") == 0),
-                 "evidence": "B4-EVIDENCE clean_rebuild"},
+                 "status": status(clean_ok or (bool(b4) and (b4 or {}).get("clean_rebuild", {}).get("pytest_exit") == 0
+                                  and (b4 or {}).get("clean_rebuild", {}).get("chain_exit") == 0)),
+                 "evidence": "CLEAN-REBUILD-R23.json / B4-EVIDENCE clean_rebuild"},
         "BX07": {"check": "per-host private install, trigger and readback",
                  "status": "PARTIAL", "evidence": "SKILL-INSTALL.json (Codex only); Chat/Work pending Owner"},
         "BX08": {"check": "synthetic fault, repair, real interrupt and resume without duplicate effects",
