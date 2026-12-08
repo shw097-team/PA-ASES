@@ -1,0 +1,46 @@
+# SESSION ADDENDUM · R23（W0 接管）
+
+- 採用控制包 r2 與薄 PROMPT r2；Goal 恢復 active。
+- 原始 Artifact（run `47958454241` attempt 1）已下載並驗證：attested `73aed58b…`、candidate `be9d580f…`、product-subject `ec237468…`（皆與控制包表相符）；zip CRC OK；`RESULT-MANIFEST.json` SHA256 `733a7c02…`。
+- `BINDINGS-R22.json`：**32/32 PASS**，artifact digest 與 GitHub API 一致。F-R20-05 關閉。
+- Maker 認證：指定的 `PA-ASES Maker (restricted).txt` 存在於 `API KEY` 目錄（與 R 根 `_API.txt` 同 token），identity `shw097`；**token 仍具 repo admin:true**，F1 未解，不可用於正式升格。
+- 交付分支 fast-forward `04cb5f5 → 47e8e6e`；PR #8 head 已更新；遠端讀回報告 bytes 相符。
+- 文件更新：JQ 簽署包 32/32、CLOSED-CHECKLIST/ACCEPTANCE、FINDINGS 05/06、OWNER-ACTIONS。
+- 下一步：W1 管理面候選/Required Check；W2 dossier/AC 補強；W4 B 軌 OVE；W5 隔離自舉。
+
+## Content identity
+- 新增 `content_digest`（bundle 與 dist）：排除時間與 digest 欄位，legacy digest 不變。
+- 移除 `discovery.json` 的 `discovered_at`。
+- 同輸入 compile/build 兩次：bundle `0eab4c52…`、dist `e332894a…` 相同；legacy 仍不同。
+- 受保護 harness 226/226 PASS；舊 determinism CR superseded。
+
+## W1 Required Check（R23 準備）
+- qualified_check.py：producer payload 與 consumer 驗證（app.id=15368、exact SHA、external manifest），10 個負測。
+- 實際 ruleset 判定：CONTEXT_NOT_REQUIRED / NO_QUALIFIED_CHECK / RULESET_MISSING_REQUIRED_CHECK。
+- 交付：W1-REQUIRED-CHECK-R23.md、W1-ruleset-main.json、W1-qualified-check-job.yml；待 Owner 套用 workflow 與 main ruleset。
+
+## 單一驗收 gate
+- `verify_all.py`：status、JQ packet、dossier、provenance、guide 一次執行；實跑 PASS 5/5。required check 未成立時顯示 SKIP/FAIL，不假裝 PASS。
+
+## 安裝版繁中入口實測
+- 直接執行安裝後的 `scripts/start-poc0.ps1`：UI 啟動、中文上傳成功、停止後資料仍在。
+- `backup-poc0.ps1` 與 `restore-poc0.ps1` 均成功；restore 後 DB 有 1 筆文件。
+- 修正：三個 .ps1 加 UTF-8 BOM（PS5.1 Big5 解碼會吞掉結尾引號）。證據：`evidence/DOC-EXEC-R23.json`（本地）。
+
+## O2D/OVE 試驗器
+- `o2d_trial.py`：凍結協議（A/B-core/B-qualified、每組 3 次、12 指標、硬 gate），拒絕缺案/重複/fixture 不符。
+- 協議 digest `7e695970…`；目前 0 trials，報告 **NOT_MEASURED**（不假造 PASS）。
+
+## BX 矩陣消費（R23）
+- x-check.py 改為讀取 SELFHOST-R20-RUN 與 CLEAN-REBUILD-R23：BX02/BX04 由 NOT_PROVEN → PROVEN_LOCAL；BX06 使用空白重建證據。
+- 現況：BX01/03/09 PROVEN；BX02/04/05/06/08/10 PROVEN_LOCAL；BX07 PARTIAL（Chat/Work）。
+
+## D 矩陣重算（R23）
+- D10 依 D10-SCOPE-DECISION.json 改為 PROVEN（synthetic IN_SCOPE、live OUT_OF_SCOPE；Q/S 與 P0 已正式）。
+- 現況：12 PROVEN / 3 PROVEN_LOCAL / 3 PARTIAL（D01/D02/D05 待 Chat/Work 真功能）。
+
+## Raw 重比對
+- 原始 `product-subject-47958454241.zip` 的 226 份 raw 與本機重判逐案比對：`exit/expected/observed/detail` 全一致（0 mismatch）。
+
+## verify_all 含 raw 重比對
+- `verify_all.py --raw-dir ...` 現會執行 `raw_recompare.py`；實跑 PASS 6/6（status/JQ/dossier/provenance/guide/raw）。
