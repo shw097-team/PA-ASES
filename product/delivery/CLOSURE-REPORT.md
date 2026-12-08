@@ -32,6 +32,7 @@
 - `GUIDE-CHECK.json`（6/6）、`DELIVER-R22-LOCAL.json`（8/8）、`DOC-EXEC-R23.json`（安裝版實測）
 - `W1-REQUIRED-CHECK-STATE.json`、`W1-CHECKRUN-PROBE.json`
 - `O2D-REGISTRY-R23.json`、`O2D-REPORT-R23.json`（NOT_MEASURED）
+- `RAW-RECOMPARE-R23.json`（226 份 artifact raw 與本機重判全一致）
 
 ## 4. 未完成（真實外部條件）
 

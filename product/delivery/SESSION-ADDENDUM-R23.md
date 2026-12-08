@@ -38,3 +38,6 @@
 ## D 矩陣重算（R23）
 - D10 依 D10-SCOPE-DECISION.json 改為 PROVEN（synthetic IN_SCOPE、live OUT_OF_SCOPE；Q/S 與 P0 已正式）。
 - 現況：12 PROVEN / 3 PROVEN_LOCAL / 3 PARTIAL（D01/D02/D05 待 Chat/Work 真功能）。
+
+## Raw 重比對
+- 原始 `product-subject-47958454241.zip` 的 226 份 raw 與本機重判逐案比對：`exit/expected/observed/detail` 全一致（0 mismatch）。

@@ -23,7 +23,9 @@
 
 1. **exact set**：`candidate_map=true`；226 個 case id 與 `RESULT-MANIFEST.product_subject.case_details` 完全一致，無增減重複。
 2. **oracle 不可竄改**：`metamorphic.ok=true`，8 項全 `ok`：`control_accepted`、`co_tampered_oracle_known_good_manifest_rejected`、`fixture_missing_rejected`、`fixture_artifact_path_mismatch_rejected`、`freeze_digest_mismatch_rejected`、`tampered_cases_tsv_rejected`、`tampered_exact_set_rejected`、`tampered_spec_rejected`。
-3. **raw 獨立重判**：`protected-receipt.json` 的 observed 與 manifest 逐案 verdict 一致；raw 依 run/attempt 保存。本 session 另以受保護 harness 本機重跑 226/226 PASS（`CALIBRATION-R20-LOCAL.json`，TEST_ENV_ONLY）。
+3. **raw 獨立重判**：
+   - 另以原始 `product-subject` artifact 的 226 份 raw 與本機重判逐案比對，`exit`／`expected`／`observed`／`detail` 全部一致（`RAW-RECOMPARE-R23.json`）。
+   - `protected-receipt.json` 的 observed 與 manifest 逐案 verdict 一致；raw 依 run/attempt 保存。本 session 另以受保護 harness 本機重跑 226/226 PASS（`CALIBRATION-R20-LOCAL.json`，TEST_ENV_ONLY）。
 4. **required checks**：`candidate_map`、`metamorphic`、`trace_integrity`、`structural`、`behaviour`、`extended_calibration`、`product_subject` 全 true；`trace_integrity`：291 案唯一、324 links、291 phases、6/6 checks（含 `expected_matches_frozen`）。
 5. **信任邊界**：`ADMIN-BYPASS-PROBE` 在 `c44da83` 時點以直推 verifier 竄改與 force-push 回捲嘗試寫入，均被 GH013 拒絕。**現行**保護以公開讀回重新確認：`GUARD-R20.json` 13/13 PASS（ruleset active、bypass 空、ref/run/attempt/head/name/path 相符）。Maker 未持有 ruleset 或 secret 權限。
 
