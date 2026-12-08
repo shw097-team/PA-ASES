@@ -135,8 +135,8 @@
     },
     {
       "path": "evidence/BX01-10-R25.json",
-      "sha256": "c0e285df062109ed11c3e4cb45006d8e3ffc60aac4df0af58c7644cab4b7aa92",
-      "bytes": 1849
+      "sha256": "783c807df1012d3e9db2dca485fba16e7a638a7b84ce772310cad32147083154",
+      "bytes": 3377
     },
     {
       "path": "evidence/BX03-REGRESSION-R25.json",
@@ -505,8 +505,8 @@
     },
     {
       "path": "evidence/MISSION-AUDIT-R25.json",
-      "sha256": "f8ce179be35c76891ff86e2e9ca282b34fc69aa6cb23eef024c1cbdc5f78addb",
-      "bytes": 6483
+      "sha256": "de520152495f6503fccd62f2dcdbb917fa441a949ae4fe3a311f45c0ef5b03f8",
+      "bytes": 6509
     },
     {
       "path": "evidence/NATIVE-TASKREF-BMK-R25.json",

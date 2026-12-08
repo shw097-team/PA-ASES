@@ -1,63 +1,103 @@
 {
   "schema_version": 1,
   "kind": "BX01_10_R25",
-  "candidate": "5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e",
+  "recorded_at_taipei": "2026-12-09T08:40:00+08:00",
+  "candidate": "3743fc746123deb536827c1307eb228a85b9d02b",
+  "identical_tree_to": "5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e",
   "items": {
     "BX01": {
       "item": "vN has scoped qualification",
       "status": "PROVEN",
-      "evidence": "run 48101949380 product-r25-taskref PASS"
+      "evidence": [
+        "evidence/QUALIFICATION-R25-TASKREF-FINAL.json"
+      ],
+      "run": 48101949380
     },
     "BX02": {
-      "item": "vN -> vN+1 behavior change via vN entry",
+      "item": "vN -> vN+1 behavior change via the vN entry",
       "status": "PROVEN",
-      "evidence": "B5-SELFHOST-VNEXT-R25.json"
+      "evidence": [
+        "evidence/B5-SELFHOST-VNEXT-R25.json"
+      ],
+      "run": 48105580467
     },
     "BX03": {
-      "item": "vN+1 independently qualified",
-      "status": "PROVEN",
-      "evidence": "run 48105580467 product-r25-vnext PASS"
+      "item": "vN+1 independently qualified, same oracle, regression",
+      "status": "PROVEN_MACHINE",
+      "evidence": [
+        "evidence/BX03-REGRESSION-R25.json",
+        "evidence/QUALIFICATION-R25-MAINLINE.json"
+      ],
+      "run": 48127261693,
+      "note": "same trusted/oracle digests, 226-case exact set unchanged, 0 verdict changes; J5 signature pending"
     },
     "BX04": {
       "item": "permanent pins and reproducible rebuild",
       "status": "PROVEN",
-      "evidence": "PINS-R25-VNEXT.json + B6-VNEXT-REBUILD.json"
+      "evidence": [
+        "evidence/PINS-R25-VNEXT.json",
+        "evidence/B6-VNEXT-REBUILD.json"
+      ]
     },
     "BX05": {
       "item": "no seed prompt or ad hoc wiring",
       "status": "PROVEN",
-      "evidence": "TaskRef execution + BX10 scan"
+      "evidence": [
+        "evidence/NATIVE-TASKREF-BMK-R25.json",
+        "evidence/BX10-EVIDENCE.json"
+      ]
     },
     "BX06": {
       "item": "clean workspace rebuild",
       "status": "PROVEN",
-      "evidence": "B6-VNEXT-REBUILD.json content_equal=true"
+      "evidence": [
+        "evidence/B6-VNEXT-REBUILD.json",
+        "evidence/MAINLINE-DELIVERY-R25.json"
+      ],
+      "note": "two builds of the promotion subject share content_digest a13dfaef"
     },
     "BX07": {
-      "item": "private reinstall and host readback",
+      "item": "private reinstall and per-host trigger/readback",
       "status": "PARTIAL",
-      "evidence": "Codex install/reinstall/LKG PASS; Chat/Work remain host-required"
+      "evidence": [
+        "evidence/CODEX-HOST-READBACK-R25-FINAL.json",
+        "evidence/HOST-TRIGGER-OUTPUT-R25.json"
+      ],
+      "note": "Codex install/reinstall/LKG proven; Chat/Work plugin-specific install not proven"
     },
     "BX08": {
-      "item": "defect injection/repair/interruption/recovery",
+      "item": "defect injection, repair, real interruption, safe recovery",
       "status": "PROVEN",
-      "evidence": "BX08-TASKREF-FAULT-R25.json + S11-TASKREF-RESUME-R25.json"
+      "evidence": [
+        "evidence/BX08-REPAIR-DIFF-R25.json",
+        "evidence/BX08-INTERRUPT-R25.json",
+        "evidence/WORK-INDEPENDENT-REVIEW-R25E.json"
+      ],
+      "note": "process kill at 0.55s, no redo, T02/T03 applied, produced tests 3/3; Work advisory PASS"
     },
     "BX09": {
-      "item": "same-version delivery and LKG rollback",
+      "item": "same-version delivery and LKG switch/rollback",
       "status": "PROVEN",
-      "evidence": "BX09-TASKREF-LKG.json"
+      "evidence": [
+        "evidence/BX09-SAME-VERSION-R25.json",
+        "evidence/BX09-DIGEST-RECONCILIATION-R25.json",
+        "evidence/WORK-INDEPENDENT-REVIEW-R25E.json"
+      ],
+      "note": "134/134 match, LKG timeline 00:19:22->00:19:24, rollback restores content_digest; Work advisory PASS"
     },
     "BX10": {
       "item": "no hidden workspace or unrecorded manual steps",
       "status": "PROVEN",
-      "evidence": "BX10 clean scan; no projection/token/secret names"
+      "evidence": [
+        "evidence/BX10-EVIDENCE.json"
+      ]
     }
   },
   "summary": {
-    "proven": 9,
-    "partial": 1,
-    "hold": 0
+    "PROVEN": 8,
+    "PROVEN_MACHINE": 1,
+    "PARTIAL": 1
   },
-  "verdict": "BX_9_OF_10_PROVEN"
+  "verdict": "BX_9_PROVEN_1_PARTIAL",
+  "limitation": "PROVEN here means evidence exists and is bound; formal acceptance still requires the independent adjudicator. BX07 depends on Chat/Work plugin install."
 }

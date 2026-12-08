@@ -88,7 +88,7 @@
         "evidence/BX01-10-R25.json",
         "evidence/WORK-INDEPENDENT-REVIEW-R25E.json"
       ],
-      "note": "9 proven/1 partial per matrix; Work advisory now PASS for BX08/BX09; BX03/BX07 remain"
+      "note": "8 PROVEN + 1 PROVEN_MACHINE (BX03, J5 pending) + 1 PARTIAL (BX07 host plugin); Work advisory PASS for BX08/BX09"
     },
     {
       "requirement": "D01-D18",
