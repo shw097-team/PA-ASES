@@ -62,3 +62,10 @@
 - `install-verify.py` 8/8 PASS（dist digest `29309114…`）。
 - 安裝版繁中啟動器實測全真：install、BOM、UI、中文上傳、停止後資料、backup、restore、1 筆還原；dist digest `7d63a022…`。
 - 證據：`evidence/REBUILD-V34B.json`、`evidence/DOC-EXEC-V34B.json`（本地）。
+
+## BX10 隱藏 workspace 與 pins（PASS_LOCAL）
+- 出貨程式掃描（`src/pa_ases`）：個人絕對路徑、workspace 名稱、seed prompt、互動輸入、外部 URL 皆 0 命中。
+- 工具腳本僅 2 類已解釋命中：`bx-check.py` 自身偵測字面值、`build-plugins.py` 的 JSON `$schema` 識別碼。
+- 隔離真跑：在含空白與中文的外部目錄、只給 `PYTHONPATH=src` 執行 `python -m pa_ases chain` → COMPLETE，bundle `c09f1adb…`；樹 digest 前後不變。
+- pins：Python 3.11、stdlib only、tree `8befdeca…`、core manifest 與兩個 dist digest；`evidence/PINS-V34B.json`。
+- 證據：`evidence/BX10-EVIDENCE.json`。

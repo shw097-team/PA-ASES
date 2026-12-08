@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "kind": "BX10_HIDDEN_WORKSPACE",
+  "candidate": "78f34ea75fd05ef6dbeccc5710338e05d7fbbca6",
+  "shipped_code_scan": {
+    "root": "src/pa_ases",
+    "files": 30,
+    "counts": {
+      "personal_path": 0,
+      "workspace_ref": 0,
+      "seed_prompt": 0,
+      "interactive": 0,
+      "external_url": 0
+    },
+    "hits": {
+      "personal_path": [],
+      "workspace_ref": [],
+      "seed_prompt": [],
+      "interactive": [],
+      "external_url": []
+    }
+  },
+  "tool_scan": {
+    "root": "scripts",
+    "files": 16,
+    "explained": {
+      "workspace_ref": [
+        {
+          "file": "scripts/bx-check.py",
+          "line": 52,
+          "text": "no_seed_prompt = \"施工實作_啟動薄PROMPT\" not in codegrep and \"PA-ASES_Workspace\" not in codegrep",
+          "why": "detector literal (self-referential pattern definition)"
+        },
+        {
+          "file": "scripts/bx-check.py",
+          "line": 52,
+          "text": "no_seed_prompt = \"施工實作_啟動薄PROMPT\" not in codegrep and \"PA-ASES_Workspace\" not in codegrep",
+          "why": "detector literal (self-referential pattern definition)"
+        }
+      ],
+      "seed_prompt": [
+        {
+          "file": "scripts/bx-check.py",
+          "line": 52,
+          "text": "no_seed_prompt = \"施工實作_啟動薄PROMPT\" not in codegrep and \"PA-ASES_Workspace\" not in codegrep",
+          "why": "detector literal (self-referential pattern definition)"
+        },
+        {
+          "file": "scripts/bx-check.py",
+          "line": 67,
+          "text": "\"BX05\": {\"check\": \"no Seed prompt or ad hoc wiring in shipped code\",",
+          "why": "detector literal (self-referential pattern definition)"
+        },
+        {
+          "file": "scripts/bx-check.py",
+          "line": 68,
+          "text": "\"status\": status(no_seed_prompt), \"evidence\": \"src grep for seed prompt paths\"},",
+          "why": "detector literal (self-referential pattern definition)"
+        },
+        {
+          "file": "scripts/bx-check.py",
+          "line": 68,
+          "text": "\"status\": status(no_seed_prompt), \"evidence\": \"src grep for seed prompt paths\"},",
+          "why": "detector literal (self-referential pattern definition)"
+        }
+      ],
+      "external_url": [
+        {
+          "file": "scripts/build-plugins.py",
+          "line": 65,
+          "text": "\"$schema\": \"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json\",",
+          "why": "JSON schema identifier in plugin manifest, not runtime egress"
+        }
+      ]
+    },
+    "unexplained_counts": {
+      "personal_path": 0,
+      "workspace_ref": 0,
+      "seed_prompt": 0,
+      "interactive": 0,
+      "external_url": 0
+    },
+    "unexplained": {}
+  },
+  "isolated_run": {
+    "command": "python -m pa_ases chain",
+    "cwd": "outside tree (path with space and CJK)",
+    "root": "隔離 工作區",
+    "env": "PYTHONPATH=src only",
+    "exit": 0,
+    "seconds": 5.63,
+    "chain_status": "COMPLETE",
+    "bundle_digest": "fbdde8c639f5662d4836059cd46129bae0df5f99414589b37eb41985e1f177c9",
+    "assurance": "PASS",
+    "created_top_level": [
+      "assurance",
+      "assure-runs",
+      "bundle",
+      "chain.json",
+      "dist",
+      "exec",
+      "private"
+    ]
+  },
+  "tree_digest_before": "8befdecaf71bddcc84014f9cc0beaa7f0e53b44654c69fa137d982821d77f20d",
+  "tree_digest_after": "8befdecaf71bddcc84014f9cc0beaa7f0e53b44654c69fa137d982821d77f20d",
+  "tree_unchanged": true,
+  "verdict": "PASS_LOCAL"
+}

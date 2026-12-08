@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "kind": "PINS_V34B",
+  "candidate": "78f34ea75fd05ef6dbeccc5710338e05d7fbbca6",
+  "os": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.9",
+  "implementation": "CPython",
+  "third_party_dependencies": "none (stdlib only; provenance_check 7/7 third_party=none)",
+  "tree_digest": "8befdecaf71bddcc84014f9cc0beaa7f0e53b44654c69fa137d982821d77f20d",
+  "files": 197,
+  "core_manifest_sha256": "cb01e05c3f3c44057de1afd66e8786fe1c39165b80be6aa2eb3af9b6cb253f6a",
+  "bundle_digest": "fbdde8c639f5662d4836059cd46129bae0df5f99414589b37eb41985e1f177c9",
+  "dist_digest_install_verify": "29309114b9abec728388ba5edeb4037d1fe48f211e84b4a4cc02f899c203ce75",
+  "dist_digest_doc_exec": "7d63a022039d5579a6b14f08fede12e455708f3ca7b2cf438d90c5f112f1318b",
+  "rebuild_equal": true
+}
