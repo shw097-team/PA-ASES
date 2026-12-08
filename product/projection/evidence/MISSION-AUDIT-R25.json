@@ -152,9 +152,10 @@
       "status": "PROVEN",
       "evidence": [
         "evidence/INSTALL-VERIFY-R25-TASKREF.json/INSTALL-VERIFY.json",
-        "evidence/BX09-SAME-VERSION-R25.json"
+        "evidence/BX09-SAME-VERSION-R25.json",
+        "evidence/MAINLINE-DELIVERY-R25.json"
       ],
-      "note": ""
+      "note": "fresh checkout of the promotion subject builds twice with equal content_digest, installs 135/135, rotates LKG and rolls back, tests 72 passed/1 skipped"
     },
     {
       "requirement": "promotion",

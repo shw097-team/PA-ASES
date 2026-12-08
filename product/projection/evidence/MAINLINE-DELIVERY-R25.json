@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "MAINLINE_DELIVERY_R25",
+  "recorded_at_taipei": "2026-12-09T07:55:00+08:00",
+  "subject": {
+    "commit": "3743fc746123deb536827c1307eb228a85b9d02b",
+    "tree": "a19c5438bedc54a4191604c4f1f229f6e00e6fb0",
+    "note": "exact promotion subject; checked out detached"
+  },
+  "rebuild": {
+    "builds": 2,
+    "file_count": 135,
+    "content_digest_1": "a13dfaeff24bfb3b74bdb8c23cfad9f726fbe2ce04fb74e51bd39f5958eac845",
+    "content_digest_2": "a13dfaeff24bfb3b74bdb8c23cfad9f726fbe2ce04fb74e51bd39f5958eac845",
+    "content_equal": true,
+    "dist_digest_1": "5d5a9c34ecf01b43a2df05eb9a13c28567add9158e9788d5296236cb5a8b1d53",
+    "dist_digest_2": "5c1601e65ae383974ec62d62120e094aa482bf05afe34befc51c900d4976d0aa",
+    "dist_diff_reason": "created_at provenance only"
+  },
+  "install": {
+    "files": 135,
+    "all_readback_ok": true,
+    "version": "0.1.0",
+    "core_version": "core/2026.12.07-r1",
+    "dist_digest": "5d5a9c34ecf01b43a2df05eb9a13c28567add9158e9788d5296236cb5a8b1d53",
+    "installed_at": "2026-12-09T02:26:01+0800"
+  },
+  "lkg": {
+    "second_install_dist": "5c1601e65ae383974ec62d62120e094aa482bf05afe34befc51c900d4976d0aa",
+    "rollback_restored_dist": "5d5a9c34ecf01b43a2df05eb9a13c28567add9158e9788d5296236cb5a8b1d53",
+    "restored_version": "0.1.0",
+    "kept_failed_copy": true
+  },
+  "tests": {
+    "command": "python -m pytest tests -q in the promotion checkout",
+    "result": "72 passed, 1 skipped"
+  },
+  "comparison_to_b6": {
+    "b6_content_digest": "612e65161989f79932b47f09eeecaea877f8ee97cf6b53b8b638038cb4a3f934",
+    "promotion_subject_content_digest": "a13dfaeff24bfb3b74bdb8c23cfad9f726fbe2ce04fb74e51bd39f5958eac845",
+    "equal": false,
+    "explanation": "B6 rebuilt an earlier product-tree snapshot; delivered docs changed afterwards, so the digests differ. Determinism holds within each tree (two builds equal in both cases)."
+  },
+  "verdict": "PROMOTION_SUBJECT_BUILDS_INSTALLS_ROLLS_BACK",
+  "limitation": "Independent adjudication and required check deployment remain external."
+}
