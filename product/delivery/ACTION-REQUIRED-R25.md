@@ -16,16 +16,16 @@
 
 **已具備的完整 product-scope 資格**
 
-- 候選：`candidate-r25-taskref` @ `c86e658234d050f2262f52d8ac030074f9b6503d`
-- 受保護 run：`48101949380` attempt 1，verdict **PASS**
-- scope：`product-r25-taskref`；`product_subject.required=true`、`ok=true`、`required_checks_ok=true`，226 案無 rejected
+- 候選：`candidate-r25-vnext` @ `5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e`
+- 受保護 run：`48105580467` attempt 1，verdict **PASS**
+- scope：`product-r25-vnext`；`product_subject.required=true`、`ok=true`、`required_checks_ok=true`，226 案無 rejected
 - JQ：J1/J2/J3/J4 全 true；J5 仍待獨立簽署
 
 **建議操作（獨立管理面）**
 
 1. 以真正隔離的管理 principal 登入 `https://github.com/shw097-team/PA-ASES`；不沿用 Maker token。
 2. 讀回目前實際 default/ref、main 與 trust-root ruleset、required checks、environment reviewers 與 ancestry；確認 `28907936` 仍 Active、bypass 為空。
-3. 以已核准的固定可信程式處理 promotion：只接受精確 candidate `6799fcd…`、run `48101949380`、artifact digest 與 `RESULT-MANIFEST`；在受保護環境完成 ancestry/序列化/ref 更新，不得由輸入 ref 決定持秘密執行的程式。
+3. 以已核准的固定可信程式處理 promotion：只接受精確 candidate `6799fcd…`、run `48105580467`、artifact digest 與 `RESULT-MANIFEST`；在受保護環境完成 ancestry/序列化/ref 更新，不得由輸入 ref 決定持秘密執行的程式。
 4. 部署 `product/delivery/W1-qualified-check-job.yml` 與平台 `pa-ase/qualified` required check；required check 必須綁 exact subject/source/merge SHA，並以缺 check、錯來源、錯 SHA、skip/cancel、stale/tamper 負測。
 5. 成功讀回：main 新 SHA、`pa-ase/qualified` 的 exact subject/source/結論、ruleset 仍 Active、trust-root 未被改寫、LKG 可回復。
 6. 失敗或 Unknown：保留保護與舊 LKG，先 reconcile 再重試；不得為排除失敗而停保護。
@@ -89,6 +89,7 @@
 ## 目前不得宣告
 
 `PRODUCT_QUALIFIED`、`DELIVERED`、`CLOSED`、tasks 12/12、291/291 或 JQ PASS 均未成立。正式狀態以 `RESUME.md` 與 `CLOSEOUT-R25.md` 為準。
+
 
 
 

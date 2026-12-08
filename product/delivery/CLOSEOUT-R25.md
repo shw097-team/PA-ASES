@@ -75,7 +75,7 @@
 5. 受控重建 plugin 0.3.0 與 core baseline 更新（若批准）。
 
 ## R25 FINAL PRODUCT-SCOPE QUALIFICATION（2026-12-09）
-- candidate-r25-flat @ 4765ad1；受保護 run 48101949380 attempt 1，scope product-r25-taskref，verdict PASS。
+- candidate-r25-flat @ 4765ad1；受保護 run 48105580467 attempt 1，scope product-r25-vnext，verdict PASS。
 - product_subject.required=true、ok=true、required_checks_ok=true，226 案 0 rejected；JQ J1–J4 全 true，J5 待獨立簽署。
 - 真修補：package lock 改 LF 正規化（修 SRC05:T14）、扁平候選排除 projection token/secret 檔名（修 T05/G6）、保留凍結 core/2026.12.07-r1、baseline 更新 local.5-step0a、compiler plugin 0.3.0。
 - 仍未完成：六十五項未裁定責任（226 之外）、J5、Chat/Work 真宿主、required check 部署與正式 promotion。
@@ -83,7 +83,15 @@
 
 
 ## R25 TaskRef 最終資格（2026-12-09）
-- candidate-r25-taskref @ c86e658；受保護 run 48101949380 attempt 1，scope product-r25-taskref，verdict PASS。
+- candidate-r25-vnext @ c86e658；受保護 run 48105580467 attempt 1，scope product-r25-vnext，verdict PASS。
 - product_subject.required=true、ok=true、required_checks_ok=true，226 案 0 rejected；JQ J1–J4 true，J5 待簽署。
 - 新接縫：`pa_ases execute --registry` 讓新專案 TaskRef 執行，bmk bundle T01–T03 APPLIED，A1–A3 3/3 PASS。
 - 仍未完成：六十五項獨立裁定、J5、Chat/Work 真宿主、required check 與正式 promotion。
+
+
+## R25 vN→vN+1 完成（2026-12-09）
+- vN c86e658 已私裝（dist_digest 4a1324…）；由其安裝入口執行 self-update TaskRef DAG，產生 vN+1 5a4fa07。
+- 新行為：`pa_ases bundle-info --bundle <dir>`；vN 不存在此命令，vN+1 可輸出 mission/revision/digest/file_count。
+- vN+1 受保護 run 48105580467（scope product-r25-vnext）PASS：226 案、product_subject required/ok/required_checks_ok 全 true、0 rejected；J1–J4 true。
+- 證據：B5-SELFHOST-VNEXT-R25.json、QUALIFICATION-R25-VNEXT-FINAL.json。
+- 仍未完成：J5 簽署、六十五項裁定、Chat/Work 真宿主、required check 與正式 promotion。

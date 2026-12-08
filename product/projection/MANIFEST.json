@@ -79,6 +79,11 @@
       "bytes": 1782
     },
     {
+      "path": "evidence/B5-SELFHOST-VNEXT-R25.json",
+      "sha256": "2471ee0bfcd6531de91f1cf3e91ade5134682d69b8c272cbe429bb7316f993ae",
+      "bytes": 2795
+    },
+    {
       "path": "evidence/B6-BX-R25-FLAT.json",
       "sha256": "64b916bc9716cfef2a800e4cd53618a5d519ecd4d0a287ac09d5a47a541f3412",
       "bytes": 1171
@@ -652,6 +657,11 @@
       "path": "evidence/QUALIFICATION-R25-TASKREF-FINAL.json",
       "sha256": "6d8a8bdee995f46ea79f8a45c00dc7eefdb797f099beab10144e309c640a61ca",
       "bytes": 2717
+    },
+    {
+      "path": "evidence/QUALIFICATION-R25-VNEXT-FINAL.json",
+      "sha256": "5c7c0cd00fcebcf63e650469485b398d31a2b5cfbb159a09d6a53d15a6d62a3f",
+      "bytes": 2478
     },
     {
       "path": "evidence/QUALIFICATION-V16-86-FORMAL.json",
