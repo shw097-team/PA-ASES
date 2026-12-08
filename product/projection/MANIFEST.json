@@ -969,6 +969,11 @@
       "bytes": 1470
     },
     {
+      "path": "evidence/WORK-INDEPENDENT-REVIEW-R25.json",
+      "sha256": "93a9b4928aa0778ae71ea07619651b5ceedab8f2e7c1a3caf48a7a9563091aa3",
+      "bytes": 2987
+    },
+    {
       "path": "evidence/ac08-chain/assurance/index.jsonl",
       "sha256": "efbada157b498315ae41bc8b8b243a5b59b6d66fc1fbaab96722fec79e9752fe",
       "bytes": 216
