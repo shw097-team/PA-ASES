@@ -13,6 +13,7 @@ Contents:
 - `ambp/` — A01–A08 design/contract candidate files, candidate CR, delta manifest, unified diff
 - `ADOPTION-SUMMARY.md` — adoption/verification summary, exact hashes, HOLDs, rollback
 - `W0-HANDOFF.md` / `ACTION-REQUIRED-public-push.md` / `VERIFICATION.json` — W0 takeover, push hold, machine-readable evidence
+- `PUBLIC-PUSH-STATUS.md` — public push and readback status
 
 This public projection is sanitized: local credential paths are replaced with
 `<R>` / `<LOCAL-CREDENTIAL-STORE>`. The exact private originals remain in the

@@ -1,8 +1,8 @@
 {
   "step": "STEP 0A",
   "date": "2026-12-08",
-  "status": "PARTIAL",
-  "reason": "four artifacts, verification and local candidate commit complete; public push awaits Owner approval and has not occurred",
+  "status": "COMPLETE",
+  "reason": "four artifacts, verification, independent review, public push and remote readback complete; product goal remains PRODUCT_HOLD",
   "source_hashes": {
     "S": "e9fd0b54e96279f6936469f25afe793df4976041567910f121ec6ce5e4c6503d",
     "r2_control_pack": "cb8e70b8b877156a1d39421845333fcfbd9637d63bff9cf4b8c029ca0f23b2fb",
@@ -51,14 +51,14 @@
     "control_pack_r2.1": "51675bc7aa7701cb4929531e3470dc3e946c248987fc6b55d28d962c1fe80520",
     "goal": "2acaa4b56a4961e2398986eafb1cffa5bb0de7c73c8d93604db137246d602703",
     "thin_prompt": "07ff336c66e06cb092cd280c83ed276295f821094f85ed3222a29e46c9b6d368",
-    "adoption_summary": "de3cd79fc0badbfbbc9dfbb6a130c035ae57953a4462cd5b12ec419f1d59a91f"
+    "adoption_summary": "7dbc5fa29aa403acf199212b4b550f3effbd5a070917bca53394415b10d585f9"
   },
   "verification": {
     "openspec_version": "2.0.0",
     "openspec_local4": "PASS",
     "openspec_candidate_design_in_full_change": "PASS",
     "public_sums": {
-      "ok": 11,
+      "ok": 14,
       "bad": 0
     },
     "secret_hits": 0,
@@ -75,10 +75,10 @@
     "head": "f021acc4b645fc5aa7c75620da1581323157591c",
     "base": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
     "worktree": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\worktrees\\step0a-2026-12-08",
-    "remote_write": false,
+    "remote_write": true,
     "remote_main": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
     "remote_trust_root": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
-    "remote_step0a_branch": "404 not found"
+    "remote_step0a_branch": "PUSHED; head at readback 475efed02242ef70eff4f042b0b0a6de91b622d2; SHA256SUMS 16/16 match; LF checkout"
   },
   "holds": [
     "public push awaits explicit Owner approval; no remote write occurred",
