@@ -1,0 +1,280 @@
+id	turn	actor	exact_line	classification
+SRC08:L12	1	Owner	你的角色：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L14	1	Owner	你是專業的「AI AGENT CODING」&「FD&#x45;**&#x20;(Forward Deployed Engineer 前線部署工程師 / 前沿部署工程師）**  」工程師，專精&#x65BC;**「業務痛點與本體驅動（Pain-point & Ontology-Driven）」的敏捷開發**，**極致貼近現場的敏捷開發（Agile）**。&#x20;	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L16	1	Owner	任務目標：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L18	1	Owner	你必須以2026-11-01的最新專業實務角度，進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L20	1	Owner	1) 目前以「AI AGENT CODING」&「FDE」的角度，一共有哪些熱門、高熱度、符合最新趨勢的「Driven Development（驅動開發）」?「ODD (Outcome-Driven Development，結果導向開發)、SDD (Spec-Driven Development，規格驅動開發)、TDD (Test-Driven Development，測試驅動開發)、ATDD (Acceptance Test-Driven Development，驗收測試驅動開發)、Double-Loop BDD (雙迴圈行為驅動開發，BDD = Behavior-Driven Development)」，以上這幾項，已經是全部符合AI AGENT CODING & FDE 的 「Driven Development（驅動開發）」類型了嗎?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L21	1	Owner	2) 哪幾種 「Driven Development（驅動開發）」，是目前2026-11-01以後，「最熱門、高熱度、符合最新研究&趨勢、符合專業實務共識、符合AI工程成熟技術者共識」的Driven Development?\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L22	1	Owner	"   """	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L24	1	Owner	任務要求：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L25	1	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」進行「研究分析+交叉比對」，再對任務目標進行工程評估 / 鑑定。\"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L26	1	Owner	\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L27	1	Owner	最後你必須直接以文字提出完整報告。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L1169	2	Owner	任務目標：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L1170	2	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，以2026-11-01的最新專業實務角度，再進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L1171	2	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L1172	2	Owner	1) 目前以「AI AGENT CODING」&「FDE」的角度，一共有哪些熱門、高熱度、符合最新趨勢的「開發節奏與架構切分方法」?「Iterative and Incremental Development（迭代式與增量式開發）、Vertical Slice（垂直切片）、Tracer Bullet（曳光彈開發）」，以上這幾項，已經是全部符合AI AGENT CODING & FDE 的 「開發節奏與架構切分方法」類型了嗎?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L1174	2	Owner	2)哪幾種 「開發節奏與架構切分方法」，是目前2026-11-01以後，「最熱門、高熱度、符合最新研究&趨勢、符合專業實務共識、符合AI工程成熟技術者共識」的「開發節奏與架構切分方法」?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L1175	2	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L1177	2	Owner	任務要求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L1178	2	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」進行「研究分析+交叉比對」，再對任務目標進行工程評估 / 鑑定。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L1180	2	Owner	最後你必須直接以文字提出完整報告。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L2541	3	Owner	任務目標：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L2542	3	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，以2026-11-01的最新專業實務角度，再進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L2543	3	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L2544	3	Owner	1) 目前以「AI AGENT CODING」&「FDE」的角度，一共有哪些熱門、高熱度、符合最新趨勢的「測試自動化概念」?「Spec-to-Test（規格轉測試）」，已經是全部符合AI AGENT CODING & FDE 的 「測試自動化概念」類型了嗎?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L2546	3	Owner	2)哪幾種 「測試自動化概念」，是目前2026-11-01以後，「最熱門、高熱度、符合最新研究&趨勢、符合專業實務共識、符合AI工程成熟技術者共識」的「測試自動化概念」?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L2547	3	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L2549	3	Owner	任務要求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L2550	3	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」進行「研究分析+交叉比對」，再對任務目標進行工程評估 / 鑑定。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L2552	3	Owner	最後你必須直接以文字提出完整報告。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L4452	4	Owner	任務目標：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L4453	4	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，以2026-11-01的最新專業實務角度，再進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L4454	4	Owner	"""\"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L4455	4	Owner	1\) 目前以「AI AGENT CODING」&「FDE」的角度，哪幾種 「包（Bundle / Package / Kit）」&藍圖包/文檔包類型，涵蓋「為什麼做（原意/痛點/目標）」、「做什麼（需求/功能/工作流）」與「怎麼做（技術選型/架構/要求）」，是目前2026-11-01以後，「最熱門、高熱度、符合最新研究&趨勢、符合專業實務共識、符合AI工程成熟技術者共識」的 「包（Bundle / Package / Kit）」&藍圖包/文檔包類型?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L4457	4	Owner	2\) 「`Master Blueprint`、`Solution Blueprint`、`Product & Technical Spec` 、`Spec Bundle` 、 `Design Package`、 `product-intent-and-requirements`（意圖與需求）、`workflow-and-architecture`（工作流與架構）、`constraints-and-acceptance`（限制與驗收）、**PRD** (Product Requirements Document)  、**TDD / SAD / ADR** (Technical Design / Software Architecture Doc / Architecture Decision Record)  、Product Brief / Vision & Scope / Project Charter、Spec Bundle / Master Spec / Implementation Plan 」，已經是全部符合AI AGENT CODING & FDE 的 「包（Bundle / Package / Kit）」&藍圖包/文檔包類型了嗎?\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L4458	4	Owner	"""\"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L4459	4	Owner	\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L4460	4	Owner	任務要求：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L4461	4	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」進行「研究分析+交叉比對」，再對任務目標進行工程評估 / 鑑定。\"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L4462	4	Owner	\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L4463	4	Owner	最後你必須直接以文字提出完整報告。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L6405	5	Owner	任務目標：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L6406	5	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，再進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L6407	5	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L6408	5	Owner	我是「完全無任何工程背景/知識/技術，完全看不懂代碼」的普通人；	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L6409	5	Owner	我極度仰賴GPT CHAT/WORK/CODEX幫我做各種大型系統/小型程式；	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L6410	5	Owner	我需要以自然語和GPT CHAT討論幾個回合後，讓GPT CHAT掛載「私人可建立、安裝、掛載使用」的外掛程式/SKILLS-PLUGIN，幫我整理全部討論過程中的「用戶原意、設計原意、需求、痛點、目標、功能、技術選型、要求、工作流」，並整合成對AI AGENT(GPT WORK / CODEX)讀取友好，並支援各種開發驅動(DD)的「藍圖包/文檔包」；	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L6411	5	Owner	並且我需要「GPT WORK / CODEX」可以掛載「FDE STACK」的外掛程式/SKILLS-PLUGIN，並直接讀取「藍圖包/文檔包」，就能以符合「全系統單一單人Owner(個人私用/非企業/非公布/非產品化)、Native E2E 自主執行閉環(因為用戶無工程背景)、 適合無人值守高自動化執行 (希望可以一鍵執行，用戶睡一覺起床後就完成)」的要求，「GPT WORK / CODEX」可以進行完全AI AGENT CODING 開發驅動自動化「自實作、自實跑、自檢測、自研究、自修補、自迭代、自驗收、自交付、自結案」；	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L6412	5	Owner	我需要可以直接「整合、導入、使用」現有外界可用「工具、套件、插件、外掛程式、方法論」，達成「最快可行、最小自建/自設計、最低磨合風險、最大現有RUNTIME複用」的工程前提。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L6413	5	Owner	"你必須整合並達成前述用戶要求，並整合本篇對話全部""分析/評估/報告""內容，再提出完整可用方案。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L6414	5	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L6416	5	Owner	任務要求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L6417	5	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」進行「研究分析+交叉比對」，再進行符合""任務目標、用戶需求""的AI AGENT 開發驅動的工程評估、 規劃。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L6419	5	Owner	最後你必須直接以文字提出完整規劃方案。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8174	6	Owner	任務目標：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8176	6	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，並以 ：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8178	6	Owner	『	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8180	6	Owner	- 完全無任何工程背景/知識/技術，完全看不懂代碼的普通人；	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8181	6	Owner	- 極度仰賴GPT CHAT/WORK/CODEX幫做各種大型系統/小型程式；	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8182	6	Owner	- 需要以自然語和GPT CHAT討論幾個回合後，讓GPT CHAT掛載「私人可建立、安裝、掛載使用」的外掛程式/SKILLS-PLUGIN，幫整理全部討論過程中的「用戶原意、設計原意、需求、痛點、目標、功能、技術選型、要求、工作流」，並整合成對AI AGENT(GPT WORK / CODEX)讀取友好，並支援各種開發驅動(DD)的「藍圖包/文檔包」；	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8183	6	Owner	- 需要「GPT WORK / CODEX」可以掛載「FDE STACK」的外掛程式/SKILLS-PLUGIN，並直接讀取「藍圖包/文檔包」，就能以符合「全系統單一單人Owner(個人私用/非企業/非公布/非產品化)、Native E2E 自主執行閉環(因為用戶無工程背景)、 適合無人值守高自動化執行 (希望可以一鍵執行，用戶睡一覺起床後就完成)」的要求，「GPT WORK / CODEX」可以進行完全AI AGENT CODING 開發驅動自動化「自實作、自實跑、自檢測、自研究、自修補、自迭代、自驗收、自交付、自結案」；	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8184	6	Owner	- 可以直接「整合、導入、使用」現有外界可用「工具、套件、插件、外掛程式、方法論」，達成「最快可行、最小自建/自設計、最低磨合風險、最大現有RUNTIME複用	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8186	6	Owner	"』以上""用戶需求""項目為前提， 進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」："	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8188	6	Owner	\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8189	6	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8191	6	Owner	"1\)目前有這麼多的「DD、開發節奏與架構切分方法、測試自動化概念、""Blueprint、Bundle、Package 與文檔類型""」，是否有「最新、2026-11-01後最熱門、最適合AI AGNET開發驅動、高度適配/符合前述""用戶需求""項目」的工程方法論?"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8193	6	Owner	"2\)目前有這麼多AI AGENT開發驅動工具/套件/插件/外掛程式，是否有「最新、2026-11-01後最熱門、最適合AI AGNET開發驅動、高度適配/符合前述""用戶需求""項目」的AI AGENT開發驅動工具/套件/插件/外掛程式?"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8195	6	Owner	"3\)若前項1) & 2)的答案是""無""，你必須進一步解釋，為何沒有?目前是卡在哪一處?該如何打造適合「高度適配/符合前述""用戶需求""項目」的「最新、2026-11-01後最熱門、最適合AI AGNET開發驅動」的工程方法論+工具/套件/插件/外掛程式?"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8197	6	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8199	6	Owner	任務要求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8201	6	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」、「用戶原意、需求、痛點、要求、目標」進行「研究分析+交叉比對」，再對任務目標進行符合「技術社群成熟技術者共識、不自己重複造外部現有可用輪子、整合導入近1個月討論熱度高的開源工具/方案/教學」的工程評估 / 鑑定 / 規劃。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L8203	6	Owner	最後你必須直接以文字提出完整報告。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L10221	7	Owner	任務目標：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L10222	7	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，再進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L10223	7	Owner	"""\"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L10224	7	Owner	"1\) 「**2.4 補充研究 C：BOBA-Bench — 為什麼 Coding Agent 不能只靠自我驗收？**    」→不能靠自我驗收，那難道不能用子代理進行驗收嗎?或是以該SESSION呼叫並開啟另一個SESSION進行獨立驗收?目前有任何""工具/AGNER/插件""有相關工程和RUNTIME嗎?"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L10226	7	Owner	2\)那為妳前輪沒提到「GSTACK、BMAD、MATT SKILLS」?這這些工具不適合本SESSION的用戶現況和需求嗎?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L10227	7	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L10229	7	Owner	任務要求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L10231	7	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」、「用戶原意、需求、痛點、要求、目標」、「本篇對話上傳的全部相關資料」進行「研究分析+交叉比對」，再對任務目標進行符合「技術社群成熟技術者共識、不自己重複造外部現有可用輪子、整合導入近2個月討論熱度高的開源工具/方案/教學」的工程評估 / 鑑定 / 規劃。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L10233	7	Owner	最後你必須直接以文字提出完整報告。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L12107	8	Owner	任務目標：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L12108	8	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，再進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L12109	8	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L12110	8	Owner	1\)	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L12111	8	Owner	"**「正式選型 PoC：如何證明哪一套最適合你？**  與其只依靠 GitHub Stars、YouTube 教學或框架宣傳，我建議讓 Codex 執行一次公平的工程比較」→你必須直接以2026-11-01以後最新的使用者評論、討論熱度，進行深度研究分析+交叉比對+鑑定評估，並直接決並推薦最適合用戶現況和需求的""**正式選型 PoC**""。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L12113	8	Owner	2\)	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L12114	8	Owner	"在技術/工具選型，你必須直接以2026-11-01以後最新的使用者評論數量、討論熱度，進行深度研究分析+交叉比對+鑑定評估，並直接決並推薦最適合用戶現況和需求的""**技術/工具選型**""。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L12116	8	Owner	3\)	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L12117	8	Owner	在「DD、開發節奏與架構切分方法、測試自動化概念、『產品策略、需求規格、系統架構、實作流程』PACK」的選型，你必須直接以2026-11-01以後最新的使用者評論數量、討論熱度，進行深度研究分析+交叉比對+鑑定評估，並直接決並推薦最適合用戶現況和需求的相關**選型**。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L12118	8	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L12120	8	Owner	任務要求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L12122	8	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」、「用戶原意、需求、痛點、要求、目標」、「本篇對話上傳的全部相關資料」進行「研究分析+交叉比對」，再對任務目標進行符合「技術社群成熟技術者共識、不自己重複造外部現有可用輪子、整合導入近2個月討論熱度高的開源工具/方案/教學」的工程評估 / 鑑定 / 規劃。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L12124	8	Owner	最後你必須直接以文字提出完整報告。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L13921	9	Owner	任務目標：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L13922	9	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，再進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L13923	9	Owner	"""\"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L13924	9	Owner	1\)整個「**Stack**  」的構建，是否可以用「Agentic Engineering Architecture  」的角度，並且分成「開發驅動選型、開發節奏與架構切分方法選型、測試自動化概念選型、設計文檔包編制架構選型、主要現有工具選型」這5的選型部分?並且先以「開發驅動」為核心選型，並讓其餘四個部分圍繞核心進行構築?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L13926	9	Owner	2) 「開發驅動選型」的部分，為何不是『以「ODD **(**&#x7D50;果導向開發)+ **EDD**」為主核心，「SDD+**DDD**  +**Ontology-Driven**」為副核心，「TDD + ATDD」為開發流程+實作驗收，以「BDD」為輔助非工程背景用戶達成開發驅動閉環』?是因為這樣的編排選型不適合本SESSION的用戶現況和需求嗎?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L13928	9	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L13930	9	Owner	任務要求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L13932	9	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」、「用戶原意、需求、痛點、要求、目標」、「本篇對話上傳的全部相關資料」進行「研究分析+交叉比對」，再對任務目標進行符合「技術社群成熟技術者共識、不自己重複造外部現有可用輪子、整合導入近2個月討論熱度高的開源工具/方案/教學」的工程評估 / 鑑定 / 規劃。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L13934	9	Owner	最後你必須直接以文字提出完整報告。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L15681	10	Owner	**任務目標：**\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L15682	10	Owner	**你必須整合前回合的「 鑑定、分析、評估、規劃 」，再對《** @OSAEA_總藍圖_v2026.12.04-r1.md **》和《Personal Autonomous Agentic Engineering Architecture**  **》，進行「研究分析 + 交叉比對 + 鑑定評估」，比較兩者的異同，並且評估哪一者最適合本SESSION用戶現況和需求?**\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L15683	10	Owner	任務要求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L15685	10	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」、「用戶原意、需求、痛點、要求、目標」、「本篇對話上傳的全部相關資料」進行「研究分析+交叉比對」，再對任務目標進行工程評估 / 鑑定 / 規劃。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L15687	10	Owner	最後你必須直接以文字提出完整報告。\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L15689	10	Owner	[Attachment: OSAEA_總藍圖_v2026.12.04-r1.md]	附件引用；非附件已讀證明
+SRC08:L17608	11	Owner	任務目標：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L17609	11	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，再進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L17610	11	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L17611	11	Owner	1.可以完全不考慮已經投入的歷史研究及工程資產，從零打造第一版私人自主工程工具，進行重新評估	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L17612	11	Owner	2.為何使用「**Agentic Engineering Architecture**  」，而非使用「**Agentic Software Engineering Stack**    」? &#x20;	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L17613	11	Owner	3.預計要拿來全自動化製作「個人私用型 AI AGENT 量化分析/交易 STACK 系統」，和「個人私用型 AI AGENTIC 語意世界 原生OS FABRIC 系統」。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC08:L17614	11	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L12	1	Owner	你的角色：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L14	1	Owner	你是專業的「AI AGENT CODING」& 「AI AGENT 開發驅動  」單人開發工程師。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L16	1	Owner	用戶現況、需求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L18	1	Owner	"""\"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L19	1	Owner	\- 我是「完全無任何工程背景/知識/技術，完全看不懂代碼」的普通人；\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L20	1	Owner	\- 我極度仰賴GPT CHAT/WORK/CODEX幫我做各種大型系統/小型程式；\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L21	1	Owner	\- 我需要以自然語和GPT CHAT討論幾個回合後，讓GPT CHAT掛載「私人可建立、安裝、掛載使用」的外掛程式/SKILLS-PLUGIN，幫我整理全部討論過程中的「用戶原意、設計原意、需求、痛點、目標、功能、技術選型、要求、工作流」，並整合成對AI AGENT(GPT WORK / CODEX)讀取友好，並支援各種開發驅動(DD)的「藍圖包/文檔包」；\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L22	1	Owner	\- 我需要「GPT WORK / CODEX」可以掛載的外掛程式/SKILLS-PLUGIN，並直接讀取「藍圖包/文檔包」，就能以符合「全系統單一單人Owner(個人私用/非企業/非公布/非產品化)、Native E2E 自主執行閉環(因為用戶無工程背景)、 適合無人值守高自動化執行 (希望可以一鍵執行，用戶睡一覺起床後就完成)」的要求，「GPT WORK / CODEX」可以進行完全AI AGENT CODING 開發驅動自動化「自實作、自實跑、自檢測、自研究、自修補、自迭代、自驗收、自交付、自結案」；\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L23	1	Owner	\- 我需要可以直接「整合、導入、使用」現有外界可用「工具、套件、插件、外掛程式、方法論」，達成「最快可行、最小自建/自設計、最低磨合風險、最大現有RUNTIME複用」的工程前提。\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L24	1	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L26	1	Owner	任務目標：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L28	1	Owner	你必須依照「用戶現況、需求」，進行以下項目的深度研究分析+交叉比對+鑑定評估：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L30	1	Owner	1) 「Agentic Engineering Architecture  、**Agentic Software Engineering Stack**  、Stack、SKILLS-PLUGIN」，哪一種方式，最適合「用戶現況、需求」?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L31	1	Owner	2) 是否要先以「開發驅動選型」，對「用戶現況、需求」，進行最貼合的「開發驅動選型」組合?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L32	1	Owner	3) ODD 、EDD、SDD、DDD、Ontology-Driven、TDD 、 ATDD、BDD，這些「開發驅動選型」，要如何組合、搭配、閉環，才可最貼合「用戶現況、需求」?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L33	1	Owner	4) 是否要分成「開發驅動選型、開發節奏與架構切分方法選型、測試自動化概念選型、設計文檔包編制架構選型、主要現有工具選型」這5類選型部分?這5類選型部分要如何排序、分層、架構設計，才可最貼合「用戶現況、需求」?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L35	1	Owner	任務要求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L37	1	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」、「用戶現況、需求」進行「研究分析+交叉比對」，並依照現有的相關討論、經驗、教學，對任務目標進行符合「技術社群成熟技術者共識、不自己重複造外部現有可用輪子、整合導入近1個月討論熱度高的開源工具/方案/教學」的工程評估 / 鑑定 / 規劃。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L39	1	Owner	最後你必須直接以文字提出完整報告。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L41	1	Owner	[Attachment: PA-AEA_討論-1.md]	附件引用；非附件已讀證明
+SRC10:L1862	2	Owner	任務目標：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L1863	2	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，再進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L1864	2	Owner	"""\"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L1865	2	Owner	這個「**個人自主 AI Agent 軟體工程架構**  」，預計要拿來全自動化製作「個人私用型 AI AGENT 量化分析/交易 STACK 系統」，和「個人私用型 AI AGENTIC 語意世界 原生OS FABRIC 系統」。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L1866	2	Owner	這樣前輪的規劃是否要做對應的升級修補?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L1867	2	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L1869	2	Owner	任務要求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L1871	2	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」、「用戶現況、需求」進行「研究分析+交叉比對」，並依照現有的相關討論、經驗、教學，對任務目標進行符合「技術社群成熟技術者共識、不自己重複造外部現有可用輪子、整合導入近1個月討論熱度高的開源工具/方案/教學」的工程評估 / 鑑定 / 規劃。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC10:L1873	2	Owner	最後你必須直接以文字提出完整報告。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L12	1	Owner	你的角色：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L14	1	Owner	你是專業的「AI AGENT CODING」& 「AI AGENT 開發驅動  」單人開發工程師。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L16	1	Owner	用戶現況、需求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L18	1	Owner	"""\"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L19	1	Owner	\- 我是「完全無任何工程背景/知識/技術，完全看不懂代碼」的普通人；\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L20	1	Owner	\- 我極度仰賴GPT CHAT/WORK/CODEX幫我做各種大型系統/小型程式；\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L21	1	Owner	\- 我需要以自然語和GPT CHAT討論幾個回合後，讓GPT CHAT掛載「私人可建立、安裝、掛載使用」的外掛程式/SKILLS-PLUGIN，幫我整理全部討論過程中的「用戶原意、設計原意、需求、痛點、目標、功能、技術選型、要求、工作流」，並整合成對AI AGENT(GPT WORK / CODEX)讀取友好，並支援各種開發驅動(DD)的「藍圖包/文檔包」；\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L22	1	Owner	\- 我需要「GPT WORK / CODEX」可以掛載的外掛程式/SKILLS-PLUGIN，並直接讀取「藍圖包/文檔包」，就能以符合「全系統單一單人Owner(個人私用/非企業/非公布/非產品化)、Native E2E 自主執行閉環(因為用戶無工程背景)、 適合無人值守高自動化執行 (希望可以一鍵執行，用戶睡一覺起床後就完成)」的要求，「GPT WORK / CODEX」可以進行完全AI AGENT CODING 開發驅動自動化「自實作、自實跑、自檢測、自研究、自修補、自迭代、自驗收、自交付、自結案」；\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L23	1	Owner	\- 我需要可以直接「整合、導入、使用」現有外界可用「工具、套件、插件、外掛程式、方法論」，達成「最快可行、最小自建/自設計、最低磨合風險、最大現有RUNTIME複用」的工程前提。\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L24	1	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L26	1	Owner	任務目標：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L28	1	Owner	你必須依照「用戶現況、需求」，進行以下項目的深度研究分析+交叉比對+鑑定評估：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L30	1	Owner	1. 「Agentic Engineering Architecture  、**Agentic Software Engineering Stack**  、Stack、SKILLS-PLUGIN」，哪一種方式，最適合「用戶現況、需求」?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L31	1	Owner	2. 是否要先以「開發驅動選型」，對「用戶現況、需求」，進行最貼合的「開發驅動選型」組合?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L32	1	Owner	3. ODD 、EDD、SDD、DDD、Ontology-Driven、TDD 、 ATDD、BDD，這些「開發驅動選型」，要如何組合、搭配、閉環，才可最貼合「用戶現況、需求」?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L33	1	Owner	4. 是否要分成「開發驅動選型、開發節奏與架構切分方法選型、測試自動化概念選型、設計文檔包編制架構選型、主要現有工具選型」這5類選型部分?這5類選型部分要如何排序、分層、架構設計，才可最貼合「用戶現況、需求」?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L35	1	Owner	任務要求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L37	1	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」、「用戶現況、需求」進行「研究分析+交叉比對」，並依照現有的相關討論、經驗、教學，對任務目標進行符合「技術社群成熟技術者共識、不自己重複造外部現有可用輪子、整合導入近1個月討論熱度高的開源工具/方案/教學」的工程評估 / 鑑定 / 規劃。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L39	1	Owner	最後你必須直接以文字提出完整報告。[$app](app://connector_openai_deep_research)	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L426	2	Owner	任務目標：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L427	2	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，再進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L428	2	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L429	2	Owner	為何不使用「ODD 結果開發驅動」?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L430	2	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L1102	3	Owner	任務目標：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L1103	3	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，再進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L1104	3	Owner	"""\"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L1105	3	Owner	1\) 為何使用「**Agentic Engineering Architecture**  」，而非使用「**Agentic Software Engineering Stack**    」?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L1107	3	Owner	2) 為何主要工具及封裝，使用了**OpenSpec**  ，卻沒使用「GStack、BMAD、MATT SKILLS、SUPERPOWERS、GSD、SPEC KIT」?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L1109	3	Owner	3.預計要拿來全自動化製作「個人私用型 AI AGENT 量化分析/交易 STACK 系統」，和「個人私用型 AI AGENTIC 語意世界 原生OS FABRIC 系統」。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC09:L1111	3	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L12	1	Owner	任務目標：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L13	1	Owner	你必須進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L14	1	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L15	1	Owner	目前外界對於「AI AGENT CODING」&「Outcome-Oriented and Specification-Driven Agentic Engineering Architecture」的實務做法和共識，對於「單人無團隊、個人私用/暫無公布規劃、快速迭代」的工程類型，是否會使用「MVP (Minimum Viable Product)」、「MUP (Minimum Usable/Releasable Product)」、「Vertical Slice & Walking Skeleton驗證實作接線」...等等的「P0 驗證/接線/垂直切片」作法嗎? 	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L17	1	Owner	針對前述「P0 驗證/接線/垂直切片」項目，外界實務最常見、通用、共識的「術語、命名、標準化工程」是什麼?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L18	1	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L20	1	Owner	任務要求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L22	1	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」、「用戶原意、需求、痛點、要求、目標」進行「研究分析+交叉比對」，再對任務目標進行工程評估 / 鑑定 / 規劃。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L24	1	Owner	最後你必須直接以文字提出完整報告。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L792	2	Owner	任務目標：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L793	2	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，再進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L794	2	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L795	2	Owner	"1\)你必須確認和檢查，前回合的「 鑑定、分析、評估、規劃 」，是否是基於用戶/開發者是工程師為前提的規劃?若""是""，那你必須另外提出，用戶/開發者為「零工程背景，完全不懂工程，完全依靠AI AGENT進行開發」的「 鑑定、分析、評估、規劃 」版本。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L796	2	Owner	\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L797	2	Owner	2\)但是除非已經有實作過的相關經驗，不然如果要整合外部工具，成為一個新工具，那整合工具的設計架構，其實就是「架構接線、整合能力或技術可行性存在實質不確定性」，所以其實每個實作都要視為「架構接線、整合能力或技術可行性存在實質不確定性」，啟用最小充分的 First E2E Vertical Slice，除非有確定可用的架構或基座才不必啟用。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L799	2	Owner	**3)「從完整目標出發，必要時先證明最薄的真實 E2E 路徑，然後持續自主施工直到完整目標達成」**  →但要如何證明和分析啥時是「**必要時**」?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L800	2	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L802	2	Owner	任務要求：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L803	2	Owner	\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L804	2	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」、「用戶原意、需求、痛點、要求、目標」進行「研究分析+交叉比對」，再對任務目標進行工程評估 / 鑑定 / 規劃。\"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L805	2	Owner	\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L806	2	Owner	最後你必須直接以文字提出完整報告。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L1914	3	Owner	任務目標：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L1915	3	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，再進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L1916	3	Owner	"""\"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L1917	3	Owner	你必須對前輪提出的「證據引導式自主工程 **Evidence-Guided Autonomous Engineering**  」和相關內容，進行逐項確認和檢查，其「命名、術語、工程標準化」，必須直接對接目前外界現有通用實務，或是以外界近似可用的「命名、術語、工程標準化」為錨點，以最小加註可辨識的方式，讓外界工程師一眼就知道來源基線和加註意義。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L1918	3	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L1920	3	Owner	任務要求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L1922	3	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」、「用戶原意、需求、痛點、要求、目標」、「本篇對話上傳的全部相關資料」進行「研究分析+交叉比對」。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L1924	3	Owner	最後你必須直接以文字提出完整報告。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L3191	4	Owner	任務目標：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L3192	4	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，再進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L3193	4	Owner	"""\"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L3194	4	Owner	1\) 直接使用 @OSAEA_總藍圖_v2026.12.04-r1.md 的命名架構。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L3195	4	Owner	2\)我前輪的主要目的，使要你規劃出一條整合「MVP、首個最小可用版本、Vertical Slice & Walking Skeleton驗證實作接線...」的實作流程架構，並且要最大化接軌外界的「命名、術語、標準化」，最後提出最符合外界現有設計架構、工程流程、標準，並符合目前外界最新「AI AGENT CODING、全系統單一單人Owner、Native E2E 自主執行閉環、 適合無人值守高自動化執行 」實務做法共識的最佳工程規劃。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L3196	4	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L3198	4	Owner	任務要求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L3200	4	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」、「用戶原意、需求、痛點、要求、目標」、「本篇對話上傳的全部相關資料」進行「研究分析+交叉比對」。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L3201	4	Owner	\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L3202	4	Owner	你必須針對任務目標，對全部相關資料進行「研究分析+交叉比對」，再進行鑑定、評估、規劃，並以文字提出完整報告。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L3204	4	Owner	[Attachment: OSAEA_總藍圖_v2026.12.04-r1.md]	附件引用；非附件已讀證明
+SRC07:L4608	5	Owner	任務目標：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L4609	5	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，再進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L4610	5	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L4611	5	Owner	1\)目前是否需要，或是已經具有，基於目前「**OSAEA**  」的架構設計之中，另外開闢一條不同層級、平行、專屬、互補、搭配的「開發工作流」?或是「**Iterative and Incremental Development ＋ Vertical Slice Development**」的工程方法，就是「開發工作流」?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L4613	5	Owner	"2\)目前是否有達成「最小自建、自設計」，「最大化整合、導入、使用」外界現有關於""AI AGENT CODING""開發工作流的「工具套件 + 資源 + 方法論」，譬如「Tracer Bullet Development（曳光彈開發）、TDD（Test-Driven Development，測試驅動開發）、Matt Pocock、BMAD-METHOD、OpenSpec 、Spec Kit、Superpower」?"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L4614	5	Owner	\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L4615	5	Owner	"3\)你必須規劃整合「第一層｜Development Approach 開發方法、第二層｜Implementation Strategy 施工策略、第三層｜Technical Risk Reduction 技術風險消除、第四層｜Product Milestones 產品里程碑、貫穿全部工程的執行與品質機制」，多層且直接可用的「AI AGENT CODING」工程方法論/開發工作流，並整合『**OSAEA** 、**Iterative and Incremental Development 、 Vertical Slice Development**、Tracer Bullet Development、TDD、SDD、ODD、ATDD、Double-Loop BDD、Agentic Spec-to-Test Pipeline』，成一套完整、互補、閉環、全週期，**符合**「全系統單一單人Owner、Native E2E 自主執行閉環、 適合無人值守高自動化執行 、最小可用薄治理、支援快速迭代」，並使用外界「自施工/實作、自實跑/檢測、自研究/排錯、自修補/自迭代、自驗收/交付、Native E2E 自主執行閉環」現有可用RUNTIME，那這樣的一整套「工程架構/工作流/體系」，是否是「STACK」?那該如何以外界現有通用「命名、術語、標準化」為錨點，以最小可辨識標註，為這一套「工程架構/工作流/體系」命名和簡稱(4個字母內)? """	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L4617	5	Owner	任務要求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC07:L4619	5	Owner	"你必須針對以上項目，進行網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」、「用戶原意、需求、痛點、要求、目標」、「本篇對話上傳的全部相關資料」進行「研究分析+交叉比對」，再對任務目標進行工程評估 / 鑑定 / 規劃。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L12	1	Owner	你先「讀取、掛載、待命」	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L14	1	Owner	[Attachment: PA-ASES_藍圖(1).md]	附件引用；非附件已讀證明
+SRC01:L16	1	Owner	[Attachment: PA-ASE_Stack_藍圖_v2026.12.05-r1(1).md]	附件引用；非附件已讀證明
+SRC01:L18	1	Owner	[Attachment: OSAEA｜AI Agent Coding 全週期開發工作流與工程 Stack 整合_討論.md]	附件引用；非附件已讀證明
+SRC01:L20	1	Owner	[Attachment: PA-AEA_2.0_藍圖(1).md]	附件引用；非附件已讀證明
+SRC01:L22	1	Owner	[Attachment: PA-AEA 2.0_討論(1).md]	附件引用；非附件已讀證明
+SRC01:L24	1	Owner	[Attachment: PA-ASES_討論(1).md]	附件引用；非附件已讀證明
+SRC01:L26	1	Owner	[Attachment: AI Agent Coding／AI Agent 開發驅動：單人 Owner、零工程背景、Native E2E 自主閉環的深度研究報告(1).md]	附件引用；非附件已讀證明
+SRC01:L28	1	Owner	[Attachment: PA-ASE Stack_討論(1).md]	附件引用；非附件已讀證明
+SRC01:L89	2	Owner	任務目標：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L90	2	Owner	你必須依照以下「用戶現況、需求」，進行後續項目的規劃。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L92	2	Owner	用戶現況、需求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L93	2	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L94	2	Owner	- 我完全無任何工程背景/知識/技術，完全看不懂代碼；	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L95	2	Owner	- 我依靠GPT CHAT / WORK / CODEX 幫我設計、規劃、製作各種大型AI AGENT系統；	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L96	2	Owner	-我會需要製作「個人私用型 AI AGENT 量化分析/交易 STACK 系統」，和「個人私用型 AI AGENTIC 語意世界 原生OS FABRIC 系統」。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L97	2	Owner	- 我需要以自然語和GPT CHAT討論幾個回合後，讓GPT CHAT掛載「私人可建立、安裝、掛載使用」的外掛程式/SKILLS-PLUGIN，幫我整理全部討論過程中的「用戶原意、設計原意、需求、痛點、目標、功能、技術選型、要求、工作流」，並整合成對AI AGENT(GPT WORK / CODEX)讀取友好，並支援各種開發驅動(DD)的「相關設計文件包 / 藍圖包 / 文檔包」；	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L98	2	Owner	- 我需要「GPT WORK / CODEX」可以掛載的外掛程式/SKILLS-PLUGIN，並直接讀取「藍圖包/文檔包」，就能以符合「全系統單一單人Owner(個人私用/非企業/非公布/非產品化)、Native E2E 自主執行閉環(因為用戶無工程背景)、 適合無人值守高自動化執行 (希望可以一鍵執行，用戶睡一覺起床後就完成)」的要求，「GPT WORK / CODEX」可以進行完全AI AGENT CODING 開發驅動自動化「自實作、自實跑、自檢測、自研究、自修補、自迭代、自驗收、自交付、自結案」；	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L99	2	Owner	- 我需要可以直接「整合、導入、使用」現有外界可用「工具、套件、插件、外掛程式、方法論」，達成「最快可行、最小自建/自設計、最低磨合風險、最大現有RUNTIME複用」的工程前提。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L100	2	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L102	2	Owner	你必須依照以上「用戶現況、需求」，並對「《PA-ASE_Stack_藍圖》、《PA-ASES_藍圖》、《PA-AEA_2.0_藍圖》、《OSAEA｜AI Agent Coding 全週期開發工作流與工程 Stack 整合_討論》」以及各自對應的討論文件，進行以下項目的深度「研究分析+交叉比對+鑑定評估」，並分別研究各藍圖/討論文件的共識和衝突：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L103	2	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L104	2	Owner	1) 「Agentic Engineering Architecture  、Agentic Software Engineering Stack  、Agentic Engineering Architecture Stack、SKILLS-PLUGIN」，哪一種方式，最適合「用戶現況、需求」?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L106	2	Owner	2) 是否要先以「開發驅動選型」，對「用戶現況、需求」，進行最貼合的「開發驅動選型」組合?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L108	2	Owner	3) ODD 、EDD、SDD、DDD、Ontology-Driven、TDD 、 ATDD、BDD，這些「開發驅動選型」，要如何組合、搭配、閉環，才可最貼合「用戶現況、需求」?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L110	2	Owner	4) 是否要分成「開發驅動選型、開發節奏與架構切分方法選型、測試自動化概念選型、設計文檔包編制架構選型、主要現有工具選型」這5類選型部分?這5類選型部分要如何排序、分層、架構設計，才可最貼合「用戶現況、需求」?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L111	2	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L113	2	Owner	任務要求：	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L114	2	Owner	"你必須針對任務目標，對全部相關資料進行「研究分析+交叉比對+鑑定評估」，並分別研究各藍圖/討論文件的共識和衝突，並配合網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」、「用戶原意、需求、痛點、要求、目標」、「本篇對話上傳的全部相關資料」進行「研究分析+交叉比對」，再進行最終裁定、評估、規劃，並以文字提出完整報告。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L1814	3	Owner	任務目標：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L1815	3	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，並逐項對齊/貼合前輪提出的「用戶現況、需求」，再進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L1816	3	Owner	"""\"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L1817	3	Owner	"1\) 用戶採用 PA-ASE Stack，並以PA-ASES為內部簡稱；而這套PA-ASE Stack，會如何實現可以在GPT CHAT(使用GPT-6.2模型)以私人建立、安裝、掛載的方式，進行前期設計規畫討論使用?並且高效""辨識語意、分析、抽取、整合、規劃""，與用戶在該篇對話討論中的「用戶原意、設計原意、需求、痛點、目標、功能、技術選型、要求、工作流」?是否要額外抽取/整合**PA-ASE Stack** 相關的「開發驅動選型、開發節奏與架構切分方法選型、測試自動化概念選型、設計文檔包編制架構選型、主要現有工具選型」內容，建立一套讓GPT CHAT可掛載的PA-ASES外掛程式?或是有外界現有可用的外掛程式可供直接使用?或是稍微修改、整合後使用?並產出符合目前「PA-ASE Stack 設計文檔包編制架構選型」的「設計文檔包 / 藍圖包」，並供後續掛載佈署完整「PA-ASES」的AGENT接收，並接續進行落地設計、開發、實作施工?"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L1819	3	Owner	"2\)掛載佈署完整「PA-ASES」的AGENT(先製作支援GPT WORK & CODEX的版本，日後再做支援HERMES的版本)，接收「PA-ASE Stack 設計文檔包編制架構選型」的「設計文檔包 / 藍圖包」，進行「全自動化、全系統單一單人Owner、Native E2E 自主執行閉環、 適合無人值守高自動化執行 」的「自舉開發」，並讓AGENT以其原生功能/工具功能的「受治理、收斂性、HARNESS LOOP、多子代理併行協作」的方式，對「自舉開發」進行「自施工/實作、自實跑/檢測、自研究/排錯、自修補/自迭代、自驗收/交付」，直到完成「自舉開發」；依照**PA-ASE Stack** 目前整合/導入/使用/規劃的「開發驅動選型、開發節奏與架構切分方法選型、測試自動化概念選型、設計文檔包編制架構選型、主要現有工具選型」，最後整合而成的「**PA-ASE Stack&#x20;**&#x958B;發節奏與架構切分方法選型」，會如何進行以上整個「**PA-ASE Stack&#x20;**&#x81EA;舉開發」?具體的""自舉開發節奏、架構切分""的流程是啥?"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L1821	3	Owner	"3\)這套**PA-ASE Stack的架構、組成、用戶需求，理論上會是很多人的共同需求，所以GITHUB上是否有很多可以現成使用的套件?達成「極低""自建/自設計/自接線/工程量""，極快可用」的要求?**"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L1823	3	Owner	"4\)依照**PA-ASE Stack** 相關的「開發驅動選型、開發節奏與架構切分方法選型、測試自動化概念選型、設計文檔包編制架構選型、主要現有工具選型」，最後整合而成的「設計文檔包編制架構選型」，是否有什麼「實務共識 / 成熟技術者通用」的具體名稱或標準化工程術語?用戶該如何和掛載使用「**PA-ASE Stack**」的GPT CHAT，提及相關""設計文檔""的製作?以及其製作流程?"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L1825	3	Owner	5\)掛載佈署完整「PA-ASES」的AGENT，先製作支援GPT WORK & CODEX的「PA-ASES」首個可用版本，支援GPT WORK & CODEX的「多子代理併行協作 ....等等」原生開發功能，達成GPT版的「實跑、檢測、修補、迭代、驗收、交付」後，日後再做HERMES版，並支援使用HERMES的「多子代理併行協作、KANBAN、SWARM、PROFILE 、PROFILE TEAM、**/todo_list** 、 **/goal&#x20;**&#x20;....等等」原生開發功能。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L1827	3	Owner	**6)自舉開發的循環依賴問題**  ，是否適合直接先使用「成熟、高熱度」的工具組合+GPT WORK & CODEX 原生能力，進行最初步且可靠的起始製作?  譬如直接先使用OPENSPEC、MATT SKILLS 或 SUPERPOWERS?然後再以這些工具充當輔助輪，並在整個自舉開發，規劃可脫離輔助輪的相關驗收標準和階段?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L1829	3	Owner	7\)以上這些項目，是否有高可落地性和高價值?\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L1830	3	Owner	"目前外部是否有相關不須重複""自造&設計"" 的現成可用輪子/開源/方案/方法論?\"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L1831	3	Owner	你是否有符合用戶目前「設計原意、需求、痛點、目標、要求」，並符合目前外界最新「AI AGENT CODING、全系統單一單人Owner、Native E2E 自主執行閉環、 適合無人值守高自動化執行 」實務做法共識的最佳工程規劃方案?&#x20;	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L1832	3	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L1834	3	Owner	任務要求：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L1835	3	Owner	"你必須針對任務目標，對全部相關資料進行「研究分析+交叉比對+鑑定評估」，並分別研究各藍圖/討論文件的共識和衝突，並配合網路搜索""2026年11月1日""以後的最新資料，搜索相關主題的「技術社群論壇(例如：GitHub 、ARXIV)、網站、影片、教學、專欄、部落格、專業研究」，並對「搜索資料」、「用戶原意、需求、痛點、要求、目標」、「本篇對話上傳的全部相關資料」進行「研究分析+交叉比對」，再進行最終裁定、評估、規劃，並以文字提出完整報告。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L3557	4	Owner	整合前輪全部規劃，並產出PA-ASE Stack從現在到最終交付結案，這過程全部的交付、步驟、流程，以及用戶在這過程所需要提供的人工執行項目（譬如下達prompt，人工轉移資料）？這是否是產出pa-ases 的wi（Work Instruction）？那是否要產出runbook？因為用戶沒有工程技術和能力，根本不知道下一步該怎麼和gpt chat、work、codex，從無到有，直到完成最終可驗收、可使用的成品。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L4046	5	Owner	任務目標：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L4047	5	Owner	你必須整合前回合的「 鑑定、分析、評估、規劃 」，再進行以下項目的「研究分析 + 交叉比對 + 鑑定評估」：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L4048	5	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L4050	5	Owner	1) 下一步是否要先用gpt work安裝全部初始相關工具?	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L4052	5	Owner	   2.再以初始相關工具的藍圖包規格，整合目前現有藍圖、討論資料，產出完整的pa-ases 總藍圖包？	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L4054	5	Owner	"   3.以上工作項目，是否可以整合成一份「執行控制包+薄啟動PROMPT」，並讓 GPT WORK 以「受治理、收斂性、HARNESS LOOP」的方式，對""工作項目""進行「自安裝、自實作、自實跑/檢測、自修補、自迭代、自驗收」。"	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L4056	5	Owner	""""	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L4058	5	Owner	任務要求：\	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令
+SRC01:L4059	5	Owner	你必須針對任務目標，對全部相關資料進行「研究分析+交叉比對」，再進行鑑定、評估、規劃，並以文字提出完整報告。	歷史發話；語義裁決另見 intent-trace，不自動變成本次指令

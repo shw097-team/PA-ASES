@@ -1,0 +1,18 @@
+{
+  "type": "design-only / no product or PB execution",
+  "expected": 291,
+  "actual": 114,
+  "missing_by_source": {
+    "SRC05": 52,
+    "CTRL01": 57,
+    "SRC04": 28,
+    "SRC06": 39,
+    "AMBP": 1
+  },
+  "violations": [
+    "DESIGN_OR_STATUS",
+    "EXPECTED_DRIFT",
+    "ROUTE_EXACT_SET"
+  ],
+  "negative_controls": {}
+}

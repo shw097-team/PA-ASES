@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "kind": "B1_DELTA",
+  "observed_taipei": "2026-12-07T13:53:14+08:00",
+  "supersedes": "PB-G04/PB-G06/PB-G09/PB-G10 judgements in bootstrap/B1-RECEIPT.json; the receipt stays as the time-stamped probe record",
+  "changes": {
+    "PB-G04": {
+      "to": "PASS_WITH_LIMITS",
+      "evidence": [
+        "bootstrap/HOST-PROBE-RESULTS.json"
+      ]
+    },
+    "PB-G06": {
+      "to": "PASS_WITH_LIMITS",
+      "evidence": [
+        "bootstrap/HOST-PROBE-RESULTS.json"
+      ]
+    },
+    "PB-G09": {
+      "to": "PASS_ATTESTED_STRUCTURAL",
+      "evidence": [
+        "bootstrap/GITHUB-STATUS.json",
+        "b2/ATTESTATION-BINDING.json",
+        "b2/b2-freeze.json"
+      ]
+    },
+    "PB-G10": {
+      "to": "PASS_ATTESTED_STRUCTURAL",
+      "evidence": [
+        "b2/ATTESTATION-VERIFICATION.json"
+      ]
+    },
+    "autonomous_qualification": {
+      "to": "PASS",
+      "evidence": "Maker repository_dispatch -> reusable workflow pinned on trust-root -> run 47759314085 success; no Owner action"
+    },
+    "formal_entry_behavior": {
+      "to": "PASS",
+      "evidence": "protected entry runs protected_qualify.py and calibrate-extended.py; artifact contains both receipts"
+    }
+  },
+  "b1_state": "B1_PASS_CODEX_LOCAL_CONSTRUCTION",
+  "host_roles": {
+    "construction": "Codex Local",
+    "verification": "trust-root qualification (Maker-triggerable)",
+    "deployment": "Work LIMITED, Chat LIMITED"
+  },
+  "remaining": [
+    "Two legacy attachments stay HOLD",
+    "Chat release permission HOST_UNVERIFIED"
+  ],
+  "product_claim": null,
+  "note": "The qualification entry is now self-service for the Maker: candidates are dispatched with contents-write only, while the executed workflow is pinned on trust-root and the attestation identity is refs/heads/trust-root."
+}

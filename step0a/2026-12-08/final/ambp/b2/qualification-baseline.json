@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "TRUSTED_QUALIFICATION_BASELINE",
+  "note": "Digests of the public candidate artifacts as frozen on the trusted ref. The candidate can never redefine these.",
+  "spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+  "exact_set_sha256": "759138f1614c69feba1f0a0a29f0b6a52516f73f4f3dff35d7ce7eea8a6a9e12",
+  "oracle_sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+  "cases_tsv_sha256": "d28a04a46a1c3dcecd71ba392705c4c3eb2fcaec23380851c523fba4ce450b91",
+  "fixture_manifest_sha256": "61228db09b61978002baeb4e82b57ba9d0c2c155038d1f2a02138b67a823b6fe",
+  "manifest_sha256": "49b7dca258aefcb9ad3a51e4ee4d61b139424cd56ba5f3020d6a4d71fecfaec8",
+  "known_good_sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+  "known_bad_sha256": "6c028c03c4a3426287c09885814989ec5539baa9af5b51dd82b2956edcfa3539",
+  "runner_sha256": "ca7d5b4248765dba84b1abb34414fac1fe927547a1bcffe55745497860d724da"
+}

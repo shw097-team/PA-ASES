@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "kind": "ATTESTATION_VERIFICATION",
+  "subject_ref": "b2/receipts/result-manifest-47762244680.json",
+  "subject_sha256": "d16dfca99b3c75d42252b4219106495d8b05333371c549cdcad0204b2a72e556",
+  "receipt_ref": "b2/receipts/47762244680.json",
+  "receipt_sha256": "b782a7d590fef5268e64ca9f789ffaa5ab43060bb5aea165da6281a00dbd52e0",
+  "run_id": "47762244680",
+  "checks": {
+    "dsse_signature": true,
+    "certificate_chain_to_fulcio_v1_root": true,
+    "certificate_san": "https://github.com/shw097-team/PA-ASES/.github/workflows/qualification.yml@refs/heads/trust-root",
+    "environment_extension": "repo:shw097-team@261346351/PA-ASES@1486440514:environment:qualification",
+    "subject_digest_matches": true,
+    "invocation_matches_run": true,
+    "rekor_set": true,
+    "rekor_checkpoint": true,
+    "rekor_body_matches_bundle": true,
+    "rekor_entry_index": "4285721636",
+    "rekor_proof_index": "4163817374",
+    "rekor_proof_index_matches_entry": false
+  },
+  "verdict": "CHAIN_OK_SIGNATURE_OK_SET_OK_INCLUSION_INDEX_MISMATCH",
+  "known_defect": "Rekor inclusion proof index differs from the entry index; SET and checkpoint signatures are valid.",
+  "product_claim": null,
+  "b3_started": false
+}

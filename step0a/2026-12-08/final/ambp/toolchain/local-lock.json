@@ -1,0 +1,30 @@
+{
+  "seed_ref": "_seed_setup/INSTALL-LOCK.json",
+  "seed_sha256": "5831740589e5392b81dc2736d1a46e969d2465486f051a4b2caef3612be28976",
+  "skills": [
+    {
+      "skill": "domain-modeling",
+      "observed_text_sha256": "e841e46f5e60d4117d2c64dedbdf5c2ac12ea7429258e14791600e29371ac1e9",
+      "identity": "user-local; manifest in this chat; read/method applied, no new independent registration smoke"
+    },
+    {
+      "skill": "systematic-debugging",
+      "observed_text_sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+      "identity": "user-local; manifest in this chat; read/method applied, no new independent registration smoke"
+    },
+    {
+      "skill": "verification-before-completion",
+      "observed_text_sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "identity": "user-local; manifest in this chat; read/method applied, no new independent registration smoke"
+    }
+  ],
+  "writer": "OpenSpec 2.0.0",
+  "schema": "spec-driven",
+  "risk": "須後續每個目標宿主獨立檢查；不繼承舊 root grant",
+  "git": "2.53.0.windows.1",
+  "node": "v24.19.0",
+  "python": "3.11.9",
+  "repair_probe": "../evidence/codex-local-native-readback.json",
+  "scope": "Codex Local CLI only; no host installation or protected verifier",
+  "seed_ref_base": "private_work_root_from_grant"
+}

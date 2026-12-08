@@ -1,0 +1,73 @@
+github_owner_repo	exact_source_lines	disposition	reason
+a-suenami/openspec	SRC09:387	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+actions/checkout	SRC04:164；SRC05:177；SRC06:142,152	CONDITIONAL_PRIVATE_RUNNER	B2 真身份與 pin
+agentplugins/agent-plugins-spec	SRC05:164；SRC09:359	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+amazon-agi/boba-bench	SRC08:11948	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+anthropics/cwc-long-running-agents	SRC07:3367,3372,5696	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+apache/commons-io	SRC04:164	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+bmad-code-org/bmad-loop	SRC04:155；SRC07:5010,5014；SRC08:10683,10734,10762,11946,12260,12896,12902,13745	CONDITIONAL_DISABLED_DEFAULT	長任務缺口先驗、不接管
+bmad-code-org/bmad-method	CTRL01:199；CTRL02:114；CTRL03:176；SRC01:1110,1124,2396；SRC04:155；SRC05:170,201,399；SRC07:4982,4986；SRC08:4994,6185,8077,10326,10952,10970,10993,11019,11041,11935,11938,11945,12260,12441,12896,13744；SRC09:1209,1260,1435	CONDITIONAL_METHOD	複雜架構按需
+bmad-code-org/bmad-method-test-architecture-enterprise	SRC07:5031	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+carbon-glitch/specforge	SRC08:6187	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+ccxt/ccxt	SRC10:2676	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+confident-ai/deepeval	SRC08:514,1030,4257	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+darrenjcoxon/odd-studio	SRC05:184；SRC09:559,566	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+data-system-school/agent-skills	SRC07:899,904	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+discrisknbisque/slicewise	SRC08:1500,1506,2402	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+duckdb/duckdb	SRC10:2677	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+fission-ai/openspec	CTRL01:134,194；CTRL02:109；CTRL03:171；SRC01:490,1078,1124,1146,2348,2352,2418,4401,4493；SRC04:152；SRC05:167,197,395；SRC06:134,501；SRC07:2061,2067,5059,5062；SRC08:461,465,1028,1029,4925,4927,6182,6183,6184,6811,6813,8047,8072,8532,8809,9038,10008,11952,12260,12441,12833,13737,15103,15485,15495,16804,16828,17438；SRC09:365,409,967,1206,1222,1224,1326；SRC10:1062,1064,1145,2987；AUX01:137；IB:71	SELECTED_LOCAL_FORMAT	PACK03 §03.5 OpenSpec 2.0.0；同版本 CLI 才採
+freqtrade/freqtrade	SRC06:136；SRC08:18474,18981；SRC10:2673,3324	CONDITIONAL_POC1_ENGINE	PACK03 §03.5 僅合成加密
+garrytan/gstack	CTRL01:200；CTRL02:115；CTRL03:177；SRC01:492,1102,1124,2404；SRC04:154；SRC05:178,203,401；SRC06:135；SRC08:10326,10779,10791,10804,10835,10856,10897,11933,11937,11944,12260,12414,12424,12876,13739,13740,15152,15154,15496,16889；SRC09:1208,1248,1445,1453；SRC10:1106,1108	CONDITIONAL_QA_ONLY	只讀審查/真 UI；禁止 ship/外送
+garrytan/gstack-evals	SRC05:178；SRC09:1447	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+getzep/graphiti	SRC06:141；SRC10:2867,2902	CONDITIONAL_NONAUTHORITATIVE_MEMORY	PACK03 §03.5 來源型時間記憶
+github/spec-kit	CTRL01:198；CTRL02:113；CTRL03:175；SRC01:1086,1124,2388；SRC04:156；SRC05:168,198,396；SRC06:134；SRC07:5060,5062；SRC08:460,465,1027,4539,4876,6179,6180,6821,6823,8073,8532,8809,10010；SRC09:367,411,1207,1236,1342；SRC10:1073,1075,2987	CONDITIONAL_ALTERNATIVE	PACK03 §03.5 單 Writer 遷移
+gotalab/cc-sdd	SRC08:8809,8994,9004,10009	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+gsa-tts/agentic-coding-playbook	SRC08:6188	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+gsd-build/get-shit-done	SRC01:1124；SRC08:6863,6865,8075	DISTINCT_HISTORICAL_OPTION	不是 GSD Core；不安裝
+gtrabanco/agentic-workflow	SRC08:14705	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+haveard/spec-kit-tracer	SRC07:127,131,898,904,2059,2067,2268	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+hkuds/vibe-trading	SRC04:1379	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+homenshum/proof-driven-development	SRC05:184；SRC09:564,566	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+hypothesisworks/hypothesis	SRC08:4254,8080,13742	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+inmve/agentic-coding-practices	SRC08:1502,1506,2405	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+klappy/klappy.dev	SRC05:184；SRC09:561,566	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+langchain-ai/langgraph	SRC06:141；SRC08:18994；SRC10:2869,2902	CONDITIONAL_POC2_RUNTIME	PACK03 §03.5 OpenClaw 替代
+leeovery/agentic-workflows	SRC07:3369,3372	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+mattpocock/skills	CTRL01:195；CTRL02:110；CTRL03:172；SRC01:571,1070,1124,2069,2081,2356,2418,4325；SRC04:153；SRC05:169,199,397；SRC06:135；SRC07:119,123,2058,2067,2268,3366,3372,3752,4901,4903,4924；SRC08:1499,1506,1833,2400,2401,6906,6908,6910,8076,9076,9106,10011,10326,11117,11170,11184,11196,11248,11947,12260,12337,12338,12339,12340,12341,12343,12852,13738,15133,15135,15494；SRC09:1210,1272,1373；SRC10:1084,1086；AUX01:137	SELECTIVE_METHOD	PACK03 §03.5 逐 Skill 與證據分級
+microsoft/playwright	SRC08:4253,8078,13741	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+mokevnin/agentic-coding-design-patterns	SRC07:902,904	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+mpiton/agentic-atdd	SRC07:5074,5088	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+mvanhorn/mattpocock-skills	SRC08:9106	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+nautechsystems/nautilus_trader	SRC04:161；SRC05:179；SRC06:136；SRC08:18474,18980；SRC09:1613；SRC10:2671,2695,3318,3323	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+neo4j/ontology-graph-spec	SRC10:2850,2866	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+nousresearch/hermes-agent	CTRL01:204；CTRL02:119；CTRL03:181；SRC01:2412,2418,3046	DEFERRED_B8	PACK03 §03.10 不從 GPT 借證
+obra/superpowers	CTRL01:196；CTRL02:111；CTRL03:173；SRC01:1094,1124,2364,2368,4349；SRC04:156；SRC05:170,200,398；SRC06:135；SRC07:4934,4949,4972；SRC08:6839,6841,8074,8809,8821,8855,10006,11951,12260；SRC09:1212,1284,1389；SRC10:1095,1097；AUX01:137	SELECTIVE_METHOD	PACK03 §03.5 精選方法
+ohmiler/solodeveling	SRC07:141,145,3368,3372	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+open-flight/openflight	SRC07:901,904	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+open-gsd/gsd-core	CTRL01:201；CTRL02:116；CTRL03:178；SRC01:1118；SRC04:156；SRC05:170,186,202,400；SRC08:8473,8485,8489,8809,8910,8970,10007,11953,12260；SRC09:1211,1294,1296,1409	CONDITIONAL_GAP_ONLY	PACK03 §03.5 phase/recovery
+open-policy-agent/opa	SRC08:18996；SRC10:2871	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+openai/codex	SRC08:8071,11949,12365,12366,12367,12368,12370,13736	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+openai/codex-action	SRC08:11354,11356,11950	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+openai/openai-cookbook	SRC01:1181,2380,2384	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+openai/skills	SRC01:2372,2376	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+openai/symphony	SRC08:10012	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+openclaw/openclaw	SRC06:141；SRC10:2868	CONDITIONAL_POC2_RUNTIME	PACK03 §03.5 只產品，本地 PEP/恢復
+openhands/openhands	SRC09:413	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+ossf/scorecard	SRC04:158；SRC05:173,175,176,177；SRC06:132	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+pola-rs/polars	SRC10:2678	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+polakowo/vectorbt	SRC10:2675	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+prayushkale/agentic-dev-stack	SRC07:5157,5162	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+promptfoo/promptfoo	SRC01:1181；SRC05:172,187,402；SRC08:514,1031,4155,4159,4250,8079,13743；SRC10:1117,1119	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+quantconnect/lean	SRC04:161；SRC05:179；SRC06:136；SRC08:18474,18979；SRC09:1614,1622；SRC10:2672,2699,3322	CONDITIONAL_POC1_ENGINE	PACK03 §03.5 同合成題擇一
+rdflib/pyshacl	SRC05:180；SRC10:2873	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+rdflib/rdflib	SRC10:2872	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+reamerlabs/research-engine-benchmark	SRC04:1379；SRC05:179	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+schemathesis/schemathesis	SRC08:4256	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+smixs/disruptor-skills	SRC07:135,137,900,904	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+srpadmanabhuni/agentest	SRC08:4187,4191,4251	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+tauricresearch/tradingagents	SRC06:136；SRC10:2674,2715,3321	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+temporalio/temporal	SRC10:2870	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+tmusser/ai-engineering-skills	SRC08:1501,1506,2403	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+tokenwave-ai/specengineeringbench	SRC08:2832,4248	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+varunkan/odd-outcome-driven-development	SRC09:503	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持
+zeusyue/acceptance-driven-development-skill	SRC05:184；SRC09:563,566	SOURCE_MENTION_NOT_ADOPTED	逐 source loc 保留身份；沒有正式 adoption 證據，默認不裝、不升格；並非否定其來源支持

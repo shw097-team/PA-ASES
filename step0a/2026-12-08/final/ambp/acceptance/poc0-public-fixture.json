@@ -1,0 +1,19 @@
+{
+  "fixture_version": "poc0-public/v1",
+  "status": "DESIGN_NOT_EXECUTED_NOT_FROZEN",
+  "encoding": "UTF-8 without BOM; byte fixtures supplied as hex; no newlines unless encoded",
+  "fixtures": {
+    "A": {"file_name":"note.txt","bytes_hex":"e58fb0e58c97", "title":"臺北"},
+    "B": {"file_name":"note.txt","bytes_hex":"e8a18ce7a88b", "title":"行程"},
+    "C": {"file_name":"renamed.txt","bytes_hex":"e58fb0e58c97", "title":"原標題不得被覆"},
+    "INVALID_UTF8": {"file_name":"broken.txt","bytes_hex":"c328"},
+    "LIMIT_EXACT": {"file_name":"limit.txt","repeat_ascii_hex":"61","repeat_count":1048576},
+    "LIMIT_PLUS_ONE": {"file_name":"oversize.txt","repeat_ascii_hex":"61","repeat_count":1048577}
+  },
+  "oracle_observables": {
+    "SRC04:P0-16": "A and C returned IDs identical; title/revision unchanged and active count unchanged on C",
+    "SRC04:P0-17": "A and B returned IDs differ despite same filename",
+    "SRC04:P0-37": "INVALID_UTF8 reason; store and indexes unchanged",
+    "SRC04:P0-38": "exact size is positive control using clean copy; plus-one fails with TOO_LARGE and no new rows in content/index/relations"
+  }
+}

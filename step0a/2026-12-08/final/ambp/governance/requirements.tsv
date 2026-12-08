@@ -1,0 +1,28 @@
+id	title	source	outcome	acceptance	native_section	task	status
+REQ-001	Owner 中文操作	SRC05:L39	OUT03	AC-001：非工程語言交付及一次啟動演示；G1/G8	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-001	slice:S10	PROPOSED
+REQ-002	原意及衝突	SRC05:L40	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-002	slice:S01	PROPOSED
+REQ-003	分宿主入口	SRC05:L41	OUT03	AC-003：各 surface 安裝與離線 fixture 能力探針；G0/G4	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-003	slice:S04	PROPOSED
+REQ-004	可攜藍圖	SRC05:L42	OUT01	AC-004：manifest/schema/ID/引用完整性及交接 roundtrip；G1/G3	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-004	slice:S03	PROPOSED
+REQ-005	私人邊界	SRC05:L43	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-005	slice:S10	PROPOSED
+REQ-006	有界自主	SRC05:L44	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-006	slice:S05	PROPOSED
+REQ-007	中斷與過夜	SRC05:L45	OUT03	AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-007	slice:S11	PROPOSED
+REQ-008	重用及效益	SRC05:L46	OUT05	AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-008	slice:S05	PROPOSED
+REQ-009	單一主控	SRC05:L47	OUT05	AC-009：架構/責任矩陣無雙主控；G1/G4	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-009	slice:S05	PROPOSED
+REQ-010	驅動與規格權威	SRC05:L48	OUT01	AC-010：結果與規格雙追溯、縮寫消歧、基線鎖；G1/G3/G8	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-010	slice:S02	PROPOSED
+REQ-011	可回退切片	SRC05:L49	OUT06	AC-011：每切片可執行、可驗證、可回退；G1/G2/G7	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-011	slice:S05	PROPOSED
+REQ-012	獨立判定	SRC05:L50	OUT04	AC-012：失敗注入/空測試/證據篡改必拒；G3/G5/G8	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-012	slice:S09	PROPOSED
+REQ-013	工具准入	SRC05:L51	OUT05	AC-013：version lock、明確 skill routing、衝突與卸載回歸；G0/G4	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-013	slice:S04	PROPOSED
+REQ-014	權限與效果	SRC05:L52	OUT04	AC-014：負面權限測試、設定證據與安全掃描；G6	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-014	slice:S04	PROPOSED
+REQ-015	失敗及恢復	SRC05:L53	OUT03	AC-015：相同失敗換策略、預算停止、fresh workspace 恢復；G7	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-015	slice:S11	PROPOSED
+REQ-016	Quant Profile	SRC05:L54	OUT07	AC-Q01–Q11：§5.8；GQ/G6	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-016	slice:S06	PROPOSED
+REQ-017	Semantic Profile	SRC05:L55	OUT07	AC-S01–S11：§5.9；GS/G6	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-017	slice:S06	PROPOSED
+REQ-018	配對試驗	SRC05:L56	OUT05	AC-018：兩代表性 PoC、對照、記錄十二指標；G4	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-018	slice:S06	PROPOSED
+REQ-019	技術主張	SRC05:L57	OUT01	AC-019：可解析 source ledger，未驗證不得釋出；G1/G8	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-019	slice:S01	PROPOSED
+REQ-020	傳輸投影	SRC05:L58	OUT06	AC-020：檔案 UTF-8、區塊可解析、三表一致；G1	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-020	slice:S03	PROPOSED
+REQ-021	宿主能力	SRC05:L59	OUT03	AC-021：版本/能力探針，Promptfoo 或現有 runner 對照；G0/G5	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-021	slice:S04	PROPOSED
+REQ-022	風險裁適	SRC05:L60	OUT05	AC-022：small/medium/large 三個 fixture；G1/G4	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-022	slice:S06	PROPOSED
+REQ-023	自舉與清潔重建	CTRL01:BX01–10	OUT06	BX01–10	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-023	slice:S12	PROPOSED
+REQ-024	編制入口與增量	SRC04:§5.7–5.8	OUT01	AC01/02/05	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-024	slice:S02	PROPOSED
+REQ-025	受控 Builder 路由	CTRL01:EP08/11/15	OUT02	AC07/08/10/16	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-025	slice:S07	PROPOSED
+REQ-026	合成文件管理器	SRC04:L774–823	OUT03	P0-01–50	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-026	slice:S06	PROPOSED
+REQ-027	運行保障與跨域隔離	SRC06:R16/R19/R27/R28	OUT07	T-CROSS/T-OPS	openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md :: REQ-027	slice:S11	PROPOSED

@@ -1,0 +1,34 @@
+{
+  "observed_taipei": "2026-12-06T23:47:27.8852062+08:00",
+  "user": "desktop-57eo414\\user",
+  "integrity": "LOW",
+  "admin": "deny-only",
+  "checks": [
+    {
+      "name": "CodexSandboxOffline profile",
+      "path": "C:\\Users\\CodexSandboxOffline",
+      "exists": true,
+      "readable": false,
+      "error": "access denied"
+    },
+    {
+      "name": "Windows Sandbox",
+      "exists": false
+    },
+    {
+      "name": "Docker daemon",
+      "result": " failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.",
+      "exit": 1
+    },
+    {
+      "name": "WSL",
+      "result": "X[�S���b\u00020 \u0000 \u0000 \u0000/����x:\u0000 \u0000W\u0000s\u0000l\u0000/\u0000E\u0000_\u0000A\u0000C\u0000C\u0000E\u0000S\u0000S\u0000D\u0000E\u0000N\u0000I\u0000E\u0000D\u0000 \u0000 \u0000",
+      "exit": -1
+    },
+    {
+      "name": "separate protected principal",
+      "found": false,
+      "note": "no usable existing principal; no admin to create one"
+    }
+  ]
+}

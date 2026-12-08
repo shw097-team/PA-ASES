@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "mission": "PA-ASES-NATIVE-CONSTRUCTION",
+  "stage": "STEP0A_ADOPTED",
+  "adopted_at_taipei": "2026-12-08T20:01:15+08:00",
+  "adopted_by": "Owner (explicit conversation authorization)",
+  "construction_authorized": true,
+  "authorization": {
+    "source": "PA-ASES_啟動修補薄PROMPT.md §1/§4 and Owner adoption message 2026-12-08",
+    "start_taipei": "2026-12-08T20:01:15+08:00",
+    "max_duration_hours": 12,
+    "max_duration_until_taipei": "2026-12-09T08:01:15+08:00",
+    "extra_budget_ntd": 0,
+    "max_active_native_subagents": 3,
+    "max_repair_strategies_per_rca": 2,
+    "quota_reset": false,
+    "note": "Actual platform limits/revocation and remaining quota must be read at W0; this record does not create platform capacity."
+  },
+  "active": {
+    "control_pack": {
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\控制包 ＋ 薄 PROMPT\\PA-ASES_施工實作_ODD-SDD_工作流控制包_r3.md",
+      "sha256": "bbbde6b99f2290a6ce99257e0136de4b985c41566db46f3f25a8a58f91538425",
+      "version": "2026.12.08-r3"
+    },
+    "goal": {
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\控制包 ＋ 薄 PROMPT\\PA-ASES_新SESSION_GOAL.md",
+      "sha256": "099ba035c86140951e1d2855fcd71e03e9474c67a07a1c9185b18e5227b0cb7b",
+      "form": "ACTIVE_FORM (points to active paths)"
+    },
+    "thin_prompt": {
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\控制包 ＋ 薄 PROMPT\\PA-ASES_新SESSION_啟動薄PROMPT.md",
+      "sha256": "a7158229b12d4e5456be537aa84d29eb01aba37b76a78dba4e878264f6a851d9",
+      "form": "ACTIVE_FORM (points to active paths)"
+    },
+    "delivery_mirror": {
+      "goal": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\STEP0A-REPAIR-2026-12-08\\delivery\\PA-ASES_新SESSION_GOAL.md",
+      "thin_prompt": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\STEP0A-REPAIR-2026-12-08\\delivery\\PA-ASES_新SESSION_啟動薄PROMPT.md",
+      "note": "delivery mirrors remain portable and point to delivery paths"
+    }
+  },
+  "ambp_delta": {
+    "candidate_root": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\PA-ASES_AMBP\\candidates\\2026.12.08-STEP0A-r1",
+    "status": "LANDED_ACTIVE",
+    "canonical_spec_changed": false,
+    "active_target_changed": true,
+    "note": "W0 must land the A01–A08 delta through the original CR/ADR and the unique OpenSpec Writer; do not overwrite local.4 or canonical spec.",
+    "active_revision": "2026.12.08-local.5-step0a",
+    "old_revision_archived": "revisions/_archive/2026.12.05-local.4"
+  },
+  "holds": [
+    "A05 formal promotion and pa-ase/qualified required-check deployment still need an isolated authorized management surface",
+    "A08 b2/READINESS.md manifest mismatch still needs authoritative cause, approval and readmission",
+    "ACTIVE-TARGET.json pb=BOOTSTRAP_READY vs ACTIVE-TARGET.md PRE_BOOTSTRAP_HOLD must be reconciled in W0 without rewriting indicators"
+  ]
+}

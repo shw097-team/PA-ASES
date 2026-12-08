@@ -1,0 +1,115 @@
+{
+  "scope": "static design integrity and real CLI readback only; not PB, protected trust or product",
+  "checks": {
+    "local.2 read-only": {
+      "ok": true,
+      "detail": 67
+    },
+    "22 original/control/audit bytes and lines": {
+      "ok": true,
+      "detail": []
+    },
+    "native exact bytes and CLI values": {
+      "ok": true,
+      "detail": {
+        "req": 27,
+        "scenario": 108,
+        "spec_sha256": "924022bc9a293e7b6a4a6d7b5dce64dec72725f6fc077829dce44ed03daa0884"
+      }
+    },
+    "native old scenarios retained verbatim": {
+      "ok": true,
+      "detail": null
+    },
+    "one target and no qualification claim": {
+      "ok": true,
+      "detail": null
+    },
+    "source-derived case parity incl T-E2E": {
+      "ok": true,
+      "detail": {
+        "source_count": 300,
+        "observed": 300,
+        "mismatch": [],
+        "unexpected": []
+      }
+    },
+    "native case links and historical expected": {
+      "ok": true,
+      "detail": null
+    },
+    "26 predeclared PB child conditions, not runs": {
+      "ok": true,
+      "detail": null
+    },
+    "phase slice graph and case refs": {
+      "ok": true,
+      "detail": {
+        "edge_count": 26,
+        "poc0_bound": 50,
+        "phase_bindings": 291
+      }
+    },
+    "fixture branch regression": {
+      "ok": true,
+      "detail": null
+    },
+    "public fixture byte identity and boundary": {
+      "ok": true,
+      "detail": null
+    },
+    "canonical single reader and transfer projection": {
+      "ok": true,
+      "detail": null
+    },
+    "baseline guard and 36 distinct IB units": {
+      "ok": true,
+      "detail": []
+    },
+    "representative static mutation guards": {
+      "ok": true,
+      "detail": {
+        "matched": 55,
+        "total": 55,
+        "miss": []
+      }
+    },
+    "source delta samples read own original bytes (not a full semantic check)": {
+      "ok": true,
+      "detail": 31
+    },
+    "local.4 route exact set / same canonical cases bytes": {
+      "ok": false,
+      "detail": {
+        "rows": 291,
+        "old_rows": 291,
+        "errors": [
+          "OBSERVABLE_READBACK",
+          "THIN_PHASE"
+        ]
+      }
+    },
+    "local.4 route defensive mutations": {
+      "ok": true,
+      "detail": {
+        "matched": 14,
+        "total": 14,
+        "misses": []
+      }
+    },
+    "local.4 targeted (not all source semantics) scenarios": {
+      "ok": true,
+      "detail": {
+        "count": 9,
+        "frozen_spec": "924022bc9a293e7b6a4a6d7b5dce64dec72725f6fc077829dce44ed03daa0884"
+      }
+    },
+    "local.4 native proof and owner scope": {
+      "ok": true,
+      "detail": null
+    }
+  },
+  "failures": [
+    "local.4 route exact set / same canonical cases bytes"
+  ]
+}

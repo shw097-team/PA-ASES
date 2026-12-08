@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "state": "ACTIVE_TARGET",
+  "revision": "2026.12.08-local.5-step0a",
+  "spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+  "local_root": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\PA-ASES_AMBP\\revisions\\2026.12.08-local.5-step0a",
+  "entry": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\PA-ASES_AMBP\\revisions\\2026.12.08-local.5-step0a\\BOOTSTRAP-START.md",
+  "approval_ref": "revisions/2026.12.08-local.5-step0a/governance/approval.json",
+  "qualification_ref": "revisions/2026.12.08-local.5-step0a/evidence/QUALIFICATION.md",
+  "approval_id": "PA-ASES-AMBP-REPAIR/OWNER-APPROVAL-2026-12-08-STEP0A",
+  "pb": "BOOTSTRAP_READY",
+  "product": "PRODUCT_HOLD",
+  "release_allowed": false,
+  "note": "STEP 0A A01-A08 contract refinements landed in this revision; old local.4 archived; B3 construction authorized but W1-W5 not started.",
+  "recorded_taipei": "2026-12-08T20:01:15+08:00",
+  "candidate_manifest_sha256": "1eb4066d13171472c2d44f8366bcf46d7956e2efaf8573473d28d6472c8321e6",
+  "packages": [],
+  "b2": "B2_FROZEN",
+  "host_scope": "CONSTRUCTION=CODEX_LOCAL; VERIFICATION=TRUST_ROOT_ATTESTED_AUTONOMOUS; WORK=LIMITED; CHAT=LIMITED",
+  "freeze_class": "ATTESTED_STRUCTURAL",
+  "trust_root": {
+    "ref": "refs/heads/trust-root",
+    "commit": "3f6795b6d13e369a4ced2c82ec7119b92c83d435",
+    "ruleset": "28907936",
+    "qualification_run": "47762244680",
+    "trigger": "repository_dispatch (Maker)",
+    "result_manifest_sha256": "d16dfca99b3c75d42252b4219106495d8b05333371c549cdcad0204b2a72e556"
+  },
+  "construction": "AUTHORIZED",
+  "construction_authorized_at_taipei": "2026-12-07T14:36:51+08:00",
+  "b3_state": "AUTHORIZED_NOT_STARTED",
+  "derived_from": "2026.12.05-local.4",
+  "revision_kind": "DERIVED_LOCAL_REVISION",
+  "source_packages": [
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_ambp_work\\PA-ASES-AMBP-REPAIR\\delivery\\local.4\\PA-ASES_AMBP_2026.12.05-local.4_正文.zip",
+      "bytes": 522607,
+      "sha256": "2a977e02f5dd7585c124e46538a389b85c1960ddfa21ac0373235228da8e261e"
+    },
+    {
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_ambp_work\\PA-ASES-AMBP-REPAIR\\delivery\\local.4\\PA-ASES_AMBP_2026.12.05-local.4_證據型附錄.zip",
+      "bytes": 845364,
+      "sha256": "50241497ff7c0ff9757bb68582ef0b5457ef892be21bfee16306073c69c61f32"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "observed_taipei": "2026-12-07T00:15:59.0037072+08:00",
+  "root": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace",
+  "target": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\PA-ASES_AMBP\\revisions\\2026.12.05-local.4",
+  "host": {
+    "admin": "deny-only",
+    "process_integrity": "LOW",
+    "os": "Microsoft Windows NT 10.0.26200.0",
+    "user": "user",
+    "powershell": "7.7.0",
+    "computer": "DESKTOP-57EO414"
+  },
+  "tools": {
+    "git": {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "version": "git version 2.53.0.windows.1"
+    },
+    "python": {
+      "path": "C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "version": "Python 3.11.9"
+    },
+    "node": {
+      "path": "C:\\Program Files\\nodejs\\node.exe",
+      "version": "v24.19.0"
+    },
+    "npm": {
+      "path": "C:\\Program Files\\nodejs\\npm.ps1",
+      "version": "11.17.0"
+    },
+    "openspec": {
+      "path": "C:\\Users\\user\\AppData\\Roaming\\npm\\openspec.ps1",
+      "version": "2.0.0"
+    },
+    "pwsh": {
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1205-35-0_26.1205.35.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+      "version": "PowerShell 7.7.0"
+    }
+  },
+  "probes": {
+    "spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+    "openspec_validate_exit": 0,
+    "openspec_validate_raw": "{\n  \"items\": [\n    {\n      \"id\": \"build-private-ase-stack\",\n      \"type\": \"change\",\n      \"valid\": true,\n      \"issues\": [],\n      \"durationMs\": 40\n    }\n  ],\n  \"summary\": {\n    \"totals\": {\n      \"items\": 1,\n      \"passed\": 1,\n      \"failed\": 0\n    },\n    \"byType\": {\n      \"change\": {\n        \"items\": 1,\n        \"passed\": 1,\n        \"failed\": 0\n      }\n    }\n  },\n  \"version\": \"1.0\",\n  \"root\": {\n    \"path\": \"C:\\\\Projects\\\\Agent_Workspace\\\\PA-ASES_Workspace\\\\PA-ASES_AMBP\\\\revisions\\\\2026.12.05-local.4\",\n    \"source\": \"nearest\"\n  }\n}",
+    "openspec_show_exit": 0,
+    "openspec_show_prefix": "{\n  \"id\": \"build-private-ase-stack\",\n  \"title\": \"build-private-ase-stack\",\n  \"deltaCount\": 27,\n  \"deltas\": [\n    {\n      \"spec\": \"private-engineering\",\n      \"operation\": \"ADDED\",\n      \"description\": \"Add requirement: 產品 SHALL 符合下列行為：零工程背景；Owner 只需自然語言描述結果、禁區與可接受程度；不要求看 code 或手動操作常規開發。\",\n      \"requirement\": {\n        \"name\": \"REQ-001 Owner 中文操作\",\n        \"text\": \"產品 SHALL 符合下列行為：零工程背景；Owner 只需自然語言描述結果、禁區與可接受程度；不要求看 code 或手動操作常規開發。\",\n        \"scenarios\": [\n          {\n            \"name\": \"REQ-001 正常路徑\",\n            \"rawText\": \"- **WHEN** 已取得相同版本之私人交付物\\n- **THEN** Owner 用中文啟動再從備份復原，無須改程式碼。\"\n          },\n          {\n            \"name\": \"REQ-001 拒絕或降級\",\n            \"rawText\": \"- **WHEN** 測試以下例外：要求手改配置才可啟動時，中文可用性不合格\\n- **THEN** 應維持上述拒絕或未合格狀態並留下原因，不覆寫原觀測。\"\n          },\n          {\n            \"name\": \"REQ-001.PATCH-01 中文操作與復原\",\n            \"rawText\": \"- **WHEN** 交付者給新 Owner 一份同 digest 繁中入口，不提供程式碼操作指示\\n- **THEN** Owner 能用私人入口開啟、合成輸入、看成功/錯誤並依指南返回 LKG；只有截圖不算。\"\n          },\n          {\n            \"name\": \"REQ-001.CONT-01 入口繁中詢問與有用回覆\",\n            \"rawText\": \"- **WHEN** Owner 以自然語言描述成果、禁區並留下已知附件，以及一項普通工程疑問與一項足以影響業務／授權／不可逆效果的未決選擇\\n- **THEN** Compiler 說明繁中成果和未決；依授權資料自行讀回，已知事項不重問，普通技術問題自行 bou",
+    "candidate_write": true,
+    "windows_write_denied": true,
+    "git_baseline": {
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_ambp_work\\PA-ASES-AMBP-REPAIR\\b2-work\\b1\\baseline-repo",
+      "restore_value": "alpha",
+      "commit": "7385b96cacdd9d294d38cf06cf9d5908a4db8af4",
+      "restore_ok": true
+    },
+    "active_target": {
+      "state": "ACTIVE_TARGET",
+      "revision": "2026.12.05-local.4",
+      "spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+      "note": "time-of-B1 snapshot; final package hashes are in governance/manifest.json"
+    }
+  },
+  "pb": {
+    "PB-G01": "PASS_9_CONTENT_LEGACY_HOLD",
+    "PB-G02": "PASS: 279 owner/484 trace/291 cases/source closure",
+    "PB-G03": "PASS: decision/CR + attachment HOLD registry present",
+    "PB-G04": "PARTIAL: Codex Local VERIFIED; Work/Chat UNVERIFIED",
+    "PB-G05": "PASS: install lock/toolchain local lock present; no new install",
+    "PB-G06": "PARTIAL: Codex Local OpenSpec/Git real readback PASS; Work/Chat not probed",
+    "PB-G07": "PASS: OpenSpec validate/show exit 0; one Writer",
+    "PB-G08": "PASS: 156 scenarios/291 cases probe",
+    "PB-G09": "HOLD: no separate protected principal; final exact-set freeze unavailable",
+    "PB-G10": "PARTIAL: manifest/approval/root pointer match; no protected runner verdict"
+  },
+  "status": "B1_PARTIAL_BOOTSTRAP_HOLD",
+  "blockers": [
+    "No separate protected OS principal/runner: same low-integrity user cannot prove Maker write-denial.",
+    "Work/Chat native surfaces not available in this session; Codex Local only.",
+    "Two legacy attachments missing; their exclusive semantics remain HOLD."
+  ]
+}

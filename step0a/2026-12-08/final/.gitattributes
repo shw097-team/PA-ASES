@@ -1,0 +1,4 @@
+ambp/** -text
+control-pack/** text eol=lf
+pointers/** text eol=lf
+*.md text eol=lf

@@ -1,0 +1,27 @@
+source	turn	first	last	sample_ref	sample_text	disposition	authority
+SRC08	1	29	1165	SRC08:L908	其中，禁止未授權核准不能只依賴模型 Eval 達標，必須透過確定性的伺服器端權限、業務規則及人工核准機制強制執行。	驅動方法採 ODD/EDD，SDD 不再獨占外圈；其他按風險	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC08	2	1182	2537	SRC08:L2079	因此，更適合使用 Task Graph 或 DAG（Directed Acyclic Graph，有向無環圖）表示可執行的依賴關係。	IID、vertical slice 與 walking skeleton 分層，不固定 MVP 截止	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC08	3	2554	4448	SRC08:L3759	## 7.2 建議採用八層測試與驗證架構	SBT/IBT、eval、CI 按風險，不以測試數量替品質	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC08	4	4465	6401	SRC08:L5535	以下是整合前四份研究後，我建議採用的 Repository Reference Architecture。	四 PACK 與 Master，文檔成為可讀持久介面	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC08	5	6421	8170	SRC08:L7443	| R4：付款、公開發布、不可逆操作 | 必須取得必要授權 |	從零工程背景出發；私人 Chat 與 Builder 各自讀回	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC08	6	8205	10217	SRC08:L9449	需針對 Blueprint 已核准的需求，避免不必要的重複 Brainstorming；但不可直接略過真正必要的設計及安全核准點。	原生基準加精選 provider，不採一體化框架外圈	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC08	7	10235	12103	SRC08:L11453	## 18.1 Reviewer 應該取得哪些資料？	同上下文自驗、fresh reviewer 與保護 verifier 分開	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC08	8	12126	13917	SRC08:L13015	這些應該是可以互相支援的工程能力，而非不同管理系統。	保留正式配對 O2D；熱度不能當效果，下調必裝工具	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC08	9	13936	15677	SRC08:L15078	OpenAI 現行長週期工作文件已明確建議，將期望成果、限制與審查標準交付給 Work；在支援的 Codex Desktop、CLI、IDE 則可利用 `/goal`。\[[Long-running work](https://learn.chatgpt.com/docs/long-running-work?translationFallback=zh-Hans&utm_source=chatgpt.com)\]	ODD 成果治理、EDD 回饋、規格與程式測試分職	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC08	10	15691	17604	SRC08:L16891	但是，其 `read-only` 描述不等於實際 Host 強制唯讀。	舊 OSAEA 比較只承接相容責任，非默認繼承 repo	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC08	11	17616	19179	SRC08:L18508	但真實資金交易資格不能由 Coding Agent 因為測試通過就自行取得。	Greenfield 由當輪 Owner 明示；兩個領域保留獨立產品權威	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC10	1	43	1858	SRC10:L1352	| 刪除不可恢復資料 | 必須有適當授權及保護 |	五類選型與私人兩端設計，通用 native runtime 優先	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC10	2	1875	3507	SRC10:L2931	但不應直接將它們合併成同一個資料庫、同一個 Agent Runtime 或同一個權限邊界。	新增 A6 與兩域 profiles；獨立帳本/事實，先獨立後互通	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC09	1	41	422	SRC09:L264	Agent 不可自己把 `blocked-human` 變成 `done`。	研究報告的初期驅動路線為支持而非核准	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC09	2	432	1098	SRC09:L906	這是一項建議的輕量工程設計，而不是宣稱已存在的 ODD 業界標準。	後續以 ODD 取代 SDD 最高治理，無須另裝 ODD 引擎	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC09	3	1113	2197	SRC09:L1652	歷史獲利、模擬獲利及程式測試全部通過，均不能證明未來實際交易必然獲利。	七種工具逐能力比較；Spec Kit 不與既有 OpenSpec 並立；兩產品資格另案	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC07	1	26	788	SRC07:L625	本報告建議的定性治理強度，非外部標準評分。風險可以來自任何規模的任務，與程式碼行數不必然相關。	MVP 是產品里程碑；首條接線可先於最終可用版	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC07	2	808	1910	SRC07:L1569	## 11.1 不應讓 ORSP 過度規定施工方式	若接線不確定先做可觀察 E2E；已有同條件測證不重做	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC07	3	1926	3187	SRC07:L2771	它不能單獨證明某個新整合已經正常運作。	區分業界名詞與專案政策，不包裝成正式標準	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC07	4	3206	4604	SRC07:L4097	共 42,689,976 bytes。全量文字搜尋不等於逐條語義、權威及驗收合規稽核。	保留接線與完整 MVP 區別；舊 naming 依最新裁決	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC07	5	4621	6160	SRC07:L5684	不過，後者仍包含事後審查，因此不能將它直接解讀為已經證明完全零工程背景 Owner 不需任何可信技術鑑定。	OC/EC、IID、SBT/IBT、五維 JQ 嵌入原生外圈，不另建 stack/controller	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC01	1	30	85	SRC01:L82	目前僅完成文件層級的載入與清點，尚未進行逐條語義覆核及跨文件衝突鑑定；掛載亦不代表永久記憶或實際 Runtime 安裝。	待命與收件只表當時上下文，不作今天授權	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC01	2	116	1810	SRC01:L1074	優先複用 Grilling、領域語言、Tracer Bullet、依賴拆分、TDD 及工程審查。不得因此建立第二個規格 Writer 或 Ticket 權威。	名稱/原意與跨藍圖對照；五選型及四 PACK 不是五個產品	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC01	3	1837	3553	SRC01:L2886	因此，**DAG 先於 Parallelism，契約先於多 Agent 併行。**	兩端1+3 skills；GPT 先成品，Hermes 後續；真正 vN→vN+1 自舉	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC01	4	3559	4042	SRC01:L3926	| Owner UX | 你不需要讀碼即可使用 |	保留 WI/RB 各自讀者；單次私有交接，非每階段手動接線	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定
+SRC01	5	4061	5195	SRC01:L4719	為避免與既有 B0-B8 重複，我建議使用 PB0-PB5 作為本次任務內部識別。	安裝先預檢、Seed 能重用；PB 與 B 不雙跑，四 PACK 內容優先於工具格式	DESIGN_CANDIDATE；代表句是定位，不代表整輪原子都已由獨立方審定

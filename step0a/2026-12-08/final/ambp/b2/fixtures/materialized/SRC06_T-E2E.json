@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "B2_MATERIALIZED_FIXTURE",
+  "case_id": "SRC06:T-E2E",
+  "fixture_id": "fixture:SRC06:T-E2E",
+  "materialized": true,
+  "precondition": "核准薄切與 B2 凍結都具備，Chat 兩輪+附件及實際 Builder",
+  "expected": "同版真運行、受保護 verifier、同題修補與繁中交付均讀回，任一缺接縫為 G-VERIFY FAIL。",
+  "expected_sha256": "dff1c0af0d7fee3ab3005e245ebed390112e53f121de447b04313cfa35d0a7f0",
+  "negative_control": "缺任一真接縫、混版本或以 mock 替代，薄鏈不合格",
+  "holdout": false,
+  "scope": "B3 thin-chain data fixture; no product code, no product bytes",
+  "note": "Thinnest concrete fixture derived from the frozen plan. The oracle entry is the authority; this file only binds the case to a concrete, hashable substrate."
+}

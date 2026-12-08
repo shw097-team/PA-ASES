@@ -1,0 +1,13 @@
+slice	depends_on	entry	exit_status
+slice:S01		B2 frozen/授權	NOT_STARTED
+slice:S02	slice:S01	B2 frozen/授權	NOT_STARTED
+slice:S03	slice:S02	B2 frozen/授權	NOT_STARTED
+slice:S04		B2 frozen/授權	NOT_STARTED
+slice:S05	slice:S03,slice:S04	B2 frozen/授權	NOT_STARTED
+slice:S06	slice:S03	B2 frozen/授權、protected oracle	NOT_STARTED
+slice:S07	slice:S05,slice:S06	B2 frozen/授權	NOT_STARTED
+slice:S08	slice:S05,slice:S06	B2 frozen/授權	NOT_STARTED
+slice:S09	slice:S06	B2 frozen/授權	NOT_STARTED
+slice:S10	slice:S08,slice:S09	B2 frozen/授權	NOT_STARTED
+slice:S11	slice:S05,slice:S08,slice:S09	B2 frozen/授權	NOT_STARTED
+slice:S12	slice:S01,slice:S02,slice:S03,slice:S04,slice:S05,slice:S06,slice:S07,slice:S08,slice:S09,slice:S10,slice:S11	B2 frozen/授權	NOT_STARTED

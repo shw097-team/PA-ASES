@@ -1,0 +1,12 @@
+owner_ref	original_name	source	disposition
+SRC08:L15689	OSAEA_總藍圖_v2026.12.04-r1.md	MISSING	期望 SHA-256 d54747d9b49d32bc46aa324bc8153e42b4fbd207d2627f90484fb135a832a158（SRC04:L31 提報，不是本輪實測 bytes）；HOLD 舊 W0/ABI/基線、舊分母與 legacy scope 資格承接；Greenfield 既明 scope 不重啟 W0，不以轉述替代，現行保護/回復保留。
+SRC10:L41	PA-AEA_討論-1.md	MISSING	期望 SHA-256 25e06ac8c914b6592a411b02268bf85acc863d4b77b00f472f7fd010ae24ae6b（SRC06:L2878 提報，不是本輪實測 bytes）；HOLD 該附件獨有原話、裁決及全歷史等價主張；Greenfield 既明 scope 不重啟 W0，不以轉述替代，現行保護/回復保留。
+SRC07:L3204	OSAEA_總藍圖_v2026.12.04-r1.md	MISSING	期望 SHA-256 d54747d9b49d32bc46aa324bc8153e42b4fbd207d2627f90484fb135a832a158（SRC04:L31 提報，不是本輪實測 bytes）；HOLD 舊 W0/ABI/基線、舊分母與 legacy scope 資格承接；Greenfield 既明 scope 不重啟 W0，不以轉述替代，現行保護/回復保留。
+SRC01:L14	PA-ASES_藍圖(1).md	SRC05	原件與附錄 A 指紋相符
+SRC01:L16	PA-ASE_Stack_藍圖_v2026.12.05-r1(1).md	SRC04	原件與附錄 A 指紋相符
+SRC01:L18	OSAEA｜AI Agent Coding 全週期開發工作流與工程 Stack 整合_討論.md	SRC07	原件與附錄 A 指紋相符
+SRC01:L20	PA-AEA_2.0_藍圖(1).md	SRC06	原件與附錄 A 指紋相符
+SRC01:L22	PA-AEA 2.0_討論(1).md	SRC10	原件與附錄 A 指紋相符
+SRC01:L24	PA-ASES_討論(1).md	SRC09	原件與附錄 A 指紋相符
+SRC01:L26	AI Agent Coding／AI Agent 開發驅動：單人 Owner、零工程背景、Native E2E 自主閉環的深度研究報告(1).md	SRC11	原件與附錄 A 指紋相符
+SRC01:L28	PA-ASE Stack_討論(1).md	SRC08	原件與附錄 A 指紋相符

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "approval_id": "PA-ASES-AMBP-REPAIR/OWNER-APPROVAL-2026-12-08-STEP0A",
+  "subject_revision": "2026.12.08-local.5-step0a",
+  "subject_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+  "decision": "APPROVED_TARGET",
+  "scope": "private AMBP design baseline and STEP 0A A01-A08 contract refinements; not product qualification, not PB4, not B2/B3-B7, not public/live",
+  "approved_by": "唯一真人 Owner 於本對話明示採用 STEP 0A 修補與正式落盤",
+  "approved_at_taipei": "2026-12-08T20:01:15+08:00",
+  "authority_ref": "governance/grant.json",
+  "qualification_ref": "evidence/QUALIFICATION.md",
+  "review_refs": [
+    "evidence/SOURCE-CLOSURE.md",
+    "evidence/REPAIR-REVIEW.md",
+    "evidence/codex-local-native-readback.json",
+    "evidence/document-verification.json"
+  ],
+  "approval_basis": "Owner 2026-12-08 指令：保留原 AMBP 架構，完成必要 AMBP 修補、歷史保留、合法新版啟用、控制文件同步及施工讀取確認；A01-A08、CP-R24-01-08、原 291 驗收不變。",
+  "product_claim": null,
+  "pb": "BOOTSTRAP_READY",
+  "product": "PRODUCT_HOLD",
+  "release_allowed": false,
+  "activation_event": {
+    "event": "ACTIVATE_STEP0A_REVISION",
+    "revision": "2026.12.08-local.5-step0a",
+    "sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+    "scope": "new revision created inside the existing PA-ASES_AMBP root; old local.4 preserved; root ACTIVE-TARGET will point to this revision after validation",
+    "observed_taipei": "2026-12-08T20:01:15+08:00",
+    "rollback": "restore the previous ACTIVE-TARGET pointer bytes; old local.4 and the full backup remain"
+  },
+  "construction_authorization": {
+    "decision": "AUTHORIZED",
+    "authorized_by": "唯一真人 Owner 於本對話明示",
+    "authorized_at_taipei": "2026-12-08T20:01:15+08:00",
+    "scope": "STEP 0B/W0 read-confirm then W1-W5 product construction under r3 and this AMBP revision",
+    "precondition": "B2 FROZEN + BOOTSTRAP_READY + trust-root qualification",
+    "product_claim": null
+  }
+}

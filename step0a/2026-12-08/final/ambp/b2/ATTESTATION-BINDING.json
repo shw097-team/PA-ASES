@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "B2_ATTESTATION_BINDING",
+  "subject_spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+  "attested": {
+    "repository": "shw097-team/PA-ASES",
+    "run_id": "47762244680",
+    "run_attempt": "1",
+    "candidate_sha": "885be4c419b50aa233d7f1f58a3436fc43804153",
+    "workflow_ref": "shw097-team/PA-ASES/.github/workflows/qualification.yml@refs/heads/trust-root",
+    "environment": "qualification",
+    "attestation_subject_sha256": "d16dfca99b3c75d42252b4219106495d8b05333371c549cdcad0204b2a72e556",
+    "exact_set_sha256": "759138f1614c69feba1f0a0a29f0b6a52516f73f4f3dff35d7ce7eea8a6a9e12",
+    "cases_tsv_sha256": "d28a04a46a1c3dcecd71ba392705c4c3eb2fcaec23380851c523fba4ce450b91",
+    "fixture_manifest_sha256": "61228db09b61978002baeb4e82b57ba9d0c2c155038d1f2a02138b67a823b6fe",
+    "oracle_sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+    "known_good_sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+    "known_bad_sha256": "6c028c03c4a3426287c09885814989ec5539baa9af5b51dd82b2956edcfa3539",
+    "runner_sha256_lf": "ca7d5b4248765dba84b1abb34414fac1fe927547a1bcffe55745497860d724da"
+  },
+  "projection_rule": {
+    "exact_set": "keep all columns; replace source with 'public-derived:' + case_id per row",
+    "cases": "keep case_id and expected only",
+    "fixtures": "keep schema_version, kind, fixture_count, and per fixture fixture_id/case_id/status; add public note",
+    "oracle_and_synthetic": "no projection; byte identical",
+    "runner": "normalize CRLF to LF; content identical"
+  },
+  "checks": [
+    {
+      "artifact": "exact_set.tsv",
+      "local_sha256": "166bc9e0a2de526854b45d6d61cf40e0b56dd945778dc0b2486cb019eb9f9780",
+      "projected_sha256": "759138f1614c69feba1f0a0a29f0b6a52516f73f4f3dff35d7ce7eea8a6a9e12",
+      "attested_sha256": "759138f1614c69feba1f0a0a29f0b6a52516f73f4f3dff35d7ce7eea8a6a9e12",
+      "byte_exact": true
+    },
+    {
+      "artifact": "acceptance/cases.tsv",
+      "local_sha256": "8fb09dc5d604fc482fa2fbba2e16977ac95f9330b0d841e48fbaa912106bee03",
+      "projected_sha256": "d28a04a46a1c3dcecd71ba392705c4c3eb2fcaec23380851c523fba4ce450b91",
+      "attested_sha256": "d28a04a46a1c3dcecd71ba392705c4c3eb2fcaec23380851c523fba4ce450b91",
+      "byte_exact": true
+    },
+    {
+      "artifact": "fixtures/fixture-manifest.json",
+      "local_sha256": "039fe9b4cd4311361fa91dd06eb424ae122f13f97f7b975777243c2200641b4b",
+      "projected_sha256": "61228db09b61978002baeb4e82b57ba9d0c2c155038d1f2a02138b67a823b6fe",
+      "attested_sha256": "61228db09b61978002baeb4e82b57ba9d0c2c155038d1f2a02138b67a823b6fe",
+      "byte_exact": true
+    },
+    {
+      "artifact": "oracle/expected.json",
+      "local_sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+      "projected_sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+      "attested_sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+      "byte_exact": true
+    },
+    {
+      "artifact": "synthetic/known-good.json",
+      "local_sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+      "projected_sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+      "attested_sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e",
+      "byte_exact": true
+    },
+    {
+      "artifact": "synthetic/known-bad.json",
+      "local_sha256": "6c028c03c4a3426287c09885814989ec5539baa9af5b51dd82b2956edcfa3539",
+      "projected_sha256": "6c028c03c4a3426287c09885814989ec5539baa9af5b51dd82b2956edcfa3539",
+      "attested_sha256": "6c028c03c4a3426287c09885814989ec5539baa9af5b51dd82b2956edcfa3539",
+      "byte_exact": true
+    },
+    {
+      "artifact": "runner/run_acceptance.py",
+      "local_sha256": "9380d24e657704f048d375596a102c363209943bbd71fd1e42202dbb999d820a",
+      "projected_sha256": "ca7d5b4248765dba84b1abb34414fac1fe927547a1bcffe55745497860d724da",
+      "attested_sha256": "ca7d5b4248765dba84b1abb34414fac1fe927547a1bcffe55745497860d724da",
+      "byte_exact": true,
+      "normalization": "CRLF to LF; local file is the same content with CRLF line endings"
+    }
+  ],
+  "verdict": "BOUND",
+  "product_claim": null,
+  "b3_started": false,
+  "note": "Deterministic recomputation of the public projection frozen by the attested run. Re-running yields identical bytes; no timestamp is embedded."
+}

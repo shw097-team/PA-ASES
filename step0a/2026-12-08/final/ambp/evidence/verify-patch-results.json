@@ -1,0 +1,114 @@
+{
+  "checks": {
+    "local.1 sealed members unchanged": {
+      "ok": true,
+      "detail": []
+    },
+    "original and audit input fingerprints": {
+      "ok": true,
+      "detail": []
+    },
+    "27 original requirements and unchanged legacy clauses": {
+      "ok": true,
+      "detail": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-017",
+        "REQ-018",
+        "REQ-019",
+        "REQ-020",
+        "REQ-021",
+        "REQ-022",
+        "REQ-023",
+        "REQ-024",
+        "REQ-025",
+        "REQ-026",
+        "REQ-027"
+      ]
+    },
+    "strict OpenSpec 2.0.0/readback same subject": {
+      "ok": true,
+      "detail": {
+        "native_delta": 27,
+        "scenario_n": 92
+      }
+    },
+    "104 independent raw source case IDs+line and rendered set; 290 total retained": {
+      "ok": true,
+      "detail": {
+        "source_cases": 104,
+        "printed": 104,
+        "all": 290,
+        "missing": [],
+        "extra": []
+      }
+    },
+    "links no dangling or lost historical pair": {
+      "ok": true,
+      "detail": 323
+    },
+    "ten PB-N RB aliases + six check roles": {
+      "ok": true,
+      "detail": null
+    },
+    "12 acyclic native slices and valid case refs": {
+      "ok": true,
+      "detail": {
+        "nodes": 12,
+        "orphan_cases": []
+      }
+    },
+    "36 unit exact set and minimum content invariants; 36 empties refused": {
+      "ok": true,
+      "detail": {
+        "empty_refused": 36,
+        "content_issues": [],
+        "xref_mismatch": []
+      }
+    },
+    "structural guards baseline and isolated in-memory mutants": {
+      "ok": true,
+      "detail": {
+        "negative_total": 35,
+        "rejected": 35,
+        "missed": []
+      }
+    },
+    "reading projection source parity and raw spec self-contained": {
+      "ok": true,
+      "detail": []
+    },
+    "machine projection same inputs": {
+      "ok": true,
+      "detail": null
+    },
+    "no dangling literal file links": {
+      "ok": true,
+      "detail": []
+    },
+    "literal keyword report and independent inputs": {
+      "ok": true,
+      "detail": {
+        "keyword_rows": 317,
+        "literal_missing": 0,
+        "not_semantic_closure": true
+      }
+    }
+  },
+  "failures": [],
+  "scope": "document properties only; no production acceptance or detached trust root"
+}

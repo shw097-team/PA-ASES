@@ -1,0 +1,37 @@
+unit	pack	heading	source_designators	role
+01.1	blueprint/01-intent-outcomes.md	## 01.1 Intent & Source Ledger	SRC01 L89–114/1814–1835、SRC08 D01–11、SRC05 REQ-001–022；全部 PACK	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+01.2	blueprint/01-intent-outcomes.md	## 01.2 Owner & operating context	WI、SRC06 §5.1–5.3；UX/AC17	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+01.3	blueprint/01-intent-outcomes.md	## 01.3 Outcome contract	SRC04 §5.1/6.3、SRC06 §5.2/5.4；PACK04 OVE/EDD	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+01.4	blueprint/01-intent-outcomes.md	## 01.4 Scope & Non-goals	上位 §4、EP-02；PB-D09、G01/02	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+01.5	blueprint/01-intent-outcomes.md	## 01.5 User journey	SRC04 §5.7/5.8、WI P0–7；PoC0/P5a/P5b	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+01.6	blueprint/01-intent-outcomes.md	## 01.6 Strategy & tradeoffs	SRC01/SRC09、上位 EP01–18；PACK03 ADR	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+01.7	blueprint/01-intent-outcomes.md	## 01.7 Delegation & grant references	上位 §10/WI P1a/P1b；PACK03 policy	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+01.8	blueprint/01-intent-outcomes.md	## 01.8 Owner Review	PB-D11、WI；PB4	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+02.1	blueprint/02-domain-requirements.md	## 02.1 Shared glossary	SRC04 §5.2/5.3.1、SRC05 §3、SRC06 §6/8	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+02.2	blueprint/02-domain-requirements.md	## 02.2 Engineering domain	SRC05 §5.2/5.4、SRC06 §8/13；PACK03 contracts	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+02.3	blueprint/02-domain-requirements.md	## 02.3 Bounded contexts	SRC04 §5.3.1/5.4、SRC06 §8–9	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+02.4	blueprint/02-domain-requirements.md	## 02.4 Functional scope	SRC04 §5.7/5.8、SRC05 §1.1/5.3–5.4、上位 S01–12	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+02.5	blueprint/02-domain-requirements.md	## 02.5 Nonfunctional scope	SRC04 §3/5.6、SRC06 §5/7/14	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+02.6	blueprint/02-domain-requirements.md	## 02.6 Behavior & invariants	SRC04 §5.3.3、SRC05 §5.2、SRC06 §7/8	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+02.7	blueprint/02-domain-requirements.md	## 02.7 Profiles	SRC04 §5.9、SRC05 §5.8/5.9、SRC06 §8/11/12	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+02.8	blueprint/02-domain-requirements.md	## 02.8 Trace & change	SRC04 §2/5.3、上位 §8/13/18	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+03.1	blueprint/03-architecture-contracts.md	## 03.1 Reference Architecture	SRC04 §5、SRC05 §3、SRC06 §6/9/14、上位 §5	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+03.2	blueprint/03-architecture-contracts.md	## 03.2 System Context & Components	SRC04 §5.4/5.8、SRC06 §9	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+03.3	blueprint/03-architecture-contracts.md	## 03.3 Plugin/Skills design	SRC04 §5.8.1–5.8.3、SRC05 §5.3/5.6、SRC01 2020–2033	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+03.4	blueprint/03-architecture-contracts.md	## 03.4 Host Capability Matrix	上位 PB0/PB2/B1/B7、SRC06 §9.2	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+03.5	blueprint/03-architecture-contracts.md	## 03.5 Toolchain & Routing	SRC04 §5.4、SRC05 §5.1、上位 §5.4、Seed result 若存在	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+03.6	blueprint/03-architecture-contracts.md	## 03.6 Contracts	SRC04 §5.3/5.6/8、SRC05 §5.2、SRC06 §13、上位 §18	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+03.7	blueprint/03-architecture-contracts.md	## 03.7 Authority & security	SRC04 §5.5.1/5.6、SRC05 §5.7、SRC06 §13、上位 §10	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+03.8	blueprint/03-architecture-contracts.md	## 03.8 Event & degradation	SRC04 §5.6.2/3、SRC06 §13.3/4、RB-10	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+03.9	blueprint/03-architecture-contracts.md	## 03.9 ADR & tradeoffs	SRC04 §2/3、SRC05 ADR、SRC06 §2；PACK04	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+03.10	blueprint/03-architecture-contracts.md	## 03.10 Profiles & portability	SRC06 §8/9/11–14、上位 §17	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+04.1	blueprint/04-implementation-verification.md	## 04.1 Implementation roadmap	上位 §6/12、EP-04/06、SRC04 W0–7	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+04.2	blueprint/04-implementation-verification.md	## 04.2 Native E2E Harness	上位 §9、RB、SRC07	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+04.3	blueprint/04-implementation-verification.md	## 04.3 Spec-to-Test + DSVT	SRC04 §5.5、SRC06 §15、SRC07；G05	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+04.4	blueprint/04-implementation-verification.md	## 04.4 Protected acceptance	上位 §10/13/18、SRC04 §6.5、SRC05 §5.7	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+04.5	blueprint/04-implementation-verification.md	## 04.5 Qualification & EDD	上位 §11/13、SRC04 §6.3/6.4、SRC06 §6.2/16–18	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+04.6	blueprint/04-implementation-verification.md	## 04.6 PoC plans	SRC04 §6.3/6.4、上位 §13.4	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+04.7	blueprint/04-implementation-verification.md	## 04.7 Bootstrap & upgrade	SRC01 自舉討論、上位 §12、EP-05	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+04.8	blueprint/04-implementation-verification.md	## 04.8 Delivery/closure	上位 §14/WI P5/P6、SRC04 §6.6	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+04.9	blueprint/04-implementation-verification.md	## 04.9 Risk/Recovery/Change	RB-10、上位 §16/18、SRC04 §7	內容在 PACK；這筆為回讀導航，不能替代正文審查。
+04.10	blueprint/04-implementation-verification.md	## 04.10 Agent-ready handoff	上位 §11、EP-05、RB-05、WI P2	內容在 PACK；這筆為回讀導航，不能替代正文審查。

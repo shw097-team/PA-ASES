@@ -1,0 +1,1013 @@
+{
+  "package_id": "PA-ASES_AMBP",
+  "revision": "2026.12.08-local.5-step0a",
+  "previous_revision": "2026.12.05-local.4",
+  "previous_manifest_sha256": "64d78e0606390677347a8e10fb88e98ed889970868d2c1ac5860eb558b32be43",
+  "protected_input_baseline": "2026.12.05-local.2",
+  "protected_input_manifest_sha256": "70ecd120eb53174146cbdd853caec3c93c4c249dae35eb6a2d5b4ffd390a1a75",
+  "status": "AMBP_APPROVED",
+  "target": "APPROVED_TARGET",
+  "pb": "BOOTSTRAP_READY",
+  "construction": "AUTHORIZED",
+  "product": "PRODUCT_HOLD",
+  "approval": {
+    "schema_version": 1,
+    "approval_id": "PA-ASES-AMBP-REPAIR/OWNER-APPROVAL-2026-12-08-STEP0A",
+    "subject_revision": "2026.12.08-local.5-step0a",
+    "subject_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+    "decision": "APPROVED_TARGET",
+    "scope": "private AMBP design baseline and STEP 0A A01-A08 contract refinements; not product qualification, not PB4, not B2/B3-B7, not public/live",
+    "approved_by": "唯一真人 Owner 於本對話明示採用 STEP 0A 修補與正式落盤",
+    "approved_at_taipei": "2026-12-08T20:01:15+08:00",
+    "authority_ref": "governance/grant.json",
+    "qualification_ref": "evidence/QUALIFICATION.md",
+    "review_refs": [
+      "evidence/SOURCE-CLOSURE.md",
+      "evidence/REPAIR-REVIEW.md",
+      "evidence/codex-local-native-readback.json",
+      "evidence/document-verification.json"
+    ],
+    "approval_basis": "Owner 2026-12-08 指令：保留原 AMBP 架構，完成必要 AMBP 修補、歷史保留、合法新版啟用、控制文件同步及施工讀取確認；A01-A08、CP-R24-01-08、原 291 驗收不變。",
+    "product_claim": null,
+    "pb": "BOOTSTRAP_READY",
+    "product": "PRODUCT_HOLD",
+    "release_allowed": false,
+    "activation_event": {
+      "event": "ACTIVATE_STEP0A_REVISION",
+      "revision": "2026.12.08-local.5-step0a",
+      "sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+      "scope": "new revision created inside the existing PA-ASES_AMBP root; old local.4 preserved; root ACTIVE-TARGET will point to this revision after validation",
+      "observed_taipei": "2026-12-08T20:01:15+08:00",
+      "rollback": "restore the previous ACTIVE-TARGET pointer bytes; old local.4 and the full backup remain"
+    },
+    "construction_authorization": {
+      "decision": "AUTHORIZED",
+      "authorized_by": "唯一真人 Owner 於本對話明示",
+      "authorized_at_taipei": "2026-12-08T20:01:15+08:00",
+      "scope": "STEP 0B/W0 read-confirm then W1-W5 product construction under r3 and this AMBP revision",
+      "precondition": "B2 FROZEN + BOOTSTRAP_READY + trust-root qualification",
+      "product_claim": null
+    }
+  },
+  "native_target": "openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md",
+  "native_target_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+  "payload_sha256": "603a0b70bf6ef00fb3b9fbb86424e8473a86b1cf78bbddb6568be84495ea0e22",
+  "manifest_self_included": false,
+  "package_groups": {
+    "body": [
+      "acceptance/cases.tsv",
+      "acceptance/check-transport-projection.py",
+      "acceptance/checkrun-contract.tsv",
+      "acceptance/links.tsv",
+      "acceptance/pb-negative-alias.tsv",
+      "acceptance/pb-negative-variants.tsv",
+      "acceptance/phase-case-bindings.tsv",
+      "acceptance/poc0-public-fixture.json",
+      "acceptance/README.md",
+      "acceptance/source-parity.tsv",
+      "AMBP-RESULT.md",
+      "b2/ATTESTATION-BINDING.json",
+      "b2/ATTESTATION-VERIFICATION.json",
+      "b2/b2-freeze.json",
+      "b2/B3-ENTRY-BINDING.json",
+      "b2/calibrate-extended.py",
+      "b2/CALIBRATION-ATTESTED.json",
+      "b2/CALIBRATION-EXTENDED.json",
+      "b2/CALIBRATION.json",
+      "b2/exact-set.tsv",
+      "b2/fixtures/fixture-manifest.json",
+      "b2/fixtures/materialized/MANIFEST.json",
+      "b2/fixtures/materialized/SRC04_P0-01.json",
+      "b2/fixtures/materialized/SRC04_P0-04.json",
+      "b2/fixtures/materialized/SRC04_P0-24.json",
+      "b2/fixtures/materialized/SRC04_P0-31.json",
+      "b2/fixtures/materialized/SRC04_P0-32.json",
+      "b2/fixtures/materialized/SRC04_P0-48.json",
+      "b2/fixtures/materialized/SRC06_T-E2E.json",
+      "b2/fixtures/materialized/SRC06_T-NEG.json",
+      "b2/fixtures/materialized/SRC06_T-RAW.json",
+      "b2/fixtures/public-poc0.json",
+      "b2/manifest.json",
+      "b2/oracle/expected.json",
+      "b2/oracle/README.md",
+      "b2/qualification-baseline.json",
+      "b2/READINESS.md",
+      "b2/README.md",
+      "b2/receipts/47739564906.json",
+      "b2/receipts/47748606029.json",
+      "b2/receipts/47759314085.json",
+      "b2/receipts/47762244680.json",
+      "b2/receipts/attestation-47748606029.json",
+      "b2/receipts/attestation-47759314085.json",
+      "b2/receipts/attestation-47762244680.json",
+      "b2/receipts/result-manifest-47762244680.json",
+      "b2/runner/behavior_probe.py",
+      "b2/runner/calibrate.py",
+      "b2/runner/protected_qualify.py",
+      "b2/runner/run_acceptance.py",
+      "b2/skeleton/authority-map.json",
+      "b2/skeleton/blueprint-compile/SKILL.md",
+      "b2/skeleton/dag.tsv",
+      "b2/skeleton/fde-assure/SKILL.md",
+      "b2/skeleton/fde-deliver/SKILL.md",
+      "b2/skeleton/fde-execute/SKILL.md",
+      "b2/skeleton/routing.tsv",
+      "b2/synthetic/known-bad.json",
+      "b2/synthetic/known-good.json",
+      "b2/synthetic/subject_bad.py",
+      "b2/synthetic/subject_good.py",
+      "b2/trust/ATTEMPT.json",
+      "b2/trust/README.md",
+      "b2/verify-attestation-binding.py",
+      "blueprint/01-intent-outcomes.md",
+      "blueprint/02-domain-requirements.md",
+      "blueprint/03-architecture-contracts.md",
+      "blueprint/04-implementation-verification.md",
+      "blueprint/execution-cases.md",
+      "blueprint/method-routing.md",
+      "blueprint/poc0-contract.md",
+      "blueprint/profile-contracts.md",
+      "bootstrap/ACTION-REQUIRED.md",
+      "bootstrap/B1-DELTA-2026-12-07.json",
+      "bootstrap/B1-RECEIPT.json",
+      "bootstrap/GITHUB-ACTION-REQUIRED.md",
+      "bootstrap/GITHUB-STATUS.json",
+      "bootstrap/HOST-PROBE-RESULTS.json",
+      "bootstrap/run-b1-preflight.ps1",
+      "BOOTSTRAP-START.md",
+      "CALIBRATION-EXTENDED.json",
+      "governance/authority.md",
+      "governance/change-plan.tsv",
+      "governance/grant.json",
+      "governance/requirements.tsv",
+      "governance/slice-interfaces.tsv",
+      "governance/sources.json",
+      "governance/target-snapshot.json",
+      "MASTER-BLUEPRINT.md",
+      "openspec/changes/archive/.gitkeep",
+      "openspec/changes/build-private-ase-stack/.openspec.yaml",
+      "openspec/changes/build-private-ase-stack/design.md",
+      "openspec/changes/build-private-ase-stack/proposal.md",
+      "openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md",
+      "openspec/changes/build-private-ase-stack/tasks.md",
+      "openspec/config.yaml",
+      "openspec/specs/.gitkeep",
+      "PA-ASES_AMBP_MASTER_單一版.md",
+      "READONLY-EXPORT.md",
+      "toolchain/evidence.md",
+      "toolchain/local-lock.json",
+      "trusted-untrusted-receipt.json"
+    ],
+    "evidence": [
+      "governance/manifest.json",
+      "evidence/audit-rows.tsv",
+      "evidence/baseline-cli-original-attempt.json",
+      "evidence/baseline-local.2.json",
+      "evidence/case-routing-initial-red.json",
+      "evidence/change-plan-source-first-green-attempt-red.json",
+      "evidence/change-plan-source-original-red.json",
+      "evidence/checker-finding.json",
+      "evidence/CHECKPOINT.md",
+      "evidence/codex-local-native-readback.json",
+      "evidence/compound-scan.tsv",
+      "evidence/delivery-boundary-original-red.json",
+      "evidence/document-verification.json",
+      "evidence/github-nonrepository-mentions.tsv",
+      "evidence/historical-spec-parity.tsv",
+      "evidence/local4-document-preseal-fail.json",
+      "evidence/local4-document-preseal-recheck-fail.json",
+      "evidence/methods-source-parity.tsv",
+      "evidence/milestone-and-trajectory-original-red.json",
+      "evidence/named-term-diff.tsv",
+      "evidence/native-readback.json",
+      "evidence/PATCH-REVIEW.md",
+      "evidence/QUALIFICATION.md",
+      "evidence/repair-atom-delta.tsv",
+      "evidence/REPAIR-REVIEW.md",
+      "evidence/repository-identity.tsv",
+      "evidence/reverse-branch-original-red.json",
+      "evidence/scan-summary.json",
+      "evidence/SOURCE-CLOSURE.md",
+      "evidence/source-headings.tsv",
+      "evidence/source-lock.tsv",
+      "evidence/source-segments.tsv",
+      "evidence/transport-original-red.json",
+      "evidence/verify-patch-results.json",
+      "evidence/verify-patch.py",
+      "evidence/verify-repair.py",
+      "governance/ADR-2026-12-07-TRUST-ROOT.md",
+      "governance/approval.json",
+      "governance/attachment-resolution.tsv",
+      "governance/chunk-routing.tsv",
+      "governance/chunks.tsv",
+      "governance/CONTRACT-ACCEPTANCE.md",
+      "governance/CONTRACT-ENGINEERING.md",
+      "governance/CONTRACT-HANDOFF.md",
+      "governance/CR-2026-12-07-TRUST-ROOT.md",
+      "governance/decisions-and-registries.tsv",
+      "governance/design-evidence.tsv",
+      "governance/discussion-decisions.tsv",
+      "governance/historical-risks.tsv",
+      "governance/intent-clauses.tsv",
+      "governance/intent-trace.tsv",
+      "governance/owner-lines.tsv",
+      "governance/req-impact.tsv",
+      "governance/research-support.tsv",
+      "governance/supplemental-sources.tsv",
+      "governance/turns.tsv",
+      "governance/unit-sources.tsv"
+    ]
+  },
+  "files": [
+    {
+      "path": "acceptance/cases.tsv",
+      "bytes": 134514,
+      "sha256": "8fb09dc5d604fc482fa2fbba2e16977ac95f9330b0d841e48fbaa912106bee03"
+    },
+    {
+      "path": "acceptance/check-transport-projection.py",
+      "bytes": 3269,
+      "sha256": "60b5129c6983ca521bca1f9f1f84840054412847c1822b00acb6ffdae52c0ee7"
+    },
+    {
+      "path": "acceptance/checkrun-contract.tsv",
+      "bytes": 659,
+      "sha256": "4e182c89a844a22db2c5feb3c459e61d03010a0f5a5a64a288df553d2d5499a5"
+    },
+    {
+      "path": "acceptance/links.tsv",
+      "bytes": 13376,
+      "sha256": "466c0902386bd5ee0117a252b171ccb8d5f4bca901c586c4d6be51cad5f92577"
+    },
+    {
+      "path": "acceptance/pb-negative-alias.tsv",
+      "bytes": 1964,
+      "sha256": "219a678a359c94a336ce8d9680bdfdd59bf6fe1b9761579d7906a788b11465e3"
+    },
+    {
+      "path": "acceptance/pb-negative-variants.tsv",
+      "bytes": 7468,
+      "sha256": "5f35361abe6a5b2e79741b94d1394b9ddd3f6fd80feaa1a6e1b22f69c2c24304"
+    },
+    {
+      "path": "acceptance/phase-case-bindings.tsv",
+      "bytes": 275345,
+      "sha256": "013f7ed02384e19fa9a19ec94a02b1d47b8c80b466019342d5f4323da3a03218"
+    },
+    {
+      "path": "acceptance/poc0-public-fixture.json",
+      "bytes": 1147,
+      "sha256": "d10bd9802d29fb611e4e37e7b3ffa3481214df3cd082e2203310e3b75d9d853b"
+    },
+    {
+      "path": "acceptance/README.md",
+      "bytes": 4503,
+      "sha256": "84de91dfca1168f17988764f9193312ddb695f714e30117bbc088005fcc88e24"
+    },
+    {
+      "path": "acceptance/source-parity.tsv",
+      "bytes": 7516,
+      "sha256": "f4763c167aa6b0794f89c63d37cb59b24c99ced86dcd39ed9802fd9d8a88e846"
+    },
+    {
+      "path": "AMBP-RESULT.md",
+      "bytes": 3613,
+      "sha256": "58330c1d1a4b5a82fcffdb7303cc2c244d47b84212c5bc6e507a650a48c6e8a2"
+    },
+    {
+      "path": "b2/ATTESTATION-BINDING.json",
+      "bytes": 4478,
+      "sha256": "16d4afc728d0fb64a9209803b0e57e8c6f4ef00151a6116a236a284a6eec0c4b"
+    },
+    {
+      "path": "b2/ATTESTATION-VERIFICATION.json",
+      "bytes": 1229,
+      "sha256": "b75f7e5785617c1e92c0c5defa595eb1bc748c9d9f11ed95ddf66c3a8be9d940"
+    },
+    {
+      "path": "b2/b2-freeze.json",
+      "bytes": 2959,
+      "sha256": "5ef42323ab337df55fdf26d6453a7802f3c6b13d7f0de3ba3c8405b658be9bde"
+    },
+    {
+      "path": "b2/B3-ENTRY-BINDING.json",
+      "bytes": 2836,
+      "sha256": "e06df36616fa91e3aeb380c3434cf5db42a7afb68c3ba9ec1e274645dbe635d6"
+    },
+    {
+      "path": "b2/calibrate-extended.py",
+      "bytes": 5992,
+      "sha256": "97429d002c9d2ef399308a0706bfa9970aa42cf77684004263eca01c4b58d64c"
+    },
+    {
+      "path": "b2/CALIBRATION-ATTESTED.json",
+      "bytes": 980,
+      "sha256": "f45821c468137b6d6df560ab9f417ca630b813c5f3aadc9201a868b03df2d42a"
+    },
+    {
+      "path": "b2/CALIBRATION-EXTENDED.json",
+      "bytes": 1589,
+      "sha256": "e6c5a7629eed470b0e61f9ab762c7fd92e09f076d511d2780a6cc9e10c893417"
+    },
+    {
+      "path": "b2/CALIBRATION.json",
+      "bytes": 1324,
+      "sha256": "52de786ca8d9f9a82da253b5fc26c8da6dcad3213826fbc4d6182153ddd9454d"
+    },
+    {
+      "path": "b2/exact-set.tsv",
+      "bytes": 117705,
+      "sha256": "166bc9e0a2de526854b45d6d61cf40e0b56dd945778dc0b2486cb019eb9f9780"
+    },
+    {
+      "path": "b2/fixtures/fixture-manifest.json",
+      "bytes": 132029,
+      "sha256": "039fe9b4cd4311361fa91dd06eb424ae122f13f97f7b975777243c2200641b4b"
+    },
+    {
+      "path": "b2/fixtures/materialized/MANIFEST.json",
+      "bytes": 2233,
+      "sha256": "b4f50039cf9cfa970c2ff9240be68198109d3c2e2009ad631055f7afa1af8025"
+    },
+    {
+      "path": "b2/fixtures/materialized/SRC04_P0-01.json",
+      "bytes": 888,
+      "sha256": "54160ad0649220289f6822ca77a60ed756f4500b05f8613c24d32dea1cb154c8"
+    },
+    {
+      "path": "b2/fixtures/materialized/SRC04_P0-04.json",
+      "bytes": 864,
+      "sha256": "b092467f505e07f22496b737cce5384e3cba64ba2c0963340d5fee44ae3b117e"
+    },
+    {
+      "path": "b2/fixtures/materialized/SRC04_P0-24.json",
+      "bytes": 842,
+      "sha256": "eac83cddb962fae48936c7a7a02b8c54198894593759576b0779fe7f9916c887"
+    },
+    {
+      "path": "b2/fixtures/materialized/SRC04_P0-31.json",
+      "bytes": 846,
+      "sha256": "e82925ae7caddf0e669fa5dbee23074d93f6d17ad34d59984253f306d7240927"
+    },
+    {
+      "path": "b2/fixtures/materialized/SRC04_P0-32.json",
+      "bytes": 872,
+      "sha256": "ee147ab5138a7283f661a7b3c69a4cc9e10a46b5234cadec5bde1fffe7c57155"
+    },
+    {
+      "path": "b2/fixtures/materialized/SRC04_P0-48.json",
+      "bytes": 914,
+      "sha256": "d4be5fa47bc7b1f609302445e9f8dacbac354681de3a9082985e6db532c6fbf7"
+    },
+    {
+      "path": "b2/fixtures/materialized/SRC06_T-E2E.json",
+      "bytes": 825,
+      "sha256": "7f5d1091d77f6513be2eab1a9a0d771bd88921ca8a12f8fc56f935da4f25416b"
+    },
+    {
+      "path": "b2/fixtures/materialized/SRC06_T-NEG.json",
+      "bytes": 773,
+      "sha256": "bebd001ea23dbb208dfe7b6d587d74a12ee002d314047d5b0bc447812e38f0d7"
+    },
+    {
+      "path": "b2/fixtures/materialized/SRC06_T-RAW.json",
+      "bytes": 730,
+      "sha256": "d40bb9ba530e250d5456e4ca0b3e168e4115b97ed47b6dfb6c20d3d38fe231d6"
+    },
+    {
+      "path": "b2/fixtures/public-poc0.json",
+      "bytes": 1310,
+      "sha256": "de6fb6db975afaadfa731f9e56e00e92dd360ba7627c7cd19273dd2f3d563b9c"
+    },
+    {
+      "path": "b2/manifest.json",
+      "bytes": 9212,
+      "sha256": "2a80280aadb0148ca7c700406818cbdfb5d52ce40b4e85d62e1fb988fbb6b197"
+    },
+    {
+      "path": "b2/oracle/expected.json",
+      "bytes": 25674,
+      "sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e"
+    },
+    {
+      "path": "b2/oracle/README.md",
+      "bytes": 469,
+      "sha256": "e786ffda84f863fb6d712493dcb82c95f541152b3c92596f51aafce3caddf889"
+    },
+    {
+      "path": "b2/qualification-baseline.json",
+      "bytes": 1001,
+      "sha256": "d182c9b22ad717113c1bff2d719b90734ee326ae0b9672a78aee89124aeccffa"
+    },
+    {
+      "path": "b2/READINESS.md",
+      "bytes": 3658,
+      "sha256": "b305fcff1a26fae47f5742bf2d5a47d8280f20b40d8e0e2bf664e982cfd78800"
+    },
+    {
+      "path": "b2/README.md",
+      "bytes": 2316,
+      "sha256": "831154d1690f3a1c369f39145ea480632018e9db98eb6e6334b749d95b08662a"
+    },
+    {
+      "path": "b2/receipts/47739564906.json",
+      "bytes": 1902,
+      "sha256": "a3a822cfed8102c7e5ad07dbac6a23e5052cf42efb1c0df08757b6ef49373eb0"
+    },
+    {
+      "path": "b2/receipts/47748606029.json",
+      "bytes": 1908,
+      "sha256": "58a0ccde41a953de74cc542f8b8dcdb0f14673c606add437fc7b7824a6d00cb7"
+    },
+    {
+      "path": "b2/receipts/47759314085.json",
+      "bytes": 1910,
+      "sha256": "6b58b075e856df27746fb74dbe6482438a140631a36c8e251e7417701ba06106"
+    },
+    {
+      "path": "b2/receipts/47762244680.json",
+      "bytes": 2001,
+      "sha256": "b782a7d590fef5268e64ca9f789ffaa5ab43060bb5aea165da6281a00dbd52e0"
+    },
+    {
+      "path": "b2/receipts/attestation-47748606029.json",
+      "bytes": 11605,
+      "sha256": "48a475d95448deb787d5197c6b32fbe90a8eefcbcfec8d9faa0193f6152aaba0"
+    },
+    {
+      "path": "b2/receipts/attestation-47759314085.json",
+      "bytes": 11528,
+      "sha256": "7f73224c6961718110c9391b86150e4095fbebf875f7b184d53010c3c58e0c96"
+    },
+    {
+      "path": "b2/receipts/attestation-47762244680.json",
+      "bytes": 11757,
+      "sha256": "d21001845442f49a9b9f17bf347beaf5c5d93512429b60abede0e79e56750cf4"
+    },
+    {
+      "path": "b2/receipts/result-manifest-47762244680.json",
+      "bytes": 4500,
+      "sha256": "d16dfca99b3c75d42252b4219106495d8b05333371c549cdcad0204b2a72e556"
+    },
+    {
+      "path": "b2/runner/behavior_probe.py",
+      "bytes": 3184,
+      "sha256": "ea250c07c41bdc4e7e61137eb9d2f06a9679d64f9d8e9d57785fd0c4b5e662f0"
+    },
+    {
+      "path": "b2/runner/calibrate.py",
+      "bytes": 456,
+      "sha256": "cd43fb4d17f8fc25250b1e090844e844b6ea63f0427ae3e43fe22bf87101cb04"
+    },
+    {
+      "path": "b2/runner/protected_qualify.py",
+      "bytes": 11353,
+      "sha256": "32d8dd4b81712150be31d58047c6c6ca7ca7f1486076b5963e62bde25055b788"
+    },
+    {
+      "path": "b2/runner/run_acceptance.py",
+      "bytes": 5762,
+      "sha256": "9380d24e657704f048d375596a102c363209943bbd71fd1e42202dbb999d820a"
+    },
+    {
+      "path": "b2/skeleton/authority-map.json",
+      "bytes": 662,
+      "sha256": "5644cadbef10c2b08edb0517d24edb7422c793d0de6ba38894939aa9b482443e"
+    },
+    {
+      "path": "b2/skeleton/blueprint-compile/SKILL.md",
+      "bytes": 670,
+      "sha256": "bfb2a8c0780b18e7defbd135e6b201044d969e51c2aaff1584e40d861c45bcf4"
+    },
+    {
+      "path": "b2/skeleton/dag.tsv",
+      "bytes": 784,
+      "sha256": "6e5ab344f9174d79226f66f9e77777924a1fa604474bfc831d37e565511ddd17"
+    },
+    {
+      "path": "b2/skeleton/fde-assure/SKILL.md",
+      "bytes": 1193,
+      "sha256": "9b91e3a05bc455557bbcd8d7b8dade24fc5dfb4c06169615e4ba3d91bb1c92d3"
+    },
+    {
+      "path": "b2/skeleton/fde-deliver/SKILL.md",
+      "bytes": 649,
+      "sha256": "c742cbe8bf2ef805ea6be11c84565f9328d6b92512d957e05b804347d44c7766"
+    },
+    {
+      "path": "b2/skeleton/fde-execute/SKILL.md",
+      "bytes": 652,
+      "sha256": "67f20269bf8165c64c5619aa3a16e239396de5106070d2385f99d8d41725ff04"
+    },
+    {
+      "path": "b2/skeleton/routing.tsv",
+      "bytes": 540,
+      "sha256": "bcc1aa86b079271e5de79d3b07834bd30ccf34f6e381bbddef9de99c51443cdb"
+    },
+    {
+      "path": "b2/synthetic/known-bad.json",
+      "bytes": 25694,
+      "sha256": "6c028c03c4a3426287c09885814989ec5539baa9af5b51dd82b2956edcfa3539"
+    },
+    {
+      "path": "b2/synthetic/known-good.json",
+      "bytes": 25674,
+      "sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e"
+    },
+    {
+      "path": "b2/synthetic/subject_bad.py",
+      "bytes": 348,
+      "sha256": "779ef8d345e52e48f5a38c2fac949f08e2e21fc6df61df2c71ce32232fb126fe"
+    },
+    {
+      "path": "b2/synthetic/subject_good.py",
+      "bytes": 312,
+      "sha256": "95325396a27e936df1536f5b4f32eb64c670b56a1d6ae2b183b1cb3dec6bb8fd"
+    },
+    {
+      "path": "b2/trust/ATTEMPT.json",
+      "bytes": 1183,
+      "sha256": "8bb00cd4d5da54fc6285edee10446e0f1dbac28eaade894ebe59fbb54afcd9f5"
+    },
+    {
+      "path": "b2/trust/README.md",
+      "bytes": 1931,
+      "sha256": "4ac95c23f77cc7d61057fa1d15fbf51a44025c2cd6491a2f4fe864b1ab40324e"
+    },
+    {
+      "path": "b2/verify-attestation-binding.py",
+      "bytes": 6419,
+      "sha256": "400696d3055c3b29dae6732020de0ad623a53a1eac99766104d4f6ba581d7cdf"
+    },
+    {
+      "path": "blueprint/01-intent-outcomes.md",
+      "bytes": 9987,
+      "sha256": "0b4994b1cc12d52857f001633140a430e7d149d9ad3a2261821e68dd53b0f8e9"
+    },
+    {
+      "path": "blueprint/02-domain-requirements.md",
+      "bytes": 12644,
+      "sha256": "fa93a12cdf2d87d88e925c7db8c3c4e67d15e8699458d6021a131a99a37bc76f"
+    },
+    {
+      "path": "blueprint/03-architecture-contracts.md",
+      "bytes": 39638,
+      "sha256": "2cba3afce00bd029f6a33ef1b3b25b22f9188c81269f2a695e12960a729141a0"
+    },
+    {
+      "path": "blueprint/04-implementation-verification.md",
+      "bytes": 31205,
+      "sha256": "3837fe4fcc5cf48f0e64ceeff59ba9b55a4e9f6f1bc8f766e5d1d9ad8846566a"
+    },
+    {
+      "path": "blueprint/execution-cases.md",
+      "bytes": 23125,
+      "sha256": "0fe88480481cf3fda5fe42d1a1b11bc94b705b0f39dd9fbabcc3c4ad1dbd443e"
+    },
+    {
+      "path": "blueprint/method-routing.md",
+      "bytes": 22368,
+      "sha256": "76c4b540d2499c464be6b3960a988bafc1653562bd137f4b4ce83b915611fa4d"
+    },
+    {
+      "path": "blueprint/poc0-contract.md",
+      "bytes": 5132,
+      "sha256": "e8d37ee7fbbdae99cb0a498586e258a72c1d0a73e609c29f4330454035ed675c"
+    },
+    {
+      "path": "blueprint/profile-contracts.md",
+      "bytes": 6524,
+      "sha256": "dd7f2f4eff1b7bc46390c10bb19e75699d9c4d3632cfd3544a069f6c35891a1a"
+    },
+    {
+      "path": "bootstrap/ACTION-REQUIRED.md",
+      "bytes": 987,
+      "sha256": "d5103355dd07c59b9adf55f90080b67f2ebe6116d861725a993a25db5f6fad3a"
+    },
+    {
+      "path": "bootstrap/B1-DELTA-2026-12-07.json",
+      "bytes": 1801,
+      "sha256": "79956548d9babe0380908f46d60939e62d2d31312472b5222f1bddfaf23eb5d3"
+    },
+    {
+      "path": "bootstrap/B1-RECEIPT.json",
+      "bytes": 5925,
+      "sha256": "bde0ec89a6087493a02d05ecf82037d4bce5a49d6d92adb65eaa0dd1e0a62366"
+    },
+    {
+      "path": "bootstrap/GITHUB-ACTION-REQUIRED.md",
+      "bytes": 1287,
+      "sha256": "ef94a0c020cf6980118b8b5a804500a1fc0569872f2aa6670aa0689e82b1aabf"
+    },
+    {
+      "path": "bootstrap/GITHUB-STATUS.json",
+      "bytes": 3321,
+      "sha256": "35bffc5442511deff38f8577314f90c639dc534ec03d9113f00a644b476edebc"
+    },
+    {
+      "path": "bootstrap/HOST-PROBE-RESULTS.json",
+      "bytes": 4777,
+      "sha256": "5fa65be8e3796ab230f3cbd552f0e4edd7997e64e6f171bdcbed293b93ca7bd8"
+    },
+    {
+      "path": "bootstrap/run-b1-preflight.ps1",
+      "bytes": 7440,
+      "sha256": "972016ae0d3dbad53403dfd352e360e55fef46ad80267152f8d0d48620710123"
+    },
+    {
+      "path": "BOOTSTRAP-START.md",
+      "bytes": 3669,
+      "sha256": "a4e8fb6d52a5031694c300b8967c7f937333d682e389091c3137c1f6c4311bcf"
+    },
+    {
+      "path": "CALIBRATION-EXTENDED.json",
+      "bytes": 1589,
+      "sha256": "e6c5a7629eed470b0e61f9ab762c7fd92e09f076d511d2780a6cc9e10c893417"
+    },
+    {
+      "path": "evidence/audit-rows.tsv",
+      "bytes": 651253,
+      "sha256": "9bc4d477eff276ca207d5b006b19731f0ef4d99132760cd9e0f82b74e0938f58"
+    },
+    {
+      "path": "evidence/baseline-cli-original-attempt.json",
+      "bytes": 90886,
+      "sha256": "97b0e2845a7e8d3f2054b8103563a598d2764219cbd2a820e54cf77913f7fd50"
+    },
+    {
+      "path": "evidence/baseline-local.2.json",
+      "bytes": 10735,
+      "sha256": "abc1d498acc254d4587e79514c04712d7586b9f63daa9096873cc5f15599a89e"
+    },
+    {
+      "path": "evidence/case-routing-initial-red.json",
+      "bytes": 324,
+      "sha256": "a9f9a15e2bd429bb2b3dbb793b0e21b63168bc1f1a24a39cf160605c90ad1b75"
+    },
+    {
+      "path": "evidence/change-plan-source-first-green-attempt-red.json",
+      "bytes": 6110,
+      "sha256": "e5a287d198d62ebcb86d737796564f961e9f145ab616a31b7dd3eb3ead7a9e27"
+    },
+    {
+      "path": "evidence/change-plan-source-original-red.json",
+      "bytes": 4064,
+      "sha256": "bf3513bfca1b106e61e0bb93a147555ef99c7dff36ec35d9a66cea1991df134c"
+    },
+    {
+      "path": "evidence/checker-finding.json",
+      "bytes": 450,
+      "sha256": "41f1b9582c2b5010596c2e5cc021e496da3e9fd8eb52817f192283d83af6cdba"
+    },
+    {
+      "path": "evidence/CHECKPOINT.md",
+      "bytes": 988,
+      "sha256": "e8a7d6dbbeb6d4dec915e885cc9057ae16b52bef439713cbd23123dca2f1c4b7"
+    },
+    {
+      "path": "evidence/codex-local-native-readback.json",
+      "bytes": 161578,
+      "sha256": "031d10c02654b5583d411b7ffdff565c0878ce1fdcc20437219743db23a32e0f"
+    },
+    {
+      "path": "evidence/compound-scan.tsv",
+      "bytes": 1118245,
+      "sha256": "dfe21ca6aa759f51a3e166984ff887463ad62fae92e3f6353f7cdfdf2a8b7afb"
+    },
+    {
+      "path": "evidence/delivery-boundary-original-red.json",
+      "bytes": 3688,
+      "sha256": "73ecb440aac44f43f7193414d169e1f73426b928b107da9998961dfef2d80610"
+    },
+    {
+      "path": "evidence/document-verification.json",
+      "bytes": 4451,
+      "sha256": "8e5df57f6ec966edb7e7466c821963186e86e27998e3d2087c8f9aa458d2e8e9"
+    },
+    {
+      "path": "evidence/github-nonrepository-mentions.tsv",
+      "bytes": 149,
+      "sha256": "b1089db36b9b6ef292bc7ff81c34bc0f01a6ef6b7997d20f445f1113f9ab27cc"
+    },
+    {
+      "path": "evidence/historical-spec-parity.tsv",
+      "bytes": 26091,
+      "sha256": "afb3957170cf7b9837bab9809f6963d396b88492e624e38f03d9d0f7857f8fae"
+    },
+    {
+      "path": "evidence/local4-document-preseal-fail.json",
+      "bytes": 2852,
+      "sha256": "c8903e9f9a008f2aacd963bf9bd7bca7b056d231c23b686974e9d3fd40cab57a"
+    },
+    {
+      "path": "evidence/local4-document-preseal-recheck-fail.json",
+      "bytes": 2818,
+      "sha256": "b25028f5b8cc5924133b11c8aa85117c940cf2201d18aa255a3f08e0c7957c92"
+    },
+    {
+      "path": "evidence/methods-source-parity.tsv",
+      "bytes": 18952,
+      "sha256": "203207a77edf61a96f8ca39d7d53c084e9253a040626df7165df9a9a41345726"
+    },
+    {
+      "path": "evidence/milestone-and-trajectory-original-red.json",
+      "bytes": 4038,
+      "sha256": "8ced3251ae5c85cb61e2d7fc29e611c54dbd2c3dd88e9c7ccce2b2f16c607df9"
+    },
+    {
+      "path": "evidence/named-term-diff.tsv",
+      "bytes": 90872,
+      "sha256": "11153fd4e6bc29d6b596273f7340e8435ee578d00a0a7af9d108d38808cbdaee"
+    },
+    {
+      "path": "evidence/native-readback.json",
+      "bytes": 85911,
+      "sha256": "4b0339801713fd2eba825ecc35c578ea3df563ccfbc399c2a7ea6b9166479d0c"
+    },
+    {
+      "path": "evidence/PATCH-REVIEW.md",
+      "bytes": 7627,
+      "sha256": "5b24d18d870c3e017c190542f1a3932c30cba9e8dc766cecefa7d304b46ee522"
+    },
+    {
+      "path": "evidence/QUALIFICATION.md",
+      "bytes": 5552,
+      "sha256": "dbb0ccb3681f1b8f7ceef2777820b13e85171bc69569c322f3b3c32aa2985f65"
+    },
+    {
+      "path": "evidence/repair-atom-delta.tsv",
+      "bytes": 71083,
+      "sha256": "b1e7a62fe65c2ff2a6bea3971c104587edb77bf44f7f87fc06cadf9018c0f58c"
+    },
+    {
+      "path": "evidence/REPAIR-REVIEW.md",
+      "bytes": 15899,
+      "sha256": "1db9687b6d26ad9448b76e8c0768d8b9a972b111dc6b8e0796b69e293e253375"
+    },
+    {
+      "path": "evidence/repository-identity.tsv",
+      "bytes": 14340,
+      "sha256": "ec1ec3c07688a359729e1e6854dec7384844b5d30baa99e6a2fc2080d2649d97"
+    },
+    {
+      "path": "evidence/reverse-branch-original-red.json",
+      "bytes": 4385,
+      "sha256": "8a5623408ca2af9e486971700a1d8307efb6ed0d0cf98dd90d09d8fd9a40700d"
+    },
+    {
+      "path": "evidence/scan-summary.json",
+      "bytes": 471,
+      "sha256": "5ea89328a97f38e62110339a98eea130d6db822f740ec748921b6b65cc7329b2"
+    },
+    {
+      "path": "evidence/SOURCE-CLOSURE.md",
+      "bytes": 3787,
+      "sha256": "200cb1a8a36f80ffd73755bb7b456285273b0c1c678bb90cb2a3e261ea4869dd"
+    },
+    {
+      "path": "evidence/source-headings.tsv",
+      "bytes": 158306,
+      "sha256": "4feb2a3d3e8a443c06bb056022fe049e33eeff4046d9b7ec278c29de5263fe59"
+    },
+    {
+      "path": "evidence/source-lock.tsv",
+      "bytes": 4940,
+      "sha256": "b4488a429a0e1aa4cc0623b910eab6b68afa84ce0bb3f764ac19963bf9bbce04"
+    },
+    {
+      "path": "evidence/source-segments.tsv",
+      "bytes": 9484,
+      "sha256": "72dbc090535195a8a85b2496840b778775cc63f1badf491a719f6be26e3810d4"
+    },
+    {
+      "path": "evidence/transport-original-red.json",
+      "bytes": 3225,
+      "sha256": "3d1a4b306b2b0b79039ddf38de4ff21f28662f8f1d9e7c102d2c9ddbc268bcfa"
+    },
+    {
+      "path": "evidence/verify-patch-results.json",
+      "bytes": 2692,
+      "sha256": "f5197acb3780a07353ed5c9be09c46d9712506ba632ec7f16a08d7fc2a0f3de1"
+    },
+    {
+      "path": "evidence/verify-patch.py",
+      "bytes": 11740,
+      "sha256": "a471bcf2f2535e6d7199f24bf5719b5aaa8b23e906c3bdf1ab1adac12b42a7ee"
+    },
+    {
+      "path": "evidence/verify-repair.py",
+      "bytes": 32888,
+      "sha256": "23659ca2913a4599688d6c31c0f08c356e05aa360676d85f4bc9c197ebd9285d"
+    },
+    {
+      "path": "governance/ADR-2026-12-07-TRUST-ROOT.md",
+      "bytes": 1774,
+      "sha256": "acfeda133dedba8448897d47173fc61c6e049453bbacfd4cb66aec4935c3fc6e"
+    },
+    {
+      "path": "governance/approval.json",
+      "bytes": 2098,
+      "sha256": "ef762a85059208ca2a823c7accfe05db73bc7d905e08b0d4fde1d6e97aaf9eb9"
+    },
+    {
+      "path": "governance/attachment-resolution.tsv",
+      "bytes": 1785,
+      "sha256": "814a01a399409e6f880f638527134360ca8bda97206f046a74f31bcfe7e97d5e"
+    },
+    {
+      "path": "governance/authority.md",
+      "bytes": 1772,
+      "sha256": "81c5d5d33d32b7fd7c34610024120ac2d74e4173fa1c0ca0c404bf6e918c0fa8"
+    },
+    {
+      "path": "governance/change-plan.tsv",
+      "bytes": 6501,
+      "sha256": "f72f3f6b46afa119ac66c66e21923968d5ad16bcd771f1c7e149f663ba2080f8"
+    },
+    {
+      "path": "governance/chunk-routing.tsv",
+      "bytes": 192468,
+      "sha256": "2665e7681f072ea3921b6ec3af54fa083eb728b6b49b1fcd15308a8229cce4b6"
+    },
+    {
+      "path": "governance/chunks.tsv",
+      "bytes": 53433,
+      "sha256": "0e2d96ef94cd98aebafb7d73ad21d532c35451506002fa4d3c6b12d8e851129a"
+    },
+    {
+      "path": "governance/CONTRACT-ACCEPTANCE.md",
+      "bytes": 1131,
+      "sha256": "a9962b8f2c1ad2090466a3adc3491e9c8db986e02ef8f6b8383a37a1d177ead4"
+    },
+    {
+      "path": "governance/CONTRACT-ENGINEERING.md",
+      "bytes": 1086,
+      "sha256": "e77214bc9e42258f09ff6aa8f4bfc2bf9524175a39ef5277ebf6ae86c1d87f39"
+    },
+    {
+      "path": "governance/CONTRACT-HANDOFF.md",
+      "bytes": 919,
+      "sha256": "b2c1a484deb8e4f105c2390851550d1bc0d524b0ed228c33e857a6f02fe164aa"
+    },
+    {
+      "path": "governance/CR-2026-12-07-TRUST-ROOT.md",
+      "bytes": 4000,
+      "sha256": "0a0e4ded68f8260a195cda28b286a41b091e4747b9a31d8b563e7bdd0f8ddd08"
+    },
+    {
+      "path": "governance/decisions-and-registries.tsv",
+      "bytes": 78387,
+      "sha256": "2f38fb84d7296133fd9d88c056297134732394a93ae7e38d9a3d8d8c6e8fdebe"
+    },
+    {
+      "path": "governance/design-evidence.tsv",
+      "bytes": 52468,
+      "sha256": "f7a2a1545caf75faee5b536550c787047d1e416030b7e9c7f77a35443fc4f9dd"
+    },
+    {
+      "path": "governance/discussion-decisions.tsv",
+      "bytes": 7492,
+      "sha256": "875de613f93a0fe2822a52b0ba3589f46d8359529cf7f72ac942848dc988c5ba"
+    },
+    {
+      "path": "governance/grant.json",
+      "bytes": 9432,
+      "sha256": "3f131f1900af2e1c1cf1eac3eea94d5aa4113b2d96e19bb2a5d911a71c2c0aa8"
+    },
+    {
+      "path": "governance/historical-risks.tsv",
+      "bytes": 16275,
+      "sha256": "9d9a5deb44a74eabad4d5afdaa71a5cfd005455d67dd96993594a13f00107189"
+    },
+    {
+      "path": "governance/intent-clauses.tsv",
+      "bytes": 35667,
+      "sha256": "aee59b63388c4d25ff468c5dfca00b706e5531816263836418eb0685943a472d"
+    },
+    {
+      "path": "governance/intent-trace.tsv",
+      "bytes": 238947,
+      "sha256": "29c16f6e481241a2cefd8315bb95196e0209f91d29da83491eb42231922ad50c"
+    },
+    {
+      "path": "governance/owner-lines.tsv",
+      "bytes": 70794,
+      "sha256": "2904368b1b256520a98c5f6a22a0a4be0025fff5fd85f03cfa1ca23db0bb4095"
+    },
+    {
+      "path": "governance/req-impact.tsv",
+      "bytes": 9127,
+      "sha256": "670271d9fb25ae5110e589eb8a8080fe80a73dcbd11cfdebed19d1db717612be"
+    },
+    {
+      "path": "governance/requirements.tsv",
+      "bytes": 5478,
+      "sha256": "f7ca4126959e3278d9cd578e548836c473bcf807570eb514dd795969217475f6"
+    },
+    {
+      "path": "governance/research-support.tsv",
+      "bytes": 55527,
+      "sha256": "30e71347d4b600f4db074ef307f440e170c6b2368c55c5a3d383a4d8ad8e3f92"
+    },
+    {
+      "path": "governance/slice-interfaces.tsv",
+      "bytes": 13664,
+      "sha256": "31dd4b585e61b1cb8d1549431c3f5d4730a73604688443d48b23c056ad12d722"
+    },
+    {
+      "path": "governance/sources.json",
+      "bytes": 4810,
+      "sha256": "6d94981a9ecb200a4c75f9d837f0c20953699c4d9a9abe13e337129f5685b621"
+    },
+    {
+      "path": "governance/supplemental-sources.tsv",
+      "bytes": 382,
+      "sha256": "b9a93e27e3447e4fb976be6a7b098a438fad263d01f5145c6a4cd16cac436db1"
+    },
+    {
+      "path": "governance/target-snapshot.json",
+      "bytes": 1499,
+      "sha256": "f770e799f77e8d5a9459e91b81bd05a09ebe25b917223958132788dba2f3c86c"
+    },
+    {
+      "path": "governance/turns.tsv",
+      "bytes": 2010,
+      "sha256": "238dbc6cf0b48a48f381643b9243dfba0468fd1257b9b55d54db0ba08542f715"
+    },
+    {
+      "path": "governance/unit-sources.tsv",
+      "bytes": 6611,
+      "sha256": "a5c5bb32177025edebdc636ecd98d0693277b669b2fdf0d4c34ba9cbdf93b6d4"
+    },
+    {
+      "path": "MASTER-BLUEPRINT.md",
+      "bytes": 2288,
+      "sha256": "79815af8da50ff9dbfdb89bdb6024fcb94243d2c339327cf460dbe255a34d2b6"
+    },
+    {
+      "path": "openspec/changes/archive/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "openspec/changes/build-private-ase-stack/.openspec.yaml",
+      "bytes": 40,
+      "sha256": "cd318103256715a8f4d073cba5c7e8b660d48e341b5153f9a2386e41edf43a3a"
+    },
+    {
+      "path": "openspec/changes/build-private-ase-stack/design.md",
+      "bytes": 5674,
+      "sha256": "a34e14557d8ea045fb7c1dbbac194705a945a67dd904d94d200a60be293de021"
+    },
+    {
+      "path": "openspec/changes/build-private-ase-stack/proposal.md",
+      "bytes": 742,
+      "sha256": "59f1391d5861b6ff328aa3061a53a5d4575e3ee0627e9160f13f6b5ee0470687"
+    },
+    {
+      "path": "openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md",
+      "bytes": 57720,
+      "sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c"
+    },
+    {
+      "path": "openspec/changes/build-private-ase-stack/tasks.md",
+      "bytes": 6253,
+      "sha256": "e8a7ce55585d4ddb141d574bd8bdfb1cb3bd4d644ef7eb688d7c960ede594aa9"
+    },
+    {
+      "path": "openspec/config.yaml",
+      "bytes": 998,
+      "sha256": "f0082e9c22e8ce1d611c0f3b4d4915ce445e7ff2553cda6b713b6c25f390984c"
+    },
+    {
+      "path": "openspec/specs/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "PA-ASES_AMBP_MASTER_單一版.md",
+      "bytes": 260966,
+      "sha256": "280e15a63f5df3a821552c900542c2db8f7c0ac77f60b0e8b29728077a6bdb4e"
+    },
+    {
+      "path": "READONLY-EXPORT.md",
+      "bytes": 21402,
+      "sha256": "759e70a7a9c13b6d98f3411d7b50ce2a0264d0987a001e98cf77ac92933d338f"
+    },
+    {
+      "path": "toolchain/evidence.md",
+      "bytes": 4031,
+      "sha256": "bbf1008d2ed0dfc6672bba7bbfbcf0aef9c23f82f05b2924f15203d03d4330c4"
+    },
+    {
+      "path": "toolchain/local-lock.json",
+      "bytes": 1385,
+      "sha256": "1e0efbbea1b029fed0153562df7ed8414b764937a511c118575515b7a4d1e471"
+    },
+    {
+      "path": "trusted-untrusted-receipt.json",
+      "bytes": 1342,
+      "sha256": "8364c05a6acad55f2818f69e18710ff0915ce393624e23265271261e4bb262d7"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "kind": "B2_PORTABLE_CORE_AUTHORITY_MAP",
+  "master": "../../MASTER-BLUEPRINT.md",
+  "spec": "../../openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md",
+  "proposal": "../../openspec/changes/build-private-ase-stack/proposal.md",
+  "design": "../../openspec/changes/build-private-ase-stack/design.md",
+  "tasks": "../../openspec/changes/build-private-ase-stack/tasks.md",
+  "acceptance": "../exact-set.tsv",
+  "oracle": "../oracle/expected.json",
+  "runner": "../runner/run_acceptance.py",
+  "freeze": "../b2-freeze.json（不存在→UNFROZEN）",
+  "single_writer": "OpenSpec 2.0.0",
+  "product_claim": null
+}

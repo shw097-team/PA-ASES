@@ -1,0 +1,153 @@
+{
+  "scope": "static design integrity and real CLI readback only; not PB, protected trust or product",
+  "checks": {
+    "local.2 read-only": {
+      "ok": true,
+      "detail": 67
+    },
+    "22 original/control/audit bytes and lines": {
+      "ok": true,
+      "detail": []
+    },
+    "native exact bytes and CLI values": {
+      "ok": true,
+      "detail": {
+        "req": 27,
+        "scenario": 119,
+        "spec_sha256": "663fa095ea9fc552102e66d799f4fda8163b437d90fcc016cdf0c5c30bae4e56"
+      }
+    },
+    "native old scenarios retained verbatim": {
+      "ok": true,
+      "detail": null
+    },
+    "one target and no qualification claim": {
+      "ok": true,
+      "detail": null
+    },
+    "source-derived case parity incl T-E2E": {
+      "ok": true,
+      "detail": {
+        "source_count": 300,
+        "observed": 300,
+        "mismatch": [],
+        "unexpected": []
+      }
+    },
+    "native case links and historical expected": {
+      "ok": true,
+      "detail": null
+    },
+    "26 predeclared PB child conditions, not runs": {
+      "ok": true,
+      "detail": null
+    },
+    "phase slice graph and case refs": {
+      "ok": true,
+      "detail": {
+        "edge_count": 26,
+        "poc0_bound": 50,
+        "phase_bindings": 291
+      }
+    },
+    "fixture branch regression": {
+      "ok": true,
+      "detail": null
+    },
+    "public fixture byte identity and boundary": {
+      "ok": true,
+      "detail": null
+    },
+    "canonical single reader and transfer projection": {
+      "ok": true,
+      "detail": null
+    },
+    "single self-contained UTF-8 transport plus four fail-closed negatives": {
+      "ok": true,
+      "detail": {
+        "transport": {
+          "design_transport": "FOUND_AND_DECODED",
+          "revision": "2026.12.05-local.4",
+          "target_sha256": "663fa095ea9fc552102e66d799f4fda8163b437d90fcc016cdf0c5c30bae4e56",
+          "blocks": [
+            "change_plan",
+            "config",
+            "machine_summary",
+            "required_checks",
+            "script",
+            "workflow"
+          ],
+          "release_allowed": false
+        },
+        "mutants": {
+          "wrong-shape": true,
+          "missing standard heading": true,
+          "changed declared table payload": true,
+          "false release": true
+        },
+        "error": null
+      }
+    },
+    "baseline guard and 36 distinct IB units": {
+      "ok": true,
+      "detail": []
+    },
+    "representative static mutation guards": {
+      "ok": true,
+      "detail": {
+        "matched": 55,
+        "total": 55,
+        "miss": []
+      }
+    },
+    "source delta samples read own original bytes (not a full semantic check)": {
+      "ok": true,
+      "detail": 48
+    },
+    "SRC04 \u00a78.2 change plan preserves source artifact rows and trust boundary": {
+      "ok": true,
+      "detail": {
+        "original_rows": 28,
+        "candidate_rows": 34,
+        "errors": [],
+        "mutants": {
+          "omitted source path": true,
+          "changed trust root status": true,
+          "duplicate logical artifact": true
+        }
+      }
+    },
+    "local.4 route exact set / same canonical cases bytes": {
+      "ok": false,
+      "detail": {
+        "rows": 291,
+        "old_rows": 114,
+        "errors": [
+          "SEMANTIC_BRANCH_LOSS"
+        ]
+      }
+    },
+    "local.4 route defensive mutations": {
+      "ok": true,
+      "detail": {
+        "matched": 21,
+        "total": 21,
+        "misses": []
+      }
+    },
+    "local.4 targeted (not all source semantics) scenarios": {
+      "ok": true,
+      "detail": {
+        "count": 20,
+        "frozen_spec": "663fa095ea9fc552102e66d799f4fda8163b437d90fcc016cdf0c5c30bae4e56"
+      }
+    },
+    "local.4 native proof and owner scope": {
+      "ok": true,
+      "detail": null
+    }
+  },
+  "failures": [
+    "local.4 route exact set / same canonical cases bytes"
+  ]
+}

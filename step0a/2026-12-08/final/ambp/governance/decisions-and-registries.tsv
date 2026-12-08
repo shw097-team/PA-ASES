@@ -1,0 +1,362 @@
+key	source	original_row	disposition
+SRC06:R01	SRC06:L259	R01 | 當 Owner 提出自然語言需求，系統應提供中文問題與成果，不要求讀寫代碼 | I01,I02；D2:102–132,1302–1332 | T-UX,G-UX	REQ-001；本版為候選責任映射，非新核准
+SRC06:R02	SRC06:L260	R02 | 有完整討論及附件時，應逐輪擷取原意、設計、功能、目標、痛點、要求、工作流、技術決策、否決、委派、歷史取代與未決 | I03；D2:1023–1047 | T-TRACE,G-INTENT	REQ-002；本版為候選責任映射，非新核准
+SRC06:R03	SRC06:L261	R03 | 遇同一要求不同描述，應以合法 supersession 判定；未知或衝突需 CR_OPEN | I03,I11；D1:16394–16429 | T-REVIEW,G-BASELINE	REQ-002；本版為候選責任映射，非新核准
+SRC06:R04	SRC06:L262	R04 | 應維持唯一規格 Writer、凍結 read-only ORSP 與 ID 引用；外部 SDD 不另生權威 | I03,I06；D1:16375–16429 | T-WRITER,G-BASELINE	REQ-010；本版為候選責任映射，非新核准
+SRC06:R05	SRC06:L263	R05 | 應按風險、任務與領域裁適，按需讀取；避免全量重編與固定所有程序 | I05,I06；D1:16982–17002；D2:1410–1428 | T-ROUTE,G-BASELINE	REQ-022；本版為候選責任映射，非新核准
+SRC06:R06	SRC06:L264	R06 | 若私人安裝、調用、跨 surface 無真實證據，應阻斷對該 surface 的合格宣告 | I04；D2:1205–1298 | T-SURFACE,G-HOST	REQ-003；本版為候選責任映射，非新核准
+SRC06:R07	SRC06:L265	R07 | 在實作前應取得核准 scope、實際 Receiver、Host admission、budget、protected oracle 及 CONTRACT_REVIEW | I05,I07；D1:16695–16718 | T-DENY,G-HOST	REQ-014；本版為候選責任映射，非新核准
+SRC06:R08	SRC06:L266	R08 | 實作應使用 native runtime、可觀察 slice、真實測試，Agent 可在已核准範圍自行研究與修補 | I05,I06；D2:1302–1380 | T-E2E,G-VERIFY	REQ-006；本版為候選責任映射，非新核准
+SRC06:R09	SRC06:L267	R09 | 若驗收失敗，應保存 raw evidence、最小修補、回歸、再審；不得改 oracle 或擴權 | I05,I11；D1:16578–16718 | T-RAW,T-NEG,G-INDEPENDENCE	REQ-012；本版為候選責任映射，非新核准
+SRC06:R10	SRC06:L268	R10 | 中斷、配額耗盡或未知副作用時，應安全停止、checkpoint、對帳、可恢復而非無限重試 | I05；D2:1338–1380,3156–3206 | T-RECOVERY,G-RECOVERY	REQ-015；本版為候選責任映射，非新核准
+SRC06:R11	SRC06:L269	R11 | 驗收者應有獨立 context、只讀候選、受保護 oracle 與外部強制隔離；subagent 不自動等同獨立 | I05,I11；D1:16476–16520,16695–16718 | T-INDEP,G-INDEPENDENCE	REQ-012；本版為候選責任映射，非新核准
+SRC06:R12	SRC06:L270	R12 | 若證據缺失、scope/digest 不符、必要集合不精確或 raw failure，應拒絕 PASS | I11；D1:16695–16718 | T-SET,T-STALE,T-RAW,G-EVIDENCE	REQ-012；本版為候選責任映射，非新核准
+SRC06:R13	SRC06:L271	R13 | 應取得五維 JQ 合取，分別聲明設計/實作/執行/驗證/合格/交付 | I05,I11；D1:16626–16685；D2:1627–1633 | T-JQ,G-RELEASE	REQ-012；本版為候選責任映射，非新核准
+SRC06:R14	SRC06:L272	R14 | 外部 provider 應 lock、license/security、Host parity、效益比較；同一責任不得多 provider 競爭 | I06；D2:1122–1178；D1:16800–16945 | T-PIN,G-PROVIDER	REQ-013；本版為候選責任映射，非新核准
+SRC06:R15	SRC06:L273	R15 | 應以中文交付可操作軟體、操作與復原方式、已知限制、驗收證據 | I01,I05；D1:7619–7696 | T-UX,G-UX	REQ-001；本版為候選責任映射，非新核准
+SRC06:R16	SRC06:L274	R16 | 運行中應分離 engineering/qualification/product authority，敏感行動依確定性 policy | I07,I08,I09；D2:2129–2268 | T-DENY,G-HOST,G-OPS	REQ-027；本版為候選責任映射，非新核准
+SRC06:R17	SRC06:L275	R17 | 若未正式授權 live、資料外傳、公開、付費、不可逆行動，應 deny；自然語言/skill 不得自造權限 | I07,I08；D2:1340–1360,2754–2758 | T-DENY,T-Q-RISK,G-LIVE	REQ-014；本版為候選責任映射，非新核准
+SRC06:R18	SRC06:L276	R18 | 應版本化、記錄及驗證所有影響候選的必要資產、環境、scope、run/attempt | I11；D1:16695–16718 | T-ASSET,T-RERUN,G-EVIDENCE	REQ-004；本版為候選責任映射，非新核准
+SRC06:R19	SRC06:L277	R19 | 若 product 事故，應先 contain，再隔離修補，重新資格及受控部署 | I08,I09；D2:3156–3206 | T-OPS,G-OPS	REQ-027；本版為候選責任映射，非新核准
+SRC06:R20	SRC06:L278	R20 | Quant 決策僅可使用當時可得資料；保存時序、來源、版本、宇宙與成本 | I08；D2:2052–2080,2734–2748 | T-Q-TIME,G-QUANT	REQ-016；本版為候選責任映射，非新核准
+SRC06:R21	SRC06:L279	R21 | Quant 應分開研究、風險、交易執行與權威帳務；研究假設須獨立樣本驗證 | I08；D2:2613–2758 | T-Q-SCI,T-Q-RISK,G-QUANT	REQ-016；本版為候選責任映射，非新核准
+SRC06:R22	SRC06:L280	R22 | 若訂單重試／不明成交／帳務矛盾，應阻止重複執行、先對帳、保留事件 | I08；D2:2504–2512 | T-Q-IDEM,T-Q-RECON,G-QUANT	REQ-016；本版為候選責任映射，非新核准
+SRC06:R23	SRC06:L281	R23 | 若資料 stale、風險限制未核准、真實帳戶狀態未知，應拒絕新敏感交易 | I08；D2:2504–2512 | T-Q-RISK,G-LIVE	REQ-016；本版為候選責任映射，非新核准
+SRC06:R24	SRC06:L282	R24 | Semantic 應以唯一權威實體 ID、版本化本體、時間、來源及不同 epistemic state 管理世界 | I09；D2:2814–2861 | T-S-FACT,T-S-TIME,G-SEM	REQ-017；本版為候選責任映射，非新核准
+SRC06:R25	SRC06:L283	R25 | Semantic 行動應以實際 PEP 強制 action contract、pre/postcondition、principal、scope；不可信資料不得提升權限 | I09；D2:2514–2523,2829–2837 | T-S-INJECT,T-S-POLICY,G-SEM	REQ-017；本版為候選責任映射，非新核准
+SRC06:R26	SRC06:L284	R26 | 若外部行動未確認，應保持 UNKNOWN，不將 intended state 當 observed fact；恢復前 reconcile | I09；D2:2514–2523 | T-S-RECEIPT,G-SEM	REQ-017；本版為候選責任映射，非新核准
+SRC06:R27	SRC06:L285	R27 | 兩產品應保留獨立 authority、資料及 runtime；只共享版本化語義契約與授權介面 | I08,I09；D2:2912–2971 | T-CROSS,G-CROSS	REQ-027；本版為候選責任映射，非新核准
+SRC06:R28	SRC06:L286	R28 | 應在交付後觀測、保存、隔離事故、備份、復原、偵測漂移、重新資格 | I05,I08,I09；D2:3086–3206 | T-OPS,G-OPS	REQ-027；本版為候選責任映射，非新核准
+SRC06:R29	SRC06:L287	R29 | 應保留舊 OSAEA 分母、Waves、CR、決策，先 W0 recovery，不因新設計改寫 | I06,I11；D1:17260–17418 | T-LEGACY,G-RECOVERY	REQ-019；legacy-only 原 ABI/先 W0 不承接：SRC08:L17611。保留 trace，不宣告 closure。
+SRC06:R30	SRC06:L288	R30 | 研究及技術主張應標明來源、日期、獨立性、適用範圍；缺證記 CR，不以文字冒充執行 | I10,I11；U0 | T-SOURCE,G-INTENT/G-PROVIDER	REQ-019；本版為候選責任映射，非新核准
+SRC06:Q0	SRC06:L542	Q0 Research Only | 公開/已授權資料唯讀、offline fixture | 不用交易金鑰、不交易、不宣稱收益	資格／後續切片索引；非本次執行，Q4–6 不由合成授權涵蓋
+SRC06:Q1	SRC06:L543	Q1 Historical Backtest | 鎖定 dataset/strategy/engine/cost、歷史回測 | 時序及可復現基本門檻；模擬不等於 live	資格／後續切片索引；非本次執行，Q4–6 不由合成授權涵蓋
+SRC06:Q2	SRC06:L544	Q2 Independent Validation | 封存 OOS、walk-forward、基準、survivorship、多重試驗與模型污染檢查 | G-QUANT，未核准效益/統計門檻則結果待觀察	資格／後續切片索引；非本次執行，Q4–6 不由合成授權涵蓋
+SRC06:Q3	SRC06:L545	Q3 Paper | 測試/模擬帳戶、模擬資金、故障、對帳 | 獨立憑證、明確非 live、paper 事件負向測試	資格／後續切片索引；非本次執行，Q4–6 不由合成授權涵蓋
+SRC06:Q4	SRC06:L546	Q4 Shadow | 經授權實時行情、影子決策，不送單 | 真實行情 freshness、事件及策略漂移；無 live write 權限	資格／後續切片索引；非本次執行，Q4–6 不由合成授權涵蓋
+SRC06:Q5	SRC06:L547	Q5 Live Qualification | 評估候選版本、授權、風控、恢復與風險 policy | 所有前置必要證據、明確真實資金授權、Broker 實際限制；沒有任一項就 HOLD	資格／後續切片索引；非本次執行，Q4–6 不由合成授權涵蓋
+SRC06:Q6	SRC06:L548	Q6 Controlled Live Runtime | 僅經核准 candidate 及限制範圍的正式產品運行 | G-LIVE＋實際外部 PEP；無 live secret 於 Coding Agent；未知狀態先 reconcile，故障安全停止	資格／後續切片索引；非本次執行，Q4–6 不由合成授權涵蓋
+SRC06:DW0	SRC06:L745	DW0 | 最小共用核心可用：兩入口、profile lookup、native handoff、獨立資格 | W0–W4 所需能力真實通過；可先在隔離 fixture 驗證，不能代替原產品 qualification	資格／後續切片索引；非本次執行，Q4–6 不由合成授權涵蓋
+SRC06:DW1-Q	SRC06:L746	DW1-Q | synthetic point-in-time data → 驗證 → 簡單可重現研究假設 → 既有 engine 回測候選 → 獨立封存測試 → 中文報告 | Q0/Q1 適用 Gates；禁止真實資金；若 engine 未裝只能交 fixture proof	資格／後續切片索引；非本次執行，Q4–6 不由合成授權涵蓋
+SRC06:DW2-S	SRC06:L747	DW2-S | synthetic 文件 → entity identity → ontology/constraints → staged knowledge → verified fact → Agent 查詢 → 可逆受控 action → 真實 receipt → 狀態回饋 | G-SEM 適用樣本；禁止真實敏感文件、外部傳輸；若無 runtime 只交候選	資格／後續切片索引；非本次執行，Q4–6 不由合成授權涵蓋
+SRC06:DW3	SRC06:L748	DW3 | 根據 Q/S 真實需求提取最小共享 contracts | 兩產品獨立 DB/principal；cross-domain negative test；不預建通用本體	資格／後續切片索引；非本次執行，Q4–6 不由合成授權涵蓋
+SRC06:DW4-Q	SRC06:L749	DW4-Q | 按 Market/Data/Research/Risk/Execution/Operational slices，循 Q0→Q4 | 各級獨立研究與真實 paper/shadow evidence；缺市場、資料、授權不推 Q5/Q6	資格／後續切片索引；非本次執行，Q4–6 不由合成授權涵蓋
+SRC06:DW4-S	SRC06:L750	DW4-S | 按 semantic identity/temporal/provenance、memory、action、durable run slices | ontology ADR，negative policy tests、真實恢復及隱私	資格／後續切片索引；非本次執行，Q4–6 不由合成授權涵蓋
+SRC06:DW5	SRC06:L751	DW5 | A6 故障注入、漂移、復原、受控部署驗收 | G-OPS，RPO/RTO 需正式要求；不得冒充 live	資格／後續切片索引；非本次執行，Q4–6 不由合成授權涵蓋
+SRC06:DW6	SRC06:L752	DW6 | Q/S 受控跨系統唯讀、經 Quant 原生 PEP 受權 action（若核定） | G-CROSS；預設只讀，未授權寫入阻斷	資格／後續切片索引；非本次執行，Q4–6 不由合成授權涵蓋
+CTRL01:PB-D01	CTRL01:L300	PB-D01 | Source Manifest | 來源 SHA-256、大小、版本、可見/缺失；PB0	前置／後續交付責任；非已完成產品
+CTRL01:PB-D02	CTRL01:L301	PB-D02 | Intent & Decision Ledger | Owner 原子、來源行段、衝突及處置、REQ/AC；PB0/PB3/PB4	前置／後續交付責任；非已完成產品
+CTRL01:PB-D03	CTRL01:L302	PB-D03 | Capability Report | 各 surface/host 探針、實際權限及未知；PB0/PB2/PB4	前置／後續交付責任；非已完成產品
+CTRL01:PB-D04	CTRL01:L303	PB-D04 | Seed Toolchain Plan | native baseline、准入/拒採、pin 候選、批准/回復；PB1	前置／後續交付責任；非已完成產品
+CTRL01:PB-D05	CTRL01:L304	PB-D05 | Toolchain Lock/Install Manifest | 真正選用版本、來源/依賴/環境/恢復；PB2	前置／後續交付責任；非已完成產品
+CTRL01:PB-D06	CTRL01:L305	PB-D06 | Verification Evidence | actual run/readback/negative/calibration/rollback raw；PB2	前置／後續交付責任；非已完成產品
+CTRL01:PB-D07	CTRL01:L306	PB-D07 | Master Blueprint Package | 四 PACK、唯一規格、追溯、ADR；PB3/4	前置／後續交付責任；非已完成產品
+CTRL01:PB-D08	CTRL01:L307	PB-D08 | OpenSpec Native Artifacts（條件） | 原生 specs/changes 等；不用 OpenSpec 時明記合法 N/A；PB3	前置／後續交付責任；非已完成產品
+CTRL01:PB-D09	CTRL01:L308	PB-D09 | Acceptance Baseline | PB set 與產品候選/正式 set 分離、expected/protected refs/版本；PB3/4	前置／後續交付責任；非已完成產品
+CTRL01:PB-D10	CTRL01:L309	PB-D10 | PB Qualification Report | 各 gate、case、raw、狀態、阻斷、target preflight；PB4	前置／後續交付責任；非已完成產品
+CTRL01:PB-D11	CTRL01:L310	PB-D11 | OWNER-REVIEW | 授權前摘要、最終需求/風險/決策增量；PB1/4	前置／後續交付責任；非已完成產品
+CTRL01:PB-D12	CTRL01:L311	PB-D12 | BOOTSTRAP-START | 唯一交接入口、主控、範圍、核准、versions、budget/stop；PB5	前置／後續交付責任；非已完成產品
+CTRL01:PB-D13	CTRL01:L312	PB-D13 | RESUME | 若未完成的可信 checkpoint、剩餘資源與下一步；各階段/ PB5	前置／後續交付責任；非已完成產品
+CTRL01:PB-D14	CTRL01:L313	PB-D14 | Codex Bootstrap Handoff | 完整可讀回 package、manifest、不可假造接收；PB5	前置／後續交付責任；非已完成產品
+CTRL01:D01	CTRL01:L589	D01 | PA-ASES Blueprint Compiler Plugin | 真 Chat private install/trigger、固定版本	前置／後續交付責任；非已完成產品
+CTRL01:D02	CTRL01:L590	D02 | PA-ASES Autonomous Builder Plugin | 真 Work/Codex private install/trigger、固定版本	前置／後續交付責任；非已完成產品
+CTRL01:D03	CTRL01:L591	D03 | Portable Core | 共用 methods/contracts/profiles、無第二核心	前置／後續交付責任；非已完成產品
+CTRL01:D04	CTRL01:L592	D04 | 四主要 Skills | blueprint-compile、fde-execute、fde-assure、fde-deliver；真功能	前置／後續交付責任；非已完成產品
+CTRL01:D05	CTRL01:L593	D05 | GPT Adapter | 各 surface 封裝、原生工具、限制/備援及探針	前置／後續交付責任；非已完成產品
+CTRL01:D06	CTRL01:L594	D06 | 唯一核准 Master Blueprint | 四 PACK、canonical spec/ADR/trace、acceptance/authority	前置／後續交付責任；非已完成產品
+CTRL01:D07	CTRL01:L595	D07 | 私人 repo 或可重建來源包 | commit/digest、完整來源、license/NOTICE、備份	前置／後續交付責任；非已完成產品
+CTRL01:D08	CTRL01:L596	D08 | 依賴及安裝鎖 | pin/來源/版本/環境、重建/卸載/回復實證	前置／後續交付責任；非已完成產品
+CTRL01:D09	CTRL01:L597	D09 | PoC0 成果 | 真合成工具、完整適用用例、可操作入口	前置／後續交付責任；非已完成產品
+CTRL01:D10	CTRL01:L598	D10 | 適用 PoC1/PoC2 | 合成領域 scope 證據；延期則明列不合格領域	前置／後續交付責任；非已完成產品
+CTRL01:D11	CTRL01:L599	D11 | Self-hosting 證據 | 合格 vN 施工 vN+1，真 change、independent qualification	前置／後續交付責任；非已完成產品
+CTRL01:D12	CTRL01:L600	D12 | Bootstrap Exit 證據 | BX01–10、乾淨重建/安裝、回復	前置／後續交付責任；非已完成產品
+CTRL01:D13	CTRL01:L601	D13 | `delivery/START-HERE.md` | 最短日常入口、如何啟用兩 Plugin	前置／後續交付責任；非已完成產品
+CTRL01:D14	CTRL01:L602	D14 | `delivery/USER-GUIDE.md` | 繁中無程式碼操作、DISCOVERY/COMPILE/REVISE/Builder、停止、成本	前置／後續交付責任；非已完成產品
+CTRL01:D15	CTRL01:L603	D15 | `delivery/ACCEPTANCE-REPORT.md` | 真 exact required set、所有適用 gates/JQ/AC、raw refs/同候選	前置／後續交付責任；非已完成產品
+CTRL01:D16	CTRL01:L604	D16 | `delivery/KNOWN-LIMITATIONS.md` | 實際不足/降級、未驗 scope、未來項目	前置／後續交付責任；非已完成產品
+CTRL01:D17	CTRL01:L605	D17 | `delivery/ROLLBACK.md` | last-known-good、備份、卸載/回復、真實驗證結果	前置／後續交付責任；非已完成產品
+CTRL01:D18	CTRL01:L606	D18 | `delivery/CLOSURE-REPORT.md` | 本次範圍、版本/證據、人工介入/成本、交付、是否可結案	前置／後續交付責任；非已完成產品
+SRC04:method:1390	SRC04:L1390	PDD | 真實業務痛點 | 成果入口／回饋，按需實驗；PACK 01/04 | D L327	保留原處置；不強制全裝
+SRC04:method:1391	SRC04:L1391	ODD | 可衡量的業務成果 | 主核心；§5.1–2 / §5.5 | D L328	保留原處置；不強制全裝
+SRC04:method:1392	SRC04:L1392	HDD | 可驗證的業務假設 | 成果入口／回饋，按需實驗；PACK 01/04 | D L329	保留原處置；不強制全裝
+SRC04:method:1393	SRC04:L1393	DDD | 領域模型、業務規則 | 語義規格副核心；§5.2–3 | D L335	保留原處置；不強制全裝
+SRC04:method:1394	SRC04:L1394	Ontology-DD | 實體、關係、語義、行動 | 語義規格副核心；§5.2–3 | D L336	保留原處置；不強制全裝
+SRC04:method:1395	SRC04:L1395	MDD | 模型與模型轉換 | 橫向或條件能力；PACK 02–04，不另設流程 | D L337	保留原處置；不強制全裝
+SRC04:method:1396	SRC04:L1396	SDD | 結構化需求規格 | 語義規格副核心；§5.2–3 | D L343	保留原處置；不強制全裝
+SRC04:method:1397	SRC04:L1397	Contract-DD | 系統之間的契約 | 橫向或條件能力；PACK 02–04，不另設流程 | D L344	保留原處置；不強制全裝
+SRC04:method:1398	SRC04:L1398	API-DD | API 介面與資料結構 | 橫向或條件能力；PACK 02–04，不另設流程 | D L345	保留原處置；不強制全裝
+SRC04:method:1399	SRC04:L1399	BDD | 可觀察的業務行為 | 行為介面／內外迴圈；§5.2/5.5，合併責任 | D L351	保留原處置；不強制全裝
+SRC04:method:1400	SRC04:L1400	ATDD | 業務驗收測試 | 行為介面／內外迴圈；§5.2/5.5，合併責任 | D L352	保留原處置；不強制全裝
+SRC04:method:1401	SRC04:L1401	Double-Loop BDD | 外部行為與內部測試迴圈 | 行為介面／內外迴圈；§5.2/5.5，合併責任 | D L353	保留原處置；不強制全裝
+SRC04:method:1402	SRC04:L1402	SBE | 具體業務範例 | 行為介面／內外迴圈；§5.2/5.5，合併責任 | D L354	保留原處置；不強制全裝
+SRC04:method:1403	SRC04:L1403	TDD | 先測試、後實作 | 行為介面／內外迴圈；§5.2/5.5，合併責任 | D L360	保留原處置；不強制全裝
+SRC04:method:1404	SRC04:L1404	Property-DD | 系統不變量與屬性 | 橫向或條件能力；PACK 02–04，不另設流程 | D L361	保留原處置；不強制全裝
+SRC04:method:1405	SRC04:L1405	Type-DD | 型別與型別約束 | 橫向或條件能力；PACK 02–04，不另設流程 | D L362	保留原處置；不強制全裝
+SRC04:method:1406	SRC04:L1406	Security-DD | 安全需求與威脅模型 | 橫向或條件能力；PACK 02–04，不另設流程 | D L363	保留原處置；不強制全裝
+SRC04:method:1407	SRC04:L1407	EDD | AI 行為評估與品質指標 | 主核心；§5.1–2 / §5.5 | D L369	保留原處置；不強制全裝
+SRC04:method:1408	SRC04:L1408	VDD | 可驗證性與證據 | 橫向或條件能力；PACK 02–04，不另設流程 | D L370	保留原處置；不強制全裝
+SRC04:method:1409	SRC04:L1409	Context-DD | 任務、領域及環境上下文 | 橫向或條件能力；PACK 02–04，不另設流程 | D L371	保留原處置；不強制全裝
+SRC04:method:1410	SRC04:L1410	Harness-DD | 執行控制、工具、回饋迴圈 | 橫向或條件能力；PACK 02–04，不另設流程 | D L372	保留原處置；不強制全裝
+SRC04:method:1411	SRC04:L1411	Feedback-DD | 使用者及系統回饋 | 成果入口／回饋，按需實驗；PACK 01/04 | D L378	保留原處置；不強制全裝
+SRC04:method:1412	SRC04:L1412	Data-DD | 真實營運資料 | 成果入口／回饋，按需實驗；PACK 01/04 | D L379	保留原處置；不強制全裝
+SRC04:method:1413	SRC04:L1413	Experiment-DD | 實驗結果與因果驗證 | 成果入口／回饋，按需實驗；PACK 01/04 | D L380	保留原處置；不強制全裝
+SRC04:method:1418	SRC04:L1418	Iterative Development | 根據回饋反覆修正 | 核心切分／節奏；§5.4 | D L1548	保留原處置；不強制全裝
+SRC04:method:1419	SRC04:L1419	Incremental Development | 持續增加可運作的能力 | 核心切分／節奏；§5.4 | D L1549	保留原處置；不強制全裝
+SRC04:method:1420	SRC04:L1420	Small Batch Development | 降低每次變更與審查範圍 | 核心切分／節奏；§5.4 | D L1550	保留原處置；不強制全裝
+SRC04:method:1421	SRC04:L1421	Timeboxed Development | 固定探索或開發時間 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1551	保留原處置；不強制全裝
+SRC04:method:1422	SRC04:L1422	Continuous Flow / Kanban | 限制 WIP、改善交付流速 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1552	保留原處置；不強制全裝
+SRC04:method:1423	SRC04:L1423	Dual-Track Agile | 並行進行業務探索與工程交付 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1553	保留原處置；不強制全裝
+SRC04:method:1424	SRC04:L1424	Vertical Slicing | 端到端完整功能 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1559	保留原處置；不強制全裝
+SRC04:method:1425	SRC04:L1425	Thin Vertical Slicing | 最小可驗證的完整功能 | 核心切分／節奏；§5.4 | D L1560	保留原處置；不強制全裝
+SRC04:method:1426	SRC04:L1426	User Story Slicing | 將大型需求拆成小型故事 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1561	保留原處置；不強制全裝
+SRC04:method:1427	SRC04:L1427	Outcome / Value Slicing | 以可衡量業務成果決定邊界 | 核心切分／節奏；§5.4 | D L1562	保留原處置；不強制全裝
+SRC04:method:1428	SRC04:L1428	MVP / MLP | 驗證產品價值與使用體驗 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1563	保留原處置；不強制全裝
+SRC04:method:1429	SRC04:L1429	Tracer Bullet Development | 優先打通真實端到端技術路徑 | 核心切分／節奏；§5.4 | D L1571	保留原處置；不強制全裝
+SRC04:method:1430	SRC04:L1430	Walking Skeleton | 建立最小可執行系統與交付管線 | 核心切分／節奏；§5.4 | D L1572	保留原處置；不強制全裝
+SRC04:method:1431	SRC04:L1431	Technical Spike | 限時解決特定技術不確定性 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1573	保留原處置；不強制全裝
+SRC04:method:1432	SRC04:L1432	Proof of Concept / Prototyping | 驗證技術或產品假設 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1574	保留原處置；不強制全裝
+SRC04:method:1433	SRC04:L1433	Risk-First Development | 優先處理最可能阻礙交付的風險 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1575	保留原處置；不強制全裝
+SRC04:method:1434	SRC04:L1434	Vertical Slice Architecture（VSA） | 依使用案例組織程式碼 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1581	保留原處置；不強制全裝
+SRC04:method:1435	SRC04:L1435	DDD Bounded Context | 依業務語義與規則建立邊界 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1582	保留原處置；不強制全裝
+SRC04:method:1436	SRC04:L1436	Modular Monolith | 單一部署單元內的清楚模組 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1583	保留原處置；不強制全裝
+SRC04:method:1437	SRC04:L1437	Evolutionary Architecture | 可持續且受控的架構演進 | 核心切分／節奏；§5.4 | D L1584	保留原處置；不強制全裝
+SRC04:method:1438	SRC04:L1438	Incremental Refactoring | 小型、可驗證的結構改善 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1585	保留原處置；不強制全裝
+SRC04:method:1439	SRC04:L1439	Dependency-Aware Task Decomposition | 建立可執行任務及相依關係 | 核心切分／節奏；§5.4 | D L1593	保留原處置；不強制全裝
+SRC04:method:1440	SRC04:L1440	Parallel Agent Execution | 同時處理相容的獨立工作 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1594	保留原處置；不強制全裝
+SRC04:method:1441	SRC04:L1441	Worktree / Workspace Isolation | 防止 Agent 修改互相干擾 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1595	保留原處置；不強制全裝
+SRC04:method:1442	SRC04:L1442	Stacked Pull Requests | 拆分具有依賴關係的程式變更 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1596	保留原處置；不強制全裝
+SRC04:method:1443	SRC04:L1443	Trunk-Based Development | 頻繁整合小型程式變更 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1602	保留原處置；不強制全裝
+SRC04:method:1444	SRC04:L1444	Continuous Delivery | 隨時保持可發布狀態 | 核心切分／節奏；§5.4 | D L1603	保留原處置；不強制全裝
+SRC04:method:1445	SRC04:L1445	Progressive Delivery | 控制功能發布範圍與風險 | 核心切分／節奏；§5.4 | D L1604	保留原處置；不強制全裝
+SRC04:method:1446	SRC04:L1446	Strangler Fig Pattern | 逐步替換舊有系統功能 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1605	保留原處置；不強制全裝
+SRC04:method:1447	SRC04:L1447	Branch by Abstraction | 在不依賴長期功能分支下逐步替換實作 | 按風險與適用性；§5.4/5.7，不強制獨立流程 | D L1606	保留原處置；不強制全裝
+SRC04:method:1452	SRC04:L1452	Spec-to-Test | 需求規格、驗收條件 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2945	保留原處置；不強制全裝
+SRC04:method:1453	SRC04:L1453	Example-to-Test | 業務案例、Specification by Example | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2946	保留原處置；不強制全裝
+SRC04:method:1454	SRC04:L1454	Ontology-to-Test | 實體、關係、業務規則 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2947	保留原處置；不強制全裝
+SRC04:method:1455	SRC04:L1455	Model-Based Testing（MBT） | 狀態模型、行為模型 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2948	保留原處置；不強制全裝
+SRC04:method:1456	SRC04:L1456	Code-to-Test | 現有程式碼及實作 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2949	保留原處置；不強制全裝
+SRC04:method:1457	SRC04:L1457	Contract-to-Test | API、Schema、資料及工具契約 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2950	保留原處置；不強制全裝
+SRC04:method:1458	SRC04:L1458	Automated Unit Testing | 函式、類別及局部邏輯 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2956	保留原處置；不強制全裝
+SRC04:method:1459	SRC04:L1459	Automated Integration Testing | 元件及外部系統整合 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2957	保留原處置；不強制全裝
+SRC04:method:1460	SRC04:L1460	Automated Acceptance Testing | 業務驗收條件 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2958	保留原處置；不強制全裝
+SRC04:method:1461	SRC04:L1461	Contract Testing | 生產者與消費者介面 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2959	保留原處置；不強制全裝
+SRC04:method:1462	SRC04:L1462	End-to-End Testing（E2E） | 完整使用者及業務流程 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2960	保留原處置；不強制全裝
+SRC04:method:1463	SRC04:L1463	Regression Testing | 既有行為不被破壞 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2961	保留原處置；不強制全裝
+SRC04:method:1464	SRC04:L1464	Mutation Testing | 確認測試能發現人工缺陷 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2967	保留原處置；不強制全裝
+SRC04:method:1465	SRC04:L1465	Independent Verification | 避免實作與測試共用錯誤假設 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2968	保留原處置；不強制全裝
+SRC04:method:1466	SRC04:L1466	Test Oracle Engineering | 確定正確預期結果 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2969	保留原處置；不強制全裝
+SRC04:method:1467	SRC04:L1467	Tests-as-Data | 保存獨立、可重用的驗收資料 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2970	保留原處置；不強制全裝
+SRC04:method:1468	SRC04:L1468	Coverage Analysis | 發現未被測試的程式及需求 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2971	保留原處置；不強制全裝
+SRC04:method:1469	SRC04:L1469	Test Adequacy Analysis | 評估測試套件的實際驗證能力 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2972	保留原處置；不強制全裝
+SRC04:method:1470	SRC04:L1470	Property-Based Testing（PBT） | 驗證大量輸入下的不變量 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2978	保留原處置；不強制全裝
+SRC04:method:1471	SRC04:L1471	Fuzz Testing | 發現非預期輸入及安全缺陷 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2979	保留原處置；不強制全裝
+SRC04:method:1472	SRC04:L1472	Metamorphic Testing | 驗證輸入變換後的結果關係 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2980	保留原處置；不強制全裝
+SRC04:method:1473	SRC04:L1473	Differential Testing | 比較不同實作的結果 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2981	保留原處置；不強制全裝
+SRC04:method:1474	SRC04:L1474	Combinatorial Testing | 有效率地覆蓋條件組合 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2982	保留原處置；不強制全裝
+SRC04:method:1475	SRC04:L1475	Formal Verification | 以數學模型驗證特定性質 | 條件補充；不可取代硬性 Oracle 或自改預期；§5.5 | D L2983	保留原處置；不強制全裝
+SRC04:method:1476	SRC04:L1476	Automated Agent Evals | Agent 任務品質 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2991	保留原處置；不強制全裝
+SRC04:method:1477	SRC04:L1477	Trajectory Evaluation | 多步驟決策及工具行為 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2992	保留原處置；不強制全裝
+SRC04:method:1478	SRC04:L1478	Multi-turn Evaluation | 長對話、記憶及狀態一致性 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2993	保留原處置；不強制全裝
+SRC04:method:1479	SRC04:L1479	LLM-as-a-Judge | 語義、理由及回答品質 | 條件補充；不可取代硬性 Oracle 或自改預期；§5.5 | D L2994	保留原處置；不強制全裝
+SRC04:method:1480	SRC04:L1480	Agent Simulation Testing | 模擬使用者及真實業務環境 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2995	保留原處置；不強制全裝
+SRC04:method:1481	SRC04:L1481	Automated Red Teaming | 越權、Prompt Injection、資料外洩等風險 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L2996	保留原處置；不強制全裝
+SRC04:method:1482	SRC04:L1482	Data-Driven Testing | 以不同資料執行相同測試 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L3002	保留原處置；不強制全裝
+SRC04:method:1483	SRC04:L1483	Synthetic Test Data Generation | 建立安全且廣泛的測試資料 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L3003	保留原處置；不強制全裝
+SRC04:method:1484	SRC04:L1484	Test Fixtures & Factories | 建立可重複的初始狀態 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L3004	保留原處置；不強制全裝
+SRC04:method:1485	SRC04:L1485	Ephemeral Test Environments | 確保測試可重現、互不干擾 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L3005	保留原處置；不強制全裝
+SRC04:method:1486	SRC04:L1486	Service Virtualization | 模擬 ERP、CRM、API 等依賴 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L3006	保留原處置；不強制全裝
+SRC04:method:1487	SRC04:L1487	Record & Replay Testing | 重現真實互動及故障情境 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L3007	保留原處置；不強制全裝
+SRC04:method:1488	SRC04:L1488	Continuous Testing | 隨程式碼變更持續驗證 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L3013	保留原處置；不強制全裝
+SRC04:method:1489	SRC04:L1489	Automated Quality Gates | 阻止不合格變更 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L3014	保留原處置；不強制全裝
+SRC04:method:1490	SRC04:L1490	Test Impact Analysis | 決定變更影響哪些測試 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L3015	保留原處置；不強制全裝
+SRC04:method:1491	SRC04:L1491	Agentic Test Orchestration | 自動規劃、執行及分析測試 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L3016	保留原處置；不強制全裝
+SRC04:method:1492	SRC04:L1492	Self-Healing Test Automation | 修正測試定位器等維護問題 | 條件補充；不可取代硬性 Oracle 或自改預期；§5.5 | D L3017	保留原處置；不強制全裝
+SRC04:method:1493	SRC04:L1493	Test Harness Engineering | 統一管理測試工具、環境與權限 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L3018	保留原處置；不強制全裝
+SRC04:method:1494	SRC04:L1494	Trace-to-Test | 將真實問題轉成回歸案例 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L3024	保留原處置；不強制全裝
+SRC04:method:1495	SRC04:L1495	Trace-to-Eval | 將真實 AI 行為轉成評估資料 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L3025	保留原處置；不強制全裝
+SRC04:method:1496	SRC04:L1496	Continuous / Online Evaluation | 監測正式 AI 系統品質 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L3026	保留原處置；不強制全裝
+SRC04:method:1497	SRC04:L1497	Synthetic Monitoring | 定期執行關鍵業務流程 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L3027	保留原處置；不強制全裝
+SRC04:method:1498	SRC04:L1498	Shadow Testing | 在不影響正式決策下驗證新版本 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L3028	保留原處置；不強制全裝
+SRC04:method:1499	SRC04:L1499	Chaos / Resilience Testing | 驗證故障、逾時與恢復能力 | §5.5／§6.4，依已凍結分母；不默認全案執行 | D L3029	保留原處置；不強制全裝
+SRC04:method:1504	SRC04:L1504	Product Brief | 產品意圖與價值 | PACK 01；可合併／按需，非新增權威 | D L5063	保留原處置；不強制全裝
+SRC04:method:1505	SRC04:L1505	Problem Statement / Discovery Report | 業務痛點與根因 | PACK 01；可合併／按需，非新增權威 | D L5064	保留原處置；不強制全裝
+SRC04:method:1506	SRC04:L1506	Vision & Scope | 長期方向與範圍邊界 | PACK 01；可合併／按需，非新增權威 | D L5065	保留原處置；不強制全裝
+SRC04:method:1507	SRC04:L1507	Project Charter | 授權、責任、目標 | PACK 01；可合併／按需，非新增權威 | D L5066	保留原處置；不強制全裝
+SRC04:method:1508	SRC04:L1508	Outcome & Success Metrics | KPI、基準、目標及衡量方式 | PACK 01；可合併／按需，非新增權威 | D L5067	保留原處置；不強制全裝
+SRC04:method:1509	SRC04:L1509	BRD | 業務及組織需求 | PACK 02；可合併／按需，非新增權威 | D L5075	保留原處置；不強制全裝
+SRC04:method:1510	SRC04:L1510	PRD | 產品功能與使用者價值 | PACK 02；可合併／按需，非新增權威 | D L5076	保留原處置；不強制全裝
+SRC04:method:1511	SRC04:L1511	SRS | 功能及非功能需求 | PACK 02；可合併／按需，非新增權威 | D L5077	保留原處置；不強制全裝
+SRC04:method:1512	SRC04:L1512	FRD / Functional Specification | 具體系統行為 | PACK 02；可合併／按需，非新增權威 | D L5078	保留原處置；不強制全裝
+SRC04:method:1513	SRC04:L1513	Feature Specification | 單一可交付功能 | PACK 02；可合併／按需，非新增權威 | D L5079	保留原處置；不強制全裝
+SRC04:method:1514	SRC04:L1514	Domain Glossary | Ubiquitous Language | PACK 02；可合併／按需，非新增權威 | D L5087	保留原處置；不強制全裝
+SRC04:method:1515	SRC04:L1515	Domain Model / Context Map | DDD Bounded Context | PACK 02；可合併／按需，非新增權威 | D L5088	保留原處置；不強制全裝
+SRC04:method:1516	SRC04:L1516	Business Ontology Specification | 實體、關係、語義 | PACK 02；可合併／按需，非新增權威 | D L5089	保留原處置；不強制全裝
+SRC04:method:1517	SRC04:L1517	Business Rules & Invariants | 可驗證的領域限制 | PACK 02；可合併／按需，非新增權威 | D L5090	保留原處置；不強制全裝
+SRC04:method:1518	SRC04:L1518	State & Action Model | 合法狀態轉換與操作 | PACK 02；可合併／按需，非新增權威 | D L5091	保留原處置；不強制全裝
+SRC04:method:1519	SRC04:L1519	AS-IS / TO-BE Workflow | 業務流程改善 | PACK 02（體驗與設計交叉引用）；可合併／按需，非新增權威 | D L5099	保留原處置；不強制全裝
+SRC04:method:1520	SRC04:L1520	User Journey / Story Map | 使用者需求及切片 | PACK 02（體驗與設計交叉引用）；可合併／按需，非新增權威 | D L5100	保留原處置；不強制全裝
+SRC04:method:1521	SRC04:L1521	BPMN / Process Model | 流程、事件、角色 | PACK 02（體驗與設計交叉引用）；可合併／按需，非新增權威 | D L5101	保留原處置；不強制全裝
+SRC04:method:1522	SRC04:L1522	UX Specification / Wireframes | 互動行為與介面 | PACK 02（體驗與設計交叉引用）；可合併／按需，非新增權威 | D L5102	保留原處置；不強制全裝
+SRC04:method:1523	SRC04:L1523	Agent Workflow Specification | 工具、決策、人工核准 | PACK 02（體驗與設計交叉引用）；可合併／按需，非新增權威 | D L5103	保留原處置；不強制全裝
+SRC04:method:1524	SRC04:L1524	TDD / TDDoc | 特定技術方案 | PACK 03；可合併／按需，非新增權威 | D L5111	保留原處置；不強制全裝
+SRC04:method:1525	SRC04:L1525	SAD | 系統整體架構 | PACK 03；可合併／按需，非新增權威 | D L5112	保留原處置；不強制全裝
+SRC04:method:1526	SRC04:L1526	HLD | 元件與系統關係 | PACK 03；可合併／按需，非新增權威 | D L5113	保留原處置；不強制全裝
+SRC04:method:1527	SRC04:L1527	LLD | 介面、資料及實作細節 | PACK 03；可合併／按需，非新增權威 | D L5114	保留原處置；不強制全裝
+SRC04:method:1528	SRC04:L1528	ADR / RFC | 方案選擇、理由與取捨 | PACK 03；可合併／按需，非新增權威 | D L5115	保留原處置；不強制全裝
+SRC04:method:1529	SRC04:L1529	API / Tool Contract | OpenAPI、MCP、輸入輸出 | PACK 03（需求與治理交叉引用）；可合併／按需，非新增權威 | D L5125	保留原處置；不強制全裝
+SRC04:method:1530	SRC04:L1530	Data / Event Contract | Schema、品質及版本 | PACK 03（需求與治理交叉引用）；可合併／按需，非新增權威 | D L5126	保留原處置；不強制全裝
+SRC04:method:1531	SRC04:L1531	Constitution / Engineering Standards | 全域工程原則 | PACK 03（需求與治理交叉引用）；可合併／按需，非新增權威 | D L5127	保留原處置；不強制全裝
+SRC04:method:1532	SRC04:L1532	NFR / Quality Attribute Spec | 效能、可用性、可靠性 | PACK 03（需求與治理交叉引用）；可合併／按需，非新增權威 | D L5128	保留原處置；不強制全裝
+SRC04:method:1533	SRC04:L1533	Security & Policy Specification | 權限、威脅模型、禁止操作 | PACK 03（需求與治理交叉引用）；可合併／按需，非新增權威 | D L5129	保留原處置；不強制全裝
+SRC04:method:1534	SRC04:L1534	`AGENTS.md` / Project Context | 工程指令與文件索引 | 橫向 Context/Harness，PACK 03/04；可合併／按需，非新增權威 | D L5137	保留原處置；不強制全裝
+SRC04:method:1535	SRC04:L1535	Steering / Rules Files | 持久化工程上下文 | 橫向 Context/Harness，PACK 03/04；可合併／按需，非新增權威 | D L5138	保留原處置；不強制全裝
+SRC04:method:1536	SRC04:L1536	`SKILL.md` / Agent Skills | 專業工作流程與知識 | 橫向 Context/Harness，PACK 03/04；可合併／按需，非新增權威 | D L5139	保留原處置；不強制全裝
+SRC04:method:1537	SRC04:L1537	Tool / MCP Configuration | 可用工具與系統整合 | 橫向 Context/Harness，PACK 03/04；可合併／按需，非新增權威 | D L5140	保留原處置；不強制全裝
+SRC04:method:1538	SRC04:L1538	Harness Policies / Hooks | 自動驗證與執行控制 | 橫向 Context/Harness，PACK 03/04；可合併／按需，非新增權威 | D L5141	保留原處置；不強制全裝
+SRC04:method:1539	SRC04:L1539	Implementation Plan | 技術路徑及交付順序 | PACK 04；可合併／按需，非新增權威 | D L5151	保留原處置；不強制全裝
+SRC04:method:1540	SRC04:L1540	Slice / Story Specification | 最小功能交付單元 | PACK 04；可合併／按需，非新增權威 | D L5152	保留原處置；不強制全裝
+SRC04:method:1541	SRC04:L1541	Task Graph / Task Manifest | Agent 任務執行 | PACK 04；可合併／按需，非新增權威 | D L5153	保留原處置；不強制全裝
+SRC04:method:1542	SRC04:L1542	Change Proposal / Delta Spec | Living Spec 演進 | PACK 04；可合併／按需，非新增權威 | D L5154	保留原處置；不強制全裝
+SRC04:method:1543	SRC04:L1543	Technical Spike Record | 不確定性、實驗及決策 | PACK 04；可合併／按需，非新增權威 | D L5155	保留原處置；不強制全裝
+SRC04:method:1544	SRC04:L1544	Acceptance Specification | ATDD、BDD、Spec-to-Test | PACK 04（引用核准需求，Oracle 受保護）；可合併／按需，非新增權威 | D L5163	保留原處置；不強制全裝
+SRC04:method:1545	SRC04:L1545	Test Plan / Test Specification | 測試範圍及策略 | PACK 04（引用核准需求，Oracle 受保護）；可合併／按需，非新增權威 | D L5164	保留原處置；不強制全裝
+SRC04:method:1546	SRC04:L1546	Tests-as-Data / Test Oracles | 獨立驗收契約 | PACK 04（引用核准需求，Oracle 受保護）；可合併／按需，非新增權威 | D L5165	保留原處置；不強制全裝
+SRC04:method:1547	SRC04:L1547	Eval Specification / Dataset | EDD、Agent Evals | PACK 04（引用核准需求，Oracle 受保護）；可合併／按需，非新增權威 | D L5166	保留原處置；不強制全裝
+SRC04:method:1548	SRC04:L1548	Traceability & Evidence Report | 需求到交付的證據鏈 | PACK 04（引用核准需求，Oracle 受保護）；可合併／按需，非新增權威 | D L5167	保留原處置；不強制全裝
+SRC04:method:1549	SRC04:L1549	Release Plan / Go-live Checklist | 正式交付 | PACK 04；可合併／按需，非新增權威 | D L5175	保留原處置；不強制全裝
+SRC04:method:1550	SRC04:L1550	Deployment / Rollback Plan | 風險控制 | PACK 04；可合併／按需，非新增權威 | D L5176	保留原處置；不強制全裝
+SRC04:method:1551	SRC04:L1551	Operations Runbook | 監控、事故及恢復 | PACK 04；可合併／按需，非新增權威 | D L5177	保留原處置；不強制全裝
+SRC04:method:1552	SRC04:L1552	Handover / Enablement Pack | 客戶接手與採用 | PACK 04；可合併／按需，非新增權威 | D L5178	保留原處置；不強制全裝
+SRC04:method:1553	SRC04:L1553	Outcome & Learning Report | KPI、回饋、下一輪改善 | PACK 04；可合併／按需，非新增權威 | D L5179	保留原處置；不強制全裝
+SRC04:legacy:1561	SRC04:L1561	R01 | RECP 只顯示 Execution、ORSP 只顯示 Requirements、OVQP 只顯示 Plan/Report | T01/T03；原 legacy-specific 責任不繼承 | O0 L233	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1562	SRC04:L1562	R02 | 固定施工步驟、治理壓過成果 | T07/T25；原 legacy-specific 責任不繼承 | O0 L234	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1563	SRC04:L1563	R03 | 多套 SPEC / 雙重基線、三包循環覆寫 | T04；原 legacy-specific 責任不繼承 | O0 L235	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1564	SRC04:L1564	R04 | 原權責消失／三包物理過拆 | T25；原 legacy-specific 責任不繼承 | O0 L236	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1565	SRC04:L1565	R05 | Host service readiness 未通，PEP fail；候選全域連坐 HOLD | T11–13；原 legacy-specific 責任不繼承 | O0 L237	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1566	SRC04:L1566	R06 | plugin list/metadata 成功但 available/installed 空、add not found | T05/T06；原 legacy-specific 責任不繼承 | O0 L238	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1567	SRC04:L1567	R07 | 原生子 Agent 宣稱等同獨立 Reviewer | T08/T09；原 legacy-specific 責任不繼承 | O0 L239	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1568	SRC04:L1568	R08 | validator 只驗結構、假綠、手工報告掩蓋缺失 | T16–23；原 legacy-specific 責任不繼承 | O0 L240	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1569	SRC04:L1569	R09 | OpenSpec 工具存在或 exit0 冒充產品全驗 | T04/T26；原 legacy-specific 責任不繼承 | O0 L241	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1570	SRC04:L1570	R10 | raw 候選可讀即宣稱權利/完整性 | T26；原 legacy-specific 責任不繼承 | O0 L242	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1571	SRC04:L1571	R11 | 公開 commit 當成產品通過 | T29/T30；原 legacy-specific 責任不繼承 | O0 L243	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1572	SRC04:L1572	R12 | 將工具用時推算成本收益、宣稱優於原生 | T28；原 legacy-specific 責任不繼承 | O0 L244	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1573	SRC04:L1573	R13 | bytes/line endings 不一致，舊證據沿用 | T19/T23；原 legacy-specific 責任不繼承 | O0 L245	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1574	SRC04:L1574	R14 | 恢復後重做、重試無效、未知副作用再次執行 | T15/T24；原 legacy-specific 責任不繼承 | O0 L246	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1575	SRC04:L1575	R15 | 低風險 Bugfix 仍全量產出、每步 approval | T25；原 legacy-specific 責任不繼承 | O0 L247	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1576	SRC04:L1576	R16 | 全部外部工具、平台、語義、版本一起升級 | T25/T26；原 legacy-specific 責任不繼承 | O0 L248	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1577	SRC04:L1577	R17 | 上游版本、CR、法定審核被名稱自動豁免 | T13/T21；原 legacy-specific 責任不繼承 | O0 L249	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1582	SRC04:L1582	N-01 | N-01 BLOCK：Oracle 兩次改寫且 freeze 無 hash | T09/T19；原 legacy-specific 責任不繼承 | O0 L1293	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1583	SRC04:L1583	N-02 | N-02 BLOCK：舊 receipts/manifest/summary 不同 identity | T18/T19/T23；原 legacy-specific 責任不繼承 | O0 L1294	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1584	SRC04:L1584	N-03 | N-03 BLOCK：Session copy ≠ W | T11；原 legacy-specific 責任不繼承 | O0 L1295	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1585	SRC04:L1585	N-04 | N-04 BLOCK：ACC-007 AST call whitelist／immutability 未實作 | T11/T12；原 legacy-specific 責任不繼承 | O0 L1296	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1586	SRC04:L1586	N-05 | N-05 BLOCK：REQ-007/ACC-007/Oracle flag refusal 衝突 | T09/T12；原 legacy-specific 責任不繼承 | O0 L1297	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1587	SRC04:L1587	N-06 | N-06 BLOCK：rollback 只有 hash 無 copy | T15/T30；原 legacy-specific 責任不繼承 | O0 L1298	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1588	SRC04:L1588	N-07 | N-07 BLOCK：N/A 分母與權威不一致 | T16/T17；原 legacy-specific 責任不繼承 | O0 L1299	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1589	SRC04:L1589	N-08 | N-08 trace gap | T03；原 legacy-specific 責任不繼承 | O0 L1300	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1590	SRC04:L1590	N-09 | N-09 receipt excerpt/forbidden tokens 缺 | T21/T23；原 legacy-specific 責任不繼承 | O0 L1301	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1591	SRC04:L1591	N-10 | N-10 negative classes 與 runner cases 不一致 | T17；原 legacy-specific 責任不繼承 | O0 L1302	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1592	SRC04:L1592	N-11 | N-11 stale open_findings subject | T22；原 legacy-specific 責任不繼承 | O0 L1303	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1593	SRC04:L1593	N-12 | N-12 policy timestamp/identity | T13/T19；原 legacy-specific 責任不繼承 | O0 L1304	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1594	SRC04:L1594	N-13 | N-13 error codes 說明不完整 | T04/T18；原 legacy-specific 責任不繼承 | O0 L1305	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1595	SRC04:L1595	N-14 | N-14 BLOCK：baseline 同版改寫 | T19；原 legacy-specific 責任不繼承 | O0 L1306	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1600	SRC04:L1600	V01 | `latest_review()` 不再單純取最後一筆；同 kind/scope/subject exact match、合法 supersession、blocking findings closure | T22；原 legacy-specific 責任不繼承 | O0 L1314	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1601	SRC04:L1601	V02 | Review currentness 不以 filesystem mtime 判定，使用 immutable refs＋可信事件順序及適用期限 | T19；原 legacy-specific 責任不繼承 | O0 L1315	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1602	SRC04:L1602	V03 | Review receipt 完整解析、type/schema/producer/role/scope/authority/subject、raw ref 驗證 | T21；原 legacy-specific 責任不繼承 | O0 L1316	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1603	SRC04:L1603	V04 | `check_admission` 以實際受權 Receiver/Host receipt、nonce、scope、grant/expiry、policy digest、effective enforcement 為依據 | T13/T21；原 legacy-specific 責任不繼承 | O0 L1317	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1604	SRC04:L1604	V05 | `check_result` 合取本 scope 所需前置 predicates（PI/CONTRACT/admission/actual PEP）與五維及 raw | T21/T29；原 legacy-specific 責任不繼承 | O0 L1318	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1605	SRC04:L1605	V06 | raw parse/provenance/checksum、實際 expected-vs-observed 與 normalized verdict 一致；不能只驗 nonempty | T18；原 legacy-specific 責任不繼承 | O0 L1319	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1606	SRC04:L1606	V07 | `required_machine_tests()` missing 不是成功預設；必要清冊由可信端提供 | T16；原 legacy-specific 責任不繼承 | O0 L1320	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1607	SRC04:L1607	V08 | expected actual IDs 精確集合（含唯一性、scope/ownership）、合法額外 robustness tests 另列 | T17；原 legacy-specific 責任不繼承 | O0 L1321	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1608	SRC04:L1608	V09 | manifest 列完整影響功能資產（SKILL.md、frontmatter、references、scripts、manifest、依賴等），raw bytes digest | T19/T23；原 legacy-specific 責任不繼承 | O0 L1322	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1609	SRC04:L1609	V10 | `build_run_record.py` 不根據文件存在升格；只索引 actual receipts/verified verdict；缺真准入為 null/HOLD | T21；原 legacy-specific 責任不繼承 | O0 L1323	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1610	SRC04:L1610	V11 | `run_p01.py` 禁止同 label 覆寫/刪舊 raw；run ID unique、temp→原子發布、保護存儲及 index | T23；原 legacy-specific 責任不繼承 | O0 L1324	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1611	SRC04:L1611	V12 | AST/heuristic scan 僅是其中一項 verifier，按原條款實作 call/import 檢查與 effect probes，保護 holdout | T09/T10/T12；原 legacy-specific 責任不繼承 | O0 L1325	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1616	SRC04:L1616	CR-01 | PARTIAL/HOLD：已有 scoped delegation intent 與公開 checkpoint 授權；D01–D12 正式 scope/Owner policy、H1/H2/H3、P3+、MSC external adjudication、BR-02／舊權威變更 | CR-03/15；原 legacy-specific 責任不繼承 | O0 L2138	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1617	SRC04:L1617	CR-02 | MISSING：785 切片、206 GRP 邊界、原 19 machine families、所有 legacy exact IDs/atom dispositions、OAEA scope 全量語義閉合 | CR-01/02；原 legacy-specific 責任不繼承 | O0 L2139	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1618	SRC04:L1618	CR-03 | PARTIAL/HOLD：raw 候選 56/48 hash observed；8 skill 原始 provenance/rights/full parity、第三方 exact pins/license/dependency/identity | CR-05；原 legacy-specific 責任不繼承 | O0 L2140	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1619	SRC04:L1619	CR-04 | PARTIAL/HOLD：已讀回公開施工 Repo；私人部署與帳戶/Host capability、四包 cross-plugin invoke 或同源 projection 未證 | CR-03/04；原 legacy-specific 責任不繼承 | O0 L2141	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1620	SRC04:L1620	CR-05 | BLOCKED：native provisioning startup failure；Host scope、read-only Reviewer、protected policy/acceptance/oracle、per-path enforcement 與 Git metadata 隔離 | CR-04/06；原 legacy-specific 責任不繼承 | O0 L2142	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1621	SRC04:L1621	CR-06 | NOT_EXECUTED：完整三 schema、semantic validator、原 first-fail compatibility | CR-06；原 legacy-specific 責任不繼承 | O0 L2143	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1622	SRC04:L1622	CR-07 | PARTIAL：Repo/checkpoint 已讀回；ruleset/branch protection/runner/action pin/readback 與 CI full suite 未執行 | CR-06/11；原 legacy-specific 責任不繼承 | O0 L2144	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1623	SRC04:L1623	CR-08 | NOT_EXECUTED：三 Golden Pilots、A01–14/TST-01–36、真實 outcome/repair/recovery/failure/installation | CR-11；原 legacy-specific 責任不繼承 | O0 L2145	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1624	SRC04:L1624	CR-09 | MISSING：正式 independent authority/release/production evidence、P3+ scoped operation token | CR-06/08；原 legacy-specific 責任不繼承 | O0 L2146	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1625	SRC04:L1625	CR-10 | UNVERIFIED：所有技術主張兩獨立來源、ISO/IEEE 等全文/最新適用版本、精確命名等價 | CR-10；原 legacy-specific 責任不繼承 | O0 L2147	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1626	SRC04:L1626	CR-11 | UNVERIFIED：兩個月熱度增量、成熟社群一致認可、成本/成功率、零試錯保證 | CR-09/11；原 legacy-specific 責任不繼承 | O0 L2148	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1627	SRC04:L1627	CR-12 | MISSING：舊 TQAEP 正式英文展開／原部分身份鏈 exact fields；D2/D3 耐久、A/B OPS 效果等能力 | CR-07/13；原 legacy-specific 責任不繼承 | O0 L2149	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1628	SRC04:L1628	CR-13 | 未執行：長期更新/回復、撤銷與實際世界未知效果 | CR-14；原 legacy-specific 責任不繼承 | O0 L2150	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1629	SRC04:L1629	CR-14 | PARTIAL/HOLD：四 marker metadata 觀測，discovery/install fail；四包 T02 discovery/asset 及跨包 Composition 實測、同源投影 parity；後續單包遷移相容性 | CR-04；原 legacy-specific 責任不繼承 | O0 L2151	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1630	SRC04:L1630	CR-15 | UNVERIFIED：精選原樣 Skill/Refs 完整依賴、觸發衝突、APM build-only 是否省工、精確第三方版本 | CR-05；原 legacy-specific 責任不繼承 | O0 L2152	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1631	SRC04:L1631	CR-16 | PARTIAL：MVP Blueprint 候選已編製、尚未核定；Skeleton r1 已物化及消費（本版未直接取得全文），未接受結案、首條四包 runnable slice、完整後續功能範圍凍結 | CR-11/15；原 legacy-specific 責任不繼承 | O0 L2153	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1632	SRC04:L1632	CR-17 | PARTIAL/HOLD：r2 歷史截短 r1(1) 原檔缺失；前輪 raw 候選已取得，原權利與全量 parity 未證，本版未直接取得 raw；先前來源對照未逐原子覆核 | CR-01/02；原 legacy-specific 責任不繼承 | O0 L2154	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1633	SRC04:L1633	CR-18 | UNVERIFIED：Master r3 與本 MVP r3 的 Owner scoped ratification；2026 portable/Codex local/Creator 實體 manifest 及帳戶權限 | CR-04/15；原 legacy-specific 責任不繼承 | O0 L2155	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1634	SRC04:L1634	CR-19 | NOT_EXECUTED：可信 required denominator、受保護 oracle/validator 與 PR 改寫防護、實際 CI checkout pin/runner | CR-06/08；原 legacy-specific 責任不繼承 | O0 L2156	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1635	SRC04:L1635	CR-20 | PARTIAL：MVP 專屬工件已編製，T01 尚未凍結實際 fixture/原子 mapping/既有 Skeleton 原文及受影響裁決，T03 全 validator/包裝及 P01 實跑未完成 | CR-11/15；原 legacy-specific 責任不繼承 | O0 L2157	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1636	SRC04:L1636	CR-21 | PARTIAL/HOLD（承接 Skeleton r1 L1283 的 Repo acceptance-tracking 引用）：可見完整討論匯出、原全冊 byte/index 已讀；不可見聊天與原子覆核、Public Skills raw 歷史缺失；前輪 56/48 候選在場，權威/權利未閉合 | CR-01/02；原 legacy-specific 責任不繼承 | O0 L2158	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1637	SRC04:L1637	CR-22 | OPEN/HOLD（承接 Skeleton r1 L1284 的 Repo acceptance-tracking 引用）：T02 exact native permission/config、trusted runner/receipts、四包 real route、T05 protected oracle/fault/rollback 未合格；已保存 startup/marker failure | CR-04/06/11；原 legacy-specific 責任不繼承 | O0 L2159	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1642	SRC04:L1642	UP-01 | OSAEA 名稱已由 U 裁決；整體 machine namespace/aliases/Repo/Host identity 尚未掃描，UNVERIFIED | CR-02/04；原 legacy-specific 責任不繼承 | O0 L2171	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1643	SRC04:L1643	UP-02 | OAEA parent 原件/TQAEP 正式英文/原 MP authorization/原 S/M/K 等 exact raw 缺失／partial | CR-01/02；原 legacy-specific 責任不繼承 | O0 L2172	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1644	SRC04:L1644	UP-03 | 785 slices/206 GRP/full legacy atom-level equivalence 未完成 | CR-01/02；原 legacy-specific 責任不繼承 | O0 L2173	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1645	SRC04:L1645	UP-04 | BR-02、實體拓撲、schema/digest equivalence、mandatory procedure/adaptive 未核定 | CR-02/15；原 legacy-specific 責任不繼承 | O0 L2174	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1646	SRC04:L1646	UP-05 | 真實 Repo/HEAD/dirty/approval/authority/currentness 未讀回 | CR-03；原 legacy-specific 責任不繼承 | O0 L2175	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1647	SRC04:L1647	UP-06 | Host provisioning/service readiness/script-start/PEP；原故障未重驗 | CR-03/04；原 legacy-specific 責任不繼承 | O0 L2176	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1648	SRC04:L1648	UP-07 | Creator/discovery、原 plugin not found、4 actual functional packs/roles/surface unknown | CR-04；原 legacy-specific 責任不繼承 | O0 L2177	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1649	SRC04:L1649	UP-08 | outcome feedback 是否能由原 schema fields 完整承載、full validator、protected Oracle 未實測 | CR-06/11；原 legacy-specific 責任不繼承 | O0 L2178	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1650	SRC04:L1650	UP-09 | 原 Public Skills raw 56/48 provenance/rights/完整性，donor exact pins/license/dependencies/NOTICE | CR-05；原 legacy-specific 責任不繼承 | O0 L2179	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1651	SRC04:L1651	UP-10 | OpenSpec newer version exact compatibility/global install/lock/archive 未實測；已觀測 tool subset 不等完整 | CR-05；原 legacy-specific 責任不繼承 | O0 L2180	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1652	SRC04:L1652	UP-11 | Codex Goals flags/availability/stop/revocation、native subagent isolation、durability 未實測 | CR-07；原 legacy-specific 責任不繼承 | O0 L2181	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1653	SRC04:L1653	UP-12 | OVQP actual 5-dimension/dual-source/protected verifier/P01–03、legacy Campaign/DEV/OPS proof | CR-06/11；原 legacy-specific 責任不繼承 | O0 L2182	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1654	SRC04:L1654	UP-13 | CI current ruleset/expected App/runner/pin/lock/preimage，private plan/merge_group unknown | CR-08；原 legacy-specific 責任不繼承 | O0 L2183	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1655	SRC04:L1655	UP-14 | 2026 網路主張未全部達雙獨立實證，完整影片/標準條款/來源日期/口碑/熱度未確認 | CR-10；原 legacy-specific 責任不繼承 | O0 L2184	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1656	SRC04:L1656	UP-15 | Benchmark 未測，缺 matched trials、實際成本及無人值守收益 | CR-09/11；原 legacy-specific 責任不繼承 | O0 L2185	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1657	SRC04:L1657	UP-16 | 跨 Session unknown effect、checkpoint lease/reconcile、evidence freshness、scope rollback 未實測 | CR-14；原 legacy-specific 責任不繼承 | O0 L2186	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1658	SRC04:L1658	UP-17 | 四包正式私人安装、三端、actual external independent authority/release/production，未實測 | CR-04/06/11；原 legacy-specific 責任不繼承 | O0 L2187	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+SRC04:legacy:1659	SRC04:L1659	UP-18 | 未取得 Unified Plugin 合格 MVP 及適用 CR；spx/Ralph/GSD/APM/Agents API/其他新工具無適配證明 | CR-05/07；原 legacy-specific 責任不繼承 | O0 L2188	保留相容風險／負測；原 legacy 資產 MISSING，無歷史資格
+CTRL01:EP01	CTRL01:L96	EP01 | 名稱／多平行架構 | PA-ASE Stack=PA-ASES；Greenfield；一 Portable Core、兩入口 | SRC01 434–452、SRC03 D01/07；SRC08 17605 起	採用上位裁決；變更須 impact/CR；不代表額外授權
+CTRL01:EP02	CTRL01:L97	EP02 | DD/EDD | ODD 主導、EDD 四軌回饋；SDD 唯一規格；DDD/Ontology 按領域；BDD/ATDD/TDD 協作 | SRC01 669–815、SRC03 D03	採用上位裁決；變更須 impact/CR；不代表額外授權
+CTRL01:EP03	CTRL01:L98	EP03 | 先 Master 或先裝工具 | 先最薄意圖、scope、驗收及唯讀探測；准入、核准、最小安裝實測後編制 Master | SRC01 4096–4197、4950–5019 vs SRC02 P0/P1	採用上位裁決；變更須 impact/CR；不代表額外授權
+CTRL01:EP04	CTRL01:L99	EP04 | 工具主導文檔 | 四 PACK 是內容與權威；Native baseline→OpenSpec first trial→Spec Kit conditional；一 Writer | SRC01 4373–4567、SRC03 D05/D09	採用上位裁決；變更須 impact/CR；不代表額外授權
+CTRL01:EP05	CTRL01:L100	EP05 | 全裝 vs 最小必要 | Native foundation 必需；OpenSpec/Matt/Superpowers 為精選候選；其餘按實證缺口 | SRC01 4201–4371、SRC03 §4	採用上位裁決；變更須 impact/CR；不代表額外授權
+CTRL01:EP06	CTRL01:L101	EP06 | WI/Runbook/ECP 重複 | 本檔整合 ECP/SOP/WI/Runbook/Prompt；歷史文件保留，只一操作權威 | SRC01 4569–4711、4945–5020	採用上位裁決；變更須 impact/CR；不代表額外授權
+CTRL01:EP07	CTRL01:L102	EP07 | PB 與 B 工作波重疊 | PB 細化 B0 與 B1/B2 前置；Codex 只補未完成、過期或不同環境工作，不重新編制 Master | SRC01 4715–4739、SRC03 §2	採用上位裁決；變更須 impact/CR；不代表額外授權
+CTRL01:EP08	CTRL01:L103	EP08 | Work/Codex 同時施工 | Work 唯一 PB 主控；Codex 接手後唯一正式施工主控；必要唯讀探針可委派，不共寫 | SRC01 4179–4189、SRC03 D08/P2	採用上位裁決；變更須 impact/CR；不代表額外授權
+CTRL01:EP09	CTRL01:L104	EP09 | 目標預檢循環依賴 | 未實測 Codex 不得稱 BOOTSTRAP_READY；可交 PREPARED_FOR_TARGET_PREFLIGHT 限定接手，只補預檢，門檻成立再開工 | 本輪操作化，基於 SRC01 PB-G04/06/09、SRC03 G03	採用上位裁決；變更須 impact/CR；不代表額外授權
+CTRL01:EP10	CTRL01:L105	EP10 | 一次核准與最後藍圖未出 | P1a 凍結安裝/資源授權；P1b 只確認未決實質需求與最終 baseline，不重複授權；既有明確委派可在其範圍內確認並記錄 | SRC02 §2、SRC01 4950–5019；本輪消歧	採用上位裁決；變更須 impact/CR；不代表額外授權
+CTRL01:EP11	CTRL01:L106	EP11 | 自驗收 vs 獨立 | Maker 自檢、fresh-context reviewer、真正受保護 runner 三者分開；無可信根 HOLD | SRC03 §5.3、SRC01 4866–4892	採用上位裁決；變更須 impact/CR；不代表額外授權
+CTRL01:EP12	CTRL01:L107	EP12 | 測試分母漏項/撞 ID | SRC04 §6.4 實含 T01–T30，SRC03 文字只到 T29；T30 不刪。Slice S01–12、領域 S01–12、舊 AC-xxx、新 ACxx 以來源命名空間區分 | 本輪原件核查；附錄 B	採用上位裁決；變更須 impact/CR；不代表額外授權
+CTRL01:EP13	CTRL01:L108	EP13 | 領域 PoC 是否首版必做 | 預設建議完整 GPT 版含 PoC0、PoC1/2 合成；如 Owner 事前明示限縮為工程工具，僅 scoped qualified，領域未驗證；兩產品實盤/完整 OS 另案 | SRC03 L47、§5.2	採用上位裁決；變更須 impact/CR；不代表額外授權
+CTRL01:EP14	CTRL01:L109	EP14 | 自舉退出 | 移除一次性 scaffolding，不重造永久 provider；合格 vN 做候選 vN+1、獨立驗收及回滾；不熱改信任根 | SRC03 D13/§5.4	採用上位裁決；變更須 impact/CR；不代表額外授權
+CTRL01:EP15	CTRL01:L110	EP15 | fde-handoff vs fde-deliver | 使用 blueprint-compile、fde-execute、fde-assure、fde-deliver，前者為歷史別名 | SRC01 2020–2033、SRC03 D06	採用上位裁決；變更須 impact/CR；不代表額外授權
+CTRL01:EP16	CTRL01:L111	EP16 | GPT 首版與 Hermes | GPT 先結案；Hermes 另案，獨立宿主 conformance；不預設 /todo_list、Profile Team 是指令 | SRC03 D14/§7	採用上位裁決；變更須 impact/CR；不代表額外授權
+CTRL01:EP17	CTRL01:L112	EP17 | 工具收益與時間 | 配對 A/B 同條件，缺口 C；不以人氣、測試數或報告篇幅當成果；未量測如實 HOLD/NOT_MEASURED | SRC03 §4、SRC04 G07	採用上位裁決；變更須 impact/CR；不代表額外授權
+CTRL01:EP18	CTRL01:L113	EP18 | 文件格式及核准效力 | 單 MD 是本次交付；實際 repo/原生工具可拆文件；交付責任不等實體檔數，歷史文件不刪；候選非 grant | 本輪操作化；SRC01 4661–4677	採用上位裁決；變更須 impact/CR；不代表額外授權
+SRC03:D01	SRC03:L31	D01 | PA-ASE Stack，內部 PA-ASES | Owner 已明示名稱；唯一體系，不建平行 PA-AEA/PA-ASES 產品	歷史；EP01–18 衝突時以上位為準
+SRC03:D02	SRC03:L32	D02 | A0 工程前提；A1 DD、A2 切分、A3 驗收、A4 文檔、A5 工具；A6 運行保障 | 設計視圖，不是七服務	歷史；EP01–18 衝突時以上位為準
+SRC03:D03	SRC03:L33	D03 | ODD 成果主導、EDD 評估回饋、SDD 唯一正式規格；DDD/Ontology 按領域、BDD 橫向、ATDD/TDD 雙迴圈 | ODD/EDD 不得凌駕硬性契約、授權；EDD 四軌（工程 Agent、產品 Agent、領域成果、運行可靠性）	歷史；EP01–18 衝突時以上位為準
+SRC03:D04	SRC03:L34	D04 | IID、小批次、Outcome/Thin Vertical Slice、DAG、Walking Skeleton/Tracer Bullet、按需 Spike/PoC | 不強制固定 P0/MVP 獨立工程；一次委派完整目標	歷史；EP01–18 衝突時以上位為準
+SRC03:D05	SRC03:L35	D05 | 四邏輯 PACK（原意成果、領域需求、架構契約、實作驗證交付） | 一個 Writer；來源帳冊、核准規格、執行 plan、證據分權，不複製 spec/tasks	歷史；EP01–18 衝突時以上位為準
+SRC03:D06	SRC03:L36	D06 | 兩入口：Blueprint Compiler（blueprint-compile）；Autonomous Builder/FDE STACK（fde-execute、fde-assure、fde-deliver） | fde-handoff 為歷史別名，不另造 Skill；1+3 為薄封裝目標；RDM/RDR/IAPM/IRRQ 責任保留，不強制四 Plugin	歷史；EP01–18 衝突時以上位為準
+SRC03:D07	SRC03:L37	D07 | 一 Portable Core、GPT adapters（Chat/Work/Codex 各自探測）、Hermes 後續 | Shared Skills/refs/contracts/profiles；不自建 Coding Runtime、Scheduler、Spec Engine 或通用 Orchestrator	歷史；EP01–18 衝突時以上位為準
+SRC03:D08	SRC03:L38	D08 | Native Codex 為施工主控，Work 跨工具／資料；原生 Goal、subagents、worktrees 按環境支援 | 同一 scope 只有一施工主控；不同工作區不等安全隔離	歷史；EP01–18 衝突時以上位為準
+SRC03:D09	SRC03:L39	D09 | 外部 Seed：Native baseline → OpenSpec 作首選框架實測；Matt 精選需求/領域/切片；Superpowers 精選除錯/完成檢查 | 永久重用與臨時 scaffolding 分離；不必移除成熟外部依賴；OpenSpec/Spec Kit 二選一；原生 Markdown 可滿足時不強裝	歷史；EP01–18 衝突時以上位為準
+SRC03:D10	SRC03:L40	D10 | GStack/Playwright QA 按需；BMAD TEA、Spec Kit、GSD/BMAD Loop 只補已證缺口 | 不全裝、不建立第二控制器；外部版本/來源/license/security/pins 先准入	歷史；EP01–18 衝突時以上位為準
+SRC03:D11	SRC03:L41	D11 | DSVT SBT/IBT、受保護 Oracle、獨立 verifier、五維 JQ | OVE/RCV/IAQA/GACA/EIFS 全適用硬條件合取；LLM judge、Maker 自報、測試數/coverage 不作唯一證據	歷史；EP01–18 衝突時以上位為準
+SRC03:D12	SRC03:L42	D12 | 三 Runtime（Engineering、Qualification、Product），General/Quant/Semantic Profiles | 產品各自權威狀態/憑證；Quant synthetic/paper、Semantic 受控 synthetic，禁止未授權真實行動	歷史；EP01–18 衝突時以上位為準
+SRC03:D13	SRC03:L43	D13 | Bootstrap B0–B7、Self-hosting、last-known-good、乾淨重建、Bootstrap Exit | 先外部 Seed 建立最薄候選，由合格 vN 建立 vN+1；獨立信任根永久保留	歷史；EP01–18 衝突時以上位為準
+SRC03:D14	SRC03:L44	D14 | GPT 首版先合格、Hermes B8 後移植 | GPT 與 Hermes 各自資格，無自動跨端宣告；兩個完整領域產品另案	歷史；EP01–18 衝突時以上位為準
+SRC03:D15	SRC03:L45	D15 | 本次 WI/Runbook 是操作層；先 Work 收斂唯一 Master 並批次取得授權，再 Codex 施工 | 避免 Owner 反覆手工傳輸、逐切片貼 Prompt；必要 UI 停點須精確說明	歷史；EP01–18 衝突時以上位為準
+SRC04:DEC01	SRC04:L93	DEC01 | PA-FDE／PA-AEA → PA-ASE Stack；AEA 是內部 Reference Architecture；FDE STACK 是入口 | D09、D11 §1/5/26；ASE 為軟體工程學科，Stack 為工具能力，Factory 為運作模式	Greenfield 設計背景；依 EP 決定優先序
+SRC04:DEC02	SRC04:L94	DEC02 | SDD-first → ODD 主導、EDD 引導；SDD 保持規格權威 | D01、D09、D11 §8	Greenfield 設計背景；依 EP 決定優先序
+SRC04:DEC03	SRC04:L95	DEC03 | PA-FDE v1 七 Skills → v2/v3 三 FDE Skills＋一 Compiler Skill | D05/D06、D08 §24、D11 §19；不自造 Runtime	Greenfield 設計背景；依 EP 決定優先序
+SRC04:DEC04	SRC04:L96	DEC04 | OSAEA 四 Plugin＋四實體工件＋三 schema → 兩個私人入口、四 PACK 邏輯、四角色分離 | D10 vs D11 §4/19；排除 sunk cost，不繼承 legacy ABI	Greenfield 設計背景；依 EP 決定優先序
+SRC04:DEC05	SRC04:L97	DEC05 | OSAEA W0–W7 Recovery、A/TST、P01–03 → 新 Greenfield G/T、PoC0/1/2 | D11 §4/20/21；舊 failure 成負測，不聲稱關閉原案	Greenfield 設計背景；依 EP 決定優先序
+SRC04:DEC06	SRC04:L98	DEC06 | 重型多框架競賽 → A 原生 vs B 精選整合；失敗才做單缺口對照 | D06/D07→D08 §7–10、D11 §20	Greenfield 設計背景；依 EP 決定優先序
+SRC04:DEC07	SRC04:L99	DEC07 | 所有標準任務 OpenSpec → 一個 Writer；兩個大型 Greenfield 目標預設 OpenSpec，小工具 native Markdown，Brownfield existing-only | D10 §17、D11 §11/12；不強制遷移/第二 SDD	Greenfield 設計背景；依 EP 決定優先序
+SRC04:DEC08	SRC04:L100	DEC08 | Matt full pipeline、GStack full ship → 精選 Grilling/Domain/Slice/TDD、QA-only；Superpowers 除錯/完成檢查 | D07/D08、D10 §18–20、D11 §12；不載第二主流程、不自發發布	Greenfield 設計背景；依 EP 決定優先序
+SRC04:DEC09	SRC04:L101	DEC09 | BMAD Loop/GSD 當首要大專案 runtime → 條件候選 | D06/D07→D11 §12；先 native 能力實測；BMAD Loop v6/v7 相容仍 CR-07	Greenfield 設計背景；依 EP 決定優先序
+SRC04:DEC10	SRC04:L102	DEC10 | 單一評估分數/自驗收 → 雙軌 EDD＋DSVT＋五維 JQ＋受保護 Oracle | D03/D07/D09/D10/D11；硬 gate 不可抵銷	Greenfield 設計背景；依 EP 決定優先序
+SRC04:DEC11	SRC04:L103	DEC11 | 全量 Master／大量固定文檔 → 四 PACK 可合併/拆分＋按需 Context＋最小充分規格 | D04/D09/D10/D11；不省略適用責任	Greenfield 設計背景；依 EP 決定優先序
+SRC04:DEC12	SRC04:L104	DEC12 | 通用 FDE → General、Quantitative、Semantic Fabric Profiles | D11 §13–18；Profile 非新 runtime	Greenfield 設計背景；依 EP 決定優先序
+SRC04:DEC13	SRC04:L105	DEC13 | 一鍵過夜＝無條件成功 → 單次啟動有界循環、真實 checkpoint、明確 BLOCKED | D05/D06/D09/D11 §22；不保證 Host/額度或過夜完成	Greenfield 設計背景；依 EP 決定優先序
+SRC04:DEC14	SRC04:L106	DEC14 | 兩產品先建共享底座 → independent-first / interop-later | D11 §18；真交易獨立權限域	Greenfield 設計背景；依 EP 決定優先序
+SRC04:DEC15	SRC04:L107	DEC15 | 研究熱度即成熟 → 定性初選，評論總量未取得、實際效果交 PoC | D08 §2/32、D11 §25、U0；不能補造統計	Greenfield 設計背景；依 EP 決定優先序
+SRC04:DEC16	SRC04:L108	DEC16 | 所有源文件當現行規範 → 分域 source atoms，保留來源與拒採理由 | U0、D11、O0 §3；X1 缺原件，CR-01	Greenfield 設計背景；依 EP 決定優先序

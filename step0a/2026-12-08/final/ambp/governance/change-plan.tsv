@@ -1,0 +1,35 @@
+path	change_type	reason	source	gate	req	change_authority
+Blueprint Compiler / blueprint-compile	ADD / proposed	自然語言→四 PACK 與增量	SRC04:§5.8	G01/G02	REQ-024	openspec/changes/build-private-ase-stack
+Builder / fde-execute	ADD / proposed	真宿主有界執行及回復	SRC05:REQ-006	G03/G04	REQ-006	openspec/changes/build-private-ase-stack
+Builder / fde-assure	ADD / proposed	組織雙來源驗證，不自簽	CTRL01:EP11	G05	REQ-012	openspec/changes/build-private-ase-stack
+Builder / fde-deliver	ADD / proposed	同版私裝及繁中交付	CTRL01:EP15	G06/G10	REQ-001	openspec/changes/build-private-ase-stack
+Quant adapter / synthetic	ADD / proposed	point-in-time、paper、對帳	SRC06:R20–23	G08	REQ-016	openspec/changes/build-private-ase-stack
+Semantic adapter / synthetic	ADD / proposed	world state→受控 action→replay	SRC06:R24–26	G09	REQ-017	openspec/changes/build-private-ase-stack
+blueprint/BLUEPRINT.md	ADD / SUBSTITUTED_CANONICAL	現用 MASTER-BLUEPRINT.md， 不新增第二閱讀權威	SRC04:L1332	G01	REQ-002	openspec/changes/build-private-ase-stack
+blueprint/01-intent-outcomes.md	ADD / RETAINED_CANDIDATE	同路徑 PACK01，候選原意與評估規約	SRC04:L1333	G01	REQ-002,REQ-016	openspec/changes/build-private-ase-stack
+blueprint/02-domain-ontology-requirements.md	ADD / SUBSTITUTED_CANONICAL	現用 blueprint/02-domain-requirements.md，只索引唯一 OpenSpec 行為	SRC04:L1334	G02	REQ-004,REQ-010	openspec/changes/build-private-ase-stack
+blueprint/03-architecture-contracts.md	ADD / RETAINED_CANDIDATE	同路徑 PACK03；合約設計不等真 runtime	SRC04:L1335	G02	REQ-003,REQ-013	openspec/changes/build-private-ase-stack
+blueprint/04-implementation-verification.md	ADD / RETAINED_CANDIDATE	同路徑 PACK04；施工未執行	SRC04:L1336	G02	REQ-011,REQ-012	openspec/changes/build-private-ase-stack
+blueprint/OWNER-REVIEW.md	ADD / SUBSTITUTED_CANONICAL	現用 AMBP-RESULT.md 唯一 PB-D11 繁中結果，不另造結果狀態	SRC04:L1337	G01	REQ-001	openspec/changes/build-private-ase-stack
+blueprint/EXECUTION.md	ADD / SUBSTITUTED_CANONICAL	現用 BOOTSTRAP-START.md、grant 與唯一 tasks 消費實權，不把文檔當授權	SRC04:L1338	G03	REQ-013	openspec/changes/build-private-ase-stack
+AGENTS.md	ADD / B3_PLANNED	依 S04 安裝宿主時在真目標提供最小原生上下文，不另設主控	SRC04:L1339	G03	REQ-009	openspec/changes/build-private-ase-stack
+plugins/blueprint-compiler/skills/blueprint-compile/SKILL.md	ADD / B3_PLANNED	S04/S05 的真 Chat 安裝、正反觸發及交接；格式依真宿主	SRC04:L1340	G03	REQ-024	openspec/changes/build-private-ase-stack
+plugins/fde-stack/skills/fde-execute/SKILL.md	ADD / B3_PLANNED	S04/S05 的真宿主入口；不授執行權	SRC04:L1341	G04	REQ-006	openspec/changes/build-private-ase-stack
+plugins/fde-stack/skills/fde-assure/SKILL.md	ADD / B3_PLANNED	S04/S09 的驗收介面；不持信任根或簽核身份	SRC04:L1342	G05	REQ-012	openspec/changes/build-private-ase-stack
+plugins/fde-stack/skills/fde-deliver/SKILL.md	ADD / B3_PLANNED	S04/S10 的私交付、停止/回復入口；不授正式發布	SRC04:L1343	G06	REQ-001,REQ-025	openspec/changes/build-private-ase-stack
+plugins/fde-stack/references/	ADD_AS_NEEDED / SCOPED_PLANNED	S02/S04 僅同源 references，按真宿主所需匯出	SRC04:L1344	G03	REQ-019,REQ-021	openspec/changes/build-private-ase-stack
+openspec/	CONDITIONAL / CANDIDATE_PINNED	現用固定 2.0.0 及單一 change；無第二 spec writer，未 sync/archive	SRC04:L1345	G02	REQ-010	openspec/changes/build-private-ase-stack
+contracts/	ADD_AS_NEEDED / SCOPED_PLANNED	S03/S06 在批准的產品 repo 物化最小合約，不複製行為規格	SRC04:L1346	G02	REQ-004,REQ-005	openspec/changes/build-private-ase-stack
+scripts/ci.sh	ADD / SCOPED_PLANNED	S05/S08 候選煙霧入口；等真目標 OS 選原生腳本，不強制 shell、不授資格	SRC04:L1347	G04	REQ-007,REQ-012	openspec/changes/build-private-ase-stack
+.github/workflows/candidate-ci.yml	ADD / CONDITIONAL_PLANNED	B2 僅在批准適用 GitHub CI 時採用；candidate job 只讀，非可信、不發資格	SRC04:L1348	G04	REQ-012,REQ-013	openspec/changes/build-private-ase-stack
+private-trust-root/frozen/	SEPARATE_TRUST / NOT_PROVISIONED	B2 前只能設計；B2 依獨立真權限核准後閉合凍結	SRC04:L1349	G05	REQ-007,REQ-012	真獨立受保護 runner/權威（未取得），OpenSpec 僅描述責任
+private-trust-root/verifier/check_record.py	OPTIONAL / HOLD	B2 先查現有可信檢查器，可復用不自造；只檢查，不簽發	SRC04:L1350	G05	REQ-012	真獨立受保護 runner/權威（未取得），OpenSpec 僅描述責任
+private-trust-root/verifier/test_check_record.py	OPTIONAL / HOLD	B2 在可信隔離面校準，合成資料不得授正式 PASS	SRC04:L1351	G05	REQ-012	真獨立受保護 runner/權威（未取得），OpenSpec 僅描述責任
+private-trust-root/.github/workflows/trusted-record.yml	CONDITIONAL / HOLD	B2 條件式可信紀錄工作流，不是發布流程；無真身份保持未取得	SRC04:L1352	G10	REQ-012,REQ-013	真獨立受保護 runner/權威（未取得），OpenSpec 僅描述責任
+private-trust-root/runs/	SEPARATE_TRUST / NOT_PROVISIONED	B2/B4 由真獨立 runner 留同件原始觀測、一般 Maker 不可寫	SRC04:L1353	G05	REQ-007,REQ-012	真獨立受保護 runner/權威（未取得），OpenSpec 僅描述責任
+delivery/START-HERE.md	ADD / B3_B7_PLANNED	S10 產生實際使用啟動入口（非本輪 AMBP BOOTSTRAP 設計入口）	SRC04:L1354	G06	REQ-001,REQ-025	openspec/changes/build-private-ase-stack
+delivery/USER-GUIDE.md	ADD / B3_B7_PLANNED	S10 真宿主繁中非工程指南；含停、恢復與卸載	SRC04:L1355	G06	REQ-001,REQ-025,REQ-027	openspec/changes/build-private-ase-stack
+delivery/ACCEPTANCE-REPORT.md	ADD / B7_PLANNED	S09 資格/原始證明，S10 同件只消費不自簽	SRC04:L1356	G06	REQ-012,REQ-025	openspec/changes/build-private-ase-stack
+delivery/KNOWN-LIMITATIONS.md	ADD / B7_PLANNED	S10 收件列實際 scope、限制和未驗；不預填說成功	SRC04:L1357	G06	REQ-001,REQ-025	openspec/changes/build-private-ase-stack
+quantitative/	SEPARATE_REPO / SYNTHETIC_PILOT_ONLY	S06 按合成/獲准紙上各自裁決；正式獨立 Repo 或交易另案	SRC04:L1358	G08	REQ-016	openspec/changes/build-private-ase-stack
+semantic-fabric/	SEPARATE_REPO / SYNTHETIC_PILOT_ONLY	S06 獨立隔離合成 action；實體設備與完整獨立 Repo 另案	SRC04:L1359	G09	REQ-017	openspec/changes/build-private-ase-stack

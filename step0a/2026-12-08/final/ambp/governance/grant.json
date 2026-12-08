@@ -1,0 +1,190 @@
+{
+  "record_type": "OWNER_DELEGATION_RECORD_NOT_PLATFORM_GRANT",
+  "grant_id": "PA-ASES-AMBP-REPAIR/OWNER-THREAD-2026-12-06",
+  "issuer": "本對話唯一真人 Owner",
+  "agent": "GPT APP Native Codex sole controller and delegated recorder",
+  "event_ref": "Codex thread 01a246fb-ccbb-78e3-a513-22d6313f20a5 · 本次啟動訊息（啟動 PA-ASES-AMBP-REPAIR；我是全系統唯一真人 Owner/issuer）",
+  "observed_by_agent_taipei": "2026-12-06T00:24:32.4368569+08:00",
+  "scope": [
+    "根內保全來源、研究、隔離寫候選、同版檢測與交件",
+    "符合修補控制包 §6.1 才可由代理記錄既定 scope 的同版核准與啟用",
+    "PB/B1 僅合法補缺；PB/B1 完成才進 B2；本任務不做 B3–B7"
+  ],
+  "root": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace",
+  "host": "GPT APP Native Codex Local",
+  "revision": "2026.12.08-local.5-step0a",
+  "candidate_spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+  "approved_target": {
+    "approval_ref": "governance/approval.json",
+    "approval_id": "PA-ASES-AMBP-REPAIR/OWNER-APPROVAL-2026-12-06-12H",
+    "revision": "2026.12.08-local.5-step0a",
+    "sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+    "scope": "private AMBP design baseline and candidate delivery; not product qualification, not PB4, not B2/B3–B7, not public/live"
+  },
+  "activation_event": {
+    "event": "ACTIVATE_LOCAL_CANDIDATE",
+    "approval_ref": "governance/approval.json",
+    "revision": "2026.12.08-local.5-step0a",
+    "sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+    "scope": "new root PA-ASES_AMBP/ACTIVE-TARGET.json pointer created; existing local.1 manifest/snapshot and originals untouched",
+    "observed_taipei": "2026-12-06T23:05:00+08:00",
+    "rollback": "restore prior root pointer bytes; local.2/local.3 untouched"
+  },
+  "actual_permission": "本回合 functions.request_permissions 實回 scope=turn；只准 local.4 與本任務工作區寫入，網路未授予。原件、local.2、local.3 與既有主用指標保留不動。",
+  "expiry": "Owner 明示 12 小時續跑；保守觀測起點台北 2026-12-06 21:56:00，最晚 2026-12-07 09:56:00 或更早平台上限。此為本次更適用時限；不重設帳戶配額、同根因策略或 Seed。",
+  "revoke": "本對話 Owner 或平台撤回即停止新效果並讀回已發生狀態",
+  "budgets": {
+    "extra_cost_ntd": 0,
+    "same_root_cause_distinct_strategies_max": 2,
+    "account_quota_remaining": "UNKNOWN",
+    "concurrent_native_subagents_max": 3,
+    "plan": "同一根內 EXECPLAN.md 持久續行；原 native goal usageLimited，不重設"
+  },
+  "denied": [
+    "改原件或 local.2",
+    "安裝/更新",
+    "對外寫/公開/傳私料",
+    "付費/交易/設備",
+    "全域設定或權限繞行",
+    "降低驗收／冒簽",
+    "提前 B3–B7"
+  ],
+  "control_package_digest": "1cb90af28b64de3b1e4ed456b38f23c41e365d3a2071a060e880a1f5ef40d265",
+  "continuation_event": {
+    "event_ref": "同 Codex 對話 Owner 訊息：用戶授權你，必須繼續依照「PA-ASES_AMBP_修補升級_啟動薄PROMPT」，對前輪任務結果，進行必要的續跑，本次續跑的最長時限為2小時。",
+    "observed_start_taipei": "2026-12-06T10:57:15+08:00",
+    "latest_wall_taipei": "2026-12-06T12:57:15+08:00",
+    "does_not_extend_product_scope": true,
+    "native_goal_on_entry": "usageLimited",
+    "actual_agents": "native fresh-context read-only; main is sole Writer",
+    "platform_permission_scope": "turn"
+  },
+  "six_hour_continuation_event": {
+    "event_ref": "同對話 Owner 明示依 PA-ASES_AMBP_修補升級_啟動薄PROMPT 對前輪未完成進度必要續跑，最長 6 小時",
+    "observed_first_operation_taipei": "2026-12-06T16:52:00.8543483+08:00",
+    "conservative_window_start_taipei": "2026-12-06T16:51:00+08:00",
+    "latest_taipei": "2026-12-06T22:51:00+08:00",
+    "does_not_extend_product_scope": true,
+    "permission_scope": "turn",
+    "prior_write_permission_expired_and_observed_deny": true
+  },
+  "twelve_hour_continuation_event": {
+    "event_ref": "同對話 Owner 明示依薄 PROMPT 與控制包以受治理、收斂 Harness Loop 續跑，最長 12 小時，直到完成或真阻斷",
+    "observed_start_taipei": "2026-12-06T21:56:00+08:00",
+    "latest_taipei": "2026-12-07T09:56:00+08:00",
+    "does_not_extend_product_scope": true,
+    "permission_scope": "turn",
+    "prior_six_hour_window_expired": true
+  },
+  "product_claim": null,
+  "github_protected_qualification_event": {
+    "event_ref": "同對話 Owner 授權：以 Native Computer Use 接管已登入 GitHub 管理介面，完成 shw097-team/PA-ASES 一次性初始化、安全配置與受限 Maker 身份建立；不建立每輪 Owner 簽核",
+    "admin_scope": "僅 PA-ASES 專屬設定（ruleset／environment／fine-grained PAT），不改 Organization 全域政策或其他 repo",
+    "result": {
+      "ruleset_id": "28904758",
+      "environment_id": "29804955229",
+      "maker_pat": "fine-grained, Contents/PR/Actions only",
+      "admin_endpoints": "403 for Maker",
+      "authorization_ended": true
+    },
+    "does_not_extend_product_scope": true
+  },
+  "final_bootstrap_continuation_event": {
+    "event_ref": "同對話 Owner：繼續執行 Minimal Trust Root & Final Bootstrap Closure，完成必要前置後立即結案，不啟動 B3–B7",
+    "authorized": [
+      "B2 freeze by attested protected qualification",
+      "necessary PB/B1/B2 delta closure",
+      "approved version activation and delivery"
+    ],
+    "not_authorized": [
+      "B3–B7 product construction",
+      "product qualification claims",
+      "installing/updating tools",
+      "publishing private sources"
+    ],
+    "scope_label": "PRE_BOOTSTRAP_HOLD until Work/Chat host probes close",
+    "product_claim": null
+  },
+  "host_probe_event": {
+    "event_ref": "Owner 產出並貼入 Work／Chat 最薄探針；兩宿主各回十欄實測，Work 檔案由 Codex Local 獨立复核",
+    "observed_taipei": "2026-12-07T11:36:12+08:00",
+    "probe_ids": [
+      "AMBP-HOSTPROBE-2026-12-07-WORK",
+      "AMBP-HOSTPROBE-2026-12-07-CHAT"
+    ],
+    "result": {
+      "PB-G04": "PASS_WITH_LIMITS",
+      "PB-G06": "PASS_WITH_LIMITS",
+      "bootstrap": "BOOTSTRAP_READY"
+    },
+    "does_not_start_b3": true
+  },
+  "trust_root_hardening_event": {
+    "event_ref": "Owner 追加：T1 信任邊界最終閉合、T2 正式凍結、T3 定案交付；並追加授權使用 Maker 憑證做隔離實測",
+    "observed_taipei": "2026-12-07T12:25:31+08:00",
+    "changes": [
+      "bypass-free trust-root ruleset 28907936",
+      "environment branch policy trust-root",
+      "workflow hardened",
+      "Maker Actions read-only",
+      "obsolete protection flag removed"
+    ],
+    "empirical_finding": "A user-level bypass authorised the Maker PAT (same user) to update and delete trust-root; the bypass list was therefore emptied and the tests repeated as DENIED 422.",
+    "new_evidence": {
+      "run": "47748606029",
+      "receipt_sha256": "58a0ccde41a953de74cc542f8b8dcdb0f14673c606add437fc7b7824a6d00cb7",
+      "attestation_signature_verified": true
+    },
+    "does_not_start_b3": true
+  },
+  "autonomous_qualification_event": {
+    "event_ref": "Owner 委派：解除每次需 Owner 觸發的缺口，Maker 可無人值守完成可信驗收閉環",
+    "observed_taipei": "2026-12-07T13:53:14+08:00",
+    "design": "repository_dispatch on main -> reusable workflow pinned on trust-root (job_workflow identity in the attestation certificate)",
+    "evidence": {
+      "run": "47759314085",
+      "receipt_sha256": "6b58b075e856df27746fb74dbe6482438a140631a36c8e251e7417701ba06106",
+      "chain": "Fulcio v1 root",
+      "set": true,
+      "checkpoint": true,
+      "inclusion_proof": "index mismatch (platform defect)"
+    },
+    "owner_action_per_run": false,
+    "does_not_start_b3": true
+  },
+  "executable_acceptance_event": {
+    "event_ref": "Owner 委派：完成正式可執行驗收閉合（真實 good/bad、四個負例、receipt 綁定）",
+    "observed_taipei": "2026-12-07T14:18:20+08:00",
+    "result": {
+      "run": "47762244680",
+      "result_manifest_sha256": "d16dfca99b3c75d42252b4219106495d8b05333371c549cdcad0204b2a72e556",
+      "receipt_sha256": "b782a7d590fef5268e64ca9f789ffaa5ab43060bb5aea165da6281a00dbd52e0",
+      "verdict": "PASS",
+      "behaviour": "good 9/9; bad detected exactly on SRC06:T-RAW",
+      "metamorphic_negatives": 4,
+      "extended_calibration": "13/13"
+    },
+    "owner_action_per_run": false,
+    "does_not_start_b3": true
+  },
+  "promotion_event": {
+    "event": "PROMOTE_TO_PRIMARY_AND_AUTHORIZE_CONSTRUCTION",
+    "event_ref": "Owner 訊息：把新版 PA-ASES_AMBP 升格和宣達成為主用 + 授權可進行施工",
+    "observed_taipei": "2026-12-07T14:36:16+08:00",
+    "subject": {
+      "revision": "2026.12.08-local.5-step0a",
+      "manifest": "governance/manifest.json",
+      "spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c"
+    },
+    "effects": [
+      "唯一主用指標已指向本版",
+      "B3 施工已授權（於新 session 執行）",
+      "產品仍未被建造，product_claim=null"
+    ],
+    "not_effects": [
+      "不宣稱任何產品功能已實作或已驗收",
+      "不勾 12 個產品 tasks",
+      "不重用過期 grant"
+    ]
+  }
+}

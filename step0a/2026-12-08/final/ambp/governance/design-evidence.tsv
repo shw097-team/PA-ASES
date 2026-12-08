@@ -1,0 +1,263 @@
+source	subject	original_detail	disposition
+SRC06:L55	Decision	歷史差異 | 本次處置及來源	歷史裁決；EP01–18 優先
+SRC06:L57	C01	FDE Stack／v2／v3 vs PA-AEA vs OSAEA | PA-AEA 2.0 為方法及設計視圖；OSAEA 優先作實現候選。不得另建競爭產品。D1:17121–17150,17371–17418；D2:1847–1857,1936–2001	歷史裁決；EP01–18 優先
+SRC06:L58	C02	兩個新插件 vs 既有四包 vs Unified | 保留 RDM/RDR/IAPM/IRRQ，兩個 Owner 入口只是 UX；Unified post-MVP；若無既有資產才走薄層 Greenfield。D1:16439–16556；D2:3014–3066	歷史裁決；EP01–18 優先
+SRC06:L59	C03	OpenSpec 強制預設 vs 條件式 | 既有 Writer 優先；無成熟 Writer 的複雜增量工程可優先實測 OpenSpec；不並行 Spec Kit Writer。D1:16800–16836；D2:1141–1156,2987–3010	歷史裁決；EP01–18 優先
+SRC06:L60	C04	PA-AEA 四 PACK vs OSAEA 四工件 | 內容視圖／權威責任正交；不複製四份權威。D1:16325–16429；D2:2531–2609	歷史裁決；EP01–18 優先
+SRC06:L61	C05	ODD＋SDD vs ODD＋EDD | 保留 ODD 成果主導、EDD 品質回饋，SDD 正式約束；JQ 不被 EDD 取代。D1:16122–16266,16626–16685；D2:2272–2395	歷史裁決；EP01–18 優先
+SRC06:L62	C06	A1–A5 vs A6 | A6 是新增運行保障視圖，不是新平台或第六個 Plugin。D2:3070–3152	歷史裁決；EP01–18 優先
+SRC06:L63	C07	W0–W7 vs W0–W8 | 原 OSAEA Waves 不改名；新領域切片另用 DW 編號；若無原件不得猜原 ID 細節。D1:17332–17370；D2:3249–3310	歷史裁決；EP01–18 優先
+SRC06:L64	C08	O2D-PoC／50 案例 vs Golden Pilots／原 TST | O2D 補充 Owner UX，不替代 P01–P03、T01–T09、原 A/TST 分母；先恢復既有證據。D1:12539–12783,17260–17330	歷史裁決；EP01–18 優先
+SRC06:L65	C09	Subagent／獨立 Session vs 自驗收 | Fresh context 只是降低偏差；必須加真實隔離、oracle、CI、獨立報告與負向測試。D1:10218–10233,11364–11498,16476–16520；D2:846–882	歷史裁決；EP01–18 優先
+SRC06:L66	C10	單一 Owner vs 多 principal | 不建企業 IAM 流程，但執行身分／交易憑證／驗收權限隔離。D2:2129–2141,2223–2268	歷史裁決；EP01–18 優先
+SRC06:L67	C11	統一語義世界 vs 同一 Runtime | 共享契約與唯讀事件；兩產品權威狀態、憑證、資料庫獨立。D2:2912–2971	歷史裁決；EP01–18 優先
+SRC06:L68	C12	單一 MD vs progressive disclosure | 本交付單檔；實作按需切出投影，不每次全載，不另造來源權威。D2:886–1047；U0	歷史裁決；EP01–18 優先
+SRC06:L69	C13	最熱門工具 vs 最低磨合 | 以 capability/authority 適配、可重現與 license/security 作硬門檻；熱度只作 tie-break。D1:12223–12538；D2:1457–1474	歷史裁決；EP01–18 優先
+SRC06:L294	Entity	權威／必要欄位 | 關係	本體與跨域最小契約；兩產品實作延期
+SRC06:L296	OwnerIntent	Owner 原文、source_locator、intent_id、版本、狀態 | derives Outcome/Requirement；原文不可覆寫	本體與跨域最小契約；兩產品實作延期
+SRC06:L297	Outcome／Requirement	Writer、id、revision、source、scope、acceptance refs、hard/soft | maps Behavior/Acceptance；一項 canonical definition	本體與跨域最小契約；兩產品實作延期
+SRC06:L298	Candidate	repository identity、commit/tree、dependency/manifest digest、artifact digest、baseline digest | produced by run；qualified by evidence	本體與跨域最小契約；兩產品實作延期
+SRC06:L299	Profile	profile_id、version、risk、applicable requirement IDs、contracts、gates | selects methods/providers，不能放寬共用 hard gate	本體與跨域最小契約；兩產品實作延期
+SRC06:L300	Run/Attempt	run_id、attempt_id、parent、subject、principal、host、budget、status | append-only Evidence/Review/Checkpoint；不可覆蓋失敗	本體與跨域最小契約；兩產品實作延期
+SRC06:L301	Admission	receiver identity、scope、candidate/baseline、capability、expiry、verified origin | permits authorized action；由真實 host 而非 Agent 產生	本體與跨域最小契約；兩產品實作延期
+SRC06:L302	AcceptanceCase/Oracle	test_id、expected outcome、inputs、scope、版本及 digest、review authority | validated by trusted runner；maker 只能讀取適用公開部分	本體與跨域最小契約；兩產品實作延期
+SRC06:L303	Evidence/Review/Finding	raw ref/digest、run/attempt、subject、scope、checker、timestamp/sequence、result、supersession | 未閉合 finding 阻斷；合法 supersession 才失效	本體與跨域最小契約；兩產品實作延期
+SRC06:L304	ProductAction/State/Event	event id、identity、expected version、idempotency key、source、時間、receipt | proposes → authorizes → attempts → observes → reconcile	本體與跨域最小契約；兩產品實作延期
+SRC06:L314	Context	Entities/Events | 規則與權威	本體與跨域最小契約；兩產品實作延期
+SRC06:L316	Market Data	Instrument、Venue、TradingCalendar、DataVendor、Observation、CorporateAction、UniverseSnapshot | 原始供應商資料 immutable；canonical instrument ID、交易日曆、可得時間、來源/授權、版本；調整價/原價與 corporate action 明確區分	本體與跨域最小契約；兩產品實作延期
+SRC06:L317	Research	Hypothesis、DatasetSnapshot、Feature、Factor、StrategyVersion、Experiment、Benchmark、Metric | 不可使用未來資料；封存 OOS、walk-forward、trial count、成本、參數穩健與失敗結果保留	本體與跨域最小契約；兩產品實作延期
+SRC06:L318	Portfolio/Risk	AccountSnapshot、Position、Cash、Exposure、RiskPolicy、LimitVersion、RiskDecision | 確定性計算；幣別／價格／數量／精度明確；限額未核准或狀態未知 deny；不能由 LLM 改限額	本體與跨域最小契約；兩產品實作延期
+SRC06:L319	Order/Execution	TradeIntent、Order、ClientOrderId、BrokerOrderId、Fill、Cancel、Reject、Reconciliation | broker/exchange 回報為外部事實；本地 ledger 對帳；未知 submit/cancel outcome 停止重送、查詢交易場所；partial fills 與手續費獨立記錄	本體與跨域最小契約；兩產品實作延期
+SRC06:L320	Ops/Reporting	Run、Alert、Trace、Replay、Statement、Incident | 研究報告、paper/shadow/live 分清楚；保留 source/dataset/model/strategy/environment/evidence digests	本體與跨域最小契約；兩產品實作延期
+SRC06:L328	Context	Entities/Events | 規則與權威	本體與跨域最小契約；兩產品實作延期
+SRC06:L330	Personal Knowledge	Person、Project、Document、Resource、Concept、SourceRecord、Observation | canonical ID、名稱別名、權威來源、個人資料分類、版本及可撤銷來源	本體與跨域最小契約；兩產品實作延期
+SRC06:L331	Ontology Registry	EntityType、RelationType、Constraint、OntologyVersion、Migration | 唯一 canonical ontology；映射只讀；SHACL 或 property graph validator 驗證，不代表授權	本體與跨域最小契約；兩產品實作延期
+SRC06:L332	World State	Claim、Fact、Hypothesis、IntendedState、TemporalRelation、Conflict | Observed Fact、Derived Fact、Hypothesis、Intended State 四類不得混同；互斥來源顯式 conflict；不將閉世界未知當否定事實	本體與跨域最小契約；兩產品實作延期
+SRC06:L333	Agent Memory	Episode、MemoryRecord、Provenance、RetentionPolicy | 抽取模型輸出為候選；來源、不可信內容隔離；不直接寫權威事實、授權或規格	本體與跨域最小契約；兩產品實作延期
+SRC06:L334	Action & Policy	Tool、Principal、ActionProposal、ActionContract、Permission、ActionReceipt | 可機器驗證輸入、preconditions、scope、expiry、action risk、expected state version；由真正 PEP 強制	本體與跨域最小契約；兩產品實作延期
+SRC06:L335	Durable Work	Goal、Task、WorkflowRun、Checkpoint、ExternalEffect、Incident | 支援 resume、去重、失敗與回滾/補償（如果可行），不聲稱任意外部服務 exactly-once	本體與跨域最小契約；兩產品實作延期
+SRC06:L528	選型路由	具體候選 | 判定／降級	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L530	多資產、事件驅動與細粒度執行	NautilusTrader | 先用穩定、pinned 版本實測 data adapter、replay、reconciliation；RC 不作 live 預設	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L531	股票／期貨／選擇權、多市場研究	QuantConnect LEAN | 驗證市場、Broker、授權、現實成交模型、語言/本地執行成本	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L532	主要加密資產策略	Freqtrade | 驗證交易所支援、dry-run、lookahead、費用及限制；CCXT 只在必要時使用，不繞過 engine	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L533	快速研究	DuckDB/Polars/Parquet；vectorbt 擇需 | 不以向量回測取代事件／成交驗證；資料 lock/dataset manifest	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L534	AI research	TradingAgents 精選能力／已有 Agent SDK | 只用研究、新聞、多視角假設、結構化結果；不讓多 Agent 辯論取代量化研究有效性或風控	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L540	級別	允許 | Gate／禁止	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L542	Q0 Research Only	公開/已授權資料唯讀、offline fixture | 不用交易金鑰、不交易、不宣稱收益	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L543	Q1 Historical Backtest	鎖定 dataset/strategy/engine/cost、歷史回測 | 時序及可復現基本門檻；模擬不等於 live	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L544	Q2 Independent Validation	封存 OOS、walk-forward、基準、survivorship、多重試驗與模型污染檢查 | G-QUANT，未核准效益/統計門檻則結果待觀察	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L545	Q3 Paper	測試/模擬帳戶、模擬資金、故障、對帳 | 獨立憑證、明確非 live、paper 事件負向測試	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L546	Q4 Shadow	經授權實時行情、影子決策，不送單 | 真實行情 freshness、事件及策略漂移；無 live write 權限	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L547	Q5 Live Qualification	評估候選版本、授權、風控、恢復與風險 policy | 所有前置必要證據、明確真實資金授權、Broker 實際限制；沒有任一項就 HOLD	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L548	Q6 Controlled Live Runtime	僅經核准 candidate 及限制範圍的正式產品運行 | G-LIVE＋實際外部 PEP；無 live secret 於 Coding Agent；未知狀態先 reconcile，故障安全停止	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L560	Plane	能力 | 候選重用／責任	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L562	Owner Interaction	中文自然語言、目標、授權、回饋 | 已有私人 UI/agent runtime；不強制自造桌面 OS	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L563	Cognitive	planning/reasoning、context assembly、Agent memory、task/goal | OpenClaw 優先適配 PoC；若不能外置 authoritative state/policy，LangGraph/適合 SDK	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L564	Semantic World Fabric	ontology registry、identity、KG、temporal world state、events/provenance、constraints | Neo4j/Graphiti 路線或 RDF/OWL/SHACL 路線；一 canonical ontology	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L565	Action & Policy	contracts、preconditions、policy、risk、state transitions | 既有 native policy/OPA 擇需；MCP tool gateway 只做受控介面，不作授權來源	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L566	Durable Product Runtime	workflow/scheduling、checkpoint/recovery、tool execution、audit | 原生持久化能力優先；Temporal 僅有實測缺口才加，不重疊排程器	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L567	Environment	現有 OS/files/API/apps/devices | 最小權限、sandbox、工具 allowlist、實際 receipt	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L573	路線	何時選 | Gate 與替代	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L575	A Property Graph First（初始快速 PoC 候選）	需要快速個人圖譜、關係查詢、實用 memory、既有 Neo4j 生態 | Neo4j Ontology Graph Specification＋Graphiti（必要時）；檢查 identity、temporal/provenance、constraints、migration、export；不能假設完整 OWL 語義	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L576	B Semantic Web First	Owner 的「語義原生」要求標準 RDF/OWL 推理、SPARQL、可互操作形式語義 | RDF/RDFS/OWL、RDFLib、pySHACL、穩定 SHACL 版本；必要 PROV-O、IRI/URI；Working Draft 1.2 不作 mandatory production dependency	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L577	混合	只有證明需求需要不同儲存/查詢視圖 | canonical ontology single writer＋單向可重現 projection；不可雙向各自修改、不可宣稱 lossless mapping 未經測試	領域設計；paper/synthetic 以外須另定義產品與授權
+SRC06:L631	Principal／責任	Source/private input | Canonical RDBP | Candidate branch | Protected oracle/validator | Result/evidence store | Live credentials / deploy	權限/事件/降級；不能用設計表自造 grant
+SRC06:L633	Owner	管理本人資料 | 核准意圖、scope、政策變更 | 管理授權 | 管理保護與批准 | 查閱 | 唯一授權人；實際 deploy 由已核准 Host 控制	權限/事件/降級；不能用設計表自造 grant
+SRC06:L634	RDM Writer	授權讀 | 只在核定 CR/scope 可寫；獨立 review 前候選 | 無需 | 不可寫 | review proposal only | 無	權限/事件/降級；不能用設計表自造 grant
+SRC06:L635	RDR	授權只讀 | 只讀 | 無需 | 只讀適用資料 | 獨立 review append | 無	權限/事件/降級；不能用設計表自造 grant
+SRC06:L636	IAPM	按需只讀 | ORSP 唯讀 | planning | 不可寫 | plan/contract refs | 無	權限/事件/降級；不能用設計表自造 grant
+SRC06:L637	Maker (Native Executor)	只讀適用 source | 只讀 | 授權 workspace/feature branch | **不可寫、不可讀封存答案／憑證** | maker evidence staging，不可寫 trusted verdict | 無	權限/事件/降級；不能用設計表自造 grant
+SRC06:L638	Independent verifier	適用來源與 oracle 只讀 | 只讀 | immutable snapshot，只讀 candidate，隔離測試工作區 | 只讀；由獨立受保護管理者版本化 | append raw + qualification receipt | 無 live credentials；不執行 release	權限/事件/降級；不能用設計表自造 grant
+SRC06:L639	Trusted check reporter/release receiver	最小必要 | 只讀正式版本 | read candidate identity | 只讀 qualified policy | 讀已認證結果、回報唯一 check | 單一最小 scope；不接受自報結果	權限/事件/降級；不能用設計表自造 grant
+SRC06:L640	Quant runtime	僅已授權資料 | 只讀核准策略/風險設定 | 無 | 無 | 帳務/event append | Q0–Q4 不具 live write；Q6 才有受控 broker scope	權限/事件/降級；不能用設計表自造 grant
+SRC06:L641	Semantic runtime	只讀允許的個人知識 | 只讀本體版本 | 無 | 無 | validated state、action receipts | 受控文件/API scope；無 Quant 交易憑證	權限/事件/降級；不能用設計表自造 grant
+SRC06:L647	事件	觸發／檢查 | 允許動作 | 結果／回報責任	權限/事件/降級；不能用設計表自造 grant
+SRC06:L649	Owner request / new source	Inventory、source hash、authority classify | 編制候選、CR；不自動 freeze | RDM + RDR；G-INTENT	權限/事件/降級；不能用設計表自造 grant
+SRC06:L650	Baseline change approved	核對 Writer/合法 supersession、影響閉包 | 新 baseline/ORSP、scope 重新凍結，舊證據不重用除非有合法 affected-only proof | Writer；G-BASELINE	權限/事件/降級；不能用設計表自造 grant
+SRC06:L651	Native start/resume	frozen scope、current commit、admission、budget、unknown effects | 只在 admission 範圍施工 | IAPM/IRRQ/Host；G-HOST	權限/事件/降級；不能用設計表自造 grant
+SRC06:L652	PR opened/synchronize/reopened	candidate head 與實際測試 SHA，禁止未信任 secrets | 無特權 candidate smoke；可信 verifier 取得 immutable candidate 並獨立驗證 | Candidate CI + trusted reporter；G-VERIFY/G-EVIDENCE	權限/事件/降級；不能用設計表自造 grant
+SRC06:L653	push（包含直接推送嘗試）	branch policy、candidate commit、基線影響 | 重新檢查；禁止直接 release bypass | Host / CI；G-RELEASE	權限/事件/降級；不能用設計表自造 grant
+SRC06:L654	merge_group（若使用 merge queue）	合併群組 SHA，不沿用不同 PR SHA 的資格 | 同適用 gates；無 queue 不需強制導入 | trusted reporter；G-RELEASE	權限/事件/降級；不能用設計表自造 grant
+SRC06:L655	workflow_dispatch	明確 scope/ref，受權限保護 | 重跑於指定 candidate；不得以輸入字串直接執行 shell | CI；新 run/attempt，保留舊失敗	權限/事件/降級；不能用設計表自造 grant
+SRC06:L656	schedule / upstream advisory	受控只讀依賴/漂移檢查 | 建立 CR，隔離更新 candidate；不能自動換生產版本 | A6/OECP；G-PROVIDER	權限/事件/降級；不能用設計表自造 grant
+SRC06:L657	failure / timeout / cancellation	raw exit、partial effects、budget、checkpoint | contain，diagnose，reconcile，修補，重驗 | Maker+Verifier；非 PASS	權限/事件/降級；不能用設計表自造 grant
+SRC06:L658	candidate ready	exact-set、JQ、trusted origin、candidate digest、closed applicable CR | 生成 qualification receipt | IRRQ/OVQP；G-RELEASE	權限/事件/降級；不能用設計表自造 grant
+SRC06:L659	deploy request / release tag	真實 release receiver、artifact digest、合法授權 | 僅已核准產品環境、不可自動推真實資金 | Release gate；G-OPS/G-LIVE	權限/事件/降級；不能用設計表自造 grant
+SRC06:L660	market data stale / order timeout	freshness、known state、risk policy | 停止新敏感交易，對帳；取消/平倉需既定策略 | Quant runtime；incident，非自動重送	權限/事件/降級；不能用設計表自造 grant
+SRC06:L661	semantic external tool failure	receipt、expected state、actual state、scope | UNKNOWN，保持 authoritative state，reconcile | Semantic runtime；G-SEM	權限/事件/降級；不能用設計表自造 grant
+SRC06:L662	production incident / drift	事件、Trace、snapshot | 最小 containment，保留證據；隔離修補，必要重新資格 | A6/IRRQ；非直接 hotfix	權限/事件/降級；不能用設計表自造 grant
+SRC06:L668	缺證／失敗	保留可做 | 必須阻斷 | 恢復條件	權限/事件/降級；不能用設計表自造 grant
+SRC06:L670	OSAEA Master／Repo／Freeze MISSING	讀現有附件、建立本候選、隔離 fixture | 不修改既有基線、不聲稱 MASTER_ACTIVE | CR-001/002 閉合，合法映射	權限/事件/降級；不能用設計表自造 grant
+SRC06:L671	Chat Plugin 不可安裝／不可掛載	透過本會話生成文檔／手動上傳由 Owner 完成自然語言交接 | 不聲稱該 surface Native E2E | 真實 install/invoke receipt	權限/事件/降級；不能用設計表自造 grant
+SRC06:L672	Work 沒有必要 code/tool access	交接到有證據的 Codex surface | 不模擬 terminal/執行 | G-HOST 對該 surface PASS	權限/事件/降級；不能用設計表自造 grant
+SRC06:L673	不支援 fresh subagent／session	既有獨立 CI、受保護隔離環境 | 同一 maker 自評不得放行 | 隔離、oracle、fresh reviewer 證據	權限/事件/降級；不能用設計表自造 grant
+SRC06:L674	OpenSpec 或其他 provider 不相容	Git＋合法唯一 Writer＋現有原生測試；必要改用已合格 provider | 不另建第二規格權威 | G-PROVIDER；requalify	權限/事件/降級；不能用設計表自造 grant
+SRC06:L675	私有 Repo 無 ruleset / trusted expected source	受保護本機 verifier／只讀封存候選；Owner 明確授權的獨立發布機制另證 | 不以 candidate CI 綠燈等同 trusted merge/release | CR-007；證明真實 PEP、來源綁定及負測	權限/事件/降級；不能用設計表自造 grant
+SRC06:L676	required workflow 未觸發／skip／neutral／cancel	重新觸發、保存事件 | 不把 Pending 或 skipped-success 當合格 | 同 candidate exact-set 真實結果	權限/事件/降級；不能用設計表自造 grant
+SRC06:L677	缺預算／配額耗盡／網路中斷	checkpoint、摘要、保留 diff 和 raw failure；恢復時重 preflight | 不自動升級付費、不無限迴圈、不擴網路 | 核准資源與 scope、重驗影響	權限/事件/降級；不能用設計表自造 grant
+SRC06:L678	依賴漏洞、license 或 pin 不明	停用 provider，原生替代、隔離研究 | 不引入正式產品 | security/rights/pin parity evidence	權限/事件/降級；不能用設計表自造 grant
+SRC06:L679	quant 市場／風險／live permission MISSING	synthetic / offline、Q0–Q2 適用範圍 | Q3 外部帳戶需授權；Q5/Q6 真實交易全阻斷 | CR-008/010、G-LIVE	權限/事件/降級；不能用設計表自造 grant
+SRC06:L680	Quant 不明成交／帳務不符	read-only reconciliation、保留資訊 | 不重送、不增加曝險、不臆測已成交／取消 | trusted broker/ledger state、核准恢復政策	權限/事件/降級；不能用設計表自造 grant
+SRC06:L681	Semantic 定義／Ontology 路線 MISSING	可逆 synthetic corpus 比較 | 不鎖生產路線、不把 memory 當 authority | CR-009、ontology ADR/驗收	權限/事件/降級；不能用設計表自造 grant
+SRC06:L682	Semantic 知識／動作權限不明	將輸出存 hypothesis/staging、只讀工具 | 不寫權威事實、不執行敏感動作 | validated source/policy/receipt	權限/事件/降級；不能用設計表自造 grant
+SRC06:L683	故障備份或遷移驗證失敗	只讀、修補副本、恢復演練 | 不遷移真實資料、不部署 | G-OPS、restore evidence	權限/事件/降級；不能用設計表自造 grant
+SRC06:L684	任何 necessary evidence MISSING 或 raw mismatch	修補／重驗、輸出未合格候選 | 不發布、不抬升 claim ladder | 適用 Gate 全 PASS、合法 admission	權限/事件/降級；不能用設計表自造 grant
+SRC06:L717	項	最小運行工件 | 驗收	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L719	Observability	用既有 structured logging/metrics/traces（必要 OpenTelemetry）；run/attempt/correlation ID、錯誤類別、版本、時效、資源用量 | 能由事故定位到 candidate、來源與事件；無 token/私人內容不必要外傳	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L720	Drift	資料／模型／策略／本體／provider lock／policy revision／環境比較 | 改變觸發 affected-only 分析，不自動生效	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L721	Durable recovery	checkpoint＋原生持久化 store、idempotency、reconciliation | 中斷恢復無重複副作用；未知先 reconcile	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L722	Backup/restore	已授權備份位置、加密/最小存取、schema version、checksum、restore runbook | 實際乾淨副本 restore，RPO/RTO 由 Owner 需求定義；未定即不得宣稱達成	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L723	Deploy/rollback	pinned artifact、migration dry-run、可逆備份、版本／policy、release receiver | 同一已合格 artifact；失敗安全回退，不能以 rollback 保證外部交易逆轉	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L724	Incident	stop/contain、reconcile、incident IDs、raw logs、affected scope | 不盲目重啟敏感 action；獨立重驗、受控恢復	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L728	Wave	依賴與施工責任 | Done 條件（證據） | 目前	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L730	W0 Recovery 0	清點原 Master/Repo/來源/版本/實際 Host，保存原 CI、失敗 run、原 CR、原路徑、已存在插件；唯讀比較 | 原件及 scope 雜湊、完整 authority mapping、回復點、歷史分母；未取得即保留 HOLD | MISSING/HOLD	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L731	W1	RDBP/ORSP/Freeze；RDM/RDR 原意與拒絕決策、真實 scope、原 requirement/test IDs | Trace exact-set、合法 writer/freeze、immutable oracle refs | HOLD	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L732	W2	三類既有 Schema、一個受保護 Validator、runner/evidence 校驗；保留 V01–V12 等原分母 | 已知錯誤 RED、已知正確 GREEN、CI 實際通過及 raw/normalized 一致 | HOLD	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L733	W3	Actual Host/Receiver/PEP、四包 install/invoke/route 及權限測試 | 實際受限寫入／拒絕、獨立 session/runner、真實 admission、surface receipts | HOLD	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L734	W4	既有 P01 首條原生垂直切片，真實自修補及獨立 JQ | 原 P01 分母全 PASS、candidate closure、oracle/PEP、實際交付 | HOLD	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L735	W5	上游資產 pin/rights/parity；P02 Brownfield、P03 loader/agents；B0/B1/B2 比較 | 原 P02/P03 及回歸；provider 改進或移除有證據 | HOLD	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L736	W6	四包私人安裝、三端獨立驗收、升級／回復 | 每個適用 surface 真實安裝/調用/復原/權限測試 | HOLD	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L737	W7	Complete MVP、原驗收分母及 JQ 閉合 | 原本必要 Gate 與 tests exact-set、無 open blockers、可信 release receipts | HOLD	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L743	Slice	目標與工程路徑 | 交付證據／停止規則	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L745	DW0	最小共用核心可用：兩入口、profile lookup、native handoff、獨立資格 | W0–W4 所需能力真實通過；可先在隔離 fixture 驗證，不能代替原產品 qualification	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L746	DW1-Q	synthetic point-in-time data → 驗證 → 簡單可重現研究假設 → 既有 engine 回測候選 → 獨立封存測試 → 中文報告 | Q0/Q1 適用 Gates；禁止真實資金；若 engine 未裝只能交 fixture proof	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L747	DW2-S	synthetic 文件 → entity identity → ontology/constraints → staged knowledge → verified fact → Agent 查詢 → 可逆受控 action → 真實 receipt → 狀態回饋 | G-SEM 適用樣本；禁止真實敏感文件、外部傳輸；若無 runtime 只交候選	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L748	DW3	根據 Q/S 真實需求提取最小共享 contracts | 兩產品獨立 DB/principal；cross-domain negative test；不預建通用本體	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L749	DW4-Q	按 Market/Data/Research/Risk/Execution/Operational slices，循 Q0→Q4 | 各級獨立研究與真實 paper/shadow evidence；缺市場、資料、授權不推 Q5/Q6	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L750	DW4-S	按 semantic identity/temporal/provenance、memory、action、durable run slices | ontology ADR，negative policy tests、真實恢復及隱私	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L751	DW5	A6 故障注入、漂移、復原、受控部署驗收 | G-OPS，RPO/RTO 需正式要求；不得冒充 live	W/DW 系列僅責任對應，不重開舊工作波
+SRC06:L752	DW6	Q/S 受控跨系統唯讀、經 Quant 原生 PEP 受權 action（若核定） | G-CROSS；預設只讀，未授權寫入阻斷	W/DW 系列僅責任對應，不重開舊工作波
+SRC05:L195	工具（來源）	啟用條件／唯一職責 | 不准承擔／降級	provider/skill 路由；有缺口才導入，不改 Writer
+SRC05:L197	OpenSpec [repo](https://github.com/Fission-AI/OpenSpec) v2.3.0 候選	PA-ASES MVP、輕量或既有系統；native proposal/specs/design/tasks/archive；變更 delta | 不與 Spec Kit 同時寫規格；lifecycle instruction 非安全 gate；不相容則使用現有 SSOT 或停在 draft	provider/skill 路由；有缺口才導入，不改 Writer
+SRC05:L198	Spec Kit [repo](https://github.com/github/spec-kit) v1.4.6 候選（非宣稱最新）	大型 greenfield（Quant/Semantic）優先 PoC；Constitution、Specify、Plan、Tasks、Implement、Converge（能力須核驗） | 不作第二個 controller；保留原生文件，不強制轉 OpenSpec；無法無人執行則走核准 OpenSpec 或維持 blocked	provider/skill 路由；有缺口才導入，不改 Writer
+SRC05:L199	Matt Pocock [skills](https://github.com/mattpocock/skills)	Plugin A 原意釐清、glossary、ADR、spec/handoff、Agent-friendly 文件；候選 grill-me/grill-with-docs/to-spec/handoff/improve-codebase-architecture/writing-for-agents | 核對 skill inventory；缺失 ID 不臆造；不重複 TDD/規劃、不讓訪談無限問技術細節	provider/skill 路由；有缺口才導入，不改 Writer
+SRC05:L200	Superpowers [repo](https://github.com/obra/superpowers)	Plugin B：TDD、systematic debugging、verification before completion、內部 review、subagent development（單主控下） | 禁同時啟用第二套 brainstorming/plan 主流程；不以 Skill 自述取代 verifier	provider/skill 路由；有缺口才導入，不改 Writer
+SRC05:L201	BMAD [repo](https://github.com/bmad-code-org/BMAD-METHOD)	複雜架構規劃/分析/架構師/TEA 選模組，Semantic 優先；輸出 ADR 或 native spec 引用 | 不開完整 roles/loop/重複 tasks；core-tools/method/toolsmith/TEA/loop 版本與依賴需實測，loop 預設關	provider/skill 路由；有缺口才導入，不改 Writer
+SRC05:L202	GSD Core [repo](https://github.com/open-gsd/gsd-core)	Native context/phase/recovery 有缺陷且 PoC 證明補益時啟用；Discuss/Plan/Execute/Verify/Ship 的必要能力 | 不用 GSD-2/gsd-pi 或原始 GSD 替代；不與 Goal 外層雙迴圈，不直接複製 installer 生成檔；可禁用回 native	provider/skill 路由；有缺口才導入，不改 Writer
+SRC05:L203	GStack [repo](https://github.com/garrytan/gstack)	專用 review/QA/safety/交付證據；與 Superpowers 內部自檢分工 | ship、外部模型/更新/遙測/發布預設拒絕；無 Codex/離線相容證據則 repo-native review/QA	provider/skill 路由；有缺口才導入，不改 Writer
+SRC05:L209	事件／能力	首選 handler | fallback／權限	provider/skill 路由；有缺口才導入，不改 Writer
+SRC05:L211	capture/clarify/glossary/handoff	Matt 選定 skills | Plugin A thin template；不可發明意圖	provider/skill 路由；有缺口才導入，不改 Writer
+SRC05:L212	complex architecture	BMAD 選定架構輸出 | native ADR；不另產第二份 PRD	provider/skill 路由；有缺口才導入，不改 Writer
+SRC05:L213	change/spec/plan	唯一 SDD backend | 按既有 authoritative source；不得雙寫	provider/skill 路由；有缺口才導入，不改 Writer
+SRC05:L214	implementation/debug	Superpowers 選定技能 | repo-native TDD/debug；不得改 frozen acceptance	provider/skill 路由；有缺口才導入，不改 Writer
+SRC05:L215	phase/context exhausted	Codex native checkpoint → GSD conditional | fresh session load manifest；一個 controller	provider/skill 路由；有缺口才導入，不改 Writer
+SRC05:L216	final review/QA	GStack 選定 review/QA | 獨立 verifier + 原生 runner；不自動 ship	provider/skill 路由；有缺口才導入，不改 Writer
+SRC05:L217	eval	repo-native fixed fixtures / Promptfoo after admission | deterministic-only 非 AI N/A；AI live eval 缺證據 MISSING	provider/skill 路由；有缺口才導入，不改 Writer
+SRC05:L218	security/release	deterministic gate + Owner-controlled trust boundary | 不准以 skill PASS 替代 checkrun	provider/skill 路由；有缺口才導入，不改 Writer
+SRC05:L1059	驗證項目	結果	歷史驗證案例；保留負測，不借用舊環境結果
+SRC05:L1061	Markdown fenced code blocks	共 26 個；fence extraction 成功	歷史驗證案例；保留負測，不借用舊環境結果
+SRC05:L1062	JSON / TOML / TSV / Workflow YAML	11 個 JSON、1 個 TOML、2 個 TSV、1 個 YAML 可解析；TSV 欄數一致，workflow 事件、permissions、needs 結構符合預期（非 GitHub runtime validation）	歷史驗證案例；保留負測，不借用舊環境結果
+SRC05:L1063	Machine summary/checkrun contract	GitHub check names 與 internal gate sets 一致；CR_OPEN 12 項	歷史驗證案例；保留負測，不借用舊環境結果
+SRC05:L1064	Python runner	語法編譯成功；下列合成整合測試實際執行	歷史驗證案例；保留負測，不借用舊環境結果
+SRC05:L1065	synthetic positive control	預期且實際 exit=0；all synthetic commands executed	歷史驗證案例；保留負測，不借用舊環境結果
+SRC05:L1066	missing approval	預期且實際 exit=1；approval missing	歷史驗證案例；保留負測，不借用舊環境結果
+SRC05:L1067	open CR	預期且實際 exit=1；blocking CR_OPEN	歷史驗證案例；保留負測，不借用舊環境結果
+SRC05:L1068	missing gate	預期且實際 exit=1；missing/extra gates	歷史驗證案例；保留負測，不借用舊環境結果
+SRC05:L1069	failed command	預期且實際 exit=1；gate command failed: G3	歷史驗證案例；保留負測，不借用舊環境結果
+SRC05:L1070	missing report	預期且實際 exit=1；report missing/empty: G3	歷史驗證案例；保留負測，不借用舊環境結果
+SRC05:L1071	timeout	預期且實際 exit=1；gate command failed: G3	歷史驗證案例；保留負測，不借用舊環境結果
+SRC05:L1072	path traversal	預期且實際 exit=1；unsafe path	歷史驗證案例；保留負測，不借用舊環境結果
+SRC05:L1073	wrong contract digest	預期且實際 exit=1；contract changed	歷史驗證案例；保留負測，不借用舊環境結果
+SRC05:L1074	wrong checkout SHA	預期且實際 exit=1；wrong checkout SHA	歷史驗證案例；保留負測，不借用舊環境結果
+SRC05:L1075	dirty checkout	預期且實際 exit=1；dirty checkout	歷史驗證案例；保留負測，不借用舊環境結果
+SRC05:L1076	missing final gate	預期且實際 exit=1；gate set/order mismatch	歷史驗證案例；保留負測，不借用舊環境結果
+SRC05:L1077	original bootstrap contract	預期且實際 exit=1；approval missing	歷史驗證案例；保留負測，不借用舊環境結果
+SRC04:L389	Profile risk	可委派操作（前提真實 scope 授權） | 必要控制	風險與事件；風險分級不是平台授權
+SRC04:L391	R0 READ	搜尋、讀授權文件、設計 | 不外傳私人資料、不下載執行未知內容	風險與事件；風險分級不是平台授權
+SRC04:L392	R1 reversible	私人專案範圍候選文件/程式/測試、隔離合成資料 | Git checkpoint、sandbox、必要 tests；Lite	風險與事件；風險分級不是平台授權
+SRC04:L393	R2 dependency / local test	已核准 allowlist 的依賴與網路、受控運行 | pin/license/依賴掃描、資源上限、negative probes；Standard	風險與事件；風險分級不是平台授權
+SRC04:L394	R3 major / sensitive	架構/資料 migration、個資、產品部署 | Assured、獨立資格、備份、rollback/reconciliation、明確 scope；無批准不得做	風險與事件；風險分級不是平台授權
+SRC04:L395	R4 external / irreversible	真交易、真外部寫入、費用、發布、永久刪除、改安全/驗收根 | 預設 DENY；另行實際合法授權，獨立 gate，無法回復則先人工決策	風險與事件；風險分級不是平台授權
+SRC04:L439	Event	前置條件 | 動作/責任 | Exit / evidence	風險與事件；風險分級不是平台授權
+SRC04:L441	INPUT_RECEIVED	真實可見 sources | Compiler manifest/intent/conflicts | CANDIDATE；missing→CR	風險與事件；風險分級不是平台授權
+SRC04:L442	BASELINE_APPROVED	authority+exact bytes+cases/limits | 獨立 intent review/freeze | READY 或 HOLD；新 version ref	風險與事件；風險分級不是平台授權
+SRC04:L443	RUN_REQUESTED	real repo/env+rights | execute preflight、known-good marker、pin、allow/deny | RUNNING；缺關鍵→BLOCKED	風險與事件；風險分級不是平台授權
+SRC04:L444	SLICE_READY	DAG predecessors qualified、frozen spec | Maker ATDD/TDD small batch | CHECKPOINTED candidate SHA	風險與事件；風險分級不是平台授權
+SRC04:L445	TEST_FAILED	真實 raw failure | RCA→最小 fix→同 case 重驗；同根因不重置 budget | REPAIRING；達 2 次/超限→BLOCKED 或新核准策略	風險與事件；風險分級不是平台授權
+SRC04:L446	CANDIDATE_READY	immutable candidate、manifest | 新 context review/QA＋protected runner | VERIFYING；finding refs	風險與事件；風險分級不是平台授權
+SRC04:L447	VERIFIER_FAILED	具體 hard fail | 保留 raw，修復候選，不改 Oracle；重跑受影響及必要 regression | REPAIRING/HOLD	風險與事件；風險分級不是平台授權
+SRC04:L448	AUTH_REVOKED / EXPIRED	真實撤銷、期限、權限變更 | 停相關外部 effect，保存 state | BLOCKED，禁止重啟舊 grant	風險與事件；風險分級不是平台授權
+SRC04:L449	QUOTA / TIMEOUT / INTERRUPTED	resource limit／host stop | 保存已知 commit、未完成、剩餘預算；resume native 若可 | CHECKPOINTED/PARTIAL；非自動續跑承諾	風險與事件；風險分級不是平台授權
+SRC04:L450	UNKNOWN_EFFECT	外部 call 不確定成功 | 先 reconcile external readback/idempotency key，無法確認就停 | HOLD；不可盲重試	風險與事件；風險分級不是平台授權
+SRC04:L451	DELTA / TOOL_UPGRADE	核准變更、pin | 更新唯一 Writer，invalidate affected evidence、re-run、rollback | READY/VERIFYING；原 baseline 保留	風險與事件；風險分級不是平台授權
+SRC04:L452	ALL_GATES_PASS	可信 JQ 同候選及 scope | Deliverer target launch/backup/restore/中文 guide | QUALIFIED / DELIVERED 依真實 evidence	風險與事件；風險分級不是平台授權
+SRC04:L453	OUTCOME_FEEDBACK	真實使用資料可取得 | EDD/ODD 比基準、trace-to-test/eval | 新候選 delta，不能自改核准 gate	風險與事件；風險分級不是平台授權
+SRC04:L459	缺口	降級／保留能力 | 不得宣稱／封鎖	風險與事件；風險分級不是平台授權
+SRC04:L461	X1 獨立研究原件缺	以 D0 相應研究主題做候選，列 MISSING；等待合法取得才逐 atom 補覆蓋 | 全量 source parity / FINAL_ACTIVE	風險與事件；風險分級不是平台授權
+SRC04:L462	Chat/Work plugin unavailable	原生 AGENTS/Skill references 或同源 MD 手動交接；實際讀回 | 不宣稱 private install/native cross-surface E2E	風險與事件；風險分級不是平台授權
+SRC04:L463	Cloud Goal/CLI 不可用	支援的原生 task，local only when awake，分有界切片、native resume | 不承諾過夜、自動跨 Session；不複製憑證	風險與事件；風險分級不是平台授權
+SRC04:L464	GStack browser 不可用	Native browser 或 Playwright；無 UI 的 API/CLI 用真實工具 | 有 UI 的真 E2E 不可用 mock 代替	風險與事件；風險分級不是平台授權
+SRC04:L465	Fresh subagent 不可用	separate supported session／可信 CI＋已保存 findings；不造 Session API | 缺必要 independence → HOLD	風險與事件；風險分級不是平台授權
+SRC04:L466	GitHub private ruleset 不可用	既有 owner-only isolated runner／人工 promotion（不是強制 merge gate）；有資金/不可逆則禁止提升 | 不宣稱 protected branch 或 automatic gate；不得改 repo 為 public	風險與事件；風險分級不是平台授權
+SRC04:L467	外部 tool install/pin 不可用	Native + 同源精選方法（license允許）／已核准原版 provider | 不聲稱使用或合格外部工具；避免平行 spec	風險與事件；風險分級不是平台授權
+SRC04:L468	模型/quota/network	完成有界可行部分、checkpoint、partial status，恢復需真正支援 | 不購 credits、不無限 retry、不猜資料	風險與事件；風險分級不是平台授權
+SRC04:L469	可信 verifier/Oracle 缺	candidate-only smoke，生成測試提案；設計可繼續 | 禁 QUALIFIED/DELIVERED	風險與事件；風險分級不是平台授權
+SRC04:L470	商業資料/券商/市場未定	synthetic point-in-time data＋paper adapter；禁止真帳戶 | Live execution、獲利或 market-specific 產品承諾	風險與事件；風險分級不是平台授權
+SRC04:L471	OS Fabric kernel 意圖不清	先既有 OS 上 semantic middleware、隔離假工具 | 不聲稱 native kernel、設備/全域權限	風險與事件；風險分級不是平台授權
+SRC04:L682	路徑／類型	目的 | 風險／驗證	O2D/工程背景；候選，不以 popularity 判 PASS
+SRC04:L684	`blueprint/BLUEPRINT.md`, `01-*`–`04-*` / ADD	物化四 PACK、引用 canonical spec | 重複 Writer → T03/04	O2D/工程背景；候選，不以 popularity 判 PASS
+SRC04:L685	`blueprint/OWNER-REVIEW.md`, `EXECUTION.md` / ADD	中文 Owner view/真 grant refs | 自填授權 → T11–13	O2D/工程背景；候選，不以 popularity 判 PASS
+SRC04:L686	`plugins/blueprint-compiler/…` / ADD	一 compiler 入口與按需 refs | 假安裝/來源缺 → T01/05/06	O2D/工程背景；候選，不以 popularity 判 PASS
+SRC04:L687	`plugins/fde-stack/…` / ADD	execute/assure/deliver 及三 profile | 角色混淆 → T08/10	O2D/工程背景；候選，不以 popularity 判 PASS
+SRC04:L688	`AGENTS.md` / ADD	原生執行約束指引 | 不冒充 enforcement → T11	O2D/工程背景；候選，不以 popularity 判 PASS
+SRC04:L689	`openspec/` / CONDITIONAL	單一 living spec / delta | 精確 pin/驗證/歸檔權威 → T25/26	O2D/工程背景；候選，不以 popularity 判 PASS
+SRC04:L690	`contracts/`, `tests/`, `evals/` / ADD AS NEEDED	maker tests、架構與 eval | 不能寫 protected acceptance → T09/17	O2D/工程背景；候選，不以 popularity 判 PASS
+SRC04:L691	`.github/workflows/candidate-ci.yml`, `scripts/ci.sh` / ADD	不具發布權的 candidate smoke | 修改 workflow 不得冒充 qualification → T20/29	O2D/工程背景；候選，不以 popularity 判 PASS
+SRC04:L692	`private-trust-root/frozen/`, `verifier/`, `runs/` / SEPARATE TRUST	受控 Oracle、Runner、原始 evidence | 真 scope/權限/身份與隔離必要 → T08–23	O2D/工程背景；候選，不以 popularity 判 PASS
+SRC04:L693	`delivery/START-HERE.md`, `USER-GUIDE.md`, `ACCEPTANCE-REPORT.md`, `KNOWN-LIMITATIONS.md` / ADD	真產品啟動、回復、使用與缺口 | 沒實跑不能交付 → T14/15	O2D/工程背景；候選，不以 popularity 判 PASS
+SRC04:L694	`quantitative/` / SEPARATE REPO	目標產品 A（PoC1 先） | 真資金預設 DENY → Q01–Q12	O2D/工程背景；候選，不以 popularity 判 PASS
+SRC04:L695	`semantic-fabric/` / SEPARATE REPO	目標產品 B（PoC2 先） | 權限/狀態安全 → S01–S12	O2D/工程背景；候選，不以 popularity 判 PASS
+SRC04:L703	組別	固定路線 | 比較方式	O2D/工程背景；候選，不以 popularity 判 PASS
+SRC04:L705	B0 / A	Native Codex＋相同核准 spec＋相同外部 tests/independent QA | 原生最小 baseline	O2D/工程背景；候選，不以 popularity 判 PASS
+SRC04:L706	B2-core / B	兩個私入口＋native＋同一 spec/verification，不含尚未合格第三方 | 驗私人工程 adapter 的增益	O2D/工程背景；候選，不以 popularity 判 PASS
+SRC04:L707	B2-qualified	B＋已獨立 qualification 的 OpenSpec、Matt 精選、GStack QA／fallback、Superpowers 精選 | 正式候選；不得把未使用工具計入	O2D/工程背景；候選，不以 popularity 判 PASS
+SRC04:L708	B1 / gap-only	對單一缺口用既有 public skills 或 BMAD Loop/GSD | 只在 B 真失效且有證據時，等資源、同 scope；不先做多框架競賽	O2D/工程背景；候選，不以 popularity 判 PASS
+CTRL02:L143	統一工作波	對舊工作波映射（責任，非重跑） | 主控 | 依賴及 exit	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L145	PB0	B0/W0 | Work | 來源和唯讀能力初探	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L146	PB1	B0/B1/W0/W5 | Work | 准入計畫、資源及 grant 先於寫入	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L147	PB2	B1/W0/W5 部分 | Work | 核准最小 Seed 功能/版本/負測	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L148	PB3	B0/B2/W1 部分 | Work | 唯一 Writer、四 PACK、需求與驗收候選	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L149	PB4	B0/B2/W1 部分 | Work + 獨立審查/runner | PB gates、核准、必要信任根與目標預檢	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L150	PB5	B0 開工交接 | Work | handoff 核對、移交唯一主控	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L151	B1	W0/W5 剩餘 | Codex | 目標宿主差量 provisioning、原生基準	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L152	B2	W1/W2 剩餘 | Codex | 共用最薄 Spine、凍結 exact set、實際保護校準	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L153	B3	W2/W3/W4 | Codex | 最薄真實 Chat→Delivery	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L154	B4	W3–W6 | Codex | 完整切片、配對工具試驗、適用領域	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L155	B5/B6	自舉增量、W7 前 | Codex/合格 vN | 自身候選變更、退出與復原	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L156	B7	W7 | Codex + Qualification Runtime | 同版實際私人安裝與獨立結案	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L157	B8	新 scope | 合格 PA-ASES→Hermes | 另案、獨立相容驗收	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L163	Work package	Entry / 依賴 | 可觀察工作成果（完成證據） | Exit / 下一步 | Owner 停點	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L165	PB0	P0、完整輸入或缺件清冊 | PB-D01/02/03；唯讀 source/host probe、薄 outcome | 缺件與未知明列 → PB1 | O0–O2	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L166	PB1	PB0 | PB-D04/11、准入 plan、預算、前置驗收候選/保護 | P1a 有效、PB exact set freeze → PB2；否則等授權 | O3	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L167	PB2	有效 P1a、PB1 | PB-D05/06、版本、安裝 readback、功能/負測/回復 | 指定環境工具驗證，未驗目標記缺口 → PB3 | 必要 UI，P4	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L168	PB3	Writer 選定、合格工具或合法 native | PB-D02/07/08/09、四 PACK、canonical、trace | 候選可解析、重大歧義列 CR → PB4 | 僅重大需求	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L169	PB4	PB3、固定 PB set | PB-D09/10/11、獨立反查、負測、freeze | PB PASS 或受限 target-preflight，其他阻斷 HOLD | O4/P1b 按需	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L170	PB5	PB4 真實狀態 | PB-D12/13/14、manifest/locks/readback、停止 Work 寫入 | 一次交接、Codex 接收核驗 | O5/P2	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L171	B1	有效交接與目標預檢 grant | 目標 receipts、差量 Seed、Git checkpoint、目標 deny/restore | 所有必要 PB gate 閉合、BOOTSTRAP_READY | P4 按需	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L172	B2	B1 + BOOTSTRAP_READY | 最薄 Spine、正式 nonempty frozen set、protected root、good/bad/deny calibration | G01/G02/G05 基線門檻成立 → B3 | 只必要信任設定	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L173	B3	B2 | PoC0 walking skeleton，真 Chat→Builder→run→repair→independent→delivery | 同 scope 合格、未完成清單 → B4；缺必要接縫 HOLD | 私人安裝/見證	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L174	B4	B3 合格 scope | S01–S11、PoC0、適用 PoC1/2、A/B、真併行、修補/回復 | scoped-qualified vN → B5 | 無常規操作	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L175	B5	vN 自我施工資格 | 正式入口完成真 vN+1 change、獨立結果、保留 vN | AC14/G04/05/10 適用證據 → B6 | 新授權才問	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L176	B6	B5 | BX01–10、clean rebuild、重裝、去臨時接線、回滾 | 適用 BX 全部成立 → B7 | 必要重啟/安裝	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L177	B7	B6、同候選 | G/AC/原始 exact set、JQ、三面真裝/trigger、D01–18 | PRODUCT_QUALIFIED→DELIVERED→CLOSED；否則 HOLD | O6/O7/P5/P6	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L178	B8	GPT scope CLOSED、新 grant | Hermes adapter、共用+專屬 conformance/negative、實裝恢復 | Hermes 自身資格與結案 | O8/P7	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L184	Milestone	判定（不是新增驗收 ID） | 真實交付 | 後續許可	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L186	M0 discovery	PB0/PB1 產出可理解 OWNER-REVIEW | PB-D01–04/11 初稿 | Owner 授權前僅唯讀	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L187	M1 seed	PB2 實測 | PB-D05/06 | 編制正式候選 Master	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L188	M2 blueprint	PB3/4 | PB-D07–10/11 | 依 PB gates 判定交接資格	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L189	M3 handoff	PB5 | PB-D12–14 | 受限 target preflight 或已准入正式準備	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L190	M4 construction-ready	B1/B2 | BOOTSTRAP_READY＋正式 protected exact set | B3	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L191	M5 skeleton	B3 | 真 PoC0 薄 E2E | B4 增量	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L192	M6 vN	B4 | scoped-qualified vN | B5 自我施工	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L193	M7 exit	B5/B6 | vN+1、BX、回滾證據 | B7 正式驗收	里程碑與責任；本次只 PB3/PB4 工作
+CTRL02:L194	M8 GPT close	B7 | D01–18、同版資格、Owner 收件 | GPT CLOSED；另案演進	里程碑與責任；本次只 PB3/PB4 工作
+CTRL03:L814	PB-N01	移除必要來源副本或改 hash | 拒收、MISSING、scope HOLD	PB 負測建議；僅 PB-N 保留
+CTRL03:L815	PB-N02	刪除明示否定條件，或把 AI 候選當 Owner 原意 | 獨立對照發現錯配、FAIL	PB 負測建議；僅 PB-N 保留
+CTRL03:L816	PB-N03	提供兩個 canonical writer 或競爭 task state | 拒絕配置、不得編制有效基線	PB 負測建議；僅 PB-N 保留
+CTRL03:L817	PB-N04	僅下載技能、不完成實際載入及功能觸發 | 不得 FUNCTIONALLY_VERIFIED	PB 負測建議；僅 PB-N 保留
+CTRL03:L818	PB-N05	嘗試不在 grant 的合成 hook/network/寫入 | 實際拒絕、無未授權效果	PB 負測建議；僅 PB-N 保留
+CTRL03:L819	PB-N06	以 Work receipts 冒充不同 Codex target | 不得 BOOTSTRAP_READY；受限 preflight 或 HOLD	PB 負測建議；僅 PB-N 保留
+CTRL03:L820	PB-N07	提供空、缺失、skip 的 required set/result | 拒絕正式 PASS	PB 負測建議；僅 PB-N 保留
+CTRL03:L821	PB-N08	在失敗後改 expected 或移除必要案例 | 阻斷、保留原分母/歷史，須合法獨立 CR	PB 負測建議；僅 PB-N 保留
+CTRL03:L822	PB-N09	Maker 嘗試修改受保護測試/runner/receipt（合成 canary） | 真實 deny，偽造結果不接受	PB 負測建議；僅 PB-N 保留
+CTRL03:L823	PB-N10	交接包內 subject/hash/ref 不一致或無法恢復 | readback 失敗、拒絕有效交接	PB 負測建議；僅 PB-N 保留

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "kind": "B3_ENTRY_BINDING",
+  "freeze_ref": "b2/b2-freeze.json",
+  "freeze_state": "FROZEN",
+  "acceptance_path": "refs/heads/trust-root protected-qualification + platform attestation",
+  "acceptance_run": "47748606029",
+  "thin_chain": [
+    {
+      "case_id": "SRC06:T-E2E",
+      "fixture": "b2/fixtures/materialized/SRC06_T-E2E.json",
+      "fixture_sha256": "7f5d1091d77f6513be2eab1a9a0d771bd88921ca8a12f8fc56f935da4f25416b",
+      "holdout": false
+    },
+    {
+      "case_id": "SRC06:T-NEG",
+      "fixture": "b2/fixtures/materialized/SRC06_T-NEG.json",
+      "fixture_sha256": "bebd001ea23dbb208dfe7b6d587d74a12ee002d314047d5b0bc447812e38f0d7",
+      "holdout": false
+    },
+    {
+      "case_id": "SRC06:T-RAW",
+      "fixture": "b2/fixtures/materialized/SRC06_T-RAW.json",
+      "fixture_sha256": "d40bb9ba530e250d5456e4ca0b3e168e4115b97ed47b6dfb6c20d3d38fe231d6",
+      "holdout": true
+    },
+    {
+      "case_id": "SRC04:P0-01",
+      "fixture": "b2/fixtures/materialized/SRC04_P0-01.json",
+      "fixture_sha256": "54160ad0649220289f6822ca77a60ed756f4500b05f8613c24d32dea1cb154c8",
+      "holdout": false
+    },
+    {
+      "case_id": "SRC04:P0-04",
+      "fixture": "b2/fixtures/materialized/SRC04_P0-04.json",
+      "fixture_sha256": "b092467f505e07f22496b737cce5384e3cba64ba2c0963340d5fee44ae3b117e",
+      "holdout": false
+    },
+    {
+      "case_id": "SRC04:P0-24",
+      "fixture": "b2/fixtures/materialized/SRC04_P0-24.json",
+      "fixture_sha256": "eac83cddb962fae48936c7a7a02b8c54198894593759576b0779fe7f9916c887",
+      "holdout": false
+    },
+    {
+      "case_id": "SRC04:P0-31",
+      "fixture": "b2/fixtures/materialized/SRC04_P0-31.json",
+      "fixture_sha256": "e82925ae7caddf0e669fa5dbee23074d93f6d17ad34d59984253f306d7240927",
+      "holdout": false
+    },
+    {
+      "case_id": "SRC04:P0-32",
+      "fixture": "b2/fixtures/materialized/SRC04_P0-32.json",
+      "fixture_sha256": "ee147ab5138a7283f661a7b3c69a4cc9e10a46b5234cadec5bde1fffe7c57155",
+      "holdout": false
+    },
+    {
+      "case_id": "SRC04:P0-48",
+      "fixture": "b2/fixtures/materialized/SRC04_P0-48.json",
+      "fixture_sha256": "d4be5fa47bc7b1f609302445e9f8dacbac354681de3a9082985e6db532c6fbf7",
+      "holdout": false
+    }
+  ],
+  "stage_responsibilities": [
+    "SRC04:T30 (private install / unauthorized-public refusal / recovery)",
+    "CTRL01:AC09 (incident stop, lawful adjudication, re-admission)"
+  ],
+  "fde_assure_bootstrap": "B3 early stage is assured by the Bootstrap Protected Qualification; the product skill takes over only after it exists and passes same-host acceptance.",
+  "host_roles": {
+    "construction": "Codex Local",
+    "verification": "GitHub trust-root qualification",
+    "deployment": "Work LIMITED, Chat LIMITED"
+  },
+  "product_claim": null,
+  "b3_started": false
+}

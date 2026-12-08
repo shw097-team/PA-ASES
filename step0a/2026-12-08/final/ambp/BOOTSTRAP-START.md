@@ -1,0 +1,13 @@
+# BOOTSTRAP-START｜唯一恢復入口 · 2026.12.08-local.5-step0a
+
+**STEP 0A A01-A08 契約細化已正式落盤；B2 正式凍結；B3 施工已由 Owner 授權（本次修補未啟動 W1–W5）。** 任務 PA-ASES-AMBP-REPAIR；GPT APP Native Codex Local 唯一工程主控／Writer。狀態：`AMBP_APPROVED / APPROVED_TARGET`、`B1_PASS_CODEX_LOCAL_CONSTRUCTION`、`B2_FROZEN`、`BOOTSTRAP_READY`、`CONSTRUCTION_AUTHORIZED`、`PRODUCT_HOLD`。工作地：`C:\Projects\Agent_Workspace\PA-ASES_Workspace\PA-ASES_AMBP\revisions\2026.12.08-local.5-step0a`；root 指標：`PA-ASES_AMBP/ACTIVE-TARGET.json`。
+
+1. **先讀回**：[主藍圖](MASTER-BLUEPRINT.md)、[清冊](governance/manifest.json)、[snapshot](governance/target-snapshot.json)、[唯一規格](openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md) SHA-256 `7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c`、[approval](governance/approval.json)。Greenfield current 空、唯一 active delta；12 tasks 全未勾。
+2. **B1 收據**：[B1-RECEIPT](bootstrap/B1-RECEIPT.json) 是 Codex Local 的工具／OpenSpec／Git／寫入邊界探針；[B1-DELTA](bootstrap/B1-DELTA-2026-12-07.json) 記錄 PB-G04／G06／G09／G10 的關閉與宿主角色；[HOST-PROBE-RESULTS](bootstrap/HOST-PROBE-RESULTS.json) 是 Work／Chat 十欄實測矩陣。
+3. **B2 已正式凍結**：[b2-freeze](b2/b2-freeze.json) `FROZEN`（`ATTESTED_STRUCTURAL`）；[ATTESTATION-BINDING](b2/ATTESTATION-BINDING.json) 可用 `python -B b2/verify-attestation-binding.py` 重算；[CALIBRATION-ATTESTED](b2/CALIBRATION-ATTESTED.json)、[CALIBRATION-EXTENDED](b2/CALIBRATION-EXTENDED.json) 與 [receipt](b2/receipts/47748606029.json) 為 `refs/heads/trust-root` 上 run `47748606029` 的證據。
+4. **不重做 R01**：九源適用義務與反向索引已在 [SOURCE-CLOSURE](evidence/SOURCE-CLOSURE.md)、[REPAIR-REVIEW](evidence/REPAIR-REVIEW.md) 收斂；只重驗受影響差量，不重跑 Seed、不重建全域原意帳冊。歷史附件缺件只保留 [attachment-resolution](governance/attachment-resolution.tsv) 的相依 HOLD。
+5. **下一步（B3 已授權；先由產品 Session 讀回本 revision，再啟動 W1–W5）**：以本版為唯一驗收基線，按 [tasks.md](openspec/changes/build-private-ase-stack/tasks.md) 的 S01–S12 依賴施工；每一切片須先過 `fde-assure` 的真保護檢查，並以受保護 verdict 驗收。B3 只跑薄 subset（SRC06:T-E2E/T-NEG/T-RAW、SRC04:P0-01/04/24/31/32/48），不得以工作目錄或列數替代獨立 verdict。
+6. **宿主角色（實測）**：施工＝Codex Local；獨立驗收＝trust-root protected qualification＋平台 attestation（Maker 可用 `repository_dispatch` 自主觸發，Owner 不需逐輪介入）；Work＝LIMITED 部署面（同機同身分，不可作獨立審查域）；Chat＝LIMITED 部署面（無網路、容器內 root、無附件下載、release permission 未驗）。四條限制已寫入 [B1-DELTA](bootstrap/B1-DELTA-2026-12-07.json)。
+7. **GitHub**：[主用公開 Repo](https://github.com/shw097-team/PA-ASES)；信任根 `refs/heads/trust-root`（bypass-free ruleset `28907936`）、`qualification` environment 只接受該 ref；Maker 為 Contents/PR 可寫、Actions 唯讀；attestation 已驗簽章並綁 `refs/heads/trust-root`。詳見 [GITHUB-STATUS](bootstrap/GITHUB-STATUS.json)。
+
+**停與回復**：包／refs／digest 不符就留 raw、停止、不覆寫舊指標。local.2／local.3、原件與 local.1 manifest/snapshot 未改；root 只更新 `ACTIVE-TARGET.json`。未知效果先按原 key 權威對帳，不重送、不重批准、不重設額度。

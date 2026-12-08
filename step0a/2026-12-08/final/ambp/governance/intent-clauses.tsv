@@ -1,0 +1,180 @@
+clause_id	source	exact_phrase	char_start	req	outcome	ac	disposition	authority
+SRC08:L4455:sub001	SRC08:L4455	痛點	88	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	應與 outcome 關聯	Owner 原句片段；主控處置非 scope 核准
+SRC08:L4455:sub002	SRC08:L4455	工作流	107	REQ-024	OUT01	AC01/02/05	Compiler 產物能交接	Owner 原句片段；主控處置非 scope 核准
+SRC08:L4455:sub003	SRC08:L4455	技術選型	118	REQ-013	OUT05	AC-013：version lock、明確 skill routing、衝突與卸載回歸；G0/G4	一般工程自行裁決	Owner 原句片段；主控處置非 scope 核准
+SRC08:L4457:sub004	SRC08:L4457	工作流	177	REQ-024	OUT01	AC01/02/05	Compiler 產物能交接	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6408:sub005	SRC08:L6408	看不懂代碼	22	REQ-001	OUT03	AC-001：非工程語言交付及一次啟動演示；G1/G8	以中文交付操作	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6410:sub006	SRC08:L6410	用戶原意	84	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	保存原話與 actor	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6410:sub007	SRC08:L6410	設計原意	89	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	分離 Owner 與設計推論	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6410:sub008	SRC08:L6410	痛點	97	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	應與 outcome 關聯	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6410:sub009	SRC08:L6410	工作流	114	REQ-024	OUT01	AC01/02/05	Compiler 產物能交接	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6410:sub010	SRC08:L6410	技術選型	106	REQ-013	OUT05	AC-013：version lock、明確 skill routing、衝突與卸載回歸；G0/G4	一般工程自行裁決	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6411:sub011	SRC08:L6411	個人私用	93	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	禁止自動公開／商用	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6411:sub012	SRC08:L6411	非企業	98	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	不引入企業審批體系	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6411:sub013	SRC08:L6411	非公布	102	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	私有交付	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6411:sub014	SRC08:L6411	非產品化	106	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	不得藉封裝改成市場產品	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6411:sub015	SRC08:L6411	無人值守	144	REQ-007	OUT03	AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8	願景；實際 grant/時間/配額設限	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6411:sub016	SRC08:L6411	一鍵執行	160	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	一次委派，不取消必要平台核准	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6411:sub017	SRC08:L6411	睡一覺	167	REQ-007	OUT03	AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8	不是完成時限或無限資源承諾	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6411:sub018	SRC08:L6411	自實作	230	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	真候選 bytes	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6411:sub019	SRC08:L6411	自實跑	234	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	實際執行與讀回	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6411:sub020	SRC08:L6411	自檢測	238	REQ-012	OUT04	AC-012：失敗注入/空測試/證據篡改必拒；G3/G5/G8	Maker 自測不是 qualification	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6411:sub021	SRC08:L6411	自研究	242	REQ-019	OUT01	AC-019：可解析 source ledger，未驗證不得釋出；G1/G8	缺證不杜撰	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6411:sub022	SRC08:L6411	自修補	246	REQ-015	OUT03	AC-015：相同失敗換策略、預算停止、fresh workspace 恢復；G7	不同策略、有界重試	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6411:sub023	SRC08:L6411	自迭代	250	REQ-011	OUT06	AC-011：每切片可執行、可驗證、可回退；G1/G2/G7	按可觀測 slice 前進	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6411:sub024	SRC08:L6411	自驗收	254	REQ-012	OUT04	AC-012：失敗注入/空測試/證據篡改必拒；G3/G5/G8	協作驗收，獨立方簽正式結果	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6411:sub025	SRC08:L6411	自交付	258	REQ-025	OUT02	AC07/08/10/16	同版私人交付	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6411:sub026	SRC08:L6411	自結案	262	REQ-001	OUT03	AC-001：非工程語言交付及一次啟動演示；G1/G8	白話列未決、回復與資格	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6412:sub027	SRC08:L6412	最大現有RUNTIME複用	68	REQ-008	OUT05	AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4	原生優先不重裝	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6412:sub028	SRC08:L6412	最低磨合風險	61	REQ-008	OUT05	AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4	同條件證明需求再引入	Owner 原句片段；主控處置非 scope 核准
+SRC08:L6412:sub029	SRC08:L6412	最小自建	52	REQ-008	OUT05	AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4	薄接線非自造 runtime	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8180:sub030	SRC08:L8180	看不懂代碼	21	REQ-001	OUT03	AC-001：非工程語言交付及一次啟動演示；G1/G8	以中文交付操作	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8182:sub031	SRC08:L8182	用戶原意	84	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	保存原話與 actor	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8182:sub032	SRC08:L8182	設計原意	89	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	分離 Owner 與設計推論	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8182:sub033	SRC08:L8182	痛點	97	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	應與 outcome 關聯	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8182:sub034	SRC08:L8182	工作流	114	REQ-024	OUT01	AC01/02/05	Compiler 產物能交接	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8182:sub035	SRC08:L8182	技術選型	106	REQ-013	OUT05	AC-013：version lock、明確 skill routing、衝突與卸載回歸；G0/G4	一般工程自行裁決	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8183:sub036	SRC08:L8183	個人私用	92	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	禁止自動公開／商用	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8183:sub037	SRC08:L8183	非企業	97	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	不引入企業審批體系	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8183:sub038	SRC08:L8183	非公布	101	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	私有交付	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8183:sub039	SRC08:L8183	非產品化	105	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	不得藉封裝改成市場產品	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8183:sub040	SRC08:L8183	無人值守	143	REQ-007	OUT03	AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8	願景；實際 grant/時間/配額設限	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8183:sub041	SRC08:L8183	一鍵執行	159	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	一次委派，不取消必要平台核准	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8183:sub042	SRC08:L8183	睡一覺	166	REQ-007	OUT03	AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8	不是完成時限或無限資源承諾	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8183:sub043	SRC08:L8183	自實作	229	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	真候選 bytes	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8183:sub044	SRC08:L8183	自實跑	233	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	實際執行與讀回	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8183:sub045	SRC08:L8183	自檢測	237	REQ-012	OUT04	AC-012：失敗注入/空測試/證據篡改必拒；G3/G5/G8	Maker 自測不是 qualification	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8183:sub046	SRC08:L8183	自研究	241	REQ-019	OUT01	AC-019：可解析 source ledger，未驗證不得釋出；G1/G8	缺證不杜撰	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8183:sub047	SRC08:L8183	自修補	245	REQ-015	OUT03	AC-015：相同失敗換策略、預算停止、fresh workspace 恢復；G7	不同策略、有界重試	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8183:sub048	SRC08:L8183	自迭代	249	REQ-011	OUT06	AC-011：每切片可執行、可驗證、可回退；G1/G2/G7	按可觀測 slice 前進	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8183:sub049	SRC08:L8183	自驗收	253	REQ-012	OUT04	AC-012：失敗注入/空測試/證據篡改必拒；G3/G5/G8	協作驗收，獨立方簽正式結果	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8183:sub050	SRC08:L8183	自交付	257	REQ-025	OUT02	AC07/08/10/16	同版私人交付	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8183:sub051	SRC08:L8183	自結案	261	REQ-001	OUT03	AC-001：非工程語言交付及一次啟動演示；G1/G8	白話列未決、回復與資格	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8184:sub052	SRC08:L8184	最大現有RUNTIME複用	67	REQ-008	OUT05	AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4	原生優先不重裝	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8184:sub053	SRC08:L8184	最低磨合風險	60	REQ-008	OUT05	AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4	同條件證明需求再引入	Owner 原句片段；主控處置非 scope 核准
+SRC08:L8184:sub054	SRC08:L8184	最小自建	51	REQ-008	OUT05	AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4	薄接線非自造 runtime	Owner 原句片段；主控處置非 scope 核准
+SRC08:L17611:sub055	SRC08:L17611	從零打造	25	REQ-009	OUT05	AC-009：架構/責任矩陣無雙主控；G1/G4	允許 Greenfield，不消除相容驗收責任	Owner 原句片段；主控處置非 scope 核准
+SRC08:L17613:sub056	SRC08:L17613	個人私用	15	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	禁止自動公開／商用	Owner 原句片段；主控處置非 scope 核准
+SRC08:L17613:sub057	SRC08:L17613	量化分析/交易	30	REQ-016	OUT07	AC-Q01–Q11：§5.8；GQ/G6	合成/研究，不是真資金授權	Owner 原句片段；主控處置非 scope 核准
+SRC08:L17613:sub058	SRC08:L17613	原生OS FABRIC	72	REQ-017	OUT07	AC-S01–S11：§5.9；GS/G6	語意世界非直接開發 OS kernel	Owner 原句片段；主控處置非 scope 核准
+SRC10:L19:sub059	SRC10:L19	看不懂代碼	25	REQ-001	OUT03	AC-001：非工程語言交付及一次啟動演示；G1/G8	以中文交付操作	Owner 原句片段；主控處置非 scope 核准
+SRC10:L21:sub060	SRC10:L21	用戶原意	87	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	保存原話與 actor	Owner 原句片段；主控處置非 scope 核准
+SRC10:L21:sub061	SRC10:L21	設計原意	92	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	分離 Owner 與設計推論	Owner 原句片段；主控處置非 scope 核准
+SRC10:L21:sub062	SRC10:L21	痛點	100	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	應與 outcome 關聯	Owner 原句片段；主控處置非 scope 核准
+SRC10:L21:sub063	SRC10:L21	工作流	117	REQ-024	OUT01	AC01/02/05	Compiler 產物能交接	Owner 原句片段；主控處置非 scope 核准
+SRC10:L21:sub064	SRC10:L21	技術選型	109	REQ-013	OUT05	AC-013：version lock、明確 skill routing、衝突與卸載回歸；G0/G4	一般工程自行裁決	Owner 原句片段；主控處置非 scope 核准
+SRC10:L22:sub065	SRC10:L22	個人私用	83	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	禁止自動公開／商用	Owner 原句片段；主控處置非 scope 核准
+SRC10:L22:sub066	SRC10:L22	非企業	88	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	不引入企業審批體系	Owner 原句片段；主控處置非 scope 核准
+SRC10:L22:sub067	SRC10:L22	非公布	92	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	私有交付	Owner 原句片段；主控處置非 scope 核准
+SRC10:L22:sub068	SRC10:L22	非產品化	96	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	不得藉封裝改成市場產品	Owner 原句片段；主控處置非 scope 核准
+SRC10:L22:sub069	SRC10:L22	無人值守	134	REQ-007	OUT03	AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8	願景；實際 grant/時間/配額設限	Owner 原句片段；主控處置非 scope 核准
+SRC10:L22:sub070	SRC10:L22	一鍵執行	150	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	一次委派，不取消必要平台核准	Owner 原句片段；主控處置非 scope 核准
+SRC10:L22:sub071	SRC10:L22	睡一覺	157	REQ-007	OUT03	AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8	不是完成時限或無限資源承諾	Owner 原句片段；主控處置非 scope 核准
+SRC10:L22:sub072	SRC10:L22	自實作	220	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	真候選 bytes	Owner 原句片段；主控處置非 scope 核准
+SRC10:L22:sub073	SRC10:L22	自實跑	224	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	實際執行與讀回	Owner 原句片段；主控處置非 scope 核准
+SRC10:L22:sub074	SRC10:L22	自檢測	228	REQ-012	OUT04	AC-012：失敗注入/空測試/證據篡改必拒；G3/G5/G8	Maker 自測不是 qualification	Owner 原句片段；主控處置非 scope 核准
+SRC10:L22:sub075	SRC10:L22	自研究	232	REQ-019	OUT01	AC-019：可解析 source ledger，未驗證不得釋出；G1/G8	缺證不杜撰	Owner 原句片段；主控處置非 scope 核准
+SRC10:L22:sub076	SRC10:L22	自修補	236	REQ-015	OUT03	AC-015：相同失敗換策略、預算停止、fresh workspace 恢復；G7	不同策略、有界重試	Owner 原句片段；主控處置非 scope 核准
+SRC10:L22:sub077	SRC10:L22	自迭代	240	REQ-011	OUT06	AC-011：每切片可執行、可驗證、可回退；G1/G2/G7	按可觀測 slice 前進	Owner 原句片段；主控處置非 scope 核准
+SRC10:L22:sub078	SRC10:L22	自驗收	244	REQ-012	OUT04	AC-012：失敗注入/空測試/證據篡改必拒；G3/G5/G8	協作驗收，獨立方簽正式結果	Owner 原句片段；主控處置非 scope 核准
+SRC10:L22:sub079	SRC10:L22	自交付	248	REQ-025	OUT02	AC07/08/10/16	同版私人交付	Owner 原句片段；主控處置非 scope 核准
+SRC10:L22:sub080	SRC10:L22	自結案	252	REQ-001	OUT03	AC-001：非工程語言交付及一次啟動演示；G1/G8	白話列未決、回復與資格	Owner 原句片段；主控處置非 scope 核准
+SRC10:L23:sub081	SRC10:L23	最大現有RUNTIME複用	71	REQ-008	OUT05	AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4	原生優先不重裝	Owner 原句片段；主控處置非 scope 核准
+SRC10:L23:sub082	SRC10:L23	最低磨合風險	64	REQ-008	OUT05	AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4	同條件證明需求再引入	Owner 原句片段；主控處置非 scope 核准
+SRC10:L23:sub083	SRC10:L23	最小自建	55	REQ-008	OUT05	AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4	薄接線非自造 runtime	Owner 原句片段；主控處置非 scope 核准
+SRC10:L1865:sub084	SRC10:L1865	個人私用	44	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	禁止自動公開／商用	Owner 原句片段；主控處置非 scope 核准
+SRC10:L1865:sub085	SRC10:L1865	量化分析/交易	59	REQ-016	OUT07	AC-Q01–Q11：§5.8；GQ/G6	合成/研究，不是真資金授權	Owner 原句片段；主控處置非 scope 核准
+SRC10:L1865:sub086	SRC10:L1865	原生OS FABRIC	101	REQ-017	OUT07	AC-S01–S11：§5.9；GS/G6	語意世界非直接開發 OS kernel	Owner 原句片段；主控處置非 scope 核准
+SRC09:L19:sub087	SRC09:L19	看不懂代碼	25	REQ-001	OUT03	AC-001：非工程語言交付及一次啟動演示；G1/G8	以中文交付操作	Owner 原句片段；主控處置非 scope 核准
+SRC09:L21:sub088	SRC09:L21	用戶原意	87	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	保存原話與 actor	Owner 原句片段；主控處置非 scope 核准
+SRC09:L21:sub089	SRC09:L21	設計原意	92	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	分離 Owner 與設計推論	Owner 原句片段；主控處置非 scope 核准
+SRC09:L21:sub090	SRC09:L21	痛點	100	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	應與 outcome 關聯	Owner 原句片段；主控處置非 scope 核准
+SRC09:L21:sub091	SRC09:L21	工作流	117	REQ-024	OUT01	AC01/02/05	Compiler 產物能交接	Owner 原句片段；主控處置非 scope 核准
+SRC09:L21:sub092	SRC09:L21	技術選型	109	REQ-013	OUT05	AC-013：version lock、明確 skill routing、衝突與卸載回歸；G0/G4	一般工程自行裁決	Owner 原句片段；主控處置非 scope 核准
+SRC09:L22:sub093	SRC09:L22	個人私用	83	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	禁止自動公開／商用	Owner 原句片段；主控處置非 scope 核准
+SRC09:L22:sub094	SRC09:L22	非企業	88	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	不引入企業審批體系	Owner 原句片段；主控處置非 scope 核准
+SRC09:L22:sub095	SRC09:L22	非公布	92	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	私有交付	Owner 原句片段；主控處置非 scope 核准
+SRC09:L22:sub096	SRC09:L22	非產品化	96	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	不得藉封裝改成市場產品	Owner 原句片段；主控處置非 scope 核准
+SRC09:L22:sub097	SRC09:L22	無人值守	134	REQ-007	OUT03	AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8	願景；實際 grant/時間/配額設限	Owner 原句片段；主控處置非 scope 核准
+SRC09:L22:sub098	SRC09:L22	一鍵執行	150	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	一次委派，不取消必要平台核准	Owner 原句片段；主控處置非 scope 核准
+SRC09:L22:sub099	SRC09:L22	睡一覺	157	REQ-007	OUT03	AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8	不是完成時限或無限資源承諾	Owner 原句片段；主控處置非 scope 核准
+SRC09:L22:sub100	SRC09:L22	自實作	220	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	真候選 bytes	Owner 原句片段；主控處置非 scope 核准
+SRC09:L22:sub101	SRC09:L22	自實跑	224	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	實際執行與讀回	Owner 原句片段；主控處置非 scope 核准
+SRC09:L22:sub102	SRC09:L22	自檢測	228	REQ-012	OUT04	AC-012：失敗注入/空測試/證據篡改必拒；G3/G5/G8	Maker 自測不是 qualification	Owner 原句片段；主控處置非 scope 核准
+SRC09:L22:sub103	SRC09:L22	自研究	232	REQ-019	OUT01	AC-019：可解析 source ledger，未驗證不得釋出；G1/G8	缺證不杜撰	Owner 原句片段；主控處置非 scope 核准
+SRC09:L22:sub104	SRC09:L22	自修補	236	REQ-015	OUT03	AC-015：相同失敗換策略、預算停止、fresh workspace 恢復；G7	不同策略、有界重試	Owner 原句片段；主控處置非 scope 核准
+SRC09:L22:sub105	SRC09:L22	自迭代	240	REQ-011	OUT06	AC-011：每切片可執行、可驗證、可回退；G1/G2/G7	按可觀測 slice 前進	Owner 原句片段；主控處置非 scope 核准
+SRC09:L22:sub106	SRC09:L22	自驗收	244	REQ-012	OUT04	AC-012：失敗注入/空測試/證據篡改必拒；G3/G5/G8	協作驗收，獨立方簽正式結果	Owner 原句片段；主控處置非 scope 核准
+SRC09:L22:sub107	SRC09:L22	自交付	248	REQ-025	OUT02	AC07/08/10/16	同版私人交付	Owner 原句片段；主控處置非 scope 核准
+SRC09:L22:sub108	SRC09:L22	自結案	252	REQ-001	OUT03	AC-001：非工程語言交付及一次啟動演示；G1/G8	白話列未決、回復與資格	Owner 原句片段；主控處置非 scope 核准
+SRC09:L23:sub109	SRC09:L23	最大現有RUNTIME複用	71	REQ-008	OUT05	AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4	原生優先不重裝	Owner 原句片段；主控處置非 scope 核准
+SRC09:L23:sub110	SRC09:L23	最低磨合風險	64	REQ-008	OUT05	AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4	同條件證明需求再引入	Owner 原句片段；主控處置非 scope 核准
+SRC09:L23:sub111	SRC09:L23	最小自建	55	REQ-008	OUT05	AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4	薄接線非自造 runtime	Owner 原句片段；主控處置非 scope 核准
+SRC09:L1109:sub112	SRC09:L1109	個人私用	15	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	禁止自動公開／商用	Owner 原句片段；主控處置非 scope 核准
+SRC09:L1109:sub113	SRC09:L1109	量化分析/交易	30	REQ-016	OUT07	AC-Q01–Q11：§5.8；GQ/G6	合成/研究，不是真資金授權	Owner 原句片段；主控處置非 scope 核准
+SRC09:L1109:sub114	SRC09:L1109	原生OS FABRIC	72	REQ-017	OUT07	AC-S01–S11：§5.9；GS/G6	語意世界非直接開發 OS kernel	Owner 原句片段；主控處置非 scope 核准
+SRC07:L15:sub115	SRC07:L15	個人私用	119	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	禁止自動公開／商用	Owner 原句片段；主控處置非 scope 核准
+SRC07:L795:sub116	SRC07:L795	零工程背景	77	REQ-001	OUT03	AC-001：非工程語言交付及一次啟動演示；G1/G8	不要求讀碼	Owner 原句片段；主控處置非 scope 核准
+SRC07:L3195:sub117	SRC07:L3195	無人值守	195	REQ-007	OUT03	AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8	願景；實際 grant/時間/配額設限	Owner 原句片段；主控處置非 scope 核准
+SRC07:L4611:sub118	SRC07:L4611	工作流	69	REQ-024	OUT01	AC01/02/05	Compiler 產物能交接	Owner 原句片段；主控處置非 scope 核准
+SRC07:L4613:sub119	SRC07:L4613	工作流	60	REQ-024	OUT01	AC01/02/05	Compiler 產物能交接	Owner 原句片段；主控處置非 scope 核准
+SRC07:L4613:sub120	SRC07:L4613	最小自建	12	REQ-008	OUT05	AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4	薄接線非自造 runtime	Owner 原句片段；主控處置非 scope 核准
+SRC07:L4615:sub121	SRC07:L4615	無人值守	426	REQ-007	OUT03	AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8	願景；實際 grant/時間/配額設限	Owner 原句片段；主控處置非 scope 核准
+SRC07:L4615:sub122	SRC07:L4615	自實跑	467	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	實際執行與讀回	Owner 原句片段；主控處置非 scope 核准
+SRC07:L4615:sub123	SRC07:L4615	自研究	474	REQ-019	OUT01	AC-019：可解析 source ledger，未驗證不得釋出；G1/G8	缺證不杜撰	Owner 原句片段；主控處置非 scope 核准
+SRC07:L4615:sub124	SRC07:L4615	自修補	481	REQ-015	OUT03	AC-015：相同失敗換策略、預算停止、fresh workspace 恢復；G7	不同策略、有界重試	Owner 原句片段；主控處置非 scope 核准
+SRC07:L4615:sub125	SRC07:L4615	自迭代	485	REQ-011	OUT06	AC-011：每切片可執行、可驗證、可回退；G1/G2/G7	按可觀測 slice 前進	Owner 原句片段；主控處置非 scope 核准
+SRC07:L4615:sub126	SRC07:L4615	自驗收	489	REQ-012	OUT04	AC-012：失敗注入/空測試/證據篡改必拒；G3/G5/G8	協作驗收，獨立方簽正式結果	Owner 原句片段；主控處置非 scope 核准
+SRC07:L4615:sub127	SRC07:L4615	工作流	189	REQ-024	OUT01	AC01/02/05	Compiler 產物能交接	Owner 原句片段；主控處置非 scope 核准
+SRC01:L94:sub128	SRC01:L94	看不懂代碼	22	REQ-001	OUT03	AC-001：非工程語言交付及一次啟動演示；G1/G8	以中文交付操作	Owner 原句片段；主控處置非 scope 核准
+SRC01:L96:sub129	SRC01:L96	個人私用	9	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	禁止自動公開／商用	Owner 原句片段；主控處置非 scope 核准
+SRC01:L96:sub130	SRC01:L96	量化分析/交易	24	REQ-016	OUT07	AC-Q01–Q11：§5.8；GQ/G6	合成/研究，不是真資金授權	Owner 原句片段；主控處置非 scope 核准
+SRC01:L96:sub131	SRC01:L96	原生OS FABRIC	66	REQ-017	OUT07	AC-S01–S11：§5.9；GS/G6	語意世界非直接開發 OS kernel	Owner 原句片段；主控處置非 scope 核准
+SRC01:L97:sub132	SRC01:L97	用戶原意	86	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	保存原話與 actor	Owner 原句片段；主控處置非 scope 核准
+SRC01:L97:sub133	SRC01:L97	設計原意	91	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	分離 Owner 與設計推論	Owner 原句片段；主控處置非 scope 核准
+SRC01:L97:sub134	SRC01:L97	痛點	99	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	應與 outcome 關聯	Owner 原句片段；主控處置非 scope 核准
+SRC01:L97:sub135	SRC01:L97	工作流	116	REQ-024	OUT01	AC01/02/05	Compiler 產物能交接	Owner 原句片段；主控處置非 scope 核准
+SRC01:L97:sub136	SRC01:L97	技術選型	108	REQ-002	OUT01	SRC06:T-TRACE,CTRL01:AC02	保留歷史選型明示原話/備選/未決；不是採用、安裝或准入	Owner 原句片段；主控處置非 scope 核准
+SRC01:L98:sub137	SRC01:L98	個人私用	82	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	禁止自動公開／商用	Owner 原句片段；主控處置非 scope 核准
+SRC01:L98:sub138	SRC01:L98	非企業	87	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	不引入企業審批體系	Owner 原句片段；主控處置非 scope 核准
+SRC01:L98:sub139	SRC01:L98	非公布	91	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	私有交付	Owner 原句片段；主控處置非 scope 核准
+SRC01:L98:sub140	SRC01:L98	非產品化	95	REQ-005	OUT04	AC-005：私人 repo、資料外流與公開發布拒絕；G6	不得藉封裝改成市場產品	Owner 原句片段；主控處置非 scope 核准
+SRC01:L98:sub141	SRC01:L98	無人值守	133	REQ-007	OUT03	AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8	願景；實際 grant/時間/配額設限	Owner 原句片段；主控處置非 scope 核准
+SRC01:L98:sub142	SRC01:L98	一鍵執行	149	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	一次委派，不取消必要平台核准	Owner 原句片段；主控處置非 scope 核准
+SRC01:L98:sub143	SRC01:L98	睡一覺	156	REQ-007	OUT03	AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8	不是完成時限或無限資源承諾	Owner 原句片段；主控處置非 scope 核准
+SRC01:L98:sub144	SRC01:L98	自實作	219	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	真候選 bytes	Owner 原句片段；主控處置非 scope 核准
+SRC01:L98:sub145	SRC01:L98	自實跑	223	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	實際執行與讀回	Owner 原句片段；主控處置非 scope 核准
+SRC01:L98:sub146	SRC01:L98	自檢測	227	REQ-012	OUT04	AC-012：失敗注入/空測試/證據篡改必拒；G3/G5/G8	Maker 自測不是 qualification	Owner 原句片段；主控處置非 scope 核准
+SRC01:L98:sub147	SRC01:L98	自研究	231	REQ-019	OUT01	AC-019：可解析 source ledger，未驗證不得釋出；G1/G8	缺證不杜撰	Owner 原句片段；主控處置非 scope 核准
+SRC01:L98:sub148	SRC01:L98	自修補	235	REQ-015	OUT03	AC-015：相同失敗換策略、預算停止、fresh workspace 恢復；G7	不同策略、有界重試	Owner 原句片段；主控處置非 scope 核准
+SRC01:L98:sub149	SRC01:L98	自迭代	239	REQ-011	OUT06	AC-011：每切片可執行、可驗證、可回退；G1/G2/G7	按可觀測 slice 前進	Owner 原句片段；主控處置非 scope 核准
+SRC01:L98:sub150	SRC01:L98	自驗收	243	REQ-012	OUT04	AC-012：失敗注入/空測試/證據篡改必拒；G3/G5/G8	協作驗收，獨立方簽正式結果	Owner 原句片段；主控處置非 scope 核准
+SRC01:L98:sub151	SRC01:L98	自交付	247	REQ-025	OUT02	AC07/08/10/16	同版私人交付	Owner 原句片段；主控處置非 scope 核准
+SRC01:L98:sub152	SRC01:L98	自結案	251	REQ-006	OUT03	CTRL01:AC16,SRC06:T-E2E	REQ-006.CONT-01 同 digest 技術/收件/真回復與 D18 分判	Owner 原句片段；主控處置非 scope 核准
+SRC01:L99:sub153	SRC01:L99	最大現有RUNTIME複用	70	REQ-008	OUT05	AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4	原生優先不重裝	Owner 原句片段；主控處置非 scope 核准
+SRC01:L99:sub154	SRC01:L99	最低磨合風險	63	REQ-008	OUT05	AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4	同條件證明需求再引入	Owner 原句片段；主控處置非 scope 核准
+SRC01:L99:sub155	SRC01:L99	最小自建	54	REQ-008	OUT05	AC-008：對照 native baseline、無重造引擎、增量收益及依賴清單；G0/G4	薄接線非自造 runtime	Owner 原句片段；主控處置非 scope 核准
+SRC01:L102:sub156	SRC01:L102	工作流	96	REQ-024	OUT01	AC01/02/05	Compiler 產物能交接	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1817:sub157	SRC01:L1817	用戶原意	147	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	保存原話與 actor	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1817:sub158	SRC01:L1817	設計原意	152	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	分離 Owner 與設計推論	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1817:sub159	SRC01:L1817	痛點	160	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	應與 outcome 關聯	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1817:sub160	SRC01:L1817	工作流	177	REQ-024	OUT01	AC01/02/05	Compiler 產物能交接	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1817:sub161	SRC01:L1817	技術選型	169	REQ-013	OUT05	AC-013：version lock、明確 skill routing、衝突與卸載回歸；G0/G4	一般工程自行裁決	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1819:sub162	SRC01:L1819	無人值守	153	REQ-007	OUT03	AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8	願景；實際 grant/時間/配額設限	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1819:sub163	SRC01:L1819	自實跑	244	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	實際執行與讀回	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1819:sub164	SRC01:L1819	自研究	251	REQ-019	OUT01	AC-019：可解析 source ledger，未驗證不得釋出；G1/G8	缺證不杜撰	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1819:sub165	SRC01:L1819	自修補	258	REQ-015	OUT03	AC-015：相同失敗換策略、預算停止、fresh workspace 恢復；G7	不同策略、有界重試	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1819:sub166	SRC01:L1819	自迭代	262	REQ-011	OUT06	AC-011：每切片可執行、可驗證、可回退；G1/G2/G7	按可觀測 slice 前進	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1819:sub167	SRC01:L1819	自驗收	266	REQ-012	OUT04	AC-012：失敗注入/空測試/證據篡改必拒；G3/G5/G8	協作驗收，獨立方簽正式結果	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1819:sub168	SRC01:L1819	HERMES	57	REQ-021	OUT03	AC-021：版本/能力探針，Promptfoo 或現有 runner 對照；G0/G5	後續宿主；須各自實證	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1819:sub169	SRC01:L1819	多子代理併行協作	214	REQ-025	OUT02	AC07/08/10/16	設計目標；不等本次啟用或必有能力	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1825:sub170	SRC01:L1825	HERMES	139	REQ-021	OUT03	AC-021：版本/能力探針，Promptfoo 或現有 runner 對照；G0/G5	後續宿主；須各自實證	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1825:sub171	SRC01:L1825	多子代理併行協作	84	REQ-025	OUT02	AC07/08/10/16	設計目標；不等本次啟用或必有能力	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1831:sub172	SRC01:L1831	無人值守	90	REQ-007	OUT03	AC-007：中斷/重啟/超時/登入阻塞不偽完成；G0/G7/G8	願景；實際 grant/時間/配額設限	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1831:sub173	SRC01:L1831	設計原意	12	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	分離 Owner 與設計推論	Owner 原句片段；主控處置非 scope 核准
+SRC01:L1831:sub174	SRC01:L1831	痛點	20	REQ-002	OUT01	AC-002：帶行號的來源矩陣、衝突處理、遺漏測試；G1/G3	應與 outcome 關聯	Owner 原句片段；主控處置非 scope 核准
+SRC01:L4054:sub175	SRC01:L4054	自實作	93	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	真候選 bytes	Owner 原句片段；主控處置非 scope 核准
+SRC01:L4054:sub176	SRC01:L4054	自實跑	97	REQ-006	OUT02	AC-006：八自事件逐項執行及失敗/修補/恢復演示；G2–G8	實際執行與讀回	Owner 原句片段；主控處置非 scope 核准
+SRC01:L4054:sub177	SRC01:L4054	自修補	104	REQ-015	OUT03	AC-015：相同失敗換策略、預算停止、fresh workspace 恢復；G7	不同策略、有界重試	Owner 原句片段；主控處置非 scope 核准
+SRC01:L4054:sub178	SRC01:L4054	自迭代	108	REQ-011	OUT06	AC-011：每切片可執行、可驗證、可回退；G1/G2/G7	按可觀測 slice 前進	Owner 原句片段；主控處置非 scope 核准
+SRC01:L4054:sub179	SRC01:L4054	自驗收	112	REQ-012	OUT04	AC-012：失敗注入/空測試/證據篡改必拒；G3/G5/G8	協作驗收，獨立方簽正式結果	Owner 原句片段；主控處置非 scope 核准

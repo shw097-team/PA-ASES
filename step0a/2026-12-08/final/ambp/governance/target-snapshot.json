@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "revision": "2026.12.08-local.5-step0a",
+  "state": "APPROVED_TARGET",
+  "current": {
+    "ref": "openspec/specs",
+    "semantics": "empty Greenfield",
+    "files": []
+  },
+  "ordered_active_deltas": [
+    {
+      "order": 1,
+      "base": "empty Greenfield",
+      "ref": "openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md",
+      "sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+      "change": "openspec/changes/build-private-ase-stack"
+    }
+  ],
+  "acceptance_refs": [
+    "acceptance/cases.tsv",
+    "acceptance/links.tsv",
+    "acceptance/checkrun-contract.tsv",
+    "acceptance/pb-negative-alias.tsv",
+    "acceptance/phase-case-bindings.tsv",
+    "acceptance/pb-negative-variants.tsv"
+  ],
+  "requirements": "governance/requirements.tsv",
+  "tasks": "openspec/changes/build-private-ase-stack/tasks.md",
+  "approval": {
+    "approval_ref": "governance/approval.json",
+    "approval_id": "PA-ASES-AMBP-REPAIR/OWNER-APPROVAL-2026-12-08-STEP0A",
+    "subject_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+    "scope": "private AMBP design baseline and STEP 0A A01-A08 contract refinements; not product qualification, not PB4, not B2/B3-B7, not public/live",
+    "product_claim": null
+  },
+  "exact_set_freeze": null,
+  "implementation_receipt": null,
+  "supersedes": "2026.12.05-local.4",
+  "derived_from": "2026.12.05-local.4",
+  "approval_event_ref": "governance/approval.json"
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "B2_MATERIALIZED_FIXTURE_MANIFEST",
+  "count": 9,
+  "holdout": [
+    "SRC06:T-RAW"
+  ],
+  "files": {
+    "b2/fixtures/materialized/SRC06_T-E2E.json": {
+      "bytes": 825,
+      "sha256": "7f5d1091d77f6513be2eab1a9a0d771bd88921ca8a12f8fc56f935da4f25416b",
+      "case_id": "SRC06:T-E2E",
+      "holdout": false
+    },
+    "b2/fixtures/materialized/SRC06_T-NEG.json": {
+      "bytes": 773,
+      "sha256": "bebd001ea23dbb208dfe7b6d587d74a12ee002d314047d5b0bc447812e38f0d7",
+      "case_id": "SRC06:T-NEG",
+      "holdout": false
+    },
+    "b2/fixtures/materialized/SRC06_T-RAW.json": {
+      "bytes": 730,
+      "sha256": "d40bb9ba530e250d5456e4ca0b3e168e4115b97ed47b6dfb6c20d3d38fe231d6",
+      "case_id": "SRC06:T-RAW",
+      "holdout": true
+    },
+    "b2/fixtures/materialized/SRC04_P0-01.json": {
+      "bytes": 888,
+      "sha256": "54160ad0649220289f6822ca77a60ed756f4500b05f8613c24d32dea1cb154c8",
+      "case_id": "SRC04:P0-01",
+      "holdout": false
+    },
+    "b2/fixtures/materialized/SRC04_P0-04.json": {
+      "bytes": 864,
+      "sha256": "b092467f505e07f22496b737cce5384e3cba64ba2c0963340d5fee44ae3b117e",
+      "case_id": "SRC04:P0-04",
+      "holdout": false
+    },
+    "b2/fixtures/materialized/SRC04_P0-24.json": {
+      "bytes": 842,
+      "sha256": "eac83cddb962fae48936c7a7a02b8c54198894593759576b0779fe7f9916c887",
+      "case_id": "SRC04:P0-24",
+      "holdout": false
+    },
+    "b2/fixtures/materialized/SRC04_P0-31.json": {
+      "bytes": 846,
+      "sha256": "e82925ae7caddf0e669fa5dbee23074d93f6d17ad34d59984253f306d7240927",
+      "case_id": "SRC04:P0-31",
+      "holdout": false
+    },
+    "b2/fixtures/materialized/SRC04_P0-32.json": {
+      "bytes": 872,
+      "sha256": "ee147ab5138a7283f661a7b3c69a4cc9e10a46b5234cadec5bde1fffe7c57155",
+      "case_id": "SRC04:P0-32",
+      "holdout": false
+    },
+    "b2/fixtures/materialized/SRC04_P0-48.json": {
+      "bytes": 914,
+      "sha256": "d4be5fa47bc7b1f609302445e9f8dacbac354681de3a9082985e6db532c6fbf7",
+      "case_id": "SRC04:P0-48",
+      "holdout": false
+    }
+  },
+  "product_claim": null,
+  "note": "Only the nine B3 thin-chain cases are materialized. Everything else stays PLAN_ONLY_NOT_MATERIALIZED."
+}

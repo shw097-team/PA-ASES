@@ -1,0 +1,33 @@
+{
+  "schema_version": 4,
+  "kind": "B2_ATTESTED_CALIBRATION",
+  "run_id": "47762244680",
+  "run_attempt": "1",
+  "candidate_sha": "885be4c419b50aa233d7f1f58a3436fc43804153",
+  "protected_ref": "refs/heads/trust-root",
+  "environment": "qualification",
+  "trigger": "repository_dispatch",
+  "result_manifest_sha256": "d16dfca99b3c75d42252b4219106495d8b05333371c549cdcad0204b2a72e556",
+  "receipt_sha256": "b782a7d590fef5268e64ca9f789ffaa5ab43060bb5aea165da6281a00dbd52e0",
+  "structural": {
+    "checked_count": 291,
+    "structural_errors": [],
+    "mutants_all_rejected": true
+  },
+  "behaviour": {
+    "total": 9,
+    "good_all_match": true,
+    "bad_detected_on": "SRC06:T-RAW",
+    "verdict": "PASS"
+  },
+  "metamorphic_negatives": {
+    "co_tampered": true,
+    "fixture_missing": true,
+    "fixture_path": true,
+    "freeze_mismatch": true
+  },
+  "extended_calibration": "13/13",
+  "attestation_verified": true,
+  "verdict": "ATTESTED_STRUCTURAL",
+  "product_claim": null
+}

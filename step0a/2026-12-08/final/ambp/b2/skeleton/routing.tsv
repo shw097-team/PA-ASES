@@ -1,0 +1,6 @@
+surface	entry	status	notes
+Codex Local	B1 local preflight	VERIFIED_IN_THIS_SESSION	OpenSpec/Git/Python real readback; product not executed
+Chat private	blueprint-compile	UNVERIFIED_NO_SURFACE	No Chat private Plugin install/trigger in this session
+Work Local	fde-execute/fde-assure	UNVERIFIED_NO_SURFACE	No Work target surface in this session
+Codex Cloud	fde-execute	UNVERIFIED	No cloud repo/auth/network scope
+Trusted verifier	b2/runner/run_acceptance.py	BLOCKED_NO_PROTECTED_PRINCIPAL	Self-check exists; no separate OS principal/ACL proof

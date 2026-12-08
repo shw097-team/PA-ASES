@@ -1,0 +1,19 @@
+{
+  "inputs": 22,
+  "pinned_matches": 20,
+  "source_lines": 45777,
+  "audit_lines": 6081,
+  "lexical_parts": 7715,
+  "audit_table_rows": 2733,
+  "method_families": {
+    "drive": 24,
+    "cadence": 30,
+    "test": 48,
+    "artifact": 50
+  },
+  "repos": 72,
+  "keyword_patterns": 317,
+  "keyword_no_body_literal": 0,
+  "historical_spec_rows": 66,
+  "scope": "full physical/lexical; source-clause semantic exact set and independent review remain open"
+}

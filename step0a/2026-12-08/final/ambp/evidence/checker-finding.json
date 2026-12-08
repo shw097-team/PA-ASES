@@ -1,0 +1,16 @@
+{
+  "first_attempt_exit": 1,
+  "failed_units": [
+    "02.3",
+    "02.7",
+    "04.6"
+  ],
+  "root_cause": "minimum content guard matched literal synonyms/range notation rather than the actual phrases; actual text was inspected before aligning guards",
+  "corrected_markers": {
+    "02.3": "獨占",
+    "02.7": "部分成交",
+    "04.6": "P0-47–50"
+  },
+  "native_input_change": false,
+  "bounded_fix_strategies_for_this_root": 1
+}

@@ -1,0 +1,2973 @@
+source	line	heading
+CTRL01	1	PA-ASES_總體工程執行方案
+CTRL01	11	目錄
+CTRL01	24	1. START-HERE｜Owner 只做必要操作
+CTRL01	26	1.1 你的現在位置
+CTRL01	44	1.2 Owner 不必做的事
+CTRL01	48	1.3 正常人工停點與例外
+CTRL01	54	2. 研究方法、來源及權威契約
+CTRL01	56	2.1 研究範圍
+CTRL01	62	2.2 權威及衝突處理
+CTRL01	74	3. 跨文件研究、衝突鑑定及統一裁決
+CTRL01	76	3.1 逐來源適用性
+CTRL01	92	3.2 統一裁決（D01–D15 保留，新增 EP 增量）
+CTRL01	115	3.3 可落地性比較（定性，非實測分數）
+CTRL01	126	3.4 本輪外部核對（補強，不代替原件）
+CTRL01	140	4. Mission、成果、範圍及非目標
+CTRL01	155	5. 統一工程架構與 Toolchain 策略
+CTRL01	157	5.1 A0–A6 Reference Architecture
+CTRL01	171	5.2 開發驅動組合
+CTRL01	175	5.3 兩入口、四 Skills、三 Runtime
+CTRL01	188	5.4 Seed Toolchain 准入表
+CTRL01	210	6. 統一生命週期、DAG 與工程分工
+CTRL01	250	7. Pre-Bootstrap ECP｜GPT WORK 可直接執行的控制包
+CTRL01	254	PB0｜Source & Capability Discovery
+CTRL01	261	PB1｜Toolchain Admission & Authorization
+CTRL01	268	PB2｜Toolchain Provisioning, Integration & Qualification
+CTRL01	275	PB3｜Agent-Ready Master Blueprint Compilation
+CTRL01	282	PB4｜Independent Readiness Review & Freeze
+CTRL01	289	PB5｜Codex Handoff & Work Closure
+CTRL01	296	7.1 PB 交付物清冊（保留既有 PB-D01–14）
+CTRL01	319	8. Master Blueprint 編制契約（PB3 主要輸出，不是本方案自身）
+CTRL01	330	8.1 Authority map 與最薄目錄
+CTRL01	362	8.2 編制及校驗程序
+CTRL01	368	9. Native Harness Loop｜OC + EC、收斂與併行
+CTRL01	394	10. Autonomy & Security Contract｜核准與最小權限
+CTRL01	396	10.1 Grant 及 Owner 人工停點
+CTRL01	409	10.2 不可突破之安全邊界
+CTRL01	419	11. Pre-Bootstrap 驗收、資格與交接契約
+CTRL01	421	11.1 PB-G01–PB-G10（不取代產品 G/AC）
+CTRL01	438	11.2 Qualification ladder（scope/host-specific）
+CTRL01	453	11.3 Handoff 合約（Work → Codex）
+CTRL01	461	12. Native Codex 正式自舉施工 Runbook（B1–B7）
+CTRL01	463	B1｜External Seed Target Reconciliation
+CTRL01	467	B2｜Minimal Architectural Spine & Trust Root
+CTRL01	471	B3｜First Walking Skeleton / PoC0 thin path
+CTRL01	475	B4｜Incremental Core Expansion / full PoC0 / applicable Profiles
+CTRL01	479	S01–S12 施工切片清冊
+CTRL01	498	B5｜Self-hosting Trial（vN → vN+1）
+CTRL01	502	B6｜Bootstrap Exit / Clean Reproduction
+CTRL01	519	B7｜GPT Qualification, Delivery & Closure
+CTRL01	525	13. 正式產品驗收體系（非 PB 準備驗收）
+CTRL01	527	13.1 DSVT、五維 JQ 與四軌 EDD
+CTRL01	533	13.2 G01–G10（正式產品 Gate）
+CTRL01	548	13.3 AC01–AC18（本輪自舉驗收 overlay）
+CTRL01	573	13.4 PoC 與選型試驗
+CTRL01	585	14. 正式交付、私人安裝、驗收與結案
+CTRL01	610	結案裁決
+CTRL01	616	15. Owner WI & Thin Launch Prompt Pack（可直接複製；不需要再寫長 Prompt）
+CTRL01	620	P0｜第一次交給 GPT WORK（必用）
+CTRL01	628	P1a｜核准前置工程（必用，先閱讀 OWNER-REVIEW）
+CTRL01	636	P1b｜最終基線/未決授權（必要時）
+CTRL01	644	P2｜第一次交給 Native CODEX（必用）
+CTRL01	652	P3｜中斷、睡醒未完成、配額停止（按需）
+CTRL01	658	P4｜需要安裝、登入、權限或看不懂操作（按需）
+CTRL01	664	P5a｜新 GPT CHAT 實際見證 Compiler（B7）
+CTRL01	672	P5b｜新 WORK 或 CODEX 真實見證 Builder（B7）
+CTRL01	680	P6｜正式交付與結案稽核（收到成品才使用）
+CTRL01	686	P7｜Hermes（GPT 已合格結案後另案）
+CTRL01	694	16. Recovery / Change Control｜日後操作與事故處置
+CTRL01	716	17. GPT 版之後：Hermes Adapter 與兩個領域系統
+CTRL01	737	18. 工件與機器可檢查契約（最薄實現；不自造 runtime）
+CTRL01	796	19. 風險、未閉合事項與本輪鑑定結論
+CTRL01	816	附錄 A｜來源清冊及可稽核追溯
+CTRL01	851	附錄 B｜原始驗收清冊與 ID 保全
+CTRL01	855	B.1 主藍圖 T01–T30（SRC04 L739–768）
+CTRL01	890	B.2 PoC0 P0-01–P0-50（SRC04 L774–823）
+CTRL01	945	B.3 領域 Q01–Q12、S01–S12（SRC04 L829–852）
+CTRL01	974	B.4 PA-ASES REQ-001–REQ-022（SRC05 L39–60）
+CTRL01	1001	B.5 其餘原始 registry 不縮分母
+CTRL01	1007	附錄 C｜文件交付驗證與開工狀態
+CTRL02	1	PA-ASES_EP｜Execution Plan 執行計畫
+CTRL02	12	EP-00｜入口與文件責任
+CTRL02	26	EP-01｜研究分析、交叉比對及升級裁決
+CTRL02	47	外部研究補強（2026-12-05 檢索）
+CTRL02	55	EP-02｜目的、Mission 與完成定義
+CTRL02	70	EP-03｜工程選型與資源計畫
+CTRL02	72	5.1 A0–A6 Reference Architecture
+CTRL02	86	5.2 開發驅動組合
+CTRL02	90	5.3 兩入口、四 Skills、三 Runtime
+CTRL02	103	5.4 Seed Toolchain 准入表
+CTRL02	125	EP-04｜主施工工作分解與里程碑（WBS / DAG）
+CTRL02	182	EP-05｜里程碑與交接責任
+CTRL02	198	EP-06｜切片施工及分派
+CTRL02	200	S01–S12 施工切片清冊
+CTRL02	221	EP-07｜驗收規劃與交付清冊
+CTRL02	225	前置 PB-D01–PB-D14
+CTRL02	246	成品 D01–D18
+CTRL02	271	EP-08｜執行治理、風險與變更
+CTRL02	289	EP-09｜Living execution state（非第二任務權威）
+CTRL02	293	Progress（初始，待實跑）
+CTRL02	303	Surprises & Discoveries
+CTRL02	307	Decision Log
+CTRL02	311	Outcomes & Retrospective
+CTRL02	315	EP-10｜來源與文件檢核
+CTRL03	1	PA-ASES_RB｜Agent Runbook 自主工程施工手冊
+CTRL03	12	RB-00｜啟動與程序索引
+CTRL03	36	RB-01–05｜前置工程執行卡（Work 主控）
+CTRL03	38	RB-01｜來源與真實能力探測
+CTRL03	43	RB-02｜准入、資源與授權
+CTRL03	48	RB-03｜最小安裝與實跑（PB2 / B1 共用，不重跑）
+CTRL03	55	RB-04｜Master 編制
+CTRL03	59	RB-05｜PB 鑑定與交接
+CTRL03	64	RB-06–09｜正式施工操作卡（Codex 主控）
+CTRL03	66	RB-06｜Architectural Spine → Walking Skeleton → 增量施工
+CTRL03	71	RB-07｜Self-hosting / Exit
+CTRL03	75	RB-08｜正式資格程序
+CTRL03	81	RB-09｜可用性交付及結案
+CTRL03	85	RB-10｜故障處置與回復程序（跨階段）
+CTRL03	102	RB-11｜後續宿主與日常工程
+CTRL03	108	附屬程序與驗收契約投影（完整保留上位 r2 的操作細節）
+CTRL03	112	上位方案 §2｜研究方法、來源及權威契約（程序／契約投影）
+CTRL03	114	2.1 研究範圍
+CTRL03	120	2.2 權威及衝突處理
+CTRL03	132	上位方案 §5｜統一工程架構與 Toolchain 策略（程序／契約投影）
+CTRL03	134	5.1 A0–A6 Reference Architecture
+CTRL03	148	5.2 開發驅動組合
+CTRL03	152	5.3 兩入口、四 Skills、三 Runtime
+CTRL03	165	5.4 Seed Toolchain 准入表
+CTRL03	187	上位方案 §7｜GPT WORK 可直接執行的控制包（程序／契約投影）
+CTRL03	191	PB0｜Source & Capability Discovery
+CTRL03	198	PB1｜Toolchain Admission & Authorization
+CTRL03	205	PB2｜Toolchain Provisioning, Integration & Qualification
+CTRL03	212	PB3｜Agent-Ready Master Blueprint Compilation
+CTRL03	219	PB4｜Independent Readiness Review & Freeze
+CTRL03	226	PB5｜Codex Handoff & Work Closure
+CTRL03	233	7.1 PB 交付物清冊（保留既有 PB-D01–14）
+CTRL03	256	上位方案 §8｜Master Blueprint 編制契約（PB3 主要輸出，不是本方案自身）（程序／契約投影）
+CTRL03	267	8.1 Authority map 與最薄目錄
+CTRL03	299	8.2 編制及校驗程序
+CTRL03	305	上位方案 §9｜OC + EC、收斂與併行（程序／契約投影）
+CTRL03	331	上位方案 §10｜核准與最小權限（程序／契約投影）
+CTRL03	333	10.1 Grant 及 Owner 人工停點
+CTRL03	346	10.2 不可突破之安全邊界
+CTRL03	356	上位方案 §11｜Pre-Bootstrap 驗收、資格與交接契約（程序／契約投影）
+CTRL03	358	11.1 PB-G01–PB-G10（不取代產品 G/AC）
+CTRL03	375	11.2 Qualification ladder（scope/host-specific）
+CTRL03	390	11.3 Handoff 合約（Work → Codex）
+CTRL03	398	上位方案 §12｜Native Codex 正式自舉施工 Runbook（B1–B7）（程序／契約投影）
+CTRL03	400	B1｜External Seed Target Reconciliation
+CTRL03	404	B2｜Minimal Architectural Spine & Trust Root
+CTRL03	408	B3｜First Walking Skeleton / PoC0 thin path
+CTRL03	412	B4｜Incremental Core Expansion / full PoC0 / applicable Profiles
+CTRL03	416	S01–S12 施工切片清冊
+CTRL03	435	B5｜Self-hosting Trial（vN → vN+1）
+CTRL03	439	B6｜Bootstrap Exit / Clean Reproduction
+CTRL03	456	B7｜GPT Qualification, Delivery & Closure
+CTRL03	462	上位方案 §13｜正式產品驗收體系（非 PB 準備驗收）（程序／契約投影）
+CTRL03	464	13.1 DSVT、五維 JQ 與四軌 EDD
+CTRL03	470	13.2 G01–G10（正式產品 Gate）
+CTRL03	485	13.3 AC01–AC18（本輪自舉驗收 overlay）
+CTRL03	510	13.4 PoC 與選型試驗
+CTRL03	522	上位方案 §14｜正式交付、私人安裝、驗收與結案（程序／契約投影）
+CTRL03	547	結案裁決
+CTRL03	553	上位方案 §16｜日後操作與事故處置（程序／契約投影）
+CTRL03	575	上位方案 §17｜GPT 版之後：Hermes Adapter 與兩個領域系統（程序／契約投影）
+CTRL03	596	上位方案 §18｜工件與機器可檢查契約（最薄實現；不自造 runtime）（程序／契約投影）
+CTRL03	654	原始驗收清冊（上位附錄 B 全文投影）
+CTRL03	658	B.1 主藍圖 T01–T30（SRC04 L739–768）
+CTRL03	693	B.2 PoC0 P0-01–P0-50（SRC04 L774–823）
+CTRL03	748	B.3 領域 Q01–Q12、S01–S12（SRC04 L829–852）
+CTRL03	777	B.4 PA-ASES REQ-001–REQ-022（SRC05 L39–60）
+CTRL03	804	B.5 其餘原始 registry 不縮分母
+CTRL03	808	RB-12A｜執行前置負測及交接／人工停點最小模板
+CTRL03	825	OWNER-REVIEW（由 Agent 生成真實值；範例欄位非 grant）
+CTRL03	832	BOOTSTRAP-START（由 Work 在 PB5 物化）
+CTRL03	836	ACTION-REQUIRED（人工停點）
+CTRL03	840	RB-12｜文件升級及當前阻斷
+CTRL04	1	PA-ASES_WI｜Owner 工作指導書
+CTRL04	12	WI-00｜現在只做三件事
+CTRL04	22	WI-01｜從現在到交付的人工操作表
+CTRL04	38	WI-02｜Work 開工前置：O0–O4
+CTRL04	40	P0｜首次貼給 GPT WORK
+CTRL04	48	O3｜OWNER-REVIEW 應說清楚的事項
+CTRL04	63	P1a｜核准前置工程（先看 OWNER-REVIEW）
+CTRL04	73	P1b｜最終藍圖／驗收範圍與尚缺的施工授權（必要時）
+CTRL04	81	WI-03｜Work → Codex 交接：O5
+CTRL04	95	P2｜第一次交給 Native CODEX
+CTRL04	103	WI-04｜施工中與遇到問題：O6
+CTRL04	115	P3｜中斷、睡醒未完成、配額停止、懷疑做錯（按需）
+CTRL04	123	P4｜看不懂權限、登入、安裝或操作（按需）
+CTRL04	143	WI-05｜本人使用見證與收件：O7
+CTRL04	147	P5a｜開新 GPT CHAT，測試 Blueprint Compiler
+CTRL04	155	P5b｜新 WORK 或 CODEX 測試 Autonomous Builder
+CTRL04	165	你應收到哪些東西（依實際凍結 scope）
+CTRL04	179	P6｜收到成品後，正式結案稽核
+CTRL04	187	WI-06｜日後如何使用與 Hermes（O8）
+CTRL04	191	P7｜GPT scope 已結案後，另案 Hermes
+CTRL04	197	WI-07｜這一版修正了什麼？
+SRC01	1	分支 · 讀取掛載待命
+SRC01	9	Prompt:
+SRC01	30	Response:
+SRC01	68	8 / 8
+SRC01	72	37,001
+SRC01	86	Prompt:
+SRC01	116	Response:
+SRC01	164	PA-ASE Stack｜個人自主 AI Agent 軟體工程體系
+SRC01	166	全域架構、開發驅動、工程工作流、Blueprint Package 與現有工具鏈--深度研究、交叉比對、工程鑑定及整合選型報告
+SRC01	184	第一章｜Executive Summary：核心工程裁決
+SRC01	186	1.1 最適合你的不是單一 Architecture、Stack 或 Skills-Plugin
+SRC01	200	Single Non-technical Owner
+SRC01	206	PA-ASE Stack
+SRC01	218	ODD
+SRC01	222	EDD
+SRC01	274	1.2 四大任務的直接裁決
+SRC01	283	1.3 首要工程哲學
+SRC01	295	第二章｜八份來源文件的研究、定位與權威鑑定
+SRC01	297	2.1 研究來源與各文件的工程價值
+SRC01	321	2.2 各藍圖的核心架構比較
+SRC01	339	2.3 PA-ASE Stack 個別鑑定
+SRC01	353	2.4 PA-ASES 個別鑑定
+SRC01	367	2.5 PA-AEA 2.0 個別鑑定
+SRC01	389	2.6 OSAEA 個別鑑定
+SRC01	412	第三章｜全部藍圖的共識、衝突與最終整合裁決
+SRC01	414	3.1 已形成的跨文件共識
+SRC01	434	3.2 十五項主要衝突與裁決
+SRC01	454	3.3 整合來源的相對定位
+SRC01	456	Unified PA-ASE Stack
+SRC01	464	第四章｜2026 年 11 月 1 日以後：外部最新研究與技術社群交叉驗證
+SRC01	470	4.1 近期重要研究及技術實務
+SRC01	496	4.2 研究發現一：ODD＋EDD 的雙核心方向具有合理性
+SRC01	513	4.3 研究發現二：規格驅動很重要，但過度規格化同樣是風險
+SRC01	527	4.4 研究發現三：AI 自產測試與可信驗收之間存在差距
+SRC01	531	SpecEngineeringBench 研究結果
+SRC01	539	24.24% - 37.82%
+SRC01	551	4.5 研究發現四：長週期開發需要持續收斂，而不是無限 Agent Loop
+SRC01	561	4.6 近期教學與開源實務案例
+SRC01	577	第五章｜任務一：整體工程體系究竟應採用哪種方式？
+SRC01	579	5.1 四種方式的本質比較
+SRC01	592	5.2 工程適配性評估
+SRC01	609	5.3 最終命名及術語裁決
+SRC01	629	第六章｜任務二：是否應優先進行開發驅動選型？
+SRC01	631	6.1 裁決：應該，但不是工具之前完全不考慮工具能力
+SRC01	647	A1｜Development Driving
+SRC01	669	第七章｜任務三：八大開發驅動的最終組合
+SRC01	671	7.1 不能將八種 DD 視為八個同類方法
+SRC01	688	7.2 ODD＋EDD：雙核心，但不是同等權威
+SRC01	690	ODD
+SRC01	704	EDD
+SRC01	728	7.3 SDD＋DDD＋Ontology-Driven：語意及規格骨幹
+SRC01	754	7.4 BDD＋ATDD＋TDD：一條施工閉環，而非三條工作流
+SRC01	756	Double-Loop BDD／Outside-in TDD
+SRC01	780	7.5 最終 DD 全體架構：四層巢狀迴圈
+SRC01	782	Loop 1｜ODD：Owner Outcome
+SRC01	786	Loop 2｜EDD：Evaluation &amp; Improvement
+SRC01	790	Loop 3｜SDD＋DDD＋Ontology＋ATDD
+SRC01	804	7.6 EDD 從雙軌升級為四軌
+SRC01	819	7.7 三種領域 Profile 的 DD 適用強度
+SRC01	830	第八章｜任務四：五大選型架構的正式規劃
+SRC01	832	8.1 最終採用 A0-A6，但只有五大主要選型
+SRC01	848	8.2 A0｜Engineering Foundation
+SRC01	871	8.3 A1｜Development Driving Architecture
+SRC01	887	8.4 A2｜開發節奏與架構切分方法
+SRC01	903	正式施工節奏
+SRC01	913	8.5 A3｜測試自動化與獨立驗收架構
+SRC01	917	第一層：Agentic Spec-to-Test Pipeline
+SRC01	933	第二層：DSVT 雙來源測試
+SRC01	937	SBT
+SRC01	949	IBT
+SRC01	965	第三層：多層測試自動化
+SRC01	983	第四層：JQ 五維聯合鑑定
+SRC01	985	JQ 驗收判定模擬
+SRC01	993	/5
+SRC01	1003	8.6 A4｜設計文檔包、藍圖包編制架構
+SRC01	1005	最終推薦名稱：Agent-Ready Blueprint Package
+SRC01	1013	四 PACK 不等於四個獨立規格來源
+SRC01	1030	建議最小充分實體結構
+SRC01	1058	原意到證據的完整追溯鏈
+SRC01	1064	第九章｜A5：主要現有工具選型及最小自建鑑定
+SRC01	1066	9.1 七大熱門工程工具的重新裁決
+SRC01	1128	9.2 OpenSpec 與 Spec Kit 的重新裁決
+SRC01	1154	9.3 最小現有工程工具棧
+SRC01	1177	重要近期變更：OpenAI Evals 退役
+SRC01	1187	第十章｜私人 Skills-Plugin 的實際設計
+SRC01	1189	10.1 OpenAI 原生能力鑑定
+SRC01	1211	10.2 Private Plugin 01：Blueprint Compiler
+SRC01	1213	Blueprint Compiler
+SRC01	1239	10.3 Private Plugin 02：Autonomous Builder
+SRC01	1241	Autonomous Builder
+SRC01	1255	10.4 保留 OSAEA 四責任，但不一定保留四個 Plugin
+SRC01	1269	第十一章｜Native E2E 八自閉環的正式施工設計
+SRC01	1271	11.1 單一完整開發工作流
+SRC01	1299	11.2 八項自主能力如何實現
+SRC01	1314	11.3 無人值守隔夜工作的工程條件
+SRC01	1334	第十二章｜A6：兩個大型目標系統的 Domain Engineering Profile
+SRC01	1336	12.1 必須區分開發 Stack 與產品 Stack
+SRC01	1362	12.2 Quantitative Engineering Profile
+SRC01	1364	領域架構
+SRC01	1382	必要領域工程方法
+SRC01	1395	現有產品工具候選
+SRC01	1410	不能省略的驗收
+SRC01	1418	12.3 Semantic World Native OS Fabric Engineering Profile
+SRC01	1420	領域架構
+SRC01	1444	核心工程方法
+SRC01	1467	第一條推薦語意切片
+SRC01	1473	12.4 兩個領域系統的共用與隔離
+SRC01	1488	第十三章｜最小自建與最大外部重用的正式邊界
+SRC01	1490	13.1 必須自行設計的部分
+SRC01	1507	13.2 不應預設自建的部分
+SRC01	1531	第十四章｜正式選型 PoC 與工程落地計畫
+SRC01	1539	14.1 PoC0／PoC1／PoC2
+SRC01	1543	Owner-to-Delivery
+SRC01	1575	14.2 Native Baseline 對照實驗
+SRC01	1587	14.3 真正應該量測的工程效益
+SRC01	1606	14.4 正式工程階段
+SRC01	1637	第十五章｜工程選型的互動評估
+SRC01	1643	工程適配性權重模擬
+SRC01	1657	第十六章｜最終正式整合選型總表
+SRC01	1702	第十七章｜研究限制、尚未閉合事項與正式裁決
+SRC01	1704	17.1 研究限制
+SRC01	1729	17.2 本輪新提出的決策
+SRC01	1741	17.3 Release Gatekeeper 裁決
+SRC01	1751	第十八章｜最終結論
+SRC01	1759	PA-ASE Stack
+SRC01	1765	ODD
+SRC01	1769	EDD
+SRC01	1811	Prompt:
+SRC01	1837	Response:
+SRC01	1870	PA-ASE Stack（PA-ASES）｜Native-first 自舉開發與私人 Skills-Plugin 工程整合研究報告
+SRC01	1890	第一章｜Executive Summary：七大任務的核心裁決
+SRC01	1892	1.1 本輪最重要的工程發現
+SRC01	1917	1.2 七大任務直接回答
+SRC01	1929	1.3 推薦的整體架構
+SRC01	1937	PA-ASES Blueprint Compiler
+SRC01	1945	PA-ASES Portable Core
+SRC01	1985	第二章｜與前輪八份文件的共識、衝突及本輪修正
+SRC01	1987	2.1 各文件在自舉工程中的責任定位
+SRC01	2006	2.2 本輪需要特別解決的九項工程衝突
+SRC01	2020	2.3 一項很重要的前輪命名修正
+SRC01	2037	第三章｜2026 年 11 月以後的最新外部研究
+SRC01	2039	3.1 本輪重新取得的重要證據
+SRC01	2063	3.2 近期最值得重用的工程工作流
+SRC01	2083	3.3 自舉開發的外部案例與研究
+SRC01	2099	3.4 學術研究對 PA-ASES 自舉工程的啟示
+SRC01	2118	第四章｜任務一：GPT CHAT 私人 PA-ASES Plugin 的完整設計
+SRC01	2120	4.1 是否需要額外建立一個 Chat 專用 PA-ASES Plugin？
+SRC01	2139	4.2 最重要的架構切分：Design-time 與 Execution-time
+SRC01	2141	Design-time
+SRC01	2163	Execution-time
+SRC01	2187	4.3 是否應將 PA-ASE Stack 五大選型全部整合進 Chat Plugin？
+SRC01	2204	4.4 建議的最小 Plugin 結構
+SRC01	2236	4.5 Chat Plugin 應如何高效辨識及抽取你的原意？
+SRC01	2244	4.6 不可只做一般對話摘要
+SRC01	2275	4.7 設計討論與藍圖輸出應使用同一個 Skill
+SRC01	2291	4.8 GPT CHAT Plugin 的實際建立、安裝及使用可行性
+SRC01	2297	最短建立路徑
+SRC01	2334	第五章｜任務三：GitHub 是否已有大量可直接重用的工具？
+SRC01	2336	5.1 工程鑑定
+SRC01	2346	5.2 最值得採用的 GitHub 資產
+SRC01	2422	5.3 哪些能力不需要自己開發？
+SRC01	2445	5.4 真正需要自行補上的部分
+SRC01	2453	第六章｜任務四：設計文檔包的正式工程術語及編制流程
+SRC01	2455	6.1 外界是否有成熟、通用的統一名稱？
+SRC01	2488	6.2 PA-ASES 最終正式文檔命名
+SRC01	2492	Agent-Ready Blueprint Package
+SRC01	2508	6.3 不同工程層級應使用不同文檔名稱
+SRC01	2520	6.4 保留四大邏輯 PACK
+SRC01	2522	01
+SRC01	2532	02
+SRC01	2542	03
+SRC01	2552	04
+SRC01	2564	6.5 GPT CHAT 應在什麼時候生成哪些內容？
+SRC01	2586	6.6 日後你該如何與掛載 PA-ASES 的 GPT CHAT 討論？
+SRC01	2630	第七章｜任務六：PA-ASES 自舉開發的循環依賴問題
+SRC01	2634	7.1 什麼是 PA-ASES 的 Bootstrap Problem？
+SRC01	2648	7.2 是否適合直接使用 OpenSpec、Matt Skills、Superpowers？
+SRC01	2656	PA-ASES Seed Toolchain
+SRC01	2680	PA-ASES Seed Edition
+SRC01	2698	7.3 最重要的修正：不是所有外部工具都是需要拆除的輔助輪
+SRC01	2718	7.4 推薦的分代自舉架構
+SRC01	2722	External Seed
+SRC01	2730	PA-ASES Seed Edition
+SRC01	2738	PA-ASES GPT First Usable Version
+SRC01	2746	PA-ASES Self-hosting
+SRC01	2758	第八章｜任務二：PA-ASES 自舉開發的具體節奏、架構切分及施工流程
+SRC01	2760	8.1 正式開發節奏選型
+SRC01	2785	8.2 五層工程架構切分
+SRC01	2795	8.3 完整自舉階段
+SRC01	2815	8.4 B0-B2：先建立最小可靠起點
+SRC01	2834	8.5 B3：第一條真實 Walking Skeleton
+SRC01	2844	8.6 B4：完整垂直功能切片規劃
+SRC01	2865	8.7 多子代理併行協作如何切分？
+SRC01	2888	8.8 每個切片的 Native Harness Loop
+SRC01	2918	第九章｜Bootstrap Exit：如何驗證 PA-ASES 已經脫離輔助輪？
+SRC01	2920	9.1 Self-hosting 不應成為一句口號
+SRC01	2933	9.2 建議的輔助輪退出驗收
+SRC01	2935	Bootstrap Exit Checklist
+SRC01	2939	/10
+SRC01	2947	9.3 最終版本升級應採用 Last-known-good 模式
+SRC01	2975	第十章｜任務五：GPT 版 PA-ASES 的原生能力整合
+SRC01	2977	10.1 Work 與 Codex 的定位
+SRC01	3000	10.2 GPT 版不需要自建多 Agent Team Runtime
+SRC01	3018	10.3 GPT 版首個可用版本的必要範圍
+SRC01	3038	第十一章｜任務五延伸：Hermes 版本的研究及原生能力鑑定
+SRC01	3040	11.1 Hermes 是否適合成為 PA-ASES 的第二個 Runtime？
+SRC01	3050	11.2 你所列出的 Hermes 能力，逐項技術鑑定
+SRC01	3073	11.3 Hermes 最有價值的原生能力：Kanban Swarm
+SRC01	3087	11.4 `/goal`、Kanban、Swarm、`todo_list` 不可重複承擔同一責任
+SRC01	3107	11.5 Hermes 工程角色規劃
+SRC01	3125	11.6 GPT 與 Hermes 的能力對照
+SRC01	3144	11.7 Hermes 版開發的正確順序
+SRC01	3160	第十二章｜PA-ASES 最終實體工程組成
+SRC01	3162	12.1 建議使用 Monorepo＋Portable Core＋Native Adapters
+SRC01	3210	12.2 最重要的工程數量控制
+SRC01	3214	1
+SRC01	3220	2
+SRC01	3226	4
+SRC01	3232	2
+SRC01	3238	1
+SRC01	3244	0
+SRC01	3252	第十三章｜任務七：高落地性、高價值與最佳工程方案鑑定
+SRC01	3254	13.1 逐項對齊你的原始需求
+SRC01	3283	13.2 三種工程策略的比較
+SRC01	3295	13.3 最具價值的工程優先順序
+SRC01	3315	第十四章｜正式自舉工程驗收與停止條件
+SRC01	3317	14.1 PA-ASES GPT 首個可用版本的最低驗收
+SRC01	3340	14.2 防止無限自主迭代的工程控制
+SRC01	3361	第十五章｜你可以直接交給 GPT WORK／CODEX 的自舉啟動指令
+SRC01	3369	PA-ASES Native-first Bootstrap Mission
+SRC01	3373	工程目標
+SRC01	3380	自舉策略
+SRC01	3388	自主施工
+SRC01	3396	驗收及安全
+SRC01	3404	首版範圍
+SRC01	3410	交付要求
+SRC01	3420	第十六章｜本輪研究限制及未閉合事項
+SRC01	3448	第十七章｜最終正式工程推薦總圖
+SRC01	3452	PA-ASE Stack
+SRC01	3462	ODD ＋ EDD
+SRC01	3500	PA-ASES Portable Core
+SRC01	3534	最終工程裁決
+SRC01	3554	Prompt:
+SRC01	3559	Response:
+SRC01	3577	PA-ASE Stack（PA-ASES）｜從零開始、自舉開發、驗收交付及結案操作方案
+SRC01	3579	一、核心裁決：現在確實需要 WI 和 Runbook
+SRC01	3606	二、本輪已實際產出的文件
+SRC01	3610	01｜Owner WI - 使用者工作指導書
+SRC01	3628	02｜Agent Runbook - 自舉工程執行手冊
+SRC01	3636	03｜完整 Bootstrap Handoff Package
+SRC01	3638	[下載 PA-ASES 完整自舉開工交接包（ZIP）](sandbox:/mnt/data/PA-ASES-Bootstrap-Handoff.zip)
+SRC01	3658	三、PA-ASES 完整工程文件權責架構
+SRC01	3694	四、從現在到最終交付的完整生命週期
+SRC01	3696	4.1 Owner 操作與 Agent 自主施工的雙軌流程
+SRC01	3726	五、你本人真正需要做的人工執行項目
+SRC01	3728	5.1 人工操作責任分類
+SRC01	3745	5.2 你不需要執行的工程項目
+SRC01	3769	六、實際使用 GPT CHAT、WORK、CODEX 的方式
+SRC01	3773	推薦的最短人工操作路徑
+SRC01	3815	資料交接策略
+SRC01	3829	七、Agent Runbook：完整自舉施工工作波
+SRC01	3853	八、你每個階段需要下達的 Prompt
+SRC01	3875	九、最終你應該收到哪些真正的成品？
+SRC01	3879	正式交付清冊
+SRC01	3908	十、什麼情況才是真正完成 PA-ASES？
+SRC01	3910	PA-ASES GPT 首版最低必要驗收
+SRC01	3937	十一、你現在到底應該做什麼？
+SRC01	3941	STEP 1｜下載交接包
+SRC01	3947	STEP 2｜開啟 GPT WORK
+SRC01	3955	STEP 3｜貼上第一個開工 Prompt
+SRC01	3980	STEP 4｜依 Owner WI 繼續
+SRC01	3990	十二、仍需要注意的現實限制與本輪交付狀態
+SRC01	4016	十三、最終建議
+SRC01	4032	[PA-ASES 完整自舉開工交接包](sandbox:/mnt/data/PA-ASES-Bootstrap-Handoff.zip)
+SRC01	4043	Prompt:
+SRC01	4061	Response:
+SRC01	4087	PA-ASE Stack（PA-ASES）｜初始工具鏈准入、Master Blueprint 編制與自主開工控制研究報告
+SRC01	4096	第一章｜核心裁決
+SRC01	4110	1.1 三大任務正式裁決
+SRC01	4124	1.2 推薦的整體工程流程
+SRC01	4138	GPT WORK
+SRC01	4160	第二章｜與既有八份文件、WI、Runbook 的交叉比對
+SRC01	4164	2.1 原始文件的共識及差異
+SRC01	4179	2.2 本輪最重要的衝突裁決
+SRC01	4201	第三章｜任務一：是否先使用 GPT WORK 安裝全部初始相關工具？
+SRC01	4203	3.1 必須區分三種工具部署行為
+SRC01	4225	3.2 OpenAI 原生能力研究
+SRC01	4250	3.3 初始工具鏈正式選型
+SRC01	4256	第一層｜Native Foundation
+SRC01	4272	第二層｜Seed Engineering Providers
+SRC01	4288	第三層｜Conditional Providers
+SRC01	4294	3.4 本次工具安裝清單
+SRC01	4319	3.5 Matt Skills 與 Superpowers 不宜全部啟用
+SRC01	4351	3.6 安裝工具本身也應進行 Harness Loop
+SRC01	4373	第四章｜任務二：依照初始工具藍圖包規格，編制 PA-ASES 總藍圖
+SRC01	4375	4.1 OpenSpec 是否具有適合 PA-ASES 的藍圖規格？
+SRC01	4425	4.2 最適合的整合架構
+SRC01	4463	4.3 四 PACK 與 OpenSpec 的映射
+SRC01	4489	4.4 是否需要自建 PA-ASES OpenSpec Schema？
+SRC01	4506	4.5 最終 Master Blueprint Package 的必要內容
+SRC01	4525	4.6 總藍圖的建議物理編制架構
+SRC01	4569	第五章｜任務三：是否應製作執行控制包＋薄啟動 Prompt？
+SRC01	4571	5.1 非常適合，而且應成為下一步正式交付物
+SRC01	4603	5.2 與 OSAEA 工件的對照
+SRC01	4619	5.3 執行控制包與既有文件的權責
+SRC01	4655	第六章｜執行控制包的完整內容規劃
+SRC01	4657	6.1 最小必要工件
+SRC01	4678	6.2 Execution Control Package 的內容分工
+SRC01	4698	6.3 本次 Mission 的正式定義
+SRC01	4715	第七章｜GPT WORK 本次自主執行的具體節奏與流程
+SRC01	4717	7.1 建議使用六個 Pre-Bootstrap 工作波
+SRC01	4723	7.2 每階段工作項目及交付物
+SRC01	4742	7.3 原生多子代理的適用方式
+SRC01	4760	第八章｜受治理、收斂性、Harness Loop 如何實際設計？
+SRC01	4762	8.1 保留 OSAEA 的 OC＋EC 工程思想
+SRC01	4773	8.2 本次適用的自主閉環
+SRC01	4791	8.3 收斂性不是「一直重試到成功」
+SRC01	4809	8.4 必要的停止條件
+SRC01	4826	第九章｜本次工作的正式驗收標準
+SRC01	4830	9.1 Pre-Bootstrap Quality Gates
+SRC01	4849	9.2 本次驗收應包含負向案例
+SRC01	4864	9.3 自驗收與獨立驗收的區別
+SRC01	4894	第十章｜本次 Work 任務最終必須交付的工件
+SRC01	4917	第十一章｜薄啟動 Prompt 的正式設計
+SRC01	4945	第十二章｜對上一輪 Owner WI 與 Runbook 的必要修正
+SRC01	4951	12.1 舊版流程
+SRC01	4969	12.2 本輪推薦修正版
+SRC01	4998	12.3 最重要的優化
+SRC01	5021	第十三章｜你本人在這個階段究竟需要做什麼？
+SRC01	5071	第十四章｜整體工程方案鑑定評估
+SRC01	5073	14.1 三種策略比較
+SRC01	5089	14.2 是否值得採用？
+SRC01	5103	第十五章｜本輪研究限制與未閉合事項
+SRC01	5128	第十六章｜最終正式推薦
+SRC01	5130	PA-ASES 接下來的完整工程路線
+SRC01	5138	Pre-Bootstrap ECP
+SRC01	5170	PA-ASES GPT 首個合格可用版本
+SRC01	5174	最終結論
+SRC02	1	PA-ASE Stack（PA-ASES）｜Owner Work Instruction
+SRC02	4	0｜你只需要知道的事情
+SRC02	15	1｜現在先做：一次整理交接資料
+SRC02	26	P0｜第一次貼給 Work（必用）
+SRC02	36	2｜一次集中核准（不要批准看不懂的權限）
+SRC02	51	P1｜回覆 Work 核准（依實際摘要填寫／修改）
+SRC02	63	3｜Work → Codex：只交接一次完整工件
+SRC02	69	P2｜第一次貼給 Codex（必用）
+SRC02	81	4｜施工中：你平常不用做什麼
+SRC02	93	P3｜遇到阻斷、斷線、睡醒後尚未完成（按需）
+SRC02	101	5｜私人插件的安裝、掛載與交接（在 Agent 提示時操作）
+SRC02	108	P4｜交給 Work／Codex，要求具體人工指引（按需）
+SRC02	114	6｜你最後要怎麼驗收（不用看程式碼）
+SRC02	118	P5a｜新 Chat 測試 Compiler
+SRC02	126	P5b｜新 Work 或 Codex 測試 Builder
+SRC02	136	7｜最終你必須收到的東西（缺一不可的核心交付）
+SRC02	150	P6｜正式結案（只在收到產品後使用）
+SRC02	158	8｜遇到常見問題時，只做這件事
+SRC02	172	9｜交付之後的日常使用
+SRC02	176	10｜日後 Hermes 版（不是 GPT 首版結案前必做）
+SRC02	178	P7｜GPT 首版已結案後，另行開工 Hermes
+SRC02	184	11｜目前狀態與資料來源
+SRC03	1	PA-ASE Stack（PA-ASES）｜Agent Bootstrap, Qualification & Delivery Runbook
+SRC03	4	0. Mission and authority
+SRC03	10	0.1 來源完整性與候選基線
+SRC03	27	0.2 決策增量（前兩輪整合裁決及本次操作化；待實際 Owner 核准）
+SRC03	49	1. Owner/Agent operating protocol
+SRC03	57	2. B0–B8 execution graph and artifacts
+SRC03	73	2.1 A2 施工切片（S01–S12）
+SRC03	94	3. Native Harness Loop / stop rules
+SRC03	106	4. Toolchain admission and comparison
+SRC03	112	5. Qualification plan / scope freeze
+SRC03	114	5.1 Gate registry (map to prior G01–G10, original T/Q/S exact cases)
+SRC03	152	5.2 PoC workloads
+SRC03	160	5.3 JQ & independent trust
+SRC03	164	5.4 Bootstrap exit (B5/B6)
+SRC03	168	6. Handoff, delivery, closure and resume artifacts
+SRC03	184	7. Hermes adaptation (deferred)
+SRC03	188	8. Current operational blockers
+SRC04	1	PA-ASE Stack 藍圖｜Personal Autonomous Agentic Software Engineering Stack
+SRC04	3	0. 封面與唯一閱讀入口
+SRC04	18	0.1 標記契約
+SRC04	25	1. Inputs Manifest｜完整可見來源清點
+SRC04	40	1.1 對話逐輪來源／責任表
+SRC04	56	1.2 原意全集（以工程責任而非重複句子為粒度）
+SRC04	75	2. Authority Stack｜權威、取捨與設計決策
+SRC04	79	2.1 優先序與變更
+SRC04	89	2.2 Greenfield 裁決表（不靜默合併）
+SRC04	110	2.3 OSAEA：保留責任，不繼承實體
+SRC04	123	3. RCA｜從已知失敗模式推導最小工程責任
+SRC04	142	4. Web Research｜2026 SUPPORT Evidence 與工具候選定案
+SRC04	167	4.1 評論、口碑、熱度裁決
+SRC04	171	5. The Integrated Solution｜四大 Blueprint PACK（N-CAND）
+SRC04	173	5.1 PACK 01 — Product Intent, Outcomes & Strategy
+SRC04	191	Owner 確認視圖（供 Compiler 產生，不是要求現在手工填表）
+SRC04	195	5.2 A1 Development Driving Architecture（核心；跨 PACK）
+SRC04	211	5.3 PACK 02 — Domain, Ontology & Requirements Specification（A4 內容責任）
+SRC04	215	5.3.1 領域詞彙與邊界
+SRC04	231	5.3.2 權威工件與四包編制架構
+SRC04	278	5.3.3 可施工規格單元範本（來源 D04/D08/D09，N-CAND）
+SRC04	295	5.4 PACK 03 — System Architecture, Contracts & Design（含 A2/A5）
+SRC04	299	A2 — Execution & Decomposition Architecture
+SRC04	303	A5 — Toolchain & Runtime Architecture（最終候選路由）
+SRC04	321	工具採用順序與 2026 Host capability matrix
+SRC04	333	5.4.1 私人 Plugin 的實體與責任
+SRC04	344	5.5 PACK 04 — Implementation, Verification & Delivery（A3 核心）
+SRC04	357	5.5.1 Independence Contract（不可用 reviewer 票數取代）
+SRC04	373	5.5.2 五維 Joint Qualification（借鑑，不照搬 OSAEA ABI）
+SRC04	385	5.6 工程控制：風險分級、授權、事件、降級（PACK 03/04）
+SRC04	399	5.6.1 Execution Contract 候選（不能視為真實准入）
+SRC04	437	5.6.2 Event Matrix（不自建 scheduler/state machine daemon）
+SRC04	457	5.6.3 Degrade Matrix
+SRC04	473	5.7 Native E2E｜自主開發閉環與工件交接
+SRC04	502	5.8 兩個私人 Plugin 的施工指令與日常使用
+SRC04	506	5.8.1 Blueprint Compiler — Creator 指令（完整入口契約）
+SRC04	525	5.8.2 FDE STACK — Creator 指令（完整入口契約）
+SRC04	544	5.8.3 Skill / AGENTS 檔案範例（可抽取，格式需 Host 讀回）
+SRC04	621	5.9 Domain Engineering Profiles｜目標產品分離（PACK 01–04 的領域增量）
+SRC04	625	5.9.1 Quantitative Engineering Profile
+SRC04	640	5.9.2 Semantic Fabric Engineering Profile
+SRC04	655	5.9.3 互操作策略
+SRC04	659	6. Implementation & Test｜可落地施工、正式 PoC 與驗收
+SRC04	663	6.1 Owner 開工視圖與工程工作波
+SRC04	680	6.2 變更清單（Greenfield：ADD only；真實 repo 確定前不覆寫）
+SRC04	699	6.3 正式選型 PoC：O2D-Eval v3（直接決策）
+SRC04	720	6.4 Gate 與 Test Tracking List（新分母候選）
+SRC04	854	6.5 可直接抽取的工程程式碼與配置（候選、範圍明確）
+SRC04	858	6.5.1 GitHub Actions 事件、Token 與 check 策略
+SRC04	915	6.5.2 可信驗收的實現契約（先選現有 runner，不自造通用 runtime）
+SRC04	1165	6.5.3 Trusted record workflow 範例（只校驗可信域已收集的紀錄）
+SRC04	1203	6.5.4 Runtime preflight 指令（僅唯讀）
+SRC04	1228	6.6 交付包與變更後再資格
+SRC04	1232	7. Risk Register & CR_OPEN｜Fail-Closed 與未決封鎖
+SRC04	1256	8. Machine-Readable Blocks｜供 Agent 抽取（派生視圖，不另設 Writer）
+SRC04	1260	8.1 machine_summary.json
+SRC04	1328	8.2 change_plan.tsv
+SRC04	1362	8.3 checkrun_contract.tsv
+SRC04	1376	9. 補充 SUPPORT（本輪後續核實；與 §4 同等級）
+SRC04	1384	附錄 A｜歷史方法與工件全目錄處置（SUPPORT／N-CAND 映射）
+SRC04	1387	A.1 驅動開發（24 項）
+SRC04	1415	A.2 節奏與切分（30 項）
+SRC04	1449	A.3 測試自動化（48 項）
+SRC04	1501	A.4 文檔／工程工件（50 項）
+SRC04	1555	附錄 B｜OSAEA 歷史風險與負測遷移處置索引（非 legacy closure）
+SRC04	1558	B.1 原 R 系列（17 項）
+SRC04	1579	B.2 原 N 系列（14 項）
+SRC04	1597	B.3 原 V 系列（12 項）
+SRC04	1613	B.4 原 CR 系列（22 項）
+SRC04	1639	B.5 原 UP 系列（18 項）
+SRC04	1663	附錄 C｜可見對話逐輪覆蓋索引
+SRC04	1666	D01｜L9–1165
+SRC04	1669	D02｜L1166–2537
+SRC04	1672	D03｜L2538–4448
+SRC04	1675	D04｜L4449–6401
+SRC04	1678	D05｜L6402–8170
+SRC04	1681	D06｜L8171–10217
+SRC04	1684	D07｜L10218–12103
+SRC04	1687	D08｜L12104–13917
+SRC04	1690	D09｜L13918–15677
+SRC04	1693	D10｜L15678–17604
+SRC04	1696	D11｜L17605–19179
+SRC05	1	PA-ASES 藍圖｜Personal Autonomous Agentic Software Engineering Stack
+SRC05	10	0. 閱讀與執行入口
+SRC05	16	1. Inputs Manifest｜輸入清單與定位證明
+SRC05	33	1.1 需求覆蓋帳冊（Owner Intent → Outcome → Requirement → Acceptance → Gate）
+SRC05	62	2. Authority Stack & RCA｜權威堆疊與現況診斷
+SRC05	64	2.1 裁決規則
+SRC05	72	2.2 歷史決策與修正（ADR registry）
+SRC05	87	2.3 RCA 根因樹（以下是設計風險而非已發生事故）
+SRC05	105	3. PA-ASES 架構規範（Integrated Solution 的設計基準）
+SRC05	109	3.1 五類選型與七個能力層：不是兩套流程
+SRC05	136	3.2 方法論與節奏
+SRC05	158	4. Web Research｜2026 SUPPORT Evidence
+SRC05	191	5. Integrated Solution｜完整整合藍圖
+SRC05	193	5.1 七套工具的職責、主控、替代與准入（ADR-003/004/006；W04–W07/W15/W19）
+SRC05	207	Skill Routing（本地契約 P；不是某個工具的 API）
+SRC05	220	5.2 Blueprint Package（單一 MD 展開映射）
+SRC05	262	Contract 欄位與來源規格（REQ-002/004/010/019）
+SRC05	280	5.3 兩端 Plugin 與 surface 合約（D2:25–45,169–175；D1:1871–1949；W01–W03）
+SRC05	293	5.4 Native E2E 狀態、八自事件矩陣（D2:195–255；D1:1989–2027）
+SRC05	319	5.5 權限、事件與降級矩陣
+SRC05	349	5.6 實作範本（Code Blocks：Config、Skill、Workflow、Script）
+SRC05	504	5.7 Gate execution、CI 與信任邊界
+SRC05	722	5.7.1 可機器讀取的 Failure Dossier（JSON 範本，無偽造結果）
+SRC05	735	5.8 Quant Trading Profile｜量化分析／交易 Stack
+SRC05	774	5.9 Semantic World Native OS Fabric Profile
+SRC05	811	6. Implementation & Test｜工程落地計畫
+SRC05	813	6.1 可執行順序與變更清單
+SRC05	830	6.1.1 首次啟動操作（提供給 Work/Codex，不要求 Owner 執行 shell）
+SRC05	846	6.2 Required Gate contract 與 PASS/FAIL 判定（G8 有最終裁決權，非 Builder）
+SRC05	864	6.3 最小回歸 Test Tracking List（所有產品驗收未執行；本地 runner 自測另列）
+SRC05	893	6.4 交付與結案包（不需要 Owner 看程式碼）
+SRC05	897	7. Risk Register & CR_OPEN｜風險與缺失（全部 OPEN）
+SRC05	914	7.1 Release Gatekeeper 最終裁決
+SRC05	924	8. Machine-Readable Blocks｜自動化機器讀取
+SRC05	1024	附錄 A：來源覆蓋定位索引（原始附件按段核對）
+SRC05	1055	附錄 B：本次本地範本驗證紀錄
+SRC06	1	PA-AEA 2.0｜個人自主 AI Agent 軟體工程架構・整合藍圖
+SRC06	17	1. Inputs Manifest｜輸入清單與定位證明
+SRC06	34	1.1 輸入處理與可追溯範圍
+SRC06	38	2. Authority Stack｜權威、SSOT 與裁決
+SRC06	53	2.1 衝突與歷史決策整合（不是無條件照抄）
+SRC06	71	3. RCA｜現況診斷、根因樹及失敗保全
+SRC06	73	3.1 根因樹（症狀 → 根因 → 證據 → 修補／Gate）
+SRC06	102	3.2 歷史 OSAEA 狀態快照（不得當成當前測試）
+SRC06	120	4. 2026 Support Evidence｜外部研究及交叉核查
+SRC06	158	PACK 01｜Product Intent, Outcomes & Strategy Pack（WHY）
+SRC06	160	5. Owner 原意、目標、痛點及可觀察成果
+SRC06	178	5.1 Owner 日常操作與交付成果（BDD）
+SRC06	186	5.2 成果與成功門檻（不是 KPI 平均分）
+SRC06	200	5.3 非目標與委派範圍
+SRC06	204	5.4 科學研究假設與實驗契約
+SRC06	210	PACK 02｜Domain, Ontology & Requirements Specification Pack（WHAT）
+SRC06	212	6. A0＋A1：領域語言、開發驅動及完整閉環
+SRC06	214	6.1 核心方法（保留名稱與抽象層級）
+SRC06	228	6.2 四軌 EDD 與五維 JQ 正交
+SRC06	239	6.3 領域與 Profile 裁適（路由候選 C14）
+SRC06	253	7. 可追溯需求規格（EARS-style，規格候選）
+SRC06	290	8. 領域本體、時間、事件、狀態及不變量
+SRC06	292	8.1 共同工程語義（不創建通用全世界本體）
+SRC06	312	8.2 Quant Profile：領域邊界與必要模型
+SRC06	326	8.3 Semantic Fabric Profile：領域邊界與必要模型
+SRC06	341	8.4 Shared Semantic Contracts（只在兩個切片成功後抽取）
+SRC06	347	PACK 03｜System Architecture, Contracts & Design Pack（HOW）
+SRC06	349	9. A4／A5 架構落點：三類 Runtime、兩入口、四責任
+SRC06	377	9.1 四 PACK 與四工件權威映射
+SRC06	389	9.2 分工、Plugin 封裝及 Surface 能力矩陣
+SRC06	402	9.3 最小檔案佈局（C18：新 PoC／映射示意）
+SRC06	430	9.4 Blueprint Compiler 工作流與 Skill 內容契約
+SRC06	466	10. A5 工具選型／Provider Lock 與替代路由
+SRC06	468	10.1 Engineering Stack（選能力，不選最大全包）
+SRC06	490	10.2 工具准入與可復現鎖定（C19）
+SRC06	512	11. Quant Product Runtime｜量化分析與交易 STACK
+SRC06	514	11.1 產品架構與模組切分
+SRC06	538	11.2 Q0–Q6 資格分層與事件門檻
+SRC06	552	11.3 Quant Evals、科學及時序驗證
+SRC06	556	12. Semantic Fabric Product Runtime｜語義世界原生 OS FABRIC
+SRC06	558	12.1 五平面及外部實體邊界
+SRC06	571	12.2 語義技術路線（C20：雙路比較但只定一個 authority）
+SRC06	581	12.3 Runtime 與 Memory 的選擇
+SRC06	585	12.4 語義驗收協議
+SRC06	589	13. 跨域 Contract、權限與安全工程
+SRC06	591	13.1 Action contract 與事件 envelope（C21 候選）
+SRC06	629	13.2 權限配置矩陣（預設 deny；實際權限必須由 Host 驗證）
+SRC06	645	13.3 事件矩陣（Engineering / CI / Product）
+SRC06	666	13.4 Degrade Matrix｜有界降級與 Fail-Closed
+SRC06	690	PACK 04｜Implementation, Verification & Delivery Pack（EXECUTE）
+SRC06	692	14. A2：開發節奏、架構切分及施工狀態
+SRC06	696	14.1 Engineering Loop（不增設自訂 scheduler）
+SRC06	713	14.2 A6：Operational Loop／運行生命週期
+SRC06	726	14.3 實際落地順序（原 W0–W7 不被新 W0–W8 覆蓋）
+SRC06	741	14.4 PA-AEA 2.0 新領域導入切片（DW 是新候選 ID）
+SRC06	756	15. A3：驗證、評估、資格架構
+SRC06	758	15.1 測試模型與適用性
+SRC06	778	15.2 獨立驗收契約（IAC/OVQP；候選映射）
+SRC06	790	16. Gate Registry｜可執行的 PASS/FAIL 契約
+SRC06	815	17. Test Tracking List｜最小回歸清單（新增 ID，保留既有分母）
+SRC06	861	18. PoC、Benchmark 與採用／不採用判定
+SRC06	870	19. 可抽取程式碼實作（C23｜reference-only，禁止誤用為發布器）
+SRC06	874	19.1 Config｜`config/reference-execution.json`
+SRC06	893	19.2 Script｜`tools/reference_gate.py`
+SRC06	1004	19.3 Regression｜`tests/reference/test_gate.py`
+SRC06	1167	19.4 Workflow｜`.github/workflows/reference-smoke.yml`
+SRC06	1210	20. 工程變更計畫與機器契約定位
+SRC06	1214	21. Risk Register & CR_OPEN｜風險與發布阻斷
+SRC06	1241	22. Machine-Readable Blocks｜可分拆機器區塊
+SRC06	1245	`machine_summary.json`
+SRC06	1424	`change_plan.tsv`
+SRC06	1448	`checkrun_contract.tsv`
+SRC06	1473	附錄 A｜完整輸入輪次與章節定位索引
+SRC06	1477	D1｜PA-AEA_討論-1.md｜17,608 行
+SRC06	1479	D1-Turn-01｜Prompt L9–L28；Response L29–L1165
+SRC06	1565	D1-Turn-02｜Prompt L1166–L1181；Response L1182–L2537
+SRC06	1664	D1-Turn-03｜Prompt L2538–L2553；Response L2554–L4448
+SRC06	1773	D1-Turn-04｜Prompt L4449–L4464；Response L4465–L6401
+SRC06	1888	D1-Turn-05｜Prompt L6402–L6420；Response L6421–L8170
+SRC06	2010	D1-Turn-06｜Prompt L8171–L8204；Response L8205–L10217
+SRC06	2132	D1-Turn-07｜Prompt L10218–L10234；Response L10235–L12103
+SRC06	2242	D1-Turn-08｜Prompt L12104–L12125；Response L12126–L13917
+SRC06	2370	D1-Turn-09｜Prompt L13918–L13935；Response L13936–L15677
+SRC06	2481	D1-Turn-10｜Prompt L15678–L15690；Response L15691–L17608
+SRC06	2611	D2｜PA-AEA 2.0_討論.md｜3,507 行
+SRC06	2613	D2-Turn-01｜Prompt L9–L42；Response L43–L1858
+SRC06	2756	D2-Turn-02｜Prompt L1859–L1874；Response L1875–L3507
+SRC06	2874	附錄 B｜來源指紋與本次局部驗證
+SRC07	1	OSAEA｜自主增量式工程實作流程架構
+SRC07	9	Prompt:
+SRC07	26	Response:
+SRC07	55	AI Agent Coding × Outcome-Oriented Engineering
+SRC07	57	單人私用、快速迭代型工程之 P0 驗證、垂直切片與最小可用產品--技術研究、交叉比對暨工程鑑定報告
+SRC07	68	01｜核心結論
+SRC07	85	02｜2026 年 11 月以後的外部技術研究
+SRC07	99	2.1 近期技術證據
+SRC07	117	2.2 值得重視的現行開源工程實務
+SRC07	155	2.3 近期教學影片
+SRC07	165	2.4 外部實務方向的綜合裁決
+SRC07	184	03｜MVP、MUP、Walking Skeleton、Vertical Slice、Tracer Bullet 的工程本質
+SRC07	190	3.1 術語、定位與標準化程度
+SRC07	212	3.2 MVP 與 P0 接線驗證有本質上的不同
+SRC07	214	不同工程方法，驗證不同問題
+SRC07	238	工程裁決
+SRC07	246	04｜針對你的工程情境：是否真的需要 MVP？
+SRC07	248	4.1 單人私用工程的特殊性
+SRC07	271	4.2 MUP 是否比 MVP 更適合？
+SRC07	300	4.3 是否可以完全不要 MVP，直接完成目標產品？
+SRC07	322	05｜P0 驗證／接線／垂直切片：最主流的命名究竟是什麼？
+SRC07	324	5.1 工程術語選擇順位
+SRC07	328	5.2 如果一定要為「P0 驗證／接線」選一個統一名稱
+SRC07	334	First End-to-End Vertical Slice
+SRC07	360	5.3 哪些術語不適合用於你的目的？
+SRC07	379	06｜2026 年 Agent Coding 為什麼更加適合 Vertical Slice？
+SRC07	383	6.1 傳統 AI Agent 的水平分層施工問題
+SRC07	385	水平施工 vs. 垂直切片施工
+SRC07	405	6.2 單人私用工程的最佳簡化方式
+SRC07	419	07｜建議的標準化工程作法：SDD × Tracer Bullet × Outcome Verification
+SRC07	423	7.1 推薦的工程主流程
+SRC07	437	Autonomous Build-Verify-Repair Loop
+SRC07	449	7.2 首條垂直切片的最小充分工程契約
+SRC07	467	7.3 何時才應啟用首條端到端切片？
+SRC07	469	首條 E2E 切片適用性評估器
+SRC07	481	08｜對 PI-OAEA r3 既有規劃的交叉比對與工程鑑定
+SRC07	489	8.1 現行設計的正確之處
+SRC07	497	8.2 現行 Increment 與外界工程實務的對應
+SRC07	513	8.3 PI-OAEA r3 真正值得檢討的地方
+SRC07	536	對現行工程設計的評估
+SRC07	558	09｜對 OAEA 架構的進一步工程規劃
+SRC07	562	9.1 ORSP、RECP、OVQP 的責任分配
+SRC07	576	9.2 建議的三種施工策略
+SRC07	598	9.3 建議標準化的是結果，而不是施工方式
+SRC07	619	10｜單人私用工程的治理精簡方案
+SRC07	621	10.1 建議以風險裁適治理代替固定流程
+SRC07	623	工程治理強度建議
+SRC07	633	10.2 不再將工程包裝成本身當作交付目標
+SRC07	652	11｜PI-OAEA 是否應該把目前的 MVP 重新命名？
+SRC07	656	11.1 現行 PI-OAEA r3：不建議現在改名及重編藍圖
+SRC07	675	11.2 未來 OAEA 通用框架：建議不強制 MVP 概念
+SRC07	699	12｜最終工程鑑定與裁決
+SRC07	717	12.1 最推薦的術語組合
+SRC07	721	Outcome-Oriented &amp; Spec-Driven Incremental Development
+SRC07	729	Walking Skeleton
+SRC07	737	First E2E Vertical Slice
+SRC07	745	Tracer Bullet Development
+SRC07	753	Target Outcome Achieved
+SRC07	759	12.2 最終建議的 OAEA 工程原則
+SRC07	773	13｜研究限制與權威邊界
+SRC07	789	Prompt:
+SRC07	808	Response:
+SRC07	827	OAEA × AI Agent Coding｜零工程背景使用者的自主工程驗證與 First E2E Vertical Slice 啟用機制
+SRC07	841	01｜核心結論與前輪規劃修正
+SRC07	871	02｜2026 年 11 月以後的外部技術研究與交叉比對
+SRC07	877	2.1 近期專業研究、技術文章及實務案例
+SRC07	894	2.2 GitHub 開源方法與 Agent Coding 實務
+SRC07	908	2.3 近期論文與學術研究
+SRC07	920	2.4 技術教學與社群經驗
+SRC07	928	2.5 外部資料綜合鑑定
+SRC07	945	03｜前輪規劃是否隱含使用者具備工程背景？
+SRC07	947	3.1 前輪規劃的缺口鑑定
+SRC07	976	3.2 外界實務也開始注意到形式化人工審查的問題
+SRC07	997	04｜零工程背景版本：重新定義 Owner 與 AI Agent 的責任
+SRC07	999	4.1 建議的總體責任模型
+SRC07	1001	Human Owner
+SRC07	1011	AI Agent Engineering System
+SRC07	1023	4.2 Owner 應負責與不應負責的事項
+SRC07	1050	4.3 零工程背景不代表零治理
+SRC07	1066	05｜對你提出的第二項觀點進行工程鑑定
+SRC07	1076	5.1 有經驗，不等於已證明當前架構可用
+SRC07	1106	5.2 元件經驗不能直接繼承為組合經驗
+SRC07	1108	每個工具都能用，不代表組合後就能用
+SRC07	1118	5.3 是否應該把每一個實作都視為存在不確定性？
+SRC07	1143	06｜最關鍵問題：如何證明什麼時候是「必要時」？
+SRC07	1167	6.1 建議新增的工程規則名稱
+SRC07	1171	Evidence-Based E2E Activation
+SRC07	1189	6.2 第一關：建立本次目標的關鍵路徑
+SRC07	1217	6.3 第二關：對每個關鍵接縫判定證據狀態
+SRC07	1232	6.4 第三關：證明既有證據仍適用
+SRC07	1256	6.5 第四關：執行可判定的啟用邏輯
+SRC07	1290	07｜First E2E Vertical Slice 自主啟用流程
+SRC07	1314	Autonomous Engineering Loop
+SRC07	1332	7.1 不同證據缺口，應採用不同驗證方式
+SRC07	1352	7.2 First E2E 是否只能有一條？
+SRC07	1368	08｜如何防止 AI Agent 自行宣稱「不需要 First E2E」？
+SRC07	1376	8.1 第一層：舉證責任反轉
+SRC07	1411	8.2 第二層：受保護的驗收條件
+SRC07	1421	8.3 第三層：技術鑑定與施工適度分離
+SRC07	1440	8.4 第四層：負向驗證與假通過檢測
+SRC07	1459	09｜工程場景交叉評估：什麼時候需要 First E2E？
+SRC07	1482	10｜對 PI-OAEA、OAEA、PIPD 現有體系進行交叉比對
+SRC07	1488	10.1 現行 r3 已具備的基礎能力
+SRC07	1508	10.2 PI-OAEA 本身就是非常典型的案例
+SRC07	1540	10.3 真正需要補強的是通用工程決策規則
+SRC07	1554	11｜建議將機制落地在哪個現有工程責任域？
+SRC07	1569	11.1 不應讓 ORSP 過度規定施工方式
+SRC07	1585	11.2 RECP 必須保留自主性，但不能享有免舉證權
+SRC07	1597	12｜零工程背景版本的完整標準施工模式
+SRC07	1615	13｜工程驗證基座的累積與重用
+SRC07	1621	13.1 建立可重用的 Verified Baseline
+SRC07	1638	13.2 工程效率如何隨基座成熟提升？
+SRC07	1640	從反覆摸索，演進為證據式快速施工
+SRC07	1654	13.3 不建議新增獨立驗證資料庫或治理工廠
+SRC07	1668	14｜工程判定機制的最小實作契約
+SRC07	1717	15｜AI Agent 自主判定機制的驗收規格
+SRC07	1723	15.1 建議的最小驗收案例
+SRC07	1746	15.2 如何證明新機制既安全又有效率？
+SRC07	1777	16｜最終工程鑑定
+SRC07	1779	16.1 對三個任務問題的最終裁決
+SRC07	1795	16.2 前後兩輪工程策略比較
+SRC07	1809	16.3 最推薦的通用工程模式
+SRC07	1813	Outcome-Oriented &amp; Specification-Driven Autonomous Engineering
+SRC07	1821	Verify by Default, Reuse by Evidence
+SRC07	1829	Evidence-Based E2E Activation
+SRC07	1837	First E2E Vertical Slice
+SRC07	1845	Autonomous Incremental Development
+SRC07	1853	Usable Target Outcome
+SRC07	1861	17｜建議納入 OAEA 的核心工程條款
+SRC07	1883	18｜研究限制及後續工程邊界
+SRC07	1897	最終總結
+SRC07	1911	Prompt:
+SRC07	1926	Response:
+SRC07	1978	OAEA × Agentic Engineering｜國際通用術語對接、工程方法標準化與最小語義擴充鑑定報告
+SRC07	1989	01｜核心鑑定：前輪命名確實需要修正
+SRC07	2017	02｜最新外部資料研究：2026 年 11 月以後的術語與工程實務
+SRC07	2029	2.1 2026 年 11 月以後的主要研究證據
+SRC07	2054	2.2 GitHub、技術教學與開源社群
+SRC07	2071	2.3 正式工程標準的既有錨點
+SRC07	2092	03｜與全部掛載資料的交叉比對：發現既有規範已經提供命名原則
+SRC07	2096	3.1 語料涵蓋情況
+SRC07	2102	77/77
+SRC07	2120	3.2 最重要的發現：PI-OAEA Master r3 已明定通用命名政策
+SRC07	2132	3.3 PIPD 已經具有 Vertical Slice 的規範性基礎
+SRC07	2146	3.4 OAEA 原始藍圖已經具有對應責任
+SRC07	2156	04｜總體工程名稱鑑定
+SRC07	2158	4.1 Evidence-Guided Autonomous Engineering 是否為外界通用工程名稱？
+SRC07	2177	4.2 建議總體名稱
+SRC07	2181	OAEA
+SRC07	2189	Agentic Engineering
+SRC07	2207	4.3 Agentic Engineering、SDD、ODD、Harness Engineering 的區別
+SRC07	2220	05｜前兩輪全部核心工程術語：逐項標準化裁決
+SRC07	2232	5.1 整體工程與生命週期
+SRC07	2249	5.2 初始工程可行性與接線驗證
+SRC07	2274	5.3 不確定性、風險及驗證啟用判定
+SRC07	2299	5.4 工程證據與基座重用
+SRC07	2325	5.5 測試、修補及工程鑑定
+SRC07	2353	06｜最關鍵機制的正式術語對接：如何證明「必要時」？
+SRC07	2359	6.1 五項工程責任
+SRC07	2367	6.2 最合適的正式承載位置
+SRC07	2383	6.3 建議的最小加註方式
+SRC07	2387	Risk-Based Execution Controls
+SRC07	2409	07｜新整合預設驗證：哪些屬業界通用方法，哪些屬 OAEA 加註？
+SRC07	2434	08｜前輪 E01～E07 證據條件的逐項術語鑑定
+SRC07	2452	8.1 證據完整性不等於證據有效性
+SRC07	2467	8.2 現有 MP 已經具備證據欄位
+SRC07	2491	09｜「First E2E Vertical Slice」本身是否需要改名？
+SRC07	2531	9.1 與上游 PIPD／OAEA 的原始規劃一致
+SRC07	2556	10｜零工程背景 Owner 的角色與治理術語標準化
+SRC07	2562	10.1 建議術語
+SRC07	2581	10.2 Single Owner 不等於 Scrum Product Owner
+SRC07	2593	11｜OAEA 既有三大 Pack 的工程責任對接
+SRC07	2614	11.1 三個 Pack 如何承載前輪新規則
+SRC07	2616	Requirements Baseline
+SRC07	2622	Risk-Based Execution Controls
+SRC07	2632	Native Agent Execution
+SRC07	2638	V&amp;V and Qualification
+SRC07	2652	12｜標準化後的工程流程：以業界通用名稱完整表達
+SRC07	2667	12.1 最終標準化工作流
+SRC07	2693	Incremental Development
+SRC07	2713	13｜將「必要時」正式轉換為可施工的政策條款
+SRC07	2723	13.1 最小必要判定規則
+SRC07	2737	13.2 建議採用的判定謂詞
+SRC07	2767	13.3 重要修正：風險評估不能直接取代證據
+SRC07	2783	14｜前輪 16 項候選驗收案例的標準化對接
+SRC07	2820	15｜MVP、MUP、P0 與版本交付的最終術語政策
+SRC07	2843	16｜建議採用的 OAEA 通用術語治理規則
+SRC07	2847	16.1 外部術語優先
+SRC07	2861	16.2 最小加註命名
+SRC07	2882	16.3 同一概念只保留一個主要名稱
+SRC07	2892	16.4 命名變更不代表規範變更
+SRC07	2902	17｜最終推薦的標準化工程詞彙表
+SRC07	2996	18｜工程落地規劃：最小改動、最大既有資產重用
+SRC07	2998	18.1 建議改動範圍
+SRC07	3010	18.2 不應新增的工程實體
+SRC07	3027	18.3 對現行 PI-OAEA r3 施工的建議
+SRC07	3041	19｜建議納入 OAEA 的候選規範正文
+SRC07	3047	Risk-Based Execution Controls - Integration Testing & Evidence Reuse
+SRC07	3049	1. Engineering Approach
+SRC07	3053	2. Non-technical Owner Support
+SRC07	3059	3. Change Impact Analysis and Preflight Checks
+SRC07	3065	4. Integration Testing Policy
+SRC07	3073	5. Incremental Development
+SRC07	3081	6. Verification & Validation
+SRC07	3089	7. Acceptance & Handover
+SRC07	3099	20｜最終工程鑑定
+SRC07	3101	20.1 前兩輪工程內容的處置結果
+SRC07	3121	20.2 最終命名架構
+SRC07	3125	OAEA
+SRC07	3153	21｜研究限制與權威聲明
+SRC07	3167	最終總結
+SRC07	3188	Prompt:
+SRC07	3206	Response:
+SRC07	3253	OSAEA｜自主增量式工程實作流程架構
+SRC07	3255	Walking Skeleton × First E2E Vertical Slice × Complete MVP × Native E2E
+SRC07	3269	01｜核心鑑定與總體工程方向
+SRC07	3291	OSAEA
+SRC07	3299	Iterative and Incremental Development
+SRC07	3332	02｜2026 年 11 月以後的最新外部工程實務
+SRC07	3342	2.1 最新技術研究與工程案例
+SRC07	3362	2.2 現行 GitHub 開源實務
+SRC07	3378	2.3 最值得重視的研究反證：Multi-step SWE
+SRC07	3386	69
+SRC07	3390	5-15
+SRC07	3394	9
+SRC07	3398	18.5%
+SRC07	3402	至少有一個模型成功解決的任務
+SRC07	3418	2.4 無人值守是否已形成產業共識？
+SRC07	3441	03｜OSAEA 最新總藍圖的架構與命名確認
+SRC07	3443	3.1 本輪正式採用的命名基準
+SRC07	3460	3.2 四個既有工程入口
+SRC07	3471	3.3 OSAEA 既有工程方法與本輪流程的關係
+SRC07	3493	04｜真正需要整合的是三種不同層級的工程概念
+SRC07	3499	4.1 工程方法的層級分類
+SRC07	3503	Iterative and Incremental Development
+SRC07	3511	Vertical Slice / Tracer Bullet Development
+SRC07	3519	Technical Spike / Walking Skeleton
+SRC07	3527	First Usable Version / MVP / Full Product
+SRC07	3545	4.2 本輪推薦採用的外界標準術語
+SRC07	3565	05｜推薦的 OSAEA 統一實作流程架構
+SRC07	3571	5.1 全系統工程流程總圖
+SRC07	3609	Native E2E Incremental Development
+SRC07	3639	5.2 這條流程最重要的設計特性
+SRC07	3668	06｜第一條 Vertical Slice、First Usable Version 與 MVP 的正確關係
+SRC07	3672	6.1 三者可以在同一次施工中達成
+SRC07	3674	以具有六項功能的假設性產品為例
+SRC07	3678	6.2 最重要的里程碑判定
+SRC07	3694	6.3 不強制五個里程碑分開施工
+SRC07	3710	07｜如何將完整目標規劃成可自主執行的增量？
+SRC07	3714	7.1 完整目標先行，但不要求全部施工細節先行
+SRC07	3730	7.2 ODIP 的最小必要工程內容
+SRC07	3748	7.3 Task Dependency Graph
+SRC07	3754	依賴驅動增量施工示例
+SRC07	3764	08｜何時啟用 Walking Skeleton 與 First E2E Vertical Slice？
+SRC07	3768	8.1 自主判定策略
+SRC07	3781	8.2 既有基座的有效性判斷
+SRC07	3801	8.3 正式的工程判定邏輯
+SRC07	3828	09｜每條 Vertical Slice 的 Native E2E 自主施工閉環
+SRC07	3834	9.1 既有 OSAEA 責任分配
+SRC07	3854	9.2 OECP 的 OC＋EC 雙控制
+SRC07	3858	OECP 內部自主施工與成果回饋迴路
+SRC07	3910	9.3 每個施工閉環必須具備的工程特性
+SRC07	3924	10｜無人值守、高自動化工程必須滿足哪些必要條件？
+SRC07	3930	10.1 無人值守的最小充分工程基礎
+SRC07	3948	10.2 無人值守不等於取消工程 Gate
+SRC07	3967	10.3 Single Owner 的實際工作負擔
+SRC07	3985	11｜OVQP：從首條切片到完整產品的持續鑑定
+SRC07	3991	11.1 DSVT 雙來源測試
+SRC07	4015	11.2 JQ 五維聯合鑑定
+SRC07	4031	11.3 持續驗證的三種範圍
+SRC07	4045	12｜施工成果如何逐步收斂，而不是越做越亂？
+SRC07	4051	12.1 Continuous Integration 與持續基線演進
+SRC07	4053	同源產品的增量演進
+SRC07	4065	12.2 Failure Recovery
+SRC07	4085	13｜與全部掛載資料的交叉比對
+SRC07	4087	13.1 本輪實際資料讀取範圍
+SRC07	4095	78/78
+SRC07	4115	13.2 各既有工程體系的繼承關係
+SRC07	4128	13.3 核心工程鑑定
+SRC07	4149	14｜對 OSAEA 自身開發工程的實際套用
+SRC07	4161	14.1 Work Waves 與外界工程方法對接
+SRC07	4167	14.2 OSAEA 自身的 First Usable Version 應放在哪裡？
+SRC07	4192	14.3 OSAEA 自身當前是否可以跳過 Skeleton？
+SRC07	4223	15｜以一個零工程背景者的新工具開發任務進行驗證
+SRC07	4227	15.1 Owner 的完整需求
+SRC07	4235	15.2 OSAEA 自主拆分工程
+SRC07	4250	15.3 Owner 實際看到的工程體驗
+SRC07	4268	16｜與外部工程流程方案的比較評估
+SRC07	4289	17｜工程標準化：正式標準與外部通用實務的對接
+SRC07	4316	18｜建議如何落地進 OSAEA 現有架構？
+SRC07	4318	18.1 最小充分工程改動
+SRC07	4332	18.2 實際需要增加的規則，而不是新增工程元件
+SRC07	4347	18.3 明確不新增的工程實體
+SRC07	4368	19｜建議的工程驗收方案
+SRC07	4374	19.1 必要工程測試場景
+SRC07	4399	19.2 實際效益測量
+SRC07	4429	20｜建議納入最新版 OSAEA 的工程規劃正文
+SRC07	4433	Iterative and Incremental Development - Vertical Slice Implementation
+SRC07	4437	20.1 完整目標與唯一基線
+SRC07	4443	20.2 施工規劃
+SRC07	4449	20.3 初始技術及接線驗證
+SRC07	4457	20.4 持續增量施工
+SRC07	4463	20.5 產品里程碑
+SRC07	4471	20.6 無人值守自主續行
+SRC07	4477	20.7 成果鑑定與恢復
+SRC07	4487	21｜最終工程鑑定
+SRC07	4489	21.1 最佳工程流程裁決
+SRC07	4513	21.2 推薦的最終架構
+SRC07	4517	OSAEA
+SRC07	4531	Iterative and Incremental Development
+SRC07	4569	22｜研究限制、權威及本輪決策邊界
+SRC07	4589	最終總結
+SRC07	4605	Prompt:
+SRC07	4621	Response:
+SRC07	4665	OSAEA｜AI Agent Coding 全週期開發工作流與工程 Stack 整合鑑定報告
+SRC07	4669	01｜核心架構裁決：OSAEA 是否需要一條平行的開發工作流？
+SRC07	4707	02｜OSAEA 現在是否已經具有這個開發工作流層？
+SRC07	4709	2.1 最新總藍圖的現有能力
+SRC07	4745	2.2 應該是「不同層級」，而不是「平行權威」
+SRC07	4774	03｜2026 年 11 月以後的最新外部研究
+SRC07	4778	3.1 近期工程研究及實務證據
+SRC07	4797	3.2 最重要的新研究：從規格導出可執行驗收
+SRC07	4813	3.3 為什麼 OSAEA 的完整目標鑑定仍然必要？
+SRC07	4819	87.69%
+SRC07	4823	51.52%
+SRC07	4842	04｜目前是否已達成「最小自建、最大化外部能力重用」？
+SRC07	4848	4.1 OSAEA 最新總藍圖現有採用策略
+SRC07	4865	4.2 最新外部方法與現有語料的差額
+SRC07	4895	05｜外界現有工具套件逐項工程鑑定
+SRC07	4897	5.1 Matt Pocock Skills
+SRC07	4905	Matt Pocock 現有工程工作流
+SRC07	4911	建議採用方式
+SRC07	4932	5.2 Superpowers
+SRC07	4957	建議採用方式
+SRC07	4980	5.3 BMAD-METHOD
+SRC07	4988	BMAD 與 OSAEA 的重疊關係
+SRC07	5006	A. BMAD Loop
+SRC07	5027	B. BMAD Test Architect（TEA）
+SRC07	5053	5.4 OpenSpec 與 Spec Kit
+SRC07	5072	5.5 Agentic ATDD 現成開源工作流
+SRC07	5100	06｜外部能力採用的最終推薦矩陣
+SRC07	5120	6.1 最重要的去重策略
+SRC07	5140	07｜是否可以將整套體系稱為 STACK？
+SRC07	5150	7.1 外部現有命名研究
+SRC07	5172	7.2 候選命名評估
+SRC07	5182	7.3 最終推薦命名
+SRC07	5186	ASES
+SRC07	5188	Agentic Software Engineering Stack
+SRC07	5196	OSAEA-based ASES
+SRC07	5222	08｜ASES 完整工程 Stack 架構
+SRC07	5230	ASES
+SRC07	5236	OSAEA
+SRC07	5290	8.1 ASES 與 OSAEA 的工程關係
+SRC07	5318	09｜五個工程層級的完整整合
+SRC07	5322	9.1 第一層：Development Approach
+SRC07	5336	9.2 第二層：Implementation Strategy
+SRC07	5348	9.3 第三層：Technical Risk Reduction
+SRC07	5364	9.4 第四層：Product Milestones
+SRC07	5377	9.5 貫穿全工程的品質與執行機制
+SRC07	5398	10｜ATDD、TDD、BDD、SDD、ODD 的工程關係
+SRC07	5402	10.1 外部成熟方法的定位
+SRC07	5425	11｜Double-Loop BDD：ASES 的主要功能施工迴路
+SRC07	5431	Double-Loop BDD / Outside-in TDD
+SRC07	5459	11.1 為什麼特別適合 AI Agent Coding？
+SRC07	5471	11.2 外層與內層的證據必須分離
+SRC07	5489	12｜Agentic Spec-to-Test Pipeline 完整設計
+SRC07	5491	12.1 不需要自建 Spec-to-Test Engine
+SRC07	5505	Specification-Based Test Design
+SRC07	5529	12.2 Agentic Spec-to-Test 的最小工程契約
+SRC07	5546	12.3 測試生成不能直接等同測試鑑定
+SRC07	5564	13｜ASES 統一開發工作流：可直接用於 AI Agent Coding
+SRC07	5572	01 - Requirements &amp; Design
+SRC07	5580	02 - Implementation Planning
+SRC07	5602	03 - Native E2E Development Loop
+SRC07	5610	04 - Incremental Product Milestones
+SRC07	5614	05 - Acceptance &amp; Handover
+SRC07	5636	14｜不應強制所有任務使用完整 Double-Loop BDD
+SRC07	5640	14.1 依現有 RBPT 自主裁適
+SRC07	5658	14.2 自主裁適原則
+SRC07	5668	15｜Native Runtime：應該使用哪些現有執行基座？
+SRC07	5676	15.1 近期外部實務已經明確朝 Runtime 重用發展
+SRC07	5686	15.2 現有 Runtime 候選
+SRC07	5700	15.3 自主能力與 Runtime 對接
+SRC07	5721	16｜ASES 對 OSAEA 的低耦合整合
+SRC07	5723	16.1 OSAEA 不需要管理每個 TDD 微步驟
+SRC07	5733	OSAEA 外層工程控制
+SRC07	5755	16.2 不新增每個工程方法的專屬 Pack
+SRC07	5774	17｜最大化外部重用：具體工程物化策略
+SRC07	5782	17.1 外部能力採用優先序
+SRC07	5797	17.2 原版能力、精選方法與薄轉譯的比較
+SRC07	5811	17.3 建議重用位置
+SRC07	5835	18｜外部工程標準及術語對接
+SRC07	5864	19｜以實際工程情境驗證 ASES
+SRC07	5870	19.1 ASES 如何自主執行？
+SRC07	5893	19.2 是否真的需要全部工具？
+SRC07	5905	20｜ASES 與其他現成全週期框架的定性鑑定
+SRC07	5926	21｜建議的實作落地計畫
+SRC07	5928	21.1 不建議立即重啟 OSAEA 全產品施工
+SRC07	5944	21.2 最重要的 ASES First E2E 測試
+SRC07	5969	22｜如何證明最大化重用真的提高工程效率？
+SRC07	5983	22.1 主要評估指標
+SRC07	6005	23｜最終命名及架構標準化清冊
+SRC07	6036	24｜最終工程方案總圖
+SRC07	6038	OSAEA-based ASES
+SRC07	6046	OSAEA
+SRC07	6048	Agentic Development Workflow
+SRC07	6062	Agentic Spec-to-Test Pipeline
+SRC07	6076	Reusable Engineering Capabilities
+SRC07	6078	Native Agent Harness
+SRC07	6092	25｜最終裁決：三項任務的完整回答
+SRC07	6115	26｜研究限制及工程權威聲明
+SRC07	6133	最終總結
+SRC08	1	PA-AEA：個人自主代理式工程架構
+SRC08	9	Prompt:
+SRC08	29	Response:
+SRC08	40	2026 AI Agent Coding × FDE 驅動開發方法論
+SRC08	42	最新技術趨勢、工程成熟度、專業實務共識與選型鑑定報告
+SRC08	60	一、研究結論摘要（Executive Summary）
+SRC08	62	1.1 你目前列出的五種驅動開發，是否已經完整？
+SRC08	86	1.2 2026 年 11 月後，最重要的四大工程趨勢
+SRC08	122	二、研究依據：2026 年 11 月以後的最新資料
+SRC08	135	2.1 最新研究與工程實務證據
+SRC08	161	研究 A：Gartner - 2026 軟體工程策略技術趨勢
+SRC08	169	不足 20%
+SRC08	173	70%
+SRC08	179	10%
+SRC08	183	超過 70%
+SRC08	191	研究 B：Thoughtworks Technology Radar Vol.35
+SRC08	209	研究 C：Spec-Driven Development as Prescribed and as Practiced
+SRC08	215	73,030
+SRC08	219	470,795
+SRC08	223	266
+SRC08	227	21
+SRC08	237	研究 D：AgentTorrent - Context &amp; Harness Engineering
+SRC08	241	10,944
+SRC08	245	62,374
+SRC08	249	27,593
+SRC08	253	120 萬+
+SRC08	261	研究 E：LangChain - Eval-Driven Development
+SRC08	271	研究 F：Martin Fowler、Emily Bache - TDD、BDD、ATDD 的重新定位
+SRC08	287	研究 G：Ontology-Driven AI Engineering
+SRC08	307	三、Driven Development 完整分類與工程鑑定
+SRC08	309	3.1 首先釐清：所有 Driven Development 並不屬於同一層級
+SRC08	319	3.2 AI Agent Coding × FDE：24 類相關驅動開發方法
+SRC08	323	L1：業務價值與現場痛點驅動
+SRC08	331	L2：領域知識與業務語義驅動
+SRC08	339	L3：需求規格與介面契約驅動
+SRC08	347	L4：業務行為與驗收驅動
+SRC08	356	L5：程式實作與工程品質驅動
+SRC08	365	L6：AI Agent 評估與自主執行驅動
+SRC08	374	L7：生產環境回饋與持續演進
+SRC08	390	四、2026 年 11 月以後：熱門程度與工程成熟度排名
+SRC08	392	4.1 鑑定標準
+SRC08	406	4.2 核心方法與趨勢綜合排名
+SRC08	412	4.3 交叉評估矩陣
+SRC08	444	五、核心方法論逐一深度鑑定
+SRC08	446	5.1 SDD - Spec-Driven Development（規格驅動開發）
+SRC08	471	5.2 EDD - Eval-Driven Development（評估驅動開發）
+SRC08	485	TDD 與 EDD 的本質差異
+SRC08	518	5.3 ODD - Outcome-Driven Development（結果導向開發）
+SRC08	546	5.4 PDD - Pain-point-Driven Development（痛點驅動開發）
+SRC08	582	5.5 DDD × Ontology-Driven Development
+SRC08	588	DDD 與 Ontology 的本質差異
+SRC08	602	FDE 業務本體範例：企業訂單管理
+SRC08	608	Ontology 應包含哪些工程工件？
+SRC08	627	5.6 Double-Loop BDD × ATDD × TDD
+SRC08	646	2026 AI Agent Coding 的升級版本
+SRC08	662	5.7 Contract-Driven Development（契約驅動開發）
+SRC08	688	5.8 Context Engineering（上下文工程）
+SRC08	710	5.9 Harness Engineering（代理執行與控制環境工程）
+SRC08	718	Agent Harness
+SRC08	740	六、針對你的 AI Agent Coding × FDE 需求：建議整合的方法論
+SRC08	742	6.1 建議採用 Pain-point &amp; Ontology-Driven Agentic FDE
+SRC08	756	Pain-point &amp; Ontology-Driven Agentic FDE
+SRC08	792	6.2 各方法的不可替代職責
+SRC08	812	七、真正符合 FDE 的極致敏捷開發流程
+SRC08	828	八、實戰案例：企業 AI 採購審核 Agent
+SRC08	832	8.1 痛點與目標
+SRC08	838	30 分鐘
+SRC08	844	5 分鐘
+SRC08	850	83.3%
+SRC08	856	0 次
+SRC08	860	8.2 各方法的實際應用
+SRC08	877	8.3 業務驗收案例（BDD）
+SRC08	894	8.4 AI Agent Eval
+SRC08	910	8.5 建議的 Agent-ready Repository 工件結構
+SRC08	975	九、如何避免驅動開發過度工程化？
+SRC08	979	驅動開發方法選型
+SRC08	1007	十、最新技術資源、社群、研究及教學
+SRC08	1011	10.1 專業研究與技術趨勢
+SRC08	1023	10.2 GitHub 開源工程與社群
+SRC08	1037	10.3 專業文章、教學與影片
+SRC08	1093	10.4 FDE 專業框架與企業實務
+SRC08	1105	十一、最終工程鑑定
+SRC08	1107	11.1 原本五項方法是否應該保留？
+SRC08	1119	11.2 最應該新增的六項方法與工程能力
+SRC08	1123	11.3 哪些才是目前最熱門、最符合最新趨勢的方法？
+SRC08	1137	11.4 最適合你的核心方法組合
+SRC08	1143	十二、研究限制與最終結論
+SRC08	1166	Prompt:
+SRC08	1182	Response:
+SRC08	1193	2026 AI Agent Coding × FDE
+SRC08	1195	開發節奏與架構切分方法：研究分析、交叉比對與工程鑑定報告
+SRC08	1208	第一章、Executive Summary（研究結論摘要）
+SRC08	1210	1.1 你目前提出的三種方法，是否已經完整？
+SRC08	1237	1.2 最新研究的重要發現
+SRC08	1247	1.3 與前一份驅動開發報告的整合關係
+SRC08	1294	第二章、2026 年 11 月以後的最新研究與實務證據
+SRC08	1304	2.1 最新研究資料總覽
+SRC08	1326	2.2 研究 A：Thoughtworks Technology Radar Vol.35
+SRC08	1355	2.3 研究 B：Multi-step SWE - Coding Agent 的長週期開發能力
+SRC08	1361	69
+SRC08	1365	5-15
+SRC08	1369	9
+SRC08	1373	18.5%
+SRC08	1379	前一個增量的結果與下一步成功率
+SRC08	1405	2.4 研究 C：When Are Parallel Subagents Effective for Coding?
+SRC08	1413	\+1～5
+SRC08	1421	最高 3.8 倍
+SRC08	1433	2.5 研究 D：SWE-CoWork - 組織情境下的 Coding Agent
+SRC08	1443	約 63%
+SRC08	1447	低於 8%
+SRC08	1461	2.6 研究 E：Netflix - AI Agent Coding 的企業架構與交付實務
+SRC08	1481	2.7 研究 F：OpenAI Performance Factory
+SRC08	1495	2.8 GitHub、技術社群與教學證據
+SRC08	1512	2.9 研究 G：Progressive Delivery（漸進式交付）
+SRC08	1520	2.10 研究 H：Kent Beck - Features with Futures
+SRC08	1534	第三章、開發節奏與架構切分方法：完整分類
+SRC08	1536	3.1 必須先區分六個不同的工程維度
+SRC08	1544	3.2 D1：開發節奏與流動管理（6 項）
+SRC08	1555	3.3 D2：業務價值與功能切片（5 項）
+SRC08	1567	3.4 D3：架構探索與風險驗證（5 項）
+SRC08	1577	3.5 D4：系統架構與模組邊界（5 項）
+SRC08	1589	3.6 D5：AI Agent 任務與協作切分（4 項）
+SRC08	1598	3.7 D6：部署與正式環境演進（5 項）
+SRC08	1612	第四章、2026 年 11 月以後的熱門程度與工程成熟度鑑定
+SRC08	1614	4.1 鑑定標準
+SRC08	1628	4.2 綜合工程優先級排名
+SRC08	1634	4.3 熱度 × 成熟度 × 適用性交叉評估
+SRC08	1659	4.4 哪些方法真正同時符合熱門、成熟與專業實務共識？
+SRC08	1689	第五章、核心方法論逐一深度鑑定
+SRC08	1691	5.1 Iterative and Incremental Development - 迭代式與增量式開發
+SRC08	1697	Iterative Development：反覆改善同一項能力
+SRC08	1703	Incremental Development：逐步增加新能力
+SRC08	1717	5.2 Small Batch Development - 小批次開發
+SRC08	1741	AI Agent Coding 的 Small Batch 建議
+SRC08	1763	5.3 Vertical Slice × Thin Vertical Slice
+SRC08	1767	Horizontal Slicing（水平切片）
+SRC08	1773	Vertical Slicing（垂直切片）
+SRC08	1777	Vertical Slice 與 Thin Vertical Slice 的差異
+SRC08	1792	什麼才是適合 Agent 的優質切片？
+SRC08	1811	5.4 Tracer Bullet Development - 曳光彈開發
+SRC08	1841	5.5 Walking Skeleton - 可運作骨架
+SRC08	1862	Tracer Bullet vs. Walking Skeleton vs. Vertical Slice
+SRC08	1883	5.6 Technical Spike × PoC × Risk-First Development
+SRC08	1900	FDE 風險優先排序
+SRC08	1914	5.7 Outcome Slicing - 成果／價值切片
+SRC08	1943	5.8 Vertical Slice Architecture（VSA）- 垂直切片架構
+SRC08	1952	傳統水平分層架構
+SRC08	1968	Vertical Slice Architecture
+SRC08	2000	5.9 DDD Bounded Context × Ontology × Modular Monolith
+SRC08	2008	Modular Monolith
+SRC08	2016	為什麼不應預設採用 Microservices？
+SRC08	2035	5.10 Evolutionary Architecture - 演進式架構
+SRC08	2043	Architecture Fitness Functions（架構適應度函數）
+SRC08	2063	5.11 Dependency-Aware Task Decomposition - 依賴感知任務分解
+SRC08	2081	依賴感知的 Agent 任務圖
+SRC08	2115	Task Graph vs. Vertical Slice
+SRC08	2123	5.12 Parallel Agent Execution × Workspace Isolation
+SRC08	2127	Multi-Agent 任務並行選型
+SRC08	2145	5.13 Continuous Delivery × Progressive Delivery
+SRC08	2151	漸進式發布示例
+SRC08	2167	第六章、最重要的交叉比對：方法之間是否重複？
+SRC08	2189	6.1 最適合 FDE 的四級切片粒度
+SRC08	2219	第七章、與前一份 Driven Development 報告的最終整合
+SRC08	2221	7.1 建議採用的完整工程體系
+SRC08	2233	7.2 整合方法論的七個核心問題
+SRC08	2247	第八章、最適合 FDE 的多層迭代與回饋迴圈
+SRC08	2274	第九章、FDE 現場實戰案例：AI 採購審核系統
+SRC08	2287	9.1 不推薦的傳統水平開發順序
+SRC08	2293	9.2 推薦的 Tracer Bullet × Thin Vertical Slice 開發順序
+SRC08	2299	9.3 建議每個切片的工程交付流程
+SRC08	2331	第十章、AI Agent Coding 的切片大小如何決定？
+SRC08	2337	Agent-ready Slice 工程鑑定清單
+SRC08	2351	第十一章、專案類型 × 工程方法選型
+SRC08	2355	開發節奏與架構切分選型工具
+SRC08	2379	第十二章、最新研究資源、技術社群、影片與教學
+SRC08	2381	12.1 2026 年 11 月後的重要研究
+SRC08	2396	12.2 GitHub 開源工程實務
+SRC08	2407	12.3 專業影片與工程會議
+SRC08	2441	12.4 經典方法與工程成熟度基礎資料
+SRC08	2461	第十三章、最終工程鑑定與建議
+SRC08	2463	13.1 你原本提出的三種方法是否應保留？
+SRC08	2475	13.2 最應優先新增的七種方法
+SRC08	2479	13.3 最熱門的技術與最推薦的核心方法，不是完全相同
+SRC08	2492	13.4 最適合你的 FDE 核心開發節奏
+SRC08	2496	第十四章、研究限制與最終結論
+SRC08	2508	最終結論
+SRC08	2538	Prompt:
+SRC08	2554	Response:
+SRC08	2565	2026 AI Agent Coding × FDE
+SRC08	2567	測試自動化概念（Test Automation Concepts）：研究分析、交叉比對與工程鑑定報告
+SRC08	2581	第一章、Executive Summary（研究結論摘要）
+SRC08	2583	1.1 Spec-to-Test 已經是全部符合 AI Agent Coding × FDE 的測試自動化概念了嗎？
+SRC08	2621	1.2 2026 年 11 月以後，測試自動化的關鍵技術趨勢
+SRC08	2637	1.3 與前兩份工程研究報告的整合關係
+SRC08	2669	第二章、2026 年 11 月以後的最新研究與專業實務證據
+SRC08	2671	2.1 最新研究資料總覽
+SRC08	2699	2.2 研究 A：Thoughtworks Technology Radar Vol.35 - Mutation Testing
+SRC08	2721	2.3 研究 B：Google - Spec-Driven Test Generation
+SRC08	2737	\+9.8
+SRC08	2745	\+2.5
+SRC08	2765	2.4 研究 C：Spec-Driven PBT - 規格驅動屬性測試
+SRC08	2778	25
+SRC08	2782	169
+SRC08	2786	約 60%
+SRC08	2790	約 1/2.4
+SRC08	2808	2.5 研究 D：SpecEngineeringBench - 自主規格工程與測試有效性
+SRC08	2836	2.6 研究 E：Can Coding Agents Write and Transpile Unit Tests?
+SRC08	2856	2.7 研究 F：Tests-as-Data - 人類與 AI 的驗收契約
+SRC08	2872	2.8 研究 G：GitHub Copilot Evals × AWS AgentCore × LangChain
+SRC08	2900	2.9 研究 H：TestMu AI - State of AI in Quality Engineering 2026
+SRC08	2914	2.10 本章交叉研究結論
+SRC08	2931	第三章、測試自動化概念的完整分類
+SRC08	2933	3.1 必須先區分八個工程維度
+SRC08	2941	3.2 D1：測試依據與測試生成（6 項）
+SRC08	2952	3.3 D2：功能測試與執行（6 項）
+SRC08	2963	3.4 D3：測試有效性與獨立驗證（6 項）
+SRC08	2974	3.5 D4：進階測試設計（6 項）
+SRC08	2987	3.6 D5：AI Agent 專屬測試（6 項）
+SRC08	2998	3.7 D6：測試環境與資料（6 項）
+SRC08	3009	3.8 D7：持續測試與自動化治理（6 項）
+SRC08	3020	3.9 D8：正式環境與持續回饋（6 項）
+SRC08	3035	第四章、2026 年 11 月以後：熱門程度、工程成熟度與選型排名
+SRC08	3037	4.1 工程鑑定標準
+SRC08	3054	4.2 綜合工程優先級排名
+SRC08	3062	4.3 熱度 × 成熟度 × 適用性交叉比對
+SRC08	3087	4.4 最熱門與最成熟的方法，應分成四個群組
+SRC08	3100	第五章、核心測試自動化概念逐一深度鑑定
+SRC08	3102	5.1 Spec-to-Test - 規格轉測試
+SRC08	3122	Spec-to-Test 與 SDD、ATDD、BDD、TDD 的關係
+SRC08	3137	5.2 Ontology-to-Test - 本體轉測試
+SRC08	3163	實戰示例：企業採購本體
+SRC08	3215	5.3 Property-Based Testing（PBT）- 基於屬性的測試
+SRC08	3231	AI Coding Agent 的典型應用
+SRC08	3274	5.4 Mutation Testing - 變異測試
+SRC08	3306	Mutation Testing 互動示例
+SRC08	3316	%
+SRC08	3322	Code Coverage vs. Mutation Score
+SRC08	3341	5.5 Independent Verification × Test Oracle Engineering
+SRC08	3375	Test Oracle 的可信來源
+SRC08	3395	5.6 Tests-as-Data - 測試即資料
+SRC08	3440	5.7 Contract-to-Test × Contract Testing
+SRC08	3470	5.8 Automated Agent Evals - 自動化代理評估
+SRC08	3478	成熟的 Agent Evals 應具有以下六個評估層級
+SRC08	3493	LLM-as-a-Judge 不應成為唯一評估器
+SRC08	3508	5.9 Trajectory Evaluation - 執行軌跡評估
+SRC08	3538	5.10 Model-Based Testing（MBT）- 模型式測試
+SRC08	3558	5.11 Trace-to-Test × Trace-to-Eval
+SRC08	3586	5.12 Continuous Testing × Automated Quality Gates
+SRC08	3610	Test Impact Analysis
+SRC08	3620	5.13 Agentic Testing Harness - 代理式測試控制環境
+SRC08	3628	Testing Harness
+SRC08	3648	推薦的 Agent 職責分離
+SRC08	3665	5.14 Self-Healing Test Automation - 自我修復測試
+SRC08	3690	第六章、進階測試自動化概念交叉比對
+SRC08	3692	6.1 Example-Based × Property-Based × Mutation × Fuzz
+SRC08	3708	6.2 TDD × ATDD × BDD × EDD × 測試自動化
+SRC08	3725	第七章、AI Agent Coding × FDE 的測試架構
+SRC08	3727	7.1 傳統測試金字塔與 AI Agent 測試的差異
+SRC08	3729	傳統軟體測試金字塔（Test Pyramid）
+SRC08	3739	建議的 AI Agent × FDE 雙軌驗證架構
+SRC08	3759	7.2 建議採用八層測試與驗證架構
+SRC08	3765	第八章、整合前三份報告：完整的 AI Agent Coding × FDE 工程體系
+SRC08	3767	8.1 建議整合框架
+SRC08	3779	8.2 建立三種最重要的自動化轉換鏈
+SRC08	3781	第一條：業務需求驗證鏈
+SRC08	3794	第二條：業務本體驗證鏈
+SRC08	3806	第三條：真實營運改善鏈
+SRC08	3830	第九章、FDE 極致敏捷的多層測試迴圈
+SRC08	3854	第十章、實戰案例：企業 AI 採購審核 Agent
+SRC08	3862	10.1 Thin Vertical Slice：AI 採購預審
+SRC08	3873	10.2 Spec-to-Test：自動化驗收案例
+SRC08	3898	10.3 完整測試自動化矩陣
+SRC08	3917	10.4 品質關卡不能只看平均分數
+SRC08	3921	AI 採購 Agent 自動化 Release Gate
+SRC08	3981	%
+SRC08	3993	第十一章、Agent-ready Repository：完整測試自動化工件結構
+SRC08	4074	11.1 Requirements Traceability（需求可追溯性）
+SRC08	4119	第十二章、2026 AI Agent Coding × FDE 測試工具選型
+SRC08	4121	12.1 成熟工具與工程能力對照
+SRC08	4145	12.2 近期已有明確工程發展證據的工具
+SRC08	4195	第十三章、不同 FDE 專案的測試自動化選型
+SRC08	4199	測試自動化工程選型
+SRC08	4223	第十四章、最新學術研究、技術社群、影片與教學
+SRC08	4225	14.1 2026 年 11 月後的重要研究與專業文章
+SRC08	4244	14.2 GitHub 開源工程與技術社群
+SRC08	4261	14.3 專業影片、Podcast 與教學
+SRC08	4309	第十五章、最終工程鑑定
+SRC08	4311	15.1 Spec-to-Test 是否應該保留？
+SRC08	4323	15.2 最應優先新增的十項測試自動化概念
+SRC08	4344	15.3 哪些才是目前真正高熱度、符合最新趨勢的方法？
+SRC08	4361	15.4 建議採用的最終測試自動化體系
+SRC08	4365	第十六章、前三份報告的最終整合鑑定總表
+SRC08	4402	第十七章、研究限制與最終結論
+SRC08	4404	17.1 研究限制
+SRC08	4417	17.2 最終結論
+SRC08	4449	Prompt:
+SRC08	4465	Response:
+SRC08	4476	2026 AI Agent Coding × FDE
+SRC08	4478	Master Blueprint、Spec Bundle 與 Agent-Ready Documentation Package：研究分析、交叉比對與工程鑑定報告
+SRC08	4492	第一章、Executive Summary（研究結論摘要）
+SRC08	4494	1.1 你目前提出的 Blueprint、Bundle、Package 與文檔類型，是否已經完整？
+SRC08	4530	1.2 2026 年 11 月以後的重要趨勢
+SRC08	4545	1.3 本報告對你的核心建議
+SRC08	4563	第二章、2026 年 11 月以後的最新研究與專業實務證據
+SRC08	4565	2.1 最新研究資料總覽
+SRC08	4596	2.2 研究 A：Thoughtworks - Living Spec × Progressive Context Disclosure
+SRC08	4613	傳統大型 Master Spec
+SRC08	4621	Agent-ready Modular Blueprint
+SRC08	4635	2.3 研究 B：Spec-Driven Development as Prescribed and as Practiced
+SRC08	4641	73,030
+SRC08	4645	470,795
+SRC08	4649	266
+SRC08	4653	21
+SRC08	4678	2.4 研究 C：AgentTorrent - Context &amp; Harness Engineering Artifacts
+SRC08	4682	10,944
+SRC08	4686	62,374
+SRC08	4690	27,593
+SRC08	4694	120 萬+
+SRC08	4712	2.5 研究 D：IEEE - Specifications for Agentic Software Engineering
+SRC08	4737	2.6 研究 E：Postman - Agentic SDLC Design Package
+SRC08	4790	2.7 研究 F：FDE Council - FDE Templates Pack
+SRC08	4818	2.8 研究 G：Ontology-Driven Context
+SRC08	4839	第三章、主流 AI Coding Framework 的文檔包交叉比對
+SRC08	4843	3.1 GitHub Spec Kit
+SRC08	4878	特別注意：GitHub Spec Kit 的 Bundle 不等於 Spec Bundle
+SRC08	4896	3.2 OpenSpec
+SRC08	4935	3.3 Kiro
+SRC08	4972	3.4 BMAD Method
+SRC08	5000	3.5 四大工具與兩種企業工程實務對照
+SRC08	5013	3.6 交叉比對的重要結論
+SRC08	5021	第四章、Blueprint、Bundle、Package、Kit、Spec 的本質差異
+SRC08	5051	第五章、AI Agent Coding × FDE 文檔包完整分類
+SRC08	5053	5.1 十大文檔包領域
+SRC08	5059	5.2 P01：Intent &amp; Outcome Pack（5 項）
+SRC08	5071	5.3 P02：Product &amp; Requirements Pack（5 項）
+SRC08	5083	5.4 P03：Domain &amp; Ontology Pack（5 項）
+SRC08	5095	5.5 P04：Workflow &amp; Experience Pack（5 項）
+SRC08	5107	5.6 P05：Architecture &amp; Design Pack（5 項）
+SRC08	5121	5.7 P06：Contracts &amp; Governance Pack（5 項）
+SRC08	5133	5.8 P07：Agent Context &amp; Harness Pack（5 項）
+SRC08	5147	5.9 P08：Implementation &amp; Change Pack（5 項）
+SRC08	5159	5.10 P09：Verification &amp; Eval Pack（5 項）
+SRC08	5171	5.11 P10：Delivery &amp; Operations Pack（5 項）
+SRC08	5185	第六章、你原始提出的文檔包名稱：逐一鑑定
+SRC08	5187	6.1 WHY × WHAT × HOW 覆蓋能力矩陣
+SRC08	5212	6.2 Master Blueprint
+SRC08	5234	6.3 Solution Blueprint
+SRC08	5248	6.4 Product &amp; Technical Spec
+SRC08	5258	6.5 Spec Bundle
+SRC08	5280	6.6 Design Package
+SRC08	5292	6.7 Master Spec
+SRC08	5310	6.8 PRD（Product Requirements Document）
+SRC08	5320	6.9 TDDoc × SAD × ADR
+SRC08	5338	第七章、2026 年 11 月以後的熱門程度與工程成熟度排名
+SRC08	5340	7.1 鑑定標準
+SRC08	5357	7.2 核心文檔包與工程工件排名
+SRC08	5365	7.3 近期熱度 × 成熟度 × 工程適用性
+SRC08	5390	第八章、你的三組文檔包命名是否合理？
+SRC08	5402	8.1 原始三組設計的工程優點
+SRC08	5430	8.2 但對企業級 FDE 仍有四個重要缺口
+SRC08	5459	第九章、三種推薦的 Blueprint Package 架構
+SRC08	5461	9.1 方案 A：Lean Blueprint（精簡三包架構）
+SRC08	5486	9.2 方案 B：Agent-Ready Blueprint（推薦七包架構）
+SRC08	5490	Agent-Ready Solution Blueprint
+SRC08	5506	9.3 方案 C：Enterprise FDE Blueprint（企業級十包架構）
+SRC08	5518	9.4 三種方案比較
+SRC08	5533	第十章、最適合你的 Agent-Ready Solution Blueprint 完整工件結構
+SRC08	5626	第十一章、Blueprint 內最重要的五種工程控制工件
+SRC08	5628	11.1 `BLUEPRINT.md` - 主藍圖入口
+SRC08	5647	11.2 `manifest.yaml` - 主藍圖工件清單
+SRC08	5695	11.3 `constitution.md` - 工程憲章
+SRC08	5718	11.4 `AGENTS.md` - Agent Context Gateway
+SRC08	5748	11.5 `traceability.yaml` - 工程可追溯性
+SRC08	5788	第十二章、最重要的新興概念：Slice-level Specification Bundle
+SRC08	5794	12.1 多層文檔粒度
+SRC08	5829	12.2 Slice-level Spec Bundle 結構
+SRC08	5856	第十三章、四種最重要的文檔生命週期
+SRC08	5858	13.1 不應將所有工件視為永久有效文件
+SRC08	5869	13.2 Living Specification × Delta Specification
+SRC08	5893	13.3 Single Source of Truth 不等於 Single File
+SRC08	5913	第十四章、整合前四份報告：完整 AI Agent Coding × FDE 工程體系
+SRC08	5915	14.1 四大工程支柱
+SRC08	5943	14.2 方法論 × 文檔包 × 工程產物整合總表
+SRC08	5973	14.3 建議整合框架
+SRC08	5987	第十五章、FDE 實戰案例：企業 AI 採購審核 Agent
+SRC08	5991	15.1 一份完整的主藍圖如何拆分？
+SRC08	5999	30 分鐘
+SRC08	6003	5 分鐘
+SRC08	6018	15.2 單一功能切片的 Agent Work Package
+SRC08	6088	第十六章、如何避免 Blueprint-Driven Development 演變成瀑布式開發？
+SRC08	6107	16.1 Blueprint 文檔的敏捷成熟度
+SRC08	6115	第十七章、文檔包選型與工程鑑定工具
+SRC08	6117	Blueprint Package 選型
+SRC08	6139	17.1 Agent-ready Blueprint 完整性鑑定清單
+SRC08	6143	/ 11
+SRC08	6155	第十八章、最新研究、GitHub、影片及專業教學資源
+SRC08	6157	18.1 學術研究與企業工程資料
+SRC08	6175	18.2 GitHub 開源專案與技術文件
+SRC08	6192	18.3 2026 年 11 月的影片、Podcast 與專業課程
+SRC08	6236	第十九章、最終工程鑑定與命名建議
+SRC08	6238	19.1 目前真正熱門且符合最新工程趨勢的是哪些概念？
+SRC08	6255	19.2 你原始的文檔清單是否已經完整？
+SRC08	6272	19.3 最適合統攝 WHY、WHAT、HOW 的名稱排名
+SRC08	6286	19.4 如果只能使用一個最高層名稱
+SRC08	6290	Agent-Ready Solution Blueprint
+SRC08	6314	第二十章、前四份研究報告的最終整合總表
+SRC08	6348	第二十一章、研究限制與最終結論
+SRC08	6350	21.1 研究限制
+SRC08	6364	21.2 最終結論
+SRC08	6402	Prompt:
+SRC08	6421	Response:
+SRC08	6432	2026 AI Agent Coding × FDE STACK
+SRC08	6434	單人非工程背景 Owner 專用：原生自主閉環、藍圖生成外掛與高自動化開發完整規劃方案
+SRC08	6444	第一章、Executive Summary：最終方案的核心方向
+SRC08	6446	1.1 你的使用情境與傳統 FDE 有根本差異
+SRC08	6465	1.2 最重要的架構決策：不要自行開發另一套 Coding Agent Runtime
+SRC08	6483	1.3 推薦的最終架構：兩個私人 Skills-Plugin ＋原生 Runtime
+SRC08	6493	你：唯一 Owner
+SRC08	6503	Blueprint Compiler
+SRC08	6513	FDE STACK
+SRC08	6517	Native Runtime
+SRC08	6539	1.4 可行性鑑定
+SRC08	6564	第二章、2026 年 11 月以後的最新研究與技術鑑定
+SRC08	6568	2.1 重要研究與工程證據
+SRC08	6589	2.2 研究 A：長週期自主開發仍存在重大可靠性問題
+SRC08	6593	69
+SRC08	6597	5-15
+SRC08	6601	18.5%
+SRC08	6605	38 / 69
+SRC08	6619	2.3 研究 B：Multi-Agent 不一定比單一 Agent 更有效
+SRC08	6623	1-5
+SRC08	6627	3.8 倍
+SRC08	6641	2.4 研究 C：Thoughtworks - Harness 與規格工件
+SRC08	6660	2.5 研究 D：OpenAI DevDay - 長時間執行的 Coding Agent
+SRC08	6668	2.6 研究 E：規格工程與自動測試的限制
+SRC08	6686	第三章、OpenAI 原生能力鑑定：哪些功能已經存在，不需要自建？
+SRC08	6690	3.1 Native Runtime 能力盤點
+SRC08	6714	3.2 必須區分 Plugin、Skill、Harness、Runtime
+SRC08	6748	3.3 私人外掛是否真的可以建立、安裝、掛載？
+SRC08	6777	第四章、現有開源框架與工具：完整交叉比對
+SRC08	6781	4.1 主要候選框架
+SRC08	6798	4.2 OpenSpec - 最推薦的規格主幹
+SRC08	6817	4.3 GitHub Spec Kit - 完整但較重的替代方案
+SRC08	6837	4.4 Superpowers - 可重用的工程紀律 Skills
+SRC08	6859	4.5 GSD（Get Shit Done）- 非常值得研究的自主開發框架
+SRC08	6891	4.6 Matt Pocock Skills - 最適合補強 Pain-point &amp; Ontology-Driven
+SRC08	6914	4.7 為什麼不推薦預設使用 BMAD、Kiro 或 Ralph Loop？
+SRC08	6928	第五章、最終推薦技術堆疊
+SRC08	6930	5.1 Personal Autonomous FDE Stack v1.0
+SRC08	6934	5.2 明確的 Build vs. Reuse 鑑定
+SRC08	6962	第六章、Private Plugin 01：Blueprint Compiler 完整設計
+SRC08	6964	6.1 工程定位
+SRC08	6974	6.2 最重要的原意保真機制
+SRC08	7001	6.3 Blueprint Compiler 的工作流程
+SRC08	7007	6.4 不要將大型藍圖直接生成為 50 份文檔
+SRC08	7042	6.5 Blueprint Compiler 最重要的輸出：Owner Review
+SRC08	7048	開發前確認報告
+SRC08	7092	第七章、Private Plugin 02：FDE STACK 完整設計
+SRC08	7094	7.1 FDE STACK 的真正定位
+SRC08	7104	7.2 建議 Skills 組成
+SRC08	7122	7.3 建議外掛結構
+SRC08	7167	第八章、將前四份報告轉化成自動化方法路由
+SRC08	7173	8.1 Development Method Router（開發方法路由器）
+SRC08	7195	8.2 三種自動工程 Profile
+SRC08	7197	FDE STACK 工程模式
+SRC08	7217	第九章、Native E2E Autonomous Closed Loop
+SRC08	7223	9.1 完整自主工程閉環
+SRC08	7229	Autonomous FDE Loop
+SRC08	7249	9.2 如何使用原生 Goal Mode？
+SRC08	7281	第十章、無人值守與過夜開發：真正可行的技術路徑
+SRC08	7283	10.1 Runtime 選型
+SRC08	7296	原則：Cloud-first，Local-when-required
+SRC08	7306	10.2 首次建立可重用 Cloud Environment
+SRC08	7327	10.3 過夜工作不應等於無限制工作
+SRC08	7329	無人值守執行政策
+SRC08	7351	第十一章、如何讓 AI 自驗收，但不陷入 AI 自我證明？
+SRC08	7357	11.1 建立四種獨立完成證據
+SRC08	7375	11.2 驗收必須包含實跑，而不只是程式碼存在
+SRC08	7390	11.3 測試與驗收工具選型
+SRC08	7410	第十二章、FDE STACK 的自主權限政策
+SRC08	7412	12.1 哪些事情應由 AI 自行決定？
+SRC08	7435	12.2 建議使用風險分級，而不是每次都問你
+SRC08	7451	第十三章、推薦的完整 Repository 結構
+SRC08	7495	13.1 Single Source of Truth
+SRC08	7513	13.2 不依賴 ChatGPT 跨對話記憶
+SRC08	7525	第十四章、最重要的工程工件：Execution Contract
+SRC08	7586	第十五章、真正的自主閉環必須具備中斷恢復能力
+SRC08	7588	15.1 不應將「一次不中斷」視為成熟度指標
+SRC08	7603	15.2 建議的 Agent 工作狀態
+SRC08	7619	第十六章、交付方式：完全不懂程式碼的人如何使用成果？
+SRC08	7627	16.1 建議交付標準
+SRC08	7640	16.2 你隔天起床後應該看到什麼？
+SRC08	7644	個人文件搜尋系統
+SRC08	7652	12 / 12
+SRC08	7656	86 / 86
+SRC08	7660	6 / 6
+SRC08	7664	0
+SRC08	7696	第十七章、如何實際建立兩個私人 Plugin？
+SRC08	7704	17.1 第一次建立：Blueprint Compiler
+SRC08	7748	17.2 第二次建立：FDE STACK
+SRC08	7815	第十八章、你日常真正需要做的操作
+SRC08	7843	18.1 你在 GPT Chat 需要說的話
+SRC08	7857	18.2 你在 Codex／Work 需要說的話
+SRC08	7877	第十九章、最重要的實際導入策略：不要一次安裝全部框架
+SRC08	7879	19.1 三階段導入路線
+SRC08	7883	先建立最小可用閉環
+SRC08	7893	導入成熟規格及工程 Skills
+SRC08	7903	擴展至大型系統與過夜執行
+SRC08	7913	19.2 第一次 PoC 應測試什麼？
+SRC08	7923	19.3 Plugin 與 Stack 驗收清單
+SRC08	7927	/ 12
+SRC08	7937	第二十章、費用、隱私及單人 Owner 的最低維護成本
+SRC08	7939	20.1 不必預設購買大量第三方服務
+SRC08	7961	20.2 私人不等於完全離線
+SRC08	7973	第二十一章、前四份研究報告的最終整合
+SRC08	8009	第二十二章、不同工程方案的最終交叉鑑定
+SRC08	8011	22.1 四種可行架構比較
+SRC08	8020	22.2 最終方案選型
+SRC08	8022	Personal Autonomous FDE Stack v1.0
+SRC08	8032	第二十三章、最新研究、官方文件、GitHub 與影片資源
+SRC08	8034	23.1 2026 年 11 月以後的直接研究證據
+SRC08	8050	23.2 必須優先複用的 OpenAI 官方文件
+SRC08	8067	23.3 現有工程套件入口
+SRC08	8086	第二十四章、研究限制與尚待實際驗證事項
+SRC08	8113	第二十五章、最終工程結論
+SRC08	8127	Blueprint Compiler
+SRC08	8135	FDE STACK
+SRC08	8139	Native Codex Runtime
+SRC08	8145	可使用的私人軟體系統
+SRC08	8149	最終建議的工程哲學
+SRC08	8171	Prompt:
+SRC08	8205	Response:
+SRC08	8222	2026 AI Agent Coding × Personal Autonomous FDE
+SRC08	8224	最新工程方法論、開源工具、原生自主開發框架：交叉研究、工程鑑定與最終整合方案
+SRC08	8237	第一章、Executive Summary：三項任務的最終鑑定方向
+SRC08	8239	1.1 任務一：是否已經存在高度符合你需求的工程方法論？
+SRC08	8259	1.2 任務二：是否已經有高度符合需求的 AI Agent Coding 工具／套件／外掛？
+SRC08	8283	1.3 任務三：既然已有這麼多工具，為什麼還沒有完全符合需求的現成產品？
+SRC08	8306	第二章、2026 年 11 月以後：真正影響你工程選型的最新研究
+SRC08	8308	2.1 近期研究證據總覽
+SRC08	8333	2.2 研究 A：Thoughtworks Technology Radar Vol.35
+SRC08	8366	2.3 研究 B：Multi-step SWE - 自主長週期開發的瓶頸
+SRC08	8401	2.4 補充研究 C：BOBA-Bench - 為什麼 Coding Agent 不能只靠自我驗收？
+SRC08	8423	2.5 研究 D：OpenSpec × Superpowers 整合實驗
+SRC08	8462	2.6 研究 E：GSD Core 11 月的工程能力更新
+SRC08	8493	2.7 研究 F：Autonomous Software Factory - 最接近你的工程模式
+SRC08	8523	2.8 研究 G：OpenSpec 與 GitHub Spec Kit 的最新演進
+SRC08	8548	第三章、任務一：目前最值得採用的整體 AI 工程方法論
+SRC08	8550	3.1 必須重新區分工程方法論的層級
+SRC08	8575	3.2 第一名：Agentic Software Engineering（ASE）
+SRC08	8600	3.3 第二名：Autonomous Software Factory
+SRC08	8624	Dark Factory 是否更適合你？
+SRC08	8646	3.4 第三名：Agentic SDLC
+SRC08	8666	Agentic SDLC 與 AI-DLC
+SRC08	8676	3.5 第四名：Spec-Driven Development（SDD）
+SRC08	8698	3.6 第五名：Harness Engineering
+SRC08	8720	第四章、最符合你需求的工程方法論：綜合鑑定
+SRC08	8722	4.1 工程方法論交叉比較
+SRC08	8741	4.2 最推薦的方法論組合
+SRC08	8771	建議的整合名稱
+SRC08	8794	第五章、任務二：目前最值得研究的現成工程工具
+SRC08	8796	5.1 候選工具的近期版本與研究證據
+SRC08	8819	第六章、Superpowers 深度工程鑑定
+SRC08	8823	6.1 Superpowers 是什麼？
+SRC08	8851	6.2 最重要的優勢：原生 Codex Plugin
+SRC08	8861	6.3 近期社群熱度
+SRC08	8869	6.4 與前四份報告的整合程度
+SRC08	8890	6.5 Superpowers 的核心缺點
+SRC08	8908	第七章、GSD Core 深度工程鑑定
+SRC08	8912	7.1 GSD 與 GSD Core 必須區分
+SRC08	8924	7.2 GSD Core 的工程定位
+SRC08	8954	7.3 最符合你的近期功能
+SRC08	8974	7.4 GSD Core 仍然存在的問題
+SRC08	8992	第八章、cc-sdd 深度工程鑑定
+SRC08	8996	8.1 為什麼 cc-sdd 值得重新研究？
+SRC08	9006	8.2 與你的需求高度相關的能力
+SRC08	9026	8.3 為什麼仍不將它列為近期最高熱度第一名？
+SRC08	9036	第九章、OpenSpec 深度工程鑑定
+SRC08	9040	9.1 OpenSpec 最適合的工程角色
+SRC08	9050	9.2 最新 v2.3.0 的價值
+SRC08	9074	第十章、Matt Pocock Skills：Blueprint Compiler 最值得複用的現成能力
+SRC08	9078	10.1 Blueprint Compiler 不必完全自行設計需求工程
+SRC08	9094	10.2 最值得複用的是 Grilling ＋ Domain Modeling
+SRC08	9112	第十一章、其他現成工程工具的選型鑑定
+SRC08	9135	第十二章、所有候選工具的完整交叉比對
+SRC08	9137	12.1 工程能力覆蓋矩陣
+SRC08	9159	12.2 依你的需求進行綜合選型
+SRC08	9174	12.3 最終定性排名
+SRC08	9192	第十三章、目前真正高熱度的開源工程方向
+SRC08	9215	第十四章、任務三：為什麼沒有完全符合你需求的現成方案？
+SRC08	9219	14.1 第一個瓶頸：Non-technical Owner Intent Gap
+SRC08	9235	14.2 第二個瓶頸：Cross-runtime Handoff Gap
+SRC08	9249	14.3 第三個瓶頸：Engineering Workflow Gap
+SRC08	9272	14.4 第四個瓶頸：Independent Verification Gap
+SRC08	9294	14.5 第五個瓶頸：Last-mile Delivery Gap
+SRC08	9312	14.6 第六個瓶頸：Unattended Execution Gap
+SRC08	9326	第十五章、最終工程方案：重新設計 FDE STACK v2
+SRC08	9330	15.1 v1 與 v2 的差異
+SRC08	9348	第十六章、FDE STACK v2 完整架構
+SRC08	9410	第十七章、不要建立自己的完整 Method Router：使用四種工程 Profile
+SRC08	9418	Profile A：Native Lite
+SRC08	9434	Profile B：Native Superpowers
+SRC08	9451	Profile C：Autonomous GSD
+SRC08	9470	Profile D：Living Spec Maintenance
+SRC08	9489	第十八章、哪些元件可以完全複用？哪些仍需自行設計？
+SRC08	9491	18.1 Build vs. Reuse 最終鑑定
+SRC08	9519	18.2 真正需要建立的部分
+SRC08	9536	第十九章、Private Plugin 01：Blueprint Compiler v2
+SRC08	9538	19.1 最終定位
+SRC08	9548	19.2 最小 Skills 結構
+SRC08	9573	19.3 推薦輸出格式
+SRC08	9587	19.4 Blueprint 必須保存的核心內容
+SRC08	9604	19.5 框架相容輸出
+SRC08	9619	第二十章、Private Plugin 02：FDE STACK v2
+SRC08	9621	20.1 最終定位
+SRC08	9637	20.2 `fde-execute`
+SRC08	9651	20.3 `fde-assure`
+SRC08	9663	20.4 `fde-deliver`
+SRC08	9679	第二十一章、如何真正做到 Native E2E Autonomous Closed Loop？
+SRC08	9681	21.1 自主工程的責任分配
+SRC08	9696	21.2 重要區別：一鍵執行不等於一次巨大程式碼生成
+SRC08	9728	第二十二章、驗收與完成標準：必須實際可執行
+SRC08	9730	22.1 Definition of Done
+SRC08	9747	22.2 應使用五種交付狀態
+SRC08	9763	第二十三章、原生 Work、Codex、Cloud 的最終分工
+SRC08	9786	第二十四章、如何建立兩個私人 Plugin：v2 最終建立指令
+SRC08	9792	24.1 Blueprint Compiler v2
+SRC08	9829	24.2 FDE STACK v2
+SRC08	9881	第二十五章、最小磨合風險的實際導入順序
+SRC08	9887	階段一：Native Baseline
+SRC08	9895	階段二：Superpowers Native Plugin
+SRC08	9901	階段三：GSD Core Autonomous Workflow
+SRC08	9907	階段四：OpenSpec Maintenance
+SRC08	9913	階段五：私人 Plugin 最終定型
+SRC08	9921	第二十六章、正式選型 PoC：如何證明哪一套最適合你？
+SRC08	9925	26.1 比較對象
+SRC08	9937	26.2 使用相同驗收案例
+SRC08	9949	26.3 PoC 評估指標
+SRC08	9964	26.4 建議通過門檻
+SRC08	9985	第二十七章、近一個月研究、技術社群及教學資源
+SRC08	9987	27.1 學術研究與專業工程文章
+SRC08	10002	27.2 最值得研究的開源專案
+SRC08	10019	27.3 近期影片與教學
+SRC08	10033	27.4 原生 OpenAI 官方操作資料
+SRC08	10050	第二十八章、整合前六份研究的最終工程體系
+SRC08	10081	第二十九章、研究限制與工程決策揭露
+SRC08	10108	第三十章、最終結論：三個任務的直接答案
+SRC08	10110	任務一：是否已有最適合的整合式工程方法論？
+SRC08	10129	任務二：是否已有最適合的現成工具／套件／外掛？
+SRC08	10145	任務三：缺少什麼？應如何打造？
+SRC08	10168	最終工程推薦
+SRC08	10218	Prompt:
+SRC08	10235	Response:
+SRC08	10254	AI Agent Coding × Personal Autonomous FDE
+SRC08	10256	獨立代理驗收、跨 Session 驗證，以及 GStack、BMAD、Matt Pocock Skills 重新鑑定報告
+SRC08	10270	第一章、Executive Summary：直接回答你的兩個問題
+SRC08	10272	1.1 Coding Agent 不能只靠自我驗收，難道不能使用子代理或另一個 Session 驗收？
+SRC08	10299	1.2 GStack、BMAD、Matt Pocock Skills 適不適合你的使用情境？
+SRC08	10332	第二章、重新研究 BOBA-Bench：子代理能不能解決自我驗收問題？
+SRC08	10334	2.1 BOBA-Bench 實際上已經研究過你的構想
+SRC08	10379	2.2 BOBA-Bench 對 Fresh Session 的研究
+SRC08	10419	第三章、最新研究：真正的獨立驗收應該如何設計？
+SRC08	10421	3.1 2026-11-20：SplitBench - Privilege-separated Verification
+SRC08	10463	3.2 2026-11-25：Parallel Subagents 實證研究
+SRC08	10485	第四章、Independent Verification 的八個工程層級
+SRC08	10504	4.1 最重要的五種獨立性
+SRC08	10522	第五章、目前有哪些原生 Runtime 可以讓 Agent 啟動另一個 Agent 或 Session？
+SRC08	10526	5.1 OpenAI Native Subagents
+SRC08	10556	5.2 OpenAI Native Code Review
+SRC08	10580	5.3 Codex Non-interactive Runtime
+SRC08	10619	5.4 Codex App Server
+SRC08	10644	5.5 目前三種最重要的原生路線
+SRC08	10658	第六章、現有工具中，哪些已經提供獨立 Reviewer 或跨 Session 驗證？
+SRC08	10681	第七章、BMAD Loop：目前最接近你所構想的跨 Session 自主驗收 Runtime
+SRC08	10685	7.1 它是什麼？
+SRC08	10717	7.2 為什麼它與你的需求高度適配？
+SRC08	10738	7.3 BMAD Loop 與原生 Codex Goal 的差異
+SRC08	10758	7.4 為什麼還不能立即將 BMAD Loop 設為唯一標準？
+SRC08	10777	第八章、GStack 深度研究與重新鑑定
+SRC08	10781	8.1 GStack 是什麼？
+SRC08	10793	8.2 GStack 最新版本與近一個月的重要更新
+SRC08	10812	8.3 GStack 核心 Skills 與你的需求對應
+SRC08	10839	8.4 GStack 已有原生 Codex 相容路線
+SRC08	10862	第九章、GStack 多代理驗收能力：目前最直接的近期工程實證
+SRC08	10864	9.1 2026-11-23 的 Review Panel 實驗
+SRC08	10868	Claude Opus 5.5 測試結果
+SRC08	10880	GPT-6.2 Sol 測試結果
+SRC08	10899	9.2 但 GStack 的研究也不能過度解讀
+SRC08	10915	9.3 GStack 與 BOBA-Bench 是否互相矛盾？
+SRC08	10930	9.4 GStack 是否能夠成為你的 Independent QA Plugin？
+SRC08	10950	第十章、BMAD Method 最新 v7.2：不應再以舊版印象進行選型
+SRC08	10954	10.1 為什麼上一份報告低估 BMAD？
+SRC08	10976	10.2 BMAD v7.2 為什麼與前四份報告高度一致？
+SRC08	11003	10.3 BMAD v7 的自主實作能力
+SRC08	11025	10.4 BMAD 的多層審查機制
+SRC08	11045	10.5 BMAD 的 EARS 規格特別值得採用
+SRC08	11086	第十一章、BMAD Method ＋ BMAD Loop：是否已接近完整 FDE STACK？
+SRC08	11115	第十二章、Matt Pocock Skills 深度研究
+SRC08	11119	12.1 Matt Skills 不只是需求訪談工具
+SRC08	11149	12.2 核心 Skills 完整鑑定
+SRC08	11174	12.3 Matt Skills 已經直接處理 Fresh-context Subagent 問題
+SRC08	11190	12.4 Matt Skills 的原生 Codex Plugin
+SRC08	11202	第十三章、Matt Skills 近一個月的專業共識與實務熱度
+SRC08	11204	13.1 Thoughtworks - Grilling
+SRC08	11218	13.2 2026-11-18：Matt Pocock 完整工程實作展示
+SRC08	11232	13.3 2026-11-20：How to Actually Code with AI
+SRC08	11244	13.4 Matt Skills 仍有哪些限制？
+SRC08	11262	第十四章、GStack、BMAD、Matt Skills、Superpowers、GSD、OpenSpec 完整交叉鑑定
+SRC08	11264	14.1 工程能力定位
+SRC08	11284	14.2 工程能力矩陣
+SRC08	11308	14.3 針對你個人需求的優先級調整
+SRC08	11328	第十五章、其他值得關注的獨立驗證工具
+SRC08	11330	15.1 Qodo
+SRC08	11342	15.2 CodeRabbit、Greptile 與 GitHub Copilot Code Review
+SRC08	11352	15.3 Codex GitHub Action
+SRC08	11364	第十六章、最推薦的 Independent Verification 工程模式
+SRC08	11372	16.1 四種工程角色
+SRC08	11385	16.2 完整自主驗收閉環
+SRC08	11423	第十七章、不要將 Code Review 與 Acceptance Testing 混為一談
+SRC08	11451	第十八章、如何做到真正的 Fresh-context Verification？
+SRC08	11453	18.1 Reviewer 應該取得哪些資料？
+SRC08	11465	18.2 不應在第一輪直接提供哪些資料？
+SRC08	11475	18.3 Independent Session 不等於 Independent Sandbox
+SRC08	11498	第十九章、如何利用現成工具，而不自行打造驗收 Runtime？
+SRC08	11502	19.1 Level A：Native Verification
+SRC08	11515	19.2 Level B：Independent QA
+SRC08	11533	19.3 Level C：Autonomous Independent Sessions
+SRC08	11554	19.4 Level D：Cross-model Review Panel
+SRC08	11578	第二十章、將前六份報告重新整合為 FDE STACK v3
+SRC08	11580	20.1 本次最重要的架構修正
+SRC08	11594	20.2 最終工程架構
+SRC08	11665	第二十一章、我最推薦你實際測試的三組工程堆疊
+SRC08	11667	方案 A：Matt Skills ＋ Native Codex ＋ GStack QA
+SRC08	11688	方案 B：BMAD Method v7.2 ＋ BMAD Loop ＋ Native Codex
+SRC08	11712	方案 C：Native Codex ＋ OpenSpec ＋ GStack
+SRC08	11730	第二十二章、三組方案工程鑑定
+SRC08	11759	第二十三章、FDE STACK 真正需要自訂的部分還剩多少？
+SRC08	11793	第二十四章、FDE STACK v3 的自主驗收政策
+SRC08	11799	FDE STACK - Independent Verification Policy
+SRC08	11801	1. 核心原則
+SRC08	11807	2. 驗收責任分離
+SRC08	11817	3. Fresh-context Review
+SRC08	11825	4. 驗收完整性
+SRC08	11831	5. 修補與重新驗證
+SRC08	11839	6. 風險導向
+SRC08	11849	7. 完成與停止
+SRC08	11859	8. 最小自建
+SRC08	11867	第二十五章、最重要的 PoC：實際證明另一個 Agent 是否能抓到缺陷
+SRC08	11877	25.1 使用相同的測試專案比較
+SRC08	11898	25.2 評估指標
+SRC08	11913	25.3 本次建議的測試門檻
+SRC08	11921	第二十六章、近期研究與技術資源總表
+SRC08	11923	26.1 2026 年 11 月 1 日後的主要研究證據
+SRC08	11940	26.2 核心 GitHub 專案
+SRC08	11955	26.3 核心 OpenAI 原生文件
+SRC08	11970	第二十七章、研究限制與工程選型揭露
+SRC08	11996	第二十八章、最終結論
+SRC08	11998	問題一：不能靠自我驗收，能否使用子代理或另一個 Session？
+SRC08	12022	問題二：GStack、BMAD、Matt Skills 不適合你的使用情境嗎？
+SRC08	12044	第二十九章、最終建議：Personal Autonomous FDE Stack v3
+SRC08	12104	Prompt:
+SRC08	12126	Response:
+SRC08	12151	Personal Autonomous FDE Stack v4
+SRC08	12153	正式選型 PoC、技術工具定案、開發方法論與 Blueprint PACK 最終研究報告
+SRC08	12171	第一章、Executive Summary：最終選型決策
+SRC08	12173	1.1 本次最重要的工程發現
+SRC08	12189	1.2 正式選型結論
+SRC08	12207	1.3 三項任務的核心答案
+SRC08	12223	第二章、研究方法：如何判定「熱門」與「適合你」？
+SRC08	12235	2.1 本次工程選型的優先順序
+SRC08	12254	第三章、2026 年 11 月後的開源工具熱度與使用者回饋
+SRC08	12256	3.1 GitHub 公開關注度：截至 2026-12-04 的查閱快照
+SRC08	12272	最重要的觀察：BMAD Method 與 BMAD Loop 不能合併計算
+SRC08	12290	3.2 近期使用者評論與討論熱度的資料限制
+SRC08	12302	第四章、近期使用者真實回饋：哪些工具存在不適合你的問題？
+SRC08	12304	4.1 Superpowers：2026-11-15 的高熱度負面使用者評論
+SRC08	12323	工程鑑定
+SRC08	12331	4.2 Matt Pocock Skills：高人氣，但同樣存在近期工程缺陷
+SRC08	12351	工程鑑定
+SRC08	12359	4.3 Codex 原生 Runtime：不能因為原生就假設一定可靠
+SRC08	12380	4.4 Matt Skills：近期正面與負面使用者評論交叉分析
+SRC08	12401	4.5 GStack：有真實 QA 價值，但不能迷信 Review Panel
+SRC08	12420	最新 Codex 相容性核實
+SRC08	12430	4.6 OpenSpec 與 BMAD：近期關注度成長
+SRC08	12453	第五章、最具決策價值的近期工程實驗：18 套工具的公平比較
+SRC08	12455	5.1 2026-11-07：116 次實際建置研究
+SRC08	12474	5.2 各框架相對原生 Coding Agent 的成本
+SRC08	12484	5.3 對你的工程選型有何影響？
+SRC08	12504	第六章、另一項重要實驗：為什麼你不適合需要大量人工核准的框架？
+SRC08	12539	第七章、任務一：正式選型 PoC 最終定案
+SRC08	12541	7.1 不再推薦一次比較五至八套完整框架
+SRC08	12553	7.2 正式 PoC 名稱
+SRC08	12563	7.3 正式選定的 PoC 工具組合
+SRC08	12582	7.4 為什麼選擇 O2D-PoC？
+SRC08	12614	第八章、正式 PoC 的測試專案選定
+SRC08	12616	8.1 推薦專案：Personal Knowledge &amp; Document Manager
+SRC08	12639	8.2 PoC 的應用程式技術選型
+SRC08	12665	第九章、正式 PoC 的實驗設計
+SRC08	12667	9.1 採用雙組對照，而不是多框架競賽
+SRC08	12682	9.2 PoC 分為五個 Stage
+SRC08	12698	9.3 建議固定 50 項外部驗收案例
+SRC08	12713	9.4 缺陷注入測試
+SRC08	12732	第十章、正式 PoC 的決策指標與通過門檻
+SRC08	12734	10.1 必要關卡（Hard Gates）
+SRC08	12753	10.2 綜合評估指標
+SRC08	12770	10.3 最終採用規則
+SRC08	12784	第十一章、任務二：技術／工具選型最終決策
+SRC08	12786	11.1 最終核心工程堆疊
+SRC08	12806	11.2 正式工具分級
+SRC08	12829	第十二章、四套主要開源工程工具的實際責任分配
+SRC08	12831	12.1 OpenSpec：唯一規格主幹
+SRC08	12850	12.2 Matt Pocock Skills：工程方法庫
+SRC08	12874	12.3 GStack：QA 與交付證據
+SRC08	12894	12.4 BMAD Method＋BMAD Loop：大型自主工程的第二路線
+SRC08	12912	第十三章、任務三之一：DD（Driven Development）最終選型
+SRC08	12914	13.1 正式推薦的核心 DD
+SRC08	12935	13.2 最值得採用的 DD 組合
+SRC08	12959	13.3 Double-Loop BDD 應保留，但不必強制全部使用 Gherkin
+SRC08	12976	第十四章、近期工程共識對 DD 選型的支持
+SRC08	12978	14.1 Grilling 與 Domain Modeling
+SRC08	12988	14.2 EDD
+SRC08	13003	14.3 不再以 DD 數量作為完整性指標
+SRC08	13019	第十五章、任務三之二：開發節奏與架構切分最終選型
+SRC08	13021	15.1 正式推薦的方法
+SRC08	13036	15.2 最終採用的四層工程切分
+SRC08	13058	15.3 架構預設策略
+SRC08	13076	第十六章、任務三之三：測試自動化最終選型
+SRC08	13078	16.1 正式核心驗證方法
+SRC08	13097	16.2 本次最重要的測試選型：Tests-as-Data
+SRC08	13119	16.3 為什麼不能只採用 TDD？
+SRC08	13123	91.47%
+SRC08	13127	80.48%
+SRC08	13131	26.36%
+SRC08	13145	16.4 Property-Based Testing 的近期證據
+SRC08	13155	16.5 最終測試工具表
+SRC08	13176	第十七章、任務三之四：四大 Blueprint PACK 最終定案
+SRC08	13184	正式名稱
+SRC08	13224	第十八章、PACK 01：Product Intent &amp; Strategy Pack
+SRC08	13226	18.1 核心任務
+SRC08	13244	18.2 推薦複用方法
+SRC08	13256	第十九章、PACK 02：Domain &amp; Requirements Specification Pack
+SRC08	13258	19.1 核心任務
+SRC08	13277	19.2 正式規格方法
+SRC08	13289	第二十章、PACK 03：System Architecture &amp; Design Pack
+SRC08	13291	20.1 核心任務
+SRC08	13310	20.2 近期證據
+SRC08	13324	第二十一章、PACK 04：Implementation &amp; Delivery Pack
+SRC08	13326	21.1 核心任務
+SRC08	13355	第二十二章、最終 Blueprint Bundle 文件結構
+SRC08	13405	第二十三章、Blueprint 與 OpenSpec 的責任分界
+SRC08	13429	第二十四章、兩個私人 Plugin 的最終定案
+SRC08	13431	24.1 Plugin 01：Blueprint Compiler
+SRC08	13451	24.2 Plugin 02：FDE STACK
+SRC08	13473	第二十五章、Native E2E 自主閉環的正式工作流程
+SRC08	13513	第二十六章、獨立驗收的正式 Runtime 選型
+SRC08	13517	26.1 預設模式
+SRC08	13534	26.2 多代理與跨模型不是預設必須
+SRC08	13546	第二十七章、正式工程成熟度與方法路由政策
+SRC08	13571	第二十八章、為什麼這次不將 BMAD 或 GSD Core 設為第一優先？
+SRC08	13594	第二十九章、近一至兩個月專業研究支持的工程方向
+SRC08	13619	第三十章、可直接交付給 GPT Work／Codex 的正式 PoC 任務指令
+SRC08	13627	Personal Autonomous FDE Stack - Formal Selection PoC
+SRC08	13629	任務目標
+SRC08	13643	PoC 專案
+SRC08	13649	正式比較
+SRC08	13659	Blueprint
+SRC08	13672	執行要求
+SRC08	13680	驗證階段
+SRC08	13693	選型判定
+SRC08	13703	Owner 操作政策
+SRC08	13709	最終交付
+SRC08	13730	第三十一章、正式導入資源
+SRC08	13732	31.1 主要工程工具
+SRC08	13747	31.2 近期專業研究與工程實驗
+SRC08	13766	31.3 近期工程實作影片
+SRC08	13776	第三十二章、研究限制及本次決策揭露
+SRC08	13806	第三十三章、最終工程定案總表
+SRC08	13808	33.1 正式選型 PoC
+SRC08	13816	33.2 正式技術／工具選型
+SRC08	13818	Personal Autonomous FDE Stack v4
+SRC08	13824	33.3 正式工程方法論選型
+SRC08	13844	33.4 正式 Blueprint PACK 選型
+SRC08	13856	第三十四章、最終結論
+SRC08	13874	四大 Blueprint PACK
+SRC08	13878	FDE STACK
+SRC08	13882	Native Codex Runtime
+SRC08	13906	可實際使用的私人軟體
+SRC08	13918	Prompt:
+SRC08	13936	Response:
+SRC08	13951	Personal Autonomous FDE Stack v5
+SRC08	13953	Agentic Engineering Architecture（AEA）與 ODD＋EDD 雙核心驅動架構研究、鑑定及選型報告
+SRC08	13961	第一章、Executive Summary：直接回答你的兩項問題
+SRC08	13963	1.1 能否以 Agentic Engineering Architecture 的角度，將整個 STACK 分成五大選型，並以開發驅動為核心？
+SRC08	13983	1.2 為什麼不是以 ODD＋EDD 為主核心？
+SRC08	14012	第二章、為什麼本次應從 Tool Stack 提升到 Agentic Engineering Architecture？
+SRC08	14014	2.1 Stack 與 Architecture 並不完全相同
+SRC08	14029	2.2 最新研究支持從程式碼中心轉向意圖與成果中心
+SRC08	14047	第三章、2026 年 11 月後的最新工程研究與共識
+SRC08	14051	3.1 近期研究證據總表
+SRC08	14077	3.2 研究 A：Gartner - EDD 正在成為重要的 AI 工程方法
+SRC08	14085	低於 20%
+SRC08	14091	70%
+SRC08	14109	3.3 研究 B：LangChain - EDD 可以形成自主改善閉環
+SRC08	14125	3.4 研究 C：Outcome-driven Engineering 的最新發展
+SRC08	14155	3.5 研究 D：BDD、ATDD、TDD 正在重新形成以範例為中心的 AI 工程方法
+SRC08	14171	3.6 研究 E：DDD＋Ontology-Driven 的工程價值
+SRC08	14185	3.7 研究 F：Tests-as-Data 與 BDD 成為 AI 驗收的重要介面
+SRC08	14195	第四章、Agentic Engineering Architecture 的五大架構正式鑑定
+SRC08	14197	4.1 建議正式名稱
+SRC08	14219	4.2 五大架構之間的依賴關係
+SRC08	14259	4.3 五大架構之外，是否還缺少其他部分？
+SRC08	14282	第五章、重新鑑定 ODD＋EDD 作為主核心的合理性
+SRC08	14284	5.1 為什麼先前沒有直接以 ODD＋EDD 為最高主核心？
+SRC08	14300	5.2 為什麼 ODD 比 SDD 更適合成為你的最高工程目標？
+SRC08	14331	5.3 為什麼 EDD 適合與 ODD 形成雙核心？
+SRC08	14357	第六章、EDD 必須具有兩條獨立評估軌道
+SRC08	14361	6.1 第一軌：Engineering Agent EDD
+SRC08	14384	6.2 第二軌：Application Agent EDD
+SRC08	14403	6.3 ODD＋EDD 的三層品質判定
+SRC08	14419	第七章、SDD＋DDD＋Ontology-Driven 作為副核心是否正確？
+SRC08	14425	7.1 三者的責任分工
+SRC08	14439	7.2 為什麼不能只有 SDD？
+SRC08	14458	7.3 DDD 與 Ontology-Driven 不需要重複建立兩套模型
+SRC08	14477	7.4 副核心的正式工程定位
+SRC08	14489	第八章、TDD＋ATDD 作為開發流程與實作驗收是否正確？
+SRC08	14495	8.1 外層 ATDD、內層 TDD
+SRC08	14503	8.2 兩者分別解決什麼？
+SRC08	14526	第九章、BDD 是否適合作為非工程背景 Owner 的輔助？
+SRC08	14532	9.1 BDD 應成為 Owner-to-Agent Behavior Interface
+SRC08	14570	9.2 BDD、ATDD、Gherkin 與 Tests-as-Data 的區別
+SRC08	14586	9.3 正式修正：BDD 應橫向貫穿核心
+SRC08	14600	第十章、開發驅動核心的最終定案
+SRC08	14602	10.1 使用者原始提案與本次修正
+SRC08	14617	10.2 最終 Development Driving Architecture
+SRC08	14625	ODD
+SRC08	14631	EDD
+SRC08	14653	BDD
+SRC08	14679	第十一章、工程方法論的成熟度與近期熱度交叉鑑定
+SRC08	14697	11.1 需要特別注意 ODD 的名稱衝突
+SRC08	14715	第十二章、A2：如何以 ODD＋EDD 推導開發節奏與架構切分？
+SRC08	14721	12.1 不應從功能切片開始，而應從成果切片開始
+SRC08	14736	12.2 正式開發節奏選型
+SRC08	14755	12.3 一鍵啟動與小批次並不矛盾
+SRC08	14777	第十三章、A3：如何以 ODD＋EDD 推導測試自動化架構？
+SRC08	14779	13.1 最終推薦：Outcome-to-Evidence Chain
+SRC08	14813	13.2 正式測試自動化選型
+SRC08	14831	13.3 Ontology-to-Test 的近期證據
+SRC08	14850	13.4 最終驗收不以 EDD 分數單獨決定
+SRC08	14876	第十四章、A4：如何以 ODD＋EDD 重新編制四大 Blueprint PACK？
+SRC08	14880	14.1 原始四包與本次修正
+SRC08	14897	14.2 PACK 01：Product Intent, Outcomes &amp; Strategy Pack
+SRC08	14919	14.3 PACK 02：Domain, Ontology &amp; Requirements Pack
+SRC08	14940	14.4 PACK 03：System Architecture, Contracts &amp; Design Pack
+SRC08	14961	14.5 PACK 04：Implementation, Verification &amp; Delivery Pack
+SRC08	14984	第十五章、最終 Blueprint Bundle 結構
+SRC08	15030	15.1 工件追溯關係
+SRC08	15051	第十六章、A5：如何以核心 DD 推導主要現有工具選型？
+SRC08	15055	16.1 Tool-to-Method Mapping
+SRC08	15076	16.2 ODD 應如何利用 Codex 原生 Goal？
+SRC08	15101	16.3 OpenSpec 仍應作為副核心 SDD 的主要技術主幹
+SRC08	15116	16.4 Matt Pocock Skills 為什麼仍是正式核心工具？
+SRC08	15139	16.5 GStack 應屬於 EDD 的工程證據來源
+SRC08	15160	第十七章、五大架構的最終交叉對應矩陣
+SRC08	15181	第十八章、完整工程閉環：應採用多少層 Loop？
+SRC08	15187	18.1 四層工程 Loop
+SRC08	15198	18.2 四層迴圈之間的關係
+SRC08	15233	第十九章、實例：從你的原意推導全部五大架構
+SRC08	15239	19.1 ODD：成果定義
+SRC08	15248	19.2 EDD：評估定義
+SRC08	15260	19.3 DDD＋Ontology-Driven：領域定義
+SRC08	15274	19.4 SDD：規格定義
+SRC08	15284	19.5 BDD＋ATDD：使用者行為及驗收
+SRC08	15294	19.6 開發切片
+SRC08	15307	19.7 工具選型
+SRC08	15325	第二十章、重新設計 Blueprint Compiler 與 FDE STACK 的職責
+SRC08	15327	20.1 Blueprint Compiler 不應只是對話整理器
+SRC08	15361	20.2 FDE STACK 不應只是自動 Coding Plugin
+SRC08	15397	第二十一章、上一份正式選型 PoC 應如何修正？
+SRC08	15405	21.1 O2D-PoC v2
+SRC08	15422	21.2 PoC 應評估兩個不同對象
+SRC08	15435	第二十二章、是否仍保留上一份報告的工具定案？
+SRC08	15463	第二十三章、近期研究、技術社群、開源專案與教學資源
+SRC08	15465	23.1 2026 年 11 月以後的主要研究
+SRC08	15487	23.2 近期影片及社群資料
+SRC08	15498	23.3 原生 Runtime 官方資料
+SRC08	15511	第二十四章、研究限制及工程決策揭露
+SRC08	15534	第二十五章、最終正式工程定案
+SRC08	15536	25.1 五大 Agentic Engineering Architecture
+SRC08	15546	25.2 Development Driving 正式核心選型
+SRC08	15559	25.3 四大 Blueprint PACK
+SRC08	15568	25.4 工程哲學
+SRC08	15584	第二十六章、最終架構總覽
+SRC08	15586	Personal Autonomous Agentic Engineering Architecture
+SRC08	15596	ODD
+SRC08	15600	EDD
+SRC08	15644	Verified Outcomes
+SRC08	15656	最終結論
+SRC08	15678	Prompt:
+SRC08	15691	Response:
+SRC08	15746	OSAEA × PA-AEA 架構交叉研究與最終適配鑑定報告
+SRC08	15762	第一章、Executive Summary：核心鑑定
+SRC08	15764	1.1 兩者不是完全互斥的競爭架構
+SRC08	15779	1.2 最重要的初步結論
+SRC08	15801	第二章、OSAEA 原始藍圖的實際內容與成熟度鑑定
+SRC08	15803	2.1 本次文件檢閱範圍
+SRC08	15820	2.2 OSAEA 真正試圖解決的問題
+SRC08	15844	2.3 OSAEA 的工程成熟度必須分層看待
+SRC08	15863	第三章、2026 年 11 月後的外部工程研究交叉驗證
+SRC08	15867	3.1 近期研究總覽
+SRC08	15889	3.2 研究 A：無人值守自主工程仍需要可信的工程基礎
+SRC08	15912	3.3 研究 B：Progressive Context Disclosure 與過度工程化
+SRC08	15934	3.4 研究 C：EDD 與成果主導工程
+SRC08	15950	3.5 研究 D：SpecBench--應該評估工作流，而不是只評估模型
+SRC08	15968	3.6 研究 E：驗收資料必須與實作責任適當分離
+SRC08	15993	3.7 研究 F：原生 Sandbox 與實際工程控制
+SRC08	16011	3.8 研究 G：大型自主開發需要真實行為及相容性驗證
+SRC08	16033	第四章、兩套架構的相同之處
+SRC08	16037	4.1 共同工程理念
+SRC08	16061	4.2 兩者對「不重複造輪子」的態度也高度一致
+SRC08	16088	第五章、兩者最根本的差異：工程驅動核心
+SRC08	16090	5.1 PA-AEA 的驅動架構
+SRC08	16122	5.2 OSAEA 的驅動架構
+SRC08	16161	5.3 核心差異交叉比較
+SRC08	16175	工程鑑定
+SRC08	16187	第六章、OSAEA 沒有將 EDD 設為主核心，是否是架構缺陷？
+SRC08	16191	6.1 OSAEA 並非沒有 EDD 所需的工程能力
+SRC08	16213	6.2 但 OSAEA 的 Evaluation 與 EDD 仍不能完全畫上等號
+SRC08	16231	6.3 建議將 PA-AEA 的雙軌 EDD 導入 OSAEA
+SRC08	16246	6.4 是否需要因此重新命名 OSAEA？
+SRC08	16266	第七章、MFOD＋MSSD＋MISC＋MLA：OSAEA 最值得保留的架構理念
+SRC08	16270	7.1 MFOD：最大可行結果驅動
+SRC08	16278	7.2 MSSD：最小充分規格驅動
+SRC08	16288	7.3 MISC：最小充分控制
+SRC08	16296	7.4 MLA：最大合法自主性
+SRC08	16306	7.5 與 PA-AEA 的互補關係
+SRC08	16325	第八章、兩套架構的 Blueprint PACK 並不等義
+SRC08	16333	8.1 PA-AEA 的四大 PACK
+SRC08	16344	8.2 OSAEA 的四項工件
+SRC08	16359	8.3 最重要的差異
+SRC08	16375	8.4 最適合的整合方式
+SRC08	16394	第九章、OSAEA 的 Single Writer 架構優於 PA-AEA 原始規格架構
+SRC08	16396	9.1 PA-AEA 的原始規格設計
+SRC08	16406	9.2 OSAEA 的 Single Writer 設計
+SRC08	16429	9.3 此項正式鑑定
+SRC08	16439	第十章、兩套架構的 Plugin 設計比較
+SRC08	16441	10.1 PA-AEA 原始方案：兩個私人 Plugin
+SRC08	16458	10.2 OSAEA：四個主要私人 Plugin
+SRC08	16476	10.3 四個 Plugin 是否比兩個 Plugin 更安全？
+SRC08	16501	10.4 對非工程 Owner 而言，四個 Plugin 會不會太複雜？
+SRC08	16521	第十一章、是否應該將 OSAEA 四包合併為單一 Plugin？
+SRC08	16525	11.1 三種物理封裝方案比較
+SRC08	16541	11.2 本次正式建議
+SRC08	16557	第十二章、測試自動化與成果鑑定：兩者最大的技術差異
+SRC08	16559	12.1 PA-AEA 的主要測試架構
+SRC08	16578	12.2 OSAEA 的雙來源驗證
+SRC08	16603	12.3 PA-AEA 應吸收 OSAEA 的雙來源測試理念
+SRC08	16626	第十三章、OSAEA 的五維 Joint Qualification 是否優於 PA-AEA 的 EDD？
+SRC08	16638	13.1 與 PA-AEA 三層品質判定比較
+SRC08	16650	13.2 五維不應採用平均分數
+SRC08	16668	13.3 但是 JQ 不能取代 EDD
+SRC08	16685	第十四章、獨立驗收及可信證據：OSAEA 的明顯優勢
+SRC08	16687	14.1 PA-AEA 已有獨立驗收概念
+SRC08	16695	14.2 OSAEA 已經進一步識別實際工程失效模式
+SRC08	16718	14.3 對你的特殊重要性
+SRC08	16730	第十五章、開發節奏與架構切分：PA-AEA 更清楚，OSAEA 更具體
+SRC08	16732	15.1 PA-AEA 的方法論優勢
+SRC08	16748	15.2 OSAEA 的實際工程演進優勢
+SRC08	16762	15.3 最適合的組合
+SRC08	16776	第十六章、主要現有工具選型交叉比較
+SRC08	16780	16.1 核心工具比較
+SRC08	16798	第十七章、OpenSpec：OSAEA 的條件式採用更加合理
+SRC08	16800	17.1 PA-AEA 為什麼預設 OpenSpec？
+SRC08	16810	17.2 OSAEA 的工具路由
+SRC08	16824	17.3 近期工程研究支持這項選擇
+SRC08	16838	第十八章、Matt Pocock Skills：兩者應保留的共同能力
+SRC08	16844	18.1 PA-AEA 與 OSAEA 的差異
+SRC08	16870	第十九章、GStack：PA-AEA 與 OSAEA 各有優勢
+SRC08	16878	19.1 哪一種選型比較好？
+SRC08	16901	第二十章、Superpowers：OSAEA 的精選方法值得保留
+SRC08	16922	第二十一章、BMAD Loop 是否應加入 OSAEA？
+SRC08	16945	第二十二章、OSAEA 是否過度工程化？
+SRC08	16949	22.1 從文件規模看，OSAEA 明顯較複雜
+SRC08	16962	22.2 但不能將「產品開發複雜度」與「日常使用複雜度」混為一談
+SRC08	16966	第一層：OSAEA 自身的開發及資格鑑定
+SRC08	16972	第二層：日常使用 OSAEA 開發一般私人程式
+SRC08	16982	22.3 OSAEA 過度工程化的真正風險
+SRC08	17003	第二十三章、OSAEA 的真實工程現況：目前真正卡在哪裡？
+SRC08	17009	23.1 已記載的 CI 結果
+SRC08	17013	FAIL
+SRC08	17019	57
+SRC08	17023	8
+SRC08	17027	1
+SRC08	17033	23.2 T01～T09 的現況
+SRC08	17049	23.3 P01 的 19/19 為什麼還不能宣告成功？
+SRC08	17066	23.4 最重要的工程判定
+SRC08	17080	第二十四章、PA-AEA 與 OSAEA 的完整優劣比較
+SRC08	17082	24.1 定性工程鑑定
+SRC08	17107	24.2 依使用情境判斷
+SRC08	17121	第二十五章、正式架構推薦：不建立兩套產品
+SRC08	17129	25.1 建議採用的正式層級
+SRC08	17150	第二十六章、整合後的最終 Agentic Engineering Architecture
+SRC08	17152	OSAEA
+SRC08	17162	ODD
+SRC08	17166	EDD
+SRC08	17200	DSVT ＋ Joint Qualification
+SRC08	17216	第二十七章、五大 Agentic Engineering Architecture 如何映射到 OSAEA？
+SRC08	17236	第二十八章、正式開發驅動選型的整合定案
+SRC08	17260	第二十九章、正式選型 PoC：是否應改用 PA-AEA 的 O2D-PoC？
+SRC08	17268	29.1 PA-AEA PoC 與 OSAEA PoC 比較
+SRC08	17283	29.2 正式 PoC 執行優先順序
+SRC08	17297	第三十章、正式 Benchmark：優先複用 OSAEA 現有比較架構
+SRC08	17311	30.1 PA-AEA 可以補充的 EDD 評估維度
+SRC08	17332	第三十一章、最適合你目前現況的下一步施工策略
+SRC08	17336	31.1 保留原 W0～W7
+SRC08	17353	31.2 本次建議的實際優先事項
+SRC08	17371	第三十二章、PA-AEA 哪些能力應導入 OSAEA？哪些不應導入？
+SRC08	17392	第三十三章、OSAEA 哪些能力不能因追求輕量而刪除？
+SRC08	17419	第三十四章、外部工程共識、近期資料與本次選型的關係
+SRC08	17421	34.1 本次最重要的外部資料
+SRC08	17440	34.2 學術研究與本次資料限制
+SRC08	17450	34.3 本次工程共識的可靠範圍
+SRC08	17472	第三十五章、最終適配評估
+SRC08	17498	第三十六章、最終工程選型裁決
+SRC08	17516	最終推薦架構
+SRC08	17558	第三十七章、研究限制及工程決策揭露
+SRC08	17585	最終結論
+SRC08	17605	Prompt:
+SRC08	17616	Response:
+SRC08	17645	Greenfield 重新選型報告
+SRC08	17647	Personal Autonomous Agentic Software Engineering Stack（PA-ASE Stack）
+SRC08	17664	第一章、Executive Summary：本次重新選型的核心裁決
+SRC08	17666	1.1 如果完全從零開始，OSAEA 與 PA-AEA 應該選哪一者？
+SRC08	17700	1.2 為什麼不是 Agentic Software Engineering Stack？
+SRC08	17726	第二章、為什麼新增的兩個目標系統，會改變整套工程選型？
+SRC08	17756	第三章、近期研究與工程趨勢
+SRC08	17760	3.1 與本次選型最直接相關的最新研究
+SRC08	17779	3.2 Agentic Software Engineering 確實是更具學科辨識度的名稱
+SRC08	17789	3.3 ODD＋EDD 的選型獲得進一步支持
+SRC08	17803	3.4 無人值守工程仍然不能等同於無條件自主
+SRC08	17821	第四章、Greenfield 前提下，重新比較三種架構
+SRC08	17833	4.1 重新鑑定 OSAEA
+SRC08	17869	4.2 重新鑑定 PA-AEA
+SRC08	17889	4.3 三種架構最終比較
+SRC08	17912	第五章、Agentic Engineering Architecture 與 Agentic Software Engineering Stack 的正式命名鑑定
+SRC08	17914	5.1 為什麼我之前使用 Agentic Engineering Architecture？
+SRC08	17930	5.2 六種相關術語的層級
+SRC08	17947	5.3 是否應該加入 Personal、Private、Autonomous 等字詞？
+SRC08	17959	5.4 正式名稱定案
+SRC08	17978	第六章、最重要的架構修正：區分開發 Stack 與被開發的 Stack
+SRC08	17984	PA-ASE Stack
+SRC08	18012	6.1 PA-ASE Stack 負責什麼？
+SRC08	18020	6.2 Quantitative Trading Stack 負責什麼？
+SRC08	18028	6.3 Semantic OS Fabric 負責什麼？
+SRC08	18036	6.4 為什麼這個區分很重要？
+SRC08	18055	第七章、PA-ASE Stack 最終五大架構
+SRC08	18075	第八章、A1：開發驅動選型重新定案
+SRC08	18077	8.1 正式主核心
+SRC08	18096	8.2 副核心：SDD＋DDD＋Ontology-Driven
+SRC08	18115	8.3 橫向工程原則
+SRC08	18130	8.4 最終核心架構
+SRC08	18134	ODD
+SRC08	18138	EDD
+SRC08	18164	第九章、A2：開發節奏與架構切分重新定案
+SRC08	18184	9.1 對兩個大型目標的特殊調整
+SRC08	18202	第十章、A3：測試自動化重新定案
+SRC08	18206	10.1 正式核心驗證架構
+SRC08	18229	10.2 EDD 應正式擴展為兩軌三對象
+SRC08	18245	10.3 保留 OSAEA 的五維 Joint Qualification 思想
+SRC08	18265	第十一章、A4：Blueprint PACK 的 Greenfield 最終選型
+SRC08	18276	11.1 四包之外的共同契約
+SRC08	18288	11.2 建議文件結構
+SRC08	18306	11.3 保留 OSAEA 的唯一規格權威
+SRC08	18326	第十二章、A5：主要現有工程工具最終定案
+SRC08	18352	12.1 不列為首版必要元件
+SRC08	18373	第十三章、Domain Engineering Profiles：本次最重要的新選型
+SRC08	18395	第十四章、目標系統 A：個人私用型 AI Agent 量化分析／交易 Stack
+SRC08	18397	14.1 工程本質
+SRC08	18420	14.2 最新相關研究
+SRC08	18432	14.3 正式推薦的產品架構
+SRC08	18460	14.4 量化交易產品工具選型
+SRC08	18476	本次初始推薦
+SRC08	18484	14.5 量化系統專屬驗收
+SRC08	18504	14.6 量化交易的 Progressive Autonomy
+SRC08	18516	第十五章、目標系統 B：個人私用型 AI Agentic 語意世界 Native OS Fabric
+SRC08	18518	15.1 首先釐清 OS Fabric 的工程定位
+SRC08	18536	15.2 2026 年 11 月最新相關研究
+SRC08	18548	15.3 Semantic OS Fabric 建議分層架構
+SRC08	18560	第十六章、Semantic OS Fabric 為何不能只做 RAG 或 Knowledge Graph？
+SRC08	18599	第十七章、Semantic OS Fabric 現有工具選型
+SRC08	18601	17.1 本體及語意基礎
+SRC08	18617	17.2 Agent 與 Runtime 基礎
+SRC08	18636	本次建議的首版技術方向
+SRC08	18646	17.3 Semantic OS Fabric 專屬驗收
+SRC08	18669	第十八章、兩個目標系統是否應共用底層 Semantic Fabric？
+SRC08	18687	18.1 長期整合願景
+SRC08	18693	Personal Agentic Semantic OS Fabric
+SRC08	18709	18.2 但不推薦首版直接合併兩者
+SRC08	18725	第十九章、重新設計私人 Plugin
+SRC08	18729	19.1 Plugin 01：Blueprint Compiler
+SRC08	18748	19.2 Plugin 02：FDE STACK
+SRC08	18784	19.3 兩個 Plugin 是否需要各自有獨立 Reviewer？
+SRC08	18796	第二十章、正式重新選型 PoC
+SRC08	18804	PoC 0：PA-ASE Engineering Stack 驗證
+SRC08	18818	PoC 1：Quantitative Research-to-Paper Trading Vertical Slice
+SRC08	18844	PoC 2：Semantic World-to-Authorized Action Vertical Slice
+SRC08	18868	20.1 正式 PoC 通過標準
+SRC08	18883	20.2 正式工程方案比較
+SRC08	18895	第二十一章、正式開發優先順序
+SRC08	18927	第二十二章、你的「全自動化」應正式分為四種自主性
+SRC08	18948	22.1 真正的過夜工程目標
+SRC08	18960	第二十三章、近期研究及工程資源
+SRC08	18962	23.1 Agentic Software Engineering
+SRC08	18975	23.2 Quantitative Trading
+SRC08	18985	23.3 Semantic OS Fabric
+SRC08	19002	第二十四章、最終 PA-ASE Stack 完整定案
+SRC08	19004	PA-ASE Stack
+SRC08	19014	ODD
+SRC08	19018	EDD
+SRC08	19060	Domain Engineering Profiles
+SRC08	19086	第二十五章、研究限制與本次工程決策揭露
+SRC08	19111	第二十六章、最終工程裁決
+SRC08	19113	任務一：完全排除歷史資產後，重新選型
+SRC08	19121	任務二：Architecture 還是 Agentic Software Engineering Stack？
+SRC08	19131	任務三：製作兩個大型私人 Agentic Systems
+SRC08	19146	最終結論
+SRC09	1	ASE Stack
+SRC09	9	Prompt:
+SRC09	41	Response:
+SRC09	58	AI Agent Coding／AI Agent 開發驅動：單人 Owner、零工程背景、Native E2E 自主閉環的深度研究報告
+SRC09	60	研究結論與選型判定
+SRC09	82	OpenAI Chat、Work、Codex 與私人 Plugin 的現況
+SRC09	112	開發驅動選型與縮寫鑑定
+SRC09	152	五層選型架構與依賴關係
+SRC09	172	藍圖包、兩端 Plugin 與可追溯閉環
+SRC09	252	E2E 自動化、驗收閘門、重試與安全邊界
+SRC09	314	最小可行落地順序、大小專案適配與研究限制
+SRC09	357	References
+SRC09	423	Prompt:
+SRC09	432	Response:
+SRC09	443	ODD（Outcome-Driven Development）結果驅動開發：重新鑑定與工程選型報告
+SRC09	448	一、重新鑑定結論
+SRC09	467	二、為什麼前一回合沒有正式採用 ODD？
+SRC09	491	三、最新技術資料研究與交叉比對
+SRC09	493	3.1 2026 年 11 月以後的研究證據
+SRC09	553	3.2 其他結果驅動開發的現有方案
+SRC09	572	四、ODD 和 SDD 的根本差異
+SRC09	576	SDD
+SRC09	598	ODD
+SRC09	622	舉例：開發一套個人檔案整理系統
+SRC09	649	五、ODD 為何特別適合你的使用者現況？
+SRC09	675	六、最重要的發現：Codex 原生 Goal Mode 已能承擔部分 ODD Runtime
+SRC09	691	一般 Prompt 執行模式
+SRC09	695	Native Goal Mode 結果執行模式
+SRC09	707	工程鑑定
+SRC09	723	七、修正版開發驅動選型架構
+SRC09	731	ODD
+SRC09	739	SDD
+SRC09	747	BDD + ATDD
+SRC09	753	TDD
+SRC09	759	EDD
+SRC09	787	各開發驅動的正式定位
+SRC09	806	八、修正前回合的五大選型分類
+SRC09	828	九、ODD 對私人 SKILLS-PLUGIN 的實際影響
+SRC09	850	Blueprint Package
+SRC09	870	藍圖包最重要的修改
+SRC09	891	Outcome Contract 必須具有的內容
+SRC09	910	十、為什麼不能只使用 ODD？
+SRC09	914	10.1 Agent 可能追求錯誤的結果
+SRC09	920	10.2 Agent 可能自行降低驗收標準
+SRC09	926	10.3 有些結果無法立即驗證
+SRC09	943	10.4 無限制追求結果會導致失控
+SRC09	951	十一、ODD 現有工具導入選型
+SRC09	993	十二、三種方案最終工程鑑定
+SRC09	1019	十三、最終修正版工程選型定案建議
+SRC09	1023	Agentic Engineering Architecture
+SRC09	1029	ODD - Outcome-Driven Development
+SRC09	1037	SDD - Spec-Driven Development
+SRC09	1077	研究限制與修正聲明
+SRC09	1083	最終結論
+SRC09	1099	Prompt:
+SRC09	1113	Response:
+SRC09	1124	Agentic Software Engineering Stack：工程架構與七大開發工具重新選型鑑定報告
+SRC09	1135	一、本次重新鑑定的核心結論
+SRC09	1159	二、為何應使用 Agentic Software Engineering Stack，而非只使用 Agentic Engineering Architecture？
+SRC09	1161	2.1 四種概念不是同一個抽象層級
+SRC09	1176	2.2 Architecture 與 Stack 的包含關係
+SRC09	1178	Personal Autonomous Agentic Software Engineering Stack
+SRC09	1198	三、七大工具的最新研究與交叉比對
+SRC09	1200	3.1 研究資料與近期活躍證據
+SRC09	1220	3.2 七大工具的本質定位
+SRC09	1306	四、為何前一回合選擇 OpenSpec，而非其他六套工具？
+SRC09	1316	4.1 OpenSpec：保留價值，但不應承擔整個工程流程
+SRC09	1336	4.2 Spec Kit：前回合低估了其適用性
+SRC09	1358	4.3 Matt Skills：最不應該被忽略的工具
+SRC09	1383	4.4 Superpowers：補足 OpenSpec 沒有提供的實作工程紀律
+SRC09	1403	4.5 GSD：非常適合你的長任務需求
+SRC09	1429	4.6 BMAD：不應因為個人私用而直接淘汰
+SRC09	1443	4.7 GStack：值得導入，但不能只依人氣決定
+SRC09	1459	五、七大工具的工程能力比較矩陣
+SRC09	1473	5.1 依照你的需求重新分類
+SRC09	1488	5.2 哪些工具存在重大職責重疊？
+SRC09	1507	六、重新鑑定開發驅動選型
+SRC09	1511	6.1 共用與專案專屬開發驅動
+SRC09	1529	6.2 修正版方法論分層
+SRC09	1533	ODD
+SRC09	1565	七、專案 A：個人私用型 AI AGENT 量化分析／交易 STACK
+SRC09	1567	7.1 工程本質鑑定
+SRC09	1607	7.2 最大現有 Runtime 複用原則
+SRC09	1628	7.3 量化系統專屬驗收閘門
+SRC09	1654	7.4 專案 A 的開發工具配置
+SRC09	1672	八、專案 B：個人私用型 AI AGENTIC 語意世界原生 OS FABRIC
+SRC09	1674	8.1 工程本質鑑定
+SRC09	1720	8.2 Ontology-Driven 必須重新提升定位
+SRC09	1748	8.3 最大現有 Runtime 與標準複用
+SRC09	1774	8.4 語意 OS Fabric 專屬驗收閘門
+SRC09	1791	8.5 專案 B 的開發工具配置
+SRC09	1811	九、最重要的重新選型：不是七選一，而是七套工具的職責編排
+SRC09	1813	9.1 正式選型建議
+SRC09	1815	Personal Autonomous ASE Stack
+SRC09	1841	9.2 OpenSpec 與 Spec Kit 最終如何選擇？
+SRC09	1843	SDD 規格骨幹選型
+SRC09	1871	十、私人 SKILLS-PLUGIN 架構應如何重新設計？
+SRC09	1887	Intent &amp; Blueprint Engineering
+SRC09	1899	Autonomous Software Engineering
+SRC09	1921	10.1 你的私人 Plugin 需要自己建立什麼？
+SRC09	1936	10.2 不應自行重建什麼？
+SRC09	1957	十一、修正版藍圖包／文檔包架構
+SRC09	1989	十二、全自動化開發閉環應如何重新規劃？
+SRC09	2003	12.1 你需要的不是無限制自主，而是授權範圍內的最大自主
+SRC09	2031	十三、正式整合前，如何避免七套工具互相衝突？
+SRC09	2035	13.1 測試組合
+SRC09	2048	13.2 不應使用 GitHub Stars 作為唯一選型指標
+SRC09	2071	十四、最終工具導入鑑定
+SRC09	2073	七大工具最終選型地位
+SRC09	2133	十五、最終工程體系定案建議
+SRC09	2158	研究限制與未定案事項
+SRC09	2168	十六、最終總結
+SRC10	1	AI Agent 工程架構研究
+SRC10	9	Prompt:
+SRC10	43	Response:
+SRC10	83	個人自主 AI Agent 軟體工程架構
+SRC10	85	PA-AEA：Personal Autonomous Agentic Engineering Architecture
+SRC10	102	第一章、核心工程鑑定與研究結論摘要
+SRC10	104	1.1 你真正需要的不是一套 Coding Plugin，而是一套個人自主工程體系
+SRC10	134	1.2 四項任務的直接裁決
+SRC10	138	Architecture 為核心，Stack 為實現，Skills-Plugin 為載體
+SRC10	146	應該優先選定，但須先確認 Native Runtime 能力邊界
+SRC10	154	ODD 主導，SDD 為骨幹，EDD 為持續品質驅動
+SRC10	162	保留五大選型，但增加共同工程前提與橫向控制
+SRC10	166	1.3 最重要的近期技術趨勢
+SRC10	180	第二章、2026 年 11 月以後的最新研究與交叉證據
+SRC10	182	2.1 近期重要研究資料
+SRC10	216	2.2 研究發現 A：工程重心正由 Task-Oriented 走向 Goal-Oriented
+SRC10	252	2.3 研究發現 B：EDD 是 AI Agent Engineering 的重要品質驅動
+SRC10	256	Gartner：EDD 採用率估計與預測
+SRC10	260	不足 20%
+SRC10	266	70%
+SRC10	282	2.4 研究發現 C：SDD 是核心工程方法，但不應過度規格化
+SRC10	288	18 種 SDD 工具實驗：相對於原生 Agent 基線
+SRC10	296	1.15-11.6×
+SRC10	300	1.2-14×
+SRC10	312	2.5 研究發現 D：AI 自己寫的測試，不一定是可信的驗收依據
+SRC10	334	2.6 研究發現 E：長週期自主開發仍存在累積性工程風險
+SRC10	348	第三章、任務一：Architecture、Agentic Software Engineering Stack、Stack、Skills-Plugin 選型
+SRC10	350	3.1 四種概念不屬於同一工程層級
+SRC10	365	3.2 最適合你的分層架構
+SRC10	369	Single Owner
+SRC10	375	PA-AEA
+SRC10	383	Agentic Software Engineering Stack
+SRC10	387	Private Skills-Plugins + Existing Tools
+SRC10	419	3.3 四種方案適配度交叉比對
+SRC10	440	第四章、任務二：是否應先以開發驅動選型為核心？
+SRC10	442	4.1 正式裁決：應該
+SRC10	466	4.2 正確的選型依賴順序
+SRC10	470	A1｜Development Driving Architecture
+SRC10	505	第五章、任務三：Driven Development 最佳組合與閉環設計
+SRC10	507	5.1 各種 DD 並非互相競爭的開發方法
+SRC10	528	5.2 適配度評估
+SRC10	530	DD 方法選型適配矩陣
+SRC10	540	5.3 正式推薦：ODD＋EDD 主核心架構
+SRC10	554	Owner Intent ＋ Pain Points
+SRC10	560	ODD
+SRC10	566	EDD
+SRC10	574	SDD
+SRC10	578	DDD
+SRC10	582	Ontology
+SRC10	586	BDD
+SRC10	592	ATDD 外迴圈
+SRC10	596	TDD 內迴圈
+SRC10	614	5.4 為什麼 ODD 應高於 SDD？
+SRC10	651	5.5 EDD 必須分成兩條不同的軌道
+SRC10	655	Track A - Engineering Agent EDD
+SRC10	672	Track B - Product AI EDD
+SRC10	691	5.6 DDD 與 Ontology-Driven：採用漸進式導入
+SRC10	711	第六章、A2：開發節奏與架構切分方法選型
+SRC10	713	6.1 最適合你的核心組合
+SRC10	733	6.2 為什麼應該採用 Vertical Slice，而不是 Horizontal Layer？
+SRC10	758	6.3 大型系統的自主施工順序
+SRC10	786	第七章、A3：測試自動化概念選型
+SRC10	788	7.1 最適合你的不是單一 Testing Pyramid
+SRC10	800	7.2 Double-Loop BDD／ATDD／TDD 閉環
+SRC10	802	外迴圈：BDD ＋ ATDD
+SRC10	812	內迴圈：TDD
+SRC10	826	7.3 測試分層選型
+SRC10	846	7.4 Tests-as-Data：非工程背景 Owner 的關鍵方案
+SRC10	866	7.5 獨立驗收的五維工程模型
+SRC10	886	第八章、A4：設計文檔包編制架構選型
+SRC10	888	8.1 不推薦單一巨型 Master Blueprint
+SRC10	900	8.2 文檔架構相關既有方法比對
+SRC10	923	8.3 正式推薦四大 Blueprint PACK
+SRC10	959	8.4 四包內容與 DD 的關係
+SRC10	973	8.5 建議的 Agent-ready 文檔包結構
+SRC10	1023	8.6 原意保真是 Blueprint Compiler 的核心，而不是摘要能力
+SRC10	1051	第九章、A5：主要現有工具選型與工程交叉比對
+SRC10	1053	9.1 近期值得重點考察的開源工程方案
+SRC10	1057	1\. OpenSpec
+SRC10	1068	2\. GitHub Spec Kit
+SRC10	1079	3\. Matt Pocock Skills
+SRC10	1090	4\. Superpowers
+SRC10	1101	5\. GStack
+SRC10	1112	6\. Promptfoo
+SRC10	1121	9.2 SDD 與 Agent Framework 交叉比對
+SRC10	1141	9.3 OpenSpec 是否應該成為必選工具？
+SRC10	1158	9.4 為什麼不能把所有熱門 Skills 全部安裝？
+SRC10	1180	9.5 傳統軟體測試工具選型
+SRC10	1205	第十章、私人 Skills-Plugin 架構選型
+SRC10	1207	10.1 官方 Runtime 已提供相當多原生能力
+SRC10	1221	10.2 從零開始時，推薦兩個主要私人 Plugin
+SRC10	1223	Plugin A - Blueprint Compiler
+SRC10	1231	Blueprint Compiler
+SRC10	1239	Plugin B - Autonomous Engineering
+SRC10	1247	Autonomous Engineering
+SRC10	1257	10.3 Plugin 數量與工程責任數量不能混淆
+SRC10	1276	10.4 最大 Runtime 複用原則
+SRC10	1302	第十一章、Native E2E 無人值守自主執行閉環
+SRC10	1304	11.1 真正符合你的「一鍵執行」模式
+SRC10	1310	在 GPT CHAT 討論需求
+SRC10	1320	在 WORK／CODEX 啟動自主工程
+SRC10	1328	工程交付
+SRC10	1334	11.2 Agent 自主執行狀態機
+SRC10	1340	11.3 應允許 Agent 自主進行的事項
+SRC10	1362	11.4 「睡一覺起床後完成」的真正可行性
+SRC10	1384	第十二章、五大選型最終正式架構
+SRC10	1386	12.1 五大 Architecture 定案
+SRC10	1398	12.2 五大選型的重要性並非完全相同
+SRC10	1410	第十三章、依據專案規模自動裁適工程架構
+SRC10	1416	工程模式裁適選型器
+SRC10	1432	第十四章、最小自建／最大現有 Runtime 複用的工程實現
+SRC10	1434	14.1 真正需要自己建立的部分
+SRC10	1451	14.2 不建議優先自建的部分
+SRC10	1457	14.3 Reuse-First 的工具准入標準
+SRC10	1478	第十五章、附件 PA-AEA 與既有 OSAEA 的整合鑑定
+SRC10	1488	15.1 PA-AEA 與 OSAEA 並不必然互斥
+SRC10	1501	15.2 OSAEA 四項自主工程控制原則應保留
+SRC10	1516	15.3 四大 Blueprint PACK 不應再建立第二套規格權威
+SRC10	1535	RDBP
+SRC10	1539	ORSP
+SRC10	1543	OECP
+SRC10	1547	OVQP
+SRC10	1551	15.4 如果你已有 OSAEA 四個私人 Plugin，是否要改成兩個？
+SRC10	1574	第十六章、推薦工程導入與驗證計畫
+SRC10	1576	16.1 不應直接從完整自主工程產品開始施工
+SRC10	1595	16.2 必須進行 Native Baseline 對照測試
+SRC10	1611	16.3 最低必要資格指標
+SRC10	1627	16.4 工程狀態不可只有 DONE
+SRC10	1637	第十七章、近期研究、專業文章與教學資源
+SRC10	1641	17.1 產業研究及工程方法
+SRC10	1659	17.2 arXiv 技術研究
+SRC10	1671	17.3 官方原生 Runtime 資源
+SRC10	1684	17.4 近期影片及教學
+SRC10	1714	第十八章、最終工程選型裁決
+SRC10	1716	18.1 四大任務正式答案
+SRC10	1725	18.2 最終推薦 Architecture
+SRC10	1727	PA-AEA
+SRC10	1737	ODD
+SRC10	1741	EDD
+SRC10	1773	Native GPT CHAT／WORK／CODEX
+SRC10	1777	Native E2E Autonomous Delivery
+SRC10	1781	18.3 最終推薦的主要工程工具
+SRC10	1801	第十九章、研究限制與工程決策揭露
+SRC10	1826	第二十章、最終結論
+SRC10	1859	Prompt:
+SRC10	1875	Response:
+SRC10	1886	PA-AEA 2.0：面向量化交易與語義原生 OS Fabric 的自主工程架構升級鑑定報告
+SRC10	1896	第一章、核心工程鑑定與最終方向
+SRC10	1898	1.1 前回合的規劃是否需要升級修補？
+SRC10	1936	1.2 最重要的架構裁決
+SRC10	1952	PA-AEA 2.0
+SRC10	1988	1.3 前輪方案需要升級的八個主要部分
+SRC10	2005	第二章、2026 年 11 月以後的最新研究與工程實務證據
+SRC10	2007	2.1 近期研究資料總覽
+SRC10	2038	2.2 研究發現 A：無人值守開發已成為工程實踐，但 Harness 必須經過驗證
+SRC10	2052	2.3 研究發現 B：AI 量化交易最大的問題，不一定是 Agent 能力，而是研究有效性
+SRC10	2082	2.4 研究發現 C：Ontology 正從知識檢索延伸至行動約束
+SRC10	2108	2.5 研究發現 D：語義驗證不應自行發明全部驗證機制
+SRC10	2129	2.6 研究發現 E：單一 Owner 不代表可以省略 Agent 權限工程
+SRC10	2143	2.7 研究發現 F：Native Runtime 複用原則需要明確區分適用範圍
+SRC10	2167	第三章、前輪 PA-AEA 架構的缺口鑑定
+SRC10	2169	3.1 前輪架構是否仍然適合？
+SRC10	2191	3.2 八大工程能力缺口
+SRC10	2210	第四章、A0 升級：共同工程前提與 Runtime 架構
+SRC10	2212	4.1 保留前輪四項基本工程原則
+SRC10	2234	4.2 必須建立三種 Runtime 邊界
+SRC10	2238	Engineering Runtime
+SRC10	2246	Qualification Runtime
+SRC10	2254	Product Runtime
+SRC10	2272	第五章、A1 升級：Development Driving Architecture
+SRC10	2274	5.1 是否仍然以 ODD＋EDD 作為主核心？
+SRC10	2290	5.2 應增加哪些 Driven Development 或相關工程方法？
+SRC10	2305	5.3 PA-AEA 2.0 正式推薦 DD 組合
+SRC10	2313	ODD
+SRC10	2317	EDD
+SRC10	2360	5.4 兩大目標系統的 DD 適配程度
+SRC10	2362	領域開發驅動適配矩陣
+SRC10	2370	5.5 EDD 必須由雙軌升級為四軌
+SRC10	2385	量化交易與語義 OS 的 EDD 指標對比
+SRC10	2399	第六章、A2 升級：開發節奏與架構切分
+SRC10	2401	6.1 前輪的 Vertical Slice 是否仍然適合？
+SRC10	2413	6.2 升級後的 A2 選型
+SRC10	2431	6.3 推薦架構切分方式
+SRC10	2433	共用原則：Minimal Architectural Spine
+SRC10	2447	第七章、A3 升級：測試自動化與可信驗收架構
+SRC10	2449	7.1 Double-Loop BDD 已不夠完整
+SRC10	2455	外層：Runtime &amp; Outcome Validation
+SRC10	2459	領域層：Scientific / Semantic Validation
+SRC10	2463	驗收層：BDD ＋ ATDD
+SRC10	2477	7.2 兩大系統測試需求交叉比對
+SRC10	2500	7.3 必須導入 Invariant-based Verification
+SRC10	2504	量化交易系統不變量
+SRC10	2514	語義 OS Fabric 不變量
+SRC10	2531	第八章、A4 升級：Blueprint Package 與設計文檔架構
+SRC10	2533	8.1 是否需要將四大 Blueprint PACK 擴充為六包或八包？
+SRC10	2548	8.2 共用 Blueprint 與領域專用工件
+SRC10	2588	8.3 必須升級機器可讀工件
+SRC10	2613	第九章、目標系統一：AI Agent 量化分析／交易 STACK
+SRC10	2615	9.1 系統的真正工程定位
+SRC10	2629	9.2 推薦產品架構
+SRC10	2635	AI Agentic Intelligence Layer
+SRC10	2645	Native Quant Trading Engine
+SRC10	2667	9.3 近期開源量化工具選型
+SRC10	2682	9.4 NautilusTrader、LEAN、Freqtrade 交叉鑑定
+SRC10	2713	9.5 TradingAgents 的正確使用方式
+SRC10	2734	9.6 Quant Engineering Profile 必須具有的驗收機制
+SRC10	2754	9.7 交易產品必須分級取得工程資格
+SRC10	2762	第十章、目標系統二：AI Agentic 語意世界原生 OS FABRIC
+SRC10	2764	10.1 首先釐清 Semantic OS Fabric 的工程定位
+SRC10	2780	10.2 Semantic World 與一般 Knowledge Graph 的差異
+SRC10	2794	10.3 推薦 Semantic OS Fabric 產品架構
+SRC10	2800	Agentic Cognitive Plane
+SRC10	2802	Semantic World Fabric
+SRC10	2808	Durable Product Runtime
+SRC10	2814	10.4 語義世界必須區分四類知識狀態
+SRC10	2829	10.5 Ontology 必須從靜態語義擴充為 Operational Ontology
+SRC10	2837	10.6 Neo4j Property Graph 與 RDF／OWL 路線交叉比對
+SRC10	2862	10.7 Semantic Fabric 近期開源工具與 Runtime 候選
+SRC10	2877	10.8 為何需要新增考察 OpenClaw？
+SRC10	2904	10.9 不應自建的 Semantic Fabric 基礎能力
+SRC10	2912	第十一章、兩大目標系統是否應共享同一個 Semantic World Fabric？
+SRC10	2933	11.1 推薦共享方式
+SRC10	2963	11.2 是否應先建立 Semantic OS Fabric，再建立量化交易？
+SRC10	2975	第十二章、A5 升級：主要工具與 Skills-Plugin 選型
+SRC10	2977	12.1 前輪 Coding Skills 工具是否需要全面更換？
+SRC10	2991	12.2 更新後的工程工具鏈
+SRC10	3014	12.3 私人 Skills-Plugin 是否需要增加？
+SRC10	3050	12.4 Profile 的主要內容
+SRC10	3070	第十三章、是否應增加第六大選型 A6？
+SRC10	3086	13.1 A6 的主要工程責任
+SRC10	3100	13.2 PA-AEA 2.0 最終架構分層
+SRC10	3106	A1｜Development Driving Architecture
+SRC10	3136	A6｜Operational Assurance
+SRC10	3156	第十四章、無人值守、自修補、自驗收、自結案閉環的升級
+SRC10	3158	14.1 必須區分兩種不同的 Autonomous Loop
+SRC10	3174	14.2 自修補的正確工程閉環
+SRC10	3210	第十五章、最小自建與最大 Runtime 複用的最終鑑定
+SRC10	3212	15.1 哪些能力應自行建立？
+SRC10	3227	15.2 哪些能力必須優先複用？
+SRC10	3249	第十六章、正式工程導入順序
+SRC10	3251	16.1 不建議一開始施工完整 PA-AEA 2.0
+SRC10	3255	第一階段：Shared Engineering Core
+SRC10	3259	第二階段：Quant Tracer Bullet
+SRC10	3267	第三階段：Semantic Fabric Tracer Bullet
+SRC10	3273	第四階段：共享工程能力提取
+SRC10	3277	第五階段：兩大產品分別增量施工
+SRC10	3281	16.2 推薦工作階段及資格門檻
+SRC10	3299	第十七章、近期技術社群、研究及教學資源
+SRC10	3303	17.1 Agentic Engineering
+SRC10	3314	17.2 量化交易研究及開源社群
+SRC10	3326	17.3 Semantic OS／Ontology 工程
+SRC10	3340	17.4 Agent 安全及運行保障
+SRC10	3350	第十八章、最終升級裁決：前輪哪些內容保留、升級或新增？
+SRC10	3380	第十九章、PA-AEA 2.0 最終推薦總體架構
+SRC10	3382	PA-AEA 2.0
+SRC10	3400	ODD
+SRC10	3404	EDD
+SRC10	3432	Quant STACK
+SRC10	3442	Semantic OS FABRIC
+SRC10	3458	第二十章、研究限制與未正式定案的事項
+SRC10	3480	第二十一章、最終結論
+SRC11	1	AI Agent Coding／AI Agent 開發驅動：單人 Owner、零工程背景、Native E2E 自主閉環的深度研究報告
+SRC11	3	研究結論與選型判定
+SRC11	25	OpenAI Chat、Work、Codex 與私人 Plugin 的現況
+SRC11	55	開發驅動選型與縮寫鑑定
+SRC11	95	五層選型架構與依賴關係
+SRC11	115	藍圖包、兩端 Plugin 與可追溯閉環
+SRC11	195	E2E 自動化、驗收閘門、重試與安全邊界
+SRC11	257	最小可行落地順序、大小專案適配與研究限制
+AUX01	1	PA-ASES｜初始工具鏈安裝 AGENT ODD / SDD / 工作流控制包
+AUX01	7	1. ODD｜成果與任務範圍
+AUX01	16	2. 執行權威與最小上下文
+AUX01	32	3. SDD｜最小必要規格與工具清單
+AUX01	34	3.1 能力及安裝範圍
+AUX01	51	3.2 共同 SPEC
+AUX01	62	3.3 Windows / Work / Codex 安裝實務
+AUX01	69	3.4 本次執行界線（最薄）
+AUX01	75	4. Task List｜原生受治理工作流
+AUX01	88	Harness + Loop（適用於每個工具或能力）
+AUX01	98	5. Acceptance｜最小真實驗收
+AUX01	100	5.1 固定驗收清冊（本任務，不是正式產品 Gate）
+AUX01	115	5.2 Work 最小探針（只有 Codex 不能自行完成真實 Work 驗證時）
+AUX01	123	6. 最小交付與終止
+AUX01	133	7. 上游與官方參考（2026-12-05 編制時核對；執行時以實際版本為準）
+AUX02	1	PA-ASES｜初始工具鏈安裝 啟動薄 PROMPT
+AUX02	5	Owner 操作（只做一次）
+AUX02	11	複製以下全文給 Codex
+AUX02	27	收件判斷
+IB	1	PA-ASES_AMBP_整合藍圖
+IB	12	0｜快速入口與交付邊界
+IB	19	1｜研究基礎、來源覆蓋與裁決方法
+IB	21	1.1 文件角色與證據類型
+IB	34	1.2 九份主要設計來源的萃取矩陣（可直接用於 Work 分工）
+IB	50	1.3 衝突裁決與採用表（不取代上位 EP01–EP18）
+IB	69	1.4 本輪官方核查與可行性鑑定（SUPPORT）
+IB	83	2｜AMBP 使命、成果、工程邊界
+IB	85	2.1 目標與使用者旅程
+IB	91	2.2 AMBP 完成不等產品完成
+IB	101	3｜四 PACK × OpenSpec Native Specification Workflow
+IB	103	3.1 唯一權威矩陣
+IB	120	3.2 Greenfield 的規格生命週期（關鍵消歧）
+IB	136	3.3 原生 artifact 映射及編制順序
+IB	148	4｜四 PACK 完整內容編制藍圖（Work 必須物化的內容責任）
+IB	152	4.1 PACK 01 — Product Intent, Outcomes & Strategy Pack
+IB	169	4.2 PACK 02 — Domain, Ontology & Requirements Specification Pack
+IB	186	4.3 PACK 03 — System Architecture, Contracts & Design Pack
+IB	205	4.4 PACK 04 — Implementation, Verification & Delivery Pack
+IB	224	5｜五大選型、領域與工程責任的跨 PACK 覆蓋
+IB	238	5.1 Domain Profile 編制深度（不是兩個產品的 AMBP）
+IB	245	6｜AMBP 最小充分物理架構及工件契約
+IB	281	6.1 最小記錄契約（上位 §18 的增量欄位解釋，非新 schema 強制）
+IB	302	6.2 示範：追溯及 target delta（只示範，非實際 AMBP）
+IB	320	7｜原始驗收清冊保全、Qualification 編制指引
+IB	322	7.1 源分母清冊與映射責任
+IB	340	7.2 分層驗收與精簡規則
+IB	350	7.3 AMBP 編制驗收工作視圖（不是新 gate ID）
+IB	366	8｜GPT Work 編制路線（PB3/PB4 的內部步驟，不是新增工作波）
+IB	379	8.1 原意萃取與追溯程序
+IB	387	8.2 編制用最薄收斂迴圈
+IB	391	8.3 上位方案、AMBP 與實際施工的切換
+IB	398	9｜Work 應交付的 AMBP 工件清單與驗收狀態
+IB	412	10｜Owner 使用方式（接續既有 WI，不新增另一套 Prompt Pack）
+IB	423	11｜鑑定結論與未閉合項目
+IB	431	附錄 A｜實際來源清冊（SHA-256；Work 可據此核對，不是核准）
+IB	457	附錄 B｜編制指引自檢與覆蓋索引
+EXEC	1	PA-ASES AMBP｜AGENT ODD / SDD / 工作流控制包
+EXEC	8	1｜ODD：任務目標、成果與停止位置
+EXEC	16	2｜執行權威、資料與最少讀取
+EXEC	22	2.1 讀取策略（內容完整，控制文件按需）
+EXEC	50	2.2 初始工具鏈使用（不另做安裝 Mission）
+EXEC	62	3｜SDD：最小必要編制規格
+EXEC	79	4｜Task List：C1–C6 原生編制工作流
+EXEC	92	5｜ODD/SDD Native Harness + Loop（最薄收斂控制）
+EXEC	104	6｜Acceptance：最小編制檢查（映射既有 PB，不新造正式 Gate）
+EXEC	123	7｜Delivery：真正的 PA-ASES_AMBP 多 MD 交付
+PROMPT	1	PA-ASES AMBP｜GPT Work 啟動薄 PROMPT
+PROMPT	5	Owner 操作（只需一次啟動）
+PROMPT	21	收件／中斷時（不用再貼完整啟動指令）
+AUDIT1	1	PA-ASES AMBP｜來源反查與防降級審查報告
+AUDIT1	6	1. 給 Owner 的結論
+AUDIT1	20	2. 範圍、權威、方法
+AUDIT1	31	3. 主要發現與修補條件
+AUDIT1	51	4. 36 個 PACK 單元：正文逐項審查
+AUDIT1	94	5. 需求反查、案例防降級與施工路徑
+AUDIT1	96	5.1 唯一原生需求的逐項反查
+AUDIT1	130	5.2 工程切片全量視圖
+AUDIT1	149	5.3 原始案例與目前證據邊界
+AUDIT1	156	6. 工具、技術、選型、工作流與開源專案：具名審查
+AUDIT1	184	7. 跨來源裁決、漂移及可行性
+AUDIT1	186	7.1 EP01–18 反查（不把舊草案升格）
+AUDIT1	207	7.2 可行性分層與最短真路徑
+AUDIT1	218	8. 破壞性缺漏測試
+AUDIT1	240	9. 全域修補順序、回復及重驗
+AUDIT1	249	10. 控制包對照與報告限制
+AUDIT1	264	附錄 A｜封存對象、來源／候選完整指紋及讀回
+AUDIT1	349	附錄 B｜原話與負向來源：26 回合全數定位
+AUDIT1	666	附錄 C｜每個候選 case 的來源／回指索引
+AUDIT1	978	附錄 D｜原始方法／工件、決策、交付與風險逐列保全
+AUDIT1	1325	附錄 E｜全來源中具 URL 身份的 GitHub 候選全量索引
+AUDIT1	1406	具名關鍵詞雙向全文對照（207 個名稱／別名式）
+AUDIT1	1620	附錄 F｜全文索引與檢索覆蓋統計
+AUDIT1	1648	候選同一組搜尋式逐檔比較
+AUDIT1	1703	CTRL01 逐段定位
+AUDIT1	1788	CTRL02 逐段定位
+AUDIT1	1817	CTRL03 逐段定位
+AUDIT1	1896	CTRL04 逐段定位
+AUDIT1	1922	SRC01 逐段定位
+AUDIT1	2265	SRC02 逐段定位
+AUDIT1	2292	SRC03 逐段定位
+AUDIT1	2314	SRC04 逐段定位
+AUDIT1	2382	SRC05 逐段定位
+AUDIT1	2424	SRC06 逐段定位
+AUDIT1	2521	SRC07 逐段定位
+AUDIT1	2938	SRC08 逐段定位
+AUDIT1	4173	SRC09 逐段定位
+AUDIT1	4290	SRC10 逐段定位
+AUDIT1	4555	SRC11 逐段定位
+AUDIT1	4568	AUX01 逐段定位
+AUDIT1	4588	AUX02 逐段定位
+AUDIT1	4597	IB 逐段定位
+AUDIT1	4641	EXEC 逐段定位
+AUDIT1	4656	PROMPT 逐段定位
+AUDIT1	4665	附錄 G｜交付前重讀核對
+AUDIT2	1	PA-ASES_AMBP_MASTER_單一版｜實質正文全域破壞性 AUDIT 報告
+AUDIT2	5	0. 結論及使用方式
+AUDIT2	13	1. 來源、索引與 SOP 實行紀錄
+AUDIT2	15	1.1 檔案實際清點
+AUDIT2	37	1.2 SOP 執行及邊界
+AUDIT2	51	1.3 來源權威及衝突
+AUDIT2	54	1.4 受審索引及外部引用
+AUDIT2	86	2. 四 PACK 36 單元逐項審查（非抽查）
+AUDIT2	127	3. 控制包 SPEC／Task／Acceptance 與原始需求覆蓋
+AUDIT2	159	3.1 三套原始規格逐條反查（非抽樣）
+AUDIT2	236	4. 重大產品實質設計缺口（直接修補規格）
+AUDIT2	238	F01 [P0] 正式功能規格與工件完整性
+AUDIT2	241	F02 [P0] 兩私人 Plugin 與四 Skills 的實際設計
+AUDIT2	244	F03 [P0] 方法論、五選型及 A6 被摘要化
+AUDIT2	247	F04 [P0] Quant Profile 正文恢復（不是開發真交易產品）
+AUDIT2	250	F05 [P0] Semantic World Native OS Fabric Profile 正文恢復
+AUDIT2	253	F06 [P0] 施工工作波與自主閉環被降級
+AUDIT2	256	F07 [P0] 測試及驗收設計不足
+AUDIT2	259	F08 [P0] 跨宿主及交接語義
+AUDIT2	262	F09 [P1] 實質接口、事件及錯誤模型
+AUDIT2	265	4.x 工程切片 S01–12：逐項回歸
+AUDIT2	281	4.x BX01–10：逐項回歸
+AUDIT2	295	4.x D01–18：逐項回歸
+AUDIT2	317	4.x PB-G01–10：逐項回歸
+AUDIT2	331	4.x G01–10：逐項回歸
+AUDIT2	345	4.x AC01–18：逐項回歸
+AUDIT2	367	5. 全部具名工具／技術／選型及方法防降級
+AUDIT2	369	原生主控
+AUDIT2	392	SDD
+AUDIT2	408	Matt Pocock Skills
+AUDIT2	428	Superpowers
+AUDIT2	437	QA／review
+AUDIT2	451	長週期／備援
+AUDIT2	471	測試及契約
+AUDIT2	493	評估
+AUDIT2	503	安全與交付
+AUDIT2	521	工件及架構
+AUDIT2	540	Quant 產品
+AUDIT2	561	Semantic 產品
+AUDIT2	593	Hermes 後續
+AUDIT2	606	5.1 歷史 152 項方法／節奏／測試／工件逐列具名核對
+AUDIT2	608	24 驅動
+AUDIT2	636	30 節奏
+AUDIT2	670	48 測試
+AUDIT2	722	50 工件
+AUDIT2	776	5.2 來源中全部 GitHub repo URL 具名掃描
+AUDIT2	854	6. 破壞性缺漏／逆向／整合回歸／飄移檢驗
+AUDIT2	883	6.1 原始 T/P0/Q/S 全量 case 反查
+AUDIT2	885	T 通用
+AUDIT2	919	PoC0
+AUDIT2	973	Quant
+AUDIT2	989	Semantic
+AUDIT2	1005	6.2 其他 registry 全行詞法及保全檢查
+AUDIT2	1208	7. 全域修補工程方案（只修 AMBP，不啟動產品施工）
+AUDIT2	1223	7.1 可直接給 Work 的修補指令（建議，非實際授權）
+AUDIT2	1227	8. 最終驗收與裁決
+AUDIT2	1231	附錄｜全文掃描範圍與可重現性
+AUDIT2	1254	A.1 全文區段掃描覆蓋（每連續 500 行，末區段亦全部處理）
+AUDIT2	1360	附錄 A.2｜全部歷史討論輪次反查（Owner Prompt／Response 分界）
+AUDIT2	1393	附錄 A.3｜PB-N 全十族補充反例對照

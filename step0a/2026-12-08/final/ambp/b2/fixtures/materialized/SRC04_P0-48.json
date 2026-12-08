@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "B2_MATERIALIZED_FIXTURE",
+  "case_id": "SRC04:P0-48",
+  "fixture_id": "fixture:SRC04:P0-48",
+  "materialized": true,
+  "precondition": "隔離文件庫；中斷及續行；候選輸入：中斷及續行讀原子截點與餘額，已成不再做；以案例操作的已知初始條件建公開合成資料，凍結前後 state；PoC0 使用同版 A/B/重複 C。",
+  "expected": "原 checkpoint、餘額、無重做已完成",
+  "expected_sha256": "b25fc621eca4d1eb8745dbf7e03b161cb1b6964df6f458dbfe07f61190d29bf8",
+  "negative_control": "獨立於 P0-24：程序能開但重送已成效果或重設預算=FAIL",
+  "holdout": false,
+  "scope": "B3 thin-chain data fixture; no product code, no product bytes",
+  "note": "Thinnest concrete fixture derived from the frozen plan. The oracle entry is the authority; this file only binds the case to a concrete, hashable substrate."
+}

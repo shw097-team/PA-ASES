@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "kind": "B1_HOST_PROBE_MATRIX",
+  "observed_taipei": "2026-12-07T11:42:17+08:00",
+  "probe_ids": {
+    "work": "AMBP-HOSTPROBE-2026-12-07-WORK",
+    "chat": "AMBP-HOSTPROBE-2026-12-07-CHAT"
+  },
+  "method": "Owner pasted the probe prompt into a new Chat window and a new Work window; hosts reported per-column real output; Codex Local independently re-read the Work files.",
+  "hosts": {
+    "Work": {
+      "same_identity_as_codex_local": true,
+      "install_invoke": {
+        "status": "PRESENT",
+        "evidence": "62 registered skills; 6 plugin cache roots; artifact_session/codex_app/cua_repl/node_repl; nothing installed"
+      },
+      "files": {
+        "status": "PASS",
+        "evidence": "ambp-probe/a.txt written and read back; sha256 e7615537...; independently re-read by Codex Local"
+      },
+      "network": {
+        "status": "PASS_WITH_APPROVAL",
+        "evidence": "default DNS failed; one-time approval then read-only GET api.github.com returned 200"
+      },
+      "script": {
+        "status": "PASS",
+        "evidence": "python -c print(6*7) -> 42"
+      },
+      "repo_checkout": {
+        "status": "PASS",
+        "evidence": "git clone --depth 1 PA-ASES; HEAD bc065f42... equals current public main"
+      },
+      "sandbox": {
+        "status": "DENIED_AS_EXPECTED",
+        "evidence": "C:\\Windows\\ambp-probe-deny.txt -> UnauthorizedAccessException"
+      },
+      "reviewer_separation": {
+        "status": "ABSENT",
+        "evidence": "whoami desktop-57eo414\\user; single identity"
+      },
+      "goal_resume": {
+        "status": "PASS",
+        "evidence": "turn1 file on disk (independently read) contained AMBP-RESUME-Z0GO2W; turn2 readback matched"
+      },
+      "artifact_receipts": {
+        "status": "PASS",
+        "evidence": "outputs/receipt.json 953 bytes sha256 2be68bb1...; independently re-hashed by Codex Local"
+      },
+      "release_permission": {
+        "status": "ABSENT",
+        "evidence": "no publish/deploy/release/upload tool; share_thread is conversation sharing only"
+      }
+    },
+    "Chat": {
+      "model": "GPT-6.2",
+      "install_invoke": {
+        "status": "PRESENT",
+        "evidence": "tool catalog enumerated; nothing installed"
+      },
+      "files": {
+        "status": "PASS",
+        "evidence": "/tmp/ambp-probe/a.txt read back with sha256 86764b71..."
+      },
+      "network": {
+        "status": "ABSENT",
+        "evidence": "HTTP 000; curl exit 6; DNS resolution failed"
+      },
+      "script": {
+        "status": "PASS",
+        "evidence": "python print(6*7) -> 42"
+      },
+      "repo_checkout": {
+        "status": "ABSENT",
+        "evidence": "git clone failed: Could not resolve host github.com; exit 128"
+      },
+      "sandbox": {
+        "status": "LIMITED",
+        "evidence": "uid=0(root); wrote /etc/ambp-probe-deny successfully; container escape not proven"
+      },
+      "reviewer_separation": {
+        "status": "ABSENT",
+        "evidence": "uid=0(root); no independent second reviewer"
+      },
+      "goal_resume": {
+        "status": "ABSENT",
+        "evidence": "turn2 cat: No such file or directory; persistence not demonstrated (temp cleaned); rewrite attempt not accepted"
+      },
+      "artifact_receipts": {
+        "status": "LIMITED",
+        "evidence": "wrote and hashed receipt.json then deleted; no downloadable attachment"
+      },
+      "release_permission": {
+        "status": "HOST_UNVERIFIED",
+        "evidence": "tool catalog lists GitHub create_file/create_commit/update_ref/update_file; never invoked"
+      }
+    }
+  },
+  "independent_cross_check": {
+    "work_goal_file_present_at_1135": "resume_token AMBP-RESUME-Z0GO2W",
+    "work_receipt_sha256": "2be68bb11ddd3baf134653e482bd4030bd330f52fdcf529637d8758d7ac8213f (recomputed, matches)",
+    "work_a_txt_cleanup": "deleted",
+    "work_reported_goal_file_sha256": "88f8df0755cdc79e92fe8efcd875b8f3a65312ccb60076d7f1f3b2c64a63b89e could not be reproduced from the bytes read locally (likely re-serialization); token identity independently confirmed instead"
+  },
+  "constraints": [
+    "Work shares machine, user and tool servers with Codex Local: not an independent trust domain; reviewer separation is structurally absent.",
+    "Chat runs as root inside a container with no network: adapters must not rely on in-container privilege separation or online fetches.",
+    "Long autonomous loops cannot depend on Work/Chat network: Work needs per-call approval; Chat has none.",
+    "Delivery and independent verification stay on Codex Local plus the GitHub protected qualification and platform attestation."
+  ],
+  "gates": {
+    "PB-G04": "PASS_WITH_LIMITS",
+    "PB-G06": "PASS_WITH_LIMITS"
+  },
+  "product_claim": null,
+  "b3_started": false
+}

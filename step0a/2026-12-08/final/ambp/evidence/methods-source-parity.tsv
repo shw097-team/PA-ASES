@@ -1,0 +1,153 @@
+family	source	name	purpose	original_disposition
+驅動	SRC04:L1390	PDD	真實業務痛點	成果入口／回饋，按需實驗；PACK 01/04
+驅動	SRC04:L1391	ODD	可衡量的業務成果	主核心；§5.1–2 / §5.5
+驅動	SRC04:L1392	HDD	可驗證的業務假設	成果入口／回饋，按需實驗；PACK 01/04
+驅動	SRC04:L1393	DDD	領域模型、業務規則	語義規格副核心；§5.2–3
+驅動	SRC04:L1394	Ontology-DD	實體、關係、語義、行動	語義規格副核心；§5.2–3
+驅動	SRC04:L1395	MDD	模型與模型轉換	橫向或條件能力；PACK 02–04，不另設流程
+驅動	SRC04:L1396	SDD	結構化需求規格	語義規格副核心；§5.2–3
+驅動	SRC04:L1397	Contract-DD	系統之間的契約	橫向或條件能力；PACK 02–04，不另設流程
+驅動	SRC04:L1398	API-DD	API 介面與資料結構	橫向或條件能力；PACK 02–04，不另設流程
+驅動	SRC04:L1399	BDD	可觀察的業務行為	行為介面／內外迴圈；§5.2/5.5，合併責任
+驅動	SRC04:L1400	ATDD	業務驗收測試	行為介面／內外迴圈；§5.2/5.5，合併責任
+驅動	SRC04:L1401	Double-Loop BDD	外部行為與內部測試迴圈	行為介面／內外迴圈；§5.2/5.5，合併責任
+驅動	SRC04:L1402	SBE	具體業務範例	行為介面／內外迴圈；§5.2/5.5，合併責任
+驅動	SRC04:L1403	TDD	先測試、後實作	行為介面／內外迴圈；§5.2/5.5，合併責任
+驅動	SRC04:L1404	Property-DD	系統不變量與屬性	橫向或條件能力；PACK 02–04，不另設流程
+驅動	SRC04:L1405	Type-DD	型別與型別約束	橫向或條件能力；PACK 02–04，不另設流程
+驅動	SRC04:L1406	Security-DD	安全需求與威脅模型	橫向或條件能力；PACK 02–04，不另設流程
+驅動	SRC04:L1407	EDD	AI 行為評估與品質指標	主核心；§5.1–2 / §5.5
+驅動	SRC04:L1408	VDD	可驗證性與證據	橫向或條件能力；PACK 02–04，不另設流程
+驅動	SRC04:L1409	Context-DD	任務、領域及環境上下文	橫向或條件能力；PACK 02–04，不另設流程
+驅動	SRC04:L1410	Harness-DD	執行控制、工具、回饋迴圈	橫向或條件能力；PACK 02–04，不另設流程
+驅動	SRC04:L1411	Feedback-DD	使用者及系統回饋	成果入口／回饋，按需實驗；PACK 01/04
+驅動	SRC04:L1412	Data-DD	真實營運資料	成果入口／回饋，按需實驗；PACK 01/04
+驅動	SRC04:L1413	Experiment-DD	實驗結果與因果驗證	成果入口／回饋，按需實驗；PACK 01/04
+節奏	SRC04:L1418	Iterative Development	根據回饋反覆修正	核心切分／節奏；§5.4
+節奏	SRC04:L1419	Incremental Development	持續增加可運作的能力	核心切分／節奏；§5.4
+節奏	SRC04:L1420	Small Batch Development	降低每次變更與審查範圍	核心切分／節奏；§5.4
+節奏	SRC04:L1421	Timeboxed Development	固定探索或開發時間	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1422	Continuous Flow / Kanban	限制 WIP、改善交付流速	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1423	Dual-Track Agile	並行進行業務探索與工程交付	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1424	Vertical Slicing	端到端完整功能	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1425	Thin Vertical Slicing	最小可驗證的完整功能	核心切分／節奏；§5.4
+節奏	SRC04:L1426	User Story Slicing	將大型需求拆成小型故事	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1427	Outcome / Value Slicing	以可衡量業務成果決定邊界	核心切分／節奏；§5.4
+節奏	SRC04:L1428	MVP / MLP	驗證產品價值與使用體驗	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1429	Tracer Bullet Development	優先打通真實端到端技術路徑	核心切分／節奏；§5.4
+節奏	SRC04:L1430	Walking Skeleton	建立最小可執行系統與交付管線	核心切分／節奏；§5.4
+節奏	SRC04:L1431	Technical Spike	限時解決特定技術不確定性	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1432	Proof of Concept / Prototyping	驗證技術或產品假設	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1433	Risk-First Development	優先處理最可能阻礙交付的風險	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1434	Vertical Slice Architecture（VSA）	依使用案例組織程式碼	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1435	DDD Bounded Context	依業務語義與規則建立邊界	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1436	Modular Monolith	單一部署單元內的清楚模組	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1437	Evolutionary Architecture	可持續且受控的架構演進	核心切分／節奏；§5.4
+節奏	SRC04:L1438	Incremental Refactoring	小型、可驗證的結構改善	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1439	Dependency-Aware Task Decomposition	建立可執行任務及相依關係	核心切分／節奏；§5.4
+節奏	SRC04:L1440	Parallel Agent Execution	同時處理相容的獨立工作	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1441	Worktree / Workspace Isolation	防止 Agent 修改互相干擾	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1442	Stacked Pull Requests	拆分具有依賴關係的程式變更	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1443	Trunk-Based Development	頻繁整合小型程式變更	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1444	Continuous Delivery	隨時保持可發布狀態	核心切分／節奏；§5.4
+節奏	SRC04:L1445	Progressive Delivery	控制功能發布範圍與風險	核心切分／節奏；§5.4
+節奏	SRC04:L1446	Strangler Fig Pattern	逐步替換舊有系統功能	按風險與適用性；§5.4/5.7，不強制獨立流程
+節奏	SRC04:L1447	Branch by Abstraction	在不依賴長期功能分支下逐步替換實作	按風險與適用性；§5.4/5.7，不強制獨立流程
+測試	SRC04:L1452	Spec-to-Test	需求規格、驗收條件	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1453	Example-to-Test	業務案例、Specification by Example	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1454	Ontology-to-Test	實體、關係、業務規則	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1455	Model-Based Testing（MBT）	狀態模型、行為模型	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1456	Code-to-Test	現有程式碼及實作	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1457	Contract-to-Test	API、Schema、資料及工具契約	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1458	Automated Unit Testing	函式、類別及局部邏輯	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1459	Automated Integration Testing	元件及外部系統整合	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1460	Automated Acceptance Testing	業務驗收條件	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1461	Contract Testing	生產者與消費者介面	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1462	End-to-End Testing（E2E）	完整使用者及業務流程	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1463	Regression Testing	既有行為不被破壞	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1464	Mutation Testing	確認測試能發現人工缺陷	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1465	Independent Verification	避免實作與測試共用錯誤假設	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1466	Test Oracle Engineering	確定正確預期結果	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1467	Tests-as-Data	保存獨立、可重用的驗收資料	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1468	Coverage Analysis	發現未被測試的程式及需求	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1469	Test Adequacy Analysis	評估測試套件的實際驗證能力	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1470	Property-Based Testing（PBT）	驗證大量輸入下的不變量	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1471	Fuzz Testing	發現非預期輸入及安全缺陷	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1472	Metamorphic Testing	驗證輸入變換後的結果關係	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1473	Differential Testing	比較不同實作的結果	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1474	Combinatorial Testing	有效率地覆蓋條件組合	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1475	Formal Verification	以數學模型驗證特定性質	條件補充；不可取代硬性 Oracle 或自改預期；§5.5
+測試	SRC04:L1476	Automated Agent Evals	Agent 任務品質	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1477	Trajectory Evaluation	多步驟決策及工具行為	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1478	Multi-turn Evaluation	長對話、記憶及狀態一致性	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1479	LLM-as-a-Judge	語義、理由及回答品質	條件補充；不可取代硬性 Oracle 或自改預期；§5.5
+測試	SRC04:L1480	Agent Simulation Testing	模擬使用者及真實業務環境	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1481	Automated Red Teaming	越權、Prompt Injection、資料外洩等風險	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1482	Data-Driven Testing	以不同資料執行相同測試	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1483	Synthetic Test Data Generation	建立安全且廣泛的測試資料	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1484	Test Fixtures & Factories	建立可重複的初始狀態	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1485	Ephemeral Test Environments	確保測試可重現、互不干擾	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1486	Service Virtualization	模擬 ERP、CRM、API 等依賴	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1487	Record & Replay Testing	重現真實互動及故障情境	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1488	Continuous Testing	隨程式碼變更持續驗證	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1489	Automated Quality Gates	阻止不合格變更	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1490	Test Impact Analysis	決定變更影響哪些測試	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1491	Agentic Test Orchestration	自動規劃、執行及分析測試	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1492	Self-Healing Test Automation	修正測試定位器等維護問題	條件補充；不可取代硬性 Oracle 或自改預期；§5.5
+測試	SRC04:L1493	Test Harness Engineering	統一管理測試工具、環境與權限	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1494	Trace-to-Test	將真實問題轉成回歸案例	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1495	Trace-to-Eval	將真實 AI 行為轉成評估資料	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1496	Continuous / Online Evaluation	監測正式 AI 系統品質	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1497	Synthetic Monitoring	定期執行關鍵業務流程	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1498	Shadow Testing	在不影響正式決策下驗證新版本	§5.5／§6.4，依已凍結分母；不默認全案執行
+測試	SRC04:L1499	Chaos / Resilience Testing	驗證故障、逾時與恢復能力	§5.5／§6.4，依已凍結分母；不默認全案執行
+工件	SRC04:L1504	Product Brief	產品意圖與價值	PACK 01；可合併／按需，非新增權威
+工件	SRC04:L1505	Problem Statement / Discovery Report	業務痛點與根因	PACK 01；可合併／按需，非新增權威
+工件	SRC04:L1506	Vision & Scope	長期方向與範圍邊界	PACK 01；可合併／按需，非新增權威
+工件	SRC04:L1507	Project Charter	授權、責任、目標	PACK 01；可合併／按需，非新增權威
+工件	SRC04:L1508	Outcome & Success Metrics	KPI、基準、目標及衡量方式	PACK 01；可合併／按需，非新增權威
+工件	SRC04:L1509	BRD	業務及組織需求	PACK 02；可合併／按需，非新增權威
+工件	SRC04:L1510	PRD	產品功能與使用者價值	PACK 02；可合併／按需，非新增權威
+工件	SRC04:L1511	SRS	功能及非功能需求	PACK 02；可合併／按需，非新增權威
+工件	SRC04:L1512	FRD / Functional Specification	具體系統行為	PACK 02；可合併／按需，非新增權威
+工件	SRC04:L1513	Feature Specification	單一可交付功能	PACK 02；可合併／按需，非新增權威
+工件	SRC04:L1514	Domain Glossary	Ubiquitous Language	PACK 02；可合併／按需，非新增權威
+工件	SRC04:L1515	Domain Model / Context Map	DDD Bounded Context	PACK 02；可合併／按需，非新增權威
+工件	SRC04:L1516	Business Ontology Specification	實體、關係、語義	PACK 02；可合併／按需，非新增權威
+工件	SRC04:L1517	Business Rules & Invariants	可驗證的領域限制	PACK 02；可合併／按需，非新增權威
+工件	SRC04:L1518	State & Action Model	合法狀態轉換與操作	PACK 02；可合併／按需，非新增權威
+工件	SRC04:L1519	AS-IS / TO-BE Workflow	業務流程改善	PACK 02（體驗與設計交叉引用）；可合併／按需，非新增權威
+工件	SRC04:L1520	User Journey / Story Map	使用者需求及切片	PACK 02（體驗與設計交叉引用）；可合併／按需，非新增權威
+工件	SRC04:L1521	BPMN / Process Model	流程、事件、角色	PACK 02（體驗與設計交叉引用）；可合併／按需，非新增權威
+工件	SRC04:L1522	UX Specification / Wireframes	互動行為與介面	PACK 02（體驗與設計交叉引用）；可合併／按需，非新增權威
+工件	SRC04:L1523	Agent Workflow Specification	工具、決策、人工核准	PACK 02（體驗與設計交叉引用）；可合併／按需，非新增權威
+工件	SRC04:L1524	TDD / TDDoc	特定技術方案	PACK 03；可合併／按需，非新增權威
+工件	SRC04:L1525	SAD	系統整體架構	PACK 03；可合併／按需，非新增權威
+工件	SRC04:L1526	HLD	元件與系統關係	PACK 03；可合併／按需，非新增權威
+工件	SRC04:L1527	LLD	介面、資料及實作細節	PACK 03；可合併／按需，非新增權威
+工件	SRC04:L1528	ADR / RFC	方案選擇、理由與取捨	PACK 03；可合併／按需，非新增權威
+工件	SRC04:L1529	API / Tool Contract	OpenAPI、MCP、輸入輸出	PACK 03（需求與治理交叉引用）；可合併／按需，非新增權威
+工件	SRC04:L1530	Data / Event Contract	Schema、品質及版本	PACK 03（需求與治理交叉引用）；可合併／按需，非新增權威
+工件	SRC04:L1531	Constitution / Engineering Standards	全域工程原則	PACK 03（需求與治理交叉引用）；可合併／按需，非新增權威
+工件	SRC04:L1532	NFR / Quality Attribute Spec	效能、可用性、可靠性	PACK 03（需求與治理交叉引用）；可合併／按需，非新增權威
+工件	SRC04:L1533	Security & Policy Specification	權限、威脅模型、禁止操作	PACK 03（需求與治理交叉引用）；可合併／按需，非新增權威
+工件	SRC04:L1534	`AGENTS.md` / Project Context	工程指令與文件索引	橫向 Context/Harness，PACK 03/04；可合併／按需，非新增權威
+工件	SRC04:L1535	Steering / Rules Files	持久化工程上下文	橫向 Context/Harness，PACK 03/04；可合併／按需，非新增權威
+工件	SRC04:L1536	`SKILL.md` / Agent Skills	專業工作流程與知識	橫向 Context/Harness，PACK 03/04；可合併／按需，非新增權威
+工件	SRC04:L1537	Tool / MCP Configuration	可用工具與系統整合	橫向 Context/Harness，PACK 03/04；可合併／按需，非新增權威
+工件	SRC04:L1538	Harness Policies / Hooks	自動驗證與執行控制	橫向 Context/Harness，PACK 03/04；可合併／按需，非新增權威
+工件	SRC04:L1539	Implementation Plan	技術路徑及交付順序	PACK 04；可合併／按需，非新增權威
+工件	SRC04:L1540	Slice / Story Specification	最小功能交付單元	PACK 04；可合併／按需，非新增權威
+工件	SRC04:L1541	Task Graph / Task Manifest	Agent 任務執行	PACK 04；可合併／按需，非新增權威
+工件	SRC04:L1542	Change Proposal / Delta Spec	Living Spec 演進	PACK 04；可合併／按需，非新增權威
+工件	SRC04:L1543	Technical Spike Record	不確定性、實驗及決策	PACK 04；可合併／按需，非新增權威
+工件	SRC04:L1544	Acceptance Specification	ATDD、BDD、Spec-to-Test	PACK 04（引用核准需求，Oracle 受保護）；可合併／按需，非新增權威
+工件	SRC04:L1545	Test Plan / Test Specification	測試範圍及策略	PACK 04（引用核准需求，Oracle 受保護）；可合併／按需，非新增權威
+工件	SRC04:L1546	Tests-as-Data / Test Oracles	獨立驗收契約	PACK 04（引用核准需求，Oracle 受保護）；可合併／按需，非新增權威
+工件	SRC04:L1547	Eval Specification / Dataset	EDD、Agent Evals	PACK 04（引用核准需求，Oracle 受保護）；可合併／按需，非新增權威
+工件	SRC04:L1548	Traceability & Evidence Report	需求到交付的證據鏈	PACK 04（引用核准需求，Oracle 受保護）；可合併／按需，非新增權威
+工件	SRC04:L1549	Release Plan / Go-live Checklist	正式交付	PACK 04；可合併／按需，非新增權威
+工件	SRC04:L1550	Deployment / Rollback Plan	風險控制	PACK 04；可合併／按需，非新增權威
+工件	SRC04:L1551	Operations Runbook	監控、事故及恢復	PACK 04；可合併／按需，非新增權威
+工件	SRC04:L1552	Handover / Enablement Pack	客戶接手與採用	PACK 04；可合併／按需，非新增權威
+工件	SRC04:L1553	Outcome & Learning Report	KPI、回饋、下一輪改善	PACK 04；可合併／按需，非新增權威
