@@ -502,17 +502,16 @@ if op == "pair":
     m2 = r["pocs"]["poc2"]["metrics"]
     out = {"verdict": r["verdict"], "matched": r["conditions"]["matched"],
            "metrics1": sorted(m1), "metrics2": sorted(m2),
+           "expected": sorted(bench.METRICS),
            "families": sorted(set(bench.METRICS.values())),
-           "deterministic": bool(m1["deterministic"] and m2["deterministic"]),
-           "subjective": m1["subjective_rating"],
-           "deltas": sorted(r["deltas"])}
+           "deterministic": m1["context_recovery"] == 1.0 and m2["context_recovery"] == 1.0,
+           "not_measured": r["pocs"]["poc1"]["not_measured"],
+           "completeness": m1["evidence_completeness"],
+           "deltas": len(r["deltas"])}
 elif op == "mismatch":
     r = bench.run_pair(Path(sys.argv[2]), seed=7, steps=6, second_seed=8)
     out = {"verdict": r["verdict"], "matched": r["conditions"]["matched"],
            "reason": r["reason"]}
-elif op == "subjective":
-    r = bench.run_pair(Path(sys.argv[2]), seed=7, steps=6, subjective=4)
-    out = {"verdict": r["verdict"], "rating": r["pocs"]["poc1"]["metrics"]["subjective_rating"]}
 print(json.dumps(out))
 """
 
@@ -4351,31 +4350,28 @@ class Harness:
     def case_ac018(self):
         rc, d, _ = self.bdrv("pair")
         rc_m, d_m, _ = self.bdrv("mismatch")
-        rc_s, d_s, _ = self.bdrv("subjective", "bench2")
+        expected = d.get("expected") or []
         pair_ok = (rc == 0 and d.get("verdict") == "COMPARED" and d.get("matched") is True
-                   and len(d.get("metrics1") or []) == 12
-                   and len(d.get("metrics2") or []) == 12
-                   and d.get("metrics1") == d.get("metrics2")
-                   and d.get("families") == ["cost", "quality", "subjective", "time"]
+                   and len(expected) == 12
+                   and d.get("metrics1") == expected and d.get("metrics2") == expected
+                   and d.get("families") == ["cost", "quality", "time"]
                    and d.get("deterministic") is True
-                   and d.get("subjective") is None
-                   and len(d.get("deltas") or []) >= 6)
+                   and d.get("not_measured") == ["regression_rate"]
+                   and abs(float(d.get("completeness") or 0) - 0.909091) < 1e-6
+                   and (d.get("deltas") or 0) >= 8)
         mismatch_ok = (rc_m == 0 and d_m.get("verdict") == "NOT_MEASURED"
                        and d_m.get("matched") is False)
-        subjective_ok = (rc_s == 0 and d_s.get("verdict") == "COMPARED"
-                         and d_s.get("rating") == 4)
-        self.record("SRC05:AC-018", pair_ok and mismatch_ok and subjective_ok,
+        self.record("SRC05:AC-018", pair_ok and mismatch_ok,
                     {"pair_verdict": d.get("verdict"),
                      "metrics": len(d.get("metrics1") or []),
                      "families": d.get("families"),
                      "deterministic": d.get("deterministic"),
-                     "subjective_default": d.get("subjective"),
-                     "deltas": len(d.get("deltas") or []),
+                     "not_measured": d.get("not_measured"),
+                     "completeness": d.get("completeness"),
+                     "deltas": d.get("deltas"),
                      "mismatch_verdict": d_m.get("verdict"),
-                     "mismatch_conditions_matched": d_m.get("matched"),
-                     "subjective_supplied": d_s.get("rating")},
-                    "paired two-PoC trial, twelve metrics, NOT_MEASURED on mismatched conditions")
-
+                     "mismatch_conditions_matched": d_m.get("matched")},
+                    "AMBP twelve metrics under matched conditions; regression_rate NOT_MEASURED")
 
     def tdrv(self, op, sub="t08"):
         script = self.work / "tdrv.py"

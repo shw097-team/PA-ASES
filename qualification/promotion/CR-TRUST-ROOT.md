@@ -1,29 +1,27 @@
-# CR · Trust-root promotion (expected old ead6f802d1198294fca76a2cb54f88726d0bac2a)
+# CR · Trust-root promotion (expected old e3523629514d0d958c31fb875e1f04e669b50437)
 
 This change request is a fast-forward of the protected `trust-root` branch.
 
-## Batch (R13 · exact set 221 -> 222 + promotion hardening)
+## Batch (R14 · AC-018 realignment to AMBP 04.6; exact set stays 222)
 
-1. New product candidate `5ea515463f2015ffa433809d59f5544d0696005c` (vN+29) adds
-   `check_aggregate()` to `src/pa_ases/assure.py`: every required check must bind an
-   exact SHA and a source into an aggregate digest; any missing binding is a HOLD, an
-   empty set is a HOLD.
-2. The trusted harness gains `SRC04:T29` (THIN and `PRODUCT_THIN` both 222): a complete
-   set passes with a stable 64-hex aggregate; a missing SHA, a missing source and an
-   empty set each HOLD with the exact missing entry.
-3. Promotion hardening (AUDIT-PROMOTION-PRIVILEGE F3/F4/F5):
-   - `b2/promotion/promote.py` requires `PAASES_ALLOW_BOOTSTRAP=1` for non-trust-root
-     entries, rejects a run that is not a new `qualification-trigger` dispatch, and
-     performs a post-run authoritative readback;
-   - `b2/promotion/guard.py` re-checks ruleset state, remote SHA and (optionally) the
-     bound run, writing `GUARD.json`.
-4. Bind `AUDIT-PROMOTION-PRIVILEGE.json` and `JQ-5D.json/md` into the protected tree.
-5. No change to the other 221 expectations, the frozen table, the spec, the fixtures or
-   the metamorphic negatives.
+1. New product candidate `62bdca1ec814d63e4eb716f8d488d72ab60ca153` (vN+30) rewrites
+   `src/pa_ases/bench.py` to record exactly the twelve AMBP comparison metrics:
+   outcome_success_rate, false_completion_rate, intent_drift, first_pass_acceptance,
+   self_repair_success, human_interventions, context_recovery, regression_rate,
+   execution_cost, wall_clock_duration, integration_overhead, evidence_completeness.
+   `regression_rate` has no baseline in this trial, so it is `null` and listed in
+   `not_measured`; `evidence_completeness` is computed from the measured fraction.
+2. The harness case `SRC05:AC-018` now asserts the exact twelve names, the three
+   families, determinism via context_recovery, the NOT_MEASURED regression_rate,
+   evidence_completeness 0.909091 and the mismatched-seed NOT_MEASURED verdict.
+3. `qualification/product/observed.json` is updated with the realigned observed record
+   (runner re-adjudication: ok, 224 checks).
+4. No change to the other 221 expectations, the exact set (222), the spec, the fixtures
+   or the metamorphic negatives.
 
 ## Mechanism
 
-verify manifest + evidence files + CR digest -> legal fast-forward (ead6f80 is an
+verify manifest + evidence files + CR digest -> legal fast-forward (e352362 is an
 ancestor of the target) -> disable ruleset 28907936 -> push -> restore the ruleset in
 `finally` -> authoritative readback -> dispatch the trusted workflow at `trust-root`
 -> every job must be success -> verify RESULT-MANIFEST (222 cases, 224 checks) ->
@@ -31,5 +29,5 @@ guard -> receipt.
 
 ## Rollback
 
-Restore `trust-root` to ead6f802d1198294fca76a2cb54f88726d0bac2a and keep the
-qualified candidate at 22aa32e86e81b3c35eb27b5b121a3dc93d60f582 (221 cases).
+Restore `trust-root` to e3523629514d0d958c31fb875e1f04e669b50437 and keep the
+qualified candidate at 5ea515463f2015ffa433809d59f5544d0696005c (222 cases, old metric set).

@@ -1534,15 +1534,16 @@
       "families": [
         "cost",
         "quality",
-        "subjective",
         "time"
       ],
       "deterministic": true,
-      "subjective_default": null,
-      "deltas": 8,
+      "not_measured": [
+        "regression_rate"
+      ],
+      "completeness": 0.909091,
+      "deltas": 11,
       "mismatch_verdict": "NOT_MEASURED",
-      "mismatch_conditions_matched": false,
-      "subjective_supplied": 4
+      "mismatch_conditions_matched": false
     },
     "SRC05:T08": {
       "same": {

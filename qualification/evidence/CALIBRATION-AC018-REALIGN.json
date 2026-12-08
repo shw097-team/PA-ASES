@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "CALIBRATION_LOCAL",
+  "generated_at": "2026-12-08T09:05:00+0800",
+  "scope": "product-thin",
+  "candidate_sha": "62bdca1ec814d63e4eb716f8d488d72ab60ca153",
+  "harness_cases": 222,
+  "verdict": "PASS",
+  "cases_passed": 222,
+  "realigned_case": {
+    "case_id": "SRC05:AC-018",
+    "exit": 0,
+    "observed": {
+      "pair_verdict": "COMPARED",
+      "metrics": 12,
+      "families": [
+        "cost",
+        "quality",
+        "time"
+      ],
+      "deterministic": true,
+      "not_measured": [
+        "regression_rate"
+      ],
+      "completeness": 0.909091,
+      "deltas": 11,
+      "mismatch_verdict": "NOT_MEASURED",
+      "mismatch_conditions_matched": false
+    },
+    "note": "metrics realigned to AMBP 04.6 twelve"
+  },
+  "environment": {
+    "os": "Windows",
+    "line_endings": "candidate materialised with LF normalisation"
+  }
+}
