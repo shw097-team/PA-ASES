@@ -614,6 +614,11 @@
       "bytes": 1426
     },
     {
+      "path": "evidence/PROMOTION-PR-R25.json",
+      "sha256": "3dea326f9da2c03bb56c4c952c5d06a412ab07c1340506705ebf094b717222ca",
+      "bytes": 1070
+    },
+    {
       "path": "evidence/PROMOTION-READINESS-R25.json",
       "sha256": "85eacf9c3b8501083d1cc6c6749d72b031f5963f92c1592415e83918175d9341",
       "bytes": 2397

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "PROMOTION_PR_R25",
+  "recorded_at_taipei": "2026-12-09T10:20:00+08:00",
+  "pr": {
+    "number": 10,
+    "url": "https://github.com/shw097-team/PA-ASES/pull/10",
+    "state": "open",
+    "head": "candidate-r25-mainline",
+    "head_sha": "3743fc746123deb536827c1307eb228a85b9d02b",
+    "base": "main",
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "commits": 1,
+    "additions": 16256,
+    "deletions": 57,
+    "changed_files": 195,
+    "merged": false
+  },
+  "subject": {
+    "candidate": "3743fc746123deb536827c1307eb228a85b9d02b",
+    "tree": "a19c5438bedc54a4191604c4f1f229f6e00e6fb0",
+    "identical_to": "5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e",
+    "run": 48127261693,
+    "scope": "product-r25-mainline"
+  },
+  "not_merged": true,
+  "handoff": "the authorised surface reviews and merges; the executor (promote_apply.py) performs the same steps mechanically",
+  "checks": "0 check runs on the candidate SHA at readback time; pa-ase/qualified is not yet a required status check",
+  "verdict": "PROMOTION_PR_OPEN"
+}
