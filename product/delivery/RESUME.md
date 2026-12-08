@@ -193,3 +193,10 @@
 - 以 main 為父、保留 main 的 `.github` 與 `receipt-unpacked`，疊加合格產品 → `9cdf10a`（tree `cb9f405…`），差異 192 檔、+16,254／−15、**0 刪除**、**0 workflow 變更**。
 - 受保護 run `48135657381`（scope `product-r25-delivery`）**PASS**：226 案、trace 291、product_subject 全 true、J1–J4 true、J5 待簽。
 - 已開 **PR #11**（open，未合併）；#10 已關閉並留說明。公開 head：`4f4950d`。
+
+
+## R25 續十八（2026-12-09）— 交付 PR 的產品身分證明
+- 以 `9cdf10a`（PR #11）建置 → `content_digest a13dfaeff24bfb3b74bdb8c23cfad9f726fbe2ce04fb74e51bd39f5958eac845`，與合格主體 `3743fc7` 的建置**完全相同**、135 檔。
+- 三者差異僅 `.github/`、`receipt-unpacked/`、`tasks.md`，**不影響產品內容**；且 `9cdf10a` 本身已有受保護 run `48135657381` PASS。
+- 重驗：PR #11 仍 open、mergeable、head `9cdf10a`；PR #10 已 closed。
+- 證據 `evidence/DELIVERY-CONTENT-IDENTITY-R25.json`。公開 head：`29adf45`。
