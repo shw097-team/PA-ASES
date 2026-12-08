@@ -1,38 +1,46 @@
-# 結案報告（現況）
+# 結案報告（D18，R23）
 
-**未達 CLOSED（PARTIAL）。**
+**未達 CLOSED（PARTIAL / HOLD）。**
+
+## 1. 現況
 
 | 項 | 值 |
 |---|---|
-| 正式受保護 verdict | **226/291**（run `47958454241`，228/228 checks） |
+| 正式 verdict | **226/291**（run `47958454241` attempt 1，228 checks = 226+2） |
 | trust-root | `fb7c1a6c18c3cd5935067404e375d32cc0eecdbd` |
-| 產品候選 | `79850e1`（session-2026-12-07-flat-v33） |
-| ruleset 28907936 | `active`（每次升格停用→推送→finally 恢復→權威讀回） |
-| 剩餘 | **65 案**（0 UNRESOLVED） |
-| JQ 五維合取 | **NOT_PASS**（OVE NOT_MEASURED；RCV/IAQA/GACA/EIFS PARTIAL） |
+| 產品候選 | `79850e1ecb96fc270e0a7a1943a74a8954001c34` |
+| 剩餘 | 65（0 UNRESOLVED；AGG 2 / EVID 12 / EXCL 2 / ELSEWHERE 20 / HOST 6 / HUMAN 15 / PARTIAL 8） |
+| tasks.md | 工作副本 **0/12**；main 9/12 為過期勾選，無退出證據 |
+| JQ 五維 | **NOT_PASS**（OVE NOT_MEASURED；RCV/IAQA/GACA/EIFS PARTIAL） |
+| Required Check | `pa-ase/qualified` **MISSING**（ruleset 無 required_status_checks） |
+| 公開交付分支 | `cac44f1`（PR #8 open，head 同步） |
 
-## 本輪鏈（R13–R19）
-- SRC04:T29 required-check aggregate binding；AC09 預埋缺陷修補；SRC04:T21 producer／enforcement；PB-G08 四 PACK／profiles 邊界；SRC05:G0 能力雙支撐矩陣。
-- R14 將 AC-018 對齊 AMBP 04.6 十二指標（regression_rate 明確 NOT_MEASURED）。
-- R15 起每次升格以 `guard.py` 驗 ruleset/SHA/run；G10 以 18 項 binding 檢查成立。
-- R19 曾將 main 的 tasks.md 標成 9/12；R20 稽核顯示 0/12 具退出證據，工作副本維持 0/12，main 待同步。
+## 2. R20–R23 鏈
 
-## 剩餘分類（逐案見 CLOSED-CHECKLIST.md）
-- **AGGREGATE_PENDING（2）**：`SRC05:G3`、`SRC05:G8`
-- **EVIDENCE_AVAILABLE（12）**：`SRC04:T20`、`SRC05:G1`、`SRC05:T17`、`SRC06:G-INDEPENDENCE`、`SRC06:G-EVIDENCE`、`SRC06:G-UX`、`SRC06:T-DENY`、`SRC06:T-INDEP`、`SRC06:T-UX`、`SRC06:T-CI`、`CTRL01:G10`、`CTRL01:AC03`
-- **EXCLUDED_SCOPE（2）**：`SRC06:G-LIVE`、`SRC06:T-Q-PAPER`
-- **EXECUTED_ELSEWHERE（20）**：`SRC06:G-BASELINE`、`SRC06:G-VERIFY`、`SRC06:G-RECOVERY`、`SRC06:G-QUANT`、`SRC06:G-SEM`、`SRC06:G-CROSS`、`SRC06:G-OPS`、`SRC06:T-SOURCE`、`SRC06:T-WRITER`、`SRC06:T-RECOVERY`、`CTRL01:PB-G07`、`CTRL01:PB-G09`、`CTRL01:PB-G10`、`CTRL01:BX01`、`CTRL01:BX02`、`CTRL01:BX03`、`CTRL01:BX08`、`CTRL01:BX09`、`CTRL01:G02`、`CTRL01:AC07`
-- **HOST_REQUIRED（6）**：`SRC05:T10`、`SRC06:T-SURFACE`、`CTRL01:PB-G04`、`CTRL01:G03`、`CTRL01:G06`、`CTRL01:AC04`
-- **HUMAN_REQUIRED（15）**：`SRC04:T07`、`SRC04:T22`、`SRC06:G-PROVIDER`、`SRC06:G-PILOTS`、`SRC06:G-RELEASE`、`SRC06:T-JQ`、`SRC06:T-PIN`、`SRC06:T-LEGACY`、`SRC06:T-PILOTS`、`CTRL01:PB-G01`、`CTRL01:PB-G03`、`CTRL01:PB-G05`、`CTRL01:G01`、`CTRL01:G05`、`CTRL01:G07`
-- **PARTIAL_EVIDENCE（8）**：`SRC05:G4`、`SRC05:GQ`、`SRC05:GS`、`SRC06:G-INTENT`、`SRC06:G-HOST`、`CTRL01:PB-G02`、`CTRL01:BX07`、`CTRL01:G04`
+- **R20**：獨立重判 226/226；公開 guard 13/13；status 24→0；slice audit 0/12；65 案 dossier；Codex plugin byte-identical；交付 roundtrip 8/8。
+- **R21**：JQ 簽署包修正（215→226、錯誤 hash）；determinism 實驗（原 CR 需改 harness，未套用）。
+- **R22**：JQ packet 綁定 17/17；dossier 重驗 10/10；provenance 7/7；啟動器缺漏修正；D 矩陣改為需 `functional_evidence`（11/3/4）。
+- **R23**：artifact 下載與 32/32 binding；交付分支推送；`content_digest` 穩定身分（226 案全過）；W1 qualified-check 工具與實測（Maker 無 workflow/checks 權限）；安裝版繁中入口實測（BOM 修正）；`verify_all` 5/5；O2D 協議凍結（0 trials，NOT_MEASURED）。
 
-## 唯一決定性外部項
-1. **JQ 五維獨立裁決**（Maker 以外身分；見 `delivery/JQ-5D.md`）— 目前 OVE 無 baseline A/B、GACA 無獨立 admin 身分。
-2. 真宿主 6 案（Chat／Work／Codex 實機 install／trigger／readback）。
-3. Owner 見證 15 案與獨立裁決 12 案。
-4. 聚合 2 案（SRC05:G3／G8）待全部 domain AC 收斂。
+## 3. 機器證據
 
-## 已建立的機器保證
-- 每次升格：manifest／CR digest、fast-forward only、ruleset 恢復、run+jobs+manifest 綁定、guard、receipt。
-- 文件一致性：`delivery/tools/status_consistency.py` 對 current-state 行檢查 count／run／SHA／checks，現為 CONSISTENT。
-- 產品文件：JQ-5D、D10-SCOPE-DECISION、AUDIT-PROMOTION-PRIVILEGE、BINDINGS-R18。
+- `BINDINGS-R22.json`（32/32）、`ARTIFACT-CONSUME-R22.json`
+- `CALIBRATION-R20-LOCAL.json`、`CALIBRATION-R22-LOCAL.json`、`CONTENT-IDENTITY-R23.json`
+- `STATUS-DRIFT-R20.json`（24）→ `STATUS-DRIFT-R20-POST.json`（0）
+- `SLICE-EXIT-AUDIT.json`（0/12）、`ADJUDICATION-DOSSIER.json`（65/0 gaps）
+- `JQ-PACKET-CHECK.json`（17/17）、`DOSSIER-CHECK.json`（10/10）、`PROVENANCE-R22.json`（7/7）
+- `GUIDE-CHECK.json`（6/6）、`DELIVER-R22-LOCAL.json`（8/8）、`DOC-EXEC-R23.json`（安裝版實測）
+- `W1-REQUIRED-CHECK-STATE.json`、`W1-CHECKRUN-PROBE.json`
+- `O2D-REGISTRY-R23.json`、`O2D-REPORT-R23.json`（NOT_MEASURED）
+
+## 4. 未完成（真實外部條件）
+
+1. 受保護升格需獨立管理面；Maker token 仍具 repo admin（F1），不得代行。
+2. 平台 `pa-ase/qualified` 需 workflow 部署與 main ruleset 設定。
+3. JQ 五維需 Maker 以外身分簽署；OVE 需核准 fixture 與獨立判分。
+4. Chat／Work 需 Owner 實機私裝與真功能觸發。
+5. tasks.md 需同步為真實狀態或補齊退出證據。
+
+## 5. 判定
+
+`PRODUCT_QUALIFIED → DELIVERED → CLOSED` 均未成立。不得以合併 PR、CI 綠燈、本地 226 或工具 PASS 代替正式資格。保留 LKG、raw、失敗歷史與 RESUME，等待 Owner／獨立權威的必要操作。
