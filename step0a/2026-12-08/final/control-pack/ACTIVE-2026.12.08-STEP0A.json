@@ -18,9 +18,9 @@
   },
   "active": {
     "control_pack": {
-      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\控制包 ＋ 薄 PROMPT\\PA-ASES_施工實作_ODD-SDD_工作流控制包_r3.md",
-      "sha256": "bbbde6b99f2290a6ce99257e0136de4b985c41566db46f3f25a8a58f91538425",
-      "version": "2026.12.08-r3"
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\控制包 ＋ 薄 PROMPT\\PA-ASES_施工實作_ODD-SDD_工作流控制包_r3.1.md",
+      "sha256": "4b3bb7c192b7a5a17010ea91e0fee1832777fb2f064b4a258a3095ea745aafc1",
+      "version": "2026.12.08-r3.1"
     },
     "goal": {
       "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\控制包 ＋ 薄 PROMPT\\PA-ASES_新SESSION_GOAL.md",
@@ -29,7 +29,7 @@
     },
     "thin_prompt": {
       "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\控制包 ＋ 薄 PROMPT\\PA-ASES_新SESSION_啟動薄PROMPT.md",
-      "sha256": "a7158229b12d4e5456be537aa84d29eb01aba37b76a78dba4e878264f6a851d9",
+      "sha256": "a6754721bf9735dd09d54775b71a66386bce66461e5bf97d96fd0dc603aa1965",
       "form": "ACTIVE_FORM (points to active paths)"
     },
     "delivery_mirror": {
@@ -51,5 +51,18 @@
     "A05 formal promotion and pa-ase/qualified required-check deployment still need an isolated authorized management surface",
     "A08 b2/READINESS.md manifest mismatch still needs authoritative cause, approval and readmission",
     "ACTIVE-TARGET.json pb=BOOTSTRAP_READY vs ACTIVE-TARGET.md PRE_BOOTSTRAP_HOLD must be reconciled in W0 without rewriting indicators"
-  ]
+  ],
+  "r31_repair": {
+    "status": "APPLIED",
+    "old_r3": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_backups\\PA-ASES_control-pre-r3.1-2026.12.08\\PA-ASES_施工實作_ODD-SDD_工作流控制包_r3.md",
+    "old_r3_sha256": "bbbde6b99f2290a6ce99257e0136de4b985c41566db46f3f25a8a58f91538425",
+    "new_r3.1_sha256": "4b3bb7c192b7a5a17010ea91e0fee1832777fb2f064b4a258a3095ea745aafc1",
+    "items": [
+      "W0 continuation",
+      "A05/A08/F2 trust landing",
+      "W2-W3 product implementation",
+      "W4 qualification/evidence",
+      "W5 completion"
+    ]
+  }
 }

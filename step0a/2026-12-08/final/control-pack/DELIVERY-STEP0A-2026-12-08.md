@@ -64,4 +64,4 @@ T1–T6 已執行；本次修補不再把 AMBP 正式落盤延後至 W0。
 
 ## 7. 公開上推
 
-已推送至 `https://github.com/shw097-team/PA-ASES` 的 `step0a/repair-2026-12-08`。功能包 commit `612e4d5`；遠端 clone 逐檔核對 AMBP manifest **158／158**，無 MISSING／hash mismatch。`main`／`trust-root` 未變。後續 docs-only 狀態 commit 可能使 head 前進，以 `git log -1` 為準。
+已推送至 `https://github.com/shw097-team/PA-ASES` 的 `step0a/repair-2026-12-08`。功能包 commit `612e4d5`；最終 head `b5cac36`；遠端 clone 逐檔核對 AMBP manifest **158／158**，無 MISSING／hash mismatch。`main`／`trust-root` 未變。

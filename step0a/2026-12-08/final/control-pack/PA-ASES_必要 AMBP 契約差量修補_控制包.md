@@ -1,6 +1,6 @@
 # PA-ASES｜必要 AMBP 契約差量修補_控制包
 
-版本：**2026.12.08-STEP0A-r2**｜同一 Mission：`PA-ASES-NATIVE-CONSTRUCTION`｜宿主：GPT APP Native Codex Local｜階段：STEP 0A（修補編制，非產品施工）
+版本：**2026.12.08-STEP0A-r2**｜同一 Mission：`PA-ASES-NATIVE-CONSTRUCTION`｜宿主：GPT APP Native Codex Local｜階段：STEP 0A（修補＋正式落盤；非產品施工）
 
 本包是《PA-ASES_STEP0_AMBP_控制包_GOAL_修補方案》（2026.12.08-STEP0-r2，下稱 S）的薄型執行入口。S 承載 R24 根因、A01–08 契約候選、CP-R24-01–08 精確修補及驗證細節；本包只管 Goal、任務路由、委派與退出，不複製 S 或原工程治理。依 Owner 此次指定，以 Native Codex 執行原規劃的 0A 編制，由同一唯一 Writer 落盤合法差量；不是另開 AMBP-REPAIR Mission、重做 PB 或開始 W1–W5。
 
