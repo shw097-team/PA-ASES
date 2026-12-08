@@ -1,23 +1,30 @@
 {
   "schema_version": 1,
   "kind": "PROMOTION_READINESS_R25",
-  "recorded_at_taipei": "2026-12-09T05:45:00+08:00",
+  "recorded_at_taipei": "2026-12-09T06:40:00+08:00",
   "tool": "product/delivery/tools/promote_safe.py",
-  "tool_tests": "product/delivery/tools/tests/test_promote_safe.py 9/9 (recorded in PROMOTE-SAFE-PREP.md)",
-  "candidate": "5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e",
-  "run": 48105580467,
-  "main_current": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
-  "fast_forward_possible": false,
+  "subject": {
+    "candidate": "3743fc746123deb536827c1307eb228a85b9d02b",
+    "run": 48127261693,
+    "scope": "product-r25-mainline",
+    "tree_sha": "a19c5438bedc54a4191604c4f1f229f6e00e6fb0",
+    "identical_tree_to": "5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e"
+  },
+  "ancestry": {
+    "main": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+    "candidate_parent_is_main": true,
+    "fast_forward_possible": true,
+    "root_cause_of_earlier_block": "candidate history root 78f34ea differs from main root 552040e; the mainline candidate re-parents the identical tree onto main"
+  },
   "run_1_current_state": {
     "exit": 1,
     "schema_version": 1,
     "kind": "PROMOTE_SAFE_VERDICT",
-    "candidate_sha": "5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e",
-    "run_id": 48105580467,
-    "attempt": 1,
+    "candidate_sha": "3743fc746123deb536827c1307eb228a85b9d02b",
+    "run_id": 48127261693,
+    "attempt": "1",
     "verdict": "NO_GO",
     "reasons": [
-      "CANDIDATE_NOT_ANCESTOR",
       "REQUIRED_CHECK_NOT_ENFORCED",
       "REQUIRED_CHECK_NOT_SUCCESS",
       "REQUIRED_CHECK_SOURCE",
@@ -29,18 +36,17 @@
     "exit": 0,
     "schema_version": 1,
     "kind": "PROMOTE_SAFE_VERDICT",
-    "candidate_sha": "5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e",
-    "run_id": 48105580467,
-    "attempt": 1,
+    "candidate_sha": "3743fc746123deb536827c1307eb228a85b9d02b",
+    "run_id": 48127261693,
+    "attempt": "1",
     "verdict": "GO",
     "reasons": [],
     "no_protection_stop": true
   },
-  "real_blockers": {
-    "required_check": "pa-ase/qualified is not deployed/enforced; no trusted success on the exact subject",
-    "ancestry": "main 4652d8d is not an ancestor of candidate 5a4fa07; a fast-forward is impossible, a merge/rebuild path is required",
-    "authority": "promotion must run on the isolated management surface"
-  },
-  "verdict": "NO_GO_UNTIL_CHECK_AND_MERGE_PATH",
-  "note": "No network, no credentials, no ruleset change. The tool only verifies and plans."
+  "remaining_blockers": [
+    "pa-ase/qualified not deployed/enforced on the exact subject",
+    "promotion must run on the isolated management surface"
+  ],
+  "verdict": "NO_GO_ONLY_REQUIRED_CHECK",
+  "note": "Ancestry is resolved; the only remaining machine blocker is the platform required check."
 }

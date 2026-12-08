@@ -575,8 +575,8 @@
     },
     {
       "path": "evidence/PROMOTION-READINESS-R25.json",
-      "sha256": "7aec98d8236467c2ad153d1b6dde45ebb775709782555b0af4340abdf2040b45",
-      "bytes": 1700
+      "sha256": "2232a2d0775b272d3ef7ffb9e453d7f13eb7bcad736b5db8475fc8e206cce078",
+      "bytes": 1786
     },
     {
       "path": "evidence/PROMOTION-RECEIPT-195.json",
@@ -759,6 +759,11 @@
       "bytes": 2545
     },
     {
+      "path": "evidence/QUALIFICATION-R25-MAINLINE.json",
+      "sha256": "3d1129a3892413ff783cc455413a19152d21231d2f29f161e1c93b55236d87a0",
+      "bytes": 2448
+    },
+    {
       "path": "evidence/QUALIFICATION-R25-TASKREF-FINAL.json",
       "sha256": "6d8a8bdee995f46ea79f8a45c00dc7eefdb797f099beab10144e309c640a61ca",
       "bytes": 2717
@@ -825,8 +830,8 @@
     },
     {
       "path": "evidence/RELEASE-GATE-R25.json",
-      "sha256": "6cee7a85f5eb1159162545b021c480705778ea36490d84c0bf030f4ef2987640",
-      "bytes": 13424
+      "sha256": "0a4d1f65195e3240d423022a9c8ec2970948efb94d03e2e94ef2f8a551d3e9a4",
+      "bytes": 13580
     },
     {
       "path": "evidence/REMAINING-ADJUDICATION.json",

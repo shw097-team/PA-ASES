@@ -134,3 +134,11 @@
 - exit 已 ACCEPTED 但上游被 S05 阻擋：**S07、S08、S10、S11**。
 - 自身 exit 未成立：**S04（AC03/AC04）、S05（AC07）、S12（BX03/BX07）**。
 - 結論：main 的 tasks.md 9/12 **無退出證據支撐**；工作副本 0/12 為正確現況（F-R20-07 維持 OPEN）。
+
+
+### 更新（2026-12-09 06:40）：分叉已解，僅剩 required check
+
+- 已建立 **mainline-aligned 候選** `3743fc746123deb536827c1307eb228a85b9d02b`（branch `candidate-r25-mainline`）：樹與 `5a4fa07` **完全相同**（tree `a19c543…`），但父提交為 main `4652d8d`。
+- 受保護 run `48127261693`（scope `product-r25-mainline`）**PASS**：226 案、trace 291、product_subject required/ok/required_checks_ok 全 true、J1–J4 true。證據 `evidence/QUALIFICATION-R25-MAINLINE.json`。
+- `promote_safe` 以新候選重跑：**ancestor=true、fast-forward 可行**；NO_GO 僅剩 `REQUIRED_CHECK_NOT_ENFORCED/NOT_SUCCESS/SOURCE/SUBJECT`。加上 required check 後即 **GO**（`evidence/PROMOTION-READINESS-R25.json`）。
+- 根因：候選歷史根 `78f34ea` 與 main 根 `552040e` 不同（無共同祖先），故原本無法 fast-forward；以「同樹重掛父提交」解決，未改任何產品內容。

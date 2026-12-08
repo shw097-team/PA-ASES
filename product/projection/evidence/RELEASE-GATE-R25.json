@@ -4,9 +4,11 @@
   "recorded_at_taipei": "2026-12-09T03:00:00+08:00",
   "rule": "FAIL-CLOSED: a gate is PASS only when its evidence is complete AND an authorised independent adjudicator has signed it. Self-report, task ticks, empty, stale, skipped or missing evidence are FAIL.",
   "candidate": {
-    "sha": "5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e",
-    "run": 48105580467,
-    "scope": "product-r25-vnext",
+    "sha": "3743fc746123deb536827c1307eb228a85b9d02b",
+    "run": 48127261693,
+    "scope": "product-r25-mainline",
+    "identical_tree_to": "5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e",
+    "note": "same tree a19c543, re-parented on main so promotion can fast-forward",
     "protected_verdict": "PASS",
     "cases": 226
   },

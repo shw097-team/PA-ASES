@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "kind": "PRODUCT_QUALIFICATION_R25_MAINLINE",
+  "recorded_at_taipei": "2026-12-09T06:35:00+08:00",
+  "subject": {
+    "candidate_sha": "3743fc746123deb536827c1307eb228a85b9d02b",
+    "branch": "candidate-r25-mainline",
+    "scope": "product-r25-mainline",
+    "tree_sha": "a19c5438bedc54a4191604c4f1f229f6e00e6fb0",
+    "identical_tree_to": "5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e",
+    "parent": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+    "purpose": "same qualified tree, parented on main so promotion can fast-forward"
+  },
+  "run": {
+    "id": 48127261693,
+    "attempt": "1",
+    "event": "repository_dispatch",
+    "conclusion": "success",
+    "trusted_ref": "shw097-team/PA-ASES/.github/workflows/qualification-trigger.yml@refs/heads/main",
+    "trusted_harness_sha256": "8534a4454227e8a6cfa9eb8e0ebf28528ddb6b76f93ccc8eeb5c5b13b69b20ff"
+  },
+  "result": {
+    "verdict": "PASS",
+    "cases": 226,
+    "required_checks": {
+      "candidate_map": true,
+      "metamorphic": true,
+      "trace_integrity": true,
+      "structural": true,
+      "behaviour": true,
+      "extended_calibration": true,
+      "product_subject": true
+    },
+    "product_subject": {
+      "required": true,
+      "ok": true,
+      "required_checks_ok": true
+    },
+    "jq": {
+      "J1_exact_set": true,
+      "J2_oracle_immutable": true,
+      "J3_raw_adjudication": true,
+      "J4_required_checks": true,
+      "J5_independent_authority": "PENDING_INDEPENDENT_SIGNOFF"
+    },
+    "trace_integrity": {
+      "ok": true,
+      "checks": {
+        "count_291": true,
+        "unique": true,
+        "required_columns": true,
+        "links_resolve": true,
+        "phases_resolve": true,
+        "expected_matches_frozen": true
+      },
+      "cases": 291,
+      "links": 324,
+      "phases": 291,
+      "drift": []
+    }
+  },
+  "artifacts": {
+    "candidate-result": {
+      "bytes": 6081,
+      "sha256": "87c4364a4ad98a1aff86d3bfb1adb17d434d921525c8f399fccad809cf61d3cb"
+    },
+    "product-subject": {
+      "bytes": 17235798,
+      "sha256": "fba7a3c1f706a0098e27d8e64f44600cdcb38167e052955983c61ba4407d3a0f"
+    },
+    "attested-result": {
+      "bytes": 6081,
+      "sha256": "c342e791a0044bc4e129751f4211ff2fe7f286b0056214ee5ede22340aa1346f"
+    }
+  },
+  "verdict": "PRODUCT_SCOPE_226_PASS_MAINLINE",
+  "limitations": [
+    "J5 independent authority pending",
+    "65 cases remain",
+    "required check not deployed"
+  ]
+}
