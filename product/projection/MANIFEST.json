@@ -9,6 +9,11 @@
       "bytes": 4028
     },
     {
+      "path": "evidence/AC-QS-MAPPING-R25.json",
+      "sha256": "dc46582baaca0cd3a32cef377fd93436fb3898640bf72bad8f2ad9a7aae93d32",
+      "bytes": 7620
+    },
+    {
       "path": "evidence/AC-TEST-MATRIX-R25.json",
       "sha256": "01223088b7c4f7e6a29d36b2ec2389d50aabad0c61dac78e53a21d7b85fbc891",
       "bytes": 10410
@@ -210,13 +215,13 @@
     },
     {
       "path": "evidence/CASE-DOCKET-R25.json",
-      "sha256": "4bb16067d693afcf1e10852f483a1055e5301a0d5bc6a7b4b802938de81851a1",
-      "bytes": 85315
+      "sha256": "b857248cfbd1340d0bb63913bc79fff71c5cb345330f61e901f53c4e9dd530a3",
+      "bytes": 86075
     },
     {
       "path": "evidence/CASE-DOCKET-R25.md",
-      "sha256": "67088044f73996e3559186ceae8c7860d8b18a3223a9ea03fa577e4f43c0153c",
-      "bytes": 37744
+      "sha256": "5da2cc3c60111f548e3b307dda8d1be878e08fb4141ee91c40224c332bd9a62d",
+      "bytes": 37979
     },
     {
       "path": "evidence/CHANGE-REQUEST-determinism-r21.md",
@@ -374,6 +379,11 @@
       "bytes": 1506
     },
     {
+      "path": "evidence/FINDINGS-CLOSURE-R25.json",
+      "sha256": "0006b262fba28ed1988e0a4ab0f1d88bd9a442e5779876bb851f304e1daa2931",
+      "bytes": 5562
+    },
+    {
       "path": "evidence/FINDINGS-R20.md",
       "sha256": "026cc3c229c6af0b5cbf70ec8eb03c9be9c45acbd349cea266297b8f2417357f",
       "bytes": 3687
@@ -422,6 +432,11 @@
       "path": "evidence/HOST-PROBE-CODEX.json",
       "sha256": "d5631ac89a56df2e2127aa0fb12ed9a541c83541ccbb3d55482a3d53f5d825c6",
       "bytes": 1858
+    },
+    {
+      "path": "evidence/HOST-TRIGGER-OUTPUT-R25.json",
+      "sha256": "d16b5a807fa4ff3523b1e03092c5d3742759ca2a22361e89a2431d531a063e36",
+      "bytes": 5263
     },
     {
       "path": "evidence/INSTALL-VERIFY-R25-TASKREF.json",
@@ -1002,6 +1017,11 @@
       "path": "evidence/W0-READBACK-2026-12-08.md",
       "sha256": "1f8f12ab0434dc429eff1ace9377366e59ad6c1cae10aea042b276e6be8ef361",
       "bytes": 5515
+    },
+    {
+      "path": "evidence/W0-RECONCILIATION-R25.json",
+      "sha256": "c68d51fb12593150be9d4f0d60e108150b3799e34eae1b74c7c314d508086f6e",
+      "bytes": 2755
     },
     {
       "path": "evidence/W1-CHECKRUN-PROBE.json",

@@ -217,10 +217,10 @@
       "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
       "evidence": [
         {
-          "ref": "evidence/JQ-5D-R25.json",
+          "ref": "evidence/AC-QS-MAPPING-R25.json",
           "exists": true,
-          "bytes": 4460,
-          "sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8"
+          "bytes": 7620,
+          "sha256": "dc46582baaca0cd3a32cef377fd93436fb3898640bf72bad8f2ad9a7aae93d32"
         },
         {
           "ref": "evidence/o2d-v1/report.json",
@@ -236,8 +236,8 @@
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "paper-scope Q evidence and O2D measurements exist; live scope is excluded by D10 without an approved scope-exclusion CR",
-      "close_condition": "approved-scope AC-Q mapping plus CR-05 status signoff"
+      "residual_gap": "all 11 AC-Q cases are ACCEPTED in the protected run; live scope stays excluded by D10 and still needs an approved scope-exclusion CR (CR-05)",
+      "close_condition": "scope exclusion CR plus independent quant verifier signoff"
     },
     {
       "case_id": "SRC05:GS",
@@ -252,6 +252,12 @@
       "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
       "evidence": [
         {
+          "ref": "evidence/AC-QS-MAPPING-R25.json",
+          "exists": true,
+          "bytes": 7620,
+          "sha256": "dc46582baaca0cd3a32cef377fd93436fb3898640bf72bad8f2ad9a7aae93d32"
+        },
+        {
           "ref": "evidence/o2d-v1/report.json",
           "exists": true,
           "bytes": 2532,
@@ -262,17 +268,11 @@
           "exists": true,
           "bytes": 3510,
           "sha256": "a86a0a4f6120009a47f138fe05586bc4748e24e87681fe39fb9fe3783380f39e"
-        },
-        {
-          "ref": "evidence/JQ-5D-R25.json",
-          "exists": true,
-          "bytes": 4460,
-          "sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8"
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "semantic evidence measured; identity/ontology/policy/restore per-AC mapping needs formal adjudication and CR-06 status",
-      "close_condition": "approved-scope AC-S mapping plus CR-06 status signoff"
+      "residual_gap": "all 11 AC-S cases are ACCEPTED in the protected run; identity/ontology/policy/restore per-AC adjudication and CR-06 remain",
+      "close_condition": "independent semantic adjudication plus CR-06 status"
     },
     {
       "case_id": "SRC05:G8",
@@ -567,15 +567,21 @@
           "sha256": "5bea97ba28980159793402a2788dfb5a1c0b684910f9a0ea047d5c792041a822"
         },
         {
+          "ref": "evidence/FINDINGS-CLOSURE-R25.json",
+          "exists": true,
+          "bytes": 5562,
+          "sha256": "0006b262fba28ed1988e0a4ab0f1d88bd9a442e5779876bb851f304e1daa2931"
+        },
+        {
           "ref": "evidence/CASE-DOCKET-R25.json",
           "exists": true,
-          "bytes": 85015,
-          "sha256": "18a3929e7096ec0349da3a76536ccbf33008a0ee3e27ed51fa71b25e606ed306"
+          "bytes": 85315,
+          "sha256": "4bb16067d693afcf1e10852f483a1055e5301a0d5bc6a7b4b802938de81851a1"
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "candidate/asset/subject/scope/oracle/run/attempt bindings evidenced; open findings closure still pending",
-      "close_condition": "open-finding closure record + independent adjudication"
+      "residual_gap": "candidate/asset/subject/scope/oracle/run/attempt bindings evidenced; 12/14 findings closed with references, 2 remain open by external dependency",
+      "close_condition": "closure of F-R20-07 and F-R20-08 + independent adjudication"
     },
     {
       "case_id": "SRC06:G-PROVIDER",
@@ -641,10 +647,16 @@
           "exists": true,
           "bytes": 1976,
           "sha256": "3784fbea367c631f671ec6964af6aa5cb5e6d4e91a9087c312cf4ca8aff372d5"
+        },
+        {
+          "ref": "evidence/W0-RECONCILIATION-R25.json",
+          "exists": true,
+          "bytes": 2755,
+          "sha256": "c68d51fb12593150be9d4f0d60e108150b3799e34eae1b74c7c314d508086f6e"
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "checkpoint resume, unknown reconciliation and failure-record retention evidenced; W0 original baselining needs adjudication",
+      "residual_gap": "W0 artifacts/hashes, raw recompare MATCH 226/226, UNKNOWN reconcile-first and failure-record identity all recorded; independent signoff absent",
       "close_condition": "independent adjudicator confirms recovery semantics"
     },
     {
@@ -2001,6 +2013,12 @@
       "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
       "evidence": [
         {
+          "ref": "evidence/HOST-TRIGGER-OUTPUT-R25.json",
+          "exists": true,
+          "bytes": 5263,
+          "sha256": "d16b5a807fa4ff3523b1e03092c5d3742759ca2a22361e89a2431d531a063e36"
+        },
+        {
           "ref": "evidence/CHAT-COMPILER-NATIVE-R25.json",
           "exists": true,
           "bytes": 2547,
@@ -2020,7 +2038,7 @@
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "each host's functional trigger and output recorded; trigger->output binding needs adjudication",
+      "residual_gap": "each host now has an explicit trigger->output->verification binding; independent adjudication absent",
       "close_condition": "per-host trigger/output adjudication"
     },
     {

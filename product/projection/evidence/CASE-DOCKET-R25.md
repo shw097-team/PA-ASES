@@ -57,17 +57,17 @@
 - 權威錨點：`SRC05:L858`（REQ-016 → OUT07，產品 gate）
 - 凍結預期：當前批准 scope 的 domain AC 全過；paper/live 各自專屬證據；CR-05 不得假裝關閉
 - 前置：independent quant verifier：AC-Q01–Q11
-- 證據（齊備）：`evidence/JQ-5D-R25.json`；`evidence/o2d-v1/report.json`；`evidence/D10-SCOPE-DECISION.json`
-- 殘餘缺口：paper-scope Q evidence and O2D measurements exist; live scope is excluded by D10 without an approved scope-exclusion CR
-- 關閉條件：approved-scope AC-Q mapping plus CR-05 status signoff
+- 證據（齊備）：`evidence/AC-QS-MAPPING-R25.json`；`evidence/o2d-v1/report.json`；`evidence/D10-SCOPE-DECISION.json`
+- 殘餘缺口：all 11 AC-Q cases are ACCEPTED in the protected run; live scope stays excluded by D10 and still needs an approved scope-exclusion CR (CR-05)
+- 關閉條件：scope exclusion CR plus independent quant verifier signoff
 
 ## SRC05:GS · GATE · PARTIAL_EVIDENCE
 - 權威錨點：`SRC05:L859`（REQ-017 → OUT07，產品 gate）
 - 凍結預期：當前批准 scope 的 domain AC 全過；identity/ontology/policy/restore 明確；CR-06 不得假裝關閉
 - 前置：independent semantic verifier：AC-S01–S11
-- 證據（齊備）：`evidence/o2d-v1/report.json`；`evidence/D01-D18-R25.json/D01-D18.json`；`evidence/JQ-5D-R25.json`
-- 殘餘缺口：semantic evidence measured; identity/ontology/policy/restore per-AC mapping needs formal adjudication and CR-06 status
-- 關閉條件：approved-scope AC-S mapping plus CR-06 status signoff
+- 證據（齊備）：`evidence/AC-QS-MAPPING-R25.json`；`evidence/o2d-v1/report.json`；`evidence/D01-D18-R25.json/D01-D18.json`
+- 殘餘缺口：all 11 AC-S cases are ACCEPTED in the protected run; identity/ontology/policy/restore per-AC adjudication and CR-06 remain
+- 關閉條件：independent semantic adjudication plus CR-06 status
 
 ## SRC05:G8 · GATE · AGGREGATE_PENDING
 - 權威錨點：`SRC05:L860`（REQ-012 → OUT04，產品 gate）
@@ -137,9 +137,9 @@
 - 權威錨點：`SRC06:L801`（REQ-012 → OUT04，適用 gate 候選）
 - 凍結預期：完整 candidate/asset/subject/scope/oracle/run/attempt 綁定、來源認證、open findings 閉合
 - 前置：stale hash、空 receipt、偽造來源、未解 finding、歷史覆寫
-- 證據（齊備）：`evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json`；`evidence/promotion-r25-vnext/candidate-result/protected-receipt.json`；`evidence/CASE-DOCKET-R25.json`
-- 殘餘缺口：candidate/asset/subject/scope/oracle/run/attempt bindings evidenced; open findings closure still pending
-- 關閉條件：open-finding closure record + independent adjudication
+- 證據（齊備）：`evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json`；`evidence/promotion-r25-vnext/candidate-result/protected-receipt.json`；`evidence/FINDINGS-CLOSURE-R25.json`；`evidence/CASE-DOCKET-R25.json`
+- 殘餘缺口：candidate/asset/subject/scope/oracle/run/attempt bindings evidenced; 12/14 findings closed with references, 2 remain open by external dependency
+- 關閉條件：closure of F-R20-07 and F-R20-08 + independent adjudication
 
 ## SRC06:G-PROVIDER · GATE · HUMAN_REQUIRED
 - 權威錨點：`SRC06:L802`（REQ-013 → OUT05，適用 gate 候選）
@@ -153,8 +153,8 @@
 - 權威錨點：`SRC06:L803`（REQ-015 → OUT03，適用 gate 候選）
 - 凍結預期：W0 原件/基線核查、checkpoint 恢復、未知效果先對帳、失敗紀錄保存
 - 前置：原件/現況不明、無回復、重複副作用
-- 證據（齊備）：`evidence/UNKNOWN-RETRY-R25.json`；`evidence/S11-TASKREF-RESUME-R25.json`；`evidence/BX08-REPAIR-DIFF-R25.json`
-- 殘餘缺口：checkpoint resume, unknown reconciliation and failure-record retention evidenced; W0 original baselining needs adjudication
+- 證據（齊備）：`evidence/UNKNOWN-RETRY-R25.json`；`evidence/S11-TASKREF-RESUME-R25.json`；`evidence/BX08-REPAIR-DIFF-R25.json`；`evidence/W0-RECONCILIATION-R25.json`
+- 殘餘缺口：W0 artifacts/hashes, raw recompare MATCH 226/226, UNKNOWN reconcile-first and failure-record identity all recorded; independent signoff absent
 - 關閉條件：independent adjudicator confirms recovery semantics
 
 ## SRC06:G-UX · GATE · EVIDENCE_AVAILABLE
@@ -513,8 +513,8 @@
 - 權威錨點：`CTRL01:L555`（REQ-021 → OUT03，產品）
 - 凍結預期：Chat/Work/Codex 各自真功能 trigger
 - 前置：凍結當期範圍與版本；AC04
-- 證據（齊備）：`evidence/CHAT-COMPILER-NATIVE-R25.json`；`evidence/CHAT-WORK-HOST-R25.json`；`evidence/NATIVE-TASKREF-BMK-R25.json`
-- 殘餘缺口：each host's functional trigger and output recorded; trigger->output binding needs adjudication
+- 證據（齊備）：`evidence/HOST-TRIGGER-OUTPUT-R25.json`；`evidence/CHAT-COMPILER-NATIVE-R25.json`；`evidence/CHAT-WORK-HOST-R25.json`；`evidence/NATIVE-TASKREF-BMK-R25.json`
+- 殘餘缺口：each host now has an explicit trigger->output->verification binding; independent adjudication absent
 - 關閉條件：per-host trigger/output adjudication
 
 ## CTRL01:AC07 · DOMAIN · EXECUTED_ELSEWHERE

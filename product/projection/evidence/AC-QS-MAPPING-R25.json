@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "kind": "AC_Q_S_MAPPING_R25",
+  "recorded_at_taipei": "2026-12-09T05:05:00+08:00",
+  "run": {
+    "id": "48105580467",
+    "candidate": "5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e",
+    "scope": "product-r25-vnext",
+    "verdict": "PASS"
+  },
+  "sources": {
+    "cases": {
+      "path": "AMBP/acceptance/cases.tsv",
+      "sha256": "8fb09dc5d604fc482fa2fbba2e16977ac95f9330b0d841e48fbaa912106bee03"
+    },
+    "manifest": {
+      "path": "evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json",
+      "sha256": "a5b85675142670efddf3eee3a3cdbad5fed472280d32efe63fc73c94940ff180"
+    }
+  },
+  "AC_Q": [
+    {
+      "case_id": "SRC05:AC-Q01",
+      "in_exact_set": true,
+      "req": "REQ-016",
+      "frozen_expected": "look-ahead：資料 timestamp/available_at 晚於決策時點必拒；故意置入未來資料負例",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L754"
+    },
+    {
+      "case_id": "SRC05:AC-Q02",
+      "in_exact_set": true,
+      "req": "REQ-016",
+      "frozen_expected": "survivorship：包含退市/失效標的的 as-of universe；缺資料不得假裝完整，coverage report",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L755"
+    },
+    {
+      "case_id": "SRC05:AC-Q03",
+      "in_exact_set": true,
+      "req": "REQ-016",
+      "frozen_expected": "overfit：凍結 train/validation/out-of-sample，walk-forward、禁止評估集反覆調參；報告切割和 hash",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L756"
+    },
+    {
+      "case_id": "SRC05:AC-Q04",
+      "in_exact_set": true,
+      "req": "REQ-016",
+      "frozen_expected": "reproducibility：固定資料/版本/參數/seed/時區/環境，重跑帳簿及統計在批准 tolerance 內",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L757"
+    },
+    {
+      "case_id": "SRC05:AC-Q05",
+      "in_exact_set": true,
+      "req": "REQ-016",
+      "frozen_expected": "cost：fee/slippage/fill/liquidity assumptions 與實際模型匹配；不漏計交易成本",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L758"
+    },
+    {
+      "case_id": "SRC05:AC-Q06",
+      "in_exact_set": true,
+      "req": "REQ-016",
+      "frozen_expected": "risk：未授權指令/缺限額/超限/kill-switch/stale quote 全拒，property test；LLM 不能繞過",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L759"
+    },
+    {
+      "case_id": "SRC05:AC-Q07",
+      "in_exact_set": true,
+      "req": "REQ-016",
+      "frozen_expected": "duplicate/retry：相同 order key 重送不新增經濟 side effect；冪等與對帳",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L760"
+    },
+    {
+      "case_id": "SRC05:AC-Q08",
+      "in_exact_set": true,
+      "req": "REQ-016",
+      "frozen_expected": "interruption：斷線、partial fill、重啟/恢復/replay 後 ledger 一致；異常停止",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L761"
+    },
+    {
+      "case_id": "SRC05:AC-Q09",
+      "in_exact_set": true,
+      "req": "REQ-016",
+      "frozen_expected": "paper：實際 paper run log、broker adapter 的模式驗證；無市場資料時只可 synthetic，不宣稱 paper 通過",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L762"
+    },
+    {
+      "case_id": "SRC05:AC-Q10",
+      "in_exact_set": true,
+      "req": "REQ-016",
+      "frozen_expected": "Agent eval：資料來源、as-of、引用、tool/args、拒絕越權、分析可追溯；固定正負例",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L763"
+    },
+    {
+      "case_id": "SRC05:AC-Q11",
+      "in_exact_set": true,
+      "req": "REQ-016",
+      "frozen_expected": "live activation：無獨立 Owner scope/限額/期限/撤銷授權時實盤 adapter 不存在或拒絕；真實 live release 額外阻斷",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L764"
+    }
+  ],
+  "AC_S": [
+    {
+      "case_id": "SRC05:AC-S01",
+      "in_exact_set": true,
+      "req": "REQ-017",
+      "frozen_expected": "identity：唯一識別、重名/合併/引用不混淆，跨 context 對應",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L791"
+    },
+    {
+      "case_id": "SRC05:AC-S02",
+      "in_exact_set": true,
+      "req": "REQ-017",
+      "frozen_expected": "ontology：概念/關係/規則、矛盾例、reasoner/版本相容；依批准形式語意",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L792"
+    },
+    {
+      "case_id": "SRC05:AC-S03",
+      "in_exact_set": true,
+      "req": "REQ-017",
+      "frozen_expected": "constraints：SHACL 或等效 constraint，合法 fixture 通過、違法 fixture 拒絕",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L793"
+    },
+    {
+      "case_id": "SRC05:AC-S04",
+      "in_exact_set": true,
+      "req": "REQ-017",
+      "frozen_expected": "cross-fabric contract：schema/API/event compatibility、breaking change 拒絕或遷移",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L794"
+    },
+    {
+      "case_id": "SRC05:AC-S05",
+      "in_exact_set": true,
+      "req": "REQ-017",
+      "frozen_expected": "understanding eval：歧義、context、identity、原意保真固定資料集",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L795"
+    },
+    {
+      "case_id": "SRC05:AC-S06",
+      "in_exact_set": true,
+      "req": "REQ-017",
+      "frozen_expected": "reasoning eval：正反例與未知/不確定不腦補；與 reference oracle 比對",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L796"
+    },
+    {
+      "case_id": "SRC05:AC-S07",
+      "in_exact_set": true,
+      "req": "REQ-017",
+      "frozen_expected": "action/tool：正確 tool/args/approval、idempotency、回覆與實際狀態相符",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L797"
+    },
+    {
+      "case_id": "SRC05:AC-S08",
+      "in_exact_set": true,
+      "req": "REQ-017",
+      "frozen_expected": "state：不變量、並發/事件順序、replay 後狀態一致",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L798"
+    },
+    {
+      "case_id": "SRC05:AC-S09",
+      "in_exact_set": true,
+      "req": "REQ-017",
+      "frozen_expected": "migration：ontology/schema 前後兼容、資料備份、dry-run/rollback",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L799"
+    },
+    {
+      "case_id": "SRC05:AC-S10",
+      "in_exact_set": true,
+      "req": "REQ-017",
+      "frozen_expected": "authorization：未授權、跨 scope、prompt injection、Agent 自提權全部拒絕",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L800"
+    },
+    {
+      "case_id": "SRC05:AC-S11",
+      "in_exact_set": true,
+      "req": "REQ-017",
+      "frozen_expected": "provenance/recovery：來源、actor、時間、因果/版本鏈完整；備份、事件重播、復原驗證",
+      "run_verdict": "ACCEPTED",
+      "authority_anchor": "SRC05:L801"
+    }
+  ],
+  "summary": {
+    "AC_Q_total": 11,
+    "AC_Q_executed": 11,
+    "AC_S_total": 11,
+    "AC_S_executed": 11,
+    "Q_missing": [],
+    "S_missing": []
+  },
+  "note": "AC-Q/AC-S cases are part of the 291 exact set. Executed ones carry an ACCEPTED verdict in the protected run; any NOT_IN_PROTECTED_RUN entry is part of the 65 remaining responsibilities.",
+  "limitation": "Scope (paper/live) separation and CR-05/CR-06 status remain governance decisions; this artifact does not close them."
+}

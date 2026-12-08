@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "kind": "HOST_TRIGGER_OUTPUT_BINDING_R25",
+  "recorded_at_taipei": "2026-12-09T05:15:00+08:00",
+  "rule": "for each host: trigger -> produced output -> observed artifact -> verification",
+  "hosts": [
+    {
+      "host": "chat",
+      "trigger": "real ChatGPT web chat with the bmk fixture; produced four PACKs + dag",
+      "output": {
+        "keys": [
+          "dag",
+          "pack01",
+          "pack02",
+          "pack03",
+          "pack04"
+        ],
+        "pack_sha256": {
+          "pack01": "d0e6166ee650e463eb4fa4aa7da6488ac5732da67d17c4a2f4ad4a4ddb37546a",
+          "pack02": "68d52ff0670544ae3d5780b223da10f83a290b57d8a9082726e93a0190d334ad",
+          "pack03": "778ab06f936a5b5f5154a915819eb7f05ea2fc0d08b2b3b83ec9ad985520d9b8",
+          "pack04": "3d827e346aa18a5cf3295751751f1379ff6fd765dd24e543fa39cd0142126377",
+          "dag": "9c674980118082db69aea298eae716c853bd57c84ea9125d1ff20fc5e563ea98"
+        },
+        "response_sha256": "7a4413cb2e42bc02ff416458dcb1199a1021fcb87cf37533017fd71c7f916008",
+        "response_bytes": 18025
+      },
+      "verification": {
+        "receiver": {
+          "tool": "delivery/tools/chat_bundle.py",
+          "bundle_digest": "ad6e62c0ead7a50391d1a7c9330037ddbb812ec7f477aad904238268fd0ab5fb",
+          "import_current": {
+            "schema_version": 1,
+            "bundle_digest": "ad6e62c0ead7a50391d1a7c9330037ddbb812ec7f477aad904238268fd0ab5fb",
+            "revision": "2026.12.09-chat-1",
+            "mission_id": "bmk-local-cli",
+            "scope_state": "OPEN",
+            "dag_ref": "imports/ad6e62c0ead7a503/dag.tsv",
+            "activated_at": "2026-12-09T00:45:33+0800"
+          },
+          "import_passed": true
+        },
+        "native_builder": {
+          "entry": "python -m pa_ases execute --registry registry_bmk.py",
+          "checkpoints": [
+            "T01 APPLIED",
+            "T02 APPLIED",
+            "T03 APPLIED"
+          ],
+          "status": "COMPLETE",
+          "tests": "bmk A1-A3 3/3 PASS",
+          "project": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\work\\chat-r25\\exec\\project"
+        },
+        "verdict": "PASS_REAL_CHAT_TO_NATIVE_BUILDER"
+      },
+      "binding": "output digests are the ones fed to the importer; import PASS is the observed effect"
+    },
+    {
+      "host": "work",
+      "trigger": "real ChatGPT Work task with the same fixture; Native Builder executed",
+      "output": {
+        "created_files": [
+          "bmk.py",
+          "test_bmk.py",
+          "README.md"
+        ],
+        "tests_passed": 6,
+        "response_sha256": "6b7ae8a7064bd194bb9a0405a2c635b004f8069e75179d3c8392885a354b53da",
+        "response_bytes": 2513
+      },
+      "verification": {
+        "local_chat_native_builder": "CHAT-COMPILER-NATIVE-R25.json produced a working bmk with A1-A3 3/3 PASS",
+        "same_behavior": true
+      },
+      "binding": "created files and the test count are the observed effect of the Work trigger"
+    },
+    {
+      "host": "codex",
+      "trigger": "python -m pa_ases execute --registry registry_bmk.py",
+      "output": {
+        "checkpoints": [
+          {
+            "task": "T01",
+            "status": "APPLIED",
+            "attempt": 1,
+            "detail": {
+              "ok": true,
+              "task": "T01",
+              "wrote": [
+                "README.md"
+              ]
+            }
+          },
+          {
+            "task": "T02",
+            "status": "APPLIED",
+            "attempt": 1,
+            "detail": {
+              "ok": true,
+              "task": "T02",
+              "wrote": [
+                "bmk.py"
+              ]
+            }
+          },
+          {
+            "task": "T03",
+            "status": "APPLIED",
+            "attempt": 1,
+            "detail": {
+              "ok": true,
+              "task": "T03",
+              "wrote": [
+                "tests/test_bmk.py"
+              ]
+            }
+          }
+        ],
+        "project_files": {
+          "bmk.py": "40bdf220a24671aa5ececce3e7f15be0c8fdc9bb6b64cfd545a164ac69787e3e",
+          "README.md": "27791035c2b17d47be4b847186e2ab7dd9707db8fad2b0cfb01950301047cc98",
+          "tests/__pycache__/test_bmk.cpython-311.pyc": "0d1afaf68d8666ea7303afbb6f41b6069104334e35b71ebd8ae9a57e1964cc98",
+          "tests/test_bmk.py": "b47552cf2f60604d472ec5e133fc7ef63efa0377682221660b5c68056f710802"
+        },
+        "tests": {
+          "command": "python -m unittest discover -s tests -v",
+          "result": "OK 3 tests"
+        },
+        "bundle_digest": "1f743c3b74a9af8d4dfd1aa27ec4e779dad36f7f312a62daf52f0afee5cb6a7e"
+      },
+      "verification": {
+        "claim": "The product's installed Native Builder entry consumed a new-project bundle and executed T01-T03 through a project-specific TaskRef registry, producing a working bmk project.",
+        "verdict": "PASS_LOCAL_NATIVE_TASKREF"
+      },
+      "binding": "TaskRef checkpoints and the produced files/tests are the observed effect of the CLI trigger"
+    }
+  ],
+  "verdict": "EACH_HOST_TRIGGER_BOUND_TO_OUTPUT",
+  "limitation": "Chat/Work plugin-specific install is separate (AC03/BX07); independent adjudication still required."
+}

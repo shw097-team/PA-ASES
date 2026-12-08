@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "kind": "W0_ORIGINAL_RECONCILIATION_R25",
+  "recorded_at_taipei": "2026-12-09T05:20:00+08:00",
+  "w0_artifacts": {
+    "run": 47958454241,
+    "attempt": 1,
+    "candidate": "79850e1ecb96fc270e0a7a1943a74a8954001c34",
+    "trust_root": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "items": [
+      {
+        "name": "attested-result",
+        "file": "attested-result-47958454241.zip",
+        "bytes": 6068,
+        "sha256": "73aed58be8268c5c4debd67e01162e950b4ba1e338b61abdcd9919c8e6f2590b",
+        "sha_match_control_pack": true
+      },
+      {
+        "name": "candidate-result",
+        "file": "candidate-result-47958454241.zip",
+        "bytes": 6068,
+        "sha256": "be9d580ff8e7211a3443fbac5fb3237fc4bf682e23ff3d591663c25a0ecf5eb4",
+        "sha_match_control_pack": true
+      },
+      {
+        "name": "product-subject",
+        "file": "product-subject-47958454241.zip",
+        "bytes": 10430942,
+        "sha256": "ec23746846d29bd2ecda172ec20c58038f80d92f16ecc99d9496ec9dd1ae3e3f",
+        "sha_match_control_pack": true
+      }
+    ]
+  },
+  "raw_recompare": {
+    "cases": 226,
+    "compared": 226,
+    "mismatches": [],
+    "problems": [],
+    "verdict": "MATCH"
+  },
+  "unknown_reconciliation": {
+    "test": "tests/test_execution_recovery.py",
+    "test_sha256": "46099df0f766869d3205c1a7f60ed3858eefbfe96e0c0813b068903fa8870c05",
+    "observed": {
+      "unknown_checkpoint": "BLOCKED_UNKNOWN before any task call",
+      "after_reconcile_applied": "COMPLETE; only T02 executed; T01 reused",
+      "same_cause_limit_2": "DIAGNOSIS_STALE",
+      "max_attempts_1": "RETRY_EXHAUSTED"
+    },
+    "rule": "UNKNOWN blocks before any task call; after reconcile only the undecided task executes and prior APPLIED tasks are reused"
+  },
+  "failure_record_identity": {
+    "events_path": "work\\bx08-hardkill\\project\\state\\events.jsonl",
+    "events_sha256": "f9d1af71de404bfad83cb0d9dc4d950060cf66a0e0bbc1e3ad1c26cab6f3a35d",
+    "task_state_files": [
+      {
+        "path": "work\\bx08-hardkill\\project\\state\\task-T01.json",
+        "sha256": "5ab81eca8939cfb321375ec093c97e43e69404627482c1a79fc5b15273332af4"
+      },
+      {
+        "path": "work\\bx08-hardkill\\project\\state\\task-T02.json",
+        "sha256": "8669fbaebf54aa0cc7af76acb85e8733b2d25dfa28e1d4d60c621fd43edc1bdb"
+      },
+      {
+        "path": "work\\bx08-hardkill\\project\\state\\task-T03.json",
+        "sha256": "f630c505cfdbdc0940b3c773b35be95f9f5399f6f1496d96e70103b70178476d"
+      }
+    ],
+    "retention": "the process-kill run keeps its TaskFailed event and the resumed state in the same events.jsonl"
+  },
+  "verdict": "W0_BASELINE_AND_UNKNOWN_RECONCILED",
+  "limitation": "Independent adjudication still required."
+}

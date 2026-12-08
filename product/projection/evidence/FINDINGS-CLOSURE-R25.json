@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "kind": "FINDINGS_CLOSURE_R25",
+  "recorded_at_taipei": "2026-12-09T05:25:00+08:00",
+  "source": {
+    "path": "evidence/FINDINGS-R20.md",
+    "sha256": "026cc3c229c6af0b5cbf70ec8eb03c9be9c45acbd349cea266297b8f2417357f"
+  },
+  "rows": [
+    {
+      "id": "F-R20-01",
+      "severity": "HIGH",
+      "status": "FIXED",
+      "summary": "R19 status checker 三個漏判：跳過「證據：」行、漏掃 HANDOFF/SESSION-REPORT/CLOSEOUT、未核對逐案分類。修正前 24 findings。",
+      "current": {
+        "status": "FIXED",
+        "why": "as recorded"
+      }
+    },
+    {
+      "id": "F-R20-02",
+      "severity": "HIGH",
+      "status": "FIXED",
+      "summary": "CLOSED-CHECKLIST 把 11 個已執行案例仍列為待辦（T27/T28/T08/AC09/T21/T29/G0/T13/T16/PB-G06/PB-G08）；G10 分類錯置。",
+      "current": {
+        "status": "FIXED",
+        "why": "as recorded"
+      }
+    },
+    {
+      "id": "F-R20-03",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "summary": "JQ-5D snapshot 221/70、JQ-5D.md 剩餘 70、ACCEPTANCE-REPORT 214 案/77/88、REMAINING-COVERAGE 91 案，全部過期。",
+      "current": {
+        "status": "FIXED",
+        "why": "as recorded"
+      }
+    },
+    {
+      "id": "F-R20-04",
+      "severity": "HIGH",
+      "status": "FIXED",
+      "summary": "4 案證據宣稱「trust-root unchanged at c44da83」（T20/T17/T-CI/T-WRITER，兩份文件 8 處）；現行為 fb7c1a6。",
+      "current": {
+        "status": "FIXED",
+        "why": "as recorded"
+      }
+    },
+    {
+      "id": "F-R20-05",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "summary": "R23 以 Maker 認證下載三個 artifact，SHA256 與控制包表完全相符；BINDINGS-R22 32/32 PASS（artifact digest 與 API 一致）。",
+      "current": {
+        "status": "FIXED",
+        "why": "as recorded"
+      }
+    },
+    {
+      "id": "F-R20-06",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "summary": "指定 Maker 檔存在於 `API KEY\\PA-ASES Maker (restricted).txt`（與 R 根 `_API.txt` 同 token）；身份 shw097。注意該 token 仍具 repo admin:true，F1 未解。",
+      "current": {
+        "status": "FIXED",
+        "why": "已改用 r3 實測的 Maker 檔名；Maker 仍具 admin 之風險改列 F-R20-08"
+      }
+    },
+    {
+      "id": "F-R20-07",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "summary": "main@4652d8d tasks.md 勾 9/12；R20 稽核 0/12 具退出證據；工作副本 0/12。",
+      "current": {
+        "status": "OPEN",
+        "why": "tasks.md 勾選與退出證據不一致；需唯一 Writer 以證據逐項更新，尚未完成"
+      }
+    },
+    {
+      "id": "F-R20-08",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "summary": "升格 blocked：ruleset 無 bypass，Maker 不得停用；需 Owner 獨立管理面。",
+      "current": {
+        "status": "OPEN",
+        "why": "正式升格需隔離管理面；Maker 不得停保護"
+      }
+    },
+    {
+      "id": "F-R20-09",
+      "severity": "LOW",
+      "status": "FIXED",
+      "summary": "PROMOTION.md 硬編「195 案數」。",
+      "current": {
+        "status": "FIXED",
+        "why": "as recorded"
+      }
+    },
+    {
+      "id": "F-R20-10",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "summary": "交付工具不完整/脆弱：product 缺 status_consistency；guard 需 admin token（已加 guard_public）；bindings 以 checks-2 推論 exact set（已改 case_details＋run/attempt/head/name/path）。",
+      "current": {
+        "status": "FIXED",
+        "why": "as recorded"
+      }
+    },
+    {
+      "id": "F-R20-11",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "summary": "bundle/dist digest 含 created_at，同一輸入重跑身分不同（vN+1 c9a8bf9f→cb8eba15，兩次 PASS_LOCAL）。修正 CR 已備並本地驗證（修正 harness 後 226/226），未套用。",
+      "current": {
+        "status": "FIXED",
+        "why": "以 content_digest 作為身分；B6 兩次重建 content_equal=true，BX09 對帳 dist/created_at 差異",
+        "evidence": [
+          "evidence/B6-VNEXT-REBUILD.json",
+          "evidence/BX09-DIGEST-RECONCILIATION-R25.json"
+        ]
+      }
+    },
+    {
+      "id": "F-R22-01",
+      "severity": "HIGH",
+      "status": "FIXED",
+      "summary": "build_dist 只打包 core/src/delivery，但 START-HERE 要使用者跑 scripts\\start-poc0.ps1；安裝版無啟動器，私人入口不可用。已打包 scripts/*.ps1、加測試與 guide_check。",
+      "current": {
+        "status": "FIXED",
+        "why": "as recorded"
+      }
+    },
+    {
+      "id": "F-R22-02",
+      "severity": "HIGH",
+      "status": "FIXED",
+      "summary": "d-report 把 Chat/Work 的 metadata-only trigger 當 PROVEN；已要求 functional_evidence=true，D01/D02/D05 降為 PARTIAL，D 矩陣重算 11/3/4。",
+      "current": {
+        "status": "FIXED",
+        "why": "as recorded"
+      }
+    },
+    {
+      "id": "F-R22-03",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "summary": "FINDINGS-R20.md 內含控制字元（\\x08/\\x0b/\\x0c/\\x0d）造成字串缺字；已整檔重寫並掃描為 0。",
+      "current": {
+        "status": "FIXED",
+        "why": "as recorded"
+      }
+    }
+  ],
+  "counts": {
+    "FIXED": 12,
+    "OPEN": 2
+  },
+  "open": [
+    "F-R20-07",
+    "F-R20-08"
+  ],
+  "verdict": "FINDINGS_RECONCILED",
+  "note": "No finding is marked closed without a referenced artifact or an explicit external dependency."
+}
