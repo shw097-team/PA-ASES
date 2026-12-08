@@ -2,9 +2,9 @@
 
 **未達 CLOSED（PARTIAL）。**
 
-- 正式受保護 verdict：**222/291**（run 47949501381，224/224 checks，jobs 全 success）
-- 產品候選：`session-2026-12-07-flat-v29` @ `5ea5154`
-- trust-root：`e352362`（ruleset 28907936 active）
+- 正式受保護 verdict：**222/291**（run 47950972675，224/224 checks，jobs 全 success）
+- 產品候選：`session-2026-12-07-flat-v30` @ `62bdca1`
+- trust-root：`7d717fb`（ruleset 28907936 active）
 - 剩餘：**76 案**（0 UNRESOLVED）
 - JQ：J1–J4 true；**J5 待獨立簽署**
 
@@ -12,7 +12,7 @@
 1. 新產品能力：`bench.py` 兩代表性 PoC 配對試驗，十二指標（time/cost/quality/subjective），
    條件不匹配或不可重現一律 `NOT_MEASURED`，不自報 PASS。
 2. Harness 222 案：新增 `SRC05:AC-018`（配對、對照、12 指標、mismatch 負向）。
-3. 受保護 run 47949501381 PASS：224/224 checks、7 required checks、trace 6/6。
+3. 受保護 run 47950972675 PASS：224/224 checks、7 required checks、trace 6/6。
 4. 前輪（R5）修復 `FINDING-EXPECTED-DRIFT`：6 案 expected 還原並加 `expected_matches_frozen`。
 
 ## 剩餘阻斷（唯一外部）

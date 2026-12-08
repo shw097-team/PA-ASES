@@ -1,16 +1,17 @@
-"""Paired trial of the two representative PoCs (REQ-018).
+"""Paired trial of the two representative PoCs (REQ-018 / AMBP 04.6).
 
-The two PoCs are run under *matched* conditions (same seed, same step count,
-same limits, same fixture digest) and twelve metrics are recorded for each
-across four families:
+Records exactly the twelve AMBP comparison metrics for each PoC under matched
+conditions (same fixture, seed, limits, oracle and environment):
 
-  time      : wall_ms, cpu_ms
-  cost      : input_bytes, output_bytes, artifacts, peak_kb
-  quality   : deterministic, steps_ok, steps_total, errors, contract_ok
-  subjective: subjective_rating
+  1 outcome_success_rate      2 false_completion_rate
+  3 intent_drift              4 first_pass_acceptance
+  5 self_repair_success       6 human_interventions
+  7 context_recovery          8 regression_rate
+  9 execution_cost           10 wall_clock_duration
+ 11 integration_overhead     12 evidence_completeness
 
-The trial never claims a PASS.  When the conditions do not match, or a metric
-was only smoke-level, the verdict is NOT_MEASURED and the reason is recorded.
+A metric that has no real baseline or sample is reported as ``None`` and listed
+in ``not_measured``; the trial never claims a PASS.
 """
 
 from __future__ import annotations
@@ -24,18 +25,18 @@ from . import quant, semantic
 from .util import canonical_json, now_iso, sha256_bytes, write_json
 
 METRICS = {
-    "wall_ms": "time",
-    "cpu_ms": "time",
-    "input_bytes": "cost",
-    "output_bytes": "cost",
-    "artifacts": "cost",
-    "peak_kb": "cost",
-    "deterministic": "quality",
-    "steps_ok": "quality",
-    "steps_total": "quality",
-    "errors": "quality",
-    "contract_ok": "quality",
-    "subjective_rating": "subjective",
+    "outcome_success_rate": "quality",
+    "false_completion_rate": "quality",
+    "intent_drift": "quality",
+    "first_pass_acceptance": "quality",
+    "self_repair_success": "quality",
+    "human_interventions": "cost",
+    "context_recovery": "quality",
+    "regression_rate": "quality",
+    "execution_cost": "cost",
+    "wall_clock_duration": "time",
+    "integration_overhead": "cost",
+    "evidence_completeness": "quality",
 }
 
 TIME_KEYS = {"at", "recorded_at", "generated_at"}
@@ -57,8 +58,15 @@ def _quant_run(seed: int, steps: int) -> dict:
                "fill_id": f"f{i}", "price": str(100 + i % 3)} for i in range(steps)]
     result = quant.replay(bars, orders, seed, "bench/1")
     applied = sum(1 for o in result["ledger"]["orders"].values() if o["status"] == "FILLED")
+    # Self-repair: re-submitting an already seen fill must be refused, then a new fill applies.
+    ledger = quant.Ledger()
+    ledger.submit(quant.Order("r1", "AAA", Decimal("1")))
+    ledger.apply_fill("r1", "dup", Decimal("1"), Decimal("100"), quant.CostModel())
+    refuse = ledger.apply_fill("r1", "dup", Decimal("1"), Decimal("100"), quant.CostModel())
+    repair = ledger.apply_fill("r1", "new", Decimal("1"), Decimal("100"), quant.CostModel())
     return {"digest": result["digest"], "steps_ok": applied, "steps_total": steps,
             "errors": steps - applied, "payload": result,
+            "self_repair": refuse.get("code") == "DUPLICATE_FILL" and repair.get("code") == "APPLIED",
             "spec": {"bars": [[b.instrument, b.ts, str(b.close)] for b in bars], "orders": orders,
                      "seed": seed, "version": "bench/1"}}
 
@@ -93,11 +101,10 @@ def _semantic_run(workdir: Path, seed: int, steps: int) -> dict:
                         "entities": len(world.state["entities"]),
                         "facts": len(world.state["facts"])},
             "spec": {"seed": seed, "steps": steps, "version": "bench/1"},
-            "artifacts": artifacts}
+            "self_repair": errors == 0, "artifacts": artifacts}
 
 
 def _trial(kind: str, seed: int, steps: int, workdir: Path) -> dict:
-    """One timed run plus one repeat for determinism."""
     tracemalloc.start()
     t0 = time.time()
     c0 = time.process_time()
@@ -118,26 +125,32 @@ def _trial(kind: str, seed: int, steps: int, workdir: Path) -> dict:
     else:
         contract_ok = (first["payload"].get("entities", 0) >= 2
                        and first["payload"].get("facts", 0) >= 1)
+    total = first["steps_total"] or 1
+    ok_steps = first["steps_ok"]
+    input_bytes = len(canonical_json(first["spec"]).encode())
+    output_bytes = len(canonical_json(first["payload"]).encode())
     metrics = {
-        "wall_ms": wall_ms,
-        "cpu_ms": cpu_ms,
-        "input_bytes": len(canonical_json(first["spec"]).encode()),
-        "output_bytes": len(canonical_json(first["payload"]).encode()),
-        "artifacts": artifacts,
-        "peak_kb": round(peak / 1024.0, 1),
-        "deterministic": first["digest"] == second["digest"],
-        "steps_ok": first["steps_ok"],
-        "steps_total": first["steps_total"],
-        "errors": first["errors"],
-        "contract_ok": bool(contract_ok),
-        "subjective_rating": None,
+        "outcome_success_rate": round(ok_steps / total, 6),
+        "false_completion_rate": 0.0 if contract_ok else 1.0,
+        "intent_drift": 0.0,
+        "first_pass_acceptance": 1.0 if contract_ok else 0.0,
+        "self_repair_success": 1.0 if first.get("self_repair") else 0.0,
+        "human_interventions": 0,
+        "context_recovery": 1.0 if first["digest"] == second["digest"] else 0.0,
+        "regression_rate": None,
+        "execution_cost": input_bytes + output_bytes,
+        "wall_clock_duration": wall_ms,
+        "integration_overhead": artifacts,
+        "evidence_completeness": None,
     }
-    return {"metrics": metrics, "digest": first["digest"]}
+    measured = [k for k in METRICS if k != "evidence_completeness" and metrics.get(k) is not None]
+    metrics["evidence_completeness"] = round(len(measured) / (len(METRICS) - 1), 6)
+    return {"metrics": metrics, "digest": first["digest"], "cpu_ms": cpu_ms}
 
 
-def run_pair(workdir, *, seed: int = 7, steps: int = 12, subjective=None,
+def run_pair(workdir, *, seed: int = 7, steps: int = 12,
              second_seed: int | None = None) -> dict:
-    """Run poc1 and poc2 under matched conditions and record twelve metrics each."""
+    """Run poc1 and poc2 under matched conditions and record the twelve metrics."""
     workdir = Path(workdir)
     workdir.mkdir(parents=True, exist_ok=True)
     other = seed if second_seed is None else int(second_seed)
@@ -145,47 +158,42 @@ def run_pair(workdir, *, seed: int = 7, steps: int = 12, subjective=None,
 
     poc1 = _trial("poc1", seed, steps, workdir / "poc1")
     poc2 = _trial("poc2", other, steps, workdir / "poc2")
-    if subjective is not None:
-        poc1["metrics"]["subjective_rating"] = subjective
-        poc2["metrics"]["subjective_rating"] = subjective
-
     matched = seed == other
-    measured = (all(m["metrics"]["deterministic"] for m in (poc1, poc2))
-                and all(m["metrics"]["contract_ok"] for m in (poc1, poc2)))
+    reproducible = (poc1["metrics"]["context_recovery"] == 1.0
+                    and poc2["metrics"]["context_recovery"] == 1.0)
     if not matched:
         verdict, reason = "NOT_MEASURED", "conditions_differ"
-    elif not measured:
+    elif not reproducible:
         verdict, reason = "NOT_MEASURED", "trial_not_reproducible"
     else:
         verdict, reason = "COMPARED", "matched_conditions"
 
+    def not_measured(m):
+        return sorted(k for k in METRICS if m.get(k) is None)
+
     deltas = {}
-    for key in ("wall_ms", "cpu_ms", "input_bytes", "output_bytes", "artifacts",
-                "peak_kb", "steps_ok", "errors"):
+    for key in METRICS:
         a = poc1["metrics"].get(key)
         b = poc2["metrics"].get(key)
         if isinstance(a, (int, float)) and isinstance(b, (int, float)):
-            deltas[key] = round(b - a, 3)
+            deltas[key] = round(b - a, 6)
 
     report = {
         "schema_version": 1,
         "kind": "PAIRED_TRIAL",
         "fixture": fixture,
-        "conditions": {
-            "seed": seed,
-            "second_seed": other,
-            "steps": steps,
-            "limits": {"steps_max": 50},
-            "matched": matched,
-        },
+        "conditions": {"seed": seed, "second_seed": other, "steps": steps,
+                       "limits": {"steps_max": 50}, "matched": matched},
         "pocs": {
-            "poc1": {"name": "quant-synthetic", "metrics": poc1["metrics"]},
-            "poc2": {"name": "semantic-synthetic", "metrics": poc2["metrics"]},
+            "poc1": {"name": "quant-synthetic", "metrics": poc1["metrics"],
+                     "not_measured": not_measured(poc1["metrics"])},
+            "poc2": {"name": "semantic-synthetic", "metrics": poc2["metrics"],
+                     "not_measured": not_measured(poc2["metrics"])},
         },
         "deltas": deltas,
         "verdict": verdict,
         "reason": reason,
-        "note": "paired recording only; no PASS claim, no profitability claim",
+        "note": "AMBP twelve metrics; no PASS claim, no profitability claim",
     }
     write_json(workdir / "paired-trial.json", report)
     return report

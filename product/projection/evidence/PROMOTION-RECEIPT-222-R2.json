@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "PROMOTION_RECEIPT",
+  "plan": {
+    "repository": "shw097-team/PA-ASES",
+    "old": "e3523629514d0d958c31fb875e1f04e669b50437",
+    "new": "7d717fbbf03c441a9a0378ad43c652e58f3abc6f",
+    "candidate": "62bdca1ec814d63e4eb716f8d488d72ab60ca153",
+    "harness_cases": 222,
+    "scope": "product-thin",
+    "ruleset": 28907936
+  },
+  "started_at": "2026-12-08T09:00:00+0800",
+  "readback": "7d717fbbf03c441a9a0378ad43c652e58f3abc6f",
+  "ruleset": "active",
+  "run": {
+    "id": 47950972675,
+    "conclusion": "success"
+  },
+  "jobs": {
+    "qualify / product subject (unprivileged)": "success",
+    "qualify / trusted evaluation": "success",
+    "qualify / attested result": "success"
+  },
+  "result": {
+    "run_id": "47950972675",
+    "checks": 224,
+    "required_checks": {
+      "candidate_map": true,
+      "metamorphic": true,
+      "trace_integrity": true,
+      "structural": true,
+      "behaviour": true,
+      "extended_calibration": true,
+      "product_subject": true
+    },
+    "manifest_sha256": "2be8f2e80fb393681f30966d8632fa970a4c7154e09c8edc87846e9684671ef8"
+  },
+  "finished_at": "2026-12-08T09:06:00+0800",
+  "verdict": "PASS",
+  "guard": "GUARD-R14.json",
+  "note": "AC-018 realigned to the AMBP 04.6 twelve metrics; exact set unchanged at 222"
+}

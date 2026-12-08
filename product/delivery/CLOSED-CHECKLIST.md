@@ -1,18 +1,18 @@
 # CLOSED 檢查清單（最後一哩）
 
 ## 0. 現況（權威）
-- trust-root `e3523629514d0d958c31fb875e1f04e669b50437`，**222/291** 正式 PASS
-- run `47949501381`，224/224 checks，jobs 全 success，ruleset 28907936 active
+- trust-root `7d717fbbf03c441a9a0378ad43c652e58f3abc6f`，**222/291** 正式 PASS
+- run `47950972675`，224/224 checks，jobs 全 success，ruleset 28907936 active
 - JQ J1–J4 true；J5 **待獨立簽署**
-- **HOLD-R11**：SRC04:T27/T28（222 案）已在本機全綠並於 `tr-r11-pending` 備妥，但 GitHub Actions dispatch 停滯（startup_failure＋queued>12min），trust-root 已 fail-closed 回復 `e352362`（218 正式），待平台恢復即重試。
+- **HOLD-R11**：SRC04:T27/T28（222 案）已在本機全綠並於 `tr-r11-pending` 備妥，但 GitHub Actions dispatch 停滯（startup_failure＋queued>12min），trust-root 已 fail-closed 回復 `7d717fb`（218 正式），待平台恢復即重試。
 - **FINDING-EXPECTED-DRIFT（已修）**：6 案 trusted oracle 文字偏離凍結表（`SRC04:P0-50` 被弱化）；已還原並加 `expected_matches_frozen`
 - 剩餘 69 案：AGGREGATE_PENDING 2、EVIDENCE_AVAILABLE 12、EXCLUDED_SCOPE 2、EXECUTED_ELSEWHERE 20、HOST_REQUIRED 6、HUMAN_REQUIRED 15、PARTIAL_EVIDENCE 12
 
 ## 1. JQ 五維合取（OVE／RCV／IAQA／GACA／EIFS）— 唯一不可自核項
 簽署者需與 Maker 分離。五維定義與缺口見 \delivery/JQ-5D.md\；J1–J5 僅為驗收器自檢，不得取代產品資格。輸入：
-1. `evidence/QUALIFICATION-B7-FORMAL-222.json`（run 47949501381）
-2. `evidence/PROMOTION-RECEIPT-222.json`（old d2dce0e → new a38b71c；ruleset active）
-3. `evidence/promotion-222/RESULT-MANIFEST.json`（required_checks、jq、negatives）
+1. `evidence/QUALIFICATION-B7-FORMAL-222-R2.json`（run 47950972675）
+2. `evidence/PROMOTION-RECEIPT-222-R2.json`（old d2dce0e → new a38b71c；ruleset active）
+3. `evidence/promotion-222-r2/RESULT-MANIFEST.json`（required_checks、jq、negatives）
 4. `evidence/ADMIN-BYPASS-PROBE.json`（Maker 直推與 force-push 皆被拒絕）
 5. `evidence/CALIBRATION-215-LOCAL.json`（本機 222 案重跑與 runner 重判）
 6. 291 分母與 observed/oracle/harness 雜湊（manifest 內）
