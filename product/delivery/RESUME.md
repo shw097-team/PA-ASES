@@ -47,3 +47,9 @@
 - vN+1 受保護 run 48105580467（scope product-r25-vnext）PASS：226 案、product_subject required/ok/required_checks_ok 全 true、0 rejected；J1–J4 true。
 - 證據：B5-SELFHOST-VNEXT-R25.json、QUALIFICATION-R25-VNEXT-FINAL.json。
 - 仍未完成：J5 簽署、六十五項裁定、Chat/Work 真宿主、required check 與正式 promotion。
+
+## 六十五案獨立 Work 技術審查（2026-12-09）
+- Review packet：38.6KB；ChatGPT Work（GPT-6.2 Sol 高）逐案審查。
+- 結果：2 PASS（CTRL01:BX01、BX02）、0 FAIL、63 HOLD。
+- 明細與每案 missing evidence：`delivery/WORK-INDEPENDENT-REVIEW-R25.json`。
+- 這是獨立技術意見，不是正式 JQ/authority 簽署；正式 verdict 仍 226/291，不把 2 PASS 逕行加計。

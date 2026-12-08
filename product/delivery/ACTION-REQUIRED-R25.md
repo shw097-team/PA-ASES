@@ -95,3 +95,9 @@
 
 
 - 部署準備：`delivery/PROMOTE-SAFE-PREP.md` 與 `delivery/tools/promote_safe.py`（9/9 tests PASS）；只做 fail-closed 驗證，不連網、不停保護、不讀憑證。實際 GO 仍須隔離管理面以真實 ruleset/main/check 資料執行。
+
+## 六十五案獨立 Work 技術審查（2026-12-09）
+- Review packet：38.6KB；ChatGPT Work（GPT-6.2 Sol 高）逐案審查。
+- 結果：2 PASS（CTRL01:BX01、BX02）、0 FAIL、63 HOLD。
+- 明細與每案 missing evidence：`delivery/WORK-INDEPENDENT-REVIEW-R25.json`。
+- 這是獨立技術意見，不是正式 JQ/authority 簽署；正式 verdict 仍 226/291，不把 2 PASS 逕行加計。
