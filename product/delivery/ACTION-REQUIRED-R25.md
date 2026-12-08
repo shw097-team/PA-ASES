@@ -115,3 +115,22 @@
 - `evidence/RELEASE-GATE-R25.json`：FAIL-CLOSED 釋出閘門；目前 `releasable=false`（未解 finding 不得被新 PASS 掩蓋）。
 
 公開 head：`session-2026-12-07-product` @ `5c106fd2e5494a1d4e54d96dd63d8cd725cd2d1b`（PR #8）。
+
+
+## H. 升格就緒（實跑 promote_safe，NO_GO）與 Slice 審計（2026-12-09）
+
+### 升格目前 NO_GO（`evidence/PROMOTION-READINESS-R25.json`）
+
+以候選 `5a4fa07…`／run `48105580467` 實跑 fail-closed 驗證器，結果 **NO_GO**，原因：
+
+- `CANDIDATE_NOT_ANCESTOR`：main 目前 `4652d8dd7031fcf6ce9c62fa814868107aa91444` **不是**候選的祖先，**無法 fast-forward**；需先決定合併／重建路徑（例如以 main 為基底重放候選變更後重新受保護驗收）。
+- `REQUIRED_CHECK_NOT_ENFORCED`／`NOT_SUCCESS`／`SOURCE`／`SUBJECT`：`pa-ase/qualified` 尚未部署或未在 exact subject 上取得成功。
+
+同一驗證器在「ancestor=true＋required check success/trusted/同 subject」的完整記錄下回 **GO**，證明工具本身可用。
+
+### Slice 退出審計（`evidence/SLICE-EXIT-AUDIT-R25.json`）
+
+- 鏈上完成（exit 全 ACCEPTED 且上游完成）：**S01、S02、S03、S06、S09**。
+- exit 已 ACCEPTED 但上游被 S05 阻擋：**S07、S08、S10、S11**。
+- 自身 exit 未成立：**S04（AC03/AC04）、S05（AC07）、S12（BX03/BX07）**。
+- 結論：main 的 tasks.md 9/12 **無退出證據支撐**；工作副本 0/12 為正確現況（F-R20-07 維持 OPEN）。

@@ -293,6 +293,12 @@
           "sha256": "6cee7a85f5eb1159162545b021c480705778ea36490d84c0bf030f4ef2987640"
         },
         {
+          "ref": "evidence/PROMOTION-READINESS-R25.json",
+          "exists": true,
+          "bytes": 1700,
+          "sha256": "7aec98d8236467c2ad153d1b6dde45ebb775709782555b0af4340abdf2040b45"
+        },
+        {
           "ref": "evidence/JQ-5D-R25.json",
           "exists": true,
           "bytes": 4460,
@@ -300,7 +306,7 @@
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "release adjudication is not delegable to the Maker; a fail-closed board exists but shows open responsibilities",
+      "residual_gap": "fail-closed board and promotion verifier both return NO_GO with named reasons; release adjudication is not delegable to the Maker",
       "close_condition": "authorized release adjudicator signs all mandatory gates PASS and fresh"
     },
     {
@@ -575,8 +581,8 @@
         {
           "ref": "evidence/CASE-DOCKET-R25.json",
           "exists": true,
-          "bytes": 85315,
-          "sha256": "4bb16067d693afcf1e10852f483a1055e5301a0d5bc6a7b4b802938de81851a1"
+          "bytes": 86075,
+          "sha256": "b857248cfbd1340d0bb63913bc79fff71c5cb345330f61e901f53c4e9dd530a3"
         }
       ],
       "evidence_complete": true,
@@ -884,10 +890,16 @@
           "exists": true,
           "bytes": 13424,
           "sha256": "6cee7a85f5eb1159162545b021c480705778ea36490d84c0bf030f4ef2987640"
+        },
+        {
+          "ref": "evidence/PROMOTION-READINESS-R25.json",
+          "exists": true,
+          "bytes": 1700,
+          "sha256": "7aec98d8236467c2ad153d1b6dde45ebb775709782555b0af4340abdf2040b45"
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "release gate is fail-closed and J5 is pending; release cannot be signed by the Maker",
+      "residual_gap": "release gate and promotion verifier are fail-closed (NO_GO: not-an-ancestor + required check absent); J5 pending; Maker cannot sign",
       "close_condition": "authorized release authority signature on the same candidate digest"
     },
     {
@@ -1961,14 +1973,14 @@
           "sha256": "78932f66d8ff5227d2e0f8c7f02e7d0e5bc875e864975562b815ff5296fac63d"
         },
         {
-          "ref": "evidence/PINS-R25-VNEXT.json",
+          "ref": "evidence/PROMOTION-READINESS-R25.json",
           "exists": true,
-          "bytes": 1408,
-          "sha256": "8e6cafd24b64f2eb0f723c40258027163c3ddb6cdc5b05efcc3b12955f44599a"
+          "bytes": 1700,
+          "sha256": "7aec98d8236467c2ad153d1b6dde45ebb775709782555b0af4340abdf2040b45"
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "candidate/oracle/verifier/runner/env/run/raw refs and exact set evidenced; grant-to-trust-root chain and merge SHA signoff absent",
+      "residual_gap": "candidate/oracle/verifier/runner/env/run/raw refs and exact set evidenced; merge SHA is NOT an ancestor of the candidate (fast-forward impossible) and no grant-to-trust-root signoff",
       "close_condition": "release-evidence adjudication"
     },
     {

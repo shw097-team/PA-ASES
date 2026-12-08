@@ -73,8 +73,8 @@
 - 權威錨點：`SRC05:L860`（REQ-012 → OUT04，產品 gate）
 - 凍結預期：所有 applicable mandatory gates PASS 且 fresh、零阻塞 CR、不可變更的 oracle、真正 outcome；不是 task 勾選。取消/skip/空/舊/缺報告或自報一律 FAIL-CLOSED
 - 前置：independent release adjudicator：actual run provenance、same commit/contract/tool hashes、manifest、accepted scope、CR closure、Owner delivery
-- 證據（齊備）：`evidence/RELEASE-GATE-R25.json`；`evidence/JQ-5D-R25.json`
-- 殘餘缺口：release adjudication is not delegable to the Maker; a fail-closed board exists but shows open responsibilities
+- 證據（齊備）：`evidence/RELEASE-GATE-R25.json`；`evidence/PROMOTION-READINESS-R25.json`；`evidence/JQ-5D-R25.json`
+- 殘餘缺口：fail-closed board and promotion verifier both return NO_GO with named reasons; release adjudication is not delegable to the Maker
 - 關閉條件：authorized release adjudicator signs all mandatory gates PASS and fresh
 
 ## SRC05:T10 · HOST · HOST_REQUIRED
@@ -217,8 +217,8 @@
 - 權威錨點：`SRC06:L811`（REQ-012 → OUT04，適用 gate 候選）
 - 凍結預期：適用 Gates 全 PASS、JQ 五維合取、無 blocking CR、可信 check source／真正 release authority、同 candidate digest
 - 前置：任何必要 Gate 非 PASS 或缺證；無認證來源；僅 fixture 合格
-- 證據（齊備）：`evidence/JQ-5D-R25.json`；`evidence/RELEASE-GATE-R25.json`
-- 殘餘缺口：release gate is fail-closed and J5 is pending; release cannot be signed by the Maker
+- 證據（齊備）：`evidence/JQ-5D-R25.json`；`evidence/RELEASE-GATE-R25.json`；`evidence/PROMOTION-READINESS-R25.json`
+- 殘餘缺口：release gate and promotion verifier are fail-closed (NO_GO: not-an-ancestor + required check absent); J5 pending; Maker cannot sign
 - 關閉條件：authorized release authority signature on the same candidate digest
 
 ## SRC06:T-SOURCE · EVIDENCE · EXECUTED_ELSEWHERE
@@ -497,8 +497,8 @@
 - 權威錨點：`CTRL01:L546`（REQ-012 → OUT04，產品）
 - 凍結預期：candidate/Oracle/verifier/runner/env/grant/run/raw refs、exact set、權限及 merge SHA 一致；必要 CR 無未解
 - 前置：凍結當期範圍與版本；G10 Release Evidence
-- 證據（齊備）：`evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json`；`evidence/promotion-r25-vnext/candidate-result/protected-receipt.json`；`evidence/BINDINGS-R22.json`；`evidence/PINS-R25-VNEXT.json`
-- 殘餘缺口：candidate/oracle/verifier/runner/env/run/raw refs and exact set evidenced; grant-to-trust-root chain and merge SHA signoff absent
+- 證據（齊備）：`evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json`；`evidence/promotion-r25-vnext/candidate-result/protected-receipt.json`；`evidence/BINDINGS-R22.json`；`evidence/PROMOTION-READINESS-R25.json`
+- 殘餘缺口：candidate/oracle/verifier/runner/env/run/raw refs and exact set evidenced; merge SHA is NOT an ancestor of the candidate (fast-forward impossible) and no grant-to-trust-root signoff
 - 關閉條件：release-evidence adjudication
 
 ## CTRL01:AC03 · HOST · EVIDENCE_AVAILABLE

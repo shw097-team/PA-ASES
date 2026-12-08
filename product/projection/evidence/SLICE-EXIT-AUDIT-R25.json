@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "kind": "SLICE_EXIT_AUDIT_R25",
+  "recorded_at_taipei": "2026-12-09T06:00:00+08:00",
+  "run": {
+    "id": "48105580467",
+    "candidate": "5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e",
+    "scope": "product-r25-vnext",
+    "verdict": "PASS"
+  },
+  "rule": "a slice is chain-complete only when every named exit case is ACCEPTED in the protected run AND all upstream slices are chain-complete",
+  "slices": [
+    {
+      "slice": "S01",
+      "task": "1.1",
+      "exit_cases": [
+        {
+          "case_id": "SRC04:T01",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        },
+        {
+          "case_id": "SRC04:T02",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        },
+        {
+          "case_id": "SRC04:T03",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        }
+      ],
+      "own_exit_accepted": true,
+      "upstream": [],
+      "upstream_ok": true,
+      "chain_ok": true,
+      "status": "EXIT_EVIDENCED"
+    },
+    {
+      "slice": "S02",
+      "task": "1.2",
+      "exit_cases": [
+        {
+          "case_id": "CTRL01:AC01",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        },
+        {
+          "case_id": "CTRL01:AC02",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        }
+      ],
+      "own_exit_accepted": true,
+      "upstream": [
+        "S01"
+      ],
+      "upstream_ok": true,
+      "chain_ok": true,
+      "status": "EXIT_EVIDENCED"
+    },
+    {
+      "slice": "S03",
+      "task": "1.3",
+      "exit_cases": [
+        {
+          "case_id": "CTRL01:AC05",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        }
+      ],
+      "own_exit_accepted": true,
+      "upstream": [
+        "S02"
+      ],
+      "upstream_ok": true,
+      "chain_ok": true,
+      "status": "EXIT_EVIDENCED"
+    },
+    {
+      "slice": "S04",
+      "task": "1.4",
+      "exit_cases": [
+        {
+          "case_id": "CTRL01:AC03",
+          "verdict": "NOT_IN_RUN(EVIDENCE_AVAILABLE)",
+          "source": "docket",
+          "accepted": false
+        },
+        {
+          "case_id": "CTRL01:AC04",
+          "verdict": "NOT_IN_RUN(HOST_REQUIRED)",
+          "source": "docket",
+          "accepted": false
+        }
+      ],
+      "own_exit_accepted": false,
+      "upstream": [],
+      "upstream_ok": true,
+      "chain_ok": false,
+      "status": "EXIT_MISSING"
+    },
+    {
+      "slice": "S05",
+      "task": "1.5",
+      "exit_cases": [
+        {
+          "case_id": "CTRL01:AC07",
+          "verdict": "NOT_IN_RUN(EXECUTED_ELSEWHERE)",
+          "source": "docket",
+          "accepted": false
+        },
+        {
+          "case_id": "CTRL01:AC13",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        }
+      ],
+      "own_exit_accepted": false,
+      "upstream": [
+        "S03",
+        "S04"
+      ],
+      "upstream_ok": false,
+      "chain_ok": false,
+      "status": "EXIT_MISSING"
+    },
+    {
+      "slice": "S06",
+      "task": "1.6",
+      "exit_cases": [
+        {
+          "case_id": "SRC04:T09",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        },
+        {
+          "case_id": "SRC04:T10",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        }
+      ],
+      "own_exit_accepted": true,
+      "upstream": [
+        "S03"
+      ],
+      "upstream_ok": true,
+      "chain_ok": true,
+      "status": "EXIT_EVIDENCED"
+    },
+    {
+      "slice": "S07",
+      "task": "1.7",
+      "exit_cases": [
+        {
+          "case_id": "CTRL01:AC08",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        }
+      ],
+      "own_exit_accepted": true,
+      "upstream": [
+        "S05",
+        "S06"
+      ],
+      "upstream_ok": false,
+      "chain_ok": false,
+      "status": "EXIT_ACCEPTED_DEPENDENCY_BLOCKED"
+    },
+    {
+      "slice": "S08",
+      "task": "1.8",
+      "exit_cases": [
+        {
+          "case_id": "CTRL01:AC09",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        }
+      ],
+      "own_exit_accepted": true,
+      "upstream": [
+        "S05",
+        "S06"
+      ],
+      "upstream_ok": false,
+      "chain_ok": false,
+      "status": "EXIT_ACCEPTED_DEPENDENCY_BLOCKED"
+    },
+    {
+      "slice": "S09",
+      "task": "1.9",
+      "exit_cases": [
+        {
+          "case_id": "CTRL01:AC10",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        },
+        {
+          "case_id": "CTRL01:AC11",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        }
+      ],
+      "own_exit_accepted": true,
+      "upstream": [
+        "S06"
+      ],
+      "upstream_ok": true,
+      "chain_ok": true,
+      "status": "EXIT_EVIDENCED"
+    },
+    {
+      "slice": "S10",
+      "task": "1.10",
+      "exit_cases": [
+        {
+          "case_id": "CTRL01:AC16",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        },
+        {
+          "case_id": "CTRL01:AC17",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        }
+      ],
+      "own_exit_accepted": true,
+      "upstream": [
+        "S08",
+        "S09"
+      ],
+      "upstream_ok": false,
+      "chain_ok": false,
+      "status": "EXIT_ACCEPTED_DEPENDENCY_BLOCKED"
+    },
+    {
+      "slice": "S11",
+      "task": "1.11",
+      "exit_cases": [
+        {
+          "case_id": "CTRL01:AC12",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        },
+        {
+          "case_id": "CTRL01:AC18",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        }
+      ],
+      "own_exit_accepted": true,
+      "upstream": [
+        "S05",
+        "S08",
+        "S09"
+      ],
+      "upstream_ok": false,
+      "chain_ok": false,
+      "status": "EXIT_ACCEPTED_DEPENDENCY_BLOCKED"
+    },
+    {
+      "slice": "S12",
+      "task": "1.12",
+      "exit_cases": [
+        {
+          "case_id": "CTRL01:BX01",
+          "verdict": "NOT_IN_RUN(EXECUTED_ELSEWHERE)",
+          "source": "docket",
+          "accepted": false
+        },
+        {
+          "case_id": "CTRL01:BX02",
+          "verdict": "NOT_IN_RUN(EXECUTED_ELSEWHERE)",
+          "source": "docket",
+          "accepted": false
+        },
+        {
+          "case_id": "CTRL01:BX03",
+          "verdict": "NOT_IN_RUN(EXECUTED_ELSEWHERE)",
+          "source": "docket",
+          "accepted": false
+        },
+        {
+          "case_id": "CTRL01:BX04",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        },
+        {
+          "case_id": "CTRL01:BX05",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        },
+        {
+          "case_id": "CTRL01:BX06",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        },
+        {
+          "case_id": "CTRL01:BX07",
+          "verdict": "NOT_IN_RUN(PARTIAL_EVIDENCE)",
+          "source": "docket",
+          "accepted": false
+        },
+        {
+          "case_id": "CTRL01:BX08",
+          "verdict": "NOT_IN_RUN(EXECUTED_ELSEWHERE)",
+          "source": "docket",
+          "accepted": false
+        },
+        {
+          "case_id": "CTRL01:BX09",
+          "verdict": "NOT_IN_RUN(EXECUTED_ELSEWHERE)",
+          "source": "docket",
+          "accepted": false
+        },
+        {
+          "case_id": "CTRL01:BX10",
+          "verdict": "ACCEPTED",
+          "source": "protected_run",
+          "accepted": true
+        }
+      ],
+      "own_exit_accepted": false,
+      "upstream": [
+        "S01",
+        "S11"
+      ],
+      "upstream_ok": false,
+      "chain_ok": false,
+      "status": "EXIT_MISSING"
+    }
+  ],
+  "chain_complete": [
+    "S01",
+    "S02",
+    "S03",
+    "S06",
+    "S09"
+  ],
+  "chain_complete_count": 5,
+  "exit_accepted_but_dependency_blocked": [
+    "S07",
+    "S08",
+    "S10",
+    "S11"
+  ],
+  "exit_missing": [
+    "S04",
+    "S05",
+    "S12"
+  ],
+  "tasks_md_state": {
+    "working_copy_checked": 0,
+    "main_checked_claimed": 9,
+    "verdict": "main 9/12 is not supported by exit evidence; working copy 0/12 remains correct"
+  },
+  "verdict": "SLICE_AUDIT_COMPLETE"
+}

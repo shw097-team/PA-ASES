@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "PROMOTION_READINESS_R25",
+  "recorded_at_taipei": "2026-12-09T05:45:00+08:00",
+  "tool": "product/delivery/tools/promote_safe.py",
+  "tool_tests": "product/delivery/tools/tests/test_promote_safe.py 9/9 (recorded in PROMOTE-SAFE-PREP.md)",
+  "candidate": "5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e",
+  "run": 48105580467,
+  "main_current": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+  "fast_forward_possible": false,
+  "run_1_current_state": {
+    "exit": 1,
+    "schema_version": 1,
+    "kind": "PROMOTE_SAFE_VERDICT",
+    "candidate_sha": "5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e",
+    "run_id": 48105580467,
+    "attempt": 1,
+    "verdict": "NO_GO",
+    "reasons": [
+      "CANDIDATE_NOT_ANCESTOR",
+      "REQUIRED_CHECK_NOT_ENFORCED",
+      "REQUIRED_CHECK_NOT_SUCCESS",
+      "REQUIRED_CHECK_SOURCE",
+      "REQUIRED_CHECK_SUBJECT"
+    ],
+    "no_protection_stop": true
+  },
+  "run_2_with_completed_record": {
+    "exit": 0,
+    "schema_version": 1,
+    "kind": "PROMOTE_SAFE_VERDICT",
+    "candidate_sha": "5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e",
+    "run_id": 48105580467,
+    "attempt": 1,
+    "verdict": "GO",
+    "reasons": [],
+    "no_protection_stop": true
+  },
+  "real_blockers": {
+    "required_check": "pa-ase/qualified is not deployed/enforced; no trusted success on the exact subject",
+    "ancestry": "main 4652d8d is not an ancestor of candidate 5a4fa07; a fast-forward is impossible, a merge/rebuild path is required",
+    "authority": "promotion must run on the isolated management surface"
+  },
+  "verdict": "NO_GO_UNTIL_CHECK_AND_MERGE_PATH",
+  "note": "No network, no credentials, no ruleset change. The tool only verifies and plans."
+}

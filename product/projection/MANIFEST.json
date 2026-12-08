@@ -215,13 +215,13 @@
     },
     {
       "path": "evidence/CASE-DOCKET-R25.json",
-      "sha256": "b857248cfbd1340d0bb63913bc79fff71c5cb345330f61e901f53c4e9dd530a3",
-      "bytes": 86075
+      "sha256": "66d2a5915ad62121678f53fd3bb8850bad396fed3283d28cdfe81eb2ca094218",
+      "bytes": 86636
     },
     {
       "path": "evidence/CASE-DOCKET-R25.md",
-      "sha256": "5da2cc3c60111f548e3b307dda8d1be878e08fb4141ee91c40224c332bd9a62d",
-      "bytes": 37979
+      "sha256": "6614fdfc05369783675e2338a6f7e9044212f5e05c63d18efbc365bcacd334fc",
+      "bytes": 38190
     },
     {
       "path": "evidence/CHANGE-REQUEST-determinism-r21.md",
@@ -572,6 +572,11 @@
       "path": "evidence/PROMOTION-CANDIDATE-V34B.json",
       "sha256": "3122b995bbc042cc16b66aa539fb4639219d0fb624b69ae9b86a432b2f93a7c9",
       "bytes": 1426
+    },
+    {
+      "path": "evidence/PROMOTION-READINESS-R25.json",
+      "sha256": "7aec98d8236467c2ad153d1b6dde45ebb775709782555b0af4340abdf2040b45",
+      "bytes": 1700
     },
     {
       "path": "evidence/PROMOTION-RECEIPT-195.json",
@@ -947,6 +952,11 @@
       "path": "evidence/SLICE-EXIT-AUDIT-R24.md",
       "sha256": "ec6bffef3e0996a3d3cfa853abb7d844fec1ae711fd3d0dd1ca95d6736cd7783",
       "bytes": 1808
+    },
+    {
+      "path": "evidence/SLICE-EXIT-AUDIT-R25.json",
+      "sha256": "8a83c587929edb13c5f693fe2dd6388469dab9cc1bb619250e4d256b0a3fdc09",
+      "bytes": 8764
     },
     {
       "path": "evidence/SLICE-EXIT-AUDIT.json",
