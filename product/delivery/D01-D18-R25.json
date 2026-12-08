@@ -55,7 +55,7 @@
     "D11": {
       "item": "real vN to vN+1",
       "status": "PROVEN",
-      "evidence": "vN 79850e1 -> vN+1 78f34ea; both protected 226 PASS (47958454241 / 47987479003)"
+      "evidence": "vN c86e658 installed -> vN+1 5a4fa07 via TaskRef self-update; B5-SELFHOST-VNEXT-R25; protected run 48105580467 PASS"
     },
     "D12": {
       "item": "BX readback",
