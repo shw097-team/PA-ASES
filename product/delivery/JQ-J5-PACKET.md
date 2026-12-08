@@ -59,7 +59,7 @@ python delivery/tools/jq_packet_check.py --packet delivery/JQ-J5-PACKET.md `
 
 ```powershell
 # 一次跑完本機檢查（status/JQ/dossier/provenance/guide）
-python delivery/tools/verify_all.py --base <PA-ASES-NATIVE-CONSTRUCTION>
+python delivery/tools/verify_all.py --base <PA-ASES-NATIVE-CONSTRUCTION> --raw-dir <local raw>
 ```
 
 `gh run download 47958454241 -n candidate-result` 需要具權限的認證；本 session 未下載 artifact bytes（見 §6）。

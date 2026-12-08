@@ -41,3 +41,6 @@
 
 ## Raw 重比對
 - 原始 `product-subject-47958454241.zip` 的 226 份 raw 與本機重判逐案比對：`exit/expected/observed/detail` 全一致（0 mismatch）。
+
+## verify_all 含 raw 重比對
+- `verify_all.py --raw-dir ...` 現會執行 `raw_recompare.py`；實跑 PASS 6/6（status/JQ/dossier/provenance/guide/raw）。

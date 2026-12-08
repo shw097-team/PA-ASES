@@ -37,12 +37,14 @@ def run(name, cmd, out, tmp):
         except Exception:
             doc = {}
     verdict = doc.get("verdict")
-    if verdict not in ("PASS", "FAIL", "CONSISTENT", "DRIFT"):
+    if verdict not in ("PASS", "FAIL", "CONSISTENT", "DRIFT", "MATCH"):
         verdict = "FAIL"
     if verdict == "CONSISTENT":
         verdict = "PASS"
     if verdict == "DRIFT":
         verdict = "FAIL"
+    if verdict == "MATCH":
+        verdict = "PASS"
     return {"name": name, "verdict": verdict, "exit": proc.returncode,
             "detail": (proc.stdout or proc.stderr).strip()[:300]}
 
@@ -54,6 +56,7 @@ def main():
     ap.add_argument("--ruleset", default="")
     ap.add_argument("--check", default="")
     ap.add_argument("--subject", default="")
+    ap.add_argument("--raw-dir", default="")
     ap.add_argument("--out", default="VERIFY-ALL.json")
     args = ap.parse_args()
 
@@ -110,6 +113,16 @@ def main():
         else:
             results.append({"name": "qualified", "verdict": "SKIP",
                             "detail": "ruleset/check/subject not supplied"})
+        artifact = evidence / "promotion-226-r2" / "product-subject-47958454241.zip"
+        if args.raw_dir and artifact.is_file():
+            results.append(run("raw", [py, str(tools / "raw_recompare.py"),
+                                       "--artifact-zip", str(artifact),
+                                       "--local-raw", args.raw_dir,
+                                       "--out", str(tmp / "raw.json")],
+                               tmp / "raw.json", tmp))
+        else:
+            results.append({"name": "raw", "verdict": "SKIP",
+                            "detail": "artifact zip or --raw-dir not supplied"})
     out = combine(results)
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8", newline="\n")
