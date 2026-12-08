@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "kind": "GRANT_TO_TRUST_ROOT_CHAIN_R25",
+  "recorded_at_taipei": "2026-12-09T07:00:00+08:00",
+  "chain": [
+    {
+      "step": 1,
+      "kind": "owner_delegation",
+      "ref": "AMBP/governance/grant.json",
+      "grant_id": "PA-ASES-AMBP-REPAIR/OWNER-THREAD-2026-12-06",
+      "issuer": "本對話唯一真人 Owner",
+      "recorded_at": "2026-12-06T00:24:32.4368569+08:00",
+      "spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+      "scope_note": "OWNER_DELEGATION_RECORD_NOT_PLATFORM_GRANT; construction later authorized by a separate decision"
+    },
+    {
+      "step": 2,
+      "kind": "approval",
+      "ref": "AMBP/governance/approval.json",
+      "approval_id": "PA-ASES-AMBP-REPAIR/OWNER-APPROVAL-2026-12-08-STEP0A",
+      "decision": "APPROVED_TARGET",
+      "approved_at": "2026-12-08T20:01:15+08:00",
+      "subject_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+      "construction_authorization": "AUTHORIZED",
+      "authorized_at": "2026-12-08T20:01:15+08:00"
+    },
+    {
+      "step": 3,
+      "kind": "active_baseline",
+      "ref": "PA-ASES_AMBP/ACTIVE-TARGET.json",
+      "revision": "2026.12.08-local.5-step0a",
+      "spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+      "recorded_trust_root_commit": "3f6795b6d13e369a4ced2c82ec7119b92c83d435",
+      "state": "ACTIVE_TARGET"
+    },
+    {
+      "step": 4,
+      "kind": "live_trust_root",
+      "ref": "refs/heads/trust-root",
+      "commit": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+      "readback": "git ls-remote origin refs/heads/trust-root"
+    },
+    {
+      "step": 5,
+      "kind": "protected_run",
+      "run": "48127261693",
+      "attempt": "1",
+      "event": "repository_dispatch",
+      "trusted_ref": "shw097-team/PA-ASES/.github/workflows/qualification-trigger.yml@refs/heads/main",
+      "trusted_workflow_sha256": "147197fac64b2d1e120442cab47df749599c48f641c27da8ded9499475210481",
+      "trusted_harness_sha256": "8534a4454227e8a6cfa9eb8e0ebf28528ddb6b76f93ccc8eeb5c5b13b69b20ff",
+      "candidate": "3743fc746123deb536827c1307eb228a85b9d02b",
+      "scope": "product-r25-mainline",
+      "verdict": "PASS"
+    },
+    {
+      "step": 6,
+      "kind": "artifacts",
+      "candidate-result": "87c4364a4ad98a1aff86d3bfb1adb17d434d921525c8f399fccad809cf61d3cb",
+      "attested-result": "c342e791a0044bc4e129751f4211ff2fe7f286b0056214ee5ede22340aa1346f",
+      "product-subject": "fba7a3c1f706a0098e27d8e64f44600cdcb38167e052955983c61ba4407d3a0f"
+    }
+  ],
+  "findings": [
+    {
+      "id": "GRANT-01",
+      "severity": "MEDIUM",
+      "detail": "ACTIVE-TARGET records trust_root.commit 3f6795b6d13e369a4ced2c82ec7119b92c83d435, but the live trust-root head is fb7c1a6c18c3cd5935067404e375d32cc0eecdbd.",
+      "impact": "the pointer field is stale; the protected runs use the live head and its trusted workflow digest, so the qualification binding is unaffected, but the pointer should be refreshed by the Writer",
+      "action": "Writer refreshes ACTIVE-TARGET.trust_root.commit with readback evidence"
+    }
+  ],
+  "verdict": "CHAIN_PRESENT_WITH_POINTER_STALENESS",
+  "limitation": "Grant is an owner delegation record, not a platform grant; formal promotion authority remains external."
+}

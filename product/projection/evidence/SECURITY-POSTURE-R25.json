@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "kind": "SECURITY_POSTURE_R25",
+  "recorded_at_taipei": "2026-12-09T07:10:00+08:00",
+  "dependency_posture": {
+    "runtime_dependencies": [],
+    "third_party_imports": {},
+    "stdlib_only": true,
+    "files_scanned": 30
+  },
+  "security_tests": [
+    {
+      "test": "test_p0_42_44_path_and_filename_attacks",
+      "requirement": "REQ-014",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_p0_45_secret_not_in_logs",
+      "requirement": "REQ-014",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_p0_46_47_48_no_network_idempotent_resume",
+      "requirement": "REQ-015",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_p0_37_invalid_utf8_zero_write",
+      "requirement": "REQ-014",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_p0_38_size_limit_exact_and_plus_one",
+      "requirement": "REQ-014",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_p0_36_errors_plain_language_no_secrets",
+      "requirement": "REQ-014",
+      "outcome": "PASS"
+    }
+  ],
+  "host_denial": {
+    "evidence": "evidence/AC10-REAL-DENIAL.json",
+    "verdict": null
+  },
+  "vulnerability_pin": {
+    "gate": "evidence/PIN-GATE-R25.json",
+    "run_1_existing_pins": "REFUSE",
+    "run_2_recorded": "ADMIT",
+    "basis": "zero third-party runtime dependencies; stdlib only; no runtime network dependency"
+  },
+  "assessment": {
+    "supply_chain": "no third-party runtime dependencies; no build-time code generation from network",
+    "injection_surface": "path traversal, invalid UTF-8, size limits and secret logging have dedicated tests",
+    "network": "no runtime network dependency; network tests assert refusal/absence",
+    "residual": [
+      "no external CVE feed scan was possible offline; the recorded status is dependency-based",
+      "rights/licence approval signature remains external"
+    ]
+  },
+  "verdict": "SECURITY_POSTURE_EVIDENCED"
+}

@@ -215,13 +215,13 @@
     },
     {
       "path": "evidence/CASE-DOCKET-R25.json",
-      "sha256": "66d2a5915ad62121678f53fd3bb8850bad396fed3283d28cdfe81eb2ca094218",
-      "bytes": 86636
+      "sha256": "504f009c39f3c1dd68742de820b535d41bcfac469dbc55db799cc56700a3a7bd",
+      "bytes": 86881
     },
     {
       "path": "evidence/CASE-DOCKET-R25.md",
-      "sha256": "6614fdfc05369783675e2338a6f7e9044212f5e05c63d18efbc365bcacd334fc",
-      "bytes": 38190
+      "sha256": "a2ee32b982574022b5259fdf32be02f963e7898ce97e3668cec01991732967bf",
+      "bytes": 38260
     },
     {
       "path": "evidence/CHANGE-REQUEST-determinism-r21.md",
@@ -397,6 +397,11 @@
       "path": "evidence/GITHUB-SEAM-CHECK.json",
       "sha256": "b641fb62a392689b0fc1a41a62d9117d9e5e08b456f8fff716b250fbcc20c0d1",
       "bytes": 209
+    },
+    {
+      "path": "evidence/GRANT-CHAIN-R25.json",
+      "sha256": "281f222196b873aece40be2d73f88de7dc638cc8950de4af6f36c324770960e1",
+      "bytes": 3318
     },
     {
       "path": "evidence/GUARD-R20.json",
@@ -912,6 +917,11 @@
       "path": "evidence/SBT-IBT-EXACT-SET-R25.json",
       "sha256": "40aeab3c96337926b291e8a3d46400f419680bafd5e0bc2d3b086f1f96e10ff5",
       "bytes": 30316
+    },
+    {
+      "path": "evidence/SECURITY-POSTURE-R25.json",
+      "sha256": "2785601b0df8b2789b64064580033cfc3c4c00fe4f3c4dacac73bba5f7f63bd8",
+      "bytes": 1911
     },
     {
       "path": "evidence/SELFHOST-R20.json",

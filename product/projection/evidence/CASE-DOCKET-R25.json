@@ -289,14 +289,14 @@
         {
           "ref": "evidence/RELEASE-GATE-R25.json",
           "exists": true,
-          "bytes": 13424,
-          "sha256": "6cee7a85f5eb1159162545b021c480705778ea36490d84c0bf030f4ef2987640"
+          "bytes": 13580,
+          "sha256": "0a4d1f65195e3240d423022a9c8ec2970948efb94d03e2e94ef2f8a551d3e9a4"
         },
         {
           "ref": "evidence/PROMOTION-READINESS-R25.json",
           "exists": true,
-          "bytes": 1700,
-          "sha256": "7aec98d8236467c2ad153d1b6dde45ebb775709782555b0af4340abdf2040b45"
+          "bytes": 1786,
+          "sha256": "2232a2d0775b272d3ef7ffb9e453d7f13eb7bcad736b5db8475fc8e206cce078"
         },
         {
           "ref": "evidence/JQ-5D-R25.json",
@@ -581,8 +581,8 @@
         {
           "ref": "evidence/CASE-DOCKET-R25.json",
           "exists": true,
-          "bytes": 86075,
-          "sha256": "b857248cfbd1340d0bb63913bc79fff71c5cb345330f61e901f53c4e9dd530a3"
+          "bytes": 86636,
+          "sha256": "66d2a5915ad62121678f53fd3bb8850bad396fed3283d28cdfe81eb2ca094218"
         }
       ],
       "evidence_complete": true,
@@ -614,6 +614,12 @@
           "sha256": "0a267bc244e987793dd0d3abed424384ff3c74979221bfaf2a68e3cf0e7368b7"
         },
         {
+          "ref": "evidence/SECURITY-POSTURE-R25.json",
+          "exists": true,
+          "bytes": 1911,
+          "sha256": "2785601b0df8b2789b64064580033cfc3c4c00fe4f3c4dacac73bba5f7f63bd8"
+        },
+        {
           "ref": "evidence/D01-D18-R25.json/D01-D18.json",
           "exists": true,
           "bytes": 3510,
@@ -621,8 +627,8 @@
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "license/provenance/lock evidenced; real host parity and same-condition benefit still partial",
-      "close_condition": "provider parity adjudication with license/security/rights signoff"
+      "residual_gap": "license/provenance/lock and a dependency-based security posture are evidenced; real host parity, external CVE scan and rights approval remain",
+      "close_condition": "provider parity adjudication with rights signoff"
     },
     {
       "case_id": "SRC06:G-RECOVERY",
@@ -888,14 +894,14 @@
         {
           "ref": "evidence/RELEASE-GATE-R25.json",
           "exists": true,
-          "bytes": 13424,
-          "sha256": "6cee7a85f5eb1159162545b021c480705778ea36490d84c0bf030f4ef2987640"
+          "bytes": 13580,
+          "sha256": "0a4d1f65195e3240d423022a9c8ec2970948efb94d03e2e94ef2f8a551d3e9a4"
         },
         {
           "ref": "evidence/PROMOTION-READINESS-R25.json",
           "exists": true,
-          "bytes": 1700,
-          "sha256": "7aec98d8236467c2ad153d1b6dde45ebb775709782555b0af4340abdf2040b45"
+          "bytes": 1786,
+          "sha256": "2232a2d0775b272d3ef7ffb9e453d7f13eb7bcad736b5db8475fc8e206cce078"
         }
       ],
       "evidence_complete": true,
@@ -1967,20 +1973,20 @@
           "sha256": "5bea97ba28980159793402a2788dfb5a1c0b684910f9a0ea047d5c792041a822"
         },
         {
-          "ref": "evidence/BINDINGS-R22.json",
+          "ref": "evidence/GRANT-CHAIN-R25.json",
           "exists": true,
-          "bytes": 2427,
-          "sha256": "78932f66d8ff5227d2e0f8c7f02e7d0e5bc875e864975562b815ff5296fac63d"
+          "bytes": 3318,
+          "sha256": "281f222196b873aece40be2d73f88de7dc638cc8950de4af6f36c324770960e1"
         },
         {
           "ref": "evidence/PROMOTION-READINESS-R25.json",
           "exists": true,
-          "bytes": 1700,
-          "sha256": "7aec98d8236467c2ad153d1b6dde45ebb775709782555b0af4340abdf2040b45"
+          "bytes": 1786,
+          "sha256": "2232a2d0775b272d3ef7ffb9e453d7f13eb7bcad736b5db8475fc8e206cce078"
         }
       ],
       "evidence_complete": true,
-      "residual_gap": "candidate/oracle/verifier/runner/env/run/raw refs and exact set evidenced; merge SHA is NOT an ancestor of the candidate (fast-forward impossible) and no grant-to-trust-root signoff",
+      "residual_gap": "grant->approval->baseline->trust-root->run->artifacts chain recorded (pointer staleness flagged); ancestry now resolved by the mainline candidate; authority signoff still absent",
       "close_condition": "release-evidence adjudication"
     },
     {

@@ -145,9 +145,9 @@
 - 權威錨點：`SRC06:L802`（REQ-013 → OUT05，適用 gate 候選）
 - 凍結預期：必要 lock/license/security/rights、真實 parity、同條件效益、可回復
 - 前置：漂移、未准資產、重大漏洞未處理、關鍵技術缺雙源
-- 證據（齊備）：`evidence/PINS-R25-VNEXT.json`；`evidence/PROVENANCE-R22.json`；`evidence/D01-D18-R25.json/D01-D18.json`
-- 殘餘缺口：license/provenance/lock evidenced; real host parity and same-condition benefit still partial
-- 關閉條件：provider parity adjudication with license/security/rights signoff
+- 證據（齊備）：`evidence/PINS-R25-VNEXT.json`；`evidence/PROVENANCE-R22.json`；`evidence/SECURITY-POSTURE-R25.json`；`evidence/D01-D18-R25.json/D01-D18.json`
+- 殘餘缺口：license/provenance/lock and a dependency-based security posture are evidenced; real host parity, external CVE scan and rights approval remain
+- 關閉條件：provider parity adjudication with rights signoff
 
 ## SRC06:G-RECOVERY · GATE · EXECUTED_ELSEWHERE
 - 權威錨點：`SRC06:L803`（REQ-015 → OUT03，適用 gate 候選）
@@ -497,8 +497,8 @@
 - 權威錨點：`CTRL01:L546`（REQ-012 → OUT04，產品）
 - 凍結預期：candidate/Oracle/verifier/runner/env/grant/run/raw refs、exact set、權限及 merge SHA 一致；必要 CR 無未解
 - 前置：凍結當期範圍與版本；G10 Release Evidence
-- 證據（齊備）：`evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json`；`evidence/promotion-r25-vnext/candidate-result/protected-receipt.json`；`evidence/BINDINGS-R22.json`；`evidence/PROMOTION-READINESS-R25.json`
-- 殘餘缺口：candidate/oracle/verifier/runner/env/run/raw refs and exact set evidenced; merge SHA is NOT an ancestor of the candidate (fast-forward impossible) and no grant-to-trust-root signoff
+- 證據（齊備）：`evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json`；`evidence/promotion-r25-vnext/candidate-result/protected-receipt.json`；`evidence/GRANT-CHAIN-R25.json`；`evidence/PROMOTION-READINESS-R25.json`
+- 殘餘缺口：grant->approval->baseline->trust-root->run->artifacts chain recorded (pointer staleness flagged); ancestry now resolved by the mainline candidate; authority signoff still absent
 - 關閉條件：release-evidence adjudication
 
 ## CTRL01:AC03 · HOST · EVIDENCE_AVAILABLE
