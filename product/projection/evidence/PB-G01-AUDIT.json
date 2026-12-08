@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "kind": "PB_G01_AUDIT",
+  "subject": "78f34ea75fd05ef6dbeccc5710338e05d7fbbca6",
+  "canonicalization": "sha256 over LF-normalized bytes (git blob form); raw sha256 also recorded",
+  "md_count": 11,
+  "md": [
+    {
+      "path": "core/methods/dsvt.md",
+      "sha256_lf": "939cf09428039776ffb2dbce43aa4b653d6c2b89f68b7350bad6fba5208a6559",
+      "sha256_raw": "76a575930b78521029f5b68b8e85f6895735ec7936d69a6e10064e34bc1aea16",
+      "bytes": 152,
+      "lines": 3,
+      "eol": "CRLF",
+      "heading": "# DSVT",
+      "placeholder": false
+    },
+    {
+      "path": "core/methods/edd.md",
+      "sha256_lf": "6c974a5014ec099ce6fd566f0a234d5fec0220feb79a445c7269d194293e8fef",
+      "sha256_raw": "f2b442388be4a6e7509535df7db08885dca71bbe73504fcd8e893e2eee78e053",
+      "bytes": 164,
+      "lines": 3,
+      "eol": "CRLF",
+      "heading": "# EDD（Evidence Driven Development）",
+      "placeholder": false
+    },
+    {
+      "path": "core/methods/iid.md",
+      "sha256_lf": "f2cf88889f7dac350e4bbd3f3747280620d2a24da66cf369be98afd581980656",
+      "sha256_raw": "e9eace9ee14a4e537febe4b4724001081c4559b3fa97e583f0228181fa3843bc",
+      "bytes": 137,
+      "lines": 3,
+      "eol": "CRLF",
+      "heading": "# IID（Iterative & Incremental）",
+      "placeholder": false
+    },
+    {
+      "path": "core/methods/odd.md",
+      "sha256_lf": "5731868ee20759550331037f3d905c737771331e414342a7782ac829e705250b",
+      "sha256_raw": "24aad57ba320d5a862d1c2d7a4bd6eb4aab9b11509ae7b89b61c212ec22c36e8",
+      "bytes": 175,
+      "lines": 3,
+      "eol": "CRLF",
+      "heading": "# ODD（Outcome Driven Development）",
+      "placeholder": false
+    },
+    {
+      "path": "core/policies/authority.md",
+      "sha256_lf": "5e25da4d8b9fd53deba201cba230c8ff4dc575c63184526f0c519fc7a2311420",
+      "sha256_raw": "21afc353a6d4b646a9d50961a4499b792ebcb4c987caa90a48846cb846ef131d",
+      "bytes": 282,
+      "lines": 5,
+      "eol": "CRLF",
+      "heading": "# 權威順序",
+      "placeholder": false
+    },
+    {
+      "path": "core/policies/effects.md",
+      "sha256_lf": "bfa4f0c650776850152f7010dcc95b01ef819a303ba4bee356c09cafe0abeb4f",
+      "sha256_raw": "841dc13388c28dfff22ddeaa3380cb446e592b198ec4260350be6d13b4499c71",
+      "bytes": 685,
+      "lines": 8,
+      "eol": "CRLF",
+      "heading": "# 效果、授權與失敗",
+      "placeholder": false
+    },
+    {
+      "path": "core/policies/qualification.md",
+      "sha256_lf": "17b00d1094f81008f05edf941999c22059534726a71e70f21f9e02e2a1b79bed",
+      "sha256_raw": "3ab20e74f4636974ac143c173670d7cb38597d4dc60b29e9ac6a9f0228a02e5c",
+      "bytes": 436,
+      "lines": 11,
+      "eol": "CRLF",
+      "heading": "# 資格與證據",
+      "placeholder": false
+    },
+    {
+      "path": "core/skills/blueprint-compile/SKILL.md",
+      "sha256_lf": "51d64ae39897fd6a4758ff9a6349b7b50931541fe4ac000b89b2ea44d75bca68",
+      "sha256_raw": "2daaab7939a748790ce3236cf73d1304a9c80410f81fe755566c64b993b69828",
+      "bytes": 1756,
+      "lines": 36,
+      "eol": "CRLF",
+      "heading": "# blueprint-compile（Chat 端，READ + 產出 bundle）",
+      "placeholder": false
+    },
+    {
+      "path": "core/skills/fde-assure/SKILL.md",
+      "sha256_lf": "9f10f038882126353184bc6badc428f01b1b7d34520973ab91cd5ccc8adf7437",
+      "sha256_raw": "c1910ed9da3e7ee8bdc776ac9ff4f188e261e1f999a12ef23f210bc2a4d901c5",
+      "bytes": 1333,
+      "lines": 28,
+      "eol": "CRLF",
+      "heading": "# fde-assure（Assurance 端）",
+      "placeholder": false
+    },
+    {
+      "path": "core/skills/fde-deliver/SKILL.md",
+      "sha256_lf": "d8ff9accae789a10760bac3304752d7c615d97d8e46564b26dc5d0664209257c",
+      "sha256_raw": "ffc848e9783ddedfa01dcac892d4cf9114019a2903eaf8eae362d3b204710620",
+      "bytes": 1069,
+      "lines": 25,
+      "eol": "CRLF",
+      "heading": "# fde-deliver（Delivery 端）",
+      "placeholder": false
+    },
+    {
+      "path": "core/skills/fde-execute/SKILL.md",
+      "sha256_lf": "64a1c4bf5d470daf8af3017377e434331547d38bf7fde8321a2dead02ffd5ad4",
+      "sha256_raw": "831fbf0921f1a0be017c08fe98de076c3a330939a60aacc9d492a6ff14459ced",
+      "bytes": 1254,
+      "lines": 27,
+      "eol": "CRLF",
+      "heading": "# fde-execute（Builder 端，唯一施工 Writer）",
+      "placeholder": false
+    }
+  ],
+  "manifest": {
+    "core_version": "core/2026.12.07-r1",
+    "skills_declared": [
+      "blueprint-compile",
+      "fde-execute",
+      "fde-assure",
+      "fde-deliver"
+    ],
+    "skills_present": [
+      "blueprint-compile",
+      "fde-assure",
+      "fde-deliver",
+      "fde-execute"
+    ],
+    "skills_match": true,
+    "contracts_declared": [
+      "bundle",
+      "task",
+      "receipt"
+    ],
+    "contracts_present": [
+      "bundle",
+      "receipt",
+      "task"
+    ],
+    "contracts_match": true,
+    "profiles_declared": [
+      "general",
+      "quant",
+      "semantic"
+    ],
+    "profiles_present": [
+      "general",
+      "quant",
+      "semantic"
+    ],
+    "profiles_match": true,
+    "baseline_spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+    "spec_sha256_present": true,
+    "baseline_tasks": "openspec/changes/build-private-ase-stack/tasks.md",
+    "tasks_present": true
+  },
+  "originals": {
+    "LICENSE": true,
+    "NOTICE": true
+  },
+  "findings": [],
+  "verdict": "AUDIT_COMPLETE_PENDING_REVIEW"
+}

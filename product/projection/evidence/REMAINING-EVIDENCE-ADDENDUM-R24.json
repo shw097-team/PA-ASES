@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "REMAINING_EVIDENCE_ADDENDUM",
+  "note": "Proposals only. The adjudication is unchanged; every reclassification needs an independent signer.",
+  "measured_at": "2026-12-08T13:20+08:00",
+  "cases": [
+    {
+      "case_id": "SRC04:T07",
+      "current": "HUMAN_REQUIRED",
+      "proposed": "EVIDENCE_AVAILABLE",
+      "new_evidence": "evidence/O2D-REPORT-R23.json",
+      "detail": "9 measured runs (A/B-core/B-qualified x3), human_interventions=0, 12 metrics; addresses 'count is not instrumented'",
+      "caveat": "measured on the frozen O2D fixture, not on the 226 exact set"
+    },
+    {
+      "case_id": "SRC06:T-PIN",
+      "current": "HUMAN_REQUIRED",
+      "proposed": "HUMAN_REQUIRED",
+      "new_evidence": "evidence/PINS-V34B.json + PROVENANCE-R22.json",
+      "detail": "runtime pins now recorded (Python, stdlib-only, tree digest, dist digests)",
+      "remaining": "provider/rights locks and Chat/Work host parity still unadjudicated"
+    },
+    {
+      "case_id": "CTRL01:PB-G01",
+      "current": "HUMAN_REQUIRED",
+      "proposed": "EVIDENCE_AVAILABLE",
+      "new_evidence": "evidence/PB-G01-AUDIT.json",
+      "detail": "11 MD + manifest audited: sha256(LF), bytes, lines, headings; skills/contracts/profiles match; LICENSE/NOTICE present",
+      "caveat": "audit is a Maker record; independent review act still required"
+    },
+    {
+      "case_id": "CTRL01:PB-G05",
+      "current": "HUMAN_REQUIRED",
+      "proposed": "EVIDENCE_AVAILABLE",
+      "new_evidence": "evidence/PROVENANCE-R22.json + PINS-V34B.json",
+      "detail": "adopted version, upstream hashes, stdlib-only dependencies, LICENSE/NOTICE, rollback scripts",
+      "caveat": "license/dependency sign-off remains a review act"
+    },
+    {
+      "case_id": "CTRL01:PB-G03",
+      "current": "HUMAN_REQUIRED",
+      "proposed": "HUMAN_REQUIRED",
+      "new_evidence": null,
+      "remaining": "needs the authoritative EP/D/ADR/CR list from the Owner blueprint; this tree carries only CR-TRUST-ROOT-B6.md"
+    }
+  ],
+  "summary": {
+    "proposed_evidence_available": 3,
+    "unchanged": 2
+  }
+}

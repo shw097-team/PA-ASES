@@ -81,3 +81,11 @@
 - 九項全真：qualification（run/226/七 required）、vN 與 vN+1 raw 226/226、同 digest 重建、status CONSISTENT、verify_all PASS、JQ 17/17、BX10 PASS_LOCAL、promotion dry-run OK。
 - 判定 **GO_PENDING_OWNER**；擋住的三件事仍是：Owner 隔離管理升格、Chat/Work 真功能、JQ 五維獨立裁決。
 - 證據：`evidence/PREQUAL-V34B.json`；工具測試 70 passed。
+
+## 剩餘案件補證（提案，不改裁決）
+- `PB-G01`：11 MD＋manifest 審計完成（sha256/LF、bytes、lines、heading；skills/contracts/profiles 相符；LICENSE/NOTICE 存在）→ 提案 EVIDENCE_AVAILABLE，仍需獨立覆核。
+- `SRC04:T07`：O2D 九次實測 `human_interventions=0` → 提案 EVIDENCE_AVAILABLE（caveat：量測於凍結 fixture）。
+- `PB-G05`：provenance＋pins 已足 → 提案 EVIDENCE_AVAILABLE，license 簽核仍屬覆核。
+- `T-PIN`／`PB-G03` 維持 HUMAN_REQUIRED：前者缺 provider/rights 與 Chat/Work parity，後者缺權威 EP/D/ADR/CR 清單。
+- 證據：`evidence/PB-G01-AUDIT.json`、`evidence/REMAINING-EVIDENCE-ADDENDUM-R24.json`。
+- 換行正規化：manifest 雜湊以 LF（git blob）為準；CRLF 工作樹的 raw hash 不同，跨平台比較需先正規化。

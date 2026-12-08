@@ -12,5 +12,8 @@
   "bundle_digest": "fbdde8c639f5662d4836059cd46129bae0df5f99414589b37eb41985e1f177c9",
   "dist_digest_install_verify": "29309114b9abec728388ba5edeb4037d1fe48f211e84b4a4cc02f899c203ce75",
   "dist_digest_doc_exec": "7d63a022039d5579a6b14f08fede12e455708f3ca7b2cf438d90c5f112f1318b",
-  "rebuild_equal": true
+  "rebuild_equal": true,
+  "eol_policy": "tree_digest is over raw bytes of a CRLF working tree; git blobs are LF. Cross-platform comparison must canonicalize CRLF->LF before hashing text files.",
+  "manifest_hash_canonicalization": "LF-normalized (git blob form)",
+  "pb_g01_audit": "evidence/PB-G01-AUDIT.json (11 MD + manifest, AUDIT_COMPLETE_PENDING_REVIEW)"
 }

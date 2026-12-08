@@ -9,3 +9,4 @@
 7. 實盤／真資產／Hermes B8 NOT_EXECUTED；D10 真資料另行 qualification。
 8. Windows 檔案鎖：deliver 有界重試。
 9. PROVEN_LOCAL 不等於完整 BX 正式資格；Chat／Work 宿主資格仍待 Owner 實機見證。
+10. Manifest 的 sha256 以 LF（git blob）計算；Windows CRLF 工作樹的 raw hash 會不同，重建比較前必須先正規化換行。
