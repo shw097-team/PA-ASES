@@ -100,3 +100,12 @@
 - ACTION-REQUIRED 新增 §H：升格 NO_GO 原因與 slice 審計；升格除 required check 外，還需先解決 **main 與候選的分叉**（合併或重建後重新受保護驗收）。
 - `verify_all`：PASS 5/5。公開 head：`5781992`（PR #8），已讀回。
 - 仍未完成：65 案獨立裁決與 J5、Chat/Work plugin 專屬安裝、required check＋分叉處理＋正式 promotion、A08 CR。整體 **PARTIAL／HOLD**。
+
+
+## R25 續五（2026-12-09）— 分叉解除：mainline 候選受保護 PASS
+- 發現並證實：候選歷史根 `78f34ea` 與 main 根 `552040e` 不同（無共同祖先），原候選 **不可能 fast-forward**。
+- 解法：以「同樹重掛父提交」建立 `3743fc746123deb536827c1307eb228a85b9d02b`（branch `candidate-r25-mainline`），tree 與 `5a4fa07` 完全相同（`a19c543…`），父提交為 main `4652d8d`；**未改任何產品內容**。
+- 受保護 run `48127261693`（scope `product-r25-mainline`）**PASS**：226 案、trace 291、product_subject required/ok/required_checks_ok 全 true、J1–J4 true、trusted harness 同 digest。證據 `evidence/QUALIFICATION-R25-MAINLINE.json`。
+- `promote_safe` 以新候選重跑：ancestor=true、fast-forward 可行；**NO_GO 僅剩 required check**（`REQUIRED_CHECK_NOT_ENFORCED/NOT_SUCCESS/SOURCE/SUBJECT`），補上後即 **GO**（`evidence/PROMOTION-READINESS-R25.json`）。
+- 公開 branch 已推 `candidate-r25-mainline`；文件 head `0aa4ffe`（PR #8）。
+- 仍未完成：65 案獨立裁決與 J5、Chat/Work plugin 專屬安裝、required check 部署＋隔離管理面 promotion、A08 CR。整體 **PARTIAL／HOLD**。
