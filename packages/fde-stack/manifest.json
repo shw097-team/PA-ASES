@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "name": "fde-stack",
+  "surface": "work+codex",
+  "entry": "SKILL.md",
+  "skills": [
+    "fde-execute",
+    "fde-assure",
+    "fde-deliver"
+  ],
+  "files": [
+    {
+      "path": "core/manifest.json",
+      "sha256": "65a37e06cff10fa432c0606f9781e794e088d68165c6bf85887da621e245d78c",
+      "bytes": 547
+    },
+    {
+      "path": "core/policies/authority.md",
+      "sha256": "5e25da4d8b9fd53deba201cba230c8ff4dc575c63184526f0c519fc7a2311420",
+      "bytes": 277
+    },
+    {
+      "path": "core/policies/effects.md",
+      "sha256": "bfa4f0c650776850152f7010dcc95b01ef819a303ba4bee356c09cafe0abeb4f",
+      "bytes": 677
+    },
+    {
+      "path": "core/policies/qualification.md",
+      "sha256": "17b00d1094f81008f05edf941999c22059534726a71e70f21f9e02e2a1b79bed",
+      "bytes": 425
+    },
+    {
+      "path": "core/skills/fde-assure/SKILL.md",
+      "sha256": "9f10f038882126353184bc6badc428f01b1b7d34520973ab91cd5ccc8adf7437",
+      "bytes": 1305
+    },
+    {
+      "path": "core/skills/fde-deliver/SKILL.md",
+      "sha256": "d8ff9accae789a10760bac3304752d7c615d97d8e46564b26dc5d0664209257c",
+      "bytes": 1044
+    },
+    {
+      "path": "core/skills/fde-execute/SKILL.md",
+      "sha256": "64a1c4bf5d470daf8af3017377e434331547d38bf7fde8321a2dead02ffd5ad4",
+      "bytes": 1227
+    },
+    {
+      "path": "packages/fde-stack/SKILL.md",
+      "sha256": "a4088c93244bd2d91107cee76b0c34064a306d11c483e8625cceba89a9a6d443",
+      "bytes": 713
+    }
+  ],
+  "file_count": 8,
+  "package_digest": "db66f27933ce7dd9e4707a0c0e8f9fcb46573987a4fe35d9bdf510d15ec7f795"
+}
