@@ -92,3 +92,11 @@
 - G-EVIDENCE：`FINDINGS-CLOSURE-R25.json`—14 項 finding **12 FIXED／2 OPEN**（F-R20-07 tasks.md、F-R20-08 升格），每項附依據或外部依賴。
 - `verify_all`：PASS 5/5。公開 head：`fe0c378`（PR #8），已讀回。
 - 仍未完成（需外部）：65 案獨立裁決（Work 只給 2 PASS 建議，未計入正式）、J5、Chat/Work plugin 專屬安裝、required check 與正式 promotion、A08 CR。整體 **PARTIAL／HOLD**。
+
+
+## R25 續四（2026-12-09）— 升格就緒實跑與 Slice 退出審計
+- `evidence/PROMOTION-READINESS-R25.json`：以候選 `5a4fa07…`／run `48105580467` 實跑 `promote_safe.py` → **NO_GO**，原因 `CANDIDATE_NOT_ANCESTOR`（main `4652d8d` 非候選祖先，無法 fast-forward）＋ `REQUIRED_CHECK_NOT_ENFORCED/NOT_SUCCESS/SOURCE/SUBJECT`；完整記錄則回 **GO**，證明工具可用且 fail-closed。
+- `evidence/SLICE-EXIT-AUDIT-R25.json`：鏈上完成 **S01/S02/S03/S06/S09**；exit 已過但被 S05 阻擋 **S07/S08/S10/S11**；自身 exit 未成立 **S04/S05/S12**。main 的 9/12 無證據支撐、工作副本 0/12 正確（F-R20-07 維持 OPEN）。
+- ACTION-REQUIRED 新增 §H：升格 NO_GO 原因與 slice 審計；升格除 required check 外，還需先解決 **main 與候選的分叉**（合併或重建後重新受保護驗收）。
+- `verify_all`：PASS 5/5。公開 head：`5781992`（PR #8），已讀回。
+- 仍未完成：65 案獨立裁決與 J5、Chat/Work plugin 專屬安裝、required check＋分叉處理＋正式 promotion、A08 CR。整體 **PARTIAL／HOLD**。
