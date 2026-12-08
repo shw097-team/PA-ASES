@@ -594,14 +594,19 @@
       "bytes": 7760
     },
     {
+      "path": "evidence/PROMOTE-APPLY-R25.json",
+      "sha256": "0af5af5b10efa8e8407e1f37e3d2fd605742289f2b1fc157774f9094ea9cc9ad",
+      "bytes": 1756
+    },
+    {
       "path": "evidence/PROMOTION-CANDIDATE-V34B.json",
       "sha256": "3122b995bbc042cc16b66aa539fb4639219d0fb624b69ae9b86a432b2f93a7c9",
       "bytes": 1426
     },
     {
       "path": "evidence/PROMOTION-READINESS-R25.json",
-      "sha256": "2232a2d0775b272d3ef7ffb9e453d7f13eb7bcad736b5db8475fc8e206cce078",
-      "bytes": 1786
+      "sha256": "18944b6a7804e495f23de557807d5ac6aaa9934bc0490d50b86e4a496b9a03bb",
+      "bytes": 2076
     },
     {
       "path": "evidence/PROMOTION-RECEIPT-195.json",

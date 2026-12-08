@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "PROMOTE_APPLY_R25",
+  "recorded_at_taipei": "2026-12-09T09:20:00+08:00",
+  "tool": {
+    "path": "product/delivery/tools/promote_apply.py",
+    "sha256": "4593e1a232a19e36b674484bbfbb120612a5bf44a66406e655bb673ac7007776",
+    "tests": "product/delivery/tools/tests/test_promote_apply.py",
+    "tests_sha256": "317b736bee128d9c32896dd8ddebf728a9a3a7592d038fc42a359b48cafe5166"
+  },
+  "unit_tests": [
+    {
+      "test": "test_applies_fast_forward",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_refuses_when_verify_fails",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_refuses_if_main_moved",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_refuses_live_bypass_actors",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_refuses_non_fast_forward",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_refuses_update_failure",
+      "outcome": "PASS"
+    },
+    {
+      "test": "test_refuses_readback_mismatch",
+      "outcome": "PASS"
+    }
+  ],
+  "unit_tests_all_pass": true,
+  "dry_run_without_token": {
+    "verdict": "REFUSED",
+    "stage": "environment",
+    "reasons": [
+      "MISSING_TOKEN_OR_REPO"
+    ]
+  },
+  "guarantees": [
+    "verify() must return GO before any live call",
+    "live main must equal the recorded current_sha",
+    "live ruleset must stay active with no bypass actors",
+    "live comparison must be fast-forward (no force)",
+    "update uses force=False and is followed by a readback equality check",
+    "the tool reads the token only from an environment variable and never writes it"
+  ],
+  "not_performed": "no live promotion was executed; this is the isolated-surface executor plus fail-closed tests",
+  "verdict": "EXECUTOR_READY_FAIL_CLOSED"
+}
