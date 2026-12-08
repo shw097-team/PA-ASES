@@ -52,5 +52,6 @@
     "cases": 226,
     "compared": 226
   },
-  "verdict": "PASS"
+  "verdict": "PASS",
+  "eol_policy": "extracted working tree is CRLF; manifest hashes were verified on LF-normalized bytes (PB-G01-AUDIT). tree digest compares raw bytes captured by the same tool before/after."
 }
