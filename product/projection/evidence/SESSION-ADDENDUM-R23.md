@@ -55,3 +55,10 @@
 
 ## vN→vN+1 同鏈證據
 - vN `79850e1`（run 47958454241）與 vN+1 `78f34ea`（run 47987479003）皆為受保護 226/226 PASS；D11/BX03 已消費此同鏈證據。
+
+## v34b 同 digest 重建與交付實測（PASS）
+- 來源：`git archive 78f34ea` → 197 檔；tree digest 前後均為 `8befdeca…`（重建不變）。
+- pytest 71 passed / 2 skipped（0 fail、0 error）；`pa_ases chain` COMPLETE（assurance PASS、installed 0.1.0）。
+- `install-verify.py` 8/8 PASS（dist digest `29309114…`）。
+- 安裝版繁中啟動器實測全真：install、BOM、UI、中文上傳、停止後資料、backup、restore、1 筆還原；dist digest `7d63a022…`。
+- 證據：`evidence/REBUILD-V34B.json`、`evidence/DOC-EXEC-V34B.json`（本地）。

@@ -40,3 +40,9 @@
 - VERIFIED：226/291（run 47958454241，228 checks）
 - 未完成：65 案（host/人工/獨立裁決/聚合）、OVE、真宿主、交付
 - CLOSED：**未成立**；不得宣稱 PRODUCT_QUALIFIED → DELIVERED → CLOSED。
+
+## 7. vN+1 候選（未升格）
+
+- 候選 `78f34ea` 於受保護 run 47987479003 attempt 1 取得 226 案／228 checks PASS（七 required 全 true）。
+- raw 與本機重判 226/226 MATCH；同 digest 重建、pytest、chain、install-verify 8/8 與繁中入口實測全 PASS。
+- 尚未升格；正式 verdict 仍以第 1 節的 run 47958454241 與 `79850e1` 為準。

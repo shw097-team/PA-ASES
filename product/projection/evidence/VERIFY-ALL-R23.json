@@ -1,0 +1,48 @@
+{
+  "checks": [
+    {
+      "name": "status",
+      "verdict": "PASS",
+      "exit": 0,
+      "detail": "CONSISTENT 0"
+    },
+    {
+      "name": "jq_packet",
+      "verdict": "PASS",
+      "exit": 0,
+      "detail": "PASS 17 / 17"
+    },
+    {
+      "name": "dossier",
+      "verdict": "PASS",
+      "exit": 0,
+      "detail": "PASS 10 / 10"
+    },
+    {
+      "name": "provenance",
+      "verdict": "PASS",
+      "exit": 0,
+      "detail": "PASS 7 / 7 third_party=none"
+    },
+    {
+      "name": "guide",
+      "verdict": "PASS",
+      "exit": 0,
+      "detail": "PASS 4 / 4"
+    },
+    {
+      "name": "qualified",
+      "verdict": "SKIP",
+      "detail": "ruleset/check/subject not supplied"
+    },
+    {
+      "name": "raw",
+      "verdict": "PASS",
+      "exit": 0,
+      "detail": "MATCH 226 / 226 []"
+    }
+  ],
+  "ran": 6,
+  "failed": [],
+  "verdict": "PASS"
+}

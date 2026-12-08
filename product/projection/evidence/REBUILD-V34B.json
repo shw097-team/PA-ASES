@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "kind": "REBUILD_V34B",
+  "candidate": "78f34ea75fd05ef6dbeccc5710338e05d7fbbca6",
+  "source": "git archive 78f34ea (flat candidate tree, 197 files)",
+  "files": 197,
+  "tree_digest_before": "8befdecaf71bddcc84014f9cc0beaa7f0e53b44654c69fa137d982821d77f20d",
+  "tree_digest_after": "8befdecaf71bddcc84014f9cc0beaa7f0e53b44654c69fa137d982821d77f20d",
+  "rebuild_equal": true,
+  "pytest": {
+    "tests": 71,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 2,
+    "time_s": 12.206,
+    "verdict": "PASS"
+  },
+  "chain": {
+    "status": "COMPLETE",
+    "bundle_digest": "c09f1adba9a2dff08b71b4a264d7f2fc8fc3861c0164b711c06fbf20de2c972a",
+    "assurance": "PASS",
+    "installed_version": "0.1.0",
+    "subject_tree_digest": "d65a65c8f389e5630db89152bd408e9d642d56a61f58144944de97a9fa8c5f26"
+  },
+  "install_verify": {
+    "verdict": "PASS",
+    "checks": 8,
+    "total": 8,
+    "dist_digest": "29309114b9abec728388ba5edeb4037d1fe48f211e84b4a4cc02f899c203ce75"
+  },
+  "doc_exec": {
+    "verdict": "PASS",
+    "dist_digest": "7d63a022039d5579a6b14f08fede12e455708f3ca7b2cf438d90c5f112f1318b",
+    "files": 115,
+    "checks": {
+      "install": true,
+      "restore_bom": true,
+      "db_created": true,
+      "ui_start": true,
+      "upload_status": 200,
+      "upload_cjk": true,
+      "data_after_stop": true,
+      "backup_exit": 0,
+      "backup_dir": true,
+      "restore_exit": 0,
+      "restored_db": true,
+      "restored_docs": 1
+    }
+  },
+  "raw_recompare": {
+    "verdict": "MATCH",
+    "cases": 226,
+    "compared": 226
+  },
+  "verdict": "PASS"
+}

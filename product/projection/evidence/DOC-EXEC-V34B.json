@@ -1,0 +1,21 @@
+{
+  "kind": "DOC_EXECUTION_V34B",
+  "candidate": "78f34ea75fd05ef6dbeccc5710338e05d7fbbca6",
+  "dist_digest": "7d63a022039d5579a6b14f08fede12e455708f3ca7b2cf438d90c5f112f1318b",
+  "files": 115,
+  "checks": {
+    "install": true,
+    "restore_bom": true,
+    "db_created": true,
+    "ui_start": true,
+    "upload_status": 200,
+    "upload_cjk": true,
+    "data_after_stop": true,
+    "backup_exit": 0,
+    "backup_dir": true,
+    "restore_exit": 0,
+    "restored_db": true,
+    "restored_docs": 1
+  },
+  "verdict": "PASS"
+}
