@@ -61,7 +61,7 @@
 | A05 | 真正隔離的管理 principal、正式 promotion、`pa-ase/qualified` Required Check |
 | A08 | 原 CR/ADR 的 errata 批准與再准入 |
 | JQ | OVE 獨立量測／五維合取簽署 |
-| 65 案 | 逐案獨立裁定；Maker 不得自核 |
+| 六十五項 | 逐案獨立裁定；Maker 不得自核 |
 | Chat／Work | 真宿主安裝、trigger、使用與回復（Owner 操作） |
 | tasks 0/12 | 適用案例未獨立裁定，不得以退出觀測代替 |
 | Plugin 版本 | Chat compiler host 0.3.0 vs product dist 0.1.0，需受控重建／再交付 |
@@ -78,4 +78,5 @@
 - candidate-r25-flat @ 4765ad1；受保護 run 48086973977 attempt 1，scope product-r25-flat-final，verdict PASS。
 - product_subject.required=true、ok=true、required_checks_ok=true，226 案 0 rejected；JQ J1–J4 全 true，J5 待獨立簽署。
 - 真修補：package lock 改 LF 正規化（修 SRC05:T14）、扁平候選排除 projection token/secret 檔名（修 T05/G6）、保留凍結 core/2026.12.07-r1、baseline 更新 local.5-step0a、compiler plugin 0.3.0。
-- 仍未完成：65 案獨立裁定、J5、Chat/Work 真宿主、required check 部署與正式 promotion。
+- 仍未完成：六十五項未裁定責任（226 之外）、J5、Chat/Work 真宿主、required check 部署與正式 promotion。
+
