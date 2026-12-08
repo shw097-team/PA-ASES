@@ -56,7 +56,8 @@
       "evidence": [
         "CR + manifest digests, ruleset disable->push->restore->readback on every promotion",
         "ADMIN-BYPASS-PROBE: direct push and force push rejected (GH013)",
-        "AUDIT-PROMOTION-PRIVILEGE.json (findings F1-F6)"
+        "AUDIT-PROMOTION-PRIVILEGE.json (findings F1-F6)",
+        "BINDINGS-R18.json: 18 binding checks PASS (candidate/oracle/verifier/env/grant/run/raw/exact set/merge SHA)"
       ],
       "missing": [
         "separate admin identity (Maker and admin are the same account shw097)",

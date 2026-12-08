@@ -6,9 +6,9 @@
   "remaining": 65,
   "counts": {
     "HUMAN_REQUIRED": 15,
-    "EVIDENCE_AVAILABLE": 11,
+    "EVIDENCE_AVAILABLE": 12,
     "AGGREGATE_PENDING": 2,
-    "PARTIAL_EVIDENCE": 9,
+    "PARTIAL_EVIDENCE": 8,
     "HOST_REQUIRED": 6,
     "EXECUTED_ELSEWHERE": 20,
     "EXCLUDED_SCOPE": 2
@@ -506,9 +506,9 @@
       "case_id": "CTRL01:G10",
       "expected": "candidate/Oracle/verifier/runner/env/grant/run/raw refs、exact set、權限及 merge SHA 一致；必要 CR 無未解",
       "class": "GATE",
-      "status": "PARTIAL_EVIDENCE",
-      "evidence": "manifest bindings",
-      "blocker": "full grant/run binding at promotion"
+      "status": "EVIDENCE_AVAILABLE",
+      "evidence": "BINDINGS-R18.json: 18 binding checks PASS (candidate/oracle/harness/observed/CR digests, ruleset active, run+jobs success, exact set 226, raw refs, merge SHA, grant references the previous trust-root)",
+      "blocker": "機器綁定已成立；正式裁決待 JQ 五維獨立審查"
     },
     {
       "case_id": "CTRL01:AC03",

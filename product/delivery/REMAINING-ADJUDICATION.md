@@ -7,7 +7,7 @@
 - `SRC05:G3` — depends on remaining domain cases（證據：195/291 executed）
 - `SRC05:G8` — depends on all gates and zero blocking CR（證據：—）
 
-## EVIDENCE_AVAILABLE（11）
+## EVIDENCE_AVAILABLE（12）
 
 - `SRC04:T20` — 未來正式裁決需 JQ J5 獨立確認（證據：8 metamorphic negatives incl. tampered_spec_rejected and co_tampered_oracle_known_good_manifest_rejected (run 47882943051); ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), trust-root unchanged at c44da83, ruleset 28907936 active）
 - `SRC05:G1` — REQ->AC->VER 鏈已由 protected trace_integrity 驗證，待獨立裁決（證據：trace_integrity in the protected run: 291 unique cases, 324 links and 291 phases resolve, expected text equals the frozen table (6/6 checks, run 47888290470)）
@@ -19,6 +19,7 @@
 - `SRC06:T-INDEP` — independent principal evidence session-level（證據：trust-root separation）
 - `SRC06:T-UX` — owner walkthrough pending（證據：T14/AC17）
 - `SRC06:T-CI` — 未來正式裁決需 JQ J5 獨立確認（證據：ADMIN-BYPASS-PROBE.json: Maker direct push of verifier tamper and force-push rewind both rejected (GH013), trust-root unchanged at c44da83, ruleset 28907936 active; promotion requires run success AND every job success (run 47882943051)）
+- `CTRL01:G10` — 機器綁定已成立；正式裁決待 JQ 五維獨立審查（證據：BINDINGS-R18.json: 18 binding checks PASS (candidate/oracle/harness/observed/CR digests, ruleset active, run+jobs success, exact set 226, raw refs, merge SHA, grant references the previous trust-root)）
 - `CTRL01:AC03` — formal host readback pending（證據：CHAT-WORK-INSTALL.json）
 
 ## EXCLUDED_SCOPE（2）
@@ -76,7 +77,7 @@
 - `CTRL01:G05` — independent trust domain/JQ（證據：—）
 - `CTRL01:G07` — matched A/B measurement（證據：—）
 
-## PARTIAL_EVIDENCE（9）
+## PARTIAL_EVIDENCE（8）
 
 - `SRC05:G4` — incremental benefit/cost not measured（證據：single current pointer; skill manifests）
 - `SRC05:GQ` — paper/live evidence out of scope（證據：Q01-Q12 executed）
@@ -86,4 +87,3 @@
 - `CTRL01:PB-G02` — reviewer independent reverse-check pending（證據：AC01 trace）
 - `CTRL01:BX07` — re-install readback pending（證據：Chat/Work install evidence）
 - `CTRL01:G04` — eight-self narrative pending（證據：concurrency (AC08)）
-- `CTRL01:G10` — full grant/run binding at promotion（證據：manifest bindings）

@@ -6,7 +6,7 @@
 - JQ J1–J4 true；J5 **待獨立簽署**
 - **HOLD-R11**：SRC04:T27/T28（226 案）已在本機全綠並於 `tr-r11-pending` 備妥，但 GitHub Actions dispatch 停滯（startup_failure＋queued>12min），trust-root 已 fail-closed 回復 `7fff1d5`（218 正式），待平台恢復即重試。
 - **FINDING-EXPECTED-DRIFT（已修）**：6 案 trusted oracle 文字偏離凍結表（`SRC04:P0-50` 被弱化）；已還原並加 `expected_matches_frozen`
-- 剩餘 65 案：AGGREGATE_PENDING 2、EVIDENCE_AVAILABLE 11、EXCLUDED_SCOPE 2、EXECUTED_ELSEWHERE 20、HOST_REQUIRED 6、HUMAN_REQUIRED 15、PARTIAL_EVIDENCE 9
+- 剩餘 65 案：AGGREGATE_PENDING 2、EVIDENCE_AVAILABLE 12、EXCLUDED_SCOPE 2、EXECUTED_ELSEWHERE 20、HOST_REQUIRED 6、HUMAN_REQUIRED 15、PARTIAL_EVIDENCE 8
 
 ## 1. JQ 五維合取（OVE／RCV／IAQA／GACA／EIFS）— 唯一不可自核項
 簽署者需與 Maker 分離。五維定義與缺口見 \delivery/JQ-5D.md\；J1–J5 僅為驗收器自檢，不得取代產品資格。輸入：
