@@ -39,7 +39,8 @@ python delivery/tools/status_consistency.py --root delivery `
   --manifest ../evidence/promotion-226-r2/RESULT-MANIFEST.json `
   --receipts-dir ../evidence
 python delivery/tools/verify_all.py --base .. --raw-dir <local raw>
-python -m pytest -q delivery/tools/tests
+cd delivery/tools; python -m pytest -q tests
+python delivery/tools/prequal.py --evidence ../evidence
 ```
 
 ## 4. 下一批 READY（不需管理憑證）

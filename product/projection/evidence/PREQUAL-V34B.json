@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "kind": "PREQUAL",
+  "candidate": "78f34ea75fd05ef6dbeccc5710338e05d7fbbca6",
+  "target": "82afacac4c0e8a097738fb64b159565d1f9751dc",
+  "items": [
+    {
+      "name": "qualification",
+      "ok": true,
+      "detail": "protected run success / 226 cases / 7 required"
+    },
+    {
+      "name": "raw_recompare_vn",
+      "ok": true,
+      "detail": "vN 226/226"
+    },
+    {
+      "name": "raw_recompare_vn1",
+      "ok": true,
+      "detail": "vN+1 226/226"
+    },
+    {
+      "name": "rebuild",
+      "ok": true,
+      "detail": "same digest / pytest / chain / install / doc-exec"
+    },
+    {
+      "name": "status_consistency",
+      "ok": true,
+      "detail": "delivery docs vs adjudication"
+    },
+    {
+      "name": "verify_all",
+      "ok": true,
+      "detail": "status/JQ/dossier/provenance/guide/raw"
+    },
+    {
+      "name": "jq_packet",
+      "ok": true,
+      "detail": "17/17 packet bindings"
+    },
+    {
+      "name": "bx10",
+      "ok": true,
+      "detail": "no hidden workspace / manual step"
+    },
+    {
+      "name": "promotion_dry_run",
+      "ok": true,
+      "detail": "promote.py --dry-run from trust-root"
+    }
+  ],
+  "failed": [],
+  "blockers": [
+    "owner promotion execution (isolated admin identity)",
+    "Chat/Work real function evidence",
+    "JQ five-dimension independent adjudication"
+  ],
+  "verdict": "GO_PENDING_OWNER"
+}

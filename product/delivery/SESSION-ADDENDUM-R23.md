@@ -75,3 +75,9 @@
 - Runbook `delivery/CHAT-WORK-FUNCTIONAL-TEST.md`：Chat 產出四 PACK zip → 主控以 `pa_ases import` 驗；Work 執行並回 state → 主控以 `pa_ases status` 驗。
 - runbook 自測：對既有 bundle `c09f1adb…` 實跑 `import` + `status`，10 切片、10 tasks，PASS。
 - 證據：`evidence/CHAT-WORK-FUNCTIONAL-PREP.json`；真功能仍待 Owner 登入操作（不得以唯讀觸發記 PROVEN）。
+
+## PREQUAL（升格前 GO／NO-GO）
+- 新增 `delivery/tools/prequal.py`：只讀既有證據聚合成單一判定，不重跑資格、不把缺檔當 PASS。
+- 九項全真：qualification（run/226/七 required）、vN 與 vN+1 raw 226/226、同 digest 重建、status CONSISTENT、verify_all PASS、JQ 17/17、BX10 PASS_LOCAL、promotion dry-run OK。
+- 判定 **GO_PENDING_OWNER**；擋住的三件事仍是：Owner 隔離管理升格、Chat/Work 真功能、JQ 五維獨立裁決。
+- 證據：`evidence/PREQUAL-V34B.json`；工具測試 70 passed。
