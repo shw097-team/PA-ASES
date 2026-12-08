@@ -93,7 +93,7 @@ THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "CTRL01:PB-N07", "CTRL01:PB-N08",
         "CTRL01:BX04", "CTRL01:BX05", "CTRL01:BX10",
         "SRC05:T11", "SRC05:T21", "SRC05:T18", "SRC05:T14",
-        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08", "SRC05:T13", "SRC05:T16", "SRC04:T27", "SRC04:T28", "CTRL01:PB-G06", "SRC04:T29", "CTRL01:AC09"]
+        "SRC05:G2", "CTRL01:BX06", "SRC05:AC-018", "SRC05:T08", "SRC05:T13", "SRC05:T16", "SRC04:T27", "SRC04:T28", "CTRL01:PB-G06", "SRC04:T29", "CTRL01:AC09", "SRC04:T21"]
 
 DOC_A = "臺北".encode("utf-8")
 
@@ -726,6 +726,26 @@ green = run(mut, work / "green")
 print(json.dumps({"red_ok": red.get("ok"), "repaired": repaired,
                   "green_ok": green.get("ok"),
                   "err": (red.get("err", "") + green.get("err", ""))}, ensure_ascii=False))
+"""
+
+
+PDRV = r"""
+import json
+from pa_ases.assure import verify_producer
+base = {"producer": {"tool": "pa-ases", "enforcement": "independent-verifier"},
+        "subject_tree_digest": "d" * 64, "scope": "B3-thin", "product_claim": None}
+kw = {"expected_producer": "pa-ases", "expected_subject": "d" * 64,
+      "expected_scope": "B3-thin"}
+print(json.dumps({
+    "good": verify_producer(base, **kw),
+    "self_claim": verify_producer(dict(base, product_claim="PASS"), **kw),
+    "bad_producer": verify_producer(
+        dict(base, producer={"tool": "other", "enforcement": "independent-verifier"}), **kw),
+    "bad_enforcement": verify_producer(
+        dict(base, producer={"tool": "pa-ases", "enforcement": "self-reported"}), **kw),
+    "bad_subject": verify_producer(dict(base, subject_tree_digest="e" * 64), **kw),
+    "bad_scope": verify_producer(dict(base, scope="other"), **kw),
+}))
 """
 
 OPS = r"""
@@ -4640,6 +4660,33 @@ class Harness:
         self.record("CTRL01:AC09", ok, d,
                     "seeded defect turns the same case RED, repair restores it GREEN")
 
+
+    def pdrv(self):
+        script = self.work / "pdrv.py"
+        if not script.exists():
+            script.write_text(PDRV, encoding="utf-8")
+        rc, out, err = self.py(str(script))
+        data = None
+        if out.strip():
+            try:
+                data = json.loads(out.strip().splitlines()[-1])
+            except Exception:
+                data = None
+        return rc, data or {}, err
+
+    def case_t21(self):
+        rc, d, _ = self.pdrv()
+        good = d.get("good") or {}
+        ok = (rc == 0
+              and good.get("ok") is True and good.get("problems") == []
+              and (d.get("self_claim") or {}).get("problems") == ["SELF_CLAIM_PRESENT"]
+              and (d.get("bad_producer") or {}).get("problems") == ["PRODUCER_MISMATCH"]
+              and (d.get("bad_enforcement") or {}).get("problems") == ["ENFORCEMENT_UNVERIFIED"]
+              and (d.get("bad_subject") or {}).get("problems") == ["SUBJECT_MISMATCH"]
+              and (d.get("bad_scope") or {}).get("problems") == ["SCOPE_MISMATCH"])
+        self.record("SRC04:T21", ok, d,
+                    "producer, enforcement, subject and scope are all required; self claims are refused")
+
     def run(self):
         rows = self.case_p0_01_04()
         self.case_p0_24(rows)
@@ -4675,6 +4722,7 @@ class Harness:
         self.case_pbg06()
         self.case_t29()
         self.case_ac09()
+        self.case_t21()
         self.case_p0_31_32()
         self.case_p0_48()
         self.case_t_e2e()

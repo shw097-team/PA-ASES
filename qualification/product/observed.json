@@ -1725,6 +1725,54 @@
       "repaired": true,
       "green_ok": true,
       "err": ""
+    },
+    "SRC04:T21": {
+      "good": {
+        "ok": true,
+        "problems": [],
+        "producer": "pa-ases",
+        "enforcement": "independent-verifier"
+      },
+      "self_claim": {
+        "ok": false,
+        "problems": [
+          "SELF_CLAIM_PRESENT"
+        ],
+        "producer": "pa-ases",
+        "enforcement": "independent-verifier"
+      },
+      "bad_producer": {
+        "ok": false,
+        "problems": [
+          "PRODUCER_MISMATCH"
+        ],
+        "producer": "other",
+        "enforcement": "independent-verifier"
+      },
+      "bad_enforcement": {
+        "ok": false,
+        "problems": [
+          "ENFORCEMENT_UNVERIFIED"
+        ],
+        "producer": "pa-ases",
+        "enforcement": "self-reported"
+      },
+      "bad_subject": {
+        "ok": false,
+        "problems": [
+          "SUBJECT_MISMATCH"
+        ],
+        "producer": "pa-ases",
+        "enforcement": "independent-verifier"
+      },
+      "bad_scope": {
+        "ok": false,
+        "problems": [
+          "SCOPE_MISMATCH"
+        ],
+        "producer": "pa-ases",
+        "enforcement": "independent-verifier"
+      }
     }
   }
 }

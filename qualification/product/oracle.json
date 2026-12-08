@@ -221,5 +221,6 @@
   "SRC04:T28": "軟指標有真 baseline；無測量標 NOT_MEASURED",
   "CTRL01:PB-G06": "實際版本、功能/trigger、native artifact roundtrip、失敗/修補、恢復",
   "SRC04:T29": "實際 required check exact SHA/source/aggregate，缺即 HOLD",
-  "CTRL01:AC09": "預埋缺陷 RED→RCA→repair→同 oracle GREEN"
+  "CTRL01:AC09": "預埋缺陷 RED→RCA→repair→同 oracle GREEN",
+  "SRC04:T21": "可信實際 producer、scope/subject/enforcement 必驗"
 }
