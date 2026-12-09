@@ -45,18 +45,31 @@
         "evidence/CASE-DOCKET-R25.pre-rebind.json"
       ],
       "status": "FIXED_LOCAL"
+    },
+    {
+      "id": "D-R25C-05",
+      "severity": "MEDIUM",
+      "summary": "CLI returned exit 0 when the thin chain verdict was FAILED",
+      "root_cause": "chain branch printed the result but never set exit_code",
+      "fix": "chain exit code is 0 only for COMPLETE, otherwise 1; regression test added",
+      "tests": "tests/test_cli_exit.py 2/2; escalated loopback chain exits 0 with status COMPLETE and assurance PASS; sandbox-limited run exits 1 and is retained",
+      "evidence": [
+        "evidence/CHAIN-R25C.json",
+        "evidence/CHAIN-R25C-RAW.json"
+      ],
+      "status": "FIXED_LOCAL"
     }
   ],
   "verification": {
     "core_tests": {
-      "total": 77,
+      "total": 79,
       "failures": 0,
       "errors": 0,
       "skipped": 2,
       "junit": "evidence/junit-core-r25c.xml"
     },
     "tool_tests": {
-      "total": 133,
+      "total": 138,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
@@ -90,6 +103,12 @@
       "verdict": "NOT_ISOLATED",
       "evidence": "evidence/MAKER-IDENTITY-R25C.json",
       "detail": "login=shw097 admin=true maintain=true push=true; Maker cannot act as the isolated promotion principal"
+    },
+    {
+      "name": "thin_chain_e2e",
+      "verdict": "PASS",
+      "evidence": "evidence/CHAIN-R25C.json",
+      "detail": "compile -> import (6 files) -> execute COMPLETE -> deliver readback true -> assurance PASS (loopback enabled)"
     }
   ]
 }

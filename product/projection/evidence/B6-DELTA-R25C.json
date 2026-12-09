@@ -7,14 +7,14 @@
     {
       "label": "A",
       "files": 177,
-      "content_digest": "5ef1eacfcc736ce6f42f468f20d9c4dba3a66d8465999ca2028817789b5c2820",
-      "dist_digest": "3686f9d18b2f4424453c4858d6bb6a0d6539084f3a33bd3450953935b9e58109"
+      "content_digest": "5382a7f51d93f2db2f19d7c04c64752ed7bafd95c2b1de20da832dd80265df58",
+      "dist_digest": "01c9a34668fd2ade662c269b5c350d2d58d38e5e81713c92a17dc0c5cc1a3540"
     },
     {
       "label": "B",
       "files": 177,
-      "content_digest": "5ef1eacfcc736ce6f42f468f20d9c4dba3a66d8465999ca2028817789b5c2820",
-      "dist_digest": "352ab3c4ee3d42d9dca8f1a09f8840d88f1dcbc01514a4467c88b88c098f021d"
+      "content_digest": "5382a7f51d93f2db2f19d7c04c64752ed7bafd95c2b1de20da832dd80265df58",
+      "dist_digest": "686dd11380cfef88cfa5b27e31ecd298a958abe577ffb9f579f10da8796e63c9"
     }
   ],
   "content_equal": true,
@@ -29,16 +29,16 @@
     "version": "0.1.0"
   },
   "lkg_after_b": {
-    "dist_digest": "3686f9d18b2f4424453c4858d6bb6a0d6539084f3a33bd3450953935b9e58109",
+    "dist_digest": "01c9a34668fd2ade662c269b5c350d2d58d38e5e81713c92a17dc0c5cc1a3540",
     "equals_a": true
   },
   "rollback": {
     "restored_version": "0.1.0",
-    "dist_digest": "3686f9d18b2f4424453c4858d6bb6a0d6539084f3a33bd3450953935b9e58109",
-    "kept_failed": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\work\\r25e-install.failed-1796786067",
-    "at": "2026-12-09T11:14:27+0800"
+    "dist_digest": "01c9a34668fd2ade662c269b5c350d2d58d38e5e81713c92a17dc0c5cc1a3540",
+    "kept_failed": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\work\\r25g-install.failed-1796786267",
+    "at": "2026-12-09T11:17:47+0800"
   },
-  "restored_digest": "3686f9d18b2f4424453c4858d6bb6a0d6539084f3a33bd3450953935b9e58109",
+  "restored_digest": "01c9a34668fd2ade662c269b5c350d2d58d38e5e81713c92a17dc0c5cc1a3540",
   "restored_equals_a": true,
   "verdict": "PASS_LOCAL_PREQUAL"
 }

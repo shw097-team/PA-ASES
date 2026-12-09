@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "CHAIN-R25C",
+  "at_taipei": "2026-12-09",
+  "scope": "end-to-end thin chain on the R25C-modified tree; local loopback run, not a protected verdict",
+  "status": "COMPLETE",
+  "compiler_bundle": "0729530e9eb88dcde718b7cd904b0231e520200b71ae0d9cb148a133f9ed7d2b",
+  "import_files": 6,
+  "execute_status": "COMPLETE",
+  "deliver_readback": true,
+  "assurance_verdict": "PASS",
+  "assurance_failures": [],
+  "deliver_promote": {
+    "step": "deliver-promote",
+    "dest": "private",
+    "version": "0.1.0"
+  },
+  "dist_digest": "fb1a71ca6384721783204a0fa29791af4819358da4e8405d3522ba6a64535c67",
+  "subject_tree_digest": "b410d8d8797faeb6e69df3c1ac6d0eebe9fcf1b89a730a6314a6482fd166c301",
+  "cli_exit_code": 0,
+  "sandbox_limited_run": {
+    "raw": "evidence/CHAIN-R25C-SANDBOX-RAW.json",
+    "note": "without loopback sockets the same chain fails only P0-31/P0-32; that run is retained, not hidden"
+  },
+  "verdict": "PASS_LOCAL_E2E"
+}

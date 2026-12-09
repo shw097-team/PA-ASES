@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T11:14:37+0800",
+  "created_at": "2026-12-09T11:18:48+0800",
   "files": [
     {
       "path": "evidence/A08-READINESS-ROOT-CAUSE-2026-12-08.json",
@@ -19815,7 +19815,7 @@
     },
     {
       "path": "evidence/B6-DELTA-R25C.json",
-      "sha256": "08543a4f522ffbadc8d6b49e0d37bdc050653add2db104a761074e6fd492c1bf",
+      "sha256": "9174e51b11095d8f6d37a268a20957f9f9521c339625827da1f70b4baacf9263",
       "bytes": 1545
     },
     {
@@ -20017,6 +20017,21 @@
       "path": "evidence/chain-output.json",
       "sha256": "b0f5627a244bdf385c59af1e7cf45ebcdcfb4f485566b1485748dde473fe4248",
       "bytes": 1266
+    },
+    {
+      "path": "evidence/CHAIN-R25C-RAW.json",
+      "sha256": "747921661fd7c527fa601ee65bef1a3c06699e5178b254cfda782364290a0f6c",
+      "bytes": 1266
+    },
+    {
+      "path": "evidence/CHAIN-R25C-SANDBOX-RAW.json",
+      "sha256": "25ab5dacecdc5d0c107d0fe7b5db25e0737dbd10f7716f5c9a73a922a009356a",
+      "bytes": 1218
+    },
+    {
+      "path": "evidence/CHAIN-R25C.json",
+      "sha256": "f6c24e19bcb98219ee9cf75a8b1ffc29f490a19859b0b266a615ba64213d16c9",
+      "bytes": 995
     },
     {
       "path": "evidence/CHANGE-REQUEST-determinism-r21.md",
@@ -22210,13 +22225,13 @@
     },
     {
       "path": "evidence/JUNIT-CORE-R25C.xml",
-      "sha256": "3efe2649b2c29a4e5cb544b753ff9c3c9df3c80ddec36b41b9811ae3524ddd22",
-      "bytes": 8628
+      "sha256": "5f2306e6d847f06b39cf0ebf033be61993460de9625fcb616266147d9937a3bb",
+      "bytes": 8819
     },
     {
       "path": "evidence/JUNIT-TOOLS-R25C.xml",
-      "sha256": "a0082efe339ca9b5cb780d3fb4ae7fab32853eb4cd09b6743959456186ca5441",
-      "bytes": 15420
+      "sha256": "aab4e50499025f9cf39bd643b10e8e9c9a3c3d9cd9176aabdc51b8e374a128ac",
+      "bytes": 16010
     },
     {
       "path": "evidence/KNOWN-LIMITATIONS.md",
@@ -24510,8 +24525,8 @@
     },
     {
       "path": "evidence/R25C-SAFETY-AND-CORE.json",
-      "sha256": "e9c166fe409d2999b1b9cbb7460a806484f4aa770ccc20dd8fab9d2c40fa33ec",
-      "bytes": 4363
+      "sha256": "a4fc6252fa3e14a8c7b3378ad8908f4d65989d6a0f1a71962a946106d1a40dcb",
+      "bytes": 5239
     },
     {
       "path": "evidence/REBUILD-V34B.json",
@@ -25135,8 +25150,8 @@
     },
     {
       "path": "session/control-r3.1.1/RESUME-current-and-history.md",
-      "sha256": "0b3b896ee2fd4d5e378678fb8c5122a0f5bf74bbcec3d89e6df188ac46d5cf2c",
-      "bytes": 37068
+      "sha256": "41416c664af2f535d445481b21ec3514eefbe9dd093926dbaceae5ce188a8e93",
+      "bytes": 37152
     },
     {
       "path": "session/dbg185.py",

@@ -1,0 +1,40 @@
+{
+  "status": "FAILED",
+  "steps": [
+    {
+      "step": "compiler",
+      "bundle": "c873d38203f0baad2caa2d538f66dc58cd673b3bceca936efa9114d4cbefb123"
+    },
+    {
+      "step": "import",
+      "bundle_digest": "c873d38203f0baad2caa2d538f66dc58cd673b3bceca936efa9114d4cbefb123",
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\work\\chain-r25c\\run\\exec\\imports\\c873d38203f0baad",
+      "files": 6,
+      "dag_ref": "imports/c873d38203f0baad/dag.tsv"
+    },
+    {
+      "step": "execute",
+      "status": "COMPLETE"
+    },
+    {
+      "step": "deliver-stage",
+      "version": "0.1.0",
+      "readback": true
+    },
+    {
+      "step": "assure",
+      "verdict": "FAIL",
+      "failures": [
+        "SRC04:P0-31",
+        "SRC04:P0-32"
+      ]
+    }
+  ],
+  "summary": {
+    "bundle_digest": "c873d38203f0baad2caa2d538f66dc58cd673b3bceca936efa9114d4cbefb123",
+    "assurance_verdict": "FAIL",
+    "installed_version": "0.1.0",
+    "dist_digest": "ae401994c54ccf542884ff23949d49a6e4ccaf791ceb5342e4171743703c3dc2",
+    "subject_tree_digest": "cc3387cb133e7801f533584de36f1ce3c0e330484218851994efd2a0cb0b699c"
+  }
+}

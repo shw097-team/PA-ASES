@@ -190,7 +190,9 @@ def main(argv=None) -> int:
             else:
                 _print(rollback(Path(a.dest)))
         elif a.cmd == "chain":
-            _print(run_thin_chain(Path(a.root), Path(a.sources)))
+            chain = run_thin_chain(Path(a.root), Path(a.sources))
+            _print(chain)
+            exit_code = 0 if chain.get("status") == "COMPLETE" else 1
         elif a.cmd == "case":
             sources = read_json(Path(a.sources)) if a.sources else {}
             fn = cases.RUNNERS[a.id]
