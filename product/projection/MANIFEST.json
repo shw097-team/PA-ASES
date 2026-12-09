@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T13:33:10+0800",
+  "created_at": "2026-12-09T13:34:54+0800",
   "files": [
     {
       "path": "evidence/A08-ERRATA-MEMBER-CANDIDATE.json",
@@ -25325,8 +25325,8 @@
     },
     {
       "path": "session/control-r3.1.2/RESUME-current-and-history.md",
-      "sha256": "71b239199c078a31a7dfb5594d483e4a7318a99686458cdfce3775f835e1208e",
-      "bytes": 38575
+      "sha256": "03c247be3cc0c0fe69735de38c2819d97d51c22ad54117b36968900acfaf1739",
+      "bytes": 38557
     },
     {
       "path": "session/dbg185.py",
