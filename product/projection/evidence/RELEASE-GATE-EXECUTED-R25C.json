@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "kind": "RELEASE_GATE_VERDICT",
+  "evaluated_at": "2026-12-09T02:57:43.607285+00:00",
+  "subject": "9cdf10a0ad7705671bf6417bafaf0e89b22a71e2",
+  "trusted_principals": [],
+  "maker": "maker-pa-ases",
+  "max_age_hours": 72.0,
+  "gates_evaluated": 35,
+  "gates_not_pass": [
+    "CTRL01:G01",
+    "CTRL01:G02",
+    "CTRL01:G03",
+    "CTRL01:G04",
+    "CTRL01:G05",
+    "CTRL01:G06",
+    "CTRL01:G07",
+    "CTRL01:G10",
+    "SRC05:G1",
+    "SRC05:G3",
+    "SRC05:G4",
+    "SRC05:G8",
+    "SRC05:GQ",
+    "SRC05:GS",
+    "SRC06:G-INTENT",
+    "SRC06:G-BASELINE",
+    "SRC06:G-HOST",
+    "SRC06:G-INDEPENDENCE",
+    "SRC06:G-VERIFY",
+    "SRC06:G-EVIDENCE",
+    "SRC06:G-PROVIDER",
+    "SRC06:G-RECOVERY",
+    "SRC06:G-UX",
+    "SRC06:G-PILOTS",
+    "SRC06:G-QUANT",
+    "SRC06:G-SEM",
+    "SRC06:G-CROSS",
+    "SRC06:G-OPS",
+    "SRC06:G-RELEASE",
+    "SRC06:T-JQ",
+    "SRC06:T-PIN",
+    "SRC06:T-CI",
+    "SRC04:T20",
+    "SRC04:T22",
+    "SRC05:T17"
+  ],
+  "open_findings": [
+    "F-R20-07",
+    "F-R20-08"
+  ],
+  "jq_conjunction": "NOT_PASS",
+  "promotion_verdict": "NO_GO_ONLY_REQUIRED_CHECK",
+  "reasons": [
+    {
+      "code": "NO_TRUSTED_PRINCIPAL",
+      "detail": "no admitted independent principal supplied"
+    },
+    {
+      "code": "NO_ADJUDICATION",
+      "detail": "no independent adjudication record for any gate"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "CTRL01:G01"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "CTRL01:G02"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "CTRL01:G03"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "CTRL01:G04"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "CTRL01:G05"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "CTRL01:G06"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "CTRL01:G07"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "CTRL01:G10"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC05:G1"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC05:G3"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC05:G4"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC05:G8"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC05:GQ"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC05:GS"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:G-INTENT"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:G-BASELINE"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:G-HOST"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:G-INDEPENDENCE"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:G-VERIFY"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:G-EVIDENCE"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:G-PROVIDER"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:G-RECOVERY"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:G-UX"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:G-PILOTS"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:G-QUANT"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:G-SEM"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:G-CROSS"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:G-OPS"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:G-RELEASE"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:T-JQ"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:T-PIN"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC06:T-CI"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC04:T20"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC04:T22"
+    },
+    {
+      "code": "GATE_NOT_ADJUDICATED",
+      "detail": "SRC05:T17"
+    },
+    {
+      "code": "OPEN_FINDING",
+      "detail": "F-R20-07 is not FIXED and cannot be masked by a newer PASS"
+    },
+    {
+      "code": "OPEN_FINDING",
+      "detail": "F-R20-08 is not FIXED and cannot be masked by a newer PASS"
+    },
+    {
+      "code": "JQ_NOT_PASS",
+      "detail": "five-dimension conjunction='NOT_PASS'"
+    },
+    {
+      "code": "PROMOTION_NOT_GO",
+      "detail": "promotion readiness verdict='NO_GO_ONLY_REQUIRED_CHECK'"
+    }
+  ],
+  "releasable": false,
+  "verdict": "REFUSE",
+  "rule": "fail-closed: no unresolved finding, unsigned, stale, self-signed or subject-mismatched adjudication may be masked by a newer PASS",
+  "per_gate": [
+    {
+      "gate": "CTRL01:G01",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "CTRL01:G02",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "CTRL01:G03",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "CTRL01:G04",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "CTRL01:G05",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "CTRL01:G06",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "CTRL01:G07",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "CTRL01:G10",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC05:G1",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC05:G3",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC05:G4",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC05:G8",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC05:GQ",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC05:GS",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:G-INTENT",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:G-BASELINE",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:G-HOST",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:G-INDEPENDENCE",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:G-VERIFY",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:G-EVIDENCE",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:G-PROVIDER",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:G-RECOVERY",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:G-UX",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:G-PILOTS",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:G-QUANT",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:G-SEM",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:G-CROSS",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:G-OPS",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:G-RELEASE",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:T-JQ",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:T-PIN",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC06:T-CI",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC04:T20",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC04:T22",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    },
+    {
+      "gate": "SRC05:T17",
+      "verdict": "HOLD",
+      "problems": [
+        "NO_ADJUDICATION"
+      ]
+    }
+  ]
+}

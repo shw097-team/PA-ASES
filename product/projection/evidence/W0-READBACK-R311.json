@@ -21,8 +21,8 @@
     "objective_unchanged": true
   },
   "resume": {
-    "bytes": 36055,
-    "sha256": "05f8e08e7094caa625de1bb58a941e44371752dff253f0ba5184ed9c635208f7",
+    "bytes": 36373,
+    "sha256": "a2c1131c51f3ed05bfed09f05533e79a3e7aa2861b0dba76282035da0b5f983c",
     "layout": "current_then_history"
   },
   "active_target": {
@@ -77,5 +77,9 @@
   "changes": {
     "control_package": "removed fixed SHA/run/PR; unified status taxonomy; isolation deliverables; real-core routing; 65-case consumption; RESUME split",
     "code": "Windows MAX_PATH-safe read/write for bundle import; regression test"
+  },
+  "control_diff": {
+    "path": "evidence/CONTROL-r3.1-to-r3.1.1.diff",
+    "bytes": 29035
   }
 }

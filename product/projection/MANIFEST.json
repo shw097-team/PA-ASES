@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T10:57:17+0800",
+  "created_at": "2026-12-09T10:59:11+0800",
   "files": [
     {
       "path": "evidence/A08-READINESS-ROOT-CAUSE-2026-12-08.json",
@@ -21629,6 +21629,11 @@
       "bytes": 706
     },
     {
+      "path": "evidence/CONTROL-r3.1-to-r3.1.1.diff",
+      "sha256": "667fdd4d077ed42a3c1b5142bdf1efd56a52ffda7d6d3dd84770c22e92301f7c",
+      "bytes": 29035
+    },
+    {
       "path": "evidence/CR-TRUST-ROOT-B5.md",
       "sha256": "a6e33cab34db7dd1a81440a638b003cdfd4419199b913f910a283cdd3c29665e",
       "bytes": 3691
@@ -24479,6 +24484,11 @@
       "bytes": 1832
     },
     {
+      "path": "evidence/RELEASE-GATE-EXECUTED-R25C.json",
+      "sha256": "eafd8f3185f126a03eb9216e1536573d9caef188d29e5491cd658bed178331e5",
+      "bytes": 9126
+    },
+    {
       "path": "evidence/RELEASE-GATE-R25.json",
       "sha256": "7ba6161c16dc8e147e74d22d6b0445890c471748d5cfd1379269513acba01791",
       "bytes": 13575
@@ -24710,8 +24720,8 @@
     },
     {
       "path": "evidence/W0-READBACK-R311.json",
-      "sha256": "87166799e13dddac98a0e90269b1bbcb9f5997519533c6ffed4a82aa5946ac8e",
-      "bytes": 2762
+      "sha256": "4ed5dd4f3a9611c6e01b3110e1d79786a22f69fcc0e5f29245b712af6bd69809",
+      "bytes": 2862
     },
     {
       "path": "evidence/W0-RECONCILIATION-R25.json",
