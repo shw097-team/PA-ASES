@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T11:19:36+0800",
+  "created_at": "2026-12-09T11:22:18+0800",
   "files": [
     {
       "path": "evidence/A08-READINESS-ROOT-CAUSE-2026-12-08.json",
@@ -19815,7 +19815,7 @@
     },
     {
       "path": "evidence/B6-DELTA-R25C.json",
-      "sha256": "9174e51b11095d8f6d37a268a20957f9f9521c339625827da1f70b4baacf9263",
+      "sha256": "5eb9ea78f5468eb744a0bba81dd88582ae7671aafabe84cfcfadee7a02754367",
       "bytes": 1545
     },
     {
@@ -24819,6 +24819,11 @@
       "bytes": 548
     },
     {
+      "path": "evidence/W1-WORKFLOW-PATCH-CHECK-R25C.json",
+      "sha256": "0275ea4489933e882f1b179773cc2d1ad6d89497b2599106484aab0555d2b6c7",
+      "bytes": 577
+    },
+    {
       "path": "evidence/WORK-INDEPENDENT-REVIEW-R25.json",
       "sha256": "93a9b4928aa0778ae71ea07619651b5ceedab8f2e7c1a3caf48a7a9563091aa3",
       "bytes": 2987
@@ -25150,8 +25155,8 @@
     },
     {
       "path": "session/control-r3.1.1/RESUME-current-and-history.md",
-      "sha256": "41416c664af2f535d445481b21ec3514eefbe9dd093926dbaceae5ce188a8e93",
-      "bytes": 37152
+      "sha256": "3f4e1ad79ff8fa7cd1cd4123fa856a6253db9ad8146df7f6b4d2f0e70cddc604",
+      "bytes": 37185
     },
     {
       "path": "session/dbg185.py",

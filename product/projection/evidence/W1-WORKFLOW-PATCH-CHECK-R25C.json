@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "W1-WORKFLOW-PATCH-CHECK",
+  "at_taipei": "2026-12-09",
+  "source": "delivery/workflows/qualification.yml",
+  "patch": "delivery/workflows/qualification-hardening.patch",
+  "checks": {
+    "yaml_parses": true,
+    "publish_gated_on_trust_root": true,
+    "publish_has_checks_write": true,
+    "concurrency_serialized": true,
+    "python3_used": true,
+    "scope_validated": true,
+    "manifest_subject_crosscheck": true,
+    "manifest_scope_crosscheck": true,
+    "manifest_run_crosscheck": true
+  },
+  "verdict": "PASS"
+}

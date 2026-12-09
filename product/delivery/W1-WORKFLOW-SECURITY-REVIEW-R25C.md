@@ -28,6 +28,8 @@
 
 完整建議 diff：`delivery/workflows/qualification-hardening.patch`。
 
+套用後檔案已用 PyYAML 解析並逐項斷言：publish 受 trust-root ref 限制、manifest subject／scope／run／attempt 交叉核對、scope 格式驗證、concurrency 序列化、python3 統一，**9/9 checks PASS**（`evidence/W1-WORKFLOW-PATCH-CHECK-R25C.json`）。
+
 ## 3. 部署後負測（有權面）
 
 - 從非 trust-root 分支呼叫 → publish 不執行（job skipped）。
