@@ -35,7 +35,7 @@ def test_new_project_taskref_registry(tmp_path):
         source_refs=[{"turn": "T1", "role": "explicit"}],
     )
     root = tmp_path / "exec"
-    import_bundle(tmp_path / "bundle", root)
+    import_bundle(tmp_path / "bundle", root, formal=False)
     sources = {
         "mission_id": "bmk-local-cli",
         "turns": [{"id": "T1", "role": "explicit", "text": "build bmk"}],

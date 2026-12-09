@@ -17,7 +17,7 @@ def make_root(tmp, dag):
         target_ref="t", acceptance_ref="a", scope_ref="s", packs=PACKS,
         dag_rows=dag, source_refs=[{"turn": "T1", "role": "explicit"}],
     )
-    import_bundle(tmp / "bundle", tmp / "exec")
+    import_bundle(tmp / "bundle", tmp / "exec", formal=False)
     root = tmp / "exec"
     current = json.loads((root / "current.json").read_text(encoding="utf-8"))
     rows = read_dag(root / current["dag_ref"])

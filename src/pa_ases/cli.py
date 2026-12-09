@@ -48,6 +48,8 @@ def main(argv=None) -> int:
     i.add_argument("--root", required=True)
     i.add_argument("--approval")
     i.add_argument("--snapshot")
+    i.add_argument("--candidate", action="store_true",
+                   help="explicit non-formal smoke import; never a formal activation")
 
     e = sub.add_parser("execute", help="執行原生 DAG 切片")
     e.add_argument("--root", required=True)
@@ -131,7 +133,8 @@ def main(argv=None) -> int:
         elif a.cmd == "import":
             approval = read_json(Path(a.approval)) if a.approval else None
             snapshot = read_json(Path(a.snapshot)) if a.snapshot else None
-            _print(import_bundle(Path(a.bundle), Path(a.root), approval=approval, snapshot=snapshot))
+            _print(import_bundle(Path(a.bundle), Path(a.root), approval=approval,
+                                 snapshot=snapshot, formal=not a.candidate))
         elif a.cmd == "execute":
             root = Path(a.root)
             current = read_json(root / "current.json")

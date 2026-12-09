@@ -153,23 +153,49 @@ def content_matches(bundle: dict) -> bool:
 
 
 def import_bundle(bundle_dir: Path, root: Path, *, approval: dict | None = None,
-                  snapshot: dict | None = None) -> dict:
+                  snapshot: dict | None = None, formal: bool = True) -> dict:
     """Validate then atomically publish a bundle into an execution root.
 
     On any rejection nothing under ``root`` is touched (the validator runs
     first, the publish is a single directory swap).
+
+    ``formal`` is the default: a formal import requires the actual approved
+    snapshot and approval, and binds the bundle's ``base_ref`` and
+    ``target_ref`` to those authorities.  Candidate smoke inspection must opt
+    out explicitly with ``formal=False`` and is then marked non-formal in the
+    import receipt.
     """
     bundle = validate_bundle(bundle_dir)
+    if formal and (approval is None or snapshot is None):
+        raise PaAsesError("AUTHORITY_REQUIRED",
+                          "正式匯入需要已核准 snapshot 與 approval")
     if snapshot is not None:
-        active = [d.get("sha256") for d in snapshot.get("ordered_active_deltas", [])]
-        if bundle.get("target_ref") not in (active or []) and bundle.get("revision") != snapshot.get("revision"):
-            raise PaAsesError("BASE_MISMATCH", "bundle target 與主用 snapshot 不符")
+        revision = snapshot.get("revision")
+        if not isinstance(revision, str) or not revision:
+            raise PaAsesError("SNAPSHOT_INVALID", "主用 snapshot 缺少 revision")
+        current = snapshot.get("current") or {}
+        allowed = {revision, current.get("ref"), current.get("semantics"),
+                   "empty-greenfield"}
+        for delta in snapshot.get("ordered_active_deltas") or []:
+            if isinstance(delta, dict):
+                allowed.add(delta.get("sha256"))
+                allowed.add(delta.get("ref"))
+        receipt = snapshot.get("implementation_receipt")
+        if isinstance(receipt, dict):
+            allowed.add(receipt.get("bundle_digest"))
+        allowed.discard(None)
+        allowed.discard("")
+        if bundle.get("base_ref") not in allowed:
+            raise PaAsesError("BASE_MISMATCH",
+                              "bundle base_ref 與主用 snapshot 不符")
     if approval is not None:
         decision = approval.get("decision")
         if decision not in ("APPROVED_TARGET", "APPROVED"):
             raise PaAsesError("AUTHORITY_REQUIRED", "缺少有效核准")
         subject = approval.get("subject_sha256") or (approval.get("subject") or {}).get("sha256")
-        if subject and bundle.get("target_ref") and subject != bundle["target_ref"]:
+        if not isinstance(subject, str) or not subject:
+            raise PaAsesError("AUTHORITY_REQUIRED", "核准缺少主體 digest")
+        if subject != bundle.get("target_ref"):
             raise PaAsesError("BASE_MISMATCH", "核准主體與 bundle target 不符")
 
     digest = bundle["bundle_digest"]
@@ -190,6 +216,8 @@ def import_bundle(bundle_dir: Path, root: Path, *, approval: dict | None = None,
         "bundle_digest": digest,
         "mission_id": bundle["mission_id"],
         "revision": bundle["revision"],
+        "formal": bool(formal),
+        "approval_id": (approval or {}).get("approval_id"),
         "imported_at": now_iso(),
         "readback": {item["path"]: sha256_file(PathGuard.resolve_within(staging, item["path"]))
                      for item in bundle["files"]},
@@ -207,6 +235,7 @@ def import_bundle(bundle_dir: Path, root: Path, *, approval: dict | None = None,
         "bundle_digest": digest,
         "revision": bundle["revision"],
         "mission_id": bundle["mission_id"],
+        "formal": bool(formal),
         "scope_state": bundle.get("scope_state", "OPEN"),
         "dag_ref": f"imports/{digest[:16]}/dag.tsv",
         "activated_at": now_iso(),

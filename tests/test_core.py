@@ -45,6 +45,21 @@ def write_sources(tmp_path, data=None):
     return path
 
 
+SPEC = "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c"
+
+
+def authority():
+    return (
+        {"decision": "APPROVED_TARGET", "approval_id": "TEST-APPROVAL",
+         "subject_sha256": SPEC, "scope": "test scope"},
+        {"revision": "2026.12.09-local.6-engineering-r2a",
+         "current": {"ref": "openspec/specs", "semantics": "empty Greenfield"},
+         "ordered_active_deltas": [{"sha256": SPEC,
+                                    "ref": "openspec/changes/build-private-ase-stack/specs/private-engineering/spec.md"}],
+         "implementation_receipt": None},
+    )
+
+
 def test_discovery_classifies_and_blocks_on_blocking_missing():
     d = discover(sources())
     assert [i["role"] for i in d["items"]] == ["explicit", "rejected", "conflict"]
@@ -98,7 +113,7 @@ def test_import_is_atomic_on_rejection(tmp_path):
     root.mkdir()
     (out / "packs/02-domain-requirements.md").write_text("x", encoding="utf-8")
     with pytest.raises(PaAsesError):
-        import_bundle(out, root)
+        import_bundle(out, root, formal=False)
     assert not (root / "current.json").exists()
     assert list(root.iterdir()) == []
 
@@ -107,10 +122,75 @@ def test_import_and_current_pointer(tmp_path):
     out = tmp_path / "bundle"
     compile_bundle(write_sources(tmp_path), out)
     root = tmp_path / "root"
-    res = import_bundle(out, root)
+    res = import_bundle(out, root, formal=False)
     current = json.loads((root / "current.json").read_text(encoding="utf-8"))
     assert current["bundle_digest"] == res["bundle_digest"]
+    assert current["formal"] is False
     assert (root / current["dag_ref"]).is_file()
+
+
+def test_formal_import_requires_approval_and_snapshot(tmp_path):
+    out = tmp_path / "bundle"
+    compile_bundle(write_sources(tmp_path), out)
+    root = tmp_path / "root"
+    with pytest.raises(PaAsesError) as exc:
+        import_bundle(out, root)
+    assert exc.value.code == "AUTHORITY_REQUIRED"
+    assert not (root / "current.json").exists()
+
+
+def test_formal_import_binds_base_and_target(tmp_path):
+    out = tmp_path / "bundle"
+    compile_bundle(write_sources(tmp_path), out)
+    approval, snapshot = authority()
+    res = import_bundle(tmp_path / "bundle", tmp_path / "root",
+                        approval=approval, snapshot=snapshot)
+    current = json.loads((tmp_path / "root" / "current.json").read_text(encoding="utf-8"))
+    assert current["formal"] is True
+    assert current["bundle_digest"] == res["bundle_digest"]
+
+
+def test_formal_import_rejects_missing_approval_subject(tmp_path):
+    out = tmp_path / "bundle"
+    compile_bundle(write_sources(tmp_path), out)
+    approval, snapshot = authority()
+    approval.pop("subject_sha256")
+    with pytest.raises(PaAsesError) as exc:
+        import_bundle(out, tmp_path / "root", approval=approval, snapshot=snapshot)
+    assert exc.value.code == "AUTHORITY_REQUIRED"
+
+
+def test_formal_import_rejects_target_mismatch(tmp_path):
+    out = tmp_path / "bundle"
+    compile_bundle(write_sources(tmp_path), out)
+    approval, snapshot = authority()
+    approval["subject_sha256"] = "a" * 64
+    with pytest.raises(PaAsesError) as exc:
+        import_bundle(out, tmp_path / "root", approval=approval, snapshot=snapshot)
+    assert exc.value.code == "BASE_MISMATCH"
+
+
+def test_formal_import_rejects_foreign_base_ref(tmp_path):
+    data = sources()
+    data["base_ref"] = "someone-else-bundle"
+    out = tmp_path / "bundle"
+    compile_bundle(write_sources(tmp_path, data), out)
+    approval, snapshot = authority()
+    with pytest.raises(PaAsesError) as exc:
+        import_bundle(out, tmp_path / "root", approval=approval, snapshot=snapshot)
+    assert exc.value.code == "BASE_MISMATCH"
+
+
+def test_formal_revise_admits_when_snapshot_records_base_digest(tmp_path):
+    base = tmp_path / "v1"
+    compile_bundle(write_sources(tmp_path), base)
+    base_digest = validate_bundle(base)["bundle_digest"]
+    out = tmp_path / "v2"
+    revise(base, {"reason": "fix", "affected_cases": ["X"], "revision": "v2"}, out)
+    approval, snapshot = authority()
+    snapshot["implementation_receipt"] = {"bundle_digest": base_digest}
+    res = import_bundle(out, tmp_path / "root", approval=approval, snapshot=snapshot)
+    assert res["bundle_digest"] == validate_bundle(out)["bundle_digest"]
 
 
 def test_revise_keeps_base_and_records_affected_cases(tmp_path):
