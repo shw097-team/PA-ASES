@@ -9,8 +9,8 @@
   "files": [
     {
       "path": "core/manifest.json",
-      "sha256": "65a37e06cff10fa432c0606f9781e794e088d68165c6bf85887da621e245d78c",
-      "bytes": 547
+      "sha256": "022fbc413df8ac0a2b156728b3964e9f381e63bbf62afbb6854f02efe9fa3279",
+      "bytes": 556
     },
     {
       "path": "core/policies/authority.md",
@@ -34,5 +34,5 @@
     }
   ],
   "file_count": 5,
-  "package_digest": "757677c665c19bafb538d62c0c8908bf809a98e1f198e562a6f8ca74f99207f1"
+  "package_digest": "7bfb49a866cc5a941b18a3de8019ce0f8a43ae8f39159642cb253c99020d2aa2"
 }

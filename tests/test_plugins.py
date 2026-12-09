@@ -3,6 +3,8 @@ import json
 import zipfile
 from pathlib import Path
 
+from pa_ases.admission import check_plugin
+
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_SKILLS = {"blueprint-compile", "fde-execute", "fde-assure", "fde-deliver"}
 
@@ -32,3 +34,9 @@ def test_plugin_dist_is_two_plugins_with_four_skills():
                     assert text.startswith("---"), name
                     skills.add(name.split("/skills/", 1)[1].split("/", 1)[0])
     assert skills == EXPECTED_SKILLS
+
+
+def test_package_manifests_admit_against_current_core():
+    for name in ("blueprint-compiler", "fde-stack"):
+        result = check_plugin(ROOT, ROOT / "packages" / name)
+        assert result["admitted"] is True, (name, result["errors"])
