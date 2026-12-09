@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "W3-GPTAPP-BUILD-R3.1.2",
+  "at_taipei": "2026-12-09",
+  "surface": {
+    "app": "ChatGPT (OpenAI.Codex_2p2nqsd0c76g0!App)",
+    "window_id": 5308580,
+    "mode": "Work",
+    "model": "OpenCode Go · DeepSeek V4.1 Flash High",
+    "permissions": "Approve for me",
+    "conversation_title": "建立書籤工具與並行測試"
+  },
+  "task": "create bmk.py/test_bmk.py/README.md in work/w3-gptapp-r312; run pytest incl. 8-thread same-URL dedupe",
+  "path": "_construction/PA-ASES-NATIVE-CONSTRUCTION/work/w3-gptapp-r312",
+  "files": [
+    {
+      "name": "bmk.py",
+      "bytes": 6203,
+      "sha256": "9ea3f0669431238bddcaab05a121850407563b257e7d2add654af2c53c67634d"
+    },
+    {
+      "name": "test_bmk.py",
+      "bytes": 2611,
+      "sha256": "520c70841de5b02c314031b1bf8ee304b139f2b7bc990f3941e51b89ab9a3370"
+    },
+    {
+      "name": "README.md",
+      "bytes": 2371,
+      "sha256": "8d24e3b6a00bd9d6d08e382947f2100823132bdc87acfe26955ee8f4663d3847"
+    }
+  ],
+  "pytest": {
+    "command": "python -m pytest -q",
+    "passed": 7,
+    "failed": 0,
+    "exit": 0
+  },
+  "compliance": "COMPLIANT: independent local GPT APP window with default DeepSeek model; no Owner browser tab used",
+  "remaining": "Work did not consume an imported PA-ASES bundle; same-artifact bundle->builder closure still pending",
+  "verdict": "PASS_COMPLIANT_WORK_BUILD"
+}

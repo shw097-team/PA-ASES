@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T13:36:16+0800",
+  "created_at": "2026-12-09T13:46:12+0800",
   "files": [
     {
       "path": "evidence/A08-ERRATA-MEMBER-CANDIDATE.json",
@@ -24969,6 +24969,26 @@
       "bytes": 875
     },
     {
+      "path": "evidence/W3-GPTAPP-BUILD-R3.1.2.json",
+      "sha256": "c25748d881aac317cad98a6c6b32375aa89f8ca096212d94fcda334d6059be35",
+      "bytes": 1430
+    },
+    {
+      "path": "evidence/w3-gptapp-r312/bmk.py",
+      "sha256": "9ea3f0669431238bddcaab05a121850407563b257e7d2add654af2c53c67634d",
+      "bytes": 6203
+    },
+    {
+      "path": "evidence/w3-gptapp-r312/README.md",
+      "sha256": "8d24e3b6a00bd9d6d08e382947f2100823132bdc87acfe26955ee8f4663d3847",
+      "bytes": 2371
+    },
+    {
+      "path": "evidence/w3-gptapp-r312/test_bmk.py",
+      "sha256": "520c70841de5b02c314031b1bf8ee304b139f2b7bc990f3941e51b89ab9a3370",
+      "bytes": 2611
+    },
+    {
       "path": "evidence/W3-WORK-NATIVE-BUILD-R3.1.2.json",
       "sha256": "b61ce46c75571ab16bfa9d21f4f9bcb95b256a4f98a680d552de832ff3b22136",
       "bytes": 1826
@@ -25330,8 +25350,8 @@
     },
     {
       "path": "session/control-r3.1.2/RESUME-current-and-history.md",
-      "sha256": "03c247be3cc0c0fe69735de38c2819d97d51c22ad54117b36968900acfaf1739",
-      "bytes": 38557
+      "sha256": "b1af2e29b54a267ac3ba8f5145f1df6e6021cfd7ba54bec36a44801f3c5aa2ec",
+      "bytes": 38535
     },
     {
       "path": "session/dbg185.py",
