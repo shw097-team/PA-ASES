@@ -9,6 +9,7 @@ SKIP when their inputs are absent, never as PASS.
          [--dist <built dist>] [--ruleset r.json --check c.json --subject <sha>]
 """
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -16,6 +17,14 @@ import tempfile
 from pathlib import Path
 
 CORE = ("status", "jq_packet", "dossier", "provenance", "guide")
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def combine(results):
@@ -37,6 +46,8 @@ def run(name, cmd, out, tmp):
         except Exception:
             doc = {}
     verdict = doc.get("verdict")
+    if verdict is None and isinstance(doc.get("ok"), bool):
+        verdict = "PASS" if doc["ok"] else "FAIL"
     if verdict not in ("PASS", "FAIL", "CONSISTENT", "DRIFT", "MATCH"):
         verdict = "FAIL"
     if verdict == "CONSISTENT":
@@ -58,6 +69,9 @@ def main():
     ap.add_argument("--ruleset", default="")
     ap.add_argument("--check", default="")
     ap.add_argument("--subject", default="")
+    ap.add_argument("--manifest", default="")
+    ap.add_argument("--manifest-sha256", default="")
+    ap.add_argument("--artifact-zip", default="")
     ap.add_argument("--raw-dir", default="")
     ap.add_argument("--release-gates", default="")
     ap.add_argument("--release-policy", default="")
@@ -108,17 +122,25 @@ def main():
             guide_cmd += ["--dist", args.dist]
         results.append(run("guide", guide_cmd, tmp / "guide.json", tmp))
         if args.ruleset and args.check and args.subject:
-            results.append(run("qualified", [py, str(tools / "qualified_check.py"), "verify",
-                                             "--check", args.check, "--ruleset", args.ruleset,
-                                             "--subject", args.subject,
-                                             "--manifest-sha256",
-                                             "733a7c0264352bed6560192c22cceb0bc60d6d5ac63abfdbcfbdf23fcdd15f97",
-                                             "--out", str(tmp / "qual.json")],
-                               tmp / "qual.json", tmp))
+            manifest_sha = args.manifest_sha256
+            if not manifest_sha and args.manifest:
+                manifest_path = Path(args.manifest)
+                manifest_sha = sha256_file(manifest_path) if manifest_path.is_file() else ""
+            if not manifest_sha:
+                results.append({"name": "qualified", "verdict": "SKIP",
+                                "detail": "--manifest or --manifest-sha256 not supplied"})
+            else:
+                results.append(run("qualified", [py, str(tools / "qualified_check.py"), "verify",
+                                                 "--check", args.check, "--ruleset", args.ruleset,
+                                                 "--subject", args.subject,
+                                                 "--manifest-sha256", manifest_sha,
+                                                 "--out", str(tmp / "qual.json")],
+                                   tmp / "qual.json", tmp))
         else:
             results.append({"name": "qualified", "verdict": "SKIP",
                             "detail": "ruleset/check/subject not supplied"})
-        artifact = evidence / "promotion-226-r2" / "product-subject-47958454241.zip"
+        artifact = (Path(args.artifact_zip) if args.artifact_zip
+                    else evidence / "promotion-226-r2" / "product-subject-47958454241.zip")
         if args.raw_dir and artifact.is_file():
             results.append(run("raw", [py, str(tools / "raw_recompare.py"),
                                        "--artifact-zip", str(artifact),

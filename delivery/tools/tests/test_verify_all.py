@@ -30,3 +30,16 @@ def test_skip_plus_pass_is_pass():
                               {"name": "b", "verdict": "SKIP"}])
     assert out["verdict"] == "PASS"
     assert out["ran"] == 1
+
+
+def test_manifest_digest_is_derived_from_bytes(tmp_path):
+    path = tmp_path / "RESULT-MANIFEST.json"
+    path.write_bytes(b'{"verdict":"PASS"}\n')
+    assert verify_all.sha256_file(path) == (
+        "19b672853cf67e9af453239f826ef5ca074276d449c2a364b94df862e63aa2cd")
+
+
+def test_ok_boolean_maps_to_verdict(tmp_path):
+    out = tmp_path / "out.json"
+    out.write_text('{"ok": true, "problems": []}', encoding="utf-8")
+    assert verify_all.run("qualified", ["python", "-c", "pass"], out, tmp_path)["verdict"] == "PASS"
