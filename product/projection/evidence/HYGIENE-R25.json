@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "kind": "HYGIENE_R25",
+  "recorded_at_taipei": "2026-12-09T13:10:00+08:00",
+  "scope": "artifacts created or used in this session",
+  "removed": {
+    "worktrees": [
+      "work/mainline-src",
+      "work/delivery-build"
+    ],
+    "directories": [
+      "work/mainline-dist",
+      "work/mainline-dist2",
+      "work/delivery-dist",
+      "work/mainline-home",
+      "work/mainline-home.failed-1796754374",
+      "work/pin-gate-matrix"
+    ],
+    "files": [
+      "PA-ASES-REVIEW-PACKET-R25.json",
+      "PA-ASES-REVIEW-PACKET-R25B.json",
+      "PA-ASES-REVIEW-PACKET-R25C.json",
+      "PIN-GATE-AS-IS.json",
+      "PIN-GATE-WITH-VULN.json",
+      "pins-with-vuln-status.json",
+      "promote-input-as-is.json",
+      "promote-input-completed.json",
+      "promote-input-mainline.json",
+      "promote-input-mainline-complete.json",
+      "promote-out-as-is.json",
+      "promote-out-completed.json",
+      "promote-out-mainline.json",
+      "promote-out-mainline-complete.json",
+      "promote-apply-dryrun.json",
+      "WORK-PACKET-R25D.txt",
+      "WORK-PACKET-R25E.txt",
+      "WORK-PACKET-R25F.txt"
+    ],
+    "caches": {
+      "count": 82,
+      "kinds": [
+        "__pycache__",
+        ".pytest_cache"
+      ]
+    }
+  },
+  "kept_with_reason": [
+    {
+      "path": "work/bx08-hardkill",
+      "reason": "referenced by W0-RECONCILIATION-R25 (file hashes)"
+    },
+    {
+      "path": "work/bx09",
+      "reason": "referenced by BX09-DIGEST-RECONCILIATION-R25"
+    },
+    {
+      "path": "work/b5-vn",
+      "reason": "referenced by B5-SELFHOST-VNEXT-R25 and BX08-INTERRUPT-R25"
+    },
+    {
+      "path": "work/b5-vnext",
+      "reason": "source used by BX08-INTERRUPT-R25"
+    },
+    {
+      "path": "work/cw-bmk-native",
+      "reason": "referenced by NATIVE-TASKREF-BMK-R25"
+    },
+    {
+      "path": "work/cw-bmk",
+      "reason": "referenced by NEW-PROJECT-BMK-R25"
+    },
+    {
+      "path": "work/chat-r25",
+      "reason": "referenced by CHAT-COMPILER-NATIVE-R25 and HOST-TRIGGER-OUTPUT-R25"
+    },
+    {
+      "path": "work/harness-r25-aligned",
+      "reason": "pre-session harness output; not created this session"
+    },
+    {
+      "path": "work/run-48079820118",
+      "reason": "pre-session run download"
+    },
+    {
+      "path": "work/run-48082381277",
+      "reason": "pre-session run download"
+    }
+  ],
+  "post_state": {
+    "work_mb": 297.4,
+    "evidence_files": 313
+  },
+  "rule": "delete only reproducible intermediates; never delete anything referenced by evidence hashes",
+  "verdict": "HYGIENE_COMPLETE"
+}

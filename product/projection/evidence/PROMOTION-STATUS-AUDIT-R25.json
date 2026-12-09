@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "kind": "PROMOTION_STATUS_AUDIT_R25",
+  "recorded_at_taipei": "2026-12-09T13:10:00+08:00",
+  "layers": {
+    "MAIN": {
+      "ref": "refs/heads/main",
+      "sha": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+      "contains_product": false,
+      "content": "qualification scaffolding only (.github, acceptance, b2, openspec, qualification, receipt-unpacked, docs)"
+    },
+    "TRUST_ROOT": {
+      "ref": "refs/heads/trust-root",
+      "sha": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd"
+    },
+    "CANDIDATE": [
+      {
+        "branch": "candidate-r25-mainline",
+        "sha": "3743fc746123deb536827c1307eb228a85b9d02b",
+        "role": "qualified product tree a19c543",
+        "run": 48127261693
+      },
+      {
+        "branch": "delivery-mainline",
+        "sha": "9cdf10a0ad7705671bf6417bafaf0e89b22a71e2",
+        "role": "safe delivery commit on top of main",
+        "run": 48135657381
+      }
+    ],
+    "PULL_REQUESTS": [
+      {
+        "number": 11,
+        "state": "open",
+        "head": "delivery-mainline",
+        "base": "main",
+        "mergeable": true
+      },
+      {
+        "number": 8,
+        "state": "open",
+        "head": "session-2026-12-07-product",
+        "base": "main"
+      },
+      {
+        "number": 10,
+        "state": "closed",
+        "reason": "superseded (workflow whitespace + receipt deletion)"
+      }
+    ],
+    "LOCAL_EVIDENCE": {
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\evidence",
+      "files": 313,
+      "authoritative": true
+    },
+    "LOCAL_DELIVERY_DOCS": {
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\delivery"
+    },
+    "LOCAL_PRIVATE_INSTALL": {
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\PA-ASES_PRIVATE",
+      "created_this_session": true,
+      "files": 137,
+      "version": "0.1.0"
+    },
+    "DISPOSABLE": {
+      "path": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\work",
+      "size_mb": 297.4
+    }
+  },
+  "answers": {
+    "product_promoted_to_main": false,
+    "product_where": "delivery-mainline (PR #11 open); not merged",
+    "evidence_promoted_to_main": false,
+    "evidence_where": "local evidence/ + published on PR #8 branch (projection)",
+    "private_install_designated": true,
+    "private_install_where": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\PA-ASES_PRIVATE",
+    "was_anything_wrongly_disposable": [
+      {
+        "item": "private install home",
+        "was": "work/mainline-home (disposable layer)",
+        "now": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\PA-ASES_PRIVATE",
+        "fixed": true
+      }
+    ],
+    "was_anything_wrongly_in_candidate_layer": [
+      {
+        "item": "evidence and delivery records",
+        "status": "correctly local + published on the docs branch; not merged to main because the docs PR is unmerged",
+        "action_needed": "merge PR #11 for the product; PR #8 remains the evidence publication path"
+      }
+    ]
+  },
+  "verdict": "PRODUCT_NOT_YET_MAIN_USE_PRIVATE_INSTALL_DESIGNATED"
+}

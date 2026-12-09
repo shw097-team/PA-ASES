@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "PRIVATE_INSTALL_R25",
+  "recorded_at_taipei": "2026-12-09T13:00:00+08:00",
+  "dest": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\PA-ASES_PRIVATE",
+  "designated": true,
+  "why": "the previous install lived under work/ (disposable); this is a stable private location under the workspace root",
+  "subject": {
+    "commit": "9cdf10a0ad7705671bf6417bafaf0e89b22a71e2",
+    "tree": "cb9f405dff4f96f8dcaba898b88b637ed02a0386"
+  },
+  "install": {
+    "version": "0.1.0",
+    "core_version": "core/2026.12.07-r1",
+    "dist_digest": "bc8dce15e22e13c870e44023852791bf0390710c8750d91d2f0a804bd0212f9e",
+    "installed_at": "2026-12-09T08:33:39+0800",
+    "file_count": 135,
+    "readback_all_ok": true,
+    "receipt_sha256": "3b47c09e2dfa9683367014cdfca56c870656fb63f380e07c03813e8df3041c2b",
+    "files_on_disk": 137
+  },
+  "content_identity": {
+    "build_content_digest": "a13dfaeff24bfb3b74bdb8c23cfad9f726fbe2ce04fb74e51bd39f5958eac845",
+    "equals_qualified_product": true
+  },
+  "verdict": "PRIVATE_INSTALL_READY",
+  "limitation": "installation does not equal PRODUCT_QUALIFIED; J5 and the 65 cases remain external."
+}

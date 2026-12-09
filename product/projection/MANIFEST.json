@@ -464,6 +464,11 @@
       "bytes": 5263
     },
     {
+      "path": "evidence/HYGIENE-R25.json",
+      "sha256": "8abbd72e6a5ba650fef4f3596479718820c1b9b130d3248ff1a1a7e37939cc23",
+      "bytes": 2570
+    },
+    {
       "path": "evidence/INSTALL-VERIFY-R25-TASKREF.json",
       "sha256": "cf5dedabbe39398ac4a7a9c820199a05ff2d7c09caa1b46961772423ab26738b",
       "bytes": 372
@@ -614,6 +619,11 @@
       "bytes": 1532
     },
     {
+      "path": "evidence/PRIVATE-INSTALL-R25.json",
+      "sha256": "e85e54e3317e2dd8511b562ca558dc5739ed4cc2ceeb03baa772e87dbe4da863",
+      "bytes": 1161
+    },
+    {
       "path": "evidence/PRODUCT-R21.diff",
       "sha256": "a01fb233d524c4dfab021699c89ab4543967a7a7c6916f247a870373ce8645c8",
       "bytes": 7760
@@ -702,6 +712,11 @@
       "path": "evidence/PROMOTION-RECEIPT-226-R2.json",
       "sha256": "ca3afbb900aa97e0eda8956c50542f02ac33886ca1ccd9fdf7e2fe91f5d6f9c5",
       "bytes": 1296
+    },
+    {
+      "path": "evidence/PROMOTION-STATUS-AUDIT-R25.json",
+      "sha256": "669852c6bdc3734919e3befba5ca3f3bc204ad67372b3e69e556be77b7f84a7e",
+      "bytes": 3179
     },
     {
       "path": "evidence/PROVENANCE-R22.json",
