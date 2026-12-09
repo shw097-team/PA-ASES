@@ -1,4 +1,79 @@
-# RESUME · PA-ASES-NATIVE-CONSTRUCTION（R20）
+# RESUME · PA-ASES-NATIVE-CONSTRUCTION（當前狀態）
+
+更新：2026-12-09（Asia/Taipei）｜控制包：**r3.1.1**（2026.12.09）｜Native Goal：**active（本 thread）**
+
+> 本段只放可操作現況。R20–R25B 歷史已移至檔尾「歷史原文」，僅作 lineage；衝突時以更晚 live 讀回與正式 consumer 為準。不把任何固定 SHA／run／PR 當授權或路由條件。
+
+## 1. 權威位置（本次 live 快照見控制包 §9）
+
+| 項目 | 值 |
+|---|---|
+| `R` | `C:\Projects\Agent_Workspace\PA-ASES_Workspace` |
+| `M` | `R\_construction\PA-ASES-NATIVE-CONSTRUCTION` |
+| AMBP active | `2026.12.08-local.5-step0a`（spec `7e647814…`；27／156／291／291／12；manifest 158／158） |
+| main | `4652d8d`（僅資格骨架，無產品；tree `8feaa7c9…`） |
+| trust-root | `fb7c1a6c…`（ruleset `28907936` active） |
+| main ruleset | `28904758` active：deletion／non_fast_forward／pull_request；無 required check、bypass 空 |
+| 升格 PR | **#11** open／mergeable／head `9cdf10a`／base `4652d8d`；未合併 |
+| 合格主體 | `3743fc7`（tree `a19c543…`；run `48127261693` PASS） |
+| 交付候選 | `9cdf10a`（tree `cb9f405…`；run `48135657381` PASS） |
+| 私人安裝 | `R\PA-ASES_PRIVATE`（0.1.0、135 檔、readback 全 true） |
+| 公開證據分支 | `session-2026-12-07-product`（遠端 `efc11e8`；本機 worktree 另有 2 個已審 R25B commit 待推） |
+
+## 2. 正式判定
+
+**226/291、JQ 五維 NOT_PASS（J1–J4 true、J5 待獨立簽署）、tasks 0/12、`PARTIAL_HOLD`、deliverable=false。** 不宣告 PRODUCT_QUALIFIED／DELIVERED／CLOSED。
+
+## 3. 授權與資源
+
+- Owner 2026-12-09 明示採用並執行 `PA-ASES_新SESSION_啟動薄PROMPT.md`（r3.1.1-UNIFIED.2）；本 Session 已完成 r3.1 → r3.1.1 限域修補。
+- 委派：最長 12 小時（自 Owner 送出起算）、額外 NT$0、最多 3 個活動 native subagents、同根因最多 2 種修補策略；不重置歷史配額。
+- Maker 憑證僅 `R\PA-ASES Maker (restricted)_API.txt`；管理憑證 `API KEY\GITHUB-REPO_SHW097-4.txt` 只可由真正隔離管理面使用，Maker／子代理／候選不得讀取或代用。
+
+## 4. 工作面狀態
+
+| 面 | 狀態 | 現況與證據 | 下一個安全動作 |
+|---|---|---|---|
+| W0 接續／停點 | **DONE（本 Session）** | r3.1.1 控制包落盤；備份 `_backups\control-r3.1.1-pre-20261209-w0-r311\`；RESUME 分當前／歷史；ACTIVE-TARGET `trust_root.commit` 以讀回刷新（GRANT-01） | 每次接管重做 live 讀回；已有效部分不重做 |
+| W1 信任治理 | **PREPARABLE＋HOLD_EXTERNAL** | `promote_safe.py`（9/9）、`promote_apply.py`（PR 流程 11/11）、`release_gate.py`（22 負測）、`pa-ase/qualified` 部署件、正負校準；R25C 新增 `W1-ISOLATION-READINESS-R25C.md`、兩份 ruleset 回復快照、`W1-WORKFLOW-SECURITY-REVIEW-R25C.md`＋`qualification-hardening.patch`（修 HIGH：非 trust-root caller、manifest 交叉核對、scope 驗證、concurrency），並以 `maker_identity_check.py` live 重驗 **Maker `shw097` 仍 admin=true／maintain=true（未隔離）** | 由 Owner／有權面建立非 admin Maker 與獨立 promotion principal；Maker 不自授 |
+| W2 真產品 | **READY（僅真缺陷）** | 受保護 run 226 案 0 rejected；`bundle.py`／`execution.py`／`tasks.py` 已按 TaskRef／strict import／durable effect 施工；R25C 補三項真核心：MAX_PATH 匯入（bundle／DAG／admission／compiler／LF hash）、破壞性操作守衛、effect 前耐久 IN_FLIGHT intent（重啟轉 UNKNOWN 不重送）；core 77 tests（0 fail／2 env skip）、tools 133（0 fail） | 針對任何新 observed 漂移補真核心與負測；不以報告代替 |
+| W3 真宿主 | **Codex PROVEN；Chat/Work HOLD_EXTERNAL** | Codex 外掛 0.1.0＋fde-stack 0.1.0 已裝；bmk 新專案 TaskRef T01–T03 APPLIED、3/3 tests；Chat 四 PACK＋import PASS；Work 6 tests PASS | Chat/Work 同版外掛安裝與 Owner 使用見證（需 Owner） |
+| W4 OVE／證據 | **MEASURED＋HOLD_EXTERNAL 裁決** | OVE 9 runs×12 metrics 已量；R25C 重建 docket 證據綁定（13 筆更新、去除自引用、目錄改源碼清冊），新 `docket_check.py` 實跑 **15/15 PASS**；226 案與 65 案 exact partition、凍結預期逐字、簽署表 65 列一致；JQ 五維合取 NOT_PASS | 獨立裁決者逐案簽署＋J5；不把 Work advisory 2 PASS 計入 |
+| W5 自舉／交付 | **PREPARABLE＋HOLD_EXTERNAL 合併** | vN `c86e658` → vN+1 `5a4fa07`（bundle-info）；B6 兩次 rebuild content_digest 相同；R25C 對修改後樹重做兩次 build（177 檔、content 相同）、兩次安裝 readback 全 true、LKG 輪替、rollback 還原（`B6-DELTA-R25C.json`，標示 PREQUAL 非正式）；BX 8 PROVEN＋BX03 PROVEN_MACHINE＋BX07 PARTIAL；PR #11 open | 65 案／J5、required check、PR #11 合併、A08 errata、Chat/Work 見證 |
+
+## 5. 待辦（依狀態排序）
+
+1. **HOLD_EXTERNAL（Owner 核准）**：公開證據分支有 3 個已審 commit（R25B×2＋R25C）待推；R25C 推送被風險審查拒絕，需 Owner 明示核准此 payload 再推並遠端讀回。r3.1.1、RESUME 當前段、W0 快照已放入本機公開投影。
+2. **READY**：以 `verify_all --product <R25 工作樹> --evidence M\evidence` 重跑並留證；確認 release gate 仍 fail-closed。
+3. **PREPARABLE**：W1 隔離 principal 分離實測腳本、required check 部署件與回復點；W4 裁決包與 gate 模板維持可簽狀態。
+4. **HOLD_EXTERNAL**：PR #11 合併（有權管理面）；`pa-ase/qualified` required check；正式 promotion；65 案＋J5 獨立裁決；A08 errata 批准；Chat/Work 外掛安裝與 Owner 使用見證。
+
+## 6. 驗證指令
+
+```powershell
+python M\worktrees\r25-2026-12-08\product\delivery\tools\verify_all.py --base M --product <product> --evidence M\evidence
+python -m pytest <product>\tests -q
+python <product>\delivery\tools\pin_gate.py --pins ... --provenance ... --host-parity ...
+python <product>\delivery\tools\release_gate.py --subject <commit> ...
+```
+
+## 7. 禁制
+
+- 不得停用／降級 ruleset、force-push、使用歷史 `promote.py` 停保護路徑、以 Maker 自核或 latest run 代替獨立裁決。
+- 不得把管理 PAT、子代理或兩個 PAT 當隔離；秘密不得進模型／命令列／URL／log／Git／artifact。
+- PowerShell `$HOME` 唯讀，不可作自訂變數；刪除／搬移前先驗絕對路徑前綴。
+- worktree 的 `.git` 是檔案；複製用 `/XF .git`。
+- 不得為對齊歷史 SHA 回退成果；UNKNOWN 先對帳再重試。
+
+## 8. 停點
+
+目前只差真正外部條件：Owner 公開推送核准、有權管理面（升格／required check）、獨立裁決（65 案＋J5）、Owner 宿主操作（Chat/Work）、原 CR 批准（A08）。其餘 READY／PREPARABLE 持續執行；不以單一 HOLD 宣告全域停工。
+
+---
+
+## 歷史原文（R20–R25B，僅追溯）
+
+# RESUME 歷史 · 自 R20 起（原文保留）
 
 | 欄位 | 值 |
 |---|---|
@@ -18,41 +93,138 @@
 4. HUMAN_REQUIRED 機械化審計包（PB-G01/G03/G05），裁決仍留獨立身分。
 5. Chat/Work 宿主由 Owner 實機；Codex 已證。
 
-## R25 W0 接管讀回（2026-12-08）
-- W0 READBACK PASS：控制包 r3 bbbde6b9…、AMBP 2026.12.08-local.5-step0a、spec 7e647814…、manifest 158/158、root 投影同 hash、舊 local.4 只在 archive。
-- 無常駐 Writer／git lock／UNKNOWN 效果；pytest 71（0 fail／1 skip）、status CONSISTENT 0、verify_all PASS、raw MATCH 226/226。
-- A08 根因：原始 local.4 ZIP 內 READINESS 3658/b305fcff，但 b2/manifest.json 宣告 3595/b0790608；屬原始封裝自我索引過期，未改原 manifest，正式 errata／再准入仍 HOLD。
-- Codex 宿主讀回：fde-stack 0.1.0 對齊（僅生成 .codex-plugin）；blueprint compiler host 0.3.0 vs dist 0.1.0，skill 語意相同但版本與 agents 檔有差，列 finding。
-- 新專案縱貫：fixture cw-fixture/1 → bundle 1f743c3b… → import PASS → bmk 實作 3/3 tests PASS；證據 NEW-PROJECT-BMK-R25.json。
-- 正式仍 226/291、JQ NOT_PASS、tasks 0/12；A05／A08／Chat-Work／獨立 JQ／六十五項未裁定責任仍 HOLD。
-
-## R25 FINAL PRODUCT-SCOPE QUALIFICATION（2026-12-09）
-- candidate-r25-flat @ 4765ad1；受保護 run 48105580467 attempt 1，scope product-r25-vnext，verdict PASS。
-- product_subject.required=true、ok=true、required_checks_ok=true，226 案 0 rejected；JQ J1–J4 全 true，J5 待獨立簽署。
-- 真修補：package lock 改 LF 正規化（修 SRC05:T14）、扁平候選排除 projection token/secret 檔名（修 T05/G6）、保留凍結 core/2026.12.07-r1、baseline 更新 local.5-step0a、compiler plugin 0.3.0。
-- 仍未完成：六十五項未裁定責任（226 之外）、J5、Chat/Work 真宿主、required check 部署與正式 promotion。
+## 發佈
+- 本輪 checkpoint commit 已在 R（git log -1）；公開 clone 已有同內容 commit。
+- `git push` 未完成：無已存憑證；Owner 以既有 Maker 流程推送 PR #8，或授權後由主控推送。
 
 
-
-## R25 TaskRef 最終資格（2026-12-09）
-- candidate-r25-vnext @ c86e658；受保護 run 48105580467 attempt 1，scope product-r25-vnext，verdict PASS。
-- product_subject.required=true、ok=true、required_checks_ok=true，226 案 0 rejected；JQ J1–J4 true，J5 待簽署。
-- 新接縫：`pa_ases execute --registry` 讓新專案 TaskRef 執行，bmk bundle T01–T03 APPLIED，A1–A3 3/3 PASS。
-- 仍未完成：六十五項獨立裁定、J5、Chat/Work 真宿主、required check 與正式 promotion。
+## R22
+- 新工具：jq_packet_check（17/17）、dossier_check（10/10）、provenance_check（7/7）；交付工具測試 36。
+- provenance：runtime deps []、0 第三方 import、LICENSE/NOTICE hash；PB-G05/T-PIN/G-PROVIDER 已綁證據（仍 HUMAN_REQUIRED）。
+- 公開 clone checkpoint：86c40d0（push 仍待憑證）。
 
 
-## R25 vN→vN+1 完成（2026-12-09）
-- vN c86e658 已私裝（dist_digest 4a1324…）；由其安裝入口執行 self-update TaskRef DAG，產生 vN+1 5a4fa07。
-- 新行為：`pa_ases bundle-info --bundle <dir>`；vN 不存在此命令，vN+1 可輸出 mission/revision/digest/file_count。
-- vN+1 受保護 run 48105580467（scope product-r25-vnext）PASS：226 案、product_subject required/ok/required_checks_ok 全 true、0 rejected；J1–J4 true。
-- 證據：B5-SELFHOST-VNEXT-R25.json、QUALIFICATION-R25-VNEXT-FINAL.json。
-- 仍未完成：J5 簽署、六十五項裁定、Chat/Work 真宿主、required check 與正式 promotion。
+## R22 收斂
+- 所有剩餘動作集中於 product/delivery/OWNER-ACTIONS-R22.md（8 項，全部需 Owner／獨立權威／平台）。
+- 工作副本含未升格新候選：本地 226/226 PASS；正式仍 226/291（79850e1）。
 
-## 六十五案獨立 Work 技術審查（2026-12-09）
-- Review packet：38.6KB；ChatGPT Work（GPT-6.2 Sol 高）逐案審查。
-- 結果：2 PASS（CTRL01:BX01、BX02）、0 FAIL、63 HOLD。
-- 明細與每案 missing evidence：`delivery/WORK-INDEPENDENT-REVIEW-R25.json`。
-- 這是獨立技術意見，不是正式 JQ/authority 簽署；正式 verdict 仍 226/291，不把 2 PASS 逕行加計。
+
+
+## R23（W0 接管）
+- Artifact 三件已下載、SHA256 與控制包相符；`BINDINGS-R22.json` 32/32 PASS。
+- 公開交付分支已 push：`47e8e6e4b17d6952b613401e8d31bfe179cc5a58`；PR #8 head 同步。
+- Maker token identity `shw097`，仍具 repo admin（F1 未解）；不得用於升格。
+- 正式仍 226/291、JQ NOT_PASS、tasks 0/12；下一步 W1/W2/W4/W5。
+
+## R23 續（r2）
+- W0：三 artifact 下載＋SHA 相符；BINDINGS-R22 32/32；交付分支已 push（c787f02），PR #8 head 同步。
+- 穩定身分：新增 content_digest；compile/build 兩次相同；226/226 PASS；舊 determinism CR superseded。
+- W1：qualified_check 工具＋10 負測；實測 Maker 無 workflow/checks 權限；producer 必須是受保護 Actions。
+- 待 Owner：token 輪替、workflow 部署、main ruleset、Chat/Work、JQ、OVE、promotion。
+
+
+## R23 本地補強（未公開）
+- 乾淨重建：空 workspace、tree digest 不變、pytest 0、chain COMPLETE（CLEAN-REBUILD-R23.json）。
+- AC10 真實無權寫入證據；WEAK-OBSERVED-R23 補強 7 案語義。
+- 上述 evidence 依審查僅留本地，未推送；公開遠端仍為 1957c10。
+
+
+
+## R23：v34b 正式候選
+- 新候選 `78f34ea75fd05ef6dbeccc5710338e05d7fbbca6`（candidate-v34b-flat）於受保護 run `47987479003` attempt 1 **PASS**：三 job success、226 案、228 checks、七項 required 全 true。
+- 三個 artifact SHA 與 API digest 相符；artifact raw 與本機重判 **226/226 MATCH**。
+- trust-root 仍 `fb7c1a6…`；v34b **尚未升格**，正式升格仍待獨立管理面。
+
+## STEP 0A（2026-12-08）— 修補編制交付
+- 狀態：**PARTIAL**；四類工件、核驗、獨立反查、本地 commit 完成；公開推送待 Owner 明示核准（未發生遠端寫入）。
+- 交付：M\STEP0A-REPAIR-2026-12-08\delivery\（r2.1、GOAL、薄 PROMPT、ADOPTION-SUMMARY、W0-HANDOFF、VERIFICATION、PUBLIC-PUSH-STATUS）。
+- AMBP 候選：R\PA-ASES_AMBP\candidates\2026.12.08-STEP0A-r1\（PROPOSED；未改 canonical spec／ACTIVE-TARGET）。
+- 本地分支：step0a/repair-2026-12-08（head 以 git log -1 為準）。
+- 下一步：Owner 核准公開推送並採用；新 Session 依 W0-HANDOFF.md 進 W0，再按 r2.1 W1–W5。
+## STEP 0A 採用與施工授權（2026-12-08 20:01 +08）
+- Owner 明示採用 STEP 0A 四類工件；construction_authorized=true。
+- active 控制包：R\控制包 ＋ 薄 PROMPT\PA-ASES_施工實作_ODD-SDD_工作流控制包_r2.1.md。
+- active GOAL／薄 PROMPT：同名檔已替換；舊版備份於 STEP0A-REPAIR-2026-12-08\originals\pre-adoption-2026-12-08\。
+- AMBP A01–A08 候選授權 W0 落盤；canonical spec／ACTIVE-TARGET 未改。
+- 施工授權：最長 12h、額外 NT、最多 3 個活動 Native subagents、同 RCA 最多 2 策略、不重置配額；W0 先核實際平台 grant／餘額。
+- W0 尚未開始；入口：R\控制包 ＋ 薄 PROMPT\START-HERE-2026-12-08.md 與 STEP0A-REPAIR-2026-12-08\delivery\W0-HANDOFF.md。
+## STEP 0A 正式落盤完成（2026-12-08）
+- ACTIVE-TARGET → 2026.12.08-local.5-step0a；舊 2026.12.05-local.4 已移入 
+evisions\_archive。
+- manifest 158／158、payload hash、canonical spec 7e647814…、27／156／291／291／12、OpenSpec strict PASS。
+- 施工控制包 r3 active；薄 PROMPT 已同步；GOAL 原文保留。
+- READPATH-VERIFICATION：all_pass。
+- 全量備份：_backups\PA-ASES_AMBP_pre-2026.12.08-step0a-2001。
+- W0 先讀回確認，再啟動 W1–W5；本次未啟動產品施工，產品仍 PRODUCT_HOLD。
+## R25 最終狀態（2026-12-08）
+- W0 READBACK PASS；A08 根因已定位（原始 local.4 ZIP 自我索引過期），未改原 manifest，正式 errata 待批准。
+- Codex host readback：fde-stack 0.1.0 對齊；blueprint compiler host 0.3.0 vs dist 0.1.0 列 finding。
+- 新專案縱貫：cw-fixture/1 → bundle 1f743c3b… → import PASS → bmk 3/3 tests PASS。
+- 公開 checkpoint：session-2026-12-07-product @ 9f10ba0（PR #8 open）；推送後已遠端讀回。
+- 正式仍 226/291、JQ NOT_PASS、tasks 0/12；A05/A08/Chat-Work/JQ/65 案仍 HOLD，集中見 delivery/ACTION-REQUIRED-R25.md。
+
+
+## R25 最終資格（2026-12-09）
+- candidate-r25-flat @ 4765ad1 受保護 run 48086973977 attempt 1：scope product-r25-flat-final，verdict PASS。
+- product_subject.required=true、ok=true、required_checks_ok=true，226 案 0 rejected；JQ J1–J4 true，J5 待獨立簽署。
+- 公開 PR #8 head 32ede16（僅推送已審核源碼、文件與去敏資格摘要；17MB artifact/raw 留本機，未公開）。
+- 仍未完成：65 案獨立裁定、J5、Chat/Work 真宿主、pa-ase/qualified 部署與正式 promotion；整體仍 PARTIAL/HOLD。
+
+
+
+
+
+## R25 最終停點（2026-12-09）
+- 已完成：candidate-r25-flat @ 4765ad1 受保護 run 48086973977（scope product-r25-flat-final）PASS；product_subject.required/ok/required_checks_ok 全 true，226 案 0 rejected；JQ J1–J4 true。
+- 已完成：EOL-stable package lock、扁平 candidate 排除 projection、凍結 core/2026.12.07-r1、baseline local.5-step0a、compiler plugin 0.3.0、B6 content rebuild、BX10 清潔、D01–D18（15 proven／3 partial）、A08 errata CR candidate、剩餘案 binding 摘要。
+- 公開：PR #8 head 32ede16（去敏摘要；大型 artifact/raw 留本機）。
+- 真實阻斷（需外部）：J5 獨立 authority 簽署；226 之外六十五項的獨立裁定；Chat/Work 真宿主使用；pa-ase/qualified 部署與正式 promotion；A08 原 CR/ADR 批准。
+- 狀態：PARTIAL／BLOCKED；不宣告 PRODUCT_QUALIFIED／DELIVERED／CLOSED。
+
+## 施工控制包 r3.1 修補（2026-12-08）
+- active r3.1：4b3bb7c1…；舊 r3 bbbde6b9… 保留備份，只作歷史。
+- 薄 PROMPT：a6754721…；GOAL 099ba035… 原文保留；ACTIVE 記錄已指向 r3.1。
+- R25 W0 已 PASS；promotion subject 以 4765ad1／run 48086973977／PR #8 f17fa78 為準；6799fcd 只作歷史。
+- 五項修補已寫入 r3.1 §2／§3 W0／§4.1／§4.3／§5／§6；原 AMBP／產品成果／保護規則未改。
+- 公開分支 step0a/repair-2026-12-08 head 9bbf9e3…；公開 r3.1 8de16caf…；AMBP manifest 158／158。
+
+## R25 TaskRef 完成（2026-12-09）
+- candidate-r25-taskref @ c86e658；受保護 run 48101949380（scope product-r25-taskref）PASS；product_subject.required/ok/required_checks_ok 全 true，226 案 0 rejected；J1–J4 true。
+- 新接縫：`pa_ases execute --registry <project registry.py>`；bmk bundle T01–T03 APPLIED，A1–A3 3/3 PASS。
+- 公開 PR #8 head 32ede16（源碼、TaskRef 證據、去敏資格摘要；大型 artifact/raw 留本機）。
+- 仍未完成：六十五項獨立裁定、J5 簽署、Chat/Work 真宿主、required check 與正式 promotion。
+
+
+- 新增 INSTALL-VERIFY-R25-TASKREF：install/dist_digest/ui_start/upload/backup/restore/rollback/version 全 true（dist_digest df47e184…）。
+
+
+- OVE 9 runs x 12 metrics 已 MEASURED（o2d-v1/report.json）；JQ 仍 NOT_PASS，等獨立裁決。公開 head 32ede16。
+
+
+- TaskRef interrupt/resume：STOPPED_FOR_INTERRUPT -> reuse T01 -> STOPPED -> reuse T01/T02 -> COMPLETE；產物 tests 3/3 PASS。公開 head 32ede16。
+
+
+- B5：vN c86e658 私裝入口經 self-update TaskRef 產生 vN+1 5a4fa07（bundle-info 新命令）；vN+1 受保護 run 48105580467 PASS；B6 兩次 rebuild content_digest 612e6516… 相同。公開 head 32ede16。
+
+
+- PR #8 product tree 已同步 vN+1 bundle-info 功能與繁中 USER-GUIDE；head 32ede16。
+
+
+- A05 部署準備：promote_safe.py + PROMOTE-SAFE-PREP.md（9/9 tests）；不連網/不停保護/不讀憑證；實際 GO 待隔離管理面。公開 head 32ede16。
+
+
+- BX04 由 PINS-R25-VNEXT 補齊；BX01-10 目前 9 proven／1 partial（BX07 Chat/Work）。公開 head 32ede16。
+
+
+- 真 ChatGPT Chat：產出四 PACK+dag，chat_bundle bundle ad6e62…，import PASS；vN+1 TaskRef builder 建 bmk T01–T03 APPLIED，A1–A3 3/3 PASS。公開 head cbae14c。
+
+
+- 真 ChatGPT Work：GPT-6.2 Sol 高在 workspace 建 bmk.py/test_bmk.py/README.md，6 tests PASS，8 併發同 URL 只一筆；D01-D18 18/18（12 PROVEN＋6 PROVEN_LOCAL）。公開 head cbae14c。
+
+- 65 案獨立 review 已提交 ChatGPT Work（review packet 38.6KB）；CUA session 連續 timeout，回應尚未消費，未計入 verdict；tab 可能仍在處理。
+
+
+- 65 案獨立 Work 審查完成：2 PASS（BX01/BX02）／0 FAIL／63 HOLD；明細 WORK-INDEPENDENT-REVIEW-R25.json。正式仍 226/291，不把 2 PASS 逕行加計。公開 head cbae14c。
 
 
 ## R25 續（2026-12-09）— 逐案凍結預期、可裁決材料與 fail-closed 閘門
@@ -215,3 +387,15 @@
 - 衛生 `evidence/HYGIENE-R25.json`：移除 2 個 scratch worktree、6 個暫存目錄、18 個中間檔、82 個快取；保留所有被證據引用的 work 目錄。
 - `verify_all` PASS 5/5；公開 head：`08a4386`。
 - 狀態不變：226/291、JQ NOT_PASS、PARTIAL_HOLD、Goal blocked。
+
+
+## R25B（2026-12-09）— T22 可執行 Fail-Closed Release Gate 落地
+- 新增 `product/delivery/tools/release_gate.py`：把「未解 finding 不得被新 PASS 掩蓋」變成 exit code（ADMIT=0／REFUSE=1，預設 REFUSE）。35 個 gate 必須逐案具備**同 subject、可信 allowlist、≤72h、證據存在且 sha256 相符**的獨立 PASS；任一 non-FIXED finding、JQ 非 PASS、promotion 非 GO、空清單、缺簽、自簽、過期、subject 不符、證據缺/超界/digest 不符、board 標示 evidence 未完整，一律 REFUSE。
+- 實跑現況：subject `9cdf10a` → **REFUSE 41 reasons**（35 未裁決＋F-R20-07/08＋JQ NOT_PASS＋promotion NO_GO）。正控（合成完整記錄）→ **ADMIT 0 reasons**，證明不是死鎖。證據 `evidence/RELEASE-GATE-EXECUTED-R25B.json`。
+- 聚合接線：`verify_all` 新增 optional `--release-gates/--subject/--trusted-principal`；未提供時 SKIP（維持 5/5），提供且 REFUSE 時整體 **FAIL**（實測 failed=['release']）。
+- **F-R25B-01（HIGH，已修）**：`verify_all --base M` 的 product 實際解析到 `M\product`（R24 `cee9ed5`），先前 PASS 5/5 量的是舊樹而非交付主體。已加 `--product`／`--evidence`，以 R25 工作樹重跑：預設 PASS 5/5、帶 release FAIL（正確）。舊紀錄仍可視為 R24 樹的檢查，但不得再引用為 `9cdf10a` 的證據。
+- 測試：新增 22 個負向測試；delivery tools 120 passed；core 70 passed／2 skipped／0 failed。
+- SRC06:T-PIN：9 個逐字 CLI process（exit/stdout/stderr 全錄），provider/runtime、license、host parity 缺、parity UNKNOWN、vulnerability、candidate 格式、third-party、spec digest 各自 REFUSE；baseline ADMIT。證據 `evidence/PIN-GATE-VERBATIM-R25B.json`。
+- 簽署工具：`evidence/ADJUDICATION-GATES-TEMPLATE-R25B.json`（35/35 gate、每筆證據含 sha256；AMBP 檔以絕對路徑綁定）。空白模板餵入閘門 → REFUSE 144（4 個欄位問題 ×35＋2 open finding＋JQ＋promotion），證明未簽名不能通關。
+- `CASE-DOCKET-R25` 的 T22 residual_gap（gate 不存在）由本節取代；docket 未重建，避免改動已自檢的 65 案簽署表。
+- 未變：正式 226/291、JQ NOT_PASS、tasks 0/12、main `4652d8d`、PR #11 未合併；35 gate 仍需獨立簽署。

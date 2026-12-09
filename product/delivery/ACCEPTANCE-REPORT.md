@@ -1,5 +1,7 @@
 # 驗收報告（R20 2026-12-08T11:40:01+08:00）
 
+> **現況（R25C，2026-12-09）**：以下 §1–§3 是 R20 歷史報告，主體 `79850e1`、run `47958454241`。現行正式判定仍為 **226/291**、JQ **NOT_PASS**、tasks **0/12**、`PARTIAL_HOLD`；最近受保護交付主體為 `9cdf10a`（tree `cb9f405…`），run 與其他主體見 `delivery/RESUME.md`。最新狀態與外部阻擋以 `delivery/RESUME.md`、`delivery/ACTION-REQUIRED-R25.md` 與 `delivery/KNOWN-LIMITATIONS.md` 為準；本報告不宣稱 PRODUCT_QUALIFIED。
+
 ## 1. 受保護狀態
 
 | 項 | 值 |

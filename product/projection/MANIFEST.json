@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T11:12:06+0800",
+  "created_at": "2026-12-09T11:14:37+0800",
   "files": [
     {
       "path": "evidence/A08-READINESS-ROOT-CAUSE-2026-12-08.json",
@@ -19815,8 +19815,8 @@
     },
     {
       "path": "evidence/B6-DELTA-R25C.json",
-      "sha256": "c5776ed03ff535409d0918f50f3a3c58d60753050c63370149ae6571d930dc19",
-      "bytes": 1546
+      "sha256": "08543a4f522ffbadc8d6b49e0d37bdc050653add2db104a761074e6fd492c1bf",
+      "bytes": 1545
     },
     {
       "path": "evidence/B6-VNEXT-REBUILD.json",

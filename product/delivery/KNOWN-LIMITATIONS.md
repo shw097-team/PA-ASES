@@ -1,12 +1,13 @@
-# 已知限制（R23）
+# 已知限制（R25C，2026-12-09）
 
-1. 正式 **226/291**（candidate `79850e1`）；剩餘 65 案已逐案分類（見 `REMAINING-ADJUDICATION.md` 與 `ADJUDICATION-DOSSIER.md`）。
-2. vN+1 候選 `78f34ea` 已取得受保護資格（run 47987479003，226/226 PASS），但**尚未升格**；正式資格仍以 `79850e1` 為準。
-3. JQ 五維合取 **NOT_PASS**：OVE 資料已量測（九次試驗、12 指標），仍待 Maker 以外身分獨立裁決；RCV／IAQA／GACA／EIFS PARTIAL。
-4. Chat／Work 只有 metadata 級觸發；PROVEN 需 `functional_evidence: true`（D01/D02/D05 目前 PARTIAL）。
-5. 舊 `bundle_digest`／`dist_digest` 仍含 `created_at`，不可用作重建比較；穩定身分請用 `content_digest`（R23）。
-6. environment secret `PAASES_ADMIN_TOKEN` 需 Owner 於獨立管理面設定；`pa-ase/qualified` 尚未列為 required check。
-7. 實盤／真資產／Hermes B8 NOT_EXECUTED；D10 真資料另行 qualification。
-8. Windows 檔案鎖：deliver 有界重試。
-9. PROVEN_LOCAL 不等於完整 BX 正式資格；Chat／Work 宿主資格仍待 Owner 實機見證。
-10. Manifest 的 sha256 以 LF（git blob）計算；Windows CRLF 工作樹的 raw hash 會不同，重建比較前必須先正規化換行。
+1. 正式判定仍為 **226/291**。最近受保護交付主體 `9cdf10a`（tree `cb9f405…`）與 mainline 主體 `3743fc7` 皆 PASS，226 案 0 rejected；run 與 attempt 見 `delivery/RESUME.md`。
+2. **main 仍無產品**：PR #11 open、未合併；正式升格需真正隔離的管理 principal 與 `pa-ase/qualified` required check。
+3. JQ 五維合取 **NOT_PASS**：J1–J4 true，J5 待獨立簽署；65 案待 Maker 以外身分逐案裁決。docket 工具 15/15 PASS 只證明卷宗一致，不是任何案件的 PASS。
+4. Maker 憑證 `shw097` 於 2026-12-09 live 讀回仍 `admin=true`／`maintain=true`，**Maker 與管理面尚未分離**；不得以 Maker 自核升格。
+5. A08 原始 ZIP 自我索引過期仍在 HOLD；errata CR 候選已備，待原 CR/ADR 權威批准。
+6. Chat／Work 外掛同版安裝與 Owner 實際使用見證未完成；Codex 宿主、Chat 四 PACK＋import、Work bmk 6 tests 已證，但不互相代替。
+7. B5（vN `c86e658` → vN+1 `5a4fa07`）與 B6 歷史證據仍綁原主體；R25C 對修改後樹的兩次 build／install／LKG／rollback 是 **PREQUAL**，不是新的受保護資格。
+8. Windows MAX_PATH：核心匯入、DAG、admission、compiler、LF hash 已用長路徑安全 IO；其他宿主工具仍可能受 260 字元限制。
+9. 身分比較用 `content_digest`；`dist_digest` 含 `created_at`，跨 build 不可直接比較。文字成員以 LF 正規化計算；binary／ZIP／signature 不正規化。
+10. 實盤、真資產、Hermes B8 不在本版 scope；D10 真資料另需 qualification。
+11. 公開證據分支目前有已審 commit 未推（推送需 Owner 對該 payload 明示核准）；本機提交保留，未 force-push、未改保護。
