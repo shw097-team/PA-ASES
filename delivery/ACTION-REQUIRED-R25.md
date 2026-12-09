@@ -6,12 +6,12 @@
 
 ## R25C 更新（2026-12-09，W0 r3.1.1）
 
-**本節取代下方所有固定 SHA／run／PR 的「操作主體」地位；下方文字保留為歷史理由與證據索引。** 每次實際操作先以 live 讀回確認（本次：main `4652d8d`、PR #11 open／未合併、main ruleset `28904758` 無 required check、trust-root `fb7c1a6c`）。
+**本節取代下方所有固定 SHA／run／PR 的「操作主體」地位；下方文字保留為歷史理由與證據索引。** 每次實際操作先以 live 讀回確認（本次：main `4652d8d`、**PR #12 open／clean／head `b029f20`**、PR #11 已被取代、main ruleset `28904758` 無 required check、trust-root `fb7c1a6c`）。
 
 | 項目 | 現況 | 真正需要誰 | 成功讀回 |
 |---|---|---|---|
 | 公開成果同步 | 本機 docs 分支有 3 個已審 commit（R25B×2＋R25C）未推；R25C 推送被風險審查拒絕 | **Owner 明示核准此 payload 公開** | 遠端分支 head 等於本機；PR #8 讀回 |
-| PR #11 合併 | open、mergeable、head `9cdf10a`、tree `cb9f405…`；main 仍無產品 | 有權管理面 | main merge commit tree 等於 `cb9f405…`；ruleset 仍 active |
+| PR #12 合併 | open、mergeable=clean、head `b029f20`、tree `5c64625…`、240 檔、0 刪除、0 workflow；main 仍無產品 | 有權管理面（先部署 required check） | main merge commit tree 等於 `5c64625…`；required check 綁 exact subject；ruleset 仍 active |
 | `pa-ase/qualified` | 未在 main ruleset；部署件 `delivery/W1-qualified-check-job.yml` 已備 | 有權管理面 | required check 綁 exact subject／merge SHA；負測全拒 |
 | 正式 promotion | `promote_apply.py` PR 流程 11/11、`promote_safe.py` 9/9；以 live 驗證器 NO_GO 僅因 required check | 隔離管理面 | GO→PR→merge→main tree 讀回 |
 | 新候選 qualification | `candidate-r25c` 已本地就緒（head 以 `git log` 為準；base main、0 刪除、0 workflow、core 79／tools 138 tests、build content 與交付樹相同，見 `CANDIDATE-R25C.json`） | **Owner 核准 push 此新分支**；之後 Maker 可 dispatch | 受保護 run 對 `product-r25c` PASS、J1–J4 true；J5 仍獨立 |
@@ -31,18 +31,19 @@
 - 不得暫時停用／降級 ruleset、不得以 Maker 自核 hash、latest run 或 CI SUCCESS 代替精確 subject。
 - 不得用 `scope=r25-flat-eol` 這類未要求 product_subject 的薄 scope 冒充完整 product qualification。
 
-**已具備的完整 product-scope 資格**
+**已具備的完整 product-scope 資格（2026-12-09 最新）**
 
-- 候選：`candidate-r25-vnext` @ `5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e`
-- 受保護 run：`48105580467` attempt 1，verdict **PASS**
-- scope：`product-r25-vnext`；`product_subject.required=true`、`ok=true`、`required_checks_ok=true`，226 案無 rejected
+- 候選：`candidate-r25c` @ `b029f20d18d6d8f65c64e2707fff0d928b5de7f8`（tree `5c6462526216c26f365141ed9646101971cc4e98`）
+- 受保護 run：`48223365887` attempt 1，verdict **PASS**
+- scope：`product-r25c`；`product_subject.required=true`、`ok=true`、`required_checks_ok=true`，226 案無 rejected；trace 291
 - JQ：J1/J2/J3/J4 全 true；J5 仍待獨立簽署
+- 歷史主體 `3743fc7`／`9cdf10a`／`5a4fa07` 保留，但不再作首選 promotion subject
 
 **建議操作（獨立管理面）**
 
 1. 以真正隔離的管理 principal 登入 `https://github.com/shw097-team/PA-ASES`；不沿用 Maker token。
 2. 讀回目前實際 default/ref、main 與 trust-root ruleset、required checks、environment reviewers 與 ancestry；確認 `28907936` 仍 Active、bypass 為空。
-3. 以已核准的固定可信程式處理 promotion：只接受 release authority 指定、且已受保護 PASS 的精確 candidate／run／artifact digest／`RESULT-MANIFEST`。目前合格主體（三者皆 J1–J4 true）：`5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e`／run `48105580467`（B5 自更新 vN+1，建議交付主體）、`c86e658234d050f2262f52d8ac030074f9b6503d`／run `48101949380`（vN）、`4765ad129dfc34542bda19543abd944c478f2670`／run `48086973977`（flat）。`6799fcd` 僅為歷史，不得作為主體；在受保護環境完成 ancestry/序列化/ref 更新，不得由輸入 ref 決定持秘密執行的程式。
+3. 以已核准的固定可信程式處理 promotion：只接受 release authority 指定、且已受保護 PASS 的精確 candidate／run／artifact digest／`RESULT-MANIFEST`。**首選主體：`b029f20d18d6d8f65c64e2707fff0d928b5de7f8`／run `48223365887`（scope `product-r25c`，J1–J4 true、J5 pending、tree `5c64625…`）**。歷史主體 `5a4fa07`／`c86e658`／`4765ad1` 保留；`6799fcd` 僅為歷史，不得作為主體。在受保護環境完成 ancestry/序列化/ref 更新，不得由輸入 ref 決定持秘密執行的程式。
 4. 部署 `product/delivery/W1-qualified-check-job.yml` 與平台 `pa-ase/qualified` required check；**部署前先套用 `delivery/workflows/qualification-hardening.patch` 並完成 `W1-WORKFLOW-SECURITY-REVIEW-R25C.md` 的負測**（拒絕非 trust-root caller、manifest 的 candidate_sha／scope／run／attempt 交叉核對、scope 格式驗證、有效 concurrency）。required check 必須綁 exact subject/source/merge SHA，並以缺 check、錯來源、錯 SHA、skip/cancel、stale/tamper 負測。
 5. 成功讀回：main 新 SHA、`pa-ase/qualified` 的 exact subject/source/結論、ruleset 仍 Active、trust-root 未被改寫、LKG 可回復。
 6. 失敗或 Unknown：保留保護與舊 LKG，先 reconcile 再重試；不得為排除失敗而停保護。
@@ -92,16 +93,16 @@
 
 **成功讀回**：新版 adjudication 的逐案 verdict、分母仍 291、無 UNRESOLVED。
 
-## F. Plugin 同版交付（建議決策）
+## F. Plugin 同版交付（版本已對齊；剩主機內容刷新與 Chat/Work 安裝）
 
-**現況**：Codex host 的 blueprint compiler 為 0.3.0，product `plugin-dist` 為 0.1.0；skill 正規化後語意相同，host 多 `agents/openai.yaml`，plugin.json 只差版本。
+**2026-12-09 live 比對**：Codex host 與 product `plugin-dist` 兩者皆為 compiler **0.3.0**、fde-stack **0.1.0**，版本落差已不存在。LF 正規化後唯一內容差異是 `references/manifest.json` 的 `baseline.revision`：host 仍 `2026.12.05-local.4`，product 為 `2026.12.08-local.5-step0a`；其他內容相同（host 多 `.codex-plugin/plugin.json` 中繼資料）。證據 `evidence/PLUGIN-PARITY-R25C.json`。
 
-**需要 Owner 決定**：
+**需要 Owner**：
 
-- 以 host 0.3.0 為正式交付版本，受控重建 product dist 至 0.3.0 並重跑交付讀回；或
-- 保留 0.1.0 並在 host 另裝同版，避免 B7 同版落差。
+- 在 Codex 重裝／刷新兩個 plugin，取得 local.5 manifest（或確認 marketplace 上的版本內容）。
+- 在 Chat／Work 安裝同版並各做一次真使用；這是 S04／B7 剩餘的宿主見證。
 
-**未決定前**：B7 D01/D18 與 BX07 只算 PARTIAL，不宣告同版交付完成。
+**未完成前**：B7 D01/D18 與 BX07 仍 PARTIAL，不宣告同版跨宿主交付完成。
 
 ## 目前不得宣告
 

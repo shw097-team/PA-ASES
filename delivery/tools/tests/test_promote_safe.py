@@ -35,6 +35,30 @@ def test_positive_go():
     assert v["no_protection_stop"] is True
 
 
+def test_release_gate_required_missing_rejected():
+    v = promote_safe.verify(GOOD, require_release_gate=True)
+    assert v["verdict"] == "NO_GO"
+    assert "RELEASE_GATE_MISSING" in v["reasons"]
+
+
+def test_release_gate_refuse_rejected():
+    gate = {"subject": CAND, "verdict": "REFUSE", "releasable": False}
+    v = promote_safe.verify(GOOD, gate, require_release_gate=True)
+    assert "RELEASE_GATE_NOT_ADMIT" in v["reasons"]
+
+
+def test_release_gate_subject_mismatch_rejected():
+    gate = {"subject": "f" * 40, "verdict": "ADMIT", "releasable": True}
+    v = promote_safe.verify(GOOD, gate, require_release_gate=True)
+    assert "RELEASE_GATE_SUBJECT" in v["reasons"]
+
+
+def test_release_gate_admit_matching_passes():
+    gate = {"subject": CAND, "verdict": "ADMIT", "releasable": True}
+    v = promote_safe.verify(GOOD, gate, require_release_gate=True)
+    assert v["verdict"] == "GO", v
+
+
 def _no(reason):
     d = copy.deepcopy(GOOD)
     yield d

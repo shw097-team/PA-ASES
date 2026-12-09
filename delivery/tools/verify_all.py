@@ -60,6 +60,7 @@ def main():
     ap.add_argument("--subject", default="")
     ap.add_argument("--raw-dir", default="")
     ap.add_argument("--release-gates", default="")
+    ap.add_argument("--require-release", action="store_true")
     ap.add_argument("--trusted-principal", action="append", default=[])
     ap.add_argument("--out", default="VERIFY-ALL.json")
     args = ap.parse_args()
@@ -140,8 +141,12 @@ def main():
                 release_cmd += ["--trusted-principal", principal]
             results.append(run("release", release_cmd, tmp / "release.json", tmp))
         else:
-            results.append({"name": "release", "verdict": "SKIP",
-                            "detail": "release gates or subject not supplied"})
+            if args.require_release:
+                results.append({"name": "release", "verdict": "FAIL",
+                                "detail": "required release gate not supplied"})
+            else:
+                results.append({"name": "release", "verdict": "SKIP",
+                                "detail": "release gates or subject not supplied"})
     out = combine(results)
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8", newline="\n")

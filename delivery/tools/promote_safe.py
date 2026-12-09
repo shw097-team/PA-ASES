@@ -24,7 +24,8 @@ def _hex(value, length, field, reasons):
         reasons.append(f"BAD_{field.upper()}")
 
 
-def verify(doc: dict) -> dict:
+def verify(doc: dict, release_gate: dict | None = None,
+           require_release_gate: bool = False) -> dict:
     reasons: list[str] = []
     q = doc.get("qualification") or {}
     ps = q.get("product_subject") or {}
@@ -85,6 +86,14 @@ def verify(doc: dict) -> dict:
     if not isinstance(fresh, int) or fresh < 0 or fresh > 7 * 24 * 3600:
         reasons.append("STALE_OR_UNKNOWN_FRESHNESS")
 
+    if require_release_gate and release_gate is None:
+        reasons.append("RELEASE_GATE_MISSING")
+    if release_gate is not None:
+        if release_gate.get("subject") != candidate:
+            reasons.append("RELEASE_GATE_SUBJECT")
+        if release_gate.get("verdict") != "ADMIT" or release_gate.get("releasable") is not True:
+            reasons.append("RELEASE_GATE_NOT_ADMIT")
+
     return {
         "schema_version": 1,
         "kind": "PROMOTE_SAFE_VERDICT",
@@ -93,6 +102,8 @@ def verify(doc: dict) -> dict:
         "attempt": attempt,
         "verdict": "GO" if not reasons else "NO_GO",
         "reasons": sorted(set(reasons)),
+        "release_gate_required": bool(require_release_gate),
+        "release_gate_checked": release_gate is not None,
         "no_protection_stop": True,
     }
 
@@ -123,9 +134,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--release-gate")
+    ap.add_argument("--require-release-gate", action="store_true")
     args = ap.parse_args()
     doc = json.loads(Path(args.input).read_text(encoding="utf-8"))
-    verdict = verify(doc)
+    gate = (json.loads(Path(args.release_gate).read_text(encoding="utf-8"))
+            if args.release_gate else None)
+    verdict = verify(doc, gate, args.require_release_gate)
     out = {"verdict": verdict, "plan": plan(doc, verdict)}
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8", newline="\n")

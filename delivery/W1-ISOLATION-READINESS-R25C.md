@@ -31,6 +31,7 @@
 2. 建立隔離的 Promotion principal，限定只在此 repo 使用；秘密只進受保護環境，不進模型、命令列、URL、log、Git 或 artifact。
 3. 部署固定可信升格程式（`promote_apply.py` 的 PR 流程或等價審核程式），以已核准 subject／run／artifact digest 為輸入；輸入 ref 不得決定持秘密執行的程式。
 4. 部署 `delivery/W1-qualified-check-job.yml`，並在 `28904758` 新增 required status check `pa-ase/qualified`；required check 必須綁 exact subject／merge SHA 與可信 workflow identity。
+   - 2026-12-09 已將 `delivery/workflows/qualification-hardening.patch` 套入 `delivery/workflows/qualification.yml`（trust-root caller gate、manifest subject/scope/run 交叉核對、scope 驗證、有效 concurrency、python3）；套用後 YAML 9/9 checks PASS。實際部署仍由隔離管理面執行。
 5. 以負測逐項驗證：缺 check、錯來源、錯 SHA、skip／cancel、stale、tamper、薄 PASS、App ID 單獨出現，全部拒。
 6. 只有在上述成立後，才以 PR #11 合併並讀回 main tree `cb9f405…`。
 

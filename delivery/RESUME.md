@@ -1,6 +1,6 @@
 # RESUME · PA-ASES-NATIVE-CONSTRUCTION（當前狀態）
 
-更新：2026-12-09（Asia/Taipei）｜控制包：**r3.1.1**（2026.12.09）｜Native Goal：**active（本 thread）**
+更新：2026-12-09（Asia/Taipei）｜控制包：**r3.1.2**（Closure & Authority）｜Native Goal：**active（本 thread）**
 
 > 本段只放可操作現況。R20–R25B 歷史已移至檔尾「歷史原文」，僅作 lineage；衝突時以更晚 live 讀回與正式 consumer 為準。不把任何固定 SHA／run／PR 當授權或路由條件。
 
@@ -14,11 +14,11 @@
 | main | `4652d8d`（僅資格骨架，無產品；tree `8feaa7c9…`） |
 | trust-root | `fb7c1a6c…`（ruleset `28907936` active） |
 | main ruleset | `28904758` active：deletion／non_fast_forward／pull_request；無 required check、bypass 空 |
-| 升格 PR | **#11** open／mergeable／head `9cdf10a`／base `4652d8d`；未合併 |
-| 合格主體 | `3743fc7`（tree `a19c543…`；run `48127261693` PASS） |
-| 交付候選 | `9cdf10a`（tree `cb9f405…`；run `48135657381` PASS） |
+| 升格 PR | **#12** open／mergeable=clean／head `b029f20`／base `4652d8d`；未合併。舊 #11（head `9cdf10a`）已被取代，保留歷史 |
+| 合格主體 | **`b029f20`**（`candidate-r25c`、tree `5c64625…`、run `48223365887` PASS、scope `product-r25c`）；歷史 `3743fc7`／`9cdf10a` 保留 |
+| 交付候選 | `candidate-r25c`（240 檔、0 刪除、0 workflow 變更；226 案、291 trace、J1–J4 true） |
 | 私人安裝 | `R\PA-ASES_PRIVATE`（0.1.0、135 檔、readback 全 true） |
-| 公開證據分支 | `session-2026-12-07-product`（遠端 `efc11e8`；本機 worktree 另有 2 個已審 R25B commit 待推） |
+| 公開證據分支 | `session-2026-12-07-product`（遠端 `1f46ad4`；Standing Grant 後續 checkpoint 續推） |
 
 ## 2. 正式判定
 
@@ -26,20 +26,21 @@
 
 ## 3. 授權與資源
 
-- Owner 2026-12-09 明示採用並執行 `PA-ASES_新SESSION_啟動薄PROMPT.md`（r3.1.1-UNIFIED.2）；本 Session 已完成 r3.1 → r3.1.1 限域修補。
-- 委派：最長 12 小時（自 Owner 送出起算）、額外 NT$0、最多 3 個活動 native subagents、同根因最多 2 種修補策略；不重置歷史配額。
-- Maker 憑證僅 `R\PA-ASES Maker (restricted)_API.txt`；管理憑證 `API KEY\GITHUB-REPO_SHW097-4.txt` 只可由真正隔離管理面使用，Maker／子代理／候選不得讀取或代用。
+- Owner 2026-12-09 提交並採用 `PA-ASES_新SESSION_啟動薄PROMPT_r3.1.2-UNIFIED.3`，構成同 Mission 的 **Standing Grant**：授權施工、研究、修補、測試、備份/回復、commit、合法分支 push、main 審核 PR、受保護 qualification dispatch、Artifact 下載/驗證、Plugin 安裝/刷新、Computer Use、原生多子代理及控制包限域修補；不逐 commit/run/PR/切片再批准。
+- 取消固定 Token、工程預算、活動子代理數與運行時間上限；不新增付費；同根因最多 2 種策略與成品 bounded budget 保留。
+- Maker 憑證僅 `R\PA-ASES Maker (restricted)_API.txt`；管理憑證 `API KEY\GITHUB-REPO_SHW097-4.txt` 只可由真正隔離管理面使用。Maker live 仍 admin=true（隔離未成立），預授權不等技術隔離。
+- Standing Grant 記錄：`R\PA-ASES_AMBP\GRANT-STANDING-R3.1.2.json`（sha256 `14389ed6…`）。
 
 ## 4. 工作面狀態
 
 | 面 | 狀態 | 現況與證據 | 下一個安全動作 |
 |---|---|---|---|
-| W0 接續／停點 | **DONE（本 Session）** | r3.1.1 控制包落盤；備份 `_backups\control-r3.1.1-pre-20261209-w0-r311\`；RESUME 分當前／歷史；ACTIVE-TARGET `trust_root.commit` 以讀回刷新（GRANT-01） | 每次接管重做 live 讀回；已有效部分不重做 |
-| W1 信任治理 | **PREPARABLE＋HOLD_EXTERNAL** | `promote_safe.py`（9/9）、`promote_apply.py`（PR 流程 11/11）、`release_gate.py`（22 負測）、`pa-ase/qualified` 部署件、正負校準；R25C 新增 `W1-ISOLATION-READINESS-R25C.md`、兩份 ruleset 回復快照、`W1-WORKFLOW-SECURITY-REVIEW-R25C.md`＋`qualification-hardening.patch`（修 HIGH：非 trust-root caller、manifest 交叉核對、scope 驗證、concurrency；套用後 YAML 9/9 checks PASS），並以 `maker_identity_check.py` live 重驗 **Maker `shw097` 仍 admin=true／maintain=true（未隔離）** | 由 Owner／有權面建立非 admin Maker 與獨立 promotion principal；Maker 不自授 |
-| W2 真產品 | **READY（僅真缺陷）** | 受保護 run 226 案 0 rejected；`bundle.py`／`execution.py`／`tasks.py` 已按 TaskRef／strict import／durable effect 施工；R25C 補真核心：MAX_PATH 匯入（bundle／DAG／admission／compiler／LF hash）、破壞性操作守衛、effect 前耐久 IN_FLIGHT intent、chain FAIL 不再 exit 0；core 79 tests（0 fail／2 env skip）、tools 133（0 fail）；loopback 實跑 compile→import→execute→deliver→assure **PASS**（`CHAIN-R25C.json`） | 針對任何新 observed 漂移補真核心與負測；不以報告代替 |
-| W3 真宿主 | **Codex PROVEN；Chat/Work HOLD_EXTERNAL** | Codex 外掛 0.1.0＋fde-stack 0.1.0 已裝；bmk 新專案 TaskRef T01–T03 APPLIED、3/3 tests；Chat 四 PACK＋import PASS；Work 6 tests PASS | Chat/Work 同版外掛安裝與 Owner 使用見證（需 Owner） |
-| W4 OVE／證據 | **MEASURED＋HOLD_EXTERNAL 裁決** | OVE 9 runs×12 metrics 已量；R25C 重建 docket 證據綁定（13 筆更新、去除自引用、目錄改源碼清冊），新 `docket_check.py` 實跑 **15/15 PASS**；226 案與 65 案 exact partition、凍結預期逐字、簽署表 65 列一致；JQ 五維合取 NOT_PASS | 獨立裁決者逐案簽署＋J5；不把 Work advisory 2 PASS 計入 |
-| W5 自舉／交付 | **PREPARABLE＋HOLD_EXTERNAL 合併** | vN `c86e658` → vN+1 `5a4fa07`（bundle-info）；B6 兩次 rebuild content_digest 相同；R25C 對修改後樹重做兩次 build（177 檔、content 相同）、兩次安裝 readback 全 true、LKG 輪替、rollback 還原（`B6-DELTA-R25C.json`，標示 PREQUAL 非正式）；新交付候選 `candidate-r25c`（head 以 `git log` 為準；base main、0 刪除、0 workflow 變更、core 79／tools 138 tests、build content 與交付樹相同，見 `CANDIDATE-R25C.json`）；BX 8 PROVEN＋BX03 PROVEN_MACHINE＋BX07 PARTIAL；PR #11 open | 需核准 push `candidate-r25c` 並觸發受保護 qualification（scope `product-r25c`）；65 案／J5、required check、PR 合併、A08 errata、Chat/Work 見證 |
+| W0 接續／停點 | **DONE（本 Session）** | r3.1.2 控制包落盤（45,290 bytes／`07ba07f4…`）；備份 `_backups\control-r3.1.2-pre-20261209\`；Standing Grant 落 `GRANT-STANDING-R3.1.2.json` 並掛入 ACTIVE-TARGET；Native Permission 實測（sandbox/network/CUA） | 每次接管重做 live 讀回；已有效部分不重做 |
+| W1 信任治理 | **PREPARABLE＋HOLD_EXTERNAL** | `promote_safe.py`（9/9）、`promote_apply.py`（PR 流程 11/11）、`release_gate.py`（22 負測）、`pa-ase/qualified` 部署件、正負校準；R25C 新增 `W1-ISOLATION-READINESS-R25C.md`、兩份 ruleset 回復快照、`W1-WORKFLOW-SECURITY-REVIEW-R25C.md`＋`qualification-hardening.patch`（修 HIGH：非 trust-root caller、manifest 交叉核對、scope 驗證、concurrency；套用後 YAML 9/9 checks PASS）、`A08-ERRATA-MEMBER-CANDIDATE.json`（member 內容與 consumer 分析已備，未套用），並以 `maker_identity_check.py` live 重驗 **Maker `shw097` 仍 admin=true／maintain=true（未隔離）** | 由 Owner／有權面建立非 admin Maker 與獨立 promotion principal；A08 待原 CR 批准；Maker 不自授 |
+| W2 真產品 | **READY（僅真缺陷）** | 受保護 run 226 案 0 rejected；`bundle.py`／`execution.py`／`tasks.py` 已按 TaskRef／strict import／durable effect 施工；MAX_PATH、破壞性操作守衛、IN_FLIGHT intent、chain exit code 已修；**T22/G8 release gate 已接入 `promote_safe`／`promote_apply`／`verify_all --require-release`（missing/REFUSE/subject mismatch 皆拒；tools 143 tests 0 fail）**；loopback 與安裝版 E2E PASS | 正式 caller 必須帶 gate；任何新 observed 漂移補真核心與負測 |
+| W3 真宿主 | **Codex＋Chat＋Work 均已有真實完成；同件檔案閉包待補** | Codex 0.3.0／0.1.0；Chat 兩 plugin 實體讀回（`Plugin_b3dea8e0…` 0.3.0、`Plugin_650313b6…` 0.1.0）；**Work web 模式真跑 `fde-execute` 任務：state=COMPLETE、8 tests passed、8 執行緒同 URL 只一筆**（`W3-WORK-NATIVE-BUILD-R3.1.2.json`） | Work 檔案下載／digest 未取得；Work 未消費已匯入 bundle（直接實作），需補同件 bundle→builder 閉包；cloud plugin manifest hash 未揭露 |
+| W4 OVE／證據 | **MEASURED＋HOLD_EXTERNAL 裁決** | OVE 9 runs×12 metrics 已量；docket 15/15、226+65 exact partition、凍結預期逐字；**b029f20 的 Sigstore attestation 已由 `gh attestation verify` 密碼學驗證 PASS**（signer `qualification.yml@trust-root`、signer digest `fb7c1a6c…`、run `48223365887`、Rekor timestamp）；JQ 五維合取仍 NOT_PASS | 獨立裁決者逐案簽署＋J5；不把 Maker 端驗證或 Work advisory 當 JQ |
+| W5 自舉／交付 | **QUALIFIED_SUBJECT＋HOLD_EXTERNAL 合併** | vN `c86e658` → vN+1 `5a4fa07`（bundle-info）；B6 兩次 rebuild 相同；R25C 對修改後樹兩次 build（177 檔）、兩次安裝 readback、LKG、rollback 全 true；**`candidate-r25c` @ `b029f20`（tree `5c64625`）受保護 run `48223365887` PASS：226 案、291 trace、required checks 全 true、J1–J4 true、J5 pending、240 檔、0 刪除、0 workflow**；PR #12 open／clean；BX 8 PROVEN＋BX03 PROVEN_MACHINE＋BX07 PARTIAL | 65 案／J5、required check 部署與強制、隔離合併 PR #12、A08 errata、Chat/Work 見證 |
 
 ## 5. 待辦（依狀態排序）
 
