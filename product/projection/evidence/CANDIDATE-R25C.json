@@ -30,5 +30,13 @@
     "structural_errors": [],
     "mutants_all": true,
     "evidence": "evidence/STRUCTURAL-CHECK-CANDIDATE-R25C.json"
+  },
+  "installed_e2e": {
+    "verdict": "PASS_LOCAL_INSTALLED_E2E",
+    "version": "pa-ases 0.1.0",
+    "chain": "COMPLETE",
+    "assurance": "PASS",
+    "file_count": 177,
+    "evidence": "evidence/INSTALL-E2E-R25C.json"
   }
 }

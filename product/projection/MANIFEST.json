@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T11:36:04+0800",
+  "created_at": "2026-12-09T11:39:53+0800",
   "files": [
     {
       "path": "evidence/A08-ERRATA-MEMBER-CANDIDATE.json",
@@ -20000,8 +20000,8 @@
     },
     {
       "path": "evidence/CANDIDATE-R25C.json",
-      "sha256": "dd88bf1b5324460f692b2cb103875dcffd6ad309a094e6d87e0b5c936bf5e6a3",
-      "bytes": 1172
+      "sha256": "3f01830c14c48dd1c5d46bae4a60d906127c0239071602843236dd9083b1236b",
+      "bytes": 1403
     },
     {
       "path": "evidence/CANDIDATE.json",
@@ -22172,6 +22172,11 @@
       "path": "evidence/HYGIENE-R25.json",
       "sha256": "8abbd72e6a5ba650fef4f3596479718820c1b9b130d3248ff1a1a7e37939cc23",
       "bytes": 2570
+    },
+    {
+      "path": "evidence/INSTALL-E2E-R25C.json",
+      "sha256": "04d4cfe67459a631fc59eb1c4480e2008db179ea0cd3c952ddc1fe5e2382d30f",
+      "bytes": 763
     },
     {
       "path": "evidence/INSTALL-VERIFY-R25-TASKREF.json",
@@ -25175,8 +25180,8 @@
     },
     {
       "path": "session/control-r3.1.1/RESUME-current-and-history.md",
-      "sha256": "f95f2a52927e752b53dd3f7bb7fb348458eed227bef07f7edc5dc655c4d659f9",
-      "bytes": 37715
+      "sha256": "a845d6b7c298dfc451a409f1416cd0bf7a775ca72c9495015ce57e8978c0c971",
+      "bytes": 37759
     },
     {
       "path": "session/dbg185.py",

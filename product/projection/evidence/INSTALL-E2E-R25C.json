@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "INSTALL-E2E-R25C",
+  "at_taipei": "2026-12-09",
+  "candidate": "9b77fe6ff25d3c5c144a5ef9d512b044fd684fd1",
+  "build": {
+    "files": 177,
+    "content_digest": "580aeb2c01b0f0674dbcda5dfa98aa4325b2680fba20be1d77b18dfdc3fe1806"
+  },
+  "install": {
+    "file_count": 177,
+    "all_ok": true,
+    "version": "0.1.0"
+  },
+  "version_output": "pa-ases 0.1.0",
+  "chain_exit": 0,
+  "chain_status": "COMPLETE",
+  "assurance": "PASS",
+  "bundle_info_exit": 0,
+  "bundle_info": {
+    "mission_id": "PA-ASES-NATIVE-CONSTRUCTION",
+    "revision": "r25k",
+    "bundle_digest": "a920a03d840ebb54097592b9d16e18d389c2209c29b092f4e7f368596d3183e9",
+    "file_count": 6
+  },
+  "verdict": "PASS_LOCAL_INSTALLED_E2E"
+}
