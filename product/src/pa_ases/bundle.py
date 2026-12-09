@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from .util import (
@@ -9,10 +10,13 @@ from .util import (
     PathGuard,
     atomic_write_text,
     canonical_json,
+    native_path,
     now_iso,
+    read_file_bytes,
     read_json,
     sha256_bytes,
     sha256_file,
+    write_file_bytes,
     write_json,
 )
 
@@ -174,14 +178,13 @@ def import_bundle(bundle_dir: Path, root: Path, *, approval: dict | None = None,
     staging = imports / f".stage-{digest[:16]}"
     if staging.exists():
         import shutil
-        shutil.rmtree(staging)
-    staging.mkdir(parents=True)
+        shutil.rmtree(native_path(staging))
+    os.makedirs(native_path(staging), exist_ok=True)
     for item in bundle["files"]:
         rel = PathGuard.member_name(item["path"])
         src = PathGuard.resolve_within(bundle_dir, rel)
         dst = PathGuard.resolve_within(staging, rel)
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        dst.write_bytes(src.read_bytes())
+        write_file_bytes(dst, read_file_bytes(src))
     write_json(staging / "import.json", {
         "schema_version": 1,
         "bundle_digest": digest,
@@ -197,8 +200,8 @@ def import_bundle(bundle_dir: Path, root: Path, *, approval: dict | None = None,
             raise PaAsesError("DIGEST_MISMATCH", "匯入讀回不符，未切換 current")
     if dest.exists():
         import shutil
-        shutil.rmtree(dest)
-    staging.rename(dest)
+        shutil.rmtree(native_path(dest))
+    os.replace(native_path(staging), native_path(dest))
     write_json(root / "current.json", {
         "schema_version": 1,
         "bundle_digest": digest,

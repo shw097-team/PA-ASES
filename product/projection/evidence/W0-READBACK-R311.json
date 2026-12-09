@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "kind": "W0-READBACK",
+  "mission": "PA-ASES-NATIVE-CONSTRUCTION",
+  "at_taipei": "2026-12-09",
+  "control_package": {
+    "version": "2026.12.09-r3.1.1",
+    "superseded": "2026.12.08-r3.1",
+    "bytes": 41631,
+    "sha256": "139aa5cd2ff1e261018f0903452d71a61ffa27ee441e7ac05ce69190ec4091de",
+    "backup": "C:/Projects/Agent_Workspace/PA-ASES_Workspace/_backups/control-r3.1.1-pre-20261209-w0-r311"
+  },
+  "startup_prompt": {
+    "version": "2026.12.09-r3.1.1-UNIFIED.2",
+    "bytes": 9745,
+    "sha256": "d2d11dae8c33dac2194aa7c633de2ef07d645d1f52ae0403d0d1b80629ef1e2b"
+  },
+  "goal": {
+    "bytes": 1307,
+    "sha256": "099ba035c86140951e1d2855fcd71e03e9474c67a07a1c9185b18e5227b0cb7b",
+    "objective_unchanged": true
+  },
+  "resume": {
+    "bytes": 36055,
+    "sha256": "05f8e08e7094caa625de1bb58a941e44371752dff253f0ba5184ed9c635208f7",
+    "layout": "current_then_history"
+  },
+  "active_target": {
+    "revision": "2026.12.08-local.5-step0a",
+    "bytes": 2626,
+    "sha256": "8df668c0d3403cafa50851eaad3f71ff361adb0cbc134af9cfbd3360df56b5a3",
+    "trust_root_commit": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "grant_01": "refreshed_with_live_readback"
+  },
+  "live": {
+    "main": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+    "main_tree": "8feaa7c9aa8b974d741422dc9b778b6177d2cbcc",
+    "trust_root": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "main_ruleset": {
+      "id": 28904758,
+      "name": "PA-ASES protected main branch",
+      "enforcement": "active",
+      "pull_request": true,
+      "required_status_checks": false,
+      "bypass": "none"
+    },
+    "trust_root_ruleset": {
+      "id": 28907936,
+      "enforcement": "active"
+    },
+    "pr11": {
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "head": "9cdf10a0ad7705671bf6417bafaf0e89b22a71e2",
+      "tree": "cb9f405dff4f96f8dcaba898b88b637ed02a0386",
+      "base": "4652d8dd7031fcf6ce9c62fa814868107aa91444"
+    },
+    "candidate_mainline": {
+      "sha": "3743fc746123deb536827c1307eb228a85b9d02b",
+      "tree": "a19c5438bedc54a4191604c4f1f229f6e00e6fb0",
+      "run": "48127261693"
+    },
+    "public_evidence_branch": "efc11e8"
+  },
+  "verdict": {
+    "cases": "226/291",
+    "jq": "NOT_PASS",
+    "tasks": "0/12",
+    "stage": "PARTIAL_HOLD"
+  },
+  "verification": {
+    "verify_all": "PASS 5/5",
+    "pytest": "PASS (2 skipped)",
+    "long_path_regression": "added"
+  },
+  "changes": {
+    "control_package": "removed fixed SHA/run/PR; unified status taxonomy; isolation deliverables; real-core routing; 65-case consumption; RESUME split",
+    "code": "Windows MAX_PATH-safe read/write for bundle import; regression test"
+  }
+}

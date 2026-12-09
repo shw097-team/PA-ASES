@@ -30,9 +30,34 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def native_path(path) -> str:
+    """Return an OS path that survives Windows MAX_PATH for deep project roots.
+
+    Only absolute drive paths are prefixed; other platforms and short paths are
+    returned unchanged so normal identity comparisons keep working.
+    """
+    raw = os.fspath(path)
+    absolute = os.path.abspath(raw)
+    if os.name == "nt" and len(absolute) >= 240 and not absolute.startswith("\\\\?\\"):
+        if len(absolute) > 1 and absolute[1] == ":":
+            return "\\\\?\\" + absolute
+    return raw
+
+
+def read_file_bytes(path: Path) -> bytes:
+    with open(native_path(path), "rb") as fh:
+        return fh.read()
+
+
+def write_file_bytes(path: Path, data: bytes) -> None:
+    os.makedirs(native_path(Path(path).parent), exist_ok=True)
+    with open(native_path(path), "wb") as fh:
+        fh.write(data)
+
+
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
-    with open(path, "rb") as fh:
+    with open(native_path(path), "rb") as fh:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
@@ -65,17 +90,18 @@ def dumps(obj) -> str:
 
 
 def atomic_write_bytes(path: Path, data: bytes) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=".tmp-", suffix=".part")
+    path = Path(path)
+    os.makedirs(native_path(path.parent), exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=native_path(path.parent), prefix=".tmp-", suffix=".part")
     try:
         with os.fdopen(fd, "wb") as fh:
             fh.write(data)
             fh.flush()
             os.fsync(fh.fileno())
-        os.replace(tmp, path)
+        os.replace(tmp, native_path(path))
     finally:
-        if os.path.exists(tmp):
-            os.unlink(tmp)
+        if os.path.exists(native_path(tmp)):
+            os.unlink(native_path(tmp))
 
 
 def atomic_write_text(path: Path, text: str) -> None:
