@@ -79,5 +79,24 @@
     "invocation": "https://github.com/shw097-team/PA-ASES/actions/runs/48223365887/attempts/1",
     "verification": "platform-hosted Sigstore bundle retrieved and bound to this repository/workflow/run; the signature was not independently re-verified with cosign in this environment",
     "evidence": "evidence/ATTESTATION-READBACK-R25C.json"
+  },
+  "attestation_verification": {
+    "tool": "gh 2.106.1",
+    "exit": 0,
+    "verdict": "PASS_CRYPTOGRAPHIC_ATTESTATION_VERIFIED",
+    "signer": "https://github.com/shw097-team/PA-ASES/.github/workflows/qualification.yml@refs/heads/trust-root",
+    "signer_digest": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "run": "https://github.com/shw097-team/PA-ASES/actions/runs/48223365887/attempts/1",
+    "verified_timestamp": [
+      {
+        "type": "Tlog",
+        "uri": "https://rekor.sigstore.dev",
+        "timestamp": "2026-12-09T11:47:21+08:00"
+      }
+    ],
+    "evidence": [
+      "evidence/ATTESTATION-VERIFY-R25C.json",
+      "evidence/promotion-r25c/gh-attestation-verify.json"
+    ]
   }
 }

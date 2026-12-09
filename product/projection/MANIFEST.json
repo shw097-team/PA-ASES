@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T12:38:51+0800",
+  "created_at": "2026-12-09T12:40:54+0800",
   "files": [
     {
       "path": "evidence/A08-ERRATA-MEMBER-CANDIDATE.json",
@@ -2052,6 +2052,11 @@
       "path": "evidence/ATTESTATION-READBACK-R25C.json",
       "sha256": "6b684d134d965f866045a459c38d89ceb609d75ab72b92be1772f3816dc37acf",
       "bytes": 1550
+    },
+    {
+      "path": "evidence/ATTESTATION-VERIFY-R25C.json",
+      "sha256": "9d2d9ca7337ac2c401c257c6940fea5fc353d7335af227d6620f90a1aa28e2c0",
+      "bytes": 2306
     },
     {
       "path": "evidence/AUDIT-PROMOTION-PRIVILEGE.json",
@@ -23004,6 +23009,11 @@
       "bytes": 1538
     },
     {
+      "path": "evidence/promotion-r25c/gh-attestation-verify.json",
+      "sha256": "637e6c0c2fa6578dadd6d065fbf063431d8e9d5884c7c9de17fb373ef0bb825d",
+      "bytes": 14228
+    },
+    {
       "path": "evidence/promotion-r25c/protected-receipt.json",
       "sha256": "81c1ab36d47f71f8a524e16b65e919d43fd5c93ac7951791f08ceee76fcec1a0",
       "bytes": 3100
@@ -23935,8 +23945,8 @@
     },
     {
       "path": "evidence/QUALIFICATION-R25C.json",
-      "sha256": "ce3a22cb5248ea7e9c152fda0a940ea3a08d44969d1f92a680b209ba7f228ed8",
-      "bytes": 2983
+      "sha256": "3825206a5dc5299a2f699c2277315e380c2d47466c18d28b044c7f00f3741c89",
+      "bytes": 3705
     },
     {
       "path": "evidence/qualification-v16-86/attested-result/CALIBRATION-EXTENDED.json",
@@ -25250,8 +25260,8 @@
     },
     {
       "path": "session/control-r3.1.2/RESUME-current-and-history.md",
-      "sha256": "49a316c468891e379e32482941ebebe6dee8e25b37f321ab40bbd675f0d9100d",
-      "bytes": 38318
+      "sha256": "d89dadb848677bfadb13d06e85a240d3cd30b3c6bf60d552462b9f313711d26c",
+      "bytes": 38374
     },
     {
       "path": "session/dbg185.py",

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "ATTESTATION-VERIFY-R25C",
+  "at_taipei": "2026-12-09",
+  "tool": "gh 2.106.1",
+  "command": "gh attestation verify attested-manifest.json --repo shw097-team/PA-ASES --format json",
+  "exit": 0,
+  "subject": {
+    "name": "RESULT-MANIFEST.json",
+    "sha256": "66f937f5d3b31c7511927f430200607a02360cfb884c7eb0dc83fc724590f288"
+  },
+  "certificate": {
+    "certificateIssuer": "CN=sigstore-intermediate,O=sigstore.dev",
+    "subjectAlternativeName": "https://github.com/shw097-team/PA-ASES/.github/workflows/qualification.yml@refs/heads/trust-root",
+    "issuer": "https://token.actions.githubusercontent.com",
+    "githubWorkflowTrigger": "repository_dispatch",
+    "githubWorkflowSHA": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+    "githubWorkflowName": "qualification-trigger",
+    "githubWorkflowRepository": "shw097-team/PA-ASES",
+    "githubWorkflowRef": "refs/heads/main",
+    "buildSignerURI": "https://github.com/shw097-team/PA-ASES/.github/workflows/qualification.yml@refs/heads/trust-root",
+    "buildSignerDigest": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "runnerEnvironment": "github-hosted",
+    "sourceRepositoryURI": "https://github.com/shw097-team/PA-ASES",
+    "sourceRepositoryDigest": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+    "sourceRepositoryRef": "refs/heads/main",
+    "sourceRepositoryIdentifier": "1486440514",
+    "buildConfigURI": "https://github.com/shw097-team/PA-ASES/.github/workflows/qualification-trigger.yml@refs/heads/main",
+    "buildConfigDigest": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+    "buildTrigger": "repository_dispatch",
+    "runInvocationURI": "https://github.com/shw097-team/PA-ASES/actions/runs/48223365887/attempts/1",
+    "sourceRepositoryVisibilityAtSigning": "public"
+  },
+  "verified_timestamp": [
+    {
+      "type": "Tlog",
+      "uri": "https://rekor.sigstore.dev",
+      "timestamp": "2026-12-09T11:47:21+08:00"
+    }
+  ],
+  "verification": "Sigstore bundle verified by gh: certificate SAN binds qualification.yml@trust-root, trigger repository_dispatch, source main 4652d8d, run 48223365887/attempt 1, Rekor timestamp present",
+  "raw": "evidence/promotion-r25c/gh-attestation-verify.json",
+  "verdict": "PASS_CRYPTOGRAPHIC_ATTESTATION_VERIFIED"
+}
