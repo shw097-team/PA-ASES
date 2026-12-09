@@ -7,8 +7,8 @@
 
 ## 1. 必讀順序
 
-1. `C:\Projects\Agent_Workspace\PA-ASES_Workspace\控制包 ＋ 薄 PROMPT\PA-ASES_新SESSION_啟動薄PROMPT_r3.1.md`
-2. 同名 `PA-ASES_施工實作_ODD-SDD_工作流控制包_r3.1.1.md`（舊 `_r3.1.md` 僅為相容指標）
+1. `C:\Projects\Agent_Workspace\PA-ASES_Workspace\控制包 ＋ 薄 PROMPT\PA-ASES_新SESSION_啟動薄PROMPT_r3.1.2-UNIFIED.3.md`
+2. 同名 `PA-ASES_施工實作_ODD-SDD_工作流控制包_r3.1.2.md`（舊 `_r3.1.1.md`／`_r3.1.md` 僅為相容指標）
 3. `M\RESUME.md`（十九段，最後段落＝本次停點）
 4. `M\delivery\CLOSEOUT-R25-CONTINUATION.md`（本檔的結案對照）
 5. `M\evidence\MISSION-AUDIT-R25.json`（22 項需求的現況）

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "kind": "NATIVE-PERMISSION-R3.1.2",
+  "at_taipei": "2026-12-09",
+  "sandbox": {
+    "mode": "workspace-write",
+    "writable": [
+      "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace",
+      "C:\\Users\\user\\.codex\\visualizations\\2026\\12\\09\\01a258ac-03dc-7dd0-91e9-2b9ce0e96998"
+    ]
+  },
+  "network": {
+    "default": "restricted",
+    "observed": "git ls-remote/fetch/push and GitHub API required per-command escalation",
+    "standing_grant": "does not bypass platform approval"
+  },
+  "github_auth": {
+    "maker_path": "R/PA-ASES Maker (restricted)_API.txt",
+    "live_permissions": {
+      "login": "shw097",
+      "admin": true,
+      "maintain": true,
+      "push": true
+    },
+    "separation": "NOT established; admin PAT remains exclusively for an isolated plane"
+  },
+  "approval_policy": "auto_review for escalations; destructive commands still verified by policy",
+  "computer_use": {
+    "tool": "cua_repl",
+    "state": "available",
+    "apps_seen": [
+      "Chrome",
+      "ChatGPT",
+      "explorer",
+      "Sticky Notes"
+    ],
+    "browsers": [
+      {
+        "id": "3",
+        "name": "Chrome",
+        "type": "extension",
+        "tabs_observed": 4,
+        "personal_tabs": "present; not touched"
+      },
+      {
+        "id": "2",
+        "name": "ChatGPT in-app browser",
+        "type": "iab",
+        "tabs": 0
+      },
+      {
+        "id": "1",
+        "name": "Codex MCP Apps",
+        "type": "mcpapps",
+        "tabs": 0
+      }
+    ],
+    "note": "CUA is available; plugin install/refresh through UI may still require action-time confirmation under the platform Computer Use policy"
+  },
+  "standing_grant": "R/PA-ASES_AMBP/GRANT-STANDING-R3.1.2.json",
+  "control_package": "控制包 ＋ 薄 PROMPT/PA-ASES_施工實作_ODD-SDD_工作流控制包_r3.1.2.md",
+  "control_package_sha256": "07ba07f488f20213a1f0ec38d8095e1e1ee3c7726eceafe6c432d0504c5ecd16",
+  "verdict": "ADMITTED_WITH_LIMITS",
+  "limits": [
+    "Maker token admin -> not an isolated promotion principal",
+    "network needs per-command escalation",
+    "CUA personal browser tabs must not be touched without task need"
+  ]
+}

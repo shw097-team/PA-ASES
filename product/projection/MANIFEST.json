@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T11:59:50+0800",
+  "created_at": "2026-12-09T12:38:36+0800",
   "files": [
     {
       "path": "evidence/A08-ERRATA-MEMBER-CANDIDATE.json",
@@ -21674,6 +21674,11 @@
       "bytes": 29035
     },
     {
+      "path": "evidence/CONTROL-r3.1.1-to-r3.1.2.diff",
+      "sha256": "9df22fd8d11877eae13ebacd290ed13c1d4cef4186071b78d7d1bfce8d55f348",
+      "bytes": 19837
+    },
+    {
       "path": "evidence/CR-TRUST-ROOT-B5.md",
       "sha256": "a6e33cab34db7dd1a81440a638b003cdfd4419199b913f910a283cdd3c29665e",
       "bytes": 3691
@@ -22522,6 +22527,11 @@
       "path": "evidence/MISSION-AUDIT-R25.json",
       "sha256": "de520152495f6503fccd62f2dcdbb917fa441a949ae4fe3a311f45c0ef5b03f8",
       "bytes": 6509
+    },
+    {
+      "path": "evidence/NATIVE-PERMISSION-R3.1.2.json",
+      "sha256": "f3411b063158addd5eec3321ce7fcc5996d173bac8219cf055e8a88d315025d3",
+      "bytes": 2233
     },
     {
       "path": "evidence/NATIVE-TASKREF-BMK-R25.json",
@@ -25217,6 +25227,26 @@
       "path": "session/control-r3.1.1/RESUME-current-and-history.md",
       "sha256": "95b41c4ecdc97d6e209727308ea62642e05918845eb3a78008bb6e964599342b",
       "bytes": 37979
+    },
+    {
+      "path": "session/control-r3.1.2/PA-ASES_新SESSION_GOAL_r3.md",
+      "sha256": "b0e75811e43bfea2f15d6dac6e61567e5d23cf38386f6d0395974fc435e2aa10",
+      "bytes": 1324
+    },
+    {
+      "path": "session/control-r3.1.2/PA-ASES_新SESSION_啟動薄PROMPT_r3.1.2-UNIFIED.3.md",
+      "sha256": "83382857cd427fa20185d8397e092b83f95103b99abb681620726dee95f2d70f",
+      "bytes": 12726
+    },
+    {
+      "path": "session/control-r3.1.2/PA-ASES_施工實作_ODD-SDD_工作流控制包_r3.1.2.md",
+      "sha256": "07ba07f488f20213a1f0ec38d8095e1e1ee3c7726eceafe6c432d0504c5ecd16",
+      "bytes": 45290
+    },
+    {
+      "path": "session/control-r3.1.2/RESUME-current-and-history.md",
+      "sha256": "49a316c468891e379e32482941ebebe6dee8e25b37f321ab40bbd675f0d9100d",
+      "bytes": 38318
     },
     {
       "path": "session/dbg185.py",
