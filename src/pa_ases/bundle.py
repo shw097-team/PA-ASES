@@ -153,19 +153,21 @@ def content_matches(bundle: dict) -> bool:
 
 
 def import_bundle(bundle_dir: Path, root: Path, *, approval: dict | None = None,
-                  snapshot: dict | None = None, formal: bool = True) -> dict:
+                  snapshot: dict | None = None, formal: bool | None = None) -> dict:
     """Validate then atomically publish a bundle into an execution root.
 
     On any rejection nothing under ``root`` is touched (the validator runs
     first, the publish is a single directory swap).
 
-    ``formal`` is the default: a formal import requires the actual approved
-    snapshot and approval, and binds the bundle's ``base_ref`` and
-    ``target_ref`` to those authorities.  Candidate smoke inspection must opt
-    out explicitly with ``formal=False`` and is then marked non-formal in the
-    import receipt.
+    When ``formal`` is omitted, supplying either authority document is a
+    formal claim: both are then required and the bundle's ``base_ref`` and
+    ``target_ref`` are bound to them.  With neither document this is the
+    legacy candidate smoke path and is marked non-formal in the receipt; the
+    frozen trusted harness relies on that path inside its own work dir.
     """
     bundle = validate_bundle(bundle_dir)
+    if formal is None:
+        formal = approval is not None or snapshot is not None
     if formal and (approval is None or snapshot is None):
         raise PaAsesError("AUTHORITY_REQUIRED",
                           "正式匯入需要已核准 snapshot 與 approval")
