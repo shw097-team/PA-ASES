@@ -7,3 +7,5 @@
 - 先看 active AMBP 中的 `toolchain/local-lock.json` 和其原 Seed 參照，按當前宿主實際發現及已准入版本使用工具。需求探明使用 Matt Pocock 的 `grilling`／`domain-modeling`。故障根因、薄切片與完成前驗證分別可用 Superpowers 的 `systematic-debugging`、`test-driven-development`、`verification-before-completion`。Work 有工具缺口時用有效原生能力續行，保留受影響的待核證責任。
 - 只並行相互獨立且寫入範圍互斥的工作，共用契約與受保護效果串行。派工附原任務和驗收、基準、讀寫界線、相依、回復方式。Main 整合實際結果和失敗證據。技術疑問查第一手資料及現場版本。合法可行時，對重複故障或擬全域停工做新上下文研究與反查，按具名 finding 修補並重驗受影響責任，持續其餘合法 READY／PREPARABLE。
 - 保全原任務、凍結驗收、預期結果、保護域、授權及原始證據。以原受保護資格實際裁決。保留原資源餘額及每根因最多兩種策略的歷史。外部結果 UNKNOWN 時先對帳實際 receiver／postcondition 並維持原 effect key。依原案件流程只把真正需本人或授權方處理的事項送出 ACTION-REQUIRED。
+
+- 角色契約檔 `.codex/agents/*.toml` 在本機版本未由專案級 loader 自動載入；Main 以固定原生 subagent 提示與互斥 write scope 實作同等角色分離，見 `.codex/agents/README.md`。不得宣稱自動 discovery。
