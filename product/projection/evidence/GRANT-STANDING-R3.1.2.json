@@ -1,0 +1,89 @@
+{
+  "record_type": "OWNER_STANDING_GRANT_RECORD_NOT_PLATFORM_GRANT",
+  "grant_id": "PA-ASES-NATIVE-CONSTRUCTION/STANDING-2026-12-09-r3.1.2",
+  "issuer": "唯一真人 Owner（本對話）",
+  "agent": "GPT APP Native Codex sole controller and delegated recorder",
+  "event_ref": "Owner 提交並採用 PA-ASES_新SESSION_啟動薄PROMPT_r3.1.2-UNIFIED.3，明示 Standing Grant",
+  "observed_by_agent_taipei": "2026-12-09T12:40:00+08:00",
+  "scope": [
+    "同一 PA-ASES-NATIVE-CONSTRUCTION 的施工、研究、修補、測試、備份/回復、commit",
+    "合法候選/證據分支正常 push、開立/更新 main 審核 PR、受保護 qualification dispatch/重跑",
+    "Artifact 下載/驗證/讀回、已准入工具與私人 Plugin 安裝/刷新/重裝、合法 Computer Use、原生多子代理",
+    "本次控制包 r3.1.1→r3.1.2 限域修補"
+  ],
+  "root": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace",
+  "repo": "https://github.com/shw097-team/PA-ASES",
+  "repo_id": 1486440514,
+  "revision": "2026.12.08-local.5-step0a",
+  "candidate_spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+  "approved_target": {
+    "approval_ref": "PA-ASES_AMBP/revisions/2026.12.08-local.5-step0a/governance/approval.json",
+    "approval_id": "PA-ASES-AMBP-REPAIR/OWNER-APPROVAL-2026-12-08-STEP0A",
+    "revision": "2026.12.08-local.5-step0a",
+    "sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c"
+  },
+  "activation_event": {
+    "event": "ADOPT_R3.1.2_STANDING_GRANT",
+    "prompt": "控制包 ＋ 薄 PROMPT/PA-ASES_新SESSION_啟動薄PROMPT_r3.1.2-UNIFIED.3.md",
+    "prompt_sha256": "83382857cd427fa20185d8397e092b83f95103b99abb681620726dee95f2d70f",
+    "control_package": "控制包 ＋ 薄 PROMPT/PA-ASES_施工實作_ODD-SDD_工作流控制包_r3.1.2.md",
+    "control_package_sha256": "07ba07f488f20213a1f0ec38d8095e1e1ee3c7726eceafe6c432d0504c5ecd16",
+    "observed_taipei": "2026-12-09T12:40:00+08:00"
+  },
+  "actual_permission": {
+    "sandbox": "workspace-write on R and visualizations root",
+    "network": "per-command approval (restricted default); GitHub Maker token available at the authorized path",
+    "github": "Maker fine-grained token; live permissions admin=true/maintain=true (separation NOT established)",
+    "computer_use": "Native Computer Use / Browser tools available for plugin management and host triggers",
+    "not_equivalent": "Standing Grant is not technical isolation, platform approval, or Owner witness"
+  },
+  "operations": [
+    "read",
+    "write within R",
+    "commit",
+    "push authorized branches",
+    "open/update PR",
+    "dispatch protected qualification",
+    "download/verify artifacts",
+    "install/refresh private plugins",
+    "computer use",
+    "native subagents",
+    "control package repair"
+  ],
+  "destinations": [
+    "https://github.com/shw097-team/PA-ASES",
+    "local R"
+  ],
+  "data_classification": "public engineering + de-identified evidence; private raw and credentials stay local; no secrets/holdouts/private sources to public",
+  "expiry": "until same Mission CLOSED, revoked, effective permission expires, or actual platform/resource limit",
+  "revoke": "Owner or platform withdrawal stops new effects; read back existing state",
+  "budgets": {
+    "extra_cost_ntd": 0,
+    "fixed_token_cap": null,
+    "fixed_engineering_budget": null,
+    "concurrent_native_subagents_max": null,
+    "wall_clock_cap": null,
+    "same_root_cause_distinct_strategies_max": 2,
+    "product_bounded_budget_retained": true,
+    "account_quota_remaining": "UNKNOWN"
+  },
+  "denied": [
+    "new paid services or purchases",
+    "new substantive scope",
+    "trust policy changes without lawful authority",
+    "formal promotion by Maker/self",
+    "self-filled signer/PASS",
+    "degrading protection",
+    "force-push",
+    "bypassing platform refusal"
+  ],
+  "host_permission": {
+    "native_goal": "active",
+    "computer_use": "enabled",
+    "browser": "enabled",
+    "plugin_management": "enabled",
+    "network": "restricted with escalation"
+  },
+  "product_claim": null,
+  "formal_promotion": "only by a genuinely isolated authorized management plane under pre-approved policy"
+}

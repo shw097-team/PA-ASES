@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T12:38:36+0800",
+  "created_at": "2026-12-09T12:38:51+0800",
   "files": [
     {
       "path": "evidence/A08-ERRATA-MEMBER-CANDIDATE.json",
@@ -21832,6 +21832,11 @@
       "path": "evidence/GRANT-CHAIN-R25.json",
       "sha256": "281f222196b873aece40be2d73f88de7dc638cc8950de4af6f36c324770960e1",
       "bytes": 3318
+    },
+    {
+      "path": "evidence/GRANT-STANDING-R3.1.2.json",
+      "sha256": "14389ed66fb2322e007d507dadba3aec8a98b25f81c6876d35990e75aa3c7f83",
+      "bytes": 4298
     },
     {
       "path": "evidence/GUARD-R13.json",
