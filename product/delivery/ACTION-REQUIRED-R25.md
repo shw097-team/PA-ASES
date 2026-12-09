@@ -43,7 +43,7 @@
 
 1. 以真正隔離的管理 principal 登入 `https://github.com/shw097-team/PA-ASES`；不沿用 Maker token。
 2. 讀回目前實際 default/ref、main 與 trust-root ruleset、required checks、environment reviewers 與 ancestry；確認 `28907936` 仍 Active、bypass 為空。
-3. 以已核准的固定可信程式處理 promotion：只接受 release authority 指定、且已受保護 PASS 的精確 candidate／run／artifact digest／`RESULT-MANIFEST`。**首選主體：`b029f20d18d6d8f65c64e2707fff0d928b5de7f8`／run `48223365887`（scope `product-r25c`，J1–J4 true、J5 pending、tree `5c64625…`）**。歷史主體 `5a4fa07`／`c86e658`／`4765ad1` 保留；`6799fcd` 僅為歷史，不得作為主體。在受保護環境完成 ancestry/序列化/ref 更新，不得由輸入 ref 決定持秘密執行的程式。
+3. 以已核准的固定可信程式處理 promotion：只接受 release authority 指定、且已受保護 PASS 的精確 candidate／run／artifact digest／`RESULT-MANIFEST`。**首選主體：`1985e9a3432400ed5bd618aa7664a9ed914c1bf8`／run `48235579718`（scope `product-r312`，J1–J4 true、J5 pending、tree `2b58948…`、PR #13）**。歷史主體 `b029f20`／`5a4fa07`／`c86e658`／`4765ad1` 保留；`6799fcd` 僅為歷史，不得作為主體。在受保護環境完成 ancestry/序列化/ref 更新，不得由輸入 ref 決定持秘密執行的程式。
 4. 部署 `product/delivery/W1-qualified-check-job.yml` 與平台 `pa-ase/qualified` required check；**部署前先套用 `delivery/workflows/qualification-hardening.patch` 並完成 `W1-WORKFLOW-SECURITY-REVIEW-R25C.md` 的負測**（拒絕非 trust-root caller、manifest 的 candidate_sha／scope／run／attempt 交叉核對、scope 格式驗證、有效 concurrency）。required check 必須綁 exact subject/source/merge SHA，並以缺 check、錯來源、錯 SHA、skip/cancel、stale/tamper 負測。
 5. 成功讀回：main 新 SHA、`pa-ase/qualified` 的 exact subject/source/結論、ruleset 仍 Active、trust-root 未被改寫、LKG 可回復。
 6. 失敗或 Unknown：保留保護與舊 LKG，先 reconcile 再重試；不得為排除失敗而停保護。

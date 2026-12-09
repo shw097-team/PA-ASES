@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "PR-READBACK-R13",
+  "at_taipei": "2026-12-09",
+  "pr": {
+    "number": 13,
+    "url": "https://github.com/shw097-team/PA-ASES/pull/13",
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "head": "1985e9a3432400ed5bd618aa7664a9ed914c1bf8",
+    "base": "main",
+    "changed_files": 240,
+    "additions": 20727,
+    "deletions": 45
+  },
+  "superseded": {
+    "pr": 12,
+    "state": "closed",
+    "note": "Superseded by #13; comment left on #12"
+  },
+  "main": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+  "qualification": {
+    "run": 48235579718,
+    "scope": "product-r312",
+    "verdict": "PASS",
+    "cases": 226,
+    "jq": "J1-J4 true, J5 pending",
+    "attestation": "gh verify exit 0"
+  },
+  "actions": {
+    "merge_performed": false,
+    "protection_changed": false,
+    "force_push": false
+  },
+  "note": "Maker opened the review PR only. Promotion still requires the isolated management plane and the pa-ase/qualified required check."
+}

@@ -14,9 +14,9 @@
 | main | `4652d8d`（僅資格骨架，無產品；tree `8feaa7c9…`） |
 | trust-root | `fb7c1a6c…`（ruleset `28907936` active） |
 | main ruleset | `28904758` active：deletion／non_fast_forward／pull_request；無 required check、bypass 空 |
-| 升格 PR | **#12** open／mergeable=clean／head `b029f20`／base `4652d8d`；未合併。舊 #11（head `9cdf10a`）已被取代，保留歷史 |
-| 合格主體 | **`b029f20`**（`candidate-r25c`、tree `5c64625…`、run `48223365887` PASS、scope `product-r25c`）；歷史 `3743fc7`／`9cdf10a` 保留 |
-| 交付候選 | `candidate-r25c`（240 檔、0 刪除、0 workflow 變更；226 案、291 trace、J1–J4 true） |
+| 升格 PR | **#13** open／mergeable=clean／head `1985e9a`／base `4652d8d`；未合併。舊 #12 已 closed 並標 superseded |
+| 合格主體 | **`1985e9a`**（`candidate-r312`、tree `2b58948…`、run `48235579718` PASS、scope `product-r312`）；歷史 `b029f20`／`3743fc7`／`9cdf10a` 保留 |
+| 交付候選 | `candidate-r312`（240 檔、+20,727／−45、0 刪除、0 workflow 變更；226 案、291 trace、J1–J4 true、attestation verified） |
 | 私人安裝 | `R\PA-ASES_PRIVATE`（0.1.0、135 檔、readback 全 true） |
 | 公開證據分支 | `session-2026-12-07-product`（遠端 `1f46ad4`；Standing Grant 後續 checkpoint 續推） |
 
@@ -40,7 +40,7 @@
 | W2 真產品 | **READY（僅真缺陷）** | 受保護 run 226 案 0 rejected；`bundle.py`／`execution.py`／`tasks.py` 已按 TaskRef／strict import／durable effect 施工；MAX_PATH、破壞性操作守衛、IN_FLIGHT intent、chain exit code 已修；**T22/G8 release gate 已接入 `promote_safe`／`promote_apply`／`verify_all --require-release`（missing/REFUSE/subject mismatch 皆拒；tools 143 tests 0 fail）**；loopback 與安裝版 E2E PASS | 正式 caller 必須帶 gate；任何新 observed 漂移補真核心與負測 |
 | W3 真宿主 | **Codex＋Chat＋Work 均已有真實完成；同件檔案閉包待補** | Codex 0.3.0／0.1.0；Chat 兩 plugin 實體讀回（`Plugin_b3dea8e0…` 0.3.0、`Plugin_650313b6…` 0.1.0）；**Work web 模式真跑 `fde-execute` 任務：state=COMPLETE、8 tests passed、8 執行緒同 URL 只一筆**（`W3-WORK-NATIVE-BUILD-R3.1.2.json`） | Work 檔案下載／digest 未取得；Work 未消費已匯入 bundle（直接實作），需補同件 bundle→builder 閉包；cloud plugin manifest hash 未揭露 |
 | W4 OVE／證據 | **MEASURED＋HOLD_EXTERNAL 裁決** | OVE 9 runs×12 metrics 已量；docket 15/15、226+65 exact partition、凍結預期逐字；**b029f20 的 Sigstore attestation 已由 `gh attestation verify` 密碼學驗證 PASS**（signer `qualification.yml@trust-root`、signer digest `fb7c1a6c…`、run `48223365887`、Rekor timestamp）；JQ 五維合取仍 NOT_PASS | 獨立裁決者逐案簽署＋J5；不把 Maker 端驗證或 Work advisory 當 JQ |
-| W5 自舉／交付 | **QUALIFIED_SUBJECT＋HOLD_EXTERNAL 合併** | vN `c86e658` → vN+1 `5a4fa07`（bundle-info）；B6 兩次 rebuild 相同；R25C 對修改後樹兩次 build（177 檔）、兩次安裝 readback、LKG、rollback 全 true；**`candidate-r25c` @ `b029f20`（tree `5c64625`）受保護 run `48223365887` PASS：226 案、291 trace、required checks 全 true、J1–J4 true、J5 pending、240 檔、0 刪除、0 workflow**；PR #12 open／clean；BX 8 PROVEN＋BX03 PROVEN_MACHINE＋BX07 PARTIAL | 65 案／J5、required check 部署與強制、隔離合併 PR #12、A08 errata、Chat/Work 見證 |
+| W5 自舉／交付 | **QUALIFIED_SUBJECT＋HOLD_EXTERNAL 合併** | vN `c86e658` → vN+1 `5a4fa07`；B6 兩次 rebuild 相同；**`candidate-r312` @ `1985e9a`（tree `2b58948`）受保護 run `48235579718` PASS：226 案、291 trace、required checks 全 true、J1–J4 true、J5 pending、240 檔、+20,727／−45、0 刪除、0 workflow；gh attestation verify exit 0；PR #13 open／clean**；BX 8 PROVEN＋BX03 PROVEN_MACHINE＋BX07 PARTIAL | 65 案／J5、required check 部署與強制、隔離合併 PR #13、A08 errata、Work 同件閉包、WI 見證 |
 
 ## 5. 待辦（依狀態排序）
 

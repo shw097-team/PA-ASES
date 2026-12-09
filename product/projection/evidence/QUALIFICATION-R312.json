@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "PRODUCT_QUALIFICATION_R312",
+  "recorded_at_taipei": "2026-12-09",
+  "subject": {
+    "candidate_sha": "1985e9a3432400ed5bd618aa7664a9ed914c1bf8",
+    "branch": "candidate-r312",
+    "tree": "2b58948b35c53c98b897fbac1750d71666825e0d",
+    "base": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+    "scope": "product-r312",
+    "note": "b029f20 + 10 delivery-only files (release gate integration, hardened workflow, current docs)",
+    "diff": "240 files, +20727/-45, 0 deletions, 0 workflow changes"
+  },
+  "run": {
+    "id": 48235579718,
+    "attempt": 1,
+    "event": "repository_dispatch",
+    "conclusion": "success",
+    "trusted_harness_sha256": "8534a4454227e8a6cfa9eb8e0ebf28528ddb6b76f93ccc8eeb5c5b13b69b20ff"
+  },
+  "artifacts": {
+    "candidate-result": "1d4304ea41606eaddef688275b32680d004f1a529be526ff633e0a1e60e40a8e",
+    "product-subject": "524fd6cbe6cc05410b40957e384d5e8e1a1ae545acd4d1b333f58991654da4d3",
+    "attested-result": "86c59ee7a1a659a0c082e0a54a8f52fc0d03bc6080e935bb2ff9cd0d226ac71b"
+  },
+  "result": {
+    "verdict": "PASS",
+    "cases": 226,
+    "required_checks": {
+      "candidate_map": true,
+      "metamorphic": true,
+      "trace_integrity": true,
+      "structural": true,
+      "behaviour": true,
+      "extended_calibration": true,
+      "product_subject": true
+    },
+    "product_subject": {
+      "required": true,
+      "ok": true,
+      "required_checks_ok": true
+    },
+    "jq": {
+      "J1_exact_set": true,
+      "J2_oracle_immutable": true,
+      "J3_raw_adjudication": true,
+      "J4_required_checks": true,
+      "J5_independent_authority": "PENDING_INDEPENDENT_SIGNOFF"
+    },
+    "trace_integrity": {
+      "ok": true,
+      "cases": 291
+    }
+  },
+  "attestation_verification": {
+    "tool": "gh 2.106.1",
+    "exit": 0,
+    "signer": "https://github.com/shw097-team/PA-ASES/.github/workflows/qualification.yml@refs/heads/trust-root",
+    "signer_digest": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
+    "invocation": "https://github.com/shw097-team/PA-ASES/actions/runs/48235579718/attempts/1",
+    "evidence": "evidence/promotion-r312/gh-attestation-verify.json"
+  },
+  "evidence_integrity": {
+    "schema_version": 1,
+    "kind": "EVIDENCE-INTEGRITY-R312",
+    "at_taipei": "2026-12-09",
+    "run": 48235579718,
+    "subject": "1985e9a3432400ed5bd618aa7664a9ed914c1bf8",
+    "checks": {
+      "raw_count": 226,
+      "manifest_accepted": 226,
+      "docket_remaining": 65,
+      "partition_exact": true
+    },
+    "problems": [],
+    "verdict": "PASS"
+  },
+  "verdict": "PRODUCT_SCOPE_226_PASS_J5_PENDING",
+  "limitations": [
+    "J5 independent",
+    "65 cases remaining",
+    "required check not deployed",
+    "promotion by isolated principal"
+  ]
+}

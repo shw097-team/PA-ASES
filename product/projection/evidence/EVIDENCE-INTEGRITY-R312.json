@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "kind": "EVIDENCE-INTEGRITY-R312",
+  "at_taipei": "2026-12-09",
+  "run": 48235579718,
+  "subject": "1985e9a3432400ed5bd618aa7664a9ed914c1bf8",
+  "checks": {
+    "raw_count": 226,
+    "manifest_accepted": 226,
+    "docket_remaining": 65,
+    "partition_exact": true
+  },
+  "problems": [],
+  "verdict": "PASS"
+}

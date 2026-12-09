@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T13:20:29+0800",
+  "created_at": "2026-12-09T13:27:07+0800",
   "files": [
     {
       "path": "evidence/A08-ERRATA-MEMBER-CANDIDATE.json",
@@ -21789,6 +21789,11 @@
       "bytes": 572
     },
     {
+      "path": "evidence/EVIDENCE-INTEGRITY-R312.json",
+      "sha256": "844e386153c5a96b78ea8c429c5b561d383b6dd5262d21ab13daad336defe11b",
+      "bytes": 352
+    },
+    {
       "path": "evidence/EVIDENCE-MANIFEST.json",
       "sha256": "3047db686a4223d5895f7d23d955d3258aa860dec26f009c3a6001b47096631f",
       "bytes": 2660549
@@ -22644,6 +22649,11 @@
       "bytes": 1098
     },
     {
+      "path": "evidence/PR-READBACK-R13.json",
+      "sha256": "ad875ff77a3d8cf3a832bd97bb599ed9f78fc8645080af6493c7e2ff23044caa",
+      "bytes": 1069
+    },
+    {
       "path": "evidence/PREQUAL-V34B.json",
       "sha256": "24b7e990369c2a47dc98d868391b21b1e1c1b43dda326fa7555ac32167d19601",
       "bytes": 1597
@@ -23026,6 +23036,21 @@
     {
       "path": "evidence/promotion-r25c/RESULT-MANIFEST.json",
       "sha256": "fe483bc122c0b8481be9c68091a333f84102b0f6b916185ea31bbeec02837041",
+      "bytes": 20567
+    },
+    {
+      "path": "evidence/promotion-r312/gh-attestation-verify.json",
+      "sha256": "cfdeed6ebc4f3db5161304c64007aa8581c2d69c9164294999683c24e7a3fc82",
+      "bytes": 14326
+    },
+    {
+      "path": "evidence/promotion-r312/protected-receipt.json",
+      "sha256": "ba67268719d8c1df91ec027938b931883dbde3843bd0ff74f4a3997941da02a3",
+      "bytes": 3100
+    },
+    {
+      "path": "evidence/promotion-r312/RESULT-MANIFEST.json",
+      "sha256": "110ed38d8bb29ed2c6198993c4f173e030edc15fe17766165b4434f0189cea9a",
       "bytes": 20567
     },
     {
@@ -23952,6 +23977,11 @@
       "path": "evidence/QUALIFICATION-R25C.json",
       "sha256": "3825206a5dc5299a2f699c2277315e380c2d47466c18d28b044c7f00f3741c89",
       "bytes": 3705
+    },
+    {
+      "path": "evidence/QUALIFICATION-R312.json",
+      "sha256": "30e888fcf8af689329965517df8f53bf539efd172e98a38c0c453c17818e2e8c",
+      "bytes": 2831
     },
     {
       "path": "evidence/qualification-v16-86/attested-result/CALIBRATION-EXTENDED.json",
@@ -25285,8 +25315,8 @@
     },
     {
       "path": "session/control-r3.1.2/RESUME-current-and-history.md",
-      "sha256": "c64eda54f9c17a375c0603df224dc2db104bf8d88863f4c656910850dfb859ea",
-      "bytes": 38304
+      "sha256": "4053e11f4c29182f9d83d2bee3e6277f3940704a4fc952cd838b9d515b0e8094",
+      "bytes": 38286
     },
     {
       "path": "session/dbg185.py",
