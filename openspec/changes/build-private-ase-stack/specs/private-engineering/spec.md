@@ -1,8 +1,5 @@
 ## ADDED Requirements
 
-<!-- 工程接管已採用（2026-12-09 編制註解，既有 Requirement／Scenario 判準適用）
-工程體系接管採模組化入口：唯讀核准快照及真 Grant，正式 OpenSpec 使用唯一 Writer，原 Mission RESUME 承擔持續計畫，原 protected domain 承擔資格判定。受影響的 REQ-002、REQ-007、REQ-012、REQ-014、REQ-015、REQ-020、REQ-025、REQ-027 仍使用原 Scenario、原 case/expected；早期 self-build／PREQUAL 時點提案見 design，須合法採用後才生效。任何工具、宿主、路由或 effect 發生變動須讀回真 consumer。 -->
-
 ### Requirement: REQ-001 Owner 中文操作
 
 產品 SHALL 符合下列行為：零工程背景；Owner 只需自然語言描述結果、禁區與可接受程度；不要求看 code 或手動操作常規開發。
