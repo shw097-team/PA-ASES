@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "ATTESTATION-READBACK-R25C",
+  "at_taipei": "2026-12-09",
+  "api": "https://api.github.com/repos/shw097-team/PA-ASES/attestations/sha256:66f937f5d3b31c7511927f430200607a02360cfb884c7eb0dc83fc724590f288",
+  "attestations": 1,
+  "subject": {
+    "name": "RESULT-MANIFEST.json",
+    "digest": {
+      "sha256": "66f937f5d3b31c7511927f430200607a02360cfb884c7eb0dc83fc724590f288"
+    }
+  },
+  "predicate_type": "https://slsa.dev/provenance/v1",
+  "workflow": {
+    "ref": "refs/heads/main",
+    "repository": "https://github.com/shw097-team/PA-ASES",
+    "path": ".github/workflows/qualification-trigger.yml"
+  },
+  "event_name": "repository_dispatch",
+  "resolved_dependencies": [
+    {
+      "uri": "git+https://github.com/shw097-team/PA-ASES@refs/heads/main",
+      "digest": {
+        "gitCommit": "4652d8dd7031fcf6ce9c62fa814868107aa91444"
+      }
+    }
+  ],
+  "invocation": "https://github.com/shw097-team/PA-ASES/actions/runs/48223365887/attempts/1",
+  "builder": {
+    "id": "https://github.com/shw097-team/PA-ASES/.github/workflows/qualification.yml@refs/heads/trust-root"
+  },
+  "bundle_media_type": "application/vnd.sigstore.bundle.v0.3+json",
+  "verification": "platform-hosted Sigstore bundle retrieved and bound to this repository/workflow/run; the signature was not independently re-verified with cosign in this environment",
+  "limitation": "retrieval proves a platform attestation exists for the manifest digest; independent signature verification remains external"
+}

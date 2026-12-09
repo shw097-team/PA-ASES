@@ -67,5 +67,17 @@
     "docket_remaining": 65,
     "partition_exact": true,
     "evidence": "evidence/EVIDENCE-INTEGRITY-R25C.json"
+  },
+  "attestation": {
+    "subject_sha256": "66f937f5d3b31c7511927f430200607a02360cfb884c7eb0dc83fc724590f288",
+    "workflow": {
+      "ref": "refs/heads/main",
+      "repository": "https://github.com/shw097-team/PA-ASES",
+      "path": ".github/workflows/qualification-trigger.yml"
+    },
+    "event": "repository_dispatch",
+    "invocation": "https://github.com/shw097-team/PA-ASES/actions/runs/48223365887/attempts/1",
+    "verification": "platform-hosted Sigstore bundle retrieved and bound to this repository/workflow/run; the signature was not independently re-verified with cosign in this environment",
+    "evidence": "evidence/ATTESTATION-READBACK-R25C.json"
   }
 }
