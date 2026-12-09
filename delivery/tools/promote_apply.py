@@ -21,7 +21,7 @@ from promote_safe import verify  # noqa: E402
 
 
 def apply(record: dict, client, now: str | None = None,
-          release_gate: dict | None = None, require_release_gate: bool = False) -> dict:
+          release_gate: dict | None = None, require_release_gate: bool = True) -> dict:
     decision = verify(record, release_gate, require_release_gate)
     if decision["verdict"] != "GO":
         return {"verdict": "REFUSED", "stage": "verify", "reasons": decision["reasons"]}
@@ -44,9 +44,45 @@ def apply(record: dict, client, now: str | None = None,
     rule_types = [r.get("type") for r in ruleset.get("rules", [])]
     if "pull_request" not in rule_types:
         return {"verdict": "REFUSED", "stage": "ruleset", "reasons": ["PR_RULE_NOT_FOUND_LIVE"]}
+    if ruleset.get("id") != record["ruleset"].get("id"):
+        return {"verdict": "REFUSED", "stage": "ruleset", "reasons": ["RULESET_ID_MISMATCH_LIVE"]}
+
+    # The required check must be both enforced by a live required_status_checks
+    # rule and actually reported success on the exact candidate by the pinned
+    # app.  A record that only claims "trusted" is not evidence.
+    required = record.get("required_check") or {}
+    app_id = required.get("app_id")
+    if not isinstance(app_id, int):
+        return {"verdict": "REFUSED", "stage": "record",
+                "reasons": ["REQUIRED_CHECK_APP_NOT_PINNED"]}
+    rule = next((r for r in ruleset.get("rules", [])
+                 if r.get("type") == "required_status_checks"), None)
+    params = (rule or {}).get("parameters") or {}
+    checks = params.get("required_status_checks") or []
+    enforced = [c for c in checks
+                if c.get("context") == required.get("name")
+                and c.get("integration_id") == app_id]
+    if not enforced:
+        return {"verdict": "REFUSED", "stage": "ruleset",
+                "reasons": ["REQUIRED_CHECK_RULE_NOT_ENFORCED_LIVE"]}
+    runs = client.get_check_runs(candidate)
+    matching = [r for r in runs
+                if r.get("name") == required.get("name")
+                and r.get("head_sha") == candidate
+                and (r.get("app") or {}).get("id") == app_id]
+    if not matching:
+        return {"verdict": "REFUSED", "stage": "required_check",
+                "reasons": ["LIVE_REQUIRED_CHECK_MISSING"]}
+    if not any(r.get("status") == "completed" and r.get("conclusion") == "success"
+               for r in matching):
+        return {"verdict": "REFUSED", "stage": "required_check",
+                "reasons": ["LIVE_REQUIRED_CHECK_NOT_SUCCESS"]}
 
     if not client.is_ancestor(live_main, candidate):
         return {"verdict": "REFUSED", "stage": "ancestry", "reasons": ["NOT_FAST_FORWARD"]}
+    if client.get_tree(candidate) != expected_tree:
+        return {"verdict": "REFUSED", "stage": "candidate_tree",
+                "reasons": ["CANDIDATE_TREE_MISMATCH"]}
 
     pr_number = client.find_pr(branch, "main")
     created = False
@@ -116,6 +152,10 @@ class GitHubClient:
     def get_ruleset(self, ruleset_id) -> dict:
         return self._call("GET", f"/repos/{self._repo}/rulesets/{ruleset_id}")
 
+    def get_check_runs(self, sha: str) -> list:
+        data = self._call("GET", f"/repos/{self._repo}/commits/{sha}/check-runs")
+        return data.get("check_runs") or []
+
     def is_ancestor(self, base: str, head: str) -> bool:
         return self._call("GET", f"/repos/{self._repo}/compare/{base}...{head}").get("status") in ("ahead", "identical")
 
@@ -145,7 +185,8 @@ def main() -> int:
     ap.add_argument("--record", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--release-gate")
-    ap.add_argument("--require-release-gate", action="store_true")
+    ap.add_argument("--planning", action="store_true",
+                    help="non-formal plan check; never applies")
     ap.add_argument("--repo", default="")
     ap.add_argument("--token-env", default="PA_ASES_ADMIN_TOKEN")
     args = ap.parse_args()
@@ -159,8 +200,15 @@ def main() -> int:
         return 1
     gate = (json.loads(Path(args.release_gate).read_text(encoding="utf-8"))
             if args.release_gate else None)
+    if args.planning:
+        Path(args.out).write_text(json.dumps(
+            {"verdict": "REFUSED", "stage": "planning",
+             "reasons": ["PLANNING_MODE_NEVER_APPLIES"]},
+            ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        print("REFUSED PLANNING_MODE_NEVER_APPLIES")
+        return 1
     result = apply(record, GitHubClient(args.repo, token), release_gate=gate,
-                   require_release_gate=args.require_release_gate)
+                   require_release_gate=True)
     Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(result["verdict"], result.get("stage", ""), result.get("reasons", []))
     return 0 if result["verdict"] == "APPLIED" else 1

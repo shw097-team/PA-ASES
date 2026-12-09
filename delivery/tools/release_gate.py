@@ -19,9 +19,12 @@ Exit 0 = ADMIT, 1 = REFUSE, 2 = error.  REFUSE is the default.
 
   python release_gate.py --gates GATES.json --subject <sha1> \
          --adjudication SIGNOFF.json --findings FINDINGS.json --jq JQ.json \
-         --promotion PROMOTION.json --trusted-principal reviewer-x \
-         --maker maker-pa-ases [--evidence-root R] [--max-age-hours 72] \
-         [--now 2026-12-09T12:00:00+00:00] [--out RELEASE-GATE.json]
+         --promotion PROMOTION.json --policy RELEASE-POLICY.json \
+         [--evidence-root R] [--out RELEASE-GATE.json]
+
+``--policy`` is required: the admitted principals, the exact required gate
+set, the maker identity and the freshness bound come from trusted
+configuration, never from caller flags.
 """
 import argparse
 import hashlib
@@ -72,8 +75,8 @@ def _sha256_file(path):
 
 
 def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc,
-             trusted_principals, maker, max_age_hours=72.0, now=None,
-             evidence_root=None):
+             trusted_principals=None, maker="maker-pa-ases", max_age_hours=72.0,
+             now=None, evidence_root=None, policy=None):
     """Return the release verdict.  Every branch defaults to REFUSE."""
     reasons = []
     per_gate = []
@@ -83,16 +86,63 @@ def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc
 
     now = now or datetime.now(timezone.utc)
     principals = {p for p in (trusted_principals or []) if isinstance(p, str) and p.strip()}
-    if not principals:
-        refuse("NO_TRUSTED_PRINCIPAL", "no admitted independent principal supplied")
+    required_gate_ids = None
+    policy_digest = None
+    if policy is None:
+        # The formal entry never accepts its allowlist, clock or required set
+        # from the caller (r2 §5.7.2 step 4).  A missing trusted policy is a
+        # refusal, not an implicit default.
+        refuse("POLICY_MISSING", "trusted release policy was not supplied")
+        principals = set()
+    elif not isinstance(policy, dict) or policy.get("kind") != "PAASES_RELEASE_POLICY":
+        refuse("POLICY_MALFORMED", "release policy kind/schema is not admitted")
+        principals = set()
+    else:
+        policy_digest = hashlib.sha256(json.dumps(
+            policy, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        ).encode("utf-8")).hexdigest()
+        admitted = {p for p in (policy.get("trusted_principals") or [])
+                    if isinstance(p, str) and p.strip()}
+        if not admitted:
+            refuse("NO_TRUSTED_PRINCIPAL",
+                   "trusted policy does not admit any independent principal")
+        principals = admitted
+        maker = policy.get("maker") or maker
+        policy_age = policy.get("max_age_hours")
+        if isinstance(policy_age, (int, float)) and 0 < policy_age <= 168:
+            max_age_hours = float(policy_age)
+        else:
+            refuse("POLICY_MAX_AGE_INVALID", "policy max_age_hours must be 0<x<=168")
+        req = policy.get("required_gates")
+        if not isinstance(req, list) or not req or not all(
+                isinstance(x, str) and x.strip() for x in req):
+            refuse("POLICY_REQUIRED_GATES_MISSING",
+                   "policy must freeze the exact required gate ids")
+        else:
+            required_gate_ids = set(req)
     if not isinstance(subject, str) or not SHA1.match(subject):
         refuse("SUBJECT_MALFORMED", "candidate subject is not a 40-hex commit")
 
     gates = []
     if isinstance(gates_doc, dict):
-        gates = gates_doc.get("gates") or []
+        raw_gates = gates_doc.get("gates") or []
+        if isinstance(raw_gates, dict):
+            # The shipped template uses {gate_id: {...}}; never let a mapping
+            # silently skip every gate.
+            gates = [{"gate": gid, **(row if isinstance(row, dict) else {})}
+                     for gid, row in raw_gates.items()]
+        elif isinstance(raw_gates, list):
+            gates = raw_gates
     if not gates:
         refuse("GATES_EMPTY", "no applicable gate list; an empty board may never admit a release")
+    if required_gate_ids is not None and gates:
+        got = {g.get("gate") for g in gates if isinstance(g, dict)}
+        missing = sorted(required_gate_ids - got)
+        extra = sorted(x for x in (got - required_gate_ids) if isinstance(x, str))
+        if missing:
+            refuse("REQUIRED_GATES_MISSING", ", ".join(missing))
+        if extra:
+            refuse("GATE_SET_EXTRA", ", ".join(extra))
 
     entries = {}
     if isinstance(signoff, dict):
@@ -242,6 +292,7 @@ def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc
         "kind": "RELEASE_GATE_VERDICT",
         "evaluated_at": now.isoformat(),
         "subject": subject,
+        "policy_sha256": policy_digest,
         "trusted_principals": sorted(principals),
         "maker": maker,
         "max_age_hours": max_age_hours,
@@ -268,15 +319,12 @@ def main(argv=None):
     ap.add_argument("--findings", default="")
     ap.add_argument("--jq", default="")
     ap.add_argument("--promotion", default="")
-    ap.add_argument("--trusted-principal", action="append", default=[])
-    ap.add_argument("--maker", default="maker-pa-ases")
+    ap.add_argument("--policy", default="")
     ap.add_argument("--evidence-root", default="")
-    ap.add_argument("--max-age-hours", type=float, default=72.0)
-    ap.add_argument("--now", default="")
     ap.add_argument("--out", default="RELEASE-GATE.json")
     args = ap.parse_args(argv)
 
-    now = _parse_time(args.now) if args.now else datetime.now(timezone.utc)
+    now = datetime.now(timezone.utc)
     result = evaluate(
         gates_doc=_load(args.gates),
         subject=args.subject,
@@ -284,11 +332,9 @@ def main(argv=None):
         findings_doc=_load(args.findings),
         jq_doc=_load(args.jq),
         promotion_doc=_load(args.promotion),
-        trusted_principals=args.trusted_principal,
-        maker=args.maker,
-        max_age_hours=args.max_age_hours,
         now=now,
         evidence_root=args.evidence_root or None,
+        policy=_load(args.policy),
     )
     Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8", newline="\n")

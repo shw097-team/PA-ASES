@@ -10,45 +10,78 @@ CAND = "3743fc746123deb536827c1307eb228a85b9d02b"
 MAIN = "4652d8dd7031fcf6ce9c62fa814868107aa91444"
 TREE = "a19c5438bedc54a4191604c4f1f229f6e00e6fb0"
 MERGE = "c" * 40
+APP_ID = 424242
+
+
+def gate():
+    return {"subject": CAND, "verdict": "ADMIT", "releasable": True,
+            "scope": "product-r25-mainline"}
 
 
 def record():
     return {
         "candidate_sha": CAND, "branch": "candidate-r25-mainline", "expected_tree": TREE,
         "run_id": 48127261693, "attempt": 1,
-        "qualification": {"verdict": "PASS", "scope": "product-r25-mainline", "run_id": 48127261693,
-                          "attempt": 1, "candidate_sha": CAND,
-                          "product_subject": {"required": True, "ok": True, "required_checks_ok": True}},
+        "approved_scope": "product-r25-mainline",
+        "qualification": {"verdict": "PASS", "scope": "product-r25-mainline",
+                          "run_id": 48127261693, "attempt": 1, "candidate_sha": CAND,
+                          "product_subject": {"required": True, "ok": True,
+                                              "required_checks_ok": True}},
         "artifacts": {k: "a" * 64 for k in ("candidate-result", "attested-result", "product-subject")},
         "ruleset": {"id": 28904758, "enforcement": "active", "bypass_actors": []},
         "main": {"current_sha": MAIN, "ancestor": True, "default_branch": "main"},
-        "required_check": {"name": "pa-ase/qualified", "enforced": True, "conclusion": "success",
-                           "subject_sha": CAND, "source": "trusted"},
+        "required_check": {"name": "pa-ase/qualified", "enforced": True,
+                           "conclusion": "success", "subject_sha": CAND,
+                           "source": "trusted", "app_id": APP_ID},
         "method": "approved-fast-forward",
         "fresh_seconds": 60,
     }
 
 
+def default_ruleset():
+    return {
+        "id": 28904758, "enforcement": "active", "bypass_actors": [],
+        "rules": [
+            {"type": "pull_request"},
+            {"type": "non_fast_forward"},
+            {"type": "required_status_checks",
+             "parameters": {"required_status_checks": [
+                 {"context": "pa-ase/qualified", "integration_id": APP_ID}]}},
+        ],
+    }
+
+
+def default_checks():
+    return [{"name": "pa-ase/qualified", "head_sha": CAND, "status": "completed",
+             "conclusion": "success", "app": {"id": APP_ID}}]
+
+
 class Fake:
     def __init__(self, main=MAIN, ruleset=None, ancestor=True, pr_number=42, head=CAND,
-                 mergeable=True, merge_sha=MERGE, tree=TREE, main_after=None):
+                 mergeable=True, merge_sha=MERGE, tree=TREE, candidate_tree=TREE,
+                 checks=None, main_after=None):
         self.main = main
-        self.ruleset = ruleset or {"enforcement": "active", "bypass_actors": [],
-                                   "rules": [{"type": "pull_request"}, {"type": "non_fast_forward"}]}
+        self.ruleset = ruleset or default_ruleset()
         self.ancestor = ancestor
         self.pr_number = pr_number
         self.head = head
         self.mergeable = mergeable
         self.merge_sha = merge_sha
         self.tree = tree
+        self.candidate_tree = candidate_tree
+        self.checks = default_checks() if checks is None else checks
         self.main_after = main_after
         self.created = False
         self.merged = None
 
     def get_ref(self, name):
         return self.main
+
     def get_ruleset(self, rid):
         return self.ruleset
+
+    def get_check_runs(self, sha):
+        return self.checks
 
     def is_ancestor(self, base, head):
         return self.ancestor
@@ -71,66 +104,130 @@ class Fake:
         return self.merge_sha
 
     def get_tree(self, sha):
-        return self.tree
+        return self.candidate_tree if sha == CAND else self.tree
+
+
+def run(rec=None, client=None, **kw):
+    return apply(rec or record(), client or Fake(), release_gate=gate(),
+                 now="t", **kw)
 
 
 def test_pr_merge_success():
     c = Fake()
-    res = apply(record(), c, now="t")
+    res = run(client=c)
     assert res["verdict"] == "APPLIED" and res["strategy"] == "pull_request_merge"
     assert c.merged == 42 and res["forced"] is False
 
 
 def test_creates_pr_when_absent():
     c = Fake(pr_number=None)
-    res = apply(record(), c, now="t")
+    res = run(client=c)
     assert res["verdict"] == "APPLIED" and res["pr_created"] is True
 
 
 def test_refuses_when_verify_fails():
     bad = record()
     bad["required_check"]["source"] = "none"
-    assert apply(bad, Fake())["stage"] == "verify"
+    assert apply(bad, Fake(), release_gate=gate())["stage"] == "verify"
+
+
+def test_refuses_scope_not_frozen_or_mismatched():
+    bad = record()
+    bad["approved_scope"] = "product-r25-mainline-extra"
+    assert apply(bad, Fake(), release_gate=gate())["stage"] == "verify"
+    bad = record()
+    bad.pop("approved_scope")
+    out = apply(bad, Fake(), release_gate=gate())
+    assert out["stage"] == "verify" and "SCOPE_NOT_FROZEN" in out["reasons"]
 
 
 def test_refuses_missing_branch_or_tree():
     bad = record()
     bad.pop("expected_tree")
-    assert apply(bad, Fake())["stage"] == "record"
+    assert run(rec=bad)["stage"] == "record"
 
 
 def test_refuses_main_moved():
-    assert apply(record(), Fake(main="b" * 40))["stage"] == "live_main"
+    assert run(client=Fake(main="b" * 40))["stage"] == "live_main"
 
 
 def test_refuses_without_pr_rule():
-    c = Fake(ruleset={"enforcement": "active", "bypass_actors": [], "rules": [{"type": "deletion"}]})
-    assert apply(record(), c)["stage"] == "ruleset"
+    c = Fake(ruleset={"id": 28904758, "enforcement": "active", "bypass_actors": [],
+                      "rules": [{"type": "deletion"}]})
+    assert run(client=c)["stage"] == "ruleset"
 
 
 def test_refuses_bypass_actors():
-    c = Fake(ruleset={"enforcement": "active", "bypass_actors": [{"id": 1}], "rules": [{"type": "pull_request"}]})
-    assert apply(record(), c)["stage"] == "ruleset"
+    c = Fake(ruleset={"id": 28904758, "enforcement": "active",
+                      "bypass_actors": [{"id": 1}], "rules": [{"type": "pull_request"}]})
+    assert run(client=c)["stage"] == "ruleset"
+
+
+def test_refuses_non_matching_ruleset_id():
+    c = Fake(ruleset={**default_ruleset(), "id": 1})
+    out = run(client=c)
+    assert out["stage"] == "ruleset" and "RULESET_ID_MISMATCH_LIVE" in out["reasons"]
+
+
+def test_refuses_missing_live_required_check_rule():
+    rs = default_ruleset()
+    rs["rules"] = [r for r in rs["rules"] if r["type"] != "required_status_checks"]
+    out = run(client=Fake(ruleset=rs))
+    assert out["stage"] == "ruleset"
+    assert "REQUIRED_CHECK_RULE_NOT_ENFORCED_LIVE" in out["reasons"]
+
+
+def test_refuses_unpinned_check_app():
+    rec = record()
+    rec["required_check"].pop("app_id")
+    out = apply(rec, Fake(), release_gate=gate())
+    assert "REQUIRED_CHECK_APP_NOT_PINNED" in out["reasons"]
+
+
+def test_refuses_missing_live_check_run():
+    out = run(client=Fake(checks=[]))
+    assert out["stage"] == "required_check"
+    assert "LIVE_REQUIRED_CHECK_MISSING" in out["reasons"]
+
+
+def test_refuses_live_check_from_wrong_app():
+    wrong = [{"name": "pa-ase/qualified", "head_sha": CAND, "status": "completed",
+              "conclusion": "success", "app": {"id": 999}}]
+    out = run(client=Fake(checks=wrong))
+    assert "LIVE_REQUIRED_CHECK_MISSING" in out["reasons"]
+
+
+def test_refuses_live_check_not_success():
+    pending = [{"name": "pa-ase/qualified", "head_sha": CAND, "status": "completed",
+                "conclusion": "failure", "app": {"id": APP_ID}}]
+    out = run(client=Fake(checks=pending))
+    assert "LIVE_REQUIRED_CHECK_NOT_SUCCESS" in out["reasons"]
 
 
 def test_refuses_non_fast_forward():
-    assert apply(record(), Fake(ancestor=False))["stage"] == "ancestry"
+    assert run(client=Fake(ancestor=False))["stage"] == "ancestry"
+
+
+def test_refuses_candidate_tree_mismatch():
+    out = run(client=Fake(candidate_tree="e" * 40))
+    assert out["stage"] == "candidate_tree"
 
 
 def test_refuses_pr_head_mismatch():
-    assert apply(record(), Fake(head="d" * 40))["stage"] == "pr_head"
+    assert run(client=Fake(head="d" * 40))["stage"] == "pr_head"
 
 
-def test_refuses_tree_mismatch():
-    assert apply(record(), Fake(tree="e" * 40))["stage"] == "tree"
+def test_refuses_tree_mismatch_after_merge():
+    out = run(client=Fake(tree="e" * 40))
+    assert out["stage"] == "tree"
 
 
 def test_refuses_main_not_merge_commit():
-    assert apply(record(), Fake(main_after="f" * 40))["stage"] == "readback"
+    assert run(client=Fake(main_after="f" * 40))["stage"] == "readback"
 
 
 def test_require_release_gate_blocks_missing_gate():
-    result = apply(record(), Fake(), require_release_gate=True)
+    result = apply(record(), Fake())
     assert result["verdict"] == "REFUSED"
     assert result["stage"] == "verify"
     assert "RELEASE_GATE_MISSING" in result["reasons"]

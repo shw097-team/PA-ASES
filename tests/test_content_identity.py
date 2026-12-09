@@ -85,3 +85,45 @@ def test_stale_dist_content_digest_is_detectable(tmp_path):
     mpath.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
     install(tmp_path / "d", tmp_path / "home")
     assert content_dist_digest(doc) != doc["content_digest"]
+
+
+SRC = "a" * 40
+
+
+def test_formal_install_requires_release_gate(tmp_path):
+    build_dist(PRODUCT, tmp_path / "d", source_commit=SRC)
+    with pytest.raises(PaAsesError) as exc:
+        install(tmp_path / "d", tmp_path / "home", release_class="full")
+    assert exc.value.code == "RELEASE_GATE_MISSING"
+
+
+def test_formal_install_refuses_wrong_subject(tmp_path):
+    build_dist(PRODUCT, tmp_path / "d", source_commit=SRC)
+    gate = {"subject": "b" * 40, "verdict": "ADMIT", "releasable": True}
+    with pytest.raises(PaAsesError) as exc:
+        install(tmp_path / "d", tmp_path / "home", release_gate=gate,
+                release_class="full")
+    assert exc.value.code == "RELEASE_GATE_SUBJECT"
+
+
+def test_formal_install_admits_matching_gate(tmp_path):
+    build_dist(PRODUCT, tmp_path / "d", source_commit=SRC)
+    gate = {"subject": SRC, "verdict": "ADMIT", "releasable": True}
+    receipt = install(tmp_path / "d", tmp_path / "home", release_gate=gate,
+                      release_class="full")
+    assert receipt["formal"] is True and receipt["gate_checked"] is True
+    assert receipt["source_commit"] == SRC
+
+
+def test_candidate_install_is_not_formal(tmp_path):
+    build_dist(PRODUCT, tmp_path / "d", source_commit=SRC)
+    receipt = install(tmp_path / "d", tmp_path / "home")
+    assert receipt["formal"] is False and receipt["release_class"] == "candidate"
+    assert receipt["gate_checked"] is False
+
+
+def test_source_commit_is_provenance_not_content_identity(tmp_path):
+    first = build_dist(PRODUCT, tmp_path / "d1", source_commit="a" * 40)
+    second = build_dist(PRODUCT, tmp_path / "d2", source_commit="b" * 40)
+    assert first["content_digest"] == second["content_digest"]
+    assert first["dist_digest"] != second["dist_digest"]

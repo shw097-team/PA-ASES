@@ -60,8 +60,8 @@ def main():
     ap.add_argument("--subject", default="")
     ap.add_argument("--raw-dir", default="")
     ap.add_argument("--release-gates", default="")
+    ap.add_argument("--release-policy", default="")
     ap.add_argument("--require-release", action="store_true")
-    ap.add_argument("--trusted-principal", action="append", default=[])
     ap.add_argument("--out", default="VERIFY-ALL.json")
     args = ap.parse_args()
 
@@ -129,16 +129,16 @@ def main():
             results.append({"name": "raw", "verdict": "SKIP",
                             "detail": "artifact zip or --raw-dir not supplied"})
         if args.release_gates and args.subject:
+            policy = args.release_policy or str(product / "delivery/RELEASE-POLICY.json")
             release_cmd = [py, str(tools / "release_gate.py"),
                            "--gates", args.release_gates,
                            "--subject", args.subject,
+                           "--policy", policy,
                            "--findings", str(evidence / "FINDINGS-CLOSURE-R25.json"),
                            "--jq", str(evidence / "JQ-5D-R25.json"),
                            "--promotion", str(evidence / "PROMOTION-READINESS-R25.json"),
                            "--evidence-root", str(base),
                            "--out", str(tmp / "release.json")]
-            for principal in args.trusted_principal:
-                release_cmd += ["--trusted-principal", principal]
             results.append(run("release", release_cmd, tmp / "release.json", tmp))
         else:
             if args.require_release:

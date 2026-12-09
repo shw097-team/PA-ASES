@@ -102,6 +102,10 @@ def main(argv=None) -> int:
     d.add_argument("--out")
     d.add_argument("--dist")
     d.add_argument("--dest")
+    d.add_argument("--source-commit", default="")
+    d.add_argument("--release-class", default="candidate",
+                   choices=["candidate", "scoped", "full"])
+    d.add_argument("--release-gate", default="")
 
     ch = sub.add_parser("chain", help="跑最薄 B3 真鏈")
     ch.add_argument("--root", required=True)
@@ -184,9 +188,14 @@ def main(argv=None) -> int:
             _poc0(a)
         elif a.cmd == "deliver":
             if a.action == "build":
-                _print(build_dist(Path(a.root), Path(a.out)))
+                _print(build_dist(Path(a.root), Path(a.out),
+                                  a.source_commit or None))
             elif a.action == "install":
-                _print(install(Path(a.dist), Path(a.dest)))
+                gate = None
+                if a.release_gate:
+                    gate = json.loads(Path(a.release_gate).read_text(encoding="utf-8"))
+                _print(install(Path(a.dist), Path(a.dest), release_gate=gate,
+                               release_class=a.release_class))
             else:
                 _print(rollback(Path(a.dest)))
         elif a.cmd == "chain":

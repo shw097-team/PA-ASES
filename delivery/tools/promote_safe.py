@@ -16,6 +16,7 @@ from pathlib import Path
 
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
+EXACT_SCOPE = re.compile(r"^product-[a-z0-9][a-z0-9._-]*$")
 SAFE_METHODS = {"protected-workflow-pr-merge", "approved-fast-forward"}
 
 
@@ -25,7 +26,14 @@ def _hex(value, length, field, reasons):
 
 
 def verify(doc: dict, release_gate: dict | None = None,
-           require_release_gate: bool = False) -> dict:
+           require_release_gate: bool = True) -> dict:
+    """Fail-closed promotion verdict.
+
+    ``require_release_gate`` defaults to True: the formal entry always needs an
+    ADMIT gate for the exact candidate.  ``--planning`` in the CLI is the only
+    way to evaluate without a gate, and its result is explicitly marked
+    non-formal / non-promotable.
+    """
     reasons: list[str] = []
     q = doc.get("qualification") or {}
     ps = q.get("product_subject") or {}
@@ -36,8 +44,13 @@ def verify(doc: dict, release_gate: dict | None = None,
     if q.get("verdict") != "PASS":
         reasons.append("QUALIFICATION_NOT_PASS")
     scope = str(q.get("scope") or "")
-    if not scope.startswith("product"):
-        reasons.append("THIN_SCOPE")
+    approved_scope = doc.get("approved_scope")
+    # Exact equality against the frozen approved scope: no prefix, wildcard or
+    # caller-inferred scope may stand in for the approved one (r2 §5.7.2).
+    if not isinstance(approved_scope, str) or not EXACT_SCOPE.match(approved_scope):
+        reasons.append("SCOPE_NOT_FROZEN")
+    if scope != approved_scope:
+        reasons.append("SCOPE_MISMATCH")
     if ps.get("required") is not True or ps.get("ok") is not True or ps.get("required_checks_ok") is not True:
         reasons.append("PRODUCT_SUBJECT_NOT_OK")
     if q.get("run_id") != run_id or q.get("attempt") != attempt:
@@ -94,15 +107,21 @@ def verify(doc: dict, release_gate: dict | None = None,
         if release_gate.get("verdict") != "ADMIT" or release_gate.get("releasable") is not True:
             reasons.append("RELEASE_GATE_NOT_ADMIT")
 
+    formal = bool(require_release_gate)
+    admitted = not reasons
     return {
         "schema_version": 1,
         "kind": "PROMOTE_SAFE_VERDICT",
         "candidate_sha": candidate,
         "run_id": run_id,
         "attempt": attempt,
-        "verdict": "GO" if not reasons else "NO_GO",
+        "approved_scope": approved_scope,
+        "scope": scope or None,
+        "formal": formal,
+        "promotable": bool(formal and admitted),
+        "verdict": "GO" if admitted else "NO_GO",
         "reasons": sorted(set(reasons)),
-        "release_gate_required": bool(require_release_gate),
+        "release_gate_required": formal,
         "release_gate_checked": release_gate is not None,
         "no_protection_stop": True,
     }
@@ -135,17 +154,18 @@ def main() -> int:
     ap.add_argument("--input", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--release-gate")
-    ap.add_argument("--require-release-gate", action="store_true")
+    ap.add_argument("--planning", action="store_true",
+                    help="non-formal plan check; result is never promotable")
     args = ap.parse_args()
     doc = json.loads(Path(args.input).read_text(encoding="utf-8"))
     gate = (json.loads(Path(args.release_gate).read_text(encoding="utf-8"))
             if args.release_gate else None)
-    verdict = verify(doc, gate, args.require_release_gate)
+    verdict = verify(doc, gate, require_release_gate=not args.planning)
     out = {"verdict": verdict, "plan": plan(doc, verdict)}
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8", newline="\n")
     print(json.dumps(out, ensure_ascii=False))
-    return 0 if verdict["verdict"] == "GO" else 1
+    return 0 if verdict["promotable"] else 1
 
 
 if __name__ == "__main__":

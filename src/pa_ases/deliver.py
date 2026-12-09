@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import shutil
 import time
+import re
 from pathlib import Path
 
 from . import __version__, CORE_VERSION
@@ -11,7 +12,7 @@ from .bundle import validate_bundle
 from .util import PaAsesError, canonical_json, now_iso, read_json, sha256_bytes, sha256_file, write_json
 
 MANIFEST = "dist-manifest.json"
-DIST_CONTENT_SKIP = {"dist_digest", "content_digest", "created_at"}
+DIST_CONTENT_SKIP = {"dist_digest", "content_digest", "created_at", "source_commit"}
 
 
 def content_dist_digest(manifest: dict) -> str:
@@ -43,7 +44,7 @@ def _rmtree(path: Path, attempts: int = 40) -> None:
             time.sleep(0.05)
 
 
-def build_dist(product_root: Path, out_dir: Path) -> dict:
+def build_dist(product_root: Path, out_dir: Path, source_commit: str | None = None) -> dict:
     product_root = Path(product_root)
     out_dir = Path(out_dir)
     if out_dir.exists():
@@ -81,13 +82,43 @@ def build_dist(product_root: Path, out_dir: Path) -> dict:
         "file_count": len(included),
         "created_at": now_iso(),
     }
+    if source_commit is not None:
+        if not isinstance(source_commit, str) or not re.fullmatch(
+                r"[0-9a-f]{40}", source_commit):
+            raise PaAsesError("BAD_SOURCE_COMMIT", "來源 commit 必須是 40 位十六進位")
+        manifest["source_commit"] = source_commit
     manifest["content_digest"] = content_dist_digest(manifest)
     manifest["dist_digest"] = sha256_bytes(canonical_json(manifest).encode("utf-8"))
     write_json(out_dir / MANIFEST, manifest)
     return manifest
 
 
-def install(dist_dir: Path, dest: Path) -> dict:
+RELEASE_CLASSES = {"candidate", "scoped", "full"}
+
+
+def _check_release_gate(manifest: dict, gate: dict | None, release_class: str) -> dict:
+    """Validate the distribution against a trusted release gate (r2 §5.6.3)."""
+    if release_class == "candidate":
+        return {"release_class": release_class, "formal": False,
+                "gate_subject": None, "gate_checked": False}
+    source_commit = manifest.get("source_commit")
+    if not isinstance(source_commit, str) or not source_commit:
+        raise PaAsesError("SOURCE_COMMIT_MISSING",
+                          "正式/限域安裝需要可綁定的來源 commit")
+    if gate is None:
+        raise PaAsesError("RELEASE_GATE_MISSING", "安裝需要可信釋出閘門")
+    if gate.get("verdict") != "ADMIT" or gate.get("releasable") is not True:
+        raise PaAsesError("RELEASE_GATE_NOT_ADMIT", "釋出閘門未 ADMIT")
+    if gate.get("subject") != source_commit:
+        raise PaAsesError("RELEASE_GATE_SUBJECT", "閘門 subject 與發行來源不同件")
+    if release_class == "scoped" and not gate.get("scope"):
+        raise PaAsesError("SCOPED_SCOPE_MISSING", "限域安裝需明示 scope")
+    return {"release_class": release_class, "formal": release_class == "full",
+            "gate_subject": gate.get("subject"), "gate_checked": True}
+
+
+def install(dist_dir: Path, dest: Path, release_gate: dict | None = None,
+            release_class: str = "candidate") -> dict:
     dist_dir = Path(dist_dir)
     manifest = read_json(dist_dir / MANIFEST)
     body = {k: v for k, v in manifest.items() if k != "dist_digest"}
@@ -96,6 +127,9 @@ def install(dist_dir: Path, dest: Path) -> dict:
     for item in manifest["files"]:
         if sha256_file(dist_dir / item["path"]) != item["sha256"]:
             raise PaAsesError("DIGEST_MISMATCH", f"發行包成員不符 {item['path']}")
+    if release_class not in RELEASE_CLASSES:
+        raise PaAsesError("BAD_RELEASE_CLASS", f"未知安裝類別 {release_class}")
+    release = _check_release_gate(manifest, release_gate, release_class)
     dest = Path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     staging = dest.parent / f".{dest.name}.stage"
@@ -121,11 +155,13 @@ def install(dist_dir: Path, dest: Path) -> dict:
         "version": manifest["version"],
         "core_version": manifest["core_version"],
         "dist_digest": manifest["dist_digest"],
+        "source_commit": manifest.get("source_commit"),
         "installed_at": now_iso(),
         "dest": str(dest),
         "previous_lkg": str(previous) if previous else None,
         "readback": readback,
         "file_count": len(readback),
+        **release,
     }
     write_json(dest / "install-receipt.json", receipt)
     return receipt

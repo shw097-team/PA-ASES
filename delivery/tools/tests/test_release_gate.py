@@ -12,6 +12,14 @@ NOW = datetime(2026, 12, 9, 12, 0, 0, tzinfo=timezone.utc)
 SUBJECT = "9cdf10a0ad7705671bf6417bafaf0e89b22a71e2"
 MAKER = "maker-pa-ases"
 REVIEWER = "reviewer-independent-01"
+POLICY = {
+    "schema_version": 1,
+    "kind": "PAASES_RELEASE_POLICY",
+    "maker": MAKER,
+    "max_age_hours": 72,
+    "trusted_principals": [REVIEWER],
+    "required_gates": ["SRC04:T22"],
+}
 
 
 def gate(gid="SRC04:T22"):
@@ -39,11 +47,9 @@ def evaluate(**over):
         "findings_doc": {"rows": [{"id": "F-1", "status": "FIXED"}], "open": []},
         "jq_doc": {"conjunction": "PASS"},
         "promotion_doc": {"verdict": "GO"},
-        "trusted_principals": [REVIEWER],
-        "maker": MAKER,
-        "max_age_hours": 72.0,
         "now": NOW,
         "evidence_root": None,
+        "policy": POLICY,
     }
     args.update(over)
     return release_gate.evaluate(**args)
@@ -59,6 +65,15 @@ def test_empty_gates_refuse():
     res = evaluate(gates_doc={"gates": []})
     assert res["verdict"] == "REFUSE"
     assert any(r["code"] == "GATES_EMPTY" for r in res["reasons"])
+
+
+def test_gate_mapping_is_evaluated_not_skipped():
+    res = evaluate(gates_doc={"gates": {gate()["gate"]: gate()}})
+    assert res["verdict"] == "ADMIT", res["reasons"]
+    assert res["gates_evaluated"] == 1
+    res = evaluate(gates_doc={"gates": {gate()["gate"]: gate()}}, signoff=None)
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "NO_ADJUDICATION" for r in res["reasons"])
 
 
 def test_no_adjudication_refuses():
@@ -79,7 +94,8 @@ def test_success_word_is_not_pass():
 
 
 def test_self_signature_refuses():
-    res = evaluate(signoff=signoff(signer=MAKER), trusted_principals=[MAKER, REVIEWER])
+    res = evaluate(signoff=signoff(signer=MAKER),
+                   policy={**POLICY, "trusted_principals": [MAKER, REVIEWER]})
     assert res["verdict"] == "REFUSE"
     assert any(r["code"] == "GATE_SELF_SIGNED" for r in res["reasons"])
 
@@ -91,9 +107,24 @@ def test_untrusted_signer_refuses():
 
 
 def test_missing_allowlist_refuses():
-    res = evaluate(trusted_principals=[])
+    res = evaluate(policy={**POLICY, "trusted_principals": []})
     assert res["verdict"] == "REFUSE"
     assert any(r["code"] == "NO_TRUSTED_PRINCIPAL" for r in res["reasons"])
+
+
+def test_policy_missing_refuses():
+    res = evaluate(policy=None)
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "POLICY_MISSING" for r in res["reasons"])
+
+
+def test_required_gate_set_must_match_exactly():
+    res = evaluate(policy={**POLICY, "required_gates": ["SRC04:T22", "SRC04:T20"]})
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "REQUIRED_GATES_MISSING" for r in res["reasons"])
+    res = evaluate(gates_doc={"gates": [gate(), gate("SRC04:T20")]})
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "GATE_SET_EXTRA" for r in res["reasons"])
 
 
 def test_subject_mismatch_refuses():
@@ -196,8 +227,11 @@ def test_absolute_evidence_ref_with_matching_digest_admits(tmp_path):
 def test_cli_exit_codes_and_output(tmp_path):
     gates = tmp_path / "gates.json"
     gates.write_text(json.dumps({"gates": [gate()]}), encoding="utf-8")
+    policy = tmp_path / "policy.json"
+    policy.write_text(json.dumps(POLICY), encoding="utf-8")
     out = tmp_path / "out.json"
     code = release_gate.main(["--gates", str(gates), "--subject", SUBJECT,
+                              "--policy", str(policy),
                               "--findings", str(tmp_path / "missing.json"),
                               "--out", str(out)])
     assert code == 1

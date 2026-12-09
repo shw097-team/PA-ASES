@@ -10,6 +10,7 @@ GOOD = {
     "candidate_sha": CAND,
     "run_id": 48105580467,
     "attempt": 1,
+    "approved_scope": "product-r25-vnext",
     "qualification": {
         "verdict": "PASS",
         "scope": "product-r25-vnext",
@@ -30,13 +31,21 @@ GOOD = {
 
 
 def test_positive_go():
-    v = promote_safe.verify(GOOD)
+    gate = {"subject": CAND, "verdict": "ADMIT", "releasable": True}
+    v = promote_safe.verify(GOOD, gate)
     assert v["verdict"] == "GO", v
     assert v["no_protection_stop"] is True
+    assert v["formal"] is True and v["promotable"] is True
+
+
+def test_planning_mode_is_not_promotable():
+    v = promote_safe.verify(GOOD, require_release_gate=False)
+    assert v["verdict"] == "GO"
+    assert v["formal"] is False and v["promotable"] is False
 
 
 def test_release_gate_required_missing_rejected():
-    v = promote_safe.verify(GOOD, require_release_gate=True)
+    v = promote_safe.verify(GOOD)
     assert v["verdict"] == "NO_GO"
     assert "RELEASE_GATE_MISSING" in v["reasons"]
 
@@ -59,16 +68,27 @@ def test_release_gate_admit_matching_passes():
     assert v["verdict"] == "GO", v
 
 
-def _no(reason):
-    d = copy.deepcopy(GOOD)
-    yield d
-
-
 def test_thin_scope_rejected():
     d = copy.deepcopy(GOOD)
     d["qualification"]["scope"] = "r25-flat-eol"
     v = promote_safe.verify(d)
-    assert v["verdict"] == "NO_GO" and "THIN_SCOPE" in v["reasons"]
+    assert v["verdict"] == "NO_GO" and "SCOPE_MISMATCH" in v["reasons"]
+
+
+def test_prefix_scope_rejected():
+    d = copy.deepcopy(GOOD)
+    d["qualification"]["scope"] = "product-r25-vnext-extra"
+    v = promote_safe.verify(d)
+    assert "SCOPE_MISMATCH" in v["reasons"]
+
+
+def test_wildcard_or_unfrozen_scope_rejected():
+    d = copy.deepcopy(GOOD)
+    d.pop("approved_scope")
+    assert "SCOPE_NOT_FROZEN" in promote_safe.verify(d)["reasons"]
+    d = copy.deepcopy(GOOD)
+    d["approved_scope"] = "product-*"
+    assert "SCOPE_NOT_FROZEN" in promote_safe.verify(d)["reasons"]
 
 
 def test_product_subject_not_ok_rejected():
