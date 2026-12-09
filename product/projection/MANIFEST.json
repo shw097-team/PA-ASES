@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T11:33:30+0800",
+  "created_at": "2026-12-09T11:36:04+0800",
   "files": [
     {
       "path": "evidence/A08-ERRATA-MEMBER-CANDIDATE.json",
@@ -20000,8 +20000,8 @@
     },
     {
       "path": "evidence/CANDIDATE-R25C.json",
-      "sha256": "4ae746b27177166b5ff81d554ca3bfb22fdcfe1b90a0db01d5831dd02bb88374",
-      "bytes": 951
+      "sha256": "dd88bf1b5324460f692b2cb103875dcffd6ad309a094e6d87e0b5c936bf5e6a3",
+      "bytes": 1172
     },
     {
       "path": "evidence/CANDIDATE.json",
@@ -24739,6 +24739,11 @@
       "bytes": 585
     },
     {
+      "path": "evidence/STRUCTURAL-CHECK-CANDIDATE-R25C.json",
+      "sha256": "e39f8844230085496b4d59ded50d94b6ce3b86c27b17575e9bccce73cad09a72",
+      "bytes": 989
+    },
+    {
       "path": "evidence/T-CASES.json",
       "sha256": "63220ffeb5b5868701d89ff331916998426f06969a5993228c46bc00cd662e33",
       "bytes": 7629
@@ -25170,8 +25175,8 @@
     },
     {
       "path": "session/control-r3.1.1/RESUME-current-and-history.md",
-      "sha256": "4da1700f3f3feafffd3357e27af626812f5f3fa3bfd7676d60eb267a0f674898",
-      "bytes": 37590
+      "sha256": "f95f2a52927e752b53dd3f7bb7fb348458eed227bef07f7edc5dc655c4d659f9",
+      "bytes": 37715
     },
     {
       "path": "session/dbg185.py",

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "STRUCTURAL-CHECK-CANDIDATE-R25C",
+  "at_taipei": "2026-12-09",
+  "candidate": "candidate-r25c",
+  "method": "git blobs materialized byte-exact (LF); trusted runner/cases/known-good/bad from the r25 worktree; candidate b2/oracle/fixtures/manifest data",
+  "status": "UNTRUSTED_SELF_CHECK",
+  "checked_count": 291,
+  "structural_errors": [],
+  "known_good_errors": [],
+  "known_bad_errors": [
+    "KNOWN_MISMATCH:SRC04:T01"
+  ],
+  "mutants": {
+    "missing_case": true,
+    "duplicate_case": true,
+    "changed_expected": true,
+    "empty_set": true,
+    "unknown_case": true,
+    "false_status": true,
+    "wrong_digest": true
+  },
+  "trust_state": "BLOCKED_NO_PROTECTED_PRINCIPAL",
+  "product_claim": null,
+  "note": "This is the same structural/self-check the protected workflow runs, but on the local host. It is not a protected verdict; Windows CRLF checkouts produce false digest failures, so bytes came from git blobs."
+}

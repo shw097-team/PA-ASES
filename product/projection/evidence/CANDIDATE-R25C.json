@@ -23,5 +23,12 @@
     "rollback": true
   },
   "status": "LOCAL_READY_NOT_PUSHED_NOT_QUALIFIED",
-  "next": "push candidate-r25c, dispatch protected qualification with scope product-r25c, then require J1-J5 and independent adjudication before any promotion"
+  "next": "push candidate-r25c, dispatch protected qualification with scope product-r25c, then require J1-J5 and independent adjudication before any promotion",
+  "structural_check": {
+    "verdict": "UNTRUSTED_SELF_CHECK",
+    "checked_count": 291,
+    "structural_errors": [],
+    "mutants_all": true,
+    "evidence": "evidence/STRUCTURAL-CHECK-CANDIDATE-R25C.json"
+  }
 }
