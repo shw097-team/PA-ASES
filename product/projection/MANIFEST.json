@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T11:08:42+0800",
+  "created_at": "2026-12-09T11:10:12+0800",
   "files": [
     {
       "path": "evidence/A08-READINESS-ROOT-CAUSE-2026-12-08.json",
@@ -19814,6 +19814,11 @@
       "bytes": 1171
     },
     {
+      "path": "evidence/B6-DELTA-R25C.json",
+      "sha256": "c5776ed03ff535409d0918f50f3a3c58d60753050c63370149ae6571d930dc19",
+      "bytes": 1546
+    },
+    {
       "path": "evidence/B6-VNEXT-REBUILD.json",
       "sha256": "2dd22dfc5426c28dfee4d19e3a777d45eca8e4bf8e89fd4bed726c68c9c558ca",
       "bytes": 837
@@ -25130,8 +25135,8 @@
     },
     {
       "path": "session/control-r3.1.1/RESUME-current-and-history.md",
-      "sha256": "c48e24916315fe250a2750f08eef5045f15f4227522d0cf3937dce76a0491022",
-      "bytes": 36829
+      "sha256": "25eeb0b7e0a85ee71de0759102bce93a153c5c71a2271b4a924264152d7f0fee",
+      "bytes": 37017
     },
     {
       "path": "session/dbg185.py",

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "B6-DELTA-R25C",
+  "at_taipei": "2026-12-09",
+  "scope": "PREQUAL verification of the R25C-modified tree; not a protected qualification and not a formal B6 claim",
+  "builds": [
+    {
+      "label": "A",
+      "files": 177,
+      "content_digest": "9a2cc347f8c7ae9188d1e2399b5248d52babfb40c4358acd6d4d06aceffcef34",
+      "dist_digest": "24c9e512f1fdd89d5d76fdf9c24687230916ab76c6740e26fc90c2e0fb84eebd"
+    },
+    {
+      "label": "B",
+      "files": 177,
+      "content_digest": "9a2cc347f8c7ae9188d1e2399b5248d52babfb40c4358acd6d4d06aceffcef34",
+      "dist_digest": "24c9e512f1fdd89d5d76fdf9c24687230916ab76c6740e26fc90c2e0fb84eebd"
+    }
+  ],
+  "content_equal": true,
+  "install_a": {
+    "file_count": 177,
+    "all_ok": true,
+    "version": "0.1.0"
+  },
+  "install_b": {
+    "file_count": 177,
+    "all_ok": true,
+    "version": "0.1.0"
+  },
+  "lkg_after_b": {
+    "dist_digest": "24c9e512f1fdd89d5d76fdf9c24687230916ab76c6740e26fc90c2e0fb84eebd",
+    "equals_a": true
+  },
+  "rollback": {
+    "restored_version": "0.1.0",
+    "dist_digest": "24c9e512f1fdd89d5d76fdf9c24687230916ab76c6740e26fc90c2e0fb84eebd",
+    "kept_failed": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\_construction\\PA-ASES-NATIVE-CONSTRUCTION\\work\\r25c-install2.failed-1796785786",
+    "at": "2026-12-09T11:09:46+0800"
+  },
+  "restored_digest": "24c9e512f1fdd89d5d76fdf9c24687230916ab76c6740e26fc90c2e0fb84eebd",
+  "restored_equals_a": true,
+  "verdict": "PASS_LOCAL_PREQUAL"
+}
