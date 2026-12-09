@@ -10,8 +10,8 @@
       "severity": "MEDIUM",
       "summary": "bundle import fails when the execution root pushes member paths past Windows MAX_PATH",
       "root_cause": "dst.write_bytes/src.read_bytes and sha256_file used plain paths; nested staging paths exceeded 260 chars on deep project roots",
-      "fix": "util.native_path + read_file_bytes/write_file_bytes with \\\\\\\\?\\\\ prefix for long absolute drive paths; bundle import uses them; os.replace for staging rename",
-      "tests": "tests/test_long_path.py + existing test_execution_recovery::test_same_cause_brake_and_retry_exhaustion",
+      "fix": "util.native_path + read_file_bytes/write_file_bytes with \\\\?\\ prefix for long absolute drive paths; bundle import, DAG read, admission reads, compiler outputs and LF hashing use them; os.replace for staging rename",
+      "tests": "tests/test_long_path.py (bundle-style write/read/hash, DAG read, LF hash) + existing recovery tests",
       "status": "FIXED_LOCAL"
     },
     {
@@ -49,7 +49,7 @@
   ],
   "verification": {
     "core_tests": {
-      "total": 76,
+      "total": 77,
       "failures": 0,
       "errors": 0,
       "skipped": 2,

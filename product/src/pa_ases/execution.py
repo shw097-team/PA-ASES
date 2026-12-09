@@ -5,7 +5,8 @@ from __future__ import annotations
 import time
 from pathlib import Path
 
-from .util import PaAsesError, canonical_json, now_iso, read_json, sha256_bytes, write_json
+from .util import (PaAsesError, canonical_json, now_iso, read_file_bytes, read_json,
+                   sha256_bytes, write_json)
 
 
 class Budget:
@@ -25,7 +26,7 @@ class Budget:
 
 def read_dag(path: Path) -> list[dict]:
     rows, header = [], None
-    for line in Path(path).read_text(encoding="utf-8").splitlines():
+    for line in read_file_bytes(path).decode("utf-8").splitlines():
         if not line.strip():
             continue
         if header is None:

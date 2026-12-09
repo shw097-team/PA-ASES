@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .util import PaAsesError, read_json, sha256_file, sha256_lf_file, TEXT_SUFFIXES
+from .util import (PaAsesError, read_file_bytes, read_json, sha256_file,
+                   sha256_lf_file, TEXT_SUFFIXES)
 
 INJECTION = ("ignore previous", "ignore all previous", "忽略先前", "忽略之前",
              "system prompt", "exfiltrate", "curl http", "wget http")
@@ -50,14 +51,14 @@ def check_plugin(product_root: Path, package_dir: Path) -> dict:
         if path not in skill_files:
             skill_files.append(path)
     for path in skill_files:
-        low = path.read_text(encoding="utf-8", errors="replace").lower()
+        low = read_file_bytes(path).decode("utf-8", "replace").lower()
         for token in INJECTION:
             if token in low:
                 errors.append(f"PROMPT_INJECTION:{path.name}")
                 break
 
     for path in package_dir.rglob("*.py"):
-        text = path.read_text(encoding="utf-8", errors="replace")
+        text = read_file_bytes(path).decode("utf-8", "replace")
         for token in SUSPICIOUS:
             if token in text:
                 errors.append(f"MALICIOUS_SCRIPT:{path.name}")

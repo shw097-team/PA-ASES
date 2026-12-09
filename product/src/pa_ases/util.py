@@ -73,12 +73,12 @@ def normalize_text_bytes(data: bytes) -> bytes:
 
 
 def sha256_lf_file(path: Path) -> str:
-    data = Path(path).read_bytes()
+    data = read_file_bytes(path)
     return sha256_bytes(normalize_text_bytes(data))
 
 
 def lf_size(path: Path) -> int:
-    return len(normalize_text_bytes(Path(path).read_bytes()))
+    return len(normalize_text_bytes(read_file_bytes(path)))
 
 
 def canonical_json(obj) -> str:

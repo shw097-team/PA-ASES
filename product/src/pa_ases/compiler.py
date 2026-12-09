@@ -5,7 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from .bundle import build_bundle, content_digest, validate_bundle
-from .util import PaAsesError, now_iso, read_json, write_json
+from .util import (PaAsesError, now_iso, read_file_bytes, read_json,
+                   write_file_bytes, write_json)
 
 ROLES = ("explicit", "inferred", "missing", "conflict", "rejected", "delegation")
 
@@ -185,15 +186,14 @@ def revise(base_bundle_dir: Path, change: dict, out_dir: Path) -> dict:
     # rewrite bundle metadata (packs unchanged unless supplied)
     for rel, text in (change.get("packs") or {}).items():
         target = out_dir / rel
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(text, encoding="utf-8")
+        write_file_bytes(target, text.encode("utf-8"))
     from .util import sha256_bytes, write_json as wj, canonical_json
     files = []
     for item in base["files"]:
         rel = item["path"]
-        data = (out_dir / rel).read_bytes()
+        data = read_file_bytes(out_dir / rel)
         files.append({"path": rel, "role": item["role"], "sha256": sha256_bytes(data)})
-    rev_bytes = (out_dir / "revision.json").read_bytes()
+    rev_bytes = read_file_bytes(out_dir / "revision.json")
     files.append({"path": "revision.json", "role": "revision",
                   "sha256": sha256_bytes(rev_bytes)})
     bundle = {

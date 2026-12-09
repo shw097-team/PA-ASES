@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T11:10:12+0800",
+  "created_at": "2026-12-09T11:12:06+0800",
   "files": [
     {
       "path": "evidence/A08-READINESS-ROOT-CAUSE-2026-12-08.json",
@@ -22210,8 +22210,8 @@
     },
     {
       "path": "evidence/JUNIT-CORE-R25C.xml",
-      "sha256": "9dfc8caa50947d2a43f1dee6066829e36087ea4a2b2d660a900e932930da4dea",
-      "bytes": 8526
+      "sha256": "3efe2649b2c29a4e5cb544b753ff9c3c9df3c80ddec36b41b9811ae3524ddd22",
+      "bytes": 8628
     },
     {
       "path": "evidence/JUNIT-TOOLS-R25C.xml",
@@ -24510,8 +24510,8 @@
     },
     {
       "path": "evidence/R25C-SAFETY-AND-CORE.json",
-      "sha256": "f2a9004521c1b34b3cd92dabf24374c648a270a093d70b8c15e66c62933bab0e",
-      "bytes": 4313
+      "sha256": "e9c166fe409d2999b1b9cbb7460a806484f4aa770ccc20dd8fab9d2c40fa33ec",
+      "bytes": 4363
     },
     {
       "path": "evidence/REBUILD-V34B.json",
@@ -25135,8 +25135,8 @@
     },
     {
       "path": "session/control-r3.1.1/RESUME-current-and-history.md",
-      "sha256": "25eeb0b7e0a85ee71de0759102bce93a153c5c71a2271b4a924264152d7f0fee",
-      "bytes": 37017
+      "sha256": "0b3b896ee2fd4d5e378678fb8c5122a0f5bf74bbcec3d89e6df188ac46d5cf2c",
+      "bytes": 37068
     },
     {
       "path": "session/dbg185.py",
