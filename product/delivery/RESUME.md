@@ -206,3 +206,12 @@
 - `evidence/JQ-5D-R25.json` 快照改指向交付 run `48135657381`／candidate `9cdf10a`／scope `product-r25-delivery`；維度判決**未變**（OVE MEASURED_PENDING_INDEPENDENT、RCV/IAQA/GACA/EIFS PARTIAL、合取 NOT_PASS）。
 - 同步補入交付證據：RCV/IAQA 加 run 48135657381、GACA 加 main ruleset 28904758（PR 規則、無 bypass、無 required check）、EIFS 加交付 artifact digests。
 - 公開 head：`0952e60`。外部狀態重驗：PR #11 仍 open、main 仍 `4652d8d`。
+
+
+## R25 結案（2026-12-09）— CLOSEOUT／HANDOFF／衛生
+- 產出 `delivery/CLOSEOUT-R25-CONTINUATION.md`、`delivery/HANDOFF-R25-CONTINUATION.md`；已上推 docs 分支（PR #8）。
+- 升格稽核 `evidence/PROMOTION-STATUS-AUDIT-R25.json`：main 仍無產品（PR #11 open）；證據在本機＋PR #8 分支；私人安裝已改建置到 `R\PA-ASES_PRIVATE`。
+- 私人安裝 `evidence/PRIVATE-INSTALL-R25.json`：0.1.0、135 檔、readback 全 true、dist `bc8dce15…`。
+- 衛生 `evidence/HYGIENE-R25.json`：移除 2 個 scratch worktree、6 個暫存目錄、18 個中間檔、82 個快取；保留所有被證據引用的 work 目錄。
+- `verify_all` PASS 5/5；公開 head：`08a4386`。
+- 狀態不變：226/291、JQ NOT_PASS、PARTIAL_HOLD、Goal blocked。
