@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "EVIDENCE-INTEGRITY-R25C",
+  "at_taipei": "2026-12-09",
+  "run": 48223365887,
+  "subject": "b029f20d18d6d8f65c64e2707fff0d928b5de7f8",
+  "checks": {
+    "raw_count": 226,
+    "duplicates": 0,
+    "manifest_accepted": 226,
+    "manifest_executed": 226,
+    "docket_remaining": 65,
+    "cases": 291,
+    "expected_mismatch": [],
+    "exit_nonzero": [],
+    "observed_empty": [],
+    "status_not_accepted": [],
+    "raw_equals_manifest": true,
+    "partition_exact": true
+  },
+  "problems": [],
+  "verdict": "PASS"
+}

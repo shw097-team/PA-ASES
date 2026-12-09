@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T11:53:00+0800",
+  "created_at": "2026-12-09T11:54:46+0800",
   "files": [
     {
       "path": "evidence/A08-ERRATA-MEMBER-CANDIDATE.json",
@@ -21769,6 +21769,11 @@
       "bytes": 596
     },
     {
+      "path": "evidence/EVIDENCE-INTEGRITY-R25C.json",
+      "sha256": "ebf0d21d35cb23b6c24828dfc79ddd0dbb3366212d093f696ff99a1fd27aece5",
+      "bytes": 572
+    },
+    {
       "path": "evidence/EVIDENCE-MANIFEST.json",
       "sha256": "3047db686a4223d5895f7d23d955d3258aa860dec26f009c3a6001b47096631f",
       "bytes": 2660549
@@ -23905,8 +23910,8 @@
     },
     {
       "path": "evidence/QUALIFICATION-R25C.json",
-      "sha256": "d3e341c15ebaed824116726e5488e3d2e9cf9e02a62498b89e263c8b44656423",
-      "bytes": 2073
+      "sha256": "70bd5d9102171cf322c398f90baa6e062b83a52bcdf85a39835215f029e58d62",
+      "bytes": 2300
     },
     {
       "path": "evidence/qualification-v16-86/attested-result/CALIBRATION-EXTENDED.json",

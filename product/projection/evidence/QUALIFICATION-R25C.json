@@ -59,5 +59,13 @@
     "65 cases remain",
     "required check not deployed",
     "main not merged; promotion needs an isolated principal"
-  ]
+  ],
+  "evidence_integrity": {
+    "verdict": "PASS",
+    "raw_count": 226,
+    "manifest_accepted": 226,
+    "docket_remaining": 65,
+    "partition_exact": true,
+    "evidence": "evidence/EVIDENCE-INTEGRITY-R25C.json"
+  }
 }
