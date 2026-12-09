@@ -29,8 +29,15 @@
   },
   "limitations": [
     "Work workspace had no imported blueprint and no pa_ases module; it followed fde-execute flow directly rather than consuming a bundle",
-    "file download via Computer Use timed out; no local bytes/digest were captured",
+    "test_bmk.py and README.md were not downloaded; only bmk.py was captured",
     "therefore not a same-artifact bundle->builder closure"
   ],
-  "verdict": "WORK_NATIVE_BUILD_COMPLETE_FILES_NOT_IMPORTED"
+  "verdict": "WORK_NATIVE_BUILD_COMPLETE_FILES_NOT_IMPORTED",
+  "downloaded_files": [
+    {
+      "name": "bmk.py",
+      "bytes": 3085,
+      "sha256": "4642aa4312beaa40a4f8ba2683d70a0d3949134da6d5aea9be1b0aad2665ff6b"
+    }
+  ]
 }
