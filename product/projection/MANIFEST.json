@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T13:34:54+0800",
+  "created_at": "2026-12-09T13:36:16+0800",
   "files": [
     {
       "path": "evidence/A08-ERRATA-MEMBER-CANDIDATE.json",
@@ -24957,6 +24957,11 @@
       "path": "evidence/W3-CHAT-PLUGIN-READBACK-R3.1.2.json",
       "sha256": "56622cb3390189b69ff894eb75bf7f9277d663149bb3b3a9bfcf26d5412c89f9",
       "bytes": 1540
+    },
+    {
+      "path": "evidence/W3-COMPLIANT-BLOCKER-R3.1.2.json",
+      "sha256": "937c8519964720607d3f5fef955b3930db179954bb8ca142100c5c0bcea53482",
+      "bytes": 1253
     },
     {
       "path": "evidence/W3-COMPLIANT-SURFACE-R3.1.2.json",

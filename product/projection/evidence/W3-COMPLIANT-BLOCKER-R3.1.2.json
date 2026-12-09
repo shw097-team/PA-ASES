@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "kind": "W3-COMPLIANT-BLOCKER-R3.1.2",
+  "at_taipei": "2026-12-09",
+  "requirement": "Work test must run in a local independent GPT APP window with default DeepSeek",
+  "observed": {
+    "main_window": "263162 is the active PA-ASES goal session; using it would interfere with the running thread",
+    "second_window": "5308580 exists but is minimized",
+    "getApp_second": "window is minimized; call activate_window, refresh with get_window, then retry get_window_state",
+    "file_menu": "coordinate input geometry is unavailable",
+    "new_chat_click": "user input was detected in this window; call get_window_state before continuing",
+    "activate_window_api": "not exposed by the current Computer Use API"
+  },
+  "attempts": [
+    "click New chat on the active window -> blocked by live user input",
+    "click File menu -> geometry unavailable",
+    "getApp on second window -> minimized, no activate API"
+  ],
+  "conclusion": "A compliant independent GPT APP Work window cannot be created or activated through the current Computer Use surface in this session; the test remains pending rather than being replaced by a non-compliant web run",
+  "verdict": "COMPLIANT_WORK_TEST_BLOCKED_BY_HOST_UI"
+}
