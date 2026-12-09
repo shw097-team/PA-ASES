@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T11:18:48+0800",
+  "created_at": "2026-12-09T11:19:36+0800",
   "files": [
     {
       "path": "evidence/A08-READINESS-ROOT-CAUSE-2026-12-08.json",
@@ -20000,7 +20000,7 @@
     },
     {
       "path": "evidence/CASE-DOCKET-R25.json",
-      "sha256": "7e125d12c357abd5e2835d88de1d4359c33665abbc490e2b06ac457ec57c103f",
+      "sha256": "3e69cc97ad304422dbd1d11c0a38a65853312f9ad97fa2c1d76973520cfbf2cd",
       "bytes": 89330
     },
     {
@@ -21750,8 +21750,8 @@
     },
     {
       "path": "evidence/DOCKET-REBIND-R25C.json",
-      "sha256": "8830104cb49a7f1088cbada31a29cd741276e3d24f117e23ff6787eb93a67d39",
-      "bytes": 4345
+      "sha256": "2afe6bac439a5d27882e17224ee1785e8d94eaf70ce126b73dc732d4e7deb309",
+      "bytes": 4679
     },
     {
       "path": "evidence/DOSSIER-CHECK.json",
@@ -22600,7 +22600,7 @@
     },
     {
       "path": "evidence/PRODUCT-SRC-INVENTORY-R25C.json",
-      "sha256": "fa559d1d5ae1a70add1c712a24b3e62ae9a29b57085265542f8be153eba0ae2b",
+      "sha256": "21b24c43bb0b51a40a20ffae48fb67a447338da646767820caf969bc9a06f00d",
       "bytes": 5065
     },
     {

@@ -4,7 +4,7 @@
   "at_taipei": "2026-12-09",
   "docket": "evidence/CASE-DOCKET-R25.json",
   "previous": "evidence/CASE-DOCKET-R25.pre-rebind.json",
-  "change_count": 14,
+  "change_count": 15,
   "changes": [
     {
       "case": "SRC04:T22",
@@ -111,6 +111,14 @@
       "case": "SRC06:G-CROSS",
       "ref": "product/src/pa_ases",
       "replaced_by": "evidence/PRODUCT-SRC-INVENTORY-R25C.json"
+    },
+    {
+      "case": "SRC06:G-CROSS",
+      "ref": "evidence/PRODUCT-SRC-INVENTORY-R25C.json",
+      "old_bytes": 5065,
+      "new_bytes": 5065,
+      "old_sha256": "fa559d1d5ae1a70add1c712a24b3e62ae9a29b57085265542f8be153eba0ae2b",
+      "new_sha256": "21b24c43bb0b51a40a20ffae48fb67a447338da646767820caf969bc9a06f00d"
     }
   ]
 }
