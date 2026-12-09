@@ -40,3 +40,14 @@ def test_package_manifests_admit_against_current_core():
     for name in ("blueprint-compiler", "fde-stack"):
         result = check_plugin(ROOT, ROOT / "packages" / name)
         assert result["admitted"] is True, (name, result["errors"])
+
+
+def test_plugin_payload_is_lf_normalized():
+    for path in (ROOT / "plugin-dist").rglob("*"):
+        if path.is_file() and path.suffix.lower() in {".md", ".json", ".yaml", ".yml"}:
+            assert b"\r" not in path.read_bytes(), path
+    for archive in (ROOT / "plugin-dist").glob("*.zip"):
+        with zipfile.ZipFile(archive) as zf:
+            for name in zf.namelist():
+                if name.endswith((".md", ".json", ".yaml", ".yml")):
+                    assert b"\r" not in zf.read(name), (archive.name, name)

@@ -44,6 +44,13 @@ PLUGINS = {
 }
 
 
+def write_lf(path: Path, data: bytes | str) -> None:
+    """Write text with LF regardless of host newline policy."""
+    if isinstance(data, str):
+        data = data.encode("utf-8")
+    path.write_bytes(data.replace(b"\r\n", b"\n").replace(b"\r", b"\n"))
+
+
 def frontmatter_ok(path: Path) -> tuple[bool, str]:
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---"):
@@ -83,15 +90,13 @@ def main() -> int:
                 }
             },
         }
-        (pdir / "plugin.json").write_text(
-            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        write_lf(pdir / "plugin.json",
+                 json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
         for skill_name, rel in spec["skills"]:
             src = ROOT / rel
             dst = pdir / "skills" / skill_name / "SKILL.md"
             dst.parent.mkdir(parents=True, exist_ok=True)
-            text = src.read_text(encoding="utf-8")
-            text = text.replace(f"name: {skill_name}", f"name: {skill_name}", 1)
-            dst.write_text(text, encoding="utf-8")
+            write_lf(dst, src.read_bytes())
             agent_dir = src.parent / "agents"
             if agent_dir.is_dir():
                 shutil.copytree(agent_dir, dst.parent / "agents")
@@ -102,7 +107,10 @@ def main() -> int:
         for rel in spec["refs"]:
             src = ROOT / rel
             dst = pdir / "references" / Path(rel).name
-            shutil.copy2(src, dst)
+            write_lf(dst, src.read_bytes())
+        for path in pdir.rglob("*"):
+            if path.is_file() and path.suffix.lower() in {".md", ".yaml", ".yml", ".json", ".txt"}:
+                write_lf(path, path.read_bytes())
         archive = OUT / f"{name}.zip"
         with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zf:
             for p in sorted(pdir.rglob("*")):
