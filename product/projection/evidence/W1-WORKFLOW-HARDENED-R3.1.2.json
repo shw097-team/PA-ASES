@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "kind": "W1-WORKFLOW-HARDENED-R3.1.2",
+  "at_taipei": "2026-12-09",
+  "file": "delivery/workflows/qualification.yml",
+  "patch": "delivery/workflows/qualification-hardening.patch",
+  "checks": {
+    "yaml_parses": true,
+    "publish_gated_on_trust_root": true,
+    "checks_write": true,
+    "concurrency_serialized": true,
+    "python3": true,
+    "scope_validation": true,
+    "manifest_subject_crosscheck": true,
+    "manifest_scope_crosscheck": true,
+    "manifest_run_crosscheck": true
+  },
+  "deployment": "NOT DEPLOYED; isolated authorized plane must deploy and enforce the required check",
+  "verdict": "HARDENED_READY_NOT_DEPLOYED"
+}

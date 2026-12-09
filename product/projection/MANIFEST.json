@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T13:07:35+0800",
+  "created_at": "2026-12-09T13:08:18+0800",
   "files": [
     {
       "path": "evidence/A08-ERRATA-MEMBER-CANDIDATE.json",
@@ -24912,6 +24912,11 @@
       "path": "evidence/W1-ruleset-main.json",
       "sha256": "3bba226bb3258d51788c0c3d840a416960ef8297328e6fc4919ee9b7901b6574",
       "bytes": 548
+    },
+    {
+      "path": "evidence/W1-WORKFLOW-HARDENED-R3.1.2.json",
+      "sha256": "dcf6042040e76c1cb6708f6e6867e56a118a83670dc57e6fdc6e1ea1b0211a0a",
+      "bytes": 689
     },
     {
       "path": "evidence/W1-WORKFLOW-PATCH-CHECK-R25C.json",
