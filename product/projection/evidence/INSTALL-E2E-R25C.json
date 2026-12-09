@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "INSTALL-E2E-R25C",
   "at_taipei": "2026-12-09",
-  "candidate": "9b77fe6ff25d3c5c144a5ef9d512b044fd684fd1",
+  "candidate": "b029f20d18d6d8f65c64e2707fff0d928b5de7f8",
   "build": {
     "files": 177,
     "content_digest": "580aeb2c01b0f0674dbcda5dfa98aa4325b2680fba20be1d77b18dfdc3fe1806"
@@ -19,8 +19,8 @@
   "bundle_info_exit": 0,
   "bundle_info": {
     "mission_id": "PA-ASES-NATIVE-CONSTRUCTION",
-    "revision": "r25k",
-    "bundle_digest": "a920a03d840ebb54097592b9d16e18d389c2209c29b092f4e7f368596d3183e9",
+    "revision": "r25q",
+    "bundle_digest": "b12abf806be85feddccb6b3c234296e8733d35ede5986a2866bb7d8d4790ba60",
     "file_count": 6
   },
   "verdict": "PASS_LOCAL_INSTALLED_E2E"
