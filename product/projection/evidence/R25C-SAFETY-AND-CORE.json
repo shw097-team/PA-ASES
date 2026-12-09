@@ -31,6 +31,20 @@
       "fix": "Executor writes IN_FLIGHT intent (input_digest, effect_key, attempt, started_at) via atomic write before every attempt; a surviving IN_FLIGHT on restart becomes UNKNOWN and blocks until reconcile",
       "tests": "tests/test_effect_intent.py 3/3",
       "status": "FIXED_LOCAL"
+    },
+    {
+      "id": "D-R25C-04",
+      "severity": "HIGH",
+      "summary": "the 65-case docket's evidence digests had gone stale and referenced itself, so an independent signer would have signed against non-current files",
+      "root_cause": "R25B/R25C updated JQ-5D, release-gate and promotion-readiness evidence after the docket was frozen; the docket also hashed its own file, which cannot be stable",
+      "fix": "re-read every evidence digest (13 updates), replace the self-reference with DOCKET-CHECK-R25.json, replace the directory ref product/src/pa_ases with a hashed source inventory; preserve case ids, frozen expectations, classes and statuses; keep the pre-rebind docket and a change record",
+      "tests": "delivery/tools/tests/test_docket_check.py 5/5; real run PASS 15/15",
+      "evidence": [
+        "evidence/DOCKET-REBIND-R25C.json",
+        "evidence/DOCKET-CHECK-R25C.json",
+        "evidence/CASE-DOCKET-R25.pre-rebind.json"
+      ],
+      "status": "FIXED_LOCAL"
     }
   ],
   "verification": {
@@ -42,7 +56,7 @@
       "junit": "evidence/junit-core-r25c.xml"
     },
     "tool_tests": {
-      "total": 128,
+      "total": 133,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
@@ -53,6 +67,11 @@
       "ran": 5,
       "failed": [],
       "file": "evidence/VERIFY-ALL-R311B.json"
+    },
+    "docket": {
+      "verdict": "PASS",
+      "checks": "15/15",
+      "file": "evidence/DOCKET-CHECK-R25C.json"
     }
   },
   "limitations": [

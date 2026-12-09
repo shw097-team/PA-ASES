@@ -109,8 +109,8 @@
         {
           "ref": "evidence/JQ-5D-R25.json",
           "exists": true,
-          "bytes": 4460,
-          "sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8"
+          "bytes": 5309,
+          "sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8"
         }
       ],
       "evidence_complete": true,
@@ -289,20 +289,20 @@
         {
           "ref": "evidence/RELEASE-GATE-R25.json",
           "exists": true,
-          "bytes": 13580,
-          "sha256": "0a4d1f65195e3240d423022a9c8ec2970948efb94d03e2e94ef2f8a551d3e9a4"
+          "bytes": 13575,
+          "sha256": "7ba6161c16dc8e147e74d22d6b0445890c471748d5cfd1379269513acba01791"
         },
         {
           "ref": "evidence/PROMOTION-READINESS-R25.json",
           "exists": true,
-          "bytes": 1786,
-          "sha256": "2232a2d0775b272d3ef7ffb9e453d7f13eb7bcad736b5db8475fc8e206cce078"
+          "bytes": 2397,
+          "sha256": "85eacf9c3b8501083d1cc6c6749d72b031f5963f92c1592415e83918175d9341"
         },
         {
           "ref": "evidence/JQ-5D-R25.json",
           "exists": true,
-          "bytes": 4460,
-          "sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8"
+          "bytes": 5309,
+          "sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8"
         }
       ],
       "evidence_complete": true,
@@ -579,10 +579,10 @@
           "sha256": "0006b262fba28ed1988e0a4ab0f1d88bd9a442e5779876bb851f304e1daa2931"
         },
         {
-          "ref": "evidence/CASE-DOCKET-R25.json",
+          "ref": "evidence/DOCKET-CHECK-R25.json",
           "exists": true,
-          "bytes": 86881,
-          "sha256": "504f009c39f3c1dd68742de820b535d41bcfac469dbc55db799cc56700a3a7bd"
+          "bytes": 687,
+          "sha256": "1c897dc7e86822e81d6fc31f55cffdfa891ed541c4cc5f1cffc4a6a1d00aa5da"
         }
       ],
       "evidence_complete": true,
@@ -812,9 +812,11 @@
           "sha256": "4380a187cf743b2cbe520d7f4508e73a5c7d4da27761213e9c3119bafbe135b6"
         },
         {
-          "ref": "product/src/pa_ases",
+          "ref": "evidence/PRODUCT-SRC-INVENTORY-R25C.json",
           "exists": true,
-          "files": 58
+          "files": 58,
+          "bytes": 5065,
+          "sha256": "fa559d1d5ae1a70add1c712a24b3e62ae9a29b57085265542f8be153eba0ae2b"
         }
       ],
       "evidence_complete": true,
@@ -888,20 +890,20 @@
         {
           "ref": "evidence/JQ-5D-R25.json",
           "exists": true,
-          "bytes": 4460,
-          "sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8"
+          "bytes": 5309,
+          "sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8"
         },
         {
           "ref": "evidence/RELEASE-GATE-R25.json",
           "exists": true,
-          "bytes": 13580,
-          "sha256": "0a4d1f65195e3240d423022a9c8ec2970948efb94d03e2e94ef2f8a551d3e9a4"
+          "bytes": 13575,
+          "sha256": "7ba6161c16dc8e147e74d22d6b0445890c471748d5cfd1379269513acba01791"
         },
         {
           "ref": "evidence/PROMOTION-READINESS-R25.json",
           "exists": true,
-          "bytes": 1786,
-          "sha256": "2232a2d0775b272d3ef7ffb9e453d7f13eb7bcad736b5db8475fc8e206cce078"
+          "bytes": 2397,
+          "sha256": "85eacf9c3b8501083d1cc6c6749d72b031f5963f92c1592415e83918175d9341"
         }
       ],
       "evidence_complete": true,
@@ -1080,8 +1082,8 @@
         {
           "ref": "evidence/JQ-5D-R25.json",
           "exists": true,
-          "bytes": 4460,
-          "sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8"
+          "bytes": 5309,
+          "sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8"
         }
       ],
       "evidence_complete": true,
@@ -1870,8 +1872,8 @@
         {
           "ref": "evidence/JQ-5D-R25.json",
           "exists": true,
-          "bytes": 4460,
-          "sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8"
+          "bytes": 5309,
+          "sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8"
         },
         {
           "ref": "evidence/ADMIN-BYPASS-PROBE.json",
@@ -1940,8 +1942,8 @@
         {
           "ref": "evidence/JQ-5D-R25.json",
           "exists": true,
-          "bytes": 4460,
-          "sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8"
+          "bytes": 5309,
+          "sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8"
         }
       ],
       "evidence_complete": true,
@@ -1981,8 +1983,8 @@
         {
           "ref": "evidence/PROMOTION-READINESS-R25.json",
           "exists": true,
-          "bytes": 1786,
-          "sha256": "2232a2d0775b272d3ef7ffb9e453d7f13eb7bcad736b5db8475fc8e206cce078"
+          "bytes": 2397,
+          "sha256": "85eacf9c3b8501083d1cc6c6749d72b031f5963f92c1592415e83918175d9341"
         }
       ],
       "evidence_complete": true,
@@ -2088,5 +2090,7 @@
       "residual_gap": "native E2E eight-autonomy behaviour evidenced by tests and TaskRef run",
       "close_condition": "native E2E adjudication"
     }
-  ]
+  ],
+  "rebound_at_taipei": "2026-12-09T11:30:00+08:00",
+  "rebind_note": "Evidence digests re-read after R25B/R25C updates; frozen expectations, case ids, classes and statuses unchanged. Self-reference replaced by DOCKET-CHECK-R25.json to avoid a circular hash."
 }

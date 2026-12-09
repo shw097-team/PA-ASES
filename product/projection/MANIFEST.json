@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T11:00:55+0800",
+  "created_at": "2026-12-09T11:05:43+0800",
   "files": [
     {
       "path": "evidence/A08-READINESS-ROOT-CAUSE-2026-12-08.json",
@@ -19995,13 +19995,18 @@
     },
     {
       "path": "evidence/CASE-DOCKET-R25.json",
-      "sha256": "3f6156a6b91d1f551c497012a49571e901667fce09ad7c7e8228122c04162e70",
-      "bytes": 86841
+      "sha256": "7e125d12c357abd5e2835d88de1d4359c33665abbc490e2b06ac457ec57c103f",
+      "bytes": 89330
     },
     {
       "path": "evidence/CASE-DOCKET-R25.md",
       "sha256": "049403cb4d83ff80376df5e96b856226fdad75dc45f1fce74ac65399675eb036",
       "bytes": 38221
+    },
+    {
+      "path": "evidence/CASE-DOCKET-R25.pre-rebind.json",
+      "sha256": "3f6156a6b91d1f551c497012a49571e901667fce09ad7c7e8228122c04162e70",
+      "bytes": 86841
     },
     {
       "path": "evidence/chain-output.json",
@@ -21719,6 +21724,16 @@
       "bytes": 687
     },
     {
+      "path": "evidence/DOCKET-CHECK-R25C.json",
+      "sha256": "4a80af07e9a8457e03ee234cd1c203cbccd7fe5a057b4ab39162fde98f0bb41f",
+      "bytes": 2341
+    },
+    {
+      "path": "evidence/DOCKET-REBIND-R25C.json",
+      "sha256": "8830104cb49a7f1088cbada31a29cd741276e3d24f117e23ff6787eb93a67d39",
+      "bytes": 4345
+    },
+    {
       "path": "evidence/DOSSIER-CHECK.json",
       "sha256": "ad9792fe46fad9b97239d541a2ba2c0455dc562a1f2eee2d647232414076261a",
       "bytes": 596
@@ -22195,8 +22210,8 @@
     },
     {
       "path": "evidence/JUNIT-TOOLS-R25C.xml",
-      "sha256": "feb560e4ac06b600c6faf1b4d32f877f3f0f858fbc2a4df8ad944ac97bba1655",
-      "bytes": 14856
+      "sha256": "a0082efe339ca9b5cb780d3fb4ae7fab32853eb4cd09b6743959456186ca5441",
+      "bytes": 15420
     },
     {
       "path": "evidence/KNOWN-LIMITATIONS.md",
@@ -22557,6 +22572,11 @@
       "path": "evidence/PRODUCT-R21.diff",
       "sha256": "b77103e27fd67b2c5cf72f52c3c7163c777f600f7074839e1f1302ec215a9dc9",
       "bytes": 7916
+    },
+    {
+      "path": "evidence/PRODUCT-SRC-INVENTORY-R25C.json",
+      "sha256": "fa559d1d5ae1a70add1c712a24b3e62ae9a29b57085265542f8be153eba0ae2b",
+      "bytes": 5065
     },
     {
       "path": "evidence/PROMOTE-APPLY-R25.json",
@@ -24480,8 +24500,8 @@
     },
     {
       "path": "evidence/R25C-SAFETY-AND-CORE.json",
-      "sha256": "7e8f238878a5dff25b60085afd59043bf228733c00395a7c04083de4984289d6",
-      "bytes": 2890
+      "sha256": "c948303f2096180c90da4e2cfbf71726700ce018a53a55fbd7dd188c73919571",
+      "bytes": 4028
     },
     {
       "path": "evidence/REBUILD-V34B.json",
@@ -25105,8 +25125,8 @@
     },
     {
       "path": "session/control-r3.1.1/RESUME-current-and-history.md",
-      "sha256": "1ab30f06a32cd2288062a4478a221203ca766b0b53c937320ef4e71fbfd0c76c",
-      "bytes": 36487
+      "sha256": "1ea562bd0221d30f1efd42f5ee980f83240ced6611ac621b4a0f45ddcd13047b",
+      "bytes": 36622
     },
     {
       "path": "session/dbg185.py",

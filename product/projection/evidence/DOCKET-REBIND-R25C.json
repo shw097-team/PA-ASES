@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "kind": "DOCKET-REBIND",
+  "at_taipei": "2026-12-09",
+  "docket": "evidence/CASE-DOCKET-R25.json",
+  "previous": "evidence/CASE-DOCKET-R25.pre-rebind.json",
+  "change_count": 14,
+  "changes": [
+    {
+      "case": "SRC04:T22",
+      "ref": "evidence/JQ-5D-R25.json",
+      "old_bytes": 4460,
+      "new_bytes": 5309,
+      "old_sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8",
+      "new_sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8"
+    },
+    {
+      "case": "SRC05:G8",
+      "ref": "evidence/RELEASE-GATE-R25.json",
+      "old_bytes": 13580,
+      "new_bytes": 13575,
+      "old_sha256": "0a4d1f65195e3240d423022a9c8ec2970948efb94d03e2e94ef2f8a551d3e9a4",
+      "new_sha256": "7ba6161c16dc8e147e74d22d6b0445890c471748d5cfd1379269513acba01791"
+    },
+    {
+      "case": "SRC05:G8",
+      "ref": "evidence/PROMOTION-READINESS-R25.json",
+      "old_bytes": 1786,
+      "new_bytes": 2397,
+      "old_sha256": "2232a2d0775b272d3ef7ffb9e453d7f13eb7bcad736b5db8475fc8e206cce078",
+      "new_sha256": "85eacf9c3b8501083d1cc6c6749d72b031f5963f92c1592415e83918175d9341"
+    },
+    {
+      "case": "SRC05:G8",
+      "ref": "evidence/JQ-5D-R25.json",
+      "old_bytes": 4460,
+      "new_bytes": 5309,
+      "old_sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8",
+      "new_sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8"
+    },
+    {
+      "case": "SRC06:G-EVIDENCE",
+      "ref": "evidence/DOCKET-CHECK-R25.json",
+      "old_bytes": 86881,
+      "new_bytes": 687,
+      "old_sha256": "504f009c39f3c1dd68742de820b535d41bcfac469dbc55db799cc56700a3a7bd",
+      "new_sha256": "1c897dc7e86822e81d6fc31f55cffdfa891ed541c4cc5f1cffc4a6a1d00aa5da"
+    },
+    {
+      "case": "SRC06:G-CROSS",
+      "ref": "product/src/pa_ases",
+      "status": "MISSING"
+    },
+    {
+      "case": "SRC06:G-RELEASE",
+      "ref": "evidence/JQ-5D-R25.json",
+      "old_bytes": 4460,
+      "new_bytes": 5309,
+      "old_sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8",
+      "new_sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8"
+    },
+    {
+      "case": "SRC06:G-RELEASE",
+      "ref": "evidence/RELEASE-GATE-R25.json",
+      "old_bytes": 13580,
+      "new_bytes": 13575,
+      "old_sha256": "0a4d1f65195e3240d423022a9c8ec2970948efb94d03e2e94ef2f8a551d3e9a4",
+      "new_sha256": "7ba6161c16dc8e147e74d22d6b0445890c471748d5cfd1379269513acba01791"
+    },
+    {
+      "case": "SRC06:G-RELEASE",
+      "ref": "evidence/PROMOTION-READINESS-R25.json",
+      "old_bytes": 1786,
+      "new_bytes": 2397,
+      "old_sha256": "2232a2d0775b272d3ef7ffb9e453d7f13eb7bcad736b5db8475fc8e206cce078",
+      "new_sha256": "85eacf9c3b8501083d1cc6c6749d72b031f5963f92c1592415e83918175d9341"
+    },
+    {
+      "case": "SRC06:T-JQ",
+      "ref": "evidence/JQ-5D-R25.json",
+      "old_bytes": 4460,
+      "new_bytes": 5309,
+      "old_sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8",
+      "new_sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8"
+    },
+    {
+      "case": "CTRL01:G05",
+      "ref": "evidence/JQ-5D-R25.json",
+      "old_bytes": 4460,
+      "new_bytes": 5309,
+      "old_sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8",
+      "new_sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8"
+    },
+    {
+      "case": "CTRL01:G07",
+      "ref": "evidence/JQ-5D-R25.json",
+      "old_bytes": 4460,
+      "new_bytes": 5309,
+      "old_sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8",
+      "new_sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8"
+    },
+    {
+      "case": "CTRL01:G10",
+      "ref": "evidence/PROMOTION-READINESS-R25.json",
+      "old_bytes": 1786,
+      "new_bytes": 2397,
+      "old_sha256": "2232a2d0775b272d3ef7ffb9e453d7f13eb7bcad736b5db8475fc8e206cce078",
+      "new_sha256": "85eacf9c3b8501083d1cc6c6749d72b031f5963f92c1592415e83918175d9341"
+    },
+    {
+      "case": "SRC06:G-CROSS",
+      "ref": "product/src/pa_ases",
+      "replaced_by": "evidence/PRODUCT-SRC-INVENTORY-R25C.json"
+    }
+  ]
+}

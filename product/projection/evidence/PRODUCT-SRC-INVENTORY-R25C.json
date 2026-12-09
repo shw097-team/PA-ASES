@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "kind": "PRODUCT-SRC-INVENTORY",
+  "root": "product/src/pa_ases",
+  "count": 31,
+  "files": [
+    {
+      "path": "pa_ases/__init__.py",
+      "bytes": 404,
+      "sha256": "7aeebd2f6562b397f0a13d857f88ac4d952677fcd21df899569c0ca616bda77f"
+    },
+    {
+      "path": "pa_ases/__main__.py",
+      "bytes": 51,
+      "sha256": "482b8693e2fe6dbd732e3d7961e03827d3efa187bad11d29da188be580ebbeea"
+    },
+    {
+      "path": "pa_ases/adapters.py",
+      "bytes": 4664,
+      "sha256": "28c623a42601005c4e9b2e03c4c18b817f4e60d5fcb19aeabc8838a13c9a7479"
+    },
+    {
+      "path": "pa_ases/admission.py",
+      "bytes": 2579,
+      "sha256": "adf2ab620a9bd9a7b582bddcf2cde33cf45cb6748ac97b6eb54320edc6060a93"
+    },
+    {
+      "path": "pa_ases/assure.py",
+      "bytes": 12723,
+      "sha256": "58cab55ff9a4d11e0b61995eeea34db8611c3dd4e0eeb1b71312e0921ecc7a27"
+    },
+    {
+      "path": "pa_ases/bench.py",
+      "bytes": 8611,
+      "sha256": "47d434d4d8a6117dc06e5f1e9ba4bdfc7f170bef8d352c3eb804ab33dfa94a6c"
+    },
+    {
+      "path": "pa_ases/bundle.py",
+      "bytes": 8756,
+      "sha256": "e0a2bb9b70dcaf35eef99b6f43069f457954a33e638b5a7a7694db0d1bd730d0"
+    },
+    {
+      "path": "pa_ases/bundle_info.py",
+      "bytes": 456,
+      "sha256": "47d9830f811e36a6b45f57007f030ada03eb830f48b82afddc2a3ad093460432"
+    },
+    {
+      "path": "pa_ases/capabilities.py",
+      "bytes": 2497,
+      "sha256": "fba418184a5d6b030123bdf33c22439ae5d8e93a09df4f91b5ae85cbbd5041ab"
+    },
+    {
+      "path": "pa_ases/cases.py",
+      "bytes": 9660,
+      "sha256": "79c6a950984b9394727e243979b1e9c57c0edec6833cf99179dc5c6bbc4510a7"
+    },
+    {
+      "path": "pa_ases/chain.py",
+      "bytes": 6236,
+      "sha256": "eda925ea941d0e98bb1de832c6ccb5e60d28ca8979ac5a46bf2b044e0d21aa8e"
+    },
+    {
+      "path": "pa_ases/cli.py",
+      "bytes": 11177,
+      "sha256": "4db60c244e0d724a6ca2e653fc54b2e9de0688e6a4d9fdba20be179ea9c7863c"
+    },
+    {
+      "path": "pa_ases/compare.py",
+      "bytes": 1894,
+      "sha256": "8d04af0e13d0ce519efcd8c7ce728b5c48b0fc269338f69090d97f5f485792ee"
+    },
+    {
+      "path": "pa_ases/compiler.py",
+      "bytes": 10009,
+      "sha256": "3f44b18162f9cf1a24b55f5c39a6d7cf34fa29dab148dabe14c1897d72e35c33"
+    },
+    {
+      "path": "pa_ases/controller.py",
+      "bytes": 1358,
+      "sha256": "a831a21d8ff4d1d5459b12fbbcae52d72178f636d1311af375db34aa81a0eca3"
+    },
+    {
+      "path": "pa_ases/deliver.py",
+      "bytes": 6572,
+      "sha256": "1f55127da4fd68dd41cae338d74c5e2851d2e2ac568c720dc4cfe5e894bd5c40"
+    },
+    {
+      "path": "pa_ases/docparse.py",
+      "bytes": 2846,
+      "sha256": "ddc47fd37ad4afa95948f61947d4653933248ae5b0da91933cab43b4132d6c84"
+    },
+    {
+      "path": "pa_ases/execution.py",
+      "bytes": 11610,
+      "sha256": "c58747927d932a6eb12b312de530a48c90db41d0627163d3e1f1da000127a339"
+    },
+    {
+      "path": "pa_ases/poc0/__init__.py",
+      "bytes": 289,
+      "sha256": "3b947b8f32a0f275238be00d97caf470fc116f3ac75e6d099e57411fe29b0831"
+    },
+    {
+      "path": "pa_ases/poc0/http.py",
+      "bytes": 19818,
+      "sha256": "1075968513c2275d630e6a41c4e3004114731b47361a4cd5db8db21cfc771bcc"
+    },
+    {
+      "path": "pa_ases/poc0/maint.py",
+      "bytes": 4057,
+      "sha256": "30ccf308aaf77d4027ecfd0aa04fc9f77f997437bfa8ac54a1530058a2f63800"
+    },
+    {
+      "path": "pa_ases/poc0/service.py",
+      "bytes": 4178,
+      "sha256": "120bfb1b4ec2e0acbc271a5b08821bc0c4e8f1ab641fd302bfba364a45e56bb0"
+    },
+    {
+      "path": "pa_ases/poc0/store.py",
+      "bytes": 21943,
+      "sha256": "3d8f135f959697a0c6d99228b4e1fdfa7fea798336093f0a4397c3487002134b"
+    },
+    {
+      "path": "pa_ases/poc0_cases.py",
+      "bytes": 19130,
+      "sha256": "40cbfb719e3f86671ceb389e36ad25ff5a4f494e17604057c6ffffb46b583504"
+    },
+    {
+      "path": "pa_ases/profiles.py",
+      "bytes": 2021,
+      "sha256": "af9a580bbf1692629ed5c94d7245bd8b1173ba4d7c29843a6a74d8d0f0957eae"
+    },
+    {
+      "path": "pa_ases/pte_helpers.py",
+      "bytes": 955,
+      "sha256": "4742e34259544c000190f1709db229da446007f3b4cb92e8e6f317a172a430f9"
+    },
+    {
+      "path": "pa_ases/quant.py",
+      "bytes": 10797,
+      "sha256": "d6a3ff9a026490617c3f672833b996e3dd1c7604cec9ab582793ca8f4b388af6"
+    },
+    {
+      "path": "pa_ases/research.py",
+      "bytes": 5278,
+      "sha256": "0270c4adab5de46c03684f5f55468c6e8752857307a260bcb7193a460f3b84f6"
+    },
+    {
+      "path": "pa_ases/semantic.py",
+      "bytes": 8166,
+      "sha256": "4f8f31f6ee6fc3351eba20606165cc32b2e253e2fbcb1a5f2c64b07d18e3ca91"
+    },
+    {
+      "path": "pa_ases/tasks.py",
+      "bytes": 5650,
+      "sha256": "cce16c9700b4361e09c28513412fb8574acd0d7f646bb105366ca949d6bcba36"
+    },
+    {
+      "path": "pa_ases/util.py",
+      "bytes": 6146,
+      "sha256": "d96d5f293bfc16aea0b7d6d2da6b591132b3aff5bd29fab45c80b7f9ac6c6407"
+    }
+  ]
+}

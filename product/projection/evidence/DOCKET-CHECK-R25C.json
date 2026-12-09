@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "DOCKET_CHECK",
+  "checks": [
+    {
+      "name": "denominator",
+      "ok": true,
+      "detail": "cases=291 expected=291"
+    },
+    {
+      "name": "remaining_count",
+      "ok": true,
+      "detail": "entries=65 expected=65"
+    },
+    {
+      "name": "unique_ids",
+      "ok": true,
+      "detail": "unique=65 total=65"
+    },
+    {
+      "name": "all_ids_in_authority",
+      "ok": true,
+      "detail": "unknown=[]"
+    },
+    {
+      "name": "disjoint_from_executed",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "exact_partition",
+      "ok": true,
+      "detail": "missing=[] extra=[]"
+    },
+    {
+      "name": "frozen_expected_verbatim",
+      "ok": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "name": "authority_anchor_matches_source",
+      "ok": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "name": "evidence_exists",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "evidence_digest",
+      "ok": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "name": "counts_histogram",
+      "ok": true,
+      "detail": "declared={'HUMAN_REQUIRED': 15, 'EVIDENCE_AVAILABLE': 12, 'AGGREGATE_PENDING': 2, 'PARTIAL_EVIDENCE': 8, 'HOST_REQUIRED': 6, 'EXECUTED_ELSEWHERE': 20, 'EXCLUDED_SCOPE': 2} counts={'AGGREGATE_PENDING': 2, 'EVIDENCE_AVAILABLE': 12, 'EXCLUDED_SCOPE': 2, 'EXECUTED_ELSEWHERE': 20, 'HOST_REQUIRED': 6, 'HUMAN_REQUIRED': 15, 'PARTIAL_EVIDENCE': 8}"
+    },
+    {
+      "name": "signoff_rows",
+      "ok": true,
+      "detail": "rows=65 expected=65"
+    },
+    {
+      "name": "signoff_ids_match",
+      "ok": true,
+      "detail": "missing=[] extra=[]"
+    },
+    {
+      "name": "spec_digest_matches_active",
+      "ok": true,
+      "detail": "docket=7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c active=7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c"
+    },
+    {
+      "name": "revision_matches_active",
+      "ok": true,
+      "detail": "docket=2026.12.08-local.5-step0a active=2026.12.08-local.5-step0a"
+    }
+  ],
+  "passed": 15,
+  "total": 15,
+  "verdict": "PASS",
+  "note": "instrument only: PASS means the docket is internally consistent, not that any case is adjudicated"
+}

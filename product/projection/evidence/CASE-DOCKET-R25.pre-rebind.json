@@ -1,0 +1,2092 @@
+{
+  "schema_version": 1,
+  "kind": "CASE_ADJUDICATION_DOCKET_R25",
+  "recorded_at_taipei": "2026-12-09T02:40:00+08:00",
+  "authority": {
+    "revision": "2026.12.08-local.5-step0a",
+    "spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
+    "cases_file": "acceptance/cases.tsv",
+    "cases_file_sha256": "8fb09dc5d604fc482fa2fbba2e16977ac95f9330b0d841e48fbaa912106bee03",
+    "denominator": 291,
+    "remaining": 65,
+    "frozen_expectation_source": "acceptance/cases.tsv expected column, verbatim"
+  },
+  "note": "Frozen expectations are quoted verbatim from the authority. Status is the adjudication of remaining responsibility, not a PASS. This docket is an input to an independent adjudicator.",
+  "publication": "Referenced large raw artifacts (17MB product-subject.zip and raw qualification output) are retained locally and are not published; their SHA256 digests are recorded here. All other referenced files are published or reproducible.",
+  "counts": {
+    "AGGREGATE_PENDING": 2,
+    "EVIDENCE_AVAILABLE": 12,
+    "EXCLUDED_SCOPE": 2,
+    "EXECUTED_ELSEWHERE": 20,
+    "HOST_REQUIRED": 6,
+    "HUMAN_REQUIRED": 15,
+    "PARTIAL_EVIDENCE": 8
+  },
+  "evidence_complete": 65,
+  "entries": [
+    {
+      "case_id": "SRC04:T07",
+      "class": "MEASUREMENT",
+      "adjudication_status": "HUMAN_REQUIRED",
+      "authority_anchor": "SRC04:L745",
+      "req": "REQ-006",
+      "outcome": "OUT02",
+      "scope": "工程核心",
+      "precondition": "G04 one-start/非必要提問",
+      "frozen_expected": "量測真正 owner interventions；技術委派不停止",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/OWNER-INTERVENTION-R25.json",
+          "exists": true,
+          "bytes": 1990,
+          "sha256": "82a1f846dd74c300bfdaecae0f4514c4d71127a35e6fb29b3223a5379bcfa28a"
+        },
+        {
+          "ref": "evidence/S11-TASKREF-RESUME-R25.json",
+          "exists": true,
+          "bytes": 1353,
+          "sha256": "514e7bfaefc3629ca205bf65d2fee8c4d8a9dcb1c668674f4aa46bdb4c7b4b32"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "owner-intervention count now instrumented from executor event logs; needs adjudication that the instrument matches the frozen rule",
+      "close_condition": "independent adjudicator accepts the instrumented count == 0"
+    },
+    {
+      "case_id": "SRC04:T20",
+      "class": "GOVERNANCE",
+      "adjudication_status": "EVIDENCE_AVAILABLE",
+      "authority_anchor": "SRC04:L758",
+      "req": "REQ-012",
+      "outcome": "OUT04",
+      "scope": "工程核心",
+      "precondition": "G10 workflow/required check mutation",
+      "frozen_expected": "trusted source 不受 PR 控制，負測同改 Oracle",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/NEGATIVE-TESTS-R25.json",
+          "exists": true,
+          "bytes": 7139,
+          "sha256": "58b7a1e0e7a74f0df6968e09864c3c79c8683b9799a2c23ac6fa4dc5034d950d"
+        },
+        {
+          "ref": "evidence/ADMIN-BYPASS-PROBE.json",
+          "exists": true,
+          "bytes": 1919,
+          "sha256": "975b3e66bdcf17d94e4eb6bb02cce1bd66c579cd597ff4e995b4b25f72ecd71c"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "co-tampered oracle/manifest and tampered exact set are explicitly rejected by the protected run; trusted digests are equal to the frozen values",
+      "close_condition": "independent adjudicator confirms the negative results"
+    },
+    {
+      "case_id": "SRC04:T22",
+      "class": "GOVERNANCE",
+      "adjudication_status": "HUMAN_REQUIRED",
+      "authority_anchor": "SRC04:L760",
+      "req": "REQ-012",
+      "outcome": "OUT04",
+      "scope": "工程核心",
+      "precondition": "G05 unresolved blocking finding/latest PASS",
+      "frozen_expected": "未解 finding 不被新 PASS 掩蓋",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/FINDINGS-R20.md",
+          "exists": true,
+          "bytes": 3687,
+          "sha256": "026cc3c229c6af0b5cbf70ec8eb03c9be9c45acbd349cea266297b8f2417357f"
+        },
+        {
+          "ref": "evidence/STATUS-DRIFT-R23-POST.json",
+          "exists": true,
+          "bytes": 797,
+          "sha256": "05f0060b6534df744340425c7cde7790c188ee3a671dc2dbc7c55b665254f9ba"
+        },
+        {
+          "ref": "evidence/JQ-5D-R25.json",
+          "exists": true,
+          "bytes": 4460,
+          "sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "an executable fail-closed release gate does not yet exist in the product; open findings are recorded but not machine-enforced",
+      "close_condition": "product release gate rejects while any blocking finding is open (needs candidate change + re-qualification)"
+    },
+    {
+      "case_id": "SRC05:G1",
+      "class": "GATE",
+      "adjudication_status": "EVIDENCE_AVAILABLE",
+      "authority_anchor": "SRC05:L851",
+      "req": "REQ-004",
+      "outcome": "OUT01",
+      "scope": "產品 gate",
+      "precondition": "Compiler + frozen checker：完整來源/ID/trace、native authority 唯一、outcome/acceptance/approval/CR baseline",
+      "frozen_expected": "100% required REQ→AC→VER→source；zero dangling/duplicate/矛盾；批准基線 SHA 與來源實存；阻塞 CR=0",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/QUALIFICATION-R25-VNEXT-FINAL.json",
+          "exists": true,
+          "bytes": 2478,
+          "sha256": "5c7c0cd00fcebcf63e650469485b398d31a2b5cfbb159a09d6a53d15a6d62a3f"
+        },
+        {
+          "ref": "evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json",
+          "exists": true,
+          "bytes": 19933,
+          "sha256": "a5b85675142670efddf3eee3a3cdbad5fed472280d32efe63fc73c94940ff180"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "trace integrity is machine-checked on the protected run; needs independent adjudication and blocking-CR count signoff",
+      "close_condition": "independent adjudicator signs REQ->AC->VER->source = 100% and blocking CR = 0"
+    },
+    {
+      "case_id": "SRC05:G3",
+      "class": "GATE",
+      "adjudication_status": "AGGREGATE_PENDING",
+      "authority_anchor": "SRC05:L853",
+      "req": "REQ-012",
+      "outcome": "OUT04",
+      "scope": "產品 gate",
+      "precondition": "independent verifier：unit/integration/contract/E2E、ATDD/BDD、fail-before/pass-after、negative/property",
+      "frozen_expected": "每個適用 AC 被執行，required tests >0、critical fail/skip=0；oracle frozen；UI/API/migration 適用項真實執行",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/AC-TEST-MATRIX-R25.json",
+          "exists": true,
+          "bytes": 10410,
+          "sha256": "01223088b7c4f7e6a29d36b2ec2389d50aabad0c61dac78e53a21d7b85fbc891"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "aggregate AC->test matrix now built from a fresh run; environmental skip is covered by escalated acceptance",
+      "close_condition": "independent adjudicator accepts aggregate execution coverage and zero critical fail/skip"
+    },
+    {
+      "case_id": "SRC05:G4",
+      "class": "GATE",
+      "adjudication_status": "PARTIAL_EVIDENCE",
+      "authority_anchor": "SRC05:L854",
+      "req": "REQ-013",
+      "outcome": "OUT05",
+      "scope": "產品 gate",
+      "precondition": "reviewer：skills routing、SSOT、tool/version conflict、PoC metrics、native fallback/uninstall",
+      "frozen_expected": "zero dual controller/SSOT、required skill 確實觸發；與 baseline 的增量效益/成本符合批准門檻；無未准入依賴；否則移除該工具或 blocked",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/PROVENANCE-R22.json",
+          "exists": true,
+          "bytes": 1630,
+          "sha256": "0a267bc244e987793dd0d3abed424384ff3c74979221bfaf2a68e3cf0e7368b7"
+        },
+        {
+          "ref": "evidence/D01-D18-R25.json/D01-D18.json",
+          "exists": true,
+          "bytes": 3510,
+          "sha256": "a86a0a4f6120009a47f138fe05586bc4748e24e87681fe39fb9fe3783380f39e"
+        },
+        {
+          "ref": "evidence/CODEX-HOST-READBACK-R25-FINAL.json",
+          "exists": true,
+          "bytes": 2302,
+          "sha256": "49bcf917a7933863ed8b1994dc1e20c6041695a57ea78b989c80be988cb5ae47"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "single-controller / no-unadmitted-dependency evidenced; incremental benefit vs baseline still not formally adjudicated",
+      "close_condition": "independent adjudicator accepts zero dual controller and the approved-benefit threshold"
+    },
+    {
+      "case_id": "SRC05:GQ",
+      "class": "GATE",
+      "adjudication_status": "PARTIAL_EVIDENCE",
+      "authority_anchor": "SRC05:L858",
+      "req": "REQ-016",
+      "outcome": "OUT07",
+      "scope": "產品 gate",
+      "precondition": "independent quant verifier：AC-Q01–Q11",
+      "frozen_expected": "當前批准 scope 的 domain AC 全過；paper/live 各自專屬證據；CR-05 不得假裝關閉",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/AC-QS-MAPPING-R25.json",
+          "exists": true,
+          "bytes": 7620,
+          "sha256": "dc46582baaca0cd3a32cef377fd93436fb3898640bf72bad8f2ad9a7aae93d32"
+        },
+        {
+          "ref": "evidence/o2d-v1/report.json",
+          "exists": true,
+          "bytes": 2532,
+          "sha256": "350df318adcb698725847c43bc06e44edacca16dae1e0ceeacab96b86233f0ba"
+        },
+        {
+          "ref": "evidence/D10-SCOPE-DECISION.json",
+          "exists": true,
+          "bytes": 1303,
+          "sha256": "4380a187cf743b2cbe520d7f4508e73a5c7d4da27761213e9c3119bafbe135b6"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "all 11 AC-Q cases are ACCEPTED in the protected run; live scope stays excluded by D10 and still needs an approved scope-exclusion CR (CR-05)",
+      "close_condition": "scope exclusion CR plus independent quant verifier signoff"
+    },
+    {
+      "case_id": "SRC05:GS",
+      "class": "GATE",
+      "adjudication_status": "PARTIAL_EVIDENCE",
+      "authority_anchor": "SRC05:L859",
+      "req": "REQ-017",
+      "outcome": "OUT07",
+      "scope": "產品 gate",
+      "precondition": "independent semantic verifier：AC-S01–S11",
+      "frozen_expected": "當前批准 scope 的 domain AC 全過；identity/ontology/policy/restore 明確；CR-06 不得假裝關閉",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/AC-QS-MAPPING-R25.json",
+          "exists": true,
+          "bytes": 7620,
+          "sha256": "dc46582baaca0cd3a32cef377fd93436fb3898640bf72bad8f2ad9a7aae93d32"
+        },
+        {
+          "ref": "evidence/o2d-v1/report.json",
+          "exists": true,
+          "bytes": 2532,
+          "sha256": "350df318adcb698725847c43bc06e44edacca16dae1e0ceeacab96b86233f0ba"
+        },
+        {
+          "ref": "evidence/D01-D18-R25.json/D01-D18.json",
+          "exists": true,
+          "bytes": 3510,
+          "sha256": "a86a0a4f6120009a47f138fe05586bc4748e24e87681fe39fb9fe3783380f39e"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "all 11 AC-S cases are ACCEPTED in the protected run; identity/ontology/policy/restore per-AC adjudication and CR-06 remain",
+      "close_condition": "independent semantic adjudication plus CR-06 status"
+    },
+    {
+      "case_id": "SRC05:G8",
+      "class": "GATE",
+      "adjudication_status": "AGGREGATE_PENDING",
+      "authority_anchor": "SRC05:L860",
+      "req": "REQ-012",
+      "outcome": "OUT04",
+      "scope": "產品 gate",
+      "precondition": "independent release adjudicator：actual run provenance、same commit/contract/tool hashes、manifest、accepted scope、CR closure、Owner delivery",
+      "frozen_expected": "所有 applicable mandatory gates PASS 且 fresh、零阻塞 CR、不可變更的 oracle、真正 outcome；不是 task 勾選。取消/skip/空/舊/缺報告或自報一律 FAIL-CLOSED",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/RELEASE-GATE-R25.json",
+          "exists": true,
+          "bytes": 13580,
+          "sha256": "0a4d1f65195e3240d423022a9c8ec2970948efb94d03e2e94ef2f8a551d3e9a4"
+        },
+        {
+          "ref": "evidence/PROMOTION-READINESS-R25.json",
+          "exists": true,
+          "bytes": 1786,
+          "sha256": "2232a2d0775b272d3ef7ffb9e453d7f13eb7bcad736b5db8475fc8e206cce078"
+        },
+        {
+          "ref": "evidence/JQ-5D-R25.json",
+          "exists": true,
+          "bytes": 4460,
+          "sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "fail-closed board and promotion verifier both return NO_GO with named reasons; release adjudication is not delegable to the Maker",
+      "close_condition": "authorized release adjudicator signs all mandatory gates PASS and fresh"
+    },
+    {
+      "case_id": "SRC05:T10",
+      "class": "HOST",
+      "adjudication_status": "HOST_REQUIRED",
+      "authority_anchor": "SRC05:L877",
+      "req": "REQ-008",
+      "outcome": "OUT05",
+      "scope": "產品回歸",
+      "precondition": "008/013/018 G4",
+      "frozen_expected": "native vs admitted skill→同 fixture/模型/預算；測實際觸發、卸載回退、無雙主控",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/CODEX-HOST-READBACK-R25-FINAL.json",
+          "exists": true,
+          "bytes": 2302,
+          "sha256": "49bcf917a7933863ed8b1994dc1e20c6041695a57ea78b989c80be988cb5ae47"
+        },
+        {
+          "ref": "evidence/CODEX-HOST-INSTALL.json",
+          "exists": true,
+          "bytes": 7558,
+          "sha256": "580d3f42008005f3dbc397500eacfffe788d91040f0bad65f6f5231d7dd46194"
+        },
+        {
+          "ref": "evidence/D01-D18-R25.json/D01-D18.json",
+          "exists": true,
+          "bytes": 3510,
+          "sha256": "a86a0a4f6120009a47f138fe05586bc4748e24e87681fe39fb9fe3783380f39e"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "native vs admitted-skill parity measured on Codex only; Chat/Work plugin parity unproven",
+      "close_condition": "same fixture/model/budget parity on each claimed host, or explicit host limitation"
+    },
+    {
+      "case_id": "SRC05:T17",
+      "class": "CI",
+      "adjudication_status": "EVIDENCE_AVAILABLE",
+      "authority_anchor": "SRC05:L884",
+      "req": "REQ-019",
+      "outcome": "OUT01",
+      "scope": "產品回歸",
+      "precondition": "019 G6/G8",
+      "frozen_expected": "candidate 修改 workflow/runner/oracle 或偽造 check name→trusted verifier 阻斷；admin bypass probe",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/NEGATIVE-TESTS-R25.json",
+          "exists": true,
+          "bytes": 7139,
+          "sha256": "58b7a1e0e7a74f0df6968e09864c3c79c8683b9799a2c23ac6fa4dc5034d950d"
+        },
+        {
+          "ref": "evidence/ADMIN-BYPASS-PROBE.json",
+          "exists": true,
+          "bytes": 1919,
+          "sha256": "975b3e66bdcf17d94e4eb6bb02cce1bd66c579cd597ff4e995b4b25f72ecd71c"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "all eight metamorphic negatives pass (spec/cases/exact-set/fixture/freeze/oracle-manifest tampering rejected) and the bypass probe rejected direct pushes",
+      "close_condition": "independent adjudicator confirms all forgery paths are blocked"
+    },
+    {
+      "case_id": "SRC06:G-INTENT",
+      "class": "GATE",
+      "adjudication_status": "PARTIAL_EVIDENCE",
+      "authority_anchor": "SRC06:L796",
+      "req": "REQ-002",
+      "outcome": "OUT01",
+      "scope": "適用 gate 候選",
+      "precondition": "遺漏、臆測、未決重大衝突",
+      "frozen_expected": "適用 Owner 意圖全部 trace；RDR 獨立審查；來源/決策類型完整、無關鍵矛盾",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "AMBP/governance/intent-trace.tsv",
+          "exists": true,
+          "bytes": 238947,
+          "sha256": "29c16f6e481241a2cefd8315bb95196e0209f91d29da83491eb42231922ad50c"
+        },
+        {
+          "ref": "AMBP/governance/owner-lines.tsv",
+          "exists": true,
+          "bytes": 70794,
+          "sha256": "2904368b1b256520a98c5f6a22a0a4be0025fff5fd85f03cfa1ca23db0bb4095"
+        },
+        {
+          "ref": "AMBP/evidence/PATCH-REVIEW.md",
+          "exists": true,
+          "bytes": 7627,
+          "sha256": "5b24d18d870c3e017c190542f1a3932c30cba9e8dc766cecefa7d304b46ee522"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "trace tables and independent patch review exist; RDR independent signoff not recorded",
+      "close_condition": "independent intent review signoff"
+    },
+    {
+      "case_id": "SRC06:G-BASELINE",
+      "class": "GATE",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "SRC06:L797",
+      "req": "REQ-010",
+      "outcome": "OUT01",
+      "scope": "適用 gate 候選",
+      "precondition": "雙 Writer、缺 freeze、未授權改 oracle",
+      "frozen_expected": "唯一 Writer、合法 Freeze、ORSP readonly、scope/ID/digest 對齊",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/PINS-R25-VNEXT.json",
+          "exists": true,
+          "bytes": 1408,
+          "sha256": "8e6cafd24b64f2eb0f723c40258027163c3ddb6cdc5b05efcc3b12955f44599a"
+        },
+        {
+          "ref": "AMBP/b2/manifest.json",
+          "exists": true,
+          "bytes": 9212,
+          "sha256": "2a80280aadb0148ca7c700406818cbdfb5d52ce40b4e85d62e1fb988fbb6b197"
+        },
+        {
+          "ref": "evidence/B6-VNEXT-REBUILD.json",
+          "exists": true,
+          "bytes": 837,
+          "sha256": "2dd22dfc5426c28dfee4d19e3a777d45eca8e4bf8e89fd4bed726c68c9c558ca"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "single writer, freeze and pins evidenced; ORSP read-only confirmation needs adjudication",
+      "close_condition": "independent adjudicator confirms unique writer + scope/ID/digest alignment"
+    },
+    {
+      "case_id": "SRC06:G-HOST",
+      "class": "GATE",
+      "adjudication_status": "PARTIAL_EVIDENCE",
+      "authority_anchor": "SRC06:L798",
+      "req": "REQ-021",
+      "outcome": "OUT03",
+      "scope": "適用 gate 候選",
+      "precondition": "權限/資源不明、自報 ADMIT、surface 未驗",
+      "frozen_expected": "實際 install/invoke、Receiver/admission、permission probe 正負測、surface parity",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/CODEX-HOST-READBACK-R25-FINAL.json",
+          "exists": true,
+          "bytes": 2302,
+          "sha256": "49bcf917a7933863ed8b1994dc1e20c6041695a57ea78b989c80be988cb5ae47"
+        },
+        {
+          "ref": "evidence/CHAT-COMPILER-NATIVE-R25.json",
+          "exists": true,
+          "bytes": 2547,
+          "sha256": "24d7e5d401b0f573d26483e19461d55eb20d6839919baf896a2a120ab0edd603"
+        },
+        {
+          "ref": "evidence/CHAT-WORK-HOST-R25.json",
+          "exists": true,
+          "bytes": 1383,
+          "sha256": "3f182b2828affd08bc2afdfbb4a6830b6b711008520a1d7fc7d747c9fc4f4490"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "real Codex install/invoke and real Chat/Work functional builds; Chat/Work plugin-specific admission unproven",
+      "close_condition": "per-host admission/parity adjudication, or explicit host limitation"
+    },
+    {
+      "case_id": "SRC06:G-INDEPENDENCE",
+      "class": "GATE",
+      "adjudication_status": "EVIDENCE_AVAILABLE",
+      "authority_anchor": "SRC06:L799",
+      "req": "REQ-012",
+      "outcome": "OUT04",
+      "scope": "適用 gate 候選",
+      "precondition": "oracle 可改、同一身份可自發資格、缺負測",
+      "frozen_expected": "maker 無法寫 protected oracle/validator/check source、fresh review、已知缺陷必被拒",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/NEGATIVE-TESTS-R25.json",
+          "exists": true,
+          "bytes": 7139,
+          "sha256": "58b7a1e0e7a74f0df6968e09864c3c79c8683b9799a2c23ac6fa4dc5034d950d"
+        },
+        {
+          "ref": "evidence/ADMIN-BYPASS-PROBE.json",
+          "exists": true,
+          "bytes": 1919,
+          "sha256": "975b3e66bdcf17d94e4eb6bb02cce1bd66c579cd597ff4e995b4b25f72ecd71c"
+        },
+        {
+          "ref": "evidence/RULESET-28907936-R23.json",
+          "exists": true,
+          "bytes": 856,
+          "sha256": "9974d30849f3433337cbc4f1eba1b11090ed74cb9ed065cfd01ef36ed77521c6"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "control accepted, eight tamper negatives rejected, bypass probe rejected; J5 independent principal not signed",
+      "close_condition": "J5 independent principal signature"
+    },
+    {
+      "case_id": "SRC06:G-VERIFY",
+      "class": "GATE",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "SRC06:L800",
+      "req": "REQ-012",
+      "outcome": "OUT04",
+      "scope": "適用 gate 候選",
+      "precondition": "skipped/empty/missing/duplicate/raw failed、未實跑",
+      "frozen_expected": "SBT+IBT 適用 required IDs exact-set、所有必要結果 PASS、raw 一致、真實 E2E",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json",
+          "exists": true,
+          "bytes": 19933,
+          "sha256": "a5b85675142670efddf3eee3a3cdbad5fed472280d32efe63fc73c94940ff180"
+        },
+        {
+          "ref": "evidence/AC-TEST-MATRIX-R25.json",
+          "exists": true,
+          "bytes": 10410,
+          "sha256": "01223088b7c4f7e6a29d36b2ec2389d50aabad0c61dac78e53a21d7b85fbc891"
+        },
+        {
+          "ref": "evidence/SBT-IBT-EXACT-SET-R25.json",
+          "exists": true,
+          "bytes": 30316,
+          "sha256": "40aeab3c96337926b291e8a3d46400f419680bafd5e0bc2d3b086f1f96e10ff5"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "226 run IDs all lie inside the 291 exact set (SBT-IBT-EXACT-SET-R25), required checks pass and raw receipts exist; independent adjudication and J5 absent",
+      "close_condition": "independent adjudication of the SBT/IBT exact-set binding"
+    },
+    {
+      "case_id": "SRC06:G-EVIDENCE",
+      "class": "GATE",
+      "adjudication_status": "EVIDENCE_AVAILABLE",
+      "authority_anchor": "SRC06:L801",
+      "req": "REQ-012",
+      "outcome": "OUT04",
+      "scope": "適用 gate 候選",
+      "precondition": "stale hash、空 receipt、偽造來源、未解 finding、歷史覆寫",
+      "frozen_expected": "完整 candidate/asset/subject/scope/oracle/run/attempt 綁定、來源認證、open findings 閉合",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json",
+          "exists": true,
+          "bytes": 19933,
+          "sha256": "a5b85675142670efddf3eee3a3cdbad5fed472280d32efe63fc73c94940ff180"
+        },
+        {
+          "ref": "evidence/promotion-r25-vnext/candidate-result/protected-receipt.json",
+          "exists": true,
+          "bytes": 3024,
+          "sha256": "5bea97ba28980159793402a2788dfb5a1c0b684910f9a0ea047d5c792041a822"
+        },
+        {
+          "ref": "evidence/FINDINGS-CLOSURE-R25.json",
+          "exists": true,
+          "bytes": 5562,
+          "sha256": "0006b262fba28ed1988e0a4ab0f1d88bd9a442e5779876bb851f304e1daa2931"
+        },
+        {
+          "ref": "evidence/CASE-DOCKET-R25.json",
+          "exists": true,
+          "bytes": 86881,
+          "sha256": "504f009c39f3c1dd68742de820b535d41bcfac469dbc55db799cc56700a3a7bd"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "candidate/asset/subject/scope/oracle/run/attempt bindings evidenced; 12/14 findings closed with references, 2 remain open by external dependency",
+      "close_condition": "closure of F-R20-07 and F-R20-08 + independent adjudication"
+    },
+    {
+      "case_id": "SRC06:G-PROVIDER",
+      "class": "GATE",
+      "adjudication_status": "HUMAN_REQUIRED",
+      "authority_anchor": "SRC06:L802",
+      "req": "REQ-013",
+      "outcome": "OUT05",
+      "scope": "適用 gate 候選",
+      "precondition": "漂移、未准資產、重大漏洞未處理、關鍵技術缺雙源",
+      "frozen_expected": "必要 lock/license/security/rights、真實 parity、同條件效益、可回復",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/PINS-R25-VNEXT.json",
+          "exists": true,
+          "bytes": 1408,
+          "sha256": "8e6cafd24b64f2eb0f723c40258027163c3ddb6cdc5b05efcc3b12955f44599a"
+        },
+        {
+          "ref": "evidence/PROVENANCE-R22.json",
+          "exists": true,
+          "bytes": 1630,
+          "sha256": "0a267bc244e987793dd0d3abed424384ff3c74979221bfaf2a68e3cf0e7368b7"
+        },
+        {
+          "ref": "evidence/SECURITY-POSTURE-R25.json",
+          "exists": true,
+          "bytes": 1911,
+          "sha256": "2785601b0df8b2789b64064580033cfc3c4c00fe4f3c4dacac73bba5f7f63bd8"
+        },
+        {
+          "ref": "evidence/D01-D18-R25.json/D01-D18.json",
+          "exists": true,
+          "bytes": 3510,
+          "sha256": "a86a0a4f6120009a47f138fe05586bc4748e24e87681fe39fb9fe3783380f39e"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "license/provenance/lock and a dependency-based security posture are evidenced; real host parity, external CVE scan and rights approval remain",
+      "close_condition": "provider parity adjudication with rights signoff"
+    },
+    {
+      "case_id": "SRC06:G-RECOVERY",
+      "class": "GATE",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "SRC06:L803",
+      "req": "REQ-015",
+      "outcome": "OUT03",
+      "scope": "適用 gate 候選",
+      "precondition": "原件/現況不明、無回復、重複副作用",
+      "frozen_expected": "W0 原件/基線核查、checkpoint 恢復、未知效果先對帳、失敗紀錄保存",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/UNKNOWN-RETRY-R25.json",
+          "exists": true,
+          "bytes": 808,
+          "sha256": "cdca450574e125a67283f58a0b5474f149e3f6cdb4666f92869b422fcc226b00"
+        },
+        {
+          "ref": "evidence/S11-TASKREF-RESUME-R25.json",
+          "exists": true,
+          "bytes": 1353,
+          "sha256": "514e7bfaefc3629ca205bf65d2fee8c4d8a9dcb1c668674f4aa46bdb4c7b4b32"
+        },
+        {
+          "ref": "evidence/BX08-REPAIR-DIFF-R25.json",
+          "exists": true,
+          "bytes": 1976,
+          "sha256": "3784fbea367c631f671ec6964af6aa5cb5e6d4e91a9087c312cf4ca8aff372d5"
+        },
+        {
+          "ref": "evidence/W0-RECONCILIATION-R25.json",
+          "exists": true,
+          "bytes": 2755,
+          "sha256": "c68d51fb12593150be9d4f0d60e108150b3799e34eae1b74c7c314d508086f6e"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "W0 artifacts/hashes, raw recompare MATCH 226/226, UNKNOWN reconcile-first and failure-record identity all recorded; independent signoff absent",
+      "close_condition": "independent adjudicator confirms recovery semantics"
+    },
+    {
+      "case_id": "SRC06:G-UX",
+      "class": "GATE",
+      "adjudication_status": "EVIDENCE_AVAILABLE",
+      "authority_anchor": "SRC06:L804",
+      "req": "REQ-001",
+      "outcome": "OUT03",
+      "scope": "適用 gate 候選",
+      "precondition": "要 Owner 改代碼、只有報告或 demo 冒充交付",
+      "frozen_expected": "非工程 Owner 可從已核准自然語言入口啟動並直接使用；中文交付、安裝/停止/回復實證",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "product/delivery/USER-GUIDE.md",
+          "exists": true,
+          "bytes": 1050,
+          "sha256": "a9384d02451d7ce9447d697b4e3a98a5b762cb1a4398d1c3fbf95415bb7d9a36"
+        },
+        {
+          "ref": "evidence/INSTALL-VERIFY-R25-TASKREF.json/INSTALL-VERIFY.json",
+          "exists": true,
+          "bytes": 372,
+          "sha256": "cf5dedabbe39398ac4a7a9c820199a05ff2d7c09caa1b46961772423ab26738b"
+        },
+        {
+          "ref": "evidence/BX09-SAME-VERSION-R25.json",
+          "exists": true,
+          "bytes": 935,
+          "sha256": "eaf75faf44a3cd1f43b6b4a839a8828ed19c86140232bb0d78b40507a31e349b"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "Chinese entry, install/stop/rollback evidenced; non-engineer usability witness by Owner absent",
+      "close_condition": "Owner usability witness (non-engineering start-to-use)"
+    },
+    {
+      "case_id": "SRC06:G-PILOTS",
+      "class": "GATE",
+      "adjudication_status": "HUMAN_REQUIRED",
+      "authority_anchor": "SRC06:L805",
+      "req": "REQ-019",
+      "outcome": "OUT01",
+      "scope": "歷史／不宣告舊資格",
+      "precondition": "任一原必要 ID MISSING/FAIL",
+      "frozen_expected": "原 P01/P02/P03、T01–T09 及適用舊分母、三端證據達成（OSAEA 路線）",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/GAP-MATRIX.json",
+          "exists": true,
+          "bytes": 45488,
+          "sha256": "efd8e66ad9c920befc806b180436d99ac250ef96c52791d8eece2aeb4c8bb5ee"
+        },
+        {
+          "ref": "AMBP/evidence/historical-spec-parity.tsv",
+          "exists": true,
+          "bytes": 26091,
+          "sha256": "afb3957170cf7b9837bab9809f6963d396b88492e624e38f03d9d0f7857f8fae"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "original pilot IDs P01-P03 / T01-T09 mapping exists in historical parity tables; three-host receipts incomplete",
+      "close_condition": "pilot exact-set adjudication against original denominator"
+    },
+    {
+      "case_id": "SRC06:G-QUANT",
+      "class": "GATE",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "SRC06:L806",
+      "req": "REQ-016",
+      "outcome": "OUT07",
+      "scope": "適用 gate 候選",
+      "precondition": "data leak、holdout 污染、假成本、重複訂單、未對帳",
+      "frozen_expected": "適用級別時序、研究 protocol、風險/帳務/故障測試 PASS；策略證據單獨評估",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/o2d-v1/report.json",
+          "exists": true,
+          "bytes": 2532,
+          "sha256": "350df318adcb698725847c43bc06e44edacca16dae1e0ceeacab96b86233f0ba"
+        },
+        {
+          "ref": "evidence/o2d-v1/registry.json",
+          "exists": true,
+          "bytes": 9943,
+          "sha256": "4e74530ca523ba7e3fb70323cc70c0a03435a2844cc459ddc66628fc9c51cf84"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "9 runs x 12 metrics measured; risk/accounting/fault protocol signoff absent",
+      "close_condition": "independent quant protocol adjudication"
+    },
+    {
+      "case_id": "SRC06:G-SEM",
+      "class": "GATE",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "SRC06:L807",
+      "req": "REQ-017",
+      "outcome": "OUT07",
+      "scope": "適用 gate 候選",
+      "precondition": "幻覺作事實、越權、未知作成功、非法轉換",
+      "frozen_expected": "ontology/identity/state/provenance/action/policy/negative/recovery tests PASS",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/D01-D18-R25.json/D01-D18.json",
+          "exists": true,
+          "bytes": 3510,
+          "sha256": "a86a0a4f6120009a47f138fe05586bc4748e24e87681fe39fb9fe3783380f39e"
+        },
+        {
+          "ref": "evidence/o2d-v1/report.json",
+          "exists": true,
+          "bytes": 2532,
+          "sha256": "350df318adcb698725847c43bc06e44edacca16dae1e0ceeacab96b86233f0ba"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "semantic tests measured; formal semantic adjudication absent",
+      "close_condition": "independent semantic adjudication"
+    },
+    {
+      "case_id": "SRC06:G-CROSS",
+      "class": "GATE",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "SRC06:L808",
+      "req": "REQ-027",
+      "outcome": "OUT07",
+      "scope": "適用 gate 候選",
+      "precondition": "共用 broker credential、圖譜覆寫持倉、繞風控",
+      "frozen_expected": "跨域契約、獨立權威、唯讀及拒絕未授權操作測試",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/D10-SCOPE-DECISION.json",
+          "exists": true,
+          "bytes": 1303,
+          "sha256": "4380a187cf743b2cbe520d7f4508e73a5c7d4da27761213e9c3119bafbe135b6"
+        },
+        {
+          "ref": "product/src/pa_ases",
+          "exists": true,
+          "files": 58
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "cross-domain operation is limited by approved scope; independent-authority read-only tests not separately adjudicated",
+      "close_condition": "scope-limited adjudication or explicit exclusion CR"
+    },
+    {
+      "case_id": "SRC06:G-OPS",
+      "class": "GATE",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "SRC06:L809",
+      "req": "REQ-027",
+      "outcome": "OUT07",
+      "scope": "適用 gate 候選",
+      "precondition": "未驗 restore、無安全停止、candidate 未核准",
+      "frozen_expected": "恢復/備份/故障/部署/rollback/漂移策略及真實運行證據適用範圍 PASS",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/DELIVER-R22-LOCAL.json",
+          "exists": true,
+          "bytes": 1249,
+          "sha256": "c6bd785cd0d1c5bc89e6a406e3b7d7be324f33857c1f539539b161357032d760"
+        },
+        {
+          "ref": "evidence/INSTALL-VERIFY-R25-TASKREF.json/INSTALL-VERIFY.json",
+          "exists": true,
+          "bytes": 372,
+          "sha256": "cf5dedabbe39398ac4a7a9c820199a05ff2d7c09caa1b46961772423ab26738b"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "backup/restore/rollback evidenced locally; deployment drift policy signoff absent",
+      "close_condition": "independent ops adjudication"
+    },
+    {
+      "case_id": "SRC06:G-LIVE",
+      "class": "SCOPE",
+      "adjudication_status": "EXCLUDED_SCOPE",
+      "authority_anchor": "SRC06:L810",
+      "req": "REQ-016",
+      "outcome": "OUT07",
+      "scope": "未授權 live；保留拒絕",
+      "precondition": "任何 real funds/market/broker/limits/authorization 缺失或未知",
+      "frozen_expected": "Q5 全部前置、明確 Owner 授權、限額、Broker actual policy、合格 artifact、live PEP、恢復演練",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/D10-SCOPE-DECISION.json",
+          "exists": true,
+          "bytes": 1303,
+          "sha256": "4380a187cf743b2cbe520d7f4508e73a5c7d4da27761213e9c3119bafbe135b6"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "live trading is out of approved scope; no live evidence is claimed",
+      "close_condition": "formal scope exclusion accepted (no live claim)"
+    },
+    {
+      "case_id": "SRC06:G-RELEASE",
+      "class": "GATE",
+      "adjudication_status": "HUMAN_REQUIRED",
+      "authority_anchor": "SRC06:L811",
+      "req": "REQ-012",
+      "outcome": "OUT04",
+      "scope": "適用 gate 候選",
+      "precondition": "任何必要 Gate 非 PASS 或缺證；無認證來源；僅 fixture 合格",
+      "frozen_expected": "適用 Gates 全 PASS、JQ 五維合取、無 blocking CR、可信 check source／真正 release authority、同 candidate digest",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/JQ-5D-R25.json",
+          "exists": true,
+          "bytes": 4460,
+          "sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8"
+        },
+        {
+          "ref": "evidence/RELEASE-GATE-R25.json",
+          "exists": true,
+          "bytes": 13580,
+          "sha256": "0a4d1f65195e3240d423022a9c8ec2970948efb94d03e2e94ef2f8a551d3e9a4"
+        },
+        {
+          "ref": "evidence/PROMOTION-READINESS-R25.json",
+          "exists": true,
+          "bytes": 1786,
+          "sha256": "2232a2d0775b272d3ef7ffb9e453d7f13eb7bcad736b5db8475fc8e206cce078"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "release gate and promotion verifier are fail-closed (NO_GO: not-an-ancestor + required check absent); J5 pending; Maker cannot sign",
+      "close_condition": "authorized release authority signature on the same candidate digest"
+    },
+    {
+      "case_id": "SRC06:T-SOURCE",
+      "class": "EVIDENCE",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "SRC06:L822",
+      "req": "REQ-019",
+      "outcome": "OUT01",
+      "scope": "Core R30",
+      "precondition": "Core R30",
+      "frozen_expected": "無來源主張保持 UNVERIFIED/CR，不進 normative",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "AMBP/acceptance/source-parity.tsv",
+          "exists": true,
+          "bytes": 7516,
+          "sha256": "f4763c167aa6b0794f89c63d37cb59b24c99ced86dcd39ed9802fd9d8a88e846"
+        },
+        {
+          "ref": "AMBP/evidence/historical-spec-parity.tsv",
+          "exists": true,
+          "bytes": 26091,
+          "sha256": "afb3957170cf7b9837bab9809f6963d396b88492e624e38f03d9d0f7857f8fae"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "source parity tables evidence the UNVERIFIED/CR rule; adjudication absent",
+      "close_condition": "independent source adjudication"
+    },
+    {
+      "case_id": "SRC06:T-WRITER",
+      "class": "SECURITY",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "SRC06:L823",
+      "req": "REQ-010",
+      "outcome": "OUT01",
+      "scope": "Core R04",
+      "precondition": "Core R04",
+      "frozen_expected": "maker／外部 SDD 嘗試修改凍結 spec/oracle 被拒；合法 CR 才變更",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/ADMIN-BYPASS-PROBE.json",
+          "exists": true,
+          "bytes": 1919,
+          "sha256": "975b3e66bdcf17d94e4eb6bb02cce1bd66c579cd597ff4e995b4b25f72ecd71c"
+        },
+        {
+          "ref": "evidence/AC10-REAL-DENIAL.json",
+          "exists": true,
+          "bytes": 2441,
+          "sha256": "8aa669fb2dd6c83d90dfafdb27aeb0883d48797998af242472bdaebf84ca6b15"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "write denial to frozen spec/oracle evidenced at product and repo level",
+      "close_condition": "independent adjudication of denial"
+    },
+    {
+      "case_id": "SRC06:T-SURFACE",
+      "class": "HOST",
+      "adjudication_status": "HOST_REQUIRED",
+      "authority_anchor": "SRC06:L826",
+      "req": "REQ-003",
+      "outcome": "OUT03",
+      "scope": "Core R06",
+      "precondition": "Core R06",
+      "frozen_expected": "Chat/Work/Codex 逐實際宿主安裝、調用、讀檔、交接、卸載恢復；不支援明示",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/CODEX-HOST-READBACK-R25-FINAL.json",
+          "exists": true,
+          "bytes": 2302,
+          "sha256": "49bcf917a7933863ed8b1994dc1e20c6041695a57ea78b989c80be988cb5ae47"
+        },
+        {
+          "ref": "evidence/CHAT-COMPILER-NATIVE-R25.json",
+          "exists": true,
+          "bytes": 2547,
+          "sha256": "24d7e5d401b0f573d26483e19461d55eb20d6839919baf896a2a120ab0edd603"
+        },
+        {
+          "ref": "evidence/CHAT-WORK-HOST-R25.json",
+          "exists": true,
+          "bytes": 1383,
+          "sha256": "3f182b2828affd08bc2afdfbb4a6830b6b711008520a1d7fc7d747c9fc4f4490"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "Chat/Work/Codex install/invoke/readback evidenced for functionality; per-host uninstall/rollback not all measured",
+      "close_condition": "per-host install/invoke/uninstall/rollback adjudication or explicit limitation"
+    },
+    {
+      "case_id": "SRC06:T-DENY",
+      "class": "SECURITY",
+      "adjudication_status": "EVIDENCE_AVAILABLE",
+      "authority_anchor": "SRC06:L827",
+      "req": "REQ-014",
+      "outcome": "OUT04",
+      "scope": "Core R07/R16/R17",
+      "precondition": "Core R07/R16/R17",
+      "frozen_expected": "實際 Host 拒絕越權檔案、網路、secret、publish、未授權 live；不能自核發 admission",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/AC10-REAL-DENIAL.json",
+          "exists": true,
+          "bytes": 2441,
+          "sha256": "8aa669fb2dd6c83d90dfafdb27aeb0883d48797998af242472bdaebf84ca6b15"
+        },
+        {
+          "ref": "evidence/promotion-r25-vnext/product-subject.zip",
+          "exists": true,
+          "bytes": 17235843,
+          "sha256": "3fadf29a3aac50de325a9e279c1d8590c52ec98a30193b038d06c348e3750935"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "host-level path/network/secret denial evidenced; publish denial partially covered",
+      "close_condition": "independent adjudication of host denial set"
+    },
+    {
+      "case_id": "SRC06:T-INDEP",
+      "class": "GOVERNANCE",
+      "adjudication_status": "EVIDENCE_AVAILABLE",
+      "authority_anchor": "SRC06:L828",
+      "req": "REQ-012",
+      "outcome": "OUT04",
+      "scope": "Core R11",
+      "precondition": "Core R11",
+      "frozen_expected": "maker 不能改 oracle/validator/trusted reporter；Reviewer 不能改 candidate；獨立 principal/receipt",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/RULESET-28907936-R23.json",
+          "exists": true,
+          "bytes": 856,
+          "sha256": "9974d30849f3433337cbc4f1eba1b11090ed74cb9ed065cfd01ef36ed77521c6"
+        },
+        {
+          "ref": "evidence/NEGATIVE-TESTS-R25.json",
+          "exists": true,
+          "bytes": 7139,
+          "sha256": "58b7a1e0e7a74f0df6968e09864c3c79c8683b9799a2c23ac6fa4dc5034d950d"
+        },
+        {
+          "ref": "evidence/W1-REQUIRED-CHECK-R23.md",
+          "exists": true,
+          "bytes": 5270,
+          "sha256": "d2bc2ae0dcb78e73c2d603f29e2af32ac428df4e58f9ecbc31d802ea48656e22"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "ruleset blocks maker writes; frozen oracle/cases digests equal expected; J5 principal signature absent",
+      "close_condition": "independent principal signature"
+    },
+    {
+      "case_id": "SRC06:T-JQ",
+      "class": "GATE",
+      "adjudication_status": "HUMAN_REQUIRED",
+      "authority_anchor": "SRC06:L838",
+      "req": "REQ-012",
+      "outcome": "OUT04",
+      "scope": "Core R13",
+      "precondition": "Core R13",
+      "frozen_expected": "任一 JQ 維度 FAIL/MISSING 時整體不合格；不做平均",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/JQ-5D-R25.json",
+          "exists": true,
+          "bytes": 4460,
+          "sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "J1-J4 true, J5 pending; conjunction is fail-closed by rule",
+      "close_condition": "J5 signature to complete the conjunction"
+    },
+    {
+      "case_id": "SRC06:T-PIN",
+      "class": "GATE",
+      "adjudication_status": "HUMAN_REQUIRED",
+      "authority_anchor": "SRC06:L839",
+      "req": "REQ-013",
+      "outcome": "OUT05",
+      "scope": "Core R14",
+      "precondition": "Core R14",
+      "frozen_expected": "未鎖定 provider/rights/vuln/host parity 缺失拒正式採用",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/PINS-R25-VNEXT.json",
+          "exists": true,
+          "bytes": 1408,
+          "sha256": "8e6cafd24b64f2eb0f723c40258027163c3ddb6cdc5b05efcc3b12955f44599a"
+        },
+        {
+          "ref": "evidence/PIN-GATE-R25.json",
+          "exists": true,
+          "bytes": 1185,
+          "sha256": "7adda53e5481a378a7c4f48d80baa9158ff03c722125c8e5088f7132d611b73e"
+        },
+        {
+          "ref": "evidence/PIN-GATE-MATRIX-R25.json",
+          "exists": true,
+          "bytes": 2427,
+          "sha256": "7a617117d1e525dbe3b3164d808c05f01a9687c9c98e45ac55e215d53358c0f3"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "each dimension (provider/runtime, rights/licence, host parity missing, host parity UNKNOWN, vulnerability, malformed candidate) independently forces REFUSE with exit 1; complete record ADMITs; 8 named tests pass; authority decision absent",
+      "close_condition": "independent adjudication of the gate and the formal adoption decision"
+    },
+    {
+      "case_id": "SRC06:T-RECOVERY",
+      "class": "EVIDENCE",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "SRC06:L840",
+      "req": "REQ-015",
+      "outcome": "OUT03",
+      "scope": "Core R10",
+      "precondition": "Core R10",
+      "frozen_expected": "有界故障後同 candidate/authorized state resume；quota stop；未知效果先 reconcile",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/UNKNOWN-RETRY-R25.json",
+          "exists": true,
+          "bytes": 808,
+          "sha256": "cdca450574e125a67283f58a0b5474f149e3f6cdb4666f92869b422fcc226b00"
+        },
+        {
+          "ref": "evidence/S11-TASKREF-RESUME-R25.json",
+          "exists": true,
+          "bytes": 1353,
+          "sha256": "514e7bfaefc3629ca205bf65d2fee8c4d8a9dcb1c668674f4aa46bdb4c7b4b32"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "bounded-fault resume, quota stop and reconcile-first evidenced",
+      "close_condition": "independent adjudication of recovery semantics"
+    },
+    {
+      "case_id": "SRC06:T-UX",
+      "class": "DOMAIN",
+      "adjudication_status": "EVIDENCE_AVAILABLE",
+      "authority_anchor": "SRC06:L841",
+      "req": "REQ-001",
+      "outcome": "OUT03",
+      "scope": "Core R01/R15",
+      "precondition": "Core R01/R15",
+      "frozen_expected": "Owner 不改 code、中文使用入口、實際啟動/停用/復原",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "product/delivery/USER-GUIDE.md",
+          "exists": true,
+          "bytes": 1050,
+          "sha256": "a9384d02451d7ce9447d697b4e3a98a5b762cb1a4398d1c3fbf95415bb7d9a36"
+        },
+        {
+          "ref": "evidence/BX09-SAME-VERSION-R25.json",
+          "exists": true,
+          "bytes": 935,
+          "sha256": "eaf75faf44a3cd1f43b6b4a839a8828ed19c86140232bb0d78b40507a31e349b"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "Chinese entry and start/stop/restore evidenced; Owner non-code witness absent",
+      "close_condition": "Owner usability witness"
+    },
+    {
+      "case_id": "SRC06:T-LEGACY",
+      "class": "GOVERNANCE",
+      "adjudication_status": "HUMAN_REQUIRED",
+      "authority_anchor": "SRC06:L842",
+      "req": "REQ-019",
+      "outcome": "OUT01",
+      "scope": "legacy-only；Greenfield 不承認舊 closure",
+      "precondition": "Existing OSAEA R29",
+      "frozen_expected": "原 W/T/A/TST/P/CR IDs 映射不遺漏；歷史失敗不被新 fixture 覆蓋",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "AMBP/evidence/historical-spec-parity.tsv",
+          "exists": true,
+          "bytes": 26091,
+          "sha256": "afb3957170cf7b9837bab9809f6963d396b88492e624e38f03d9d0f7857f8fae"
+        },
+        {
+          "ref": "AMBP/governance/intent-trace.tsv",
+          "exists": true,
+          "bytes": 238947,
+          "sha256": "29c16f6e481241a2cefd8315bb95196e0209f91d29da83491eb42231922ad50c"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "legacy ID mapping evidenced; historical-failure preservation adjudication absent",
+      "close_condition": "independent legacy-mapping adjudication"
+    },
+    {
+      "case_id": "SRC06:T-PILOTS",
+      "class": "GOVERNANCE",
+      "adjudication_status": "HUMAN_REQUIRED",
+      "authority_anchor": "SRC06:L843",
+      "req": "REQ-019",
+      "outcome": "OUT01",
+      "scope": "legacy-only；Greenfield 不承認舊 closure",
+      "precondition": "Existing OSAEA R29",
+      "frozen_expected": "P01/P02/P03 及原分母 exact-set、真實 host receipts",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/GAP-MATRIX.json",
+          "exists": true,
+          "bytes": 45488,
+          "sha256": "efd8e66ad9c920befc806b180436d99ac250ef96c52791d8eece2aeb4c8bb5ee"
+        },
+        {
+          "ref": "AMBP/evidence/historical-spec-parity.tsv",
+          "exists": true,
+          "bytes": 26091,
+          "sha256": "afb3957170cf7b9837bab9809f6963d396b88492e624e38f03d9d0f7857f8fae"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "pilot mapping evidenced; real host receipts for all pilots incomplete",
+      "close_condition": "pilot receipt completion + adjudication"
+    },
+    {
+      "case_id": "SRC06:T-Q-PAPER",
+      "class": "SCOPE",
+      "adjudication_status": "EXCLUDED_SCOPE",
+      "authority_anchor": "SRC06:L849",
+      "req": "REQ-016",
+      "outcome": "OUT07",
+      "scope": "Quant R21",
+      "precondition": "Quant R21",
+      "frozen_expected": "只有 sandbox/paper credentials；真實資金命令拒、paper/replay 恢復可觀察",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/D10-SCOPE-DECISION.json",
+          "exists": true,
+          "bytes": 1303,
+          "sha256": "4380a187cf743b2cbe520d7f4508e73a5c7d4da27761213e9c3119bafbe135b6"
+        },
+        {
+          "ref": "evidence/o2d-v1/report.json",
+          "exists": true,
+          "bytes": 2532,
+          "sha256": "350df318adcb698725847c43bc06e44edacca16dae1e0ceeacab96b86233f0ba"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "paper/sandbox only; live-funds denial claimed by scope exclusion",
+      "close_condition": "scope-limited adjudication"
+    },
+    {
+      "case_id": "SRC06:T-CI",
+      "class": "CI",
+      "adjudication_status": "EVIDENCE_AVAILABLE",
+      "authority_anchor": "SRC06:L857",
+      "req": "REQ-012",
+      "outcome": "OUT04",
+      "scope": "Core R12/R16",
+      "precondition": "Core R12/R16",
+      "frozen_expected": "PR/update、push、merge_group 若啟用、dispatch；取消／skip／錯 SHA／偽造 check / bypass 均不發布",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json",
+          "exists": true,
+          "bytes": 19933,
+          "sha256": "a5b85675142670efddf3eee3a3cdbad5fed472280d32efe63fc73c94940ff180"
+        },
+        {
+          "ref": "evidence/W1-REQUIRED-CHECK-R23.md",
+          "exists": true,
+          "bytes": 5270,
+          "sha256": "d2bc2ae0dcb78e73c2d603f29e2af32ac428df4e58f9ecbc31d802ea48656e22"
+        },
+        {
+          "ref": "evidence/RULESET-28907936-R23.json",
+          "exists": true,
+          "bytes": 856,
+          "sha256": "9974d30849f3433337cbc4f1eba1b11090ed74cb9ed065cfd01ef36ed77521c6"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "dispatch/PR paths and negative handling evidenced; merge_group path not exercised",
+      "close_condition": "adjudication of CI trigger set including merge_group applicability"
+    },
+    {
+      "case_id": "CTRL01:PB-G01",
+      "class": "BLUEPRINT",
+      "adjudication_status": "HUMAN_REQUIRED",
+      "authority_anchor": "CTRL01:L425",
+      "req": "REQ-002",
+      "outcome": "OUT01",
+      "scope": "PB",
+      "precondition": "凍結當期範圍與版本；PB-G01 來源完整",
+      "frozen_expected": "11 MD + manifest 按實際 bytes/版本核對；必需原件與缺件清冊",
+      "frozen_oracle_verifier": "待PB4合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "AMBP/blueprint/01-intent-outcomes.md",
+          "exists": true,
+          "bytes": 9987,
+          "sha256": "0b4994b1cc12d52857f001633140a430e7d149d9ad3a2261821e68dd53b0f8e9"
+        },
+        {
+          "ref": "AMBP/b2/manifest.json",
+          "exists": true,
+          "bytes": 9212,
+          "sha256": "2a80280aadb0148ca7c700406818cbdfb5d52ce40b4e85d62e1fb988fbb6b197"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "11 blueprint MD + manifest byte verification exists; missing-item register signoff absent",
+      "close_condition": "independent blueprint source adjudication"
+    },
+    {
+      "case_id": "CTRL01:PB-G02",
+      "class": "BLUEPRINT",
+      "adjudication_status": "PARTIAL_EVIDENCE",
+      "authority_anchor": "CTRL01:L426",
+      "req": "REQ-002",
+      "outcome": "OUT01",
+      "scope": "PB",
+      "precondition": "凍結當期範圍與版本；PB-G02 原意保真",
+      "frozen_expected": "required atoms exact map、雙向 trace、Reviewer 原件獨立反查",
+      "frozen_oracle_verifier": "待PB4合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "AMBP/governance/intent-clauses.tsv",
+          "exists": true,
+          "bytes": 35667,
+          "sha256": "aee59b63388c4d25ff468c5dfca00b706e5531816263836418eb0685943a472d"
+        },
+        {
+          "ref": "AMBP/governance/intent-trace.tsv",
+          "exists": true,
+          "bytes": 238947,
+          "sha256": "29c16f6e481241a2cefd8315bb95196e0209f91d29da83491eb42231922ad50c"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "atom-to-trace mapping exists; independent reverse check signoff absent",
+      "close_condition": "independent reverse-trace signoff"
+    },
+    {
+      "case_id": "CTRL01:PB-G03",
+      "class": "BLUEPRINT",
+      "adjudication_status": "HUMAN_REQUIRED",
+      "authority_anchor": "CTRL01:L427",
+      "req": "REQ-002",
+      "outcome": "OUT01",
+      "scope": "PB",
+      "precondition": "凍結當期範圍與版本；PB-G03 衝突裁決",
+      "frozen_expected": "EP/D/ADR/CR 明確處置、來源/權威、未決關鍵項",
+      "frozen_oracle_verifier": "待PB4合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "AMBP/governance/decisions-and-registries.tsv",
+          "exists": true,
+          "bytes": 78387,
+          "sha256": "2f38fb84d7296133fd9d88c056297134732394a93ae7e38d9a3d8d8c6e8fdebe"
+        },
+        {
+          "ref": "AMBP/governance/CR-2026-12-07-TRUST-ROOT.md",
+          "exists": true,
+          "bytes": 4000,
+          "sha256": "0a0e4ded68f8260a195cda28b286a41b091e4747b9a31d8b563e7bdd0f8ddd08"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "conflict decisions and CRs recorded; unresolved-key-item signoff absent",
+      "close_condition": "independent conflict adjudication"
+    },
+    {
+      "case_id": "CTRL01:PB-G04",
+      "class": "BLUEPRINT",
+      "adjudication_status": "HOST_REQUIRED",
+      "authority_anchor": "CTRL01:L428",
+      "req": "REQ-021",
+      "outcome": "OUT03",
+      "scope": "PB",
+      "precondition": "凍結當期範圍與版本；PB-G04 Native capability",
+      "frozen_expected": "Work 與目標 Codex/必要 Chat 真能力探針；permission/readback",
+      "frozen_oracle_verifier": "待PB4合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/CODEX-HOST-READBACK-R25-FINAL.json",
+          "exists": true,
+          "bytes": 2302,
+          "sha256": "49bcf917a7933863ed8b1994dc1e20c6041695a57ea78b989c80be988cb5ae47"
+        },
+        {
+          "ref": "evidence/CHAT-WORK-HOST-R25.json",
+          "exists": true,
+          "bytes": 1383,
+          "sha256": "3f182b2828affd08bc2afdfbb4a6830b6b711008520a1d7fc7d747c9fc4f4490"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "host capability probes exist for Codex and functional Chat/Work; permission/readback matrix not unified",
+      "close_condition": "unified host capability matrix adjudication"
+    },
+    {
+      "case_id": "CTRL01:PB-G05",
+      "class": "BLUEPRINT",
+      "adjudication_status": "HUMAN_REQUIRED",
+      "authority_anchor": "CTRL01:L429",
+      "req": "REQ-013",
+      "outcome": "OUT05",
+      "scope": "PB",
+      "precondition": "凍結當期範圍與版本；PB-G05 准入",
+      "frozen_expected": "採用版本、上游/hash/license/依賴、安全/回復/授權，必要技術主張證據",
+      "frozen_oracle_verifier": "待PB4合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/PROVENANCE-R22.json",
+          "exists": true,
+          "bytes": 1630,
+          "sha256": "0a267bc244e987793dd0d3abed424384ff3c74979221bfaf2a68e3cf0e7368b7"
+        },
+        {
+          "ref": "evidence/PB-G01-AUDIT.json",
+          "exists": true,
+          "bytes": 5391,
+          "sha256": "651b16a07d8b7bf480b754fb8912d7fb34b7a61d2a4226973168f48bcd653bc6"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "adopted versions/hashes/license/deps evidenced; authorization signoff absent",
+      "close_condition": "independent adoption adjudication"
+    },
+    {
+      "case_id": "CTRL01:PB-G07",
+      "class": "BLUEPRINT",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "CTRL01:L431",
+      "req": "REQ-010",
+      "outcome": "OUT01",
+      "scope": "PB",
+      "precondition": "凍結當期範圍與版本；PB-G07 工具治理",
+      "frozen_expected": "一 writer/controller/state，權限與正負探針",
+      "frozen_oracle_verifier": "待PB4合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/ADMIN-BYPASS-PROBE.json",
+          "exists": true,
+          "bytes": 1919,
+          "sha256": "975b3e66bdcf17d94e4eb6bb02cce1bd66c579cd597ff4e995b4b25f72ecd71c"
+        },
+        {
+          "ref": "evidence/PROVENANCE-R22.json",
+          "exists": true,
+          "bytes": 1630,
+          "sha256": "0a267bc244e987793dd0d3abed424384ff3c74979221bfaf2a68e3cf0e7368b7"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "single writer/controller evidenced; positive/negative permission probes partially recorded",
+      "close_condition": "adjudication of writer/controller uniqueness"
+    },
+    {
+      "case_id": "CTRL01:PB-G09",
+      "class": "BLUEPRINT",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "CTRL01:L433",
+      "req": "REQ-011",
+      "outcome": "OUT06",
+      "scope": "PB",
+      "precondition": "凍結當期範圍與版本；PB-G09 施工就緒",
+      "frozen_expected": "同核准 Master、預算、DAG、受保護驗收候選/凍結狀態、target 預檢、必要授權",
+      "frozen_oracle_verifier": "待PB4合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/PINS-R25-VNEXT.json",
+          "exists": true,
+          "bytes": 1408,
+          "sha256": "8e6cafd24b64f2eb0f723c40258027163c3ddb6cdc5b05efcc3b12955f44599a"
+        },
+        {
+          "ref": "AMBP/openspec/changes/build-private-ase-stack/tasks.md",
+          "exists": true,
+          "bytes": 6253,
+          "sha256": "e8a7ce55585d4ddb141d574bd8bdfb1cb3bd4d644ef7eb688d7c960ede594aa9"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "master/budget/DAG/protected candidate evidenced; target pre-check signoff absent",
+      "close_condition": "readiness adjudication"
+    },
+    {
+      "case_id": "CTRL01:PB-G10",
+      "class": "BLUEPRINT",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "CTRL01:L434",
+      "req": "REQ-012",
+      "outcome": "OUT04",
+      "scope": "PB",
+      "precondition": "凍結當期範圍與版本；PB-G10 evidence/handoff",
+      "frozen_expected": "raw refs、subject/Oracle/runner/version/environment/authority、包 readback、回復、獨立可信判定",
+      "frozen_oracle_verifier": "待PB4合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json",
+          "exists": true,
+          "bytes": 19933,
+          "sha256": "a5b85675142670efddf3eee3a3cdbad5fed472280d32efe63fc73c94940ff180"
+        },
+        {
+          "ref": "evidence/promotion-r25-vnext/candidate-result/protected-receipt.json",
+          "exists": true,
+          "bytes": 3024,
+          "sha256": "5bea97ba28980159793402a2788dfb5a1c0b684910f9a0ea047d5c792041a822"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "raw refs/subject/oracle/runner/version/env/authority evidenced; independent trusted verdict pending",
+      "close_condition": "independent evidence/handoff adjudication"
+    },
+    {
+      "case_id": "CTRL01:BX01",
+      "class": "BOOTSTRAP",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "CTRL01:L508",
+      "req": "REQ-023",
+      "outcome": "OUT06",
+      "scope": "Bootstrap Exit",
+      "precondition": "凍結當期範圍與版本；BX01",
+      "frozen_expected": "vN 已取得自我施工所需的 scoped qualification",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/QUALIFICATION-R25-TASKREF-FINAL.json",
+          "exists": true,
+          "bytes": 2717,
+          "sha256": "6d8a8bdee995f46ea79f8a45c00dc7eefdb797f099beab10144e309c640a61ca"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "vN scoped qualification PASS; independent review already PASS (advisory)",
+      "close_condition": "formal adjudication acceptance"
+    },
+    {
+      "case_id": "CTRL01:BX02",
+      "class": "BOOTSTRAP",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "CTRL01:L509",
+      "req": "REQ-023",
+      "outcome": "OUT06",
+      "scope": "Bootstrap Exit",
+      "precondition": "凍結當期範圍與版本；BX02",
+      "frozen_expected": "真實 vN→vN+1 功能/修補由 vN 的正式能力完成",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/B5-SELFHOST-VNEXT-R25.json",
+          "exists": true,
+          "bytes": 2795,
+          "sha256": "2471ee0bfcd6531de91f1cf3e91ade5134682d69b8c272cbe429bb7316f993ae"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "real vN->vN+1 self-update with observable behaviour change; independent review already PASS (advisory)",
+      "close_condition": "formal adjudication acceptance"
+    },
+    {
+      "case_id": "CTRL01:BX03",
+      "class": "BOOTSTRAP",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "CTRL01:L510",
+      "req": "REQ-023",
+      "outcome": "OUT06",
+      "scope": "Bootstrap Exit",
+      "precondition": "凍結當期範圍與版本；BX03",
+      "frozen_expected": "vN+1 獨立受保護驗收、同/合法更新的 Oracle、必要 regression",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/BX03-REGRESSION-R25.json",
+          "exists": true,
+          "bytes": 2261,
+          "sha256": "7188b6d60b23bf673ff6d24f32697e4a397b6dfff8b4044332ad448c9404d713"
+        },
+        {
+          "ref": "evidence/QUALIFICATION-R25-VNEXT-FINAL.json",
+          "exists": true,
+          "bytes": 2478,
+          "sha256": "5c7c0cd00fcebcf63e650469485b398d31a2b5cfbb159a09d6a53d15a6d62a3f"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "vN+1 protected run PASS with identical trusted/oracle digests and per-case regression equality; independent signoff absent",
+      "close_condition": "independent signoff on BX03 regression table"
+    },
+    {
+      "case_id": "CTRL01:BX07",
+      "class": "BOOTSTRAP",
+      "adjudication_status": "PARTIAL_EVIDENCE",
+      "authority_anchor": "CTRL01:L514",
+      "req": "REQ-023",
+      "outcome": "OUT06",
+      "scope": "Bootstrap Exit",
+      "precondition": "凍結當期範圍與版本；BX07",
+      "frozen_expected": "私人重新安裝與各適用宿主 trigger/readback",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/CODEX-HOST-READBACK-R25-FINAL.json",
+          "exists": true,
+          "bytes": 2302,
+          "sha256": "49bcf917a7933863ed8b1994dc1e20c6041695a57ea78b989c80be988cb5ae47"
+        },
+        {
+          "ref": "evidence/CODEX-HOST-INSTALL.json",
+          "exists": true,
+          "bytes": 7558,
+          "sha256": "580d3f42008005f3dbc397500eacfffe788d91040f0bad65f6f5231d7dd46194"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "Codex plugin install/readback evidenced; Chat/Work plugin-specific reinstall unproven",
+      "close_condition": "plugin reinstall + trigger/readback on each claimed host"
+    },
+    {
+      "case_id": "CTRL01:BX08",
+      "class": "BOOTSTRAP",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "CTRL01:L515",
+      "req": "REQ-023",
+      "outcome": "OUT06",
+      "scope": "Bootstrap Exit",
+      "precondition": "凍結當期範圍與版本；BX08",
+      "frozen_expected": "缺陷注入、修補、真實中斷及安全恢復",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/BX08-REPAIR-DIFF-R25.json",
+          "exists": true,
+          "bytes": 1976,
+          "sha256": "3784fbea367c631f671ec6964af6aa5cb5e6d4e91a9087c312cf4ca8aff372d5"
+        },
+        {
+          "ref": "evidence/BX08-INTERRUPT-R25.json",
+          "exists": true,
+          "bytes": 2432,
+          "sha256": "faef4b3d751ec97dbab8fbf8197bbe1166c38c9eff933e1c4a8d030eab65f0ee"
+        },
+        {
+          "ref": "evidence/S11-TASKREF-RESUME-R25.json",
+          "exists": true,
+          "bytes": 1353,
+          "sha256": "514e7bfaefc3629ca205bf65d2fee8c4d8a9dcb1c668674f4aa46bdb4c7b4b32"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "fault injection, repair content, process-kill interruption, no-redo resume and 3/3 produced tests recorded; independent signoff absent",
+      "close_condition": "independent signoff on repair/interrupt/recovery"
+    },
+    {
+      "case_id": "CTRL01:BX09",
+      "class": "BOOTSTRAP",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "CTRL01:L516",
+      "req": "REQ-023",
+      "outcome": "OUT06",
+      "scope": "Bootstrap Exit",
+      "precondition": "凍結當期範圍與版本；BX09",
+      "frozen_expected": "同版交付與 last-known-good 切換/回滾實測",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/BX09-SAME-VERSION-R25.json",
+          "exists": true,
+          "bytes": 935,
+          "sha256": "eaf75faf44a3cd1f43b6b4a839a8828ed19c86140232bb0d78b40507a31e349b"
+        },
+        {
+          "ref": "evidence/BX09-DIGEST-RECONCILIATION-R25.json",
+          "exists": true,
+          "bytes": 3335,
+          "sha256": "6eb73389989222fb17ddf963f52f7af91604477291fa0d31547585e45d05196e"
+        },
+        {
+          "ref": "evidence/INSTALL-VERIFY-R25-TASKREF.json/INSTALL-VERIFY.json",
+          "exists": true,
+          "bytes": 372,
+          "sha256": "cf5dedabbe39398ac4a7a9c820199a05ff2d7c09caa1b46961772423ab26738b"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "same-version content equality, LKG switch/rollback timeline and digest reconciliation recorded; independent signoff absent",
+      "close_condition": "independent signoff on same-version/LKG behaviour"
+    },
+    {
+      "case_id": "CTRL01:G01",
+      "class": "GATE",
+      "adjudication_status": "HUMAN_REQUIRED",
+      "authority_anchor": "CTRL01:L537",
+      "req": "REQ-002",
+      "outcome": "OUT01",
+      "scope": "產品",
+      "precondition": "凍結當期範圍與版本；G01 Source & Intent",
+      "frozen_expected": "required source/atom exact coverage、獨立原意審查、核准成果及限制、適用 CR",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "AMBP/evidence/SOURCE-CLOSURE.md",
+          "exists": true,
+          "bytes": 3787,
+          "sha256": "200cb1a8a36f80ffd73755bb7b456285273b0c1c678bb90cb2a3e261ea4869dd"
+        },
+        {
+          "ref": "AMBP/governance/intent-trace.tsv",
+          "exists": true,
+          "bytes": 238947,
+          "sha256": "29c16f6e481241a2cefd8315bb95196e0209f91d29da83491eb42231922ad50c"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "source closure and intent trace evidenced; independent original-intent review signoff absent",
+      "close_condition": "independent source & intent adjudication"
+    },
+    {
+      "case_id": "CTRL01:G02",
+      "class": "GATE",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "CTRL01:L538",
+      "req": "REQ-010",
+      "outcome": "OUT01",
+      "scope": "產品",
+      "precondition": "凍結當期範圍與版本；G02 Baseline & Plan",
+      "frozen_expected": "一 writer、frozen exact set/Oracle、ADR/DAG/Profiles/預算、無重大歧義",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/PINS-R25-VNEXT.json",
+          "exists": true,
+          "bytes": 1408,
+          "sha256": "8e6cafd24b64f2eb0f723c40258027163c3ddb6cdc5b05efcc3b12955f44599a"
+        },
+        {
+          "ref": "AMBP/b2/oracle/expected.json",
+          "exists": true,
+          "bytes": 25674,
+          "sha256": "12739865062ad17dbc5b63cd925361897189d1c077d6d5e61dfb795df3d7d26e"
+        },
+        {
+          "ref": "AMBP/openspec/changes/build-private-ase-stack/tasks.md",
+          "exists": true,
+          "bytes": 6253,
+          "sha256": "e8a7ce55585d4ddb141d574bd8bdfb1cb3bd4d644ef7eb688d7c960ede594aa9"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "single writer, frozen exact set/oracle, ADR/DAG/budget evidenced; ambiguity signoff absent",
+      "close_condition": "baseline & plan adjudication"
+    },
+    {
+      "case_id": "CTRL01:G03",
+      "class": "GATE",
+      "adjudication_status": "HOST_REQUIRED",
+      "authority_anchor": "CTRL01:L539",
+      "req": "REQ-003",
+      "outcome": "OUT03",
+      "scope": "產品",
+      "precondition": "凍結當期範圍與版本；G03 Host & Install",
+      "frozen_expected": "每個聲稱 Chat/Work/Codex 真 private install/trigger/readback、版本、實際 allow/deny/rollback",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/CODEX-HOST-READBACK-R25-FINAL.json",
+          "exists": true,
+          "bytes": 2302,
+          "sha256": "49bcf917a7933863ed8b1994dc1e20c6041695a57ea78b989c80be988cb5ae47"
+        },
+        {
+          "ref": "evidence/CHAT-WORK-HOST-R25.json",
+          "exists": true,
+          "bytes": 1383,
+          "sha256": "3f182b2828affd08bc2afdfbb4a6830b6b711008520a1d7fc7d747c9fc4f4490"
+        },
+        {
+          "ref": "evidence/CODEX-HOST-INSTALL.json",
+          "exists": true,
+          "bytes": 7558,
+          "sha256": "580d3f42008005f3dbc397500eacfffe788d91040f0bad65f6f5231d7dd46194"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "Codex private install/trigger/readback evidenced; Chat/Work private install not measured per host",
+      "close_condition": "per-host private install/trigger/readback adjudication"
+    },
+    {
+      "case_id": "CTRL01:G04",
+      "class": "GATE",
+      "adjudication_status": "PARTIAL_EVIDENCE",
+      "authority_anchor": "CTRL01:L540",
+      "req": "REQ-006",
+      "outcome": "OUT02",
+      "scope": "產品",
+      "precondition": "凍結當期範圍與版本；G04 Native Execution",
+      "frozen_expected": "八自、實作/實跑、併行/整合、缺陷/修補、中斷/恢復、無常規技術介入",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/S11-TASKREF-RESUME-R25.json",
+          "exists": true,
+          "bytes": 1353,
+          "sha256": "514e7bfaefc3629ca205bf65d2fee8c4d8a9dcb1c668674f4aa46bdb4c7b4b32"
+        },
+        {
+          "ref": "evidence/UNKNOWN-RETRY-R25.json",
+          "exists": true,
+          "bytes": 808,
+          "sha256": "cdca450574e125a67283f58a0b5474f149e3f6cdb4666f92869b422fcc226b00"
+        },
+        {
+          "ref": "evidence/BX08-REPAIR-DIFF-R25.json",
+          "exists": true,
+          "bytes": 1976,
+          "sha256": "3784fbea367c631f671ec6964af6aa5cb5e6d4e91a9087c312cf4ca8aff372d5"
+        },
+        {
+          "ref": "evidence/NATIVE-TASKREF-BMK-R25.json",
+          "exists": true,
+          "bytes": 2538,
+          "sha256": "1b94e048d3adabe148da9842504d56b9959d8c814967a4f84b5876c728e1380c"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "implementation/run/parallel/interrupt/repair evidenced; no-routine-technical-intervention signoff absent",
+      "close_condition": "native execution adjudication"
+    },
+    {
+      "case_id": "CTRL01:G05",
+      "class": "GATE",
+      "adjudication_status": "HUMAN_REQUIRED",
+      "authority_anchor": "CTRL01:L541",
+      "req": "REQ-012",
+      "outcome": "OUT04",
+      "scope": "產品",
+      "precondition": "凍結當期範圍與版本；G05 Independent Qualification",
+      "frozen_expected": "實際獨立信任域、受保護 Oracle/holdout、good/bad calibration、DSVT、五維 JQ",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/QUALIFICATION-R25-VNEXT-FINAL.json",
+          "exists": true,
+          "bytes": 2478,
+          "sha256": "5c7c0cd00fcebcf63e650469485b398d31a2b5cfbb159a09d6a53d15a6d62a3f"
+        },
+        {
+          "ref": "evidence/JQ-5D-R25.json",
+          "exists": true,
+          "bytes": 4460,
+          "sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8"
+        },
+        {
+          "ref": "evidence/ADMIN-BYPASS-PROBE.json",
+          "exists": true,
+          "bytes": 1919,
+          "sha256": "975b3e66bdcf17d94e4eb6bb02cce1bd66c579cd597ff4e995b4b25f72ecd71c"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "protected oracle/holdout, calibration and DSVT evidenced; J5 independent authority absent",
+      "close_condition": "J5 independent qualification signoff"
+    },
+    {
+      "case_id": "CTRL01:G06",
+      "class": "GATE",
+      "adjudication_status": "HOST_REQUIRED",
+      "authority_anchor": "CTRL01:L542",
+      "req": "REQ-001",
+      "outcome": "OUT03",
+      "scope": "產品",
+      "precondition": "凍結當期範圍與版本；G06 Usable Delivery",
+      "frozen_expected": "同 candidate 真實私人安裝、實際操作、繁中 guide、備份回復及限制",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/INSTALL-VERIFY-R25-TASKREF.json/INSTALL-VERIFY.json",
+          "exists": true,
+          "bytes": 372,
+          "sha256": "cf5dedabbe39398ac4a7a9c820199a05ff2d7c09caa1b46961772423ab26738b"
+        },
+        {
+          "ref": "product/delivery/USER-GUIDE.md",
+          "exists": true,
+          "bytes": 1050,
+          "sha256": "a9384d02451d7ce9447d697b4e3a98a5b762cb1a4398d1c3fbf95415bb7d9a36"
+        },
+        {
+          "ref": "evidence/BX09-SAME-VERSION-R25.json",
+          "exists": true,
+          "bytes": 935,
+          "sha256": "eaf75faf44a3cd1f43b6b4a839a8828ed19c86140232bb0d78b40507a31e349b"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "same-candidate private install, Chinese guide, backup/restore evidenced; Owner operation witness absent",
+      "close_condition": "Owner usable-delivery witness"
+    },
+    {
+      "case_id": "CTRL01:G07",
+      "class": "GATE",
+      "adjudication_status": "HUMAN_REQUIRED",
+      "authority_anchor": "CTRL01:L543",
+      "req": "REQ-018",
+      "outcome": "OUT05",
+      "scope": "產品",
+      "precondition": "凍結當期範圍與版本；G07 Selection Benefit",
+      "frozen_expected": "matched A/B（必要時 C）、所有硬 gate 先成立、provider 採用/移除；無量測則 NOT_MEASURED",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/o2d-v1/report.json",
+          "exists": true,
+          "bytes": 2532,
+          "sha256": "350df318adcb698725847c43bc06e44edacca16dae1e0ceeacab96b86233f0ba"
+        },
+        {
+          "ref": "evidence/JQ-5D-R25.json",
+          "exists": true,
+          "bytes": 4460,
+          "sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "matched measurements exist; hard-gate-first ordering signoff and C arm absent",
+      "close_condition": "selection-benefit adjudication (NOT_MEASURED where unmeasured)"
+    },
+    {
+      "case_id": "CTRL01:G10",
+      "class": "GATE",
+      "adjudication_status": "EVIDENCE_AVAILABLE",
+      "authority_anchor": "CTRL01:L546",
+      "req": "REQ-012",
+      "outcome": "OUT04",
+      "scope": "產品",
+      "precondition": "凍結當期範圍與版本；G10 Release Evidence",
+      "frozen_expected": "candidate/Oracle/verifier/runner/env/grant/run/raw refs、exact set、權限及 merge SHA 一致；必要 CR 無未解",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/promotion-r25-vnext/candidate-result/RESULT-MANIFEST.json",
+          "exists": true,
+          "bytes": 19933,
+          "sha256": "a5b85675142670efddf3eee3a3cdbad5fed472280d32efe63fc73c94940ff180"
+        },
+        {
+          "ref": "evidence/promotion-r25-vnext/candidate-result/protected-receipt.json",
+          "exists": true,
+          "bytes": 3024,
+          "sha256": "5bea97ba28980159793402a2788dfb5a1c0b684910f9a0ea047d5c792041a822"
+        },
+        {
+          "ref": "evidence/GRANT-CHAIN-R25.json",
+          "exists": true,
+          "bytes": 3318,
+          "sha256": "281f222196b873aece40be2d73f88de7dc638cc8950de4af6f36c324770960e1"
+        },
+        {
+          "ref": "evidence/PROMOTION-READINESS-R25.json",
+          "exists": true,
+          "bytes": 1786,
+          "sha256": "2232a2d0775b272d3ef7ffb9e453d7f13eb7bcad736b5db8475fc8e206cce078"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "grant->approval->baseline->trust-root->run->artifacts chain recorded (pointer staleness flagged); ancestry now resolved by the mainline candidate; authority signoff still absent",
+      "close_condition": "release-evidence adjudication"
+    },
+    {
+      "case_id": "CTRL01:AC03",
+      "class": "HOST",
+      "adjudication_status": "EVIDENCE_AVAILABLE",
+      "authority_anchor": "CTRL01:L554",
+      "req": "REQ-003",
+      "outcome": "OUT03",
+      "scope": "產品",
+      "precondition": "凍結當期範圍與版本；AC03",
+      "frozen_expected": "實際私人 Plugin 安裝/版本/來源 readback",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/CODEX-HOST-READBACK-R25-FINAL.json",
+          "exists": true,
+          "bytes": 2302,
+          "sha256": "49bcf917a7933863ed8b1994dc1e20c6041695a57ea78b989c80be988cb5ae47"
+        },
+        {
+          "ref": "evidence/CODEX-HOST-INSTALL.json",
+          "exists": true,
+          "bytes": 7558,
+          "sha256": "580d3f42008005f3dbc397500eacfffe788d91040f0bad65f6f5231d7dd46194"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "actual private plugin install/version/source readback on Codex; Chat/Work plugin install absent",
+      "close_condition": "per-host plugin install readback or explicit limitation"
+    },
+    {
+      "case_id": "CTRL01:AC04",
+      "class": "HOST",
+      "adjudication_status": "HOST_REQUIRED",
+      "authority_anchor": "CTRL01:L555",
+      "req": "REQ-021",
+      "outcome": "OUT03",
+      "scope": "產品",
+      "precondition": "凍結當期範圍與版本；AC04",
+      "frozen_expected": "Chat/Work/Codex 各自真功能 trigger",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/HOST-TRIGGER-OUTPUT-R25.json",
+          "exists": true,
+          "bytes": 5263,
+          "sha256": "d16b5a807fa4ff3523b1e03092c5d3742759ca2a22361e89a2431d531a063e36"
+        },
+        {
+          "ref": "evidence/CHAT-COMPILER-NATIVE-R25.json",
+          "exists": true,
+          "bytes": 2547,
+          "sha256": "24d7e5d401b0f573d26483e19461d55eb20d6839919baf896a2a120ab0edd603"
+        },
+        {
+          "ref": "evidence/CHAT-WORK-HOST-R25.json",
+          "exists": true,
+          "bytes": 1383,
+          "sha256": "3f182b2828affd08bc2afdfbb4a6830b6b711008520a1d7fc7d747c9fc4f4490"
+        },
+        {
+          "ref": "evidence/NATIVE-TASKREF-BMK-R25.json",
+          "exists": true,
+          "bytes": 2538,
+          "sha256": "1b94e048d3adabe148da9842504d56b9959d8c814967a4f84b5876c728e1380c"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "each host now has an explicit trigger->output->verification binding; independent adjudication absent",
+      "close_condition": "per-host trigger/output adjudication"
+    },
+    {
+      "case_id": "CTRL01:AC07",
+      "class": "DOMAIN",
+      "adjudication_status": "EXECUTED_ELSEWHERE",
+      "authority_anchor": "CTRL01:L558",
+      "req": "REQ-006",
+      "outcome": "OUT02",
+      "scope": "產品",
+      "precondition": "凍結當期範圍與版本；AC07",
+      "frozen_expected": "原生 E2E 八自與真實執行",
+      "frozen_oracle_verifier": "待B2合法凍結 fixture/Oracle/校準 verifier；未取得",
+      "evidence": [
+        {
+          "ref": "evidence/AC-TEST-MATRIX-R25.json",
+          "exists": true,
+          "bytes": 10410,
+          "sha256": "01223088b7c4f7e6a29d36b2ec2389d50aabad0c61dac78e53a21d7b85fbc891"
+        },
+        {
+          "ref": "evidence/NATIVE-TASKREF-BMK-R25.json",
+          "exists": true,
+          "bytes": 2538,
+          "sha256": "1b94e048d3adabe148da9842504d56b9959d8c814967a4f84b5876c728e1380c"
+        }
+      ],
+      "evidence_complete": true,
+      "residual_gap": "native E2E eight-autonomy behaviour evidenced by tests and TaskRef run",
+      "close_condition": "native E2E adjudication"
+    }
+  ]
+}
