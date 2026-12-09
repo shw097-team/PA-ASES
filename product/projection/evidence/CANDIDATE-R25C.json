@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "CANDIDATE-R25C",
+  "at_taipei": "2026-12-09",
+  "branch": "candidate-r25c",
+  "sha": "345ce9cb15a7f23be205f6a30f5713035a224f12",
+  "tree": "bda7ab17d59c37f2db71f3c408a335800ba9597c",
+  "base": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+  "diff": "231 files changed, 19931 insertions(+), 45 deletions(-)",
+  "deletions": 0,
+  "workflow_changes": 0,
+  "files": 257,
+  "tests": {
+    "core": "79 passed, 2 skipped, 0 failed",
+    "tools": "138 passed, 0 failed"
+  },
+  "build": {
+    "files": 177,
+    "content_digest": "340fdfb16af008fa05e1617d2d4afc462ef05e76fe1b568731e30717399fbfe5",
+    "equal_to_delivery_tree": true,
+    "install": true,
+    "lkg": true,
+    "rollback": true
+  },
+  "status": "LOCAL_READY_NOT_PUSHED_NOT_QUALIFIED",
+  "next": "push candidate-r25c, dispatch protected qualification with scope product-r25c, then require J1-J5 and independent adjudication before any promotion"
+}
