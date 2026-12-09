@@ -54,7 +54,8 @@ def success_payload(*, gate: dict, manifest: dict, manifest_sha256: str,
 
 
 def publish(*, gate: dict, manifest: dict, manifest_sha256: str, repo: str,
-            token: str = "", dry_run: bool = True, client=None) -> dict:
+            token: str = "", dry_run: bool = True, client=None,
+            app_id: int = ACTIONS_APP_ID) -> dict:
     try:
         payload = success_payload(gate=gate, manifest=manifest,
                                   manifest_sha256=manifest_sha256, repo=repo)
@@ -81,7 +82,7 @@ def publish(*, gate: dict, manifest: dict, manifest_sha256: str, repo: str,
         readback,
         subject=manifest.get("candidate_sha"),
         scope=manifest.get("scope"),
-        app_id=ACTIONS_APP_ID,
+        app_id=app_id,
         manifest_sha256=manifest_sha256,
         repo=repo,
         run=manifest.get("run_id"),
@@ -135,6 +136,8 @@ def main(argv=None) -> int:
     p.add_argument("--manifest", required=True)
     p.add_argument("--repo", required=True)
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--app-id", type=int, default=ACTIONS_APP_ID,
+                   help="pinned producer app id (default: GitHub Actions 15368)")
     p.add_argument("--token-env", default="PAASES_PUBLISHER_TOKEN")
     p.add_argument("--out", default="CHECK-PUBLISH.json")
     args = parser.parse_args(argv)
@@ -145,7 +148,8 @@ def main(argv=None) -> int:
     digest = sha256_file(manifest_path)
     token = os.environ.get(args.token_env, "") if args.token_env else ""
     result = publish(gate=gate, manifest=manifest, manifest_sha256=digest,
-                     repo=args.repo, token=token, dry_run=args.dry_run)
+                     repo=args.repo, token=token, dry_run=args.dry_run,
+                     app_id=args.app_id)
     Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8", newline="\n")
     print(result["verdict"], result.get("reason", ""))

@@ -82,3 +82,14 @@ def test_readback_from_wrong_app_is_refused():
                      repo="owner/repo", token="t", dry_run=False, client=fake)
     assert out["verdict"] == "REFUSED"
     assert "APP_NOT_TRUSTED" in out["problems"]
+
+
+def test_dedicated_app_id_is_pinned_not_hardcoded():
+    fake = Fake(app_id=4242)
+    out = cp.publish(gate=gate(), manifest=manifest(), manifest_sha256=MAN,
+                     repo="owner/repo", token="t", dry_run=False, client=fake,
+                     app_id=4242)
+    assert out["verdict"] == "PUBLISHED" and out["check"]["app_id"] == 4242
+    default = cp.publish(gate=gate(), manifest=manifest(), manifest_sha256=MAN,
+                         repo="owner/repo", token="t", dry_run=False, client=fake)
+    assert default["verdict"] == "REFUSED"
