@@ -4,7 +4,7 @@
   "at_taipei": "2026-12-09",
   "docket": "evidence/CASE-DOCKET-R25.json",
   "previous": "evidence/CASE-DOCKET-R25.pre-rebind.json",
-  "change_count": 15,
+  "change_count": 21,
   "changes": [
     {
       "case": "SRC04:T22",
@@ -119,6 +119,54 @@
       "new_bytes": 5065,
       "old_sha256": "fa559d1d5ae1a70add1c712a24b3e62ae9a29b57085265542f8be153eba0ae2b",
       "new_sha256": "21b24c43bb0b51a40a20ffae48fb67a447338da646767820caf969bc9a06f00d"
+    },
+    {
+      "case": "SRC04:T22",
+      "ref": "evidence/JQ-5D-R25.json",
+      "old_bytes": 5309,
+      "new_bytes": 5837,
+      "old_sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8",
+      "new_sha256": "b32bc7d0ecd227adfc4e2cc00ab4a2daa402295f8787f8ca9ddbde51108fa5b5"
+    },
+    {
+      "case": "SRC05:G8",
+      "ref": "evidence/JQ-5D-R25.json",
+      "old_bytes": 5309,
+      "new_bytes": 5837,
+      "old_sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8",
+      "new_sha256": "b32bc7d0ecd227adfc4e2cc00ab4a2daa402295f8787f8ca9ddbde51108fa5b5"
+    },
+    {
+      "case": "SRC06:G-RELEASE",
+      "ref": "evidence/JQ-5D-R25.json",
+      "old_bytes": 5309,
+      "new_bytes": 5837,
+      "old_sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8",
+      "new_sha256": "b32bc7d0ecd227adfc4e2cc00ab4a2daa402295f8787f8ca9ddbde51108fa5b5"
+    },
+    {
+      "case": "SRC06:T-JQ",
+      "ref": "evidence/JQ-5D-R25.json",
+      "old_bytes": 5309,
+      "new_bytes": 5837,
+      "old_sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8",
+      "new_sha256": "b32bc7d0ecd227adfc4e2cc00ab4a2daa402295f8787f8ca9ddbde51108fa5b5"
+    },
+    {
+      "case": "CTRL01:G05",
+      "ref": "evidence/JQ-5D-R25.json",
+      "old_bytes": 5309,
+      "new_bytes": 5837,
+      "old_sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8",
+      "new_sha256": "b32bc7d0ecd227adfc4e2cc00ab4a2daa402295f8787f8ca9ddbde51108fa5b5"
+    },
+    {
+      "case": "CTRL01:G07",
+      "ref": "evidence/JQ-5D-R25.json",
+      "old_bytes": 5309,
+      "new_bytes": 5837,
+      "old_sha256": "bbacca25b240fe5db30adfd54b38d36dbeaf7b2fd45be6af223f567e1dc162d8",
+      "new_sha256": "b32bc7d0ecd227adfc4e2cc00ab4a2daa402295f8787f8ca9ddbde51108fa5b5"
     }
   ]
 }

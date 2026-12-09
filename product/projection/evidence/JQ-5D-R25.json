@@ -1,15 +1,23 @@
 {
   "schema_version": 1,
   "kind": "JQ_5D",
-  "note": "R25 snapshot. OVE is measured (9 runs x 12 metrics) but still pending independent adjudication; JQ remains a conjunction and is NOT PASS. J1-J5 verifier checks are separate.",
+  "note": "R25C snapshot refreshed to the qualified subject b029f20 (run 48223365887). OVE remains measured but pending independent adjudication; the five-dimension conjunction is still NOT_PASS. J1-J4 true; J5 pending.",
   "snapshot": {
     "trust_root": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
-    "formal_run": "48101949380",
-    "candidate": "c86e658234d050f2262f52d8ac030074f9b6503d",
+    "formal_run": "48223365887",
+    "candidate": "b029f20d18d6d8f65c64e2707fff0d928b5de7f8",
+    "scope": "product-r25c",
+    "main": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
     "exact_set": 226,
     "denominator": 291,
     "remaining": 65,
-    "updated_at": "2026-12-09T00:35:00+08:00"
+    "updated_at": "2026-12-09T12:40:00+08:00",
+    "previous_runs": [
+      "48101949380",
+      "48105580467",
+      "48127261693",
+      "48135657381"
+    ]
   },
   "dimensions": {
     "OVE": {
@@ -31,7 +39,9 @@
       "evidence": [
         "protected run 47958454241: 226/291 formal, 228/228 checks",
         "trace_integrity 6/6 (291 unique, links/phases resolve, expected == frozen table)",
-        "protected run 48101949380: 226/291, product_subject PASS"
+        "protected run 48101949380: 226/291, product_subject PASS",
+        "protected run 48135657381 (delivery): 226/291 ACCEPTED, product_subject required/ok/required_checks_ok true",
+        "protected run 48223365887 (product-r25c): 226/291 ACCEPTED, trace 291, J1-J4 true"
       ],
       "missing": [
         "65 cases not executed or awaiting independent adjudication (226/291 formal)"
@@ -45,7 +55,9 @@
         "8 metamorphic negatives (oracle/known-good/manifest co-tamper, fixtures, freeze, cases, exact set, spec)",
         "expected_matches_frozen (trusted oracle == frozen table == baseline expected)",
         "admission/controller/skill checks inside the harness",
-        "protected run 48101949380: 8 metamorphic negatives, trace_integrity, product_subject"
+        "protected run 48101949380: 8 metamorphic negatives, trace_integrity, product_subject",
+        "protected run 48135657381: 8 metamorphic negatives all rejected, control accepted",
+        "protected run 48223365887: 8 metamorphic negatives rejected, control accepted"
       ],
       "missing": [
         "independent architecture and implementation review (PB-G02 / G-INTENT)",
@@ -61,7 +73,9 @@
         "ADMIN-BYPASS-PROBE: direct push and force push rejected (GH013)",
         "AUDIT-PROMOTION-PRIVILEGE.json (findings F1-F6)",
         "BINDINGS-R18.json: 18 binding checks PASS (candidate/oracle/verifier/env/grant/run/raw/exact set/merge SHA)",
-        "protected run 48101949380: trusted workflow + attestation job success"
+        "protected run 48101949380: trusted workflow + attestation job success",
+        "live main ruleset 28904758 requires a pull request; bypass_actors empty; no required_status_checks rule configured",
+        "live Maker identity 2026-12-09: admin=true/maintain=true -> separation NOT established"
       ],
       "missing": [
         "separate admin identity (Maker and admin are the same account shw097)",
@@ -76,7 +90,9 @@
         "RESULT-MANIFEST + protected-receipt + PROMOTION-RECEIPT per promotion",
         "attested result job success on the protected run",
         "CALIBRATION-*-LOCAL records with runner re-adjudication",
-        "RESULT-MANIFEST, protected-receipt and artifact digests for run 48101949380"
+        "RESULT-MANIFEST, protected-receipt and artifact digests for run 48101949380",
+        "delivery artifacts: candidate-result d4fedf8e, attested-result 2745bb41, product-subject a7f5f476",
+        "run 48223365887 artifacts: product-subject 302673c9, candidate-result fae2cc5a, attested-result f1d75789"
       ],
       "missing": [
         "independent re-adjudication of the raw set by a party other than Maker"
@@ -85,5 +101,10 @@
     }
   },
   "conjunction": "NOT_PASS",
-  "conjunction_rule": "PASS only when all five dimensions are PASS at the same trust-root"
+  "conjunction_rule": "PASS only when all five dimensions are PASS at the same trust-root",
+  "refresh": {
+    "kind": "SNAPSHOT_REFRESH_NOT_READJUDICATION",
+    "verdicts_changed": false,
+    "why": "the JQ packet should reference the subject that is actually being delivered"
+  }
 }

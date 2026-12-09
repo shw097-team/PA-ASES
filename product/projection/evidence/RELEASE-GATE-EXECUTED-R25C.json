@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "kind": "RELEASE_GATE_VERDICT",
-  "evaluated_at": "2026-12-09T02:57:43.607285+00:00",
-  "subject": "9cdf10a0ad7705671bf6417bafaf0e89b22a71e2",
+  "evaluated_at": "2026-12-09T03:52:40.328379+00:00",
+  "subject": "b029f20d18d6d8f65c64e2707fff0d928b5de7f8",
   "trusted_principals": [],
   "maker": "maker-pa-ases",
   "max_age_hours": 72.0,

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T11:50:02+0800",
+  "created_at": "2026-12-09T11:53:00+0800",
   "files": [
     {
       "path": "evidence/A08-ERRATA-MEMBER-CANDIDATE.json",
@@ -20010,7 +20010,7 @@
     },
     {
       "path": "evidence/CASE-DOCKET-R25.json",
-      "sha256": "3e69cc97ad304422dbd1d11c0a38a65853312f9ad97fa2c1d76973520cfbf2cd",
+      "sha256": "01fe07fd47ab65a20d384ce85427a72078dea6118a5aa8b6366c5543b1a96040",
       "bytes": 89330
     },
     {
@@ -21760,8 +21760,8 @@
     },
     {
       "path": "evidence/DOCKET-REBIND-R25C.json",
-      "sha256": "2afe6bac439a5d27882e17224ee1785e8d94eaf70ce126b73dc732d4e7deb309",
-      "bytes": 4679
+      "sha256": "214bb25ecfd470a589e7d402be00cde7c3831d9298add9f9a0e048f7a615f1b9",
+      "bytes": 6565
     },
     {
       "path": "evidence/DOSSIER-CHECK.json",
@@ -22190,8 +22190,8 @@
     },
     {
       "path": "evidence/JQ-5D-R25.json",
-      "sha256": "6e5e3301a89572e0d50e3ff6ab534366c343f07f1bb4c7bdca0c1ed88f8f53a8",
-      "bytes": 4460
+      "sha256": "b32bc7d0ecd227adfc4e2cc00ab4a2daa402295f8787f8ca9ddbde51108fa5b5",
+      "bytes": 5837
     },
     {
       "path": "evidence/JQ-5D.json",
@@ -24575,7 +24575,7 @@
     },
     {
       "path": "evidence/RELEASE-GATE-EXECUTED-R25C.json",
-      "sha256": "eafd8f3185f126a03eb9216e1536573d9caef188d29e5491cd658bed178331e5",
+      "sha256": "1a68ede17be53da38f6dc61fab5fde03f8f097a50fb4633682eeac4eb9ba4822",
       "bytes": 9126
     },
     {
