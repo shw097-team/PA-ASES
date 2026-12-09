@@ -18,7 +18,7 @@
 | A08 errata | 根因已定位（原 ZIP 自我索引過期）；CR 候選已備 | 原 CR/ADR 權威 | errata＋readmission；manifest 159/159 |
 | Chat／Work 宿主 | Codex 已證；Chat 四 PACK＋import PASS；Work 6 tests PASS | Owner 安裝同版外掛並實際使用 | 版本／來源讀回；一次非工程啟動／停止／復原 |
 
-本次 Maker 另完成：r3.1.1 控制包落盤（備份 `_backups\control-r3.1.1-pre-20261209-w0-r311\`）、RESUME 分當前／歷史、ACTIVE-TARGET `trust_root.commit` 以 live 讀回刷新（GRANT-01）、Windows MAX_PATH 匯入修正、`safe_fs.py` 破壞性操作守衛。證據：`evidence/W0-READBACK-R311.json`、`evidence/R25C-SAFETY-AND-CORE.json`。
+本次 Maker 另完成：r3.1.1 控制包落盤（備份 `_backups\control-r3.1.1-pre-20261209-w0-r311\`）、RESUME 分當前／歷史、ACTIVE-TARGET `trust_root.commit` 以 live 讀回刷新（GRANT-01）、Windows MAX_PATH 匯入修正、`safe_fs.py` 破壞性操作守衛、Executor effect 前耐久 `IN_FLIGHT` intent（重啟轉 `UNKNOWN`，不重送）。證據：`evidence/W0-READBACK-R311.json`、`evidence/R25C-SAFETY-AND-CORE.json`。
 
 ## A. 管理面（A05／Required Check／正式升格）
 

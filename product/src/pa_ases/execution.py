@@ -76,12 +76,13 @@ class RetryPolicy:
 
 class Executor:
     def __init__(self, state_dir: Path, registry: dict, budget: Budget,
-                 retry: RetryPolicy | None = None):
+                 retry: RetryPolicy | None = None, scope: str = "pa-ases"):
         self.state_dir = Path(state_dir)
         self.state_dir.mkdir(parents=True, exist_ok=True)
         self.registry = registry
         self.budget = budget
         self.retry = retry
+        self.scope = scope
         self.log_path = self.state_dir / "events.jsonl"
         budget_file = self.state_dir / "budget.json"
         if budget_file.is_file():
@@ -120,6 +121,13 @@ class Executor:
             if cp and cp.get("status") == "APPLIED" and cp.get("input_digest") == input_digest:
                 results[tid] = {"status": "APPLIED", "reused": True, "detail": cp.get("detail")}
                 continue
+            if cp and cp.get("status") == "IN_FLIGHT":
+                # The process died after recording intent but before readback.
+                # The effect may or may not have landed: fail closed as UNKNOWN.
+                cp = dict(cp)
+                cp["status"] = "UNKNOWN"
+                cp["reason"] = "crashed_after_intent_before_readback"
+                write_json(cp_path, cp)
             if cp and cp.get("status") == "UNKNOWN":
                 # An unknown effect must be reconciled before any new attempt.
                 write_json(self.state_dir / "unknown.json", {
@@ -148,6 +156,14 @@ class Executor:
             causes = list((cp or {}).get("causes") or [])
             while True:
                 self._event({"event": "RunStarted", "task": tid, "attempt": attempt, "at": now_iso()})
+                # Durable intent: written and fsynced before the effect runs, so a
+                # crash window can never silently re-execute an external effect.
+                write_json(cp_path, {
+                    "task": tid, "status": "IN_FLIGHT", "attempt": attempt,
+                    "input_digest": input_digest,
+                    "effect_key": effect_key(self.scope, tid, input_digest),
+                    "started_at": now_iso(),
+                })
                 try:
                     detail = fn(row)
                     if isinstance(detail, dict) and detail.get("ok") is False:

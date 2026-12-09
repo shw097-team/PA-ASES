@@ -11,7 +11,7 @@
       "summary": "bundle import fails when the execution root pushes member paths past Windows MAX_PATH",
       "root_cause": "dst.write_bytes/src.read_bytes and sha256_file used plain paths; nested staging paths exceeded 260 chars on deep project roots",
       "fix": "util.native_path + read_file_bytes/write_file_bytes with \\\\\\\\?\\\\ prefix for long absolute drive paths; bundle import uses them; os.replace for staging rename",
-      "tests": "tests/test_long_path.py (beyond MAX_PATH write/read/hash) + existing test_execution_recovery::test_same_cause_brake_and_retry_exhaustion",
+      "tests": "tests/test_long_path.py + existing test_execution_recovery::test_same_cause_brake_and_retry_exhaustion",
       "status": "FIXED_LOCAL"
     },
     {
@@ -22,11 +22,20 @@
       "fix": "delivery/tools/safe_fs.py: explicit allow-root, strict containment, protected-path/ancestor refusal, dry-run default, --apply required",
       "tests": "delivery/tools/tests/test_safe_fs.py 8/8",
       "status": "FIXED_LOCAL"
+    },
+    {
+      "id": "D-R25C-03",
+      "severity": "HIGH",
+      "summary": "hard crash after an external effect but before checkpoint write would silently re-run the effect",
+      "root_cause": "Executor called fn before durably recording intent; checkpoint existed only after success/failure",
+      "fix": "Executor writes IN_FLIGHT intent (input_digest, effect_key, attempt, started_at) via atomic write before every attempt; a surviving IN_FLIGHT on restart becomes UNKNOWN and blocks until reconcile",
+      "tests": "tests/test_effect_intent.py 3/3",
+      "status": "FIXED_LOCAL"
     }
   ],
   "verification": {
     "core_tests": {
-      "total": 73,
+      "total": 76,
       "failures": 0,
       "errors": 0,
       "skipped": 2,
