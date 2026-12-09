@@ -12,3 +12,9 @@
 - [ ] 1.10 slice:S10 — 私人安裝、繁中可用入口、交付與結案。依賴 S08/S09；退出觀測：AC16/17；安裝後中文操作。失敗保留該切片 evidence，回到上一已驗版本。 SRC04:T30 私裝／未授權公開拒絕／復原，D13–18 實體同版中文交付。 B4 只判 scoped 交付能力；B7 在最終版本逐面私裝，重新讀 D01–18，不可提早稱 CLOSED。 D13/D14 同版繁中入口涵蓋 Chat→Builder→使用/停止；D18 獨立於已交付，缺真資格／回復不標 CLOSED（AC07/16/17）。S09 可先協調有權真宿主的隔離私裝／trigger／使用／回復蒐證，不需先有 S10 的正式交付；獨立判定後 S10 只交同一 digest。
 - [ ] 1.11 slice:S11 — 真中斷/恢復、未知副作用 reconcile、rollback、版本切換。依賴 S05/S08/S09；退出觀測：AC12/18；重啟且無重複效果。失敗保留該切片 evidence，回到上一已驗版本。 UNKNOWN 不盲重送，恢復 APPLIED/NOT_APPLIED/UNKNOWN 分支與預算；SRC04:T30 rollback。 確認舊 run 已停，再核 grant、HEAD/tree/dirty、收據、原餘額及 pending effect；未證只讀不可取得第二寫權（SRC05:T11、SRC06:T-RECOVERY）。
 - [ ] 1.12 slice:S12 — B5/B6 self-hosting、clean rebuild、Bootstrap Exit。依賴 S01–S11；退出觀測：BX01–10；乾淨環境重建並切回。失敗保留該切片 evidence，回到上一已驗版本。 合格 vN 真入口做 vN+1，完成 B5/B6、AC14/15、BX01–10；不能只有文件。 B5 已合格 vN 以真入口生成隔離 vN+1 並取得獨立結果；B6 移走臨時 scaffold、由 pin 真空重建、保永久 providers、實際讀回 LKG；兩階段各自驗收、全 BX01–10 及 AC14/15。
+
+
+## 原清單消費規則（2026-12-09 已採用；勾選仍由正式 Writer 依退出證據核銷）
+
+- Codex 原 Main 依 design 的同件交接核對新舊 active、同版 frozen 原件、受影響路徑及 Grant 後，才按原效力使用此 working change。Native Plan 只投影原切片；只有既有原退出與實際受信結果成立才由正式 Writer 勾選。
+- 本次 A 階段編制、技術 smoke 及合法接管另由同一 Mission 的既有 design／HANDOFF／RESUME 承載。S01–12 維持原依賴、TaskRef、退出、原預期及發布前置。產品作用域與相依未符時使用原局部 HOLD；可行的 READY／PREPARABLE 依既有權限繼續。
