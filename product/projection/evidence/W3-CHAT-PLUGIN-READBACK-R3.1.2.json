@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "W3-CHAT-PLUGIN-READBACK-R3.1.2",
+  "at_taipei": "2026-12-09",
+  "surface": "ChatGPT web (chatgpt.com) / Chat surface",
+  "plugins": [
+    {
+      "name": "PA-ASES Blueprint Compiler",
+      "plugin_id": "Plugin_b3dea8e0a438819199e3f89805784735",
+      "version": "0.3.0",
+      "skills": [
+        "blueprint-compile"
+      ],
+      "source": "你的雲端外掛程式",
+      "developer": "鬼人馬",
+      "url": "https://chatgpt.com/plugins/Plugin_b3dea8e0a438819199e3f89805784735"
+    },
+    {
+      "name": "PA-ASES FDE Stack",
+      "plugin_id": "Plugin_650313b688448191aae95f0c809c4919",
+      "version": "0.1.0",
+      "skills": [
+        "fde-assure",
+        "fde-deliver",
+        "fde-execute"
+      ],
+      "source": "你的雲端外掛程式",
+      "developer": "鬼人馬",
+      "url": "https://chatgpt.com/plugins/Plugin_650313b688448191aae95f0c809c4919"
+    }
+  ],
+  "comparison": {
+    "product_dist": {
+      "compiler": "0.3.0",
+      "fde": "0.1.0"
+    },
+    "codex_host": {
+      "compiler": "0.3.0",
+      "fde": "0.1.0"
+    },
+    "chat_surface": {
+      "compiler": "0.3.0",
+      "fde": "0.1.0"
+    },
+    "version_aligned": true
+  },
+  "remaining": "manifest/content hash for the cloud plugin is not exposed by the plugin page; a true Chat trigger and Work trigger are still needed for function and same-artifact closure. Work surface not re-verified this session.",
+  "verdict": "CHAT_PLUGINS_INSTALLED_VERSION_ALIGNED"
+}
