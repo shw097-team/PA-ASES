@@ -35,7 +35,7 @@
 | 面 | 狀態 | 現況與證據 | 下一個安全動作 |
 |---|---|---|---|
 | W0 接續／停點 | **DONE（本 Session）** | r3.1.1 控制包落盤；備份 `_backups\control-r3.1.1-pre-20261209-w0-r311\`；RESUME 分當前／歷史；ACTIVE-TARGET `trust_root.commit` 以讀回刷新（GRANT-01） | 每次接管重做 live 讀回；已有效部分不重做 |
-| W1 信任治理 | **PREPARABLE＋HOLD_EXTERNAL** | `promote_safe.py`（9/9）、`promote_apply.py`（PR 流程 11/11）、`release_gate.py`（22 負測）、`pa-ase/qualified` 部署件、正負校準；R25C 新增 `delivery/W1-ISOLATION-READINESS-R25C.md`（principal 分離、精確權限、部署順序、讀回、回復）與兩份 ruleset 回復快照 | 有權管理面建立隔離 principal／required check／升格；Maker 不自授 |
+| W1 信任治理 | **PREPARABLE＋HOLD_EXTERNAL** | `promote_safe.py`（9/9）、`promote_apply.py`（PR 流程 11/11）、`release_gate.py`（22 負測）、`pa-ase/qualified` 部署件、正負校準；R25C 新增 `W1-ISOLATION-READINESS-R25C.md`、兩份 ruleset 回復快照，並以 `maker_identity_check.py` live 重驗 **Maker `shw097` 仍 admin=true／maintain=true（未隔離）** | 由 Owner／有權面建立非 admin Maker 與獨立 promotion principal；Maker 不自授 |
 | W2 真產品 | **READY（僅真缺陷）** | 受保護 run 226 案 0 rejected；`bundle.py`／`execution.py`／`tasks.py` 已按 TaskRef／strict import／durable effect 施工；R25C 補三項真核心：MAX_PATH 匯入、破壞性操作守衛、effect 前耐久 IN_FLIGHT intent（重啟轉 UNKNOWN 不重送）；core 76 tests（0 fail／2 env skip）、tools 133（0 fail） | 針對任何新 observed 漂移補真核心與負測；不以報告代替 |
 | W3 真宿主 | **Codex PROVEN；Chat/Work HOLD_EXTERNAL** | Codex 外掛 0.1.0＋fde-stack 0.1.0 已裝；bmk 新專案 TaskRef T01–T03 APPLIED、3/3 tests；Chat 四 PACK＋import PASS；Work 6 tests PASS | Chat/Work 同版外掛安裝與 Owner 使用見證（需 Owner） |
 | W4 OVE／證據 | **MEASURED＋HOLD_EXTERNAL 裁決** | OVE 9 runs×12 metrics 已量；R25C 重建 docket 證據綁定（13 筆更新、去除自引用、目錄改源碼清冊），新 `docket_check.py` 實跑 **15/15 PASS**；226 案與 65 案 exact partition、凍結預期逐字、簽署表 65 列一致；JQ 五維合取 NOT_PASS | 獨立裁決者逐案簽署＋J5；不把 Work advisory 2 PASS 計入 |

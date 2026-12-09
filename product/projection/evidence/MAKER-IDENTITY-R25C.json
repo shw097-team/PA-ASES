@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "kind": "MAKER-IDENTITY-CHECK",
+  "checked_at": "2026-12-09T11:06:15+0800",
+  "login": "shw097",
+  "repo": "shw097-team/PA-ASES",
+  "permissions": {
+    "admin": true,
+    "maintain": true,
+    "push": true,
+    "triage": true,
+    "pull": true
+  },
+  "expected_login": "shw097",
+  "verdict": "MAKER_NOT_ISOLATED",
+  "reasons": [
+    "REPO_ADMIN",
+    "REPO_MAINTAIN"
+  ],
+  "note": "MAKER_ISOLATED only means this credential cannot administer the repo; formal promotion still needs a separate isolated principal."
+}

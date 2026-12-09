@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T11:05:43+0800",
+  "created_at": "2026-12-09T11:06:45+0800",
   "files": [
     {
       "path": "evidence/A08-READINESS-ROOT-CAUSE-2026-12-08.json",
@@ -22469,6 +22469,11 @@
       "bytes": 2068
     },
     {
+      "path": "evidence/MAKER-IDENTITY-R25C.json",
+      "sha256": "b75d8f944aa563e570da7f196c3702cc69f04f5ca7414b4db7082b3ca7c57b01",
+      "bytes": 565
+    },
+    {
       "path": "evidence/MISSION-AUDIT-R25.json",
       "sha256": "de520152495f6503fccd62f2dcdbb917fa441a949ae4fe3a311f45c0ef5b03f8",
       "bytes": 6509
@@ -24500,8 +24505,8 @@
     },
     {
       "path": "evidence/R25C-SAFETY-AND-CORE.json",
-      "sha256": "c948303f2096180c90da4e2cfbf71726700ce018a53a55fbd7dd188c73919571",
-      "bytes": 4028
+      "sha256": "f2a9004521c1b34b3cd92dabf24374c648a270a093d70b8c15e66c62933bab0e",
+      "bytes": 4313
     },
     {
       "path": "evidence/REBUILD-V34B.json",
@@ -25125,8 +25130,8 @@
     },
     {
       "path": "session/control-r3.1.1/RESUME-current-and-history.md",
-      "sha256": "1ea562bd0221d30f1efd42f5ee980f83240ced6611ac621b4a0f45ddcd13047b",
-      "bytes": 36622
+      "sha256": "4df53b2828bba3500728ace1f52a6873ec857c81d0937ec75ab03fa4411b52cc",
+      "bytes": 36664
     },
     {
       "path": "session/dbg185.py",

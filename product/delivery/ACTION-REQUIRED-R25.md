@@ -22,7 +22,7 @@
 
 ## A. 管理面（A05／Required Check／正式升格）
 
-**為什麼不能由 Maker 做**：目前 Maker token 實測仍具 repo admin（F1），契約禁止 Maker 使用管理權限、停保護或自核升格；正式 promotion 必須由真正隔離且被授權的管理 principal 執行。
+**為什麼不能由 Maker 做**：**2026-12-09 以 `maker_identity_check.py` 對 live GitHub API 重驗，Maker token `shw097` 仍具 `admin=true`、`maintain=true`（F1 未解）**；契約禁止 Maker 使用管理權限、停保護或自核升格，正式 promotion 必須由真正隔離且被授權的管理 principal 執行。證據：`evidence/MAKER-IDENTITY-R25C.json`。
 
 **明確禁止**
 

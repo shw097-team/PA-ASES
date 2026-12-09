@@ -83,5 +83,13 @@
     "jq": "NOT_PASS",
     "tasks": "0/12",
     "stage": "PARTIAL_HOLD"
-  }
+  },
+  "live_checks": [
+    {
+      "name": "maker_isolation",
+      "verdict": "NOT_ISOLATED",
+      "evidence": "evidence/MAKER-IDENTITY-R25C.json",
+      "detail": "login=shw097 admin=true maintain=true push=true; Maker cannot act as the isolated promotion principal"
+    }
+  ]
 }
