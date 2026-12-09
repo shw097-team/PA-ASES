@@ -147,13 +147,22 @@ def test_no_authority_import_is_candidate_and_marked_nonformal(tmp_path):
     assert current["formal"] is False and current["bundle_digest"] == res["bundle_digest"]
 
 
-def test_partial_authority_import_is_refused(tmp_path):
+def test_snapshot_without_approval_is_refused(tmp_path):
+    out = tmp_path / "bundle"
+    compile_bundle(write_sources(tmp_path), out)
+    _, snapshot = authority()
+    with pytest.raises(PaAsesError) as exc:
+        import_bundle(out, tmp_path / "root", snapshot=snapshot)
+    assert exc.value.code == "AUTHORITY_REQUIRED"
+
+
+def test_approval_only_is_admitted_as_formal(tmp_path):
     out = tmp_path / "bundle"
     compile_bundle(write_sources(tmp_path), out)
     approval, _ = authority()
-    with pytest.raises(PaAsesError) as exc:
-        import_bundle(out, tmp_path / "root", approval=approval)
-    assert exc.value.code == "AUTHORITY_REQUIRED"
+    res = import_bundle(out, tmp_path / "root", approval=approval)
+    current = json.loads((tmp_path / "root" / "current.json").read_text(encoding="utf-8"))
+    assert current["formal"] is True and current["bundle_digest"] == res["bundle_digest"]
 
 
 def test_formal_import_binds_base_and_target(tmp_path):

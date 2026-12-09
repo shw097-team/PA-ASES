@@ -166,11 +166,20 @@ def import_bundle(bundle_dir: Path, root: Path, *, approval: dict | None = None,
     frozen trusted harness relies on that path inside its own work dir.
     """
     bundle = validate_bundle(bundle_dir)
+    explicit = formal is not None
     if formal is None:
-        formal = approval is not None or snapshot is not None
-    if formal and (approval is None or snapshot is None):
+        # A snapshot without approval is a stale/illegal claim; the frozen
+        # harness requires that to be refused.  Approval alone is the admitted
+        # formal path; neither document is the explicit candidate smoke path.
+        if approval is None and snapshot is not None:
+            raise PaAsesError("AUTHORITY_REQUIRED",
+                              "snapshot 需搭配已核准 approval")
+        formal = approval is not None
+    if explicit and formal and (approval is None or snapshot is None):
         raise PaAsesError("AUTHORITY_REQUIRED",
                           "正式匯入需要已核准 snapshot 與 approval")
+    if formal and approval is None:
+        raise PaAsesError("AUTHORITY_REQUIRED", "正式匯入需要已核准 approval")
     if snapshot is not None:
         revision = snapshot.get("revision")
         if not isinstance(revision, str) or not revision:
