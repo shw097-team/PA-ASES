@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""Executable fail-closed release gate (SRC04:T22 / SRC05:G8).
+
+T22's frozen rule is "an unresolved finding must not be masked by a newer
+PASS".  A JSON board that merely says so is not a gate.  This tool turns the
+rule into an exit code:
+
+  * every applicable gate must carry an independent adjudication of exactly
+    ``PASS`` -- for exactly this subject -- by a principal on the admitted
+    allowlist, signed recently enough;
+  * an unresolved (non-FIXED) finding refuses the release even when every gate
+    reads PASS;
+  * a JQ conjunction that is not PASS refuses the release;
+  * a promotion readiness that is not GO refuses the release;
+  * empty input, missing signatures, self-signing, stale or mismatched
+    subjects, skipped/cancelled/renamed verdicts all refuse.
+
+Exit 0 = ADMIT, 1 = REFUSE, 2 = error.  REFUSE is the default.
+
+  python release_gate.py --gates GATES.json --subject <sha1> \
+         --adjudication SIGNOFF.json --findings FINDINGS.json --jq JQ.json \
+         --promotion PROMOTION.json --trusted-principal reviewer-x \
+         --maker maker-pa-ases [--evidence-root R] [--max-age-hours 72] \
+         [--now 2026-12-09T12:00:00+00:00] [--out RELEASE-GATE.json]
+"""
+import argparse
+import hashlib
+import json
+import re
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+SHA1 = re.compile(r"^[0-9a-f]{40}$")
+SHA256 = re.compile(r"^[0-9a-f]{64}$")
+ONLY_PASS = "PASS"
+CLOSED_FINDING = "FIXED"
+
+
+def _load(path):
+    if not path:
+        return None
+    p = Path(path)
+    if not p.is_file():
+        return None
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def _parse_time(value):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    text = value.strip()
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    try:
+        parsed = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return None
+    return parsed
+
+
+def _sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc,
+             trusted_principals, maker, max_age_hours=72.0, now=None,
+             evidence_root=None):
+    """Return the release verdict.  Every branch defaults to REFUSE."""
+    reasons = []
+    per_gate = []
+
+    def refuse(code, detail):
+        reasons.append({"code": code, "detail": detail})
+
+    now = now or datetime.now(timezone.utc)
+    principals = {p for p in (trusted_principals or []) if isinstance(p, str) and p.strip()}
+    if not principals:
+        refuse("NO_TRUSTED_PRINCIPAL", "no admitted independent principal supplied")
+    if not isinstance(subject, str) or not SHA1.match(subject):
+        refuse("SUBJECT_MALFORMED", "candidate subject is not a 40-hex commit")
+
+    gates = []
+    if isinstance(gates_doc, dict):
+        gates = gates_doc.get("gates") or []
+    if not gates:
+        refuse("GATES_EMPTY", "no applicable gate list; an empty board may never admit a release")
+
+    entries = {}
+    if isinstance(signoff, dict):
+        raw = signoff.get("gates") or signoff.get("entries") or {}
+        if isinstance(raw, dict):
+            entries = raw
+        elif isinstance(raw, list):
+            for item in raw:
+                if isinstance(item, dict) and isinstance(item.get("gate"), str):
+                    entries[item["gate"]] = item
+    if gates and not entries:
+        refuse("NO_ADJUDICATION", "no independent adjudication record for any gate")
+
+    max_age = timedelta(hours=float(max_age_hours))
+    for gate in gates:
+        if not isinstance(gate, dict):
+            continue
+        gid = gate.get("gate")
+        if not isinstance(gid, str) or not gid:
+            refuse("GATE_UNNAMED", "gate entry without an id")
+            continue
+        row = {"gate": gid, "verdict": "HOLD", "problems": []}
+        if gate.get("evidence_complete") is False:
+            row["problems"].append("EVIDENCE_INCOMPLETE")
+            refuse("GATE_EVIDENCE_INCOMPLETE",
+                   f"{gid} board record still marks its evidence incomplete")
+        entry = entries.get(gid)
+        if not isinstance(entry, dict):
+            row["problems"].append("NO_ADJUDICATION")
+            refuse("GATE_NOT_ADJUDICATED", gid)
+            per_gate.append(row)
+            continue
+
+        verdict = entry.get("verdict")
+        row["verdict"] = verdict if isinstance(verdict, str) else "HOLD"
+        if verdict != ONLY_PASS:
+            row["problems"].append(f"VERDICT_{verdict!r}_NOT_PASS")
+            refuse("GATE_NOT_PASS", f"{gid} verdict={verdict!r}")
+
+        signer = entry.get("signer")
+        row["signer"] = signer if isinstance(signer, str) else None
+        if not isinstance(signer, str) or not signer.strip():
+            row["problems"].append("NO_SIGNER")
+            refuse("GATE_UNSIGNED", gid)
+        else:
+            if signer == maker:
+                row["problems"].append("SELF_SIGNED")
+                refuse("GATE_SELF_SIGNED", f"{gid} signed by the maker")
+            if signer not in principals:
+                row["problems"].append("UNTRUSTED_SIGNER")
+                refuse("GATE_UNTRUSTED_SIGNER", f"{gid} signer {signer!r} not admitted")
+
+        entry_subject = entry.get("subject")
+        if entry_subject != subject:
+            row["problems"].append("SUBJECT_MISMATCH")
+            refuse("GATE_SUBJECT_MISMATCH", f"{gid} subject={entry_subject!r}")
+
+        signed_at = _parse_time(entry.get("signed_at"))
+        if signed_at is None:
+            row["problems"].append("NO_TIMESTAMP")
+            refuse("GATE_UNDATED", gid)
+        else:
+            age = now - signed_at
+            if age > max_age:
+                row["problems"].append("STALE")
+                refuse("GATE_STALE", f"{gid} signed {age.total_seconds() / 3600:.1f}h ago")
+            if age < timedelta(minutes=-5):
+                row["problems"].append("FUTURE_TIMESTAMP")
+                refuse("GATE_FUTURE_TIMESTAMP", gid)
+
+        refs = entry.get("evidence")
+        if not isinstance(refs, list) or not refs:
+            row["problems"].append("NO_EVIDENCE")
+            refuse("GATE_NO_EVIDENCE", gid)
+        elif evidence_root is not None:
+            root = Path(evidence_root)
+            for ref in refs:
+                if not isinstance(ref, (str, dict)):
+                    row["problems"].append("EVIDENCE_MALFORMED")
+                    refuse("GATE_EVIDENCE_MALFORMED", gid)
+                    continue
+                if isinstance(ref, str):
+                    rel, digest, absolute = ref, None, False
+                else:
+                    rel, digest = ref.get("ref"), ref.get("sha256")
+                    absolute = bool(ref.get("abs"))
+                    if absolute:
+                        rel = ref.get("abs")
+                if not isinstance(rel, str) or not rel:
+                    row["problems"].append("EVIDENCE_MALFORMED")
+                    refuse("GATE_EVIDENCE_MALFORMED", gid)
+                    continue
+                path = Path(rel) if absolute else (root / rel).resolve()
+                if not absolute:
+                    try:
+                        path.relative_to(root.resolve())
+                    except ValueError:
+                        row["problems"].append("EVIDENCE_ESCAPES_ROOT")
+                        refuse("GATE_EVIDENCE_ESCAPES_ROOT", f"{gid} {rel}")
+                        continue
+                if not path.is_file():
+                    row["problems"].append("EVIDENCE_MISSING")
+                    refuse("GATE_EVIDENCE_MISSING", f"{gid} {rel}")
+                    continue
+                if digest is not None:
+                    if not isinstance(digest, str) or not SHA256.match(digest):
+                        row["problems"].append("EVIDENCE_DIGEST_MALFORMED")
+                        refuse("GATE_EVIDENCE_DIGEST_MALFORMED", f"{gid} {rel}")
+                    elif _sha256_file(path) != digest:
+                        row["problems"].append("EVIDENCE_DIGEST_MISMATCH")
+                        refuse("GATE_EVIDENCE_DIGEST_MISMATCH", f"{gid} {rel}")
+        per_gate.append(row)
+
+    # Unresolved findings block regardless of how many gates read PASS.
+    open_ids = set()
+    if isinstance(findings_doc, dict):
+        for row in findings_doc.get("rows") or []:
+            if not isinstance(row, dict):
+                continue
+            status = row.get("status")
+            current = row.get("current")
+            if isinstance(current, dict) and "status" in current:
+                status = current.get("status")
+            if status != CLOSED_FINDING and isinstance(row.get("id"), str):
+                open_ids.add(row["id"])
+        for item in findings_doc.get("open") or []:
+            if isinstance(item, str):
+                open_ids.add(item)
+    else:
+        refuse("FINDINGS_MISSING", "no findings register supplied")
+    for fid in sorted(open_ids):
+        refuse("OPEN_FINDING", f"{fid} is not FIXED and cannot be masked by a newer PASS")
+
+    jq_ok = isinstance(jq_doc, dict) and jq_doc.get("conjunction") == "PASS"
+    if not jq_ok:
+        got = jq_doc.get("conjunction") if isinstance(jq_doc, dict) else None
+        refuse("JQ_NOT_PASS", f"five-dimension conjunction={got!r}")
+
+    promo_ok = isinstance(promotion_doc, dict) and promotion_doc.get("verdict") == "GO"
+    if not promo_ok:
+        got = promotion_doc.get("verdict") if isinstance(promotion_doc, dict) else None
+        refuse("PROMOTION_NOT_GO", f"promotion readiness verdict={got!r}")
+
+    admitted = not reasons
+    return {
+        "schema_version": 1,
+        "kind": "RELEASE_GATE_VERDICT",
+        "evaluated_at": now.isoformat(),
+        "subject": subject,
+        "trusted_principals": sorted(principals),
+        "maker": maker,
+        "max_age_hours": max_age_hours,
+        "gates_evaluated": len(per_gate),
+        "gates_not_pass": [r["gate"] for r in per_gate if r["verdict"] != ONLY_PASS
+                           or r["problems"]],
+        "open_findings": sorted(open_ids),
+        "jq_conjunction": jq_doc.get("conjunction") if isinstance(jq_doc, dict) else None,
+        "promotion_verdict": promotion_doc.get("verdict") if isinstance(promotion_doc, dict) else None,
+        "reasons": reasons,
+        "releasable": admitted,
+        "verdict": "ADMIT" if admitted else "REFUSE",
+        "rule": "fail-closed: no unresolved finding, unsigned, stale, self-signed or "
+                "subject-mismatched adjudication may be masked by a newer PASS",
+        "per_gate": per_gate,
+    }
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--gates", required=True)
+    ap.add_argument("--subject", required=True)
+    ap.add_argument("--adjudication", default="")
+    ap.add_argument("--findings", default="")
+    ap.add_argument("--jq", default="")
+    ap.add_argument("--promotion", default="")
+    ap.add_argument("--trusted-principal", action="append", default=[])
+    ap.add_argument("--maker", default="maker-pa-ases")
+    ap.add_argument("--evidence-root", default="")
+    ap.add_argument("--max-age-hours", type=float, default=72.0)
+    ap.add_argument("--now", default="")
+    ap.add_argument("--out", default="RELEASE-GATE.json")
+    args = ap.parse_args(argv)
+
+    now = _parse_time(args.now) if args.now else datetime.now(timezone.utc)
+    result = evaluate(
+        gates_doc=_load(args.gates),
+        subject=args.subject,
+        signoff=_load(args.adjudication),
+        findings_doc=_load(args.findings),
+        jq_doc=_load(args.jq),
+        promotion_doc=_load(args.promotion),
+        trusted_principals=args.trusted_principal,
+        maker=args.maker,
+        max_age_hours=args.max_age_hours,
+        now=now,
+        evidence_root=args.evidence_root or None,
+    )
+    Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
+                              encoding="utf-8", newline="\n")
+    print(result["verdict"], len(result["reasons"]), "reasons")
+    return 0 if result["verdict"] == "ADMIT" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

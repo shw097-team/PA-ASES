@@ -1,21 +1,27 @@
-# PA-ASES public engineering baseline
+# PA-ASES｜私人優先的自主建置產品（公開工程基線）
 
-This repository contains only public engineering material for the PA-ASES AMBP design and synthetic qualification harness. It does not contain private sources, personal data, secrets, holdouts, product code, or a claim of product qualification.
+本 repo 同時包含可私人安裝的產品與公開驗收基線：
 
-## Contents
+- **產品**：`src/`、`core/`、`delivery/`、`packages/`、`plugin-dist/`、`scripts/`、`tests/`
+- **驗收基線**：`b2/`、`acceptance/`、`qualification/`、`openspec/`
+- **信任根**：`refs/heads/trust-root`（ruleset `28907936`，empty bypass）；main 受 ruleset `28904758` 保護
 
-- `openspec/` — canonical AMBP requirements/design/tasks candidate.
-- `acceptance/cases.tsv` — public case/expected index (derived).
-- `b2/` — exact set, candidate oracle, fixture plan, synthetic known-good/bad, structural runner.
-- `qualification/` — the attested freeze record and per-run receipts.
-- `.github/workflows/qualification.yml` — trusted GitHub-hosted qualification workflow (authoritative copy lives on `trust-root`).
+## 現況（2026-12-09）
 
-## Trust root
+- 正式產品判定仍為 **226/291**、JQ 五維 **NOT_PASS**（J1–J4 true、J5 待獨立簽署）、tasks **0/12**、`PARTIAL_HOLD`。
+- 最近受保護 PASS：`3743fc7`（run `48127261693`）與 `9cdf10a`（run `48135657381`），226 案 0 rejected。
+- 65 案待 Maker 以外的獨立裁決；卷宗與簽署表在 `delivery/`，不把卷宗數當 PASS。
+- 本分支是交付候選；**合併後 main 才含產品**，合併前的 main 只有資格骨架。
+- 正式升格需要真正隔離的管理 principal 與 `pa-ase/qualified` required check；Maker 目前仍具 repo admin，不能用於升格。
 
-Qualification runs from `refs/heads/trust-root`, protected by a ruleset with an empty bypass list, inside the `qualification` environment. The workflow is pinned to commit SHAs, validates the candidate SHA before use, and separates evaluation from attestation.
+## 入口
 
-## Freeze state
+- `delivery/START-HERE.md` — 第一次啟動與使用
+- `delivery/USER-GUIDE.md` — 繁中操作說明
+- `delivery/RESUME.md` — 當前狀態與歷史
+- `delivery/ACTION-REQUIRED-R25.md` — 真正外部阻擋
+- `delivery/KNOWN-LIMITATIONS.md` — 已知限制
 
-`qualification/FREEZE.json` records **B2 FROZEN (ATTESTED_STRUCTURAL)** for run `47748606029`. `b2/manifest.json` deliberately stays `PUBLIC_CANDIDATE_UNTRUSTED`: a candidate never self-declares trust.
+## 邊界
 
-This is a **structural** baseline, not a product qualification. All 291 cases remain `NOT_EXECUTED`.
+本 repo 不含 secrets、私人資料、holdout 或未授權來源；也不宣告 `PRODUCT_QUALIFIED`／`DELIVERED`／`CLOSED`。
