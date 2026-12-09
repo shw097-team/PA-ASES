@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "B2_READINESS_ERRATA",
+  "revision": "2026.12.08-local.5-step0a",
+  "errata_id": "A08-READINESS-INDEX-2026-12-08",
+  "member": "b2/READINESS.md",
+  "original_zip": {
+    "path": "_ambp_work\\PA-ASES-AMBP-REPAIR\\delivery\\local.4\\PA-ASES_AMBP_2026.12.05-local.4_正文.zip",
+    "member_bytes": 3658,
+    "member_sha256": "b305fcff1a26fae47f5742bf2d5a47d8280f20b40d8e0e2bf664e982cfd78800"
+  },
+  "stale_index": {
+    "source": "b2/manifest.json inside the original ZIP",
+    "bytes": 3595,
+    "sha256": "b07906086ddd69039e328362ade4f54570d387c40fbbed3bf1116eddddb3cbc0"
+  },
+  "actual": {
+    "revision_bytes": 3658,
+    "revision_sha256": "b305fcff1a26fae47f5742bf2d5a47d8280f20b40d8e0e2bf664e982cfd78800",
+    "governance_bytes": 3658,
+    "governance_sha256": "b305fcff1a26fae47f5742bf2d5a47d8280f20b40d8e0e2bf664e982cfd78800"
+  },
+  "root_cause": "READINESS.md was revised after b2/manifest.json's self-index was computed; no 3595-byte live copy exists",
+  "consumers": [
+    {
+      "path": "b2/runner/run_acceptance.py",
+      "reads": [
+        "exact_set_sha256",
+        "oracle_sha256",
+        "fixture_manifest_sha256"
+      ],
+      "reads_files_index": false
+    },
+    {
+      "path": "b2/runner/protected_qualify.py",
+      "reads": [
+        "b2/exact-set.tsv",
+        "b2/oracle/expected.json",
+        "b2/manifest.json (digest fields)",
+        "acceptance/cases.tsv"
+      ],
+      "reads_files_index": false
+    },
+    {
+      "path": "b2/runner/behavior_probe.py",
+      "reads": [
+        "fixtures/MANIFEST.json (a different manifest)"
+      ],
+      "reads_files_index": false
+    }
+  ],
+  "impact": {
+    "canonical_spec": "unchanged",
+    "cases_291": "unchanged",
+    "oracle": "unchanged",
+    "fixtures": "unchanged",
+    "freeze": "b2-freeze does not bind READINESS"
+  },
+  "proposed_write": {
+    "action": "add this errata member to the active revision and governance manifest (158->159), recompute payload hash",
+    "must_not": "rewrite b2/manifest.json, READINESS bytes, canonical spec or the original ZIP"
+  },
+  "readmission": [
+    "OpenSpec validate --strict PASS",
+    "original ZIP/manifest/READINESS bytes unchanged",
+    "governance 159/159 and payload hash recomputed",
+    "protected qualification regression on the new revision PASS"
+  ],
+  "status": "PROPOSED_NOT_APPLIED",
+  "product_claim": null
+}
