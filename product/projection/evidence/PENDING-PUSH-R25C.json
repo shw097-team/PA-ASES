@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "PENDING-PUSH",
+  "at_taipei": "2026-12-09",
+  "branch": "session-2026-12-07-product",
+  "remote_base": "efc11e8",
+  "commits": [
+    {
+      "sha": "f5beb6c",
+      "subject": "R25B: executable fail-closed release gate (T22) + verify_all product/evidence override"
+    },
+    {
+      "sha": "0aff7b7",
+      "subject": "R25B: allow absolute evidence refs for AMBP files + test"
+    },
+    {
+      "sha": "49b9dc0",
+      "subject": "R25C: W0 r3.1.1 repair (live-state routing, RESUME split) and Windows MAX_PATH-safe bundle import"
+    },
+    {
+      "sha": "2fec131",
+      "subject": "R25C: fail-closed delete guard, W0 evidence, live-state action list"
+    },
+    {
+      "sha": "1ca41d4",
+      "subject": "R25C: durable pre-effect intent (IN_FLIGHT -> UNKNOWN on crash) with regression tests"
+    },
+    {
+      "sha": "ca0772e",
+      "subject": "R25C: record control r3.1.1 diff, refreshed W0 snapshot, release-gate recheck"
+    },
+    {
+      "sha": "d7eae08",
+      "subject": "R25C: W1 isolation readiness package and ruleset rollback snapshots"
+    },
+    {
+      "sha": "73c663c",
+      "subject": "R25C: resume current state after W1 readiness"
+    }
+  ],
+  "reason": "exec_command push rejected by the risk reviewer: control/evidence payload requires explicit Owner approval for public disclosure",
+  "safe_alternative": "local commits retained; nothing force-pushed, no protection changed",
+  "to_proceed": "Owner approves this specific payload, then git push origin session-2026-12-07-product and read back PR #8 head"
+}
