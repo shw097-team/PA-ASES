@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T11:06:45+0800",
+  "created_at": "2026-12-09T11:08:42+0800",
   "files": [
     {
       "path": "evidence/A08-READINESS-ROOT-CAUSE-2026-12-08.json",
@@ -25130,8 +25130,8 @@
     },
     {
       "path": "session/control-r3.1.1/RESUME-current-and-history.md",
-      "sha256": "4df53b2828bba3500728ace1f52a6873ec857c81d0937ec75ab03fa4411b52cc",
-      "bytes": 36664
+      "sha256": "c48e24916315fe250a2750f08eef5045f15f4227522d0cf3937dce76a0491022",
+      "bytes": 36829
     },
     {
       "path": "session/dbg185.py",
