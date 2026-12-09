@@ -92,16 +92,16 @@
 
 **成功讀回**：新版 adjudication 的逐案 verdict、分母仍 291、無 UNRESOLVED。
 
-## F. Plugin 同版交付（建議決策）
+## F. Plugin 同版交付（版本已對齊；剩主機內容刷新與 Chat/Work 安裝）
 
-**現況**：Codex host 的 blueprint compiler 為 0.3.0，product `plugin-dist` 為 0.1.0；skill 正規化後語意相同，host 多 `agents/openai.yaml`，plugin.json 只差版本。
+**2026-12-09 live 比對**：Codex host 與 product `plugin-dist` 兩者皆為 compiler **0.3.0**、fde-stack **0.1.0**，版本落差已不存在。LF 正規化後唯一內容差異是 `references/manifest.json` 的 `baseline.revision`：host 仍 `2026.12.05-local.4`，product 為 `2026.12.08-local.5-step0a`；其他內容相同（host 多 `.codex-plugin/plugin.json` 中繼資料）。證據 `evidence/PLUGIN-PARITY-R25C.json`。
 
-**需要 Owner 決定**：
+**需要 Owner**：
 
-- 以 host 0.3.0 為正式交付版本，受控重建 product dist 至 0.3.0 並重跑交付讀回；或
-- 保留 0.1.0 並在 host 另裝同版，避免 B7 同版落差。
+- 在 Codex 重裝／刷新兩個 plugin，取得 local.5 manifest（或確認 marketplace 上的版本內容）。
+- 在 Chat／Work 安裝同版並各做一次真使用；這是 S04／B7 剩餘的宿主見證。
 
-**未決定前**：B7 D01/D18 與 BX07 只算 PARTIAL，不宣告同版交付完成。
+**未完成前**：B7 D01/D18 與 BX07 仍 PARTIAL，不宣告同版跨宿主交付完成。
 
 ## 目前不得宣告
 

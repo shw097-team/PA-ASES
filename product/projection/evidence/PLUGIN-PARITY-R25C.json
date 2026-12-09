@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "PLUGIN-PARITY-R25C",
+  "at_taipei": "2026-12-09",
+  "comparison": "LF-normalized content (CRLF/trailing newline ignored); .codex-plugin/plugin.json is host metadata",
+  "plugins": [
+    {
+      "plugin": "pa-ases-blueprint-compiler",
+      "dist_version": "0.3.0",
+      "host_version": "0.3.0",
+      "dist_files": 6,
+      "host_files": 7,
+      "common": 6,
+      "dist_only": [],
+      "host_only": [
+        ".codex-plugin/plugin.json"
+      ],
+      "lf_normalized_mismatch": [
+        "references/manifest.json"
+      ]
+    },
+    {
+      "plugin": "pa-ases-fde-stack",
+      "dist_version": "0.1.0",
+      "host_version": "0.1.0",
+      "dist_files": 8,
+      "host_files": 9,
+      "common": 8,
+      "dist_only": [],
+      "host_only": [
+        ".codex-plugin/plugin.json"
+      ],
+      "lf_normalized_mismatch": [
+        "references/manifest.json"
+      ]
+    }
+  ],
+  "verdict": "VERSION_ALIGNED_HOST_CONTENT_NEEDS_REFRESH",
+  "finding": "compiler 0.3.0 and fde-stack 0.1.0 match the host versions. Any mismatch is content-level; reinstall on Codex and install on Chat/Work remain Owner actions."
+}
