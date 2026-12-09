@@ -182,6 +182,17 @@ def test_evidence_path_escape_refuses(tmp_path):
     assert any(r["code"] == "GATE_EVIDENCE_ESCAPES_ROOT" for r in res["reasons"])
 
 
+def test_absolute_evidence_ref_with_matching_digest_admits(tmp_path):
+    raw = tmp_path / "RAW.json"
+    raw.write_text("{}", encoding="utf-8")
+    import hashlib
+    digest = hashlib.sha256(raw.read_bytes()).hexdigest()
+    entry = signoff()["gates"]["SRC04:T22"]
+    entry["evidence"] = [{"ref": "AMBP/RAW.json", "abs": str(raw), "sha256": digest}]
+    res = evaluate(signoff={"gates": {"SRC04:T22": entry}}, evidence_root=tmp_path)
+    assert res["verdict"] == "ADMIT", res["reasons"]
+
+
 def test_cli_exit_codes_and_output(tmp_path):
     gates = tmp_path / "gates.json"
     gates.write_text(json.dumps({"gates": [gate()]}), encoding="utf-8")

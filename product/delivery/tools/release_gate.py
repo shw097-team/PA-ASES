@@ -175,20 +175,24 @@ def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc
                     refuse("GATE_EVIDENCE_MALFORMED", gid)
                     continue
                 if isinstance(ref, str):
-                    rel, digest = ref, None
+                    rel, digest, absolute = ref, None, False
                 else:
                     rel, digest = ref.get("ref"), ref.get("sha256")
+                    absolute = bool(ref.get("abs"))
+                    if absolute:
+                        rel = ref.get("abs")
                 if not isinstance(rel, str) or not rel:
                     row["problems"].append("EVIDENCE_MALFORMED")
                     refuse("GATE_EVIDENCE_MALFORMED", gid)
                     continue
-                path = (root / rel).resolve()
-                try:
-                    path.relative_to(root.resolve())
-                except ValueError:
-                    row["problems"].append("EVIDENCE_ESCAPES_ROOT")
-                    refuse("GATE_EVIDENCE_ESCAPES_ROOT", f"{gid} {rel}")
-                    continue
+                path = Path(rel) if absolute else (root / rel).resolve()
+                if not absolute:
+                    try:
+                        path.relative_to(root.resolve())
+                    except ValueError:
+                        row["problems"].append("EVIDENCE_ESCAPES_ROOT")
+                        refuse("GATE_EVIDENCE_ESCAPES_ROOT", f"{gid} {rel}")
+                        continue
                 if not path.is_file():
                     row["problems"].append("EVIDENCE_MISSING")
                     refuse("GATE_EVIDENCE_MISSING", f"{gid} {rel}")
