@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T10:59:11+0800",
+  "created_at": "2026-12-09T11:00:05+0800",
   "files": [
     {
       "path": "evidence/A08-READINESS-ROOT-CAUSE-2026-12-08.json",
@@ -24549,9 +24549,19 @@
       "bytes": 1011
     },
     {
+      "path": "evidence/RULESET-28904758-READBACK.json",
+      "sha256": "6844d2b060d4705573ef68bed8d9c9276a2de2d02badeb1da1c072c84ea2624f",
+      "bytes": 1418
+    },
+    {
       "path": "evidence/RULESET-28907936-R23.json",
       "sha256": "8d78d4d7b27d9109ed6a6086b38184878cba0a151a75cdae6550b41e223fd361",
       "bytes": 896
+    },
+    {
+      "path": "evidence/RULESET-28907936-READBACK.json",
+      "sha256": "fa3955643331eb51b86d3a1a524d8b78a9556fd798244094867e29d4eab27043",
+      "bytes": 823
     },
     {
       "path": "evidence/RULESET-PROPOSED-28907936.json",
