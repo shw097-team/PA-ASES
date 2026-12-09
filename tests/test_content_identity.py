@@ -127,3 +127,15 @@ def test_source_commit_is_provenance_not_content_identity(tmp_path):
     second = build_dist(PRODUCT, tmp_path / "d2", source_commit="b" * 40)
     assert first["content_digest"] == second["content_digest"]
     assert first["dist_digest"] != second["dist_digest"]
+
+
+def test_dist_text_is_lf_normalized_across_sources(tmp_path):
+    product = tmp_path / "product"
+    (product / "core").mkdir(parents=True)
+    target = product / "core" / "note.txt"
+    target.write_bytes(b"a\r\nb\r\n")
+    first = build_dist(product, tmp_path / "d1")
+    target.write_bytes(b"a\nb\n")
+    second = build_dist(product, tmp_path / "d2")
+    assert first["content_digest"] == second["content_digest"]
+    assert (tmp_path / "d1" / "core" / "note.txt").read_bytes() == b"a\nb\n"

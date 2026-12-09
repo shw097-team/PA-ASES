@@ -9,7 +9,8 @@ from pathlib import Path
 
 from . import __version__, CORE_VERSION
 from .bundle import validate_bundle
-from .util import PaAsesError, canonical_json, now_iso, read_json, sha256_bytes, sha256_file, write_json
+from .util import (PaAsesError, TEXT_SUFFIXES, canonical_json, normalize_text_bytes,
+                   now_iso, read_json, sha256_bytes, sha256_file, write_json)
 
 MANIFEST = "dist-manifest.json"
 DIST_CONTENT_SKIP = {"dist_digest", "content_digest", "created_at", "source_commit"}
@@ -63,7 +64,10 @@ def build_dist(product_root: Path, out_dir: Path, source_commit: str | None = No
             rel = path.relative_to(product_root).as_posix()
             dst = out_dir / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(path, dst)
+            data = path.read_bytes()
+            if path.suffix.lower() in TEXT_SUFFIXES:
+                data = normalize_text_bytes(data)
+            dst.write_bytes(data)
             included.append({"path": rel, "sha256": sha256_file(dst), "bytes": dst.stat().st_size})
     # User-facing launchers referenced by START-HERE.md must exist in the
     # installed distribution, not only in the source checkout.
@@ -71,7 +75,10 @@ def build_dist(product_root: Path, out_dir: Path, source_commit: str | None = No
         rel = path.relative_to(product_root).as_posix()
         dst = out_dir / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(path, dst)
+        data = path.read_bytes()
+        if path.suffix.lower() in TEXT_SUFFIXES:
+            data = normalize_text_bytes(data)
+        dst.write_bytes(data)
         included.append({"path": rel, "sha256": sha256_file(dst), "bytes": dst.stat().st_size})
     manifest = {
         "schema_version": 1,
