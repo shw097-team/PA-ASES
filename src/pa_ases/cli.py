@@ -134,7 +134,8 @@ def main(argv=None) -> int:
             approval = read_json(Path(a.approval)) if a.approval else None
             snapshot = read_json(Path(a.snapshot)) if a.snapshot else None
             _print(import_bundle(Path(a.bundle), Path(a.root), approval=approval,
-                                 snapshot=snapshot, formal=not a.candidate))
+                                 snapshot=snapshot,
+                                 formal=False if a.candidate else None))
         elif a.cmd == "execute":
             root = Path(a.root)
             current = read_json(root / "current.json")
