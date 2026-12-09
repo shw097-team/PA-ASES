@@ -6,12 +6,12 @@
 
 ## R25C 更新（2026-12-09，W0 r3.1.1）
 
-**本節取代下方所有固定 SHA／run／PR 的「操作主體」地位；下方文字保留為歷史理由與證據索引。** 每次實際操作先以 live 讀回確認（本次：main `4652d8d`、PR #11 open／未合併、main ruleset `28904758` 無 required check、trust-root `fb7c1a6c`）。
+**本節取代下方所有固定 SHA／run／PR 的「操作主體」地位；下方文字保留為歷史理由與證據索引。** 每次實際操作先以 live 讀回確認（本次：main `4652d8d`、**PR #12 open／clean／head `b029f20`**、PR #11 已被取代、main ruleset `28904758` 無 required check、trust-root `fb7c1a6c`）。
 
 | 項目 | 現況 | 真正需要誰 | 成功讀回 |
 |---|---|---|---|
 | 公開成果同步 | 本機 docs 分支有 3 個已審 commit（R25B×2＋R25C）未推；R25C 推送被風險審查拒絕 | **Owner 明示核准此 payload 公開** | 遠端分支 head 等於本機；PR #8 讀回 |
-| PR #11 合併 | open、mergeable、head `9cdf10a`、tree `cb9f405…`；main 仍無產品 | 有權管理面 | main merge commit tree 等於 `cb9f405…`；ruleset 仍 active |
+| PR #12 合併 | open、mergeable=clean、head `b029f20`、tree `5c64625…`、240 檔、0 刪除、0 workflow；main 仍無產品 | 有權管理面（先部署 required check） | main merge commit tree 等於 `5c64625…`；required check 綁 exact subject；ruleset 仍 active |
 | `pa-ase/qualified` | 未在 main ruleset；部署件 `delivery/W1-qualified-check-job.yml` 已備 | 有權管理面 | required check 綁 exact subject／merge SHA；負測全拒 |
 | 正式 promotion | `promote_apply.py` PR 流程 11/11、`promote_safe.py` 9/9；以 live 驗證器 NO_GO 僅因 required check | 隔離管理面 | GO→PR→merge→main tree 讀回 |
 | 新候選 qualification | `candidate-r25c` 已本地就緒（head 以 `git log` 為準；base main、0 刪除、0 workflow、core 79／tools 138 tests、build content 與交付樹相同，見 `CANDIDATE-R25C.json`） | **Owner 核准 push 此新分支**；之後 Maker 可 dispatch | 受保護 run 對 `product-r25c` PASS、J1–J4 true；J5 仍獨立 |

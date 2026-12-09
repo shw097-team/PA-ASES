@@ -14,7 +14,7 @@
 | main | `4652d8d`（僅資格骨架，無產品；tree `8feaa7c9…`） |
 | trust-root | `fb7c1a6c…`（ruleset `28907936` active） |
 | main ruleset | `28904758` active：deletion／non_fast_forward／pull_request；無 required check、bypass 空 |
-| 升格 PR | **#11** open／mergeable／head `9cdf10a`／base `4652d8d`；未合併 |
+| 升格 PR | **#12** open／mergeable=clean／head `b029f20`／base `4652d8d`；未合併。舊 #11（head `9cdf10a`）已被取代，保留歷史 |
 | 合格主體 | **`b029f20`**（`candidate-r25c`、tree `5c64625…`、run `48223365887` PASS、scope `product-r25c`）；歷史 `3743fc7`／`9cdf10a` 保留 |
 | 交付候選 | `candidate-r25c`（240 檔、0 刪除、0 workflow 變更；226 案、291 trace、J1–J4 true） |
 | 私人安裝 | `R\PA-ASES_PRIVATE`（0.1.0、135 檔、readback 全 true） |
