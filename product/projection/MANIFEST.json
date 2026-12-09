@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T11:22:18+0800",
+  "created_at": "2026-12-09T11:25:33+0800",
   "files": [
     {
       "path": "evidence/A08-READINESS-ROOT-CAUSE-2026-12-08.json",
@@ -22545,8 +22545,8 @@
     },
     {
       "path": "evidence/PENDING-PUSH-R25C.json",
-      "sha256": "c2ca2bd911bff6dd99f986e80ded288acc57a44a21dc6b66d29452f48eff46e8",
-      "bytes": 1615
+      "sha256": "cf9759f339b177c38e6deb6a8473d3c05aca1d51e6f681c7391ad7d9550c9119",
+      "bytes": 2815
     },
     {
       "path": "evidence/PIN-GATE-MATRIX-R25.json",

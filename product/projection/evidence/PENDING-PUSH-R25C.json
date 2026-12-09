@@ -4,6 +4,7 @@
   "at_taipei": "2026-12-09",
   "branch": "session-2026-12-07-product",
   "remote_base": "efc11e8",
+  "commit_count": 18,
   "commits": [
     {
       "sha": "f5beb6c",
@@ -36,9 +37,49 @@
     {
       "sha": "73c663c",
       "subject": "R25C: resume current state after W1 readiness"
+    },
+    {
+      "sha": "81c0af5",
+      "subject": "R25C: record pending public push and required approval"
+    },
+    {
+      "sha": "b131f4a",
+      "subject": "R25C: executable docket check, evidence rebind, source inventory"
+    },
+    {
+      "sha": "69702b2",
+      "subject": "R25C: live Maker isolation check (admin=true) and W1 routing"
+    },
+    {
+      "sha": "12d97f2",
+      "subject": "R25C: W1 workflow security review and hardening patch"
+    },
+    {
+      "sha": "c2eeb77",
+      "subject": "R25C: local B6 delta on modified tree (two builds, install, LKG, rollback)"
+    },
+    {
+      "sha": "8aecfd2",
+      "subject": "R25C: extend MAX_PATH-safe IO to DAG, admission, compiler and LF hash"
+    },
+    {
+      "sha": "0b02b8c",
+      "subject": "R25C: ship current status docs; rebuild B6 delta to final tree"
+    },
+    {
+      "sha": "ba9b1c1",
+      "subject": "R25C: chain exit-code fix, loopback E2E PASS, final B6 delta"
+    },
+    {
+      "sha": "2b89a7f",
+      "subject": "R25C: refresh source inventory after final core edits"
+    },
+    {
+      "sha": "d82d87e",
+      "subject": "R25C: validate hardening patch; final B6 delta and status docs"
     }
   ],
-  "reason": "exec_command push rejected by the risk reviewer: control/evidence payload requires explicit Owner approval for public disclosure",
-  "safe_alternative": "local commits retained; nothing force-pushed, no protection changed",
-  "to_proceed": "Owner approves this specific payload, then git push origin session-2026-12-07-product and read back PR #8 head"
+  "approval": "Owner 2026-12-09 explicitly approved pushing this branch payload to https://github.com/shw097-team/PA-ASES (PR #8)",
+  "status": "APPROVED_PENDING_PUSH",
+  "note": "payload is public engineering code, control/evidence documents and redacted qualification summaries; no secrets, private sources or holdouts"
 }
