@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T10:51:13+0800",
+  "created_at": "2026-12-09T10:55:12+0800",
   "files": [
     {
       "path": "evidence/A08-READINESS-ROOT-CAUSE-2026-12-08.json",
@@ -22184,6 +22184,16 @@
       "bytes": 5029
     },
     {
+      "path": "evidence/JUNIT-CORE-R25C.xml",
+      "sha256": "c243ad766f7157b8f47873cf9e63bc4daaf81380bf8c83ec1ea8cb01ff5b3dd5",
+      "bytes": 8190
+    },
+    {
+      "path": "evidence/JUNIT-TOOLS-R25C.xml",
+      "sha256": "feb560e4ac06b600c6faf1b4d32f877f3f0f858fbc2a4df8ad944ac97bba1655",
+      "bytes": 14856
+    },
+    {
       "path": "evidence/KNOWN-LIMITATIONS.md",
       "sha256": "81f12a0447c4cef2895f9c17753e32fa6bfd4a7d2f2553c021ba5a0abcbac7e3",
       "bytes": 1258
@@ -24459,6 +24469,11 @@
       "bytes": 13923
     },
     {
+      "path": "evidence/R25C-SAFETY-AND-CORE.json",
+      "sha256": "dc97fc3d4c9b288d71919eb251cedca4e1fa4e7bbd421c3d52e4400784b28855",
+      "bytes": 2321
+    },
+    {
       "path": "evidence/REBUILD-V34B.json",
       "sha256": "60f6283b43647965521bbd99b1e174ba8d480550f1e8f65cc550345e485581a7",
       "bytes": 1832
@@ -24677,6 +24692,11 @@
       "path": "evidence/VERIFY-ALL-R23.json",
       "sha256": "1d6a931cde473fec3af94e6e2dcf55e0f038a0192e3fc2e30c73b369021fb1a8",
       "bytes": 919
+    },
+    {
+      "path": "evidence/VERIFY-ALL-R311B.json",
+      "sha256": "ff29ab7f35fcf94284a48650cb9b6f92e4f0af3699cd420ac3b6e7c33bee2b52",
+      "bytes": 993
     },
     {
       "path": "evidence/W0-READBACK-2026-12-08.json",
@@ -25060,8 +25080,8 @@
     },
     {
       "path": "session/control-r3.1.1/RESUME-current-and-history.md",
-      "sha256": "05f8e08e7094caa625de1bb58a941e44371752dff253f0ba5184ed9c635208f7",
-      "bytes": 36055
+      "sha256": "a910426afce9421305ca05fec6f5a928a32ae6a1eeadbbcb7d19c3e7106a1ca3",
+      "bytes": 36289
     },
     {
       "path": "session/dbg185.py",

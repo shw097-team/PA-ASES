@@ -4,6 +4,22 @@
 
 > Maker 已完成所有不需管理憑證的合法 READY。以下每一項都缺真正的隔離 principal 或真宿主操作，不能由 Maker 自核、代簽或降保護完成。
 
+## R25C 更新（2026-12-09，W0 r3.1.1）
+
+**本節取代下方所有固定 SHA／run／PR 的「操作主體」地位；下方文字保留為歷史理由與證據索引。** 每次實際操作先以 live 讀回確認（本次：main `4652d8d`、PR #11 open／未合併、main ruleset `28904758` 無 required check、trust-root `fb7c1a6c`）。
+
+| 項目 | 現況 | 真正需要誰 | 成功讀回 |
+|---|---|---|---|
+| 公開成果同步 | 本機 docs 分支有 3 個已審 commit（R25B×2＋R25C）未推；R25C 推送被風險審查拒絕 | **Owner 明示核准此 payload 公開** | 遠端分支 head 等於本機；PR #8 讀回 |
+| PR #11 合併 | open、mergeable、head `9cdf10a`、tree `cb9f405…`；main 仍無產品 | 有權管理面 | main merge commit tree 等於 `cb9f405…`；ruleset 仍 active |
+| `pa-ase/qualified` | 未在 main ruleset；部署件 `delivery/W1-qualified-check-job.yml` 已備 | 有權管理面 | required check 綁 exact subject／merge SHA；負測全拒 |
+| 正式 promotion | `promote_apply.py` PR 流程 11/11、`promote_safe.py` 9/9；以 live 驗證器 NO_GO 僅因 required check | 隔離管理面 | GO→PR→merge→main tree 讀回 |
+| 65 案＋J5 | docket 65/65、簽署表自檢 12/12；Work advisory 2 PASS 不計 | 獨立裁決者 | 65 列無 FAIL／無 UNRESOLVED；J5 簽署；五維合取 PASS |
+| A08 errata | 根因已定位（原 ZIP 自我索引過期）；CR 候選已備 | 原 CR/ADR 權威 | errata＋readmission；manifest 159/159 |
+| Chat／Work 宿主 | Codex 已證；Chat 四 PACK＋import PASS；Work 6 tests PASS | Owner 安裝同版外掛並實際使用 | 版本／來源讀回；一次非工程啟動／停止／復原 |
+
+本次 Maker 另完成：r3.1.1 控制包落盤（備份 `_backups\control-r3.1.1-pre-20261209-w0-r311\`）、RESUME 分當前／歷史、ACTIVE-TARGET `trust_root.commit` 以 live 讀回刷新（GRANT-01）、Windows MAX_PATH 匯入修正、`safe_fs.py` 破壞性操作守衛。證據：`evidence/W0-READBACK-R311.json`、`evidence/R25C-SAFETY-AND-CORE.json`。
+
 ## A. 管理面（A05／Required Check／正式升格）
 
 **為什麼不能由 Maker 做**：目前 Maker token 實測仍具 repo admin（F1），契約禁止 Maker 使用管理權限、停保護或自核升格；正式 promotion 必須由真正隔離且被授權的管理 principal 執行。
@@ -175,3 +191,13 @@
 - 與 main 的差異：192 檔、+16,254／−15、**0 刪除**、**未改任何 workflow**、`receipt-unpacked` 保留；唯一修改是 `tasks.md`（把無證據的 9/12 改為有依據的 0/12＋退出審計）。
 - 原 PR #10（精確合格樹）已關閉：它會改兩個 workflow 各一行空白並刪除 `receipt-unpacked/protected-receipt.json`，屬不必要風險。
 - 證據：`evidence/QUALIFICATION-R25-DELIVERY.json`、`evidence/DELIVERY-PR-R25.json`、`evidence/PR10-MERGE-IMPACT-R25.json`。
+
+
+## I. R25B（2026-12-09）— T22 release gate 已可執行，等簽署
+
+- 已交付：`product/delivery/tools/release_gate.py`（22 負測）、`verify_all` optional release 檢查與 `--product/--evidence`。
+- 現況實跑：subject `9cdf10a` → REFUSE 41 reasons；聚合 gate 帶 release 時整體 FAIL（正確）。
+- F-R25B-01：先前 verify_all 以 R24 `M\product` 為 product，PASS 5/5 不代表 R25 交付主體；已修正並重跑。
+- 需要：具權限的獨立裁決者依 `evidence/ADJUDICATION-SIGNOFF-R25.md` 逐 gate 簽署（verdict 必須 `PASS`、signer 在 allowlist、subject 等於受測 commit、時效 ≤72h、evidence 指到實際檔案與 sha256）。
+- 簽署後以同一工具重跑；只有 ADMIT 才能進 PRODUCT_QUALIFIED 路徑。
+- 簽署表格：`evidence/ADJUDICATION-GATES-TEMPLATE-R25B.json` 已備好 35 列，填入 verdict/signer/signed_at 後即可餵 `release_gate.py`。

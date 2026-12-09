@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "R25C-SAFETY-AND-CORE",
+  "mission": "PA-ASES-NATIVE-CONSTRUCTION",
+  "at_taipei": "2026-12-09",
+  "w0": "evidence/W0-READBACK-R311.json",
+  "defects": [
+    {
+      "id": "D-R25C-01",
+      "severity": "MEDIUM",
+      "summary": "bundle import fails when the execution root pushes member paths past Windows MAX_PATH",
+      "root_cause": "dst.write_bytes/src.read_bytes and sha256_file used plain paths; nested staging paths exceeded 260 chars on deep project roots",
+      "fix": "util.native_path + read_file_bytes/write_file_bytes with \\\\\\\\?\\\\ prefix for long absolute drive paths; bundle import uses them; os.replace for staging rename",
+      "tests": "tests/test_long_path.py (beyond MAX_PATH write/read/hash) + existing test_execution_recovery::test_same_cause_brake_and_retry_exhaustion",
+      "status": "FIXED_LOCAL"
+    },
+    {
+      "id": "D-R25C-02",
+      "severity": "HIGH",
+      "summary": "destructive helper could target a protected user path after a variable collision (R25 $HOME near-miss)",
+      "root_cause": "no reusable allow-root guard; ad-hoc PowerShell path strings",
+      "fix": "delivery/tools/safe_fs.py: explicit allow-root, strict containment, protected-path/ancestor refusal, dry-run default, --apply required",
+      "tests": "delivery/tools/tests/test_safe_fs.py 8/8",
+      "status": "FIXED_LOCAL"
+    }
+  ],
+  "verification": {
+    "core_tests": {
+      "total": 73,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "junit": "evidence/junit-core-r25c.xml"
+    },
+    "tool_tests": {
+      "total": 128,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit": "evidence/junit-tools-r25c.xml"
+    },
+    "verify_all": {
+      "verdict": "PASS",
+      "ran": 5,
+      "failed": [],
+      "file": "evidence/VERIFY-ALL-R311B.json"
+    }
+  },
+  "limitations": [
+    "FIXED_LOCAL only: the modified product tree has not been re-qualified by a protected run; formal verdict stays 226/291.",
+    "Public push of the W0/control payload was refused by the risk reviewer; local commits retained pending explicit Owner approval."
+  ],
+  "formal_verdict": {
+    "cases": "226/291",
+    "jq": "NOT_PASS",
+    "tasks": "0/12",
+    "stage": "PARTIAL_HOLD"
+  }
+}
