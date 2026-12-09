@@ -80,6 +80,7 @@
     }
   ],
   "approval": "Owner 2026-12-09 explicitly approved pushing this branch payload to https://github.com/shw097-team/PA-ASES (PR #8)",
-  "status": "APPROVED_PENDING_PUSH",
-  "note": "payload is public engineering code, control/evidence documents and redacted qualification summaries; no secrets, private sources or holdouts"
+  "status": "PUSHED",
+  "note": "payload is public engineering code, control/evidence documents and redacted qualification summaries; no secrets, private sources or holdouts",
+  "pushed_head": "b674c4f8ebddaa8b89caa0e46d2d3d1ecda08561"
 }

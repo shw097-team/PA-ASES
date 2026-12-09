@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "PUSH-RECEIPT",
+  "at_taipei": "2026-12-09",
+  "branch": "session-2026-12-07-product",
+  "remote_before": "efc11e8",
+  "remote_after": "b674c4f8ebddaa8b89caa0e46d2d3d1ecda08561",
+  "commit_count": 18,
+  "approval": "Owner 2026-12-09 explicitly approved pushing this branch payload to https://github.com/shw097-team/PA-ASES (PR #8)",
+  "force_push": false,
+  "protection_changed": false,
+  "main_before": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+  "main_after": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+  "pr8": {
+    "state": "open",
+    "merged": false,
+    "head": "b674c4f8ebddaa8b89caa0e46d2d3d1ecda08561",
+    "base": "main"
+  },
+  "secret_scan": {
+    "patterns": [
+      "github_pat_",
+      "ghp_",
+      "AKIA",
+      "PRIVATE KEY"
+    ],
+    "hits": 0,
+    "result": "NO_SECRET_PATTERNS"
+  },
+  "readback": "git ls-remote and GitHub API both report b674c4f for the branch and PR #8 head",
+  "note": "the branch carries the historical public projection archive; the delivered product code is a subset. No secrets, private sources or holdouts were added."
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T11:25:33+0800",
+  "created_at": "2026-12-09T11:27:57+0800",
   "files": [
     {
       "path": "evidence/A08-READINESS-ROOT-CAUSE-2026-12-08.json",
@@ -22545,8 +22545,8 @@
     },
     {
       "path": "evidence/PENDING-PUSH-R25C.json",
-      "sha256": "cf9759f339b177c38e6deb6a8473d3c05aca1d51e6f681c7391ad7d9550c9119",
-      "bytes": 2815
+      "sha256": "aef53735a6a53cee6904453f6731ccb39779b802e9d9e20aefc5e3be1aa85c88",
+      "bytes": 2864
     },
     {
       "path": "evidence/PIN-GATE-MATRIX-R25.json",
@@ -23127,6 +23127,11 @@
       "path": "evidence/PUSH-R25.json",
       "sha256": "f4a9ebd576073a7246d7b373a5fd04ed144a369ef76aab96b4295b298c0e8c2d",
       "bytes": 1517
+    },
+    {
+      "path": "evidence/PUSH-RECEIPT-R25C.json",
+      "sha256": "5eb53d4cbcc680dec234e41f0fa422b635b1904487c9ad54e252472e91de7807",
+      "bytes": 1139
     },
     {
       "path": "evidence/pytest-b4.txt",
