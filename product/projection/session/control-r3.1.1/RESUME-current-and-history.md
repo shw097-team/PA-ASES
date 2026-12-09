@@ -15,8 +15,8 @@
 | trust-root | `fb7c1a6c…`（ruleset `28907936` active） |
 | main ruleset | `28904758` active：deletion／non_fast_forward／pull_request；無 required check、bypass 空 |
 | 升格 PR | **#11** open／mergeable／head `9cdf10a`／base `4652d8d`；未合併 |
-| 合格主體 | `3743fc7`（tree `a19c543…`；run `48127261693` PASS） |
-| 交付候選 | `9cdf10a`（tree `cb9f405…`；run `48135657381` PASS） |
+| 合格主體 | **`b029f20`**（`candidate-r25c`、tree `5c64625…`、run `48223365887` PASS、scope `product-r25c`）；歷史 `3743fc7`／`9cdf10a` 保留 |
+| 交付候選 | `candidate-r25c`（240 檔、0 刪除、0 workflow 變更；226 案、291 trace、J1–J4 true） |
 | 私人安裝 | `R\PA-ASES_PRIVATE`（0.1.0、135 檔、readback 全 true） |
 | 公開證據分支 | `session-2026-12-07-product`（遠端 `efc11e8`；本機 worktree 另有 2 個已審 R25B commit 待推） |
 
@@ -39,7 +39,7 @@
 | W2 真產品 | **READY（僅真缺陷）** | 受保護 run 226 案 0 rejected；`bundle.py`／`execution.py`／`tasks.py` 已按 TaskRef／strict import／durable effect 施工；R25C 補真核心：MAX_PATH 匯入（bundle／DAG／admission／compiler／LF hash）、破壞性操作守衛、effect 前耐久 IN_FLIGHT intent、chain FAIL 不再 exit 0；core 79／tools 138 tests（0 fail）；loopback 原始樹與**安裝版**皆 compile→import→execute→deliver→assure **PASS**、bundle-info exit 0（`CHAIN-R25C.json`、`INSTALL-E2E-R25C.json`） | 針對任何新 observed 漂移補真核心與負測；不以報告代替 |
 | W3 真宿主 | **Codex PROVEN；Chat/Work HOLD_EXTERNAL** | Codex：compiler **0.3.0**＋fde-stack **0.1.0**，與 product dist 版本相同；LF 正規化後唯一差異是 host `references/manifest.json` baseline 仍 local.4（product 為 local.5），其他內容相同（`PLUGIN-PARITY-R25C.json`）。bmk 新專案 TaskRef T01–T03 APPLIED、3/3 tests；Chat 四 PACK＋import PASS；Work 6 tests PASS | Codex 重裝刷新 manifest；Chat/Work 同版安裝與 Owner 使用見證（需 Owner） |
 | W4 OVE／證據 | **MEASURED＋HOLD_EXTERNAL 裁決** | OVE 9 runs×12 metrics 已量；R25C 重建 docket 證據綁定（13 筆更新、去除自引用、目錄改源碼清冊），新 `docket_check.py` 實跑 **15/15 PASS**；226 案與 65 案 exact partition、凍結預期逐字、簽署表 65 列一致；JQ 五維合取 NOT_PASS | 獨立裁決者逐案簽署＋J5；不把 Work advisory 2 PASS 計入 |
-| W5 自舉／交付 | **PREPARABLE＋HOLD_EXTERNAL 合併** | vN `c86e658` → vN+1 `5a4fa07`（bundle-info）；B6 兩次 rebuild content_digest 相同；R25C 對修改後樹重做兩次 build（177 檔、content 相同）、兩次安裝 readback 全 true、LKG 輪替、rollback 還原（`B6-DELTA-R25C.json`，標示 PREQUAL 非正式）；新交付候選 `candidate-r25c`（head 以 `git log` 為準；base main、0 刪除、0 workflow 變更、core 79／tools 138 tests、build content 與交付樹相同、291 結構自檢 `UNTRUSTED_SELF_CHECK` 無 structural error 且 mutants 全拒，見 `CANDIDATE-R25C.json` 與 `STRUCTURAL-CHECK-CANDIDATE-R25C.json`）；BX 8 PROVEN＋BX03 PROVEN_MACHINE＋BX07 PARTIAL；PR #11 open | 需核准 push `candidate-r25c` 並觸發受保護 qualification（scope `product-r25c`）；65 案／J5、required check、PR 合併、A08 errata、Chat/Work 見證 |
+| W5 自舉／交付 | **QUALIFIED_SUBJECT＋HOLD_EXTERNAL 合併** | vN `c86e658` → vN+1 `5a4fa07`（bundle-info）；B6 兩次 rebuild 相同；R25C 對修改後樹兩次 build（177 檔）、兩次安裝 readback、LKG、rollback 全 true；**新交付候選 `candidate-r25c` @ `b029f20`（tree `5c64625`）受保護 run `48223365887` PASS：226 案、291 trace、required checks 全 true、J1–J4 true、J5 pending、scope `product-r25c`、240 檔、0 刪除、0 workflow 變更**；BX 8 PROVEN＋BX03 PROVEN_MACHINE＋BX07 PARTIAL；PR #11 open（舊主體） | 以 `b029f20` 取代舊交付主體開／更新 promotion PR；65 案／J5、required check、隔離合併、A08 errata、Chat/Work 見證 |
 
 ## 5. 待辦（依狀態排序）
 

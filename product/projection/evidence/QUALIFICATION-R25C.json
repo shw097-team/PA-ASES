@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "kind": "PRODUCT_QUALIFICATION_R25C",
+  "recorded_at_taipei": "2026-12-09",
+  "subject": {
+    "candidate_sha": "b029f20d18d6d8f65c64e2707fff0d928b5de7f8",
+    "branch": "candidate-r25c",
+    "tree": "5c6462526216c26f365141ed9646101971cc4e98",
+    "base": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
+    "scope": "product-r25c",
+    "diff": "240 files, +20659/-45, 0 deletions, 0 workflow changes"
+  },
+  "run": {
+    "id": 48223365887,
+    "attempt": 1,
+    "event": "repository_dispatch",
+    "conclusion": "success",
+    "trusted_ref": "shw097-team/PA-ASES/.github/workflows/qualification-trigger.yml@refs/heads/main",
+    "trusted_harness_sha256": "8534a4454227e8a6cfa9eb8e0ebf28528ddb6b76f93ccc8eeb5c5b13b69b20ff"
+  },
+  "artifacts": {
+    "product-subject": "302673c9936cc21564bf09ca68c010ac7bb4642848423584bf17781e300febbd",
+    "candidate-result": "fae2cc5ab3866bf138962dacb3e602d8729232e4ea640ac3009b53432321a75f",
+    "attested-result": "f1d75789fbebbd4a4bf3d59ce23d38ad3c41833d77ae4d08388ecaf800d3b16d",
+    "local_dir": "evidence/promotion-r25c"
+  },
+  "result": {
+    "verdict": "PASS",
+    "cases": 226,
+    "required_checks": {
+      "candidate_map": true,
+      "metamorphic": true,
+      "trace_integrity": true,
+      "structural": true,
+      "behaviour": true,
+      "extended_calibration": true,
+      "product_subject": true
+    },
+    "product_subject": {
+      "required": true,
+      "ok": true,
+      "required_checks_ok": true
+    },
+    "jq": {
+      "J1_exact_set": true,
+      "J2_oracle_immutable": true,
+      "J3_raw_adjudication": true,
+      "J4_required_checks": true,
+      "J5_independent_authority": "PENDING_INDEPENDENT_SIGNOFF"
+    },
+    "trace_integrity": {
+      "ok": true,
+      "cases": 291
+    }
+  },
+  "verdict": "PRODUCT_SCOPE_226_PASS_J5_PENDING",
+  "limitations": [
+    "J5 independent authority pending",
+    "65 cases remain",
+    "required check not deployed",
+    "main not merged; promotion needs an isolated principal"
+  ]
+}

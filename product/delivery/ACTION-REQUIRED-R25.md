@@ -31,18 +31,19 @@
 - 不得暫時停用／降級 ruleset、不得以 Maker 自核 hash、latest run 或 CI SUCCESS 代替精確 subject。
 - 不得用 `scope=r25-flat-eol` 這類未要求 product_subject 的薄 scope 冒充完整 product qualification。
 
-**已具備的完整 product-scope 資格**
+**已具備的完整 product-scope 資格（2026-12-09 最新）**
 
-- 候選：`candidate-r25-vnext` @ `5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e`
-- 受保護 run：`48105580467` attempt 1，verdict **PASS**
-- scope：`product-r25-vnext`；`product_subject.required=true`、`ok=true`、`required_checks_ok=true`，226 案無 rejected
+- 候選：`candidate-r25c` @ `b029f20d18d6d8f65c64e2707fff0d928b5de7f8`（tree `5c6462526216c26f365141ed9646101971cc4e98`）
+- 受保護 run：`48223365887` attempt 1，verdict **PASS**
+- scope：`product-r25c`；`product_subject.required=true`、`ok=true`、`required_checks_ok=true`，226 案無 rejected；trace 291
 - JQ：J1/J2/J3/J4 全 true；J5 仍待獨立簽署
+- 歷史主體 `3743fc7`／`9cdf10a`／`5a4fa07` 保留，但不再作首選 promotion subject
 
 **建議操作（獨立管理面）**
 
 1. 以真正隔離的管理 principal 登入 `https://github.com/shw097-team/PA-ASES`；不沿用 Maker token。
 2. 讀回目前實際 default/ref、main 與 trust-root ruleset、required checks、environment reviewers 與 ancestry；確認 `28907936` 仍 Active、bypass 為空。
-3. 以已核准的固定可信程式處理 promotion：只接受 release authority 指定、且已受保護 PASS 的精確 candidate／run／artifact digest／`RESULT-MANIFEST`。目前合格主體（三者皆 J1–J4 true）：`5a4fa07cd2ec592ab885b039fb1f5fe4ab7ac62e`／run `48105580467`（B5 自更新 vN+1，建議交付主體）、`c86e658234d050f2262f52d8ac030074f9b6503d`／run `48101949380`（vN）、`4765ad129dfc34542bda19543abd944c478f2670`／run `48086973977`（flat）。`6799fcd` 僅為歷史，不得作為主體；在受保護環境完成 ancestry/序列化/ref 更新，不得由輸入 ref 決定持秘密執行的程式。
+3. 以已核准的固定可信程式處理 promotion：只接受 release authority 指定、且已受保護 PASS 的精確 candidate／run／artifact digest／`RESULT-MANIFEST`。**首選主體：`b029f20d18d6d8f65c64e2707fff0d928b5de7f8`／run `48223365887`（scope `product-r25c`，J1–J4 true、J5 pending、tree `5c64625…`）**。歷史主體 `5a4fa07`／`c86e658`／`4765ad1` 保留；`6799fcd` 僅為歷史，不得作為主體。在受保護環境完成 ancestry/序列化/ref 更新，不得由輸入 ref 決定持秘密執行的程式。
 4. 部署 `product/delivery/W1-qualified-check-job.yml` 與平台 `pa-ase/qualified` required check；**部署前先套用 `delivery/workflows/qualification-hardening.patch` 並完成 `W1-WORKFLOW-SECURITY-REVIEW-R25C.md` 的負測**（拒絕非 trust-root caller、manifest 的 candidate_sha／scope／run／attempt 交叉核對、scope 格式驗證、有效 concurrency）。required check 必須綁 exact subject/source/merge SHA，並以缺 check、錯來源、錯 SHA、skip/cancel、stale/tamper 負測。
 5. 成功讀回：main 新 SHA、`pa-ase/qualified` 的 exact subject/source/結論、ruleset 仍 Active、trust-root 未被改寫、LKG 可回復。
 6. 失敗或 Unknown：保留保護與舊 LKG，先 reconcile 再重試；不得為排除失敗而停保護。

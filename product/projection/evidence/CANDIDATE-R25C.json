@@ -3,13 +3,13 @@
   "kind": "CANDIDATE-R25C",
   "at_taipei": "2026-12-09",
   "branch": "candidate-r25c",
-  "sha": "9b77fe6ff25d3c5c144a5ef9d512b044fd684fd1",
-  "tree": "3a76711b15ae49bcc8a622a9823da945cea3559b",
+  "sha": "b029f20d18d6d8f65c64e2707fff0d928b5de7f8",
+  "tree": "5c6462526216c26f365141ed9646101971cc4e98",
   "base": "4652d8dd7031fcf6ce9c62fa814868107aa91444",
-  "diff": "231 files changed, 19932 insertions(+), 45 deletions(-)",
+  "diff": "240 files changed, 20659 insertions(+), 45 deletions(-)",
   "deletions": 0,
   "workflow_changes": 0,
-  "files": 257,
+  "files": 266,
   "tests": {
     "core": "79 passed, 2 skipped, 0 failed",
     "tools": "138 passed, 0 failed"
@@ -22,7 +22,7 @@
     "lkg": true,
     "rollback": true
   },
-  "status": "LOCAL_READY_NOT_PUSHED_NOT_QUALIFIED",
+  "status": "QUALIFIED_J1_J4_PASS_J5_PENDING",
   "next": "push candidate-r25c, dispatch protected qualification with scope product-r25c, then require J1-J5 and independent adjudication before any promotion",
   "structural_check": {
     "verdict": "UNTRUSTED_SELF_CHECK",
@@ -38,5 +38,7 @@
     "assurance": "PASS",
     "file_count": 177,
     "evidence": "evidence/INSTALL-E2E-R25C.json"
-  }
+  },
+  "qualification_run": 48223365887,
+  "qualification": "evidence/QUALIFICATION-R25C.json"
 }
