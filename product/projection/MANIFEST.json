@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T12:40:54+0800",
+  "created_at": "2026-12-09T13:07:35+0800",
   "files": [
     {
       "path": "evidence/A08-ERRATA-MEMBER-CANDIDATE.json",
@@ -22274,6 +22274,11 @@
       "bytes": 16010
     },
     {
+      "path": "evidence/JUNIT-TOOLS-R312.xml",
+      "sha256": "6720f12c03d239cd2a239c22b6bcc15abc0176846359983f125a38c85d2515ed",
+      "bytes": 16634
+    },
+    {
       "path": "evidence/KNOWN-LIMITATIONS.md",
       "sha256": "81f12a0447c4cef2895f9c17753e32fa6bfd4a7d2f2553c021ba5a0abcbac7e3",
       "bytes": 1258
@@ -24619,6 +24624,11 @@
       "bytes": 9126
     },
     {
+      "path": "evidence/RELEASE-GATE-INTEGRATION-R3.1.2.json",
+      "sha256": "ef9d7ec49ff61aafdc58ca1b5e8c2d5db47766419bbf9dfa763f3f5d7fb5505b",
+      "bytes": 1635
+    },
+    {
       "path": "evidence/RELEASE-GATE-R25.json",
       "sha256": "7ba6161c16dc8e147e74d22d6b0445890c471748d5cfd1379269513acba01791",
       "bytes": 13575
@@ -25260,8 +25270,8 @@
     },
     {
       "path": "session/control-r3.1.2/RESUME-current-and-history.md",
-      "sha256": "d89dadb848677bfadb13d06e85a240d3cd30b3c6bf60d552462b9f313711d26c",
-      "bytes": 38374
+      "sha256": "9459e0a62820cd49056ee81063de7c6f104c3e0f956d1af21f3837e224109ce6",
+      "bytes": 38280
     },
     {
       "path": "session/dbg185.py",

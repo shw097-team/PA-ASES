@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "RELEASE-GATE-INTEGRATION-R3.1.2",
+  "at_taipei": "2026-12-09",
+  "changes": [
+    {
+      "tool": "delivery/tools/promote_safe.py",
+      "delta": "verify(..., release_gate, require_release_gate); RELEASE_GATE_MISSING / RELEASE_GATE_SUBJECT / RELEASE_GATE_NOT_ADMIT; CLI --release-gate/--require-release-gate"
+    },
+    {
+      "tool": "delivery/tools/promote_apply.py",
+      "delta": "formal PR promoter passes the gate into verify; CLI flags; missing gate refuses at verify stage"
+    },
+    {
+      "tool": "delivery/tools/verify_all.py",
+      "delta": "--require-release turns a skipped release check into FAIL"
+    }
+  ],
+  "tests": {
+    "tool_suite": 143,
+    "failures": 0,
+    "junit": "evidence/junit-tools-r312.xml",
+    "new": [
+      "release gate required missing rejected",
+      "release gate REFUSE rejected",
+      "release gate subject mismatch rejected",
+      "release gate ADMIT matching passes",
+      "promote_apply refuses missing gate",
+      "verify_all require-release fails without gate"
+    ]
+  },
+  "live_checks": {
+    "verify_all_require_release": {
+      "verdict": "FAIL",
+      "ran": 6,
+      "failed": [
+        "release"
+      ],
+      "expected": "fail-closed without signed gates"
+    },
+    "promote_safe_require_gate": {
+      "verdict": "expected NO_GO until 35 gates signed and regulation inputs are current"
+    }
+  },
+  "remaining": "the deployed management caller must pass --require-release-gate/--release-gate; deployment is still isolated-plane work",
+  "verdict": "INTEGRATED_FAIL_CLOSED_LOCAL"
+}

@@ -47,7 +47,6 @@ class Fake:
 
     def get_ref(self, name):
         return self.main
-
     def get_ruleset(self, rid):
         return self.ruleset
 
@@ -128,3 +127,10 @@ def test_refuses_tree_mismatch():
 
 def test_refuses_main_not_merge_commit():
     assert apply(record(), Fake(main_after="f" * 40))["stage"] == "readback"
+
+
+def test_require_release_gate_blocks_missing_gate():
+    result = apply(record(), Fake(), require_release_gate=True)
+    assert result["verdict"] == "REFUSED"
+    assert result["stage"] == "verify"
+    assert "RELEASE_GATE_MISSING" in result["reasons"]

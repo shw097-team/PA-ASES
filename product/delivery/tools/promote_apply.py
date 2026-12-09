@@ -20,8 +20,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from promote_safe import verify  # noqa: E402
 
 
-def apply(record: dict, client, now: str | None = None) -> dict:
-    decision = verify(record)
+def apply(record: dict, client, now: str | None = None,
+          release_gate: dict | None = None, require_release_gate: bool = False) -> dict:
+    decision = verify(record, release_gate, require_release_gate)
     if decision["verdict"] != "GO":
         return {"verdict": "REFUSED", "stage": "verify", "reasons": decision["reasons"]}
 
@@ -143,6 +144,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--record", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--release-gate")
+    ap.add_argument("--require-release-gate", action="store_true")
     ap.add_argument("--repo", default="")
     ap.add_argument("--token-env", default="PA_ASES_ADMIN_TOKEN")
     args = ap.parse_args()
@@ -154,7 +157,10 @@ def main() -> int:
             ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
         print("REFUSED MISSING_TOKEN_OR_REPO")
         return 1
-    result = apply(record, GitHubClient(args.repo, token))
+    gate = (json.loads(Path(args.release_gate).read_text(encoding="utf-8"))
+            if args.release_gate else None)
+    result = apply(record, GitHubClient(args.repo, token), release_gate=gate,
+                   require_release_gate=args.require_release_gate)
     Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(result["verdict"], result.get("stage", ""), result.get("reasons", []))
     return 0 if result["verdict"] == "APPLIED" else 1
