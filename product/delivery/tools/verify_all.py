@@ -52,19 +52,23 @@ def run(name, cmd, out, tmp):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True)
+    ap.add_argument("--product", default="")
+    ap.add_argument("--evidence", default="")
     ap.add_argument("--dist", default="")
     ap.add_argument("--ruleset", default="")
     ap.add_argument("--check", default="")
     ap.add_argument("--subject", default="")
     ap.add_argument("--raw-dir", default="")
+    ap.add_argument("--release-gates", default="")
+    ap.add_argument("--trusted-principal", action="append", default=[])
     ap.add_argument("--out", default="VERIFY-ALL.json")
     args = ap.parse_args()
 
     base = Path(args.base)
-    tools = base / "product/delivery/tools"
-    delivery = base / "product/delivery"
-    evidence = base / "evidence"
-    product = base / "product"
+    product = Path(args.product) if args.product else base / "product"
+    evidence = Path(args.evidence) if args.evidence else base / "evidence"
+    tools = product / "delivery/tools"
+    delivery = product / "delivery"
     py = sys.executable
     results = []
     with tempfile.TemporaryDirectory(prefix="verify-all-") as tmp:
@@ -123,6 +127,21 @@ def main():
         else:
             results.append({"name": "raw", "verdict": "SKIP",
                             "detail": "artifact zip or --raw-dir not supplied"})
+        if args.release_gates and args.subject:
+            release_cmd = [py, str(tools / "release_gate.py"),
+                           "--gates", args.release_gates,
+                           "--subject", args.subject,
+                           "--findings", str(evidence / "FINDINGS-CLOSURE-R25.json"),
+                           "--jq", str(evidence / "JQ-5D-R25.json"),
+                           "--promotion", str(evidence / "PROMOTION-READINESS-R25.json"),
+                           "--evidence-root", str(base),
+                           "--out", str(tmp / "release.json")]
+            for principal in args.trusted_principal:
+                release_cmd += ["--trusted-principal", principal]
+            results.append(run("release", release_cmd, tmp / "release.json", tmp))
+        else:
+            results.append({"name": "release", "verdict": "SKIP",
+                            "detail": "release gates or subject not supplied"})
     out = combine(results)
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8", newline="\n")
