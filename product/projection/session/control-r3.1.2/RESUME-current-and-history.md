@@ -4,6 +4,8 @@
 
 > 本段只放可操作現況。R20–R25B 歷史已移至檔尾「歷史原文」，僅作 lineage；衝突時以更晚 live 讀回與正式 consumer 為準。不把任何固定 SHA／run／PR 當授權或路由條件。
 
+> 最新結案／移交：`delivery\CLOSEOUT-R312-CONTINUATION.md`、`delivery\HANDOFF-R312-CONTINUATION.md`、`evidence\SESSION-AUDIT-R312.json`。
+
 ## 1. 權威位置（本次 live 快照見控制包 §9）
 
 | 項目 | 值 |
@@ -17,7 +19,7 @@
 | 升格 PR | **#13** open／mergeable=clean／head `1985e9a`／base `4652d8d`；未合併。舊 #12 已 closed 並標 superseded |
 | 合格主體 | **`1985e9a`**（`candidate-r312`、tree `2b58948…`、run `48235579718` PASS、scope `product-r312`）；歷史 `b029f20`／`3743fc7`／`9cdf10a` 保留 |
 | 交付候選 | `candidate-r312`（240 檔、+20,727／−45、0 刪除、0 workflow 變更；226 案、291 trace、J1–J4 true、attestation verified） |
-| 私人安裝 | `R\PA-ASES_PRIVATE`（0.1.0、135 檔、readback 全 true） |
+| 私人安裝 | `R\PA-ASES_PRIVATE`（0.1.0、**177 檔**、content `00af19e9…`、readback 全 true；LKG 為前一版 `a13dfae…`；SCOPED_QUALIFIED_PREQUAL，非正式 DELIVERED） |
 | 公開證據分支 | `session-2026-12-07-product`（遠端 `1f46ad4`；Standing Grant 後續 checkpoint 續推） |
 
 ## 2. 正式判定

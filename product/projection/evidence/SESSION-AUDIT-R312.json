@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "kind": "SESSION-AUDIT-R312",
+  "at_taipei": "2026-12-09",
+  "promotion_audit": [
+    {
+      "item": "r3.1.2 control package",
+      "state": "ACTIVE_LOCAL_AND_PUSHED",
+      "evidence": "控制包 ＋ 薄 PROMPT/PA-ASES_施工實作_ODD-SDD_工作流控制包_r3.1.2.md sha 07ba07f4…",
+      "main_merge": "N/A (control document, not product main)"
+    },
+    {
+      "item": "Standing Grant",
+      "state": "ACTIVE_LOCAL_AND_PUSHED",
+      "evidence": "PA-ASES_AMBP/GRANT-STANDING-R3.1.2.json sha 14389ed6…; ACTIVE-TARGET standing_grant_ref"
+    },
+    {
+      "item": "candidate-r312 1985e9a",
+      "state": "SCOPED_QUALIFIED_CANDIDATE_NOT_MAIN",
+      "evidence": "local=remote=1985e9a; run 48235579718 PASS; PR #13 open",
+      "main_merge": "BLOCKED_EXTERNAL: isolated management plane + required check"
+    },
+    {
+      "item": "candidate-r25c b029f20",
+      "state": "HISTORICAL_CANDIDATE",
+      "evidence": "PR #12 closed, superseded by #13; branch retained"
+    },
+    {
+      "item": "private install",
+      "state": "REFRESHED_TO_SCOPED_QUALIFIED_SUBJECT",
+      "evidence": {
+        "previous": {
+          "version": "0.1.0",
+          "content_digest": "a13dfaeff24bfb3b74bdb8c23cfad9f726fbe2ce04fb74e51bd39f5958eac845",
+          "dist_digest": "bc8dce15e22e13c870e44023852791bf0390710c8750d91d2f0a804bd0212f9e",
+          "file_count": 135
+        },
+        "installed": {
+          "version": "0.1.0",
+          "file_count": 177,
+          "all_ok": true,
+          "dist_digest": "7f2a394f4f7a104a1151d18677295b5685e87ed31a75d9dd539658ccd9ac5ac2",
+          "content_digest": "00af19e9c3a09babcba0edc142d1bce55596837826d9cecdc4aca4f8aafcdfeb"
+        },
+        "lkg": {
+          "content_digest": "a13dfaeff24bfb3b74bdb8c23cfad9f726fbe2ce04fb74e51bd39f5958eac845",
+          "dist_digest": "bc8dce15e22e13c870e44023852791bf0390710c8750d91d2f0a804bd0212f9e",
+          "equals_previous": true
+        },
+        "status": "SCOPED_QUALIFIED_PREQUAL_INSTALL_NOT_FORMAL_DELIVERY"
+      }
+    },
+    {
+      "item": "main",
+      "state": "UNCHANGED_NO_PRODUCT",
+      "evidence": "4652d8dd7031fcf6ce9c62fa814868107aa91444"
+    },
+    {
+      "item": "evidence branch",
+      "state": "PUSHED",
+      "evidence": "session-2026-12-07-product head dec9f38 before this audit commit"
+    },
+    {
+      "item": "wrongly_disposable",
+      "state": "NONE_FOUND",
+      "evidence": "all qualified evidence has a canonical copy under M/evidence or projection/evidence; scratch dirs deleted only after evidence copy"
+    }
+  ],
+  "hygiene": {
+    "deleted": [
+      "work/auth",
+      "work/r25c-cand-install.failed-*",
+      "work/r25c-cand2-install.failed-*",
+      "work/r25d/e/g/h-install.failed-*",
+      "work/w3-gptapp-r312/__pycache__",
+      "work/w3-gptapp-r312/.pytest_cache",
+      "_tools/gh/gh.zip"
+    ],
+    "worktree_removed": [
+      "worktrees/r25c-candidate (clean; branch candidate-r25c retained)"
+    ],
+    "kept": [
+      "work/w3-gptapp-r312 (evidence-referenced)",
+      "work/harness-r25-aligned and prior evidence-referenced dirs",
+      "evidence/promotion-r25c and promotion-r312 raw artifacts",
+      "_tools/gh/bin",
+      "_backups/control-r3.1.2-pre-20261209"
+    ]
+  },
+  "secret_scan": {
+    "patterns": [
+      "github_pat_",
+      "ghp_",
+      "AKIA",
+      "PRIVATE KEY"
+    ],
+    "hits": 0,
+    "scope": "docs branch HEAD"
+  },
+  "git": {
+    "docs_clean": true,
+    "r312_candidate_clean": true,
+    "main": "4652d8d",
+    "candidate_r312": "1985e9a"
+  },
+  "formal_status": {
+    "cases": "226/291",
+    "jq": "NOT_PASS",
+    "tasks": "0/12",
+    "stage": "PARTIAL_HOLD"
+  },
+  "remaining_external": [
+    "isolated management plane deploy/enforce pa-ase/qualified and merge PR #13",
+    "J5 + 65-case independent adjudication",
+    "A08 errata approval",
+    "Work bundle->builder same-artifact closure; Chat new-tab tests",
+    "WI P5a/P5b/P6 Owner use and receipt"
+  ]
+}

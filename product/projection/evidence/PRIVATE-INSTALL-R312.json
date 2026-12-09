@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "PRIVATE-INSTALL-R312",
+  "at_taipei": "2026-12-09",
+  "dest": "C:\\Projects\\Agent_Workspace\\PA-ASES_Workspace\\PA-ASES_PRIVATE",
+  "subject": {
+    "candidate": "1985e9a3432400ed5bd618aa7664a9ed914c1bf8",
+    "scope": "product-r312",
+    "run": 48235579718
+  },
+  "previous": {
+    "version": "0.1.0",
+    "content_digest": "a13dfaeff24bfb3b74bdb8c23cfad9f726fbe2ce04fb74e51bd39f5958eac845",
+    "dist_digest": "bc8dce15e22e13c870e44023852791bf0390710c8750d91d2f0a804bd0212f9e",
+    "file_count": 135
+  },
+  "installed": {
+    "version": "0.1.0",
+    "file_count": 177,
+    "all_ok": true,
+    "dist_digest": "7f2a394f4f7a104a1151d18677295b5685e87ed31a75d9dd539658ccd9ac5ac2",
+    "content_digest": "00af19e9c3a09babcba0edc142d1bce55596837826d9cecdc4aca4f8aafcdfeb"
+  },
+  "lkg": {
+    "content_digest": "a13dfaeff24bfb3b74bdb8c23cfad9f726fbe2ce04fb74e51bd39f5958eac845",
+    "dist_digest": "bc8dce15e22e13c870e44023852791bf0390710c8750d91d2f0a804bd0212f9e",
+    "equals_previous": true
+  },
+  "version_output": "pa-ases 0.1.0",
+  "status": "SCOPED_QUALIFIED_PREQUAL_INSTALL_NOT_FORMAL_DELIVERY",
+  "note": "226/291 scoped qualification; J5 and 65 cases remain external; not PRODUCT_QUALIFIED"
+}
