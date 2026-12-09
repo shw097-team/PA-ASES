@@ -64,10 +64,7 @@ def build_dist(product_root: Path, out_dir: Path, source_commit: str | None = No
             rel = path.relative_to(product_root).as_posix()
             dst = out_dir / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
-            data = path.read_bytes()
-            if path.suffix.lower() in TEXT_SUFFIXES:
-                data = normalize_text_bytes(data)
-            dst.write_bytes(data)
+            dst.write_bytes(_normalize_member(path, path.read_bytes()))
             included.append({"path": rel, "sha256": sha256_file(dst), "bytes": dst.stat().st_size})
     # User-facing launchers referenced by START-HERE.md must exist in the
     # installed distribution, not only in the source checkout.
@@ -75,10 +72,7 @@ def build_dist(product_root: Path, out_dir: Path, source_commit: str | None = No
         rel = path.relative_to(product_root).as_posix()
         dst = out_dir / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
-        data = path.read_bytes()
-        if path.suffix.lower() in TEXT_SUFFIXES:
-            data = normalize_text_bytes(data)
-        dst.write_bytes(data)
+        dst.write_bytes(_normalize_member(path, path.read_bytes()))
         included.append({"path": rel, "sha256": sha256_file(dst), "bytes": dst.stat().st_size})
     manifest = {
         "schema_version": 1,
@@ -101,6 +95,17 @@ def build_dist(product_root: Path, out_dir: Path, source_commit: str | None = No
 
 
 RELEASE_CLASSES = {"candidate", "scoped", "full"}
+DIST_TEXT_EXTRA = {".ps1", ".patch", ".sh", ".bat", ".cmd"}
+DIST_TEXT_NAMES = {"LICENSE", "NOTICE"}
+
+
+def _normalize_member(path: Path, data: bytes) -> bytes:
+    """Normalize text-like distribution members for host-stable identity."""
+    if (path.suffix.lower() in TEXT_SUFFIXES
+            or path.suffix.lower() in DIST_TEXT_EXTRA
+            or path.name in DIST_TEXT_NAMES):
+        return normalize_text_bytes(data)
+    return data
 
 
 def _check_release_gate(manifest: dict, gate: dict | None, release_class: str) -> dict:

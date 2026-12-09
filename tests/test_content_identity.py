@@ -134,8 +134,16 @@ def test_dist_text_is_lf_normalized_across_sources(tmp_path):
     (product / "core").mkdir(parents=True)
     target = product / "core" / "note.txt"
     target.write_bytes(b"a\r\nb\r\n")
+    (product / "delivery").mkdir()
+    (product / "delivery" / "LICENSE").write_bytes(b"license\r\n")
+    (product / "scripts").mkdir()
+    (product / "scripts" / "run.ps1").write_bytes(b"echo hi\r\n")
     first = build_dist(product, tmp_path / "d1")
     target.write_bytes(b"a\nb\n")
+    (product / "delivery" / "LICENSE").write_bytes(b"license\n")
+    (product / "scripts" / "run.ps1").write_bytes(b"echo hi\n")
     second = build_dist(product, tmp_path / "d2")
     assert first["content_digest"] == second["content_digest"]
     assert (tmp_path / "d1" / "core" / "note.txt").read_bytes() == b"a\nb\n"
+    assert (tmp_path / "d1" / "delivery" / "LICENSE").read_bytes() == b"license\n"
+    assert (tmp_path / "d1" / "scripts" / "run.ps1").read_bytes() == b"echo hi\n"
