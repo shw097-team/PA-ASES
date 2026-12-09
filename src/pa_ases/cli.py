@@ -13,7 +13,7 @@ from .bundle import import_bundle, validate_bundle
 from .bundle_info import summary
 from .chain import THIN, run_thin_chain
 from .compiler import compile_bundle, revise
-from .deliver import build_dist, install, rollback
+from .deliver import build_dist, install, rollback, verify_install
 from .execution import Budget, Executor, read_dag
 from .pte_helpers import Ctx
 from .tasks import TaskContext, load_registry, registry
@@ -99,7 +99,7 @@ def main(argv=None) -> int:
     p.add_argument("--port", type=int, default=8765)
 
     d = sub.add_parser("deliver", help="私人發行、安裝與回復")
-    d.add_argument("action", choices=["build", "install", "rollback"])
+    d.add_argument("action", choices=["build", "install", "rollback", "verify"])
     d.add_argument("--root")
     d.add_argument("--out")
     d.add_argument("--dist")
@@ -200,6 +200,8 @@ def main(argv=None) -> int:
                     gate = json.loads(Path(a.release_gate).read_text(encoding="utf-8"))
                 _print(install(Path(a.dist), Path(a.dest), release_gate=gate,
                                release_class=a.release_class))
+            elif a.action == "verify":
+                _print(verify_install(Path(a.dest)))
             else:
                 _print(rollback(Path(a.dest)))
         elif a.cmd == "chain":
