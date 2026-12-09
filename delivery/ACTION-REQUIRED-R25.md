@@ -14,6 +14,7 @@
 | PR #11 合併 | open、mergeable、head `9cdf10a`、tree `cb9f405…`；main 仍無產品 | 有權管理面 | main merge commit tree 等於 `cb9f405…`；ruleset 仍 active |
 | `pa-ase/qualified` | 未在 main ruleset；部署件 `delivery/W1-qualified-check-job.yml` 已備 | 有權管理面 | required check 綁 exact subject／merge SHA；負測全拒 |
 | 正式 promotion | `promote_apply.py` PR 流程 11/11、`promote_safe.py` 9/9；以 live 驗證器 NO_GO 僅因 required check | 隔離管理面 | GO→PR→merge→main tree 讀回 |
+| 新候選 qualification | `candidate-r25c` 已本地就緒（head 以 `git log` 為準；base main、0 刪除、0 workflow、core 79／tools 138 tests、build content 與交付樹相同，見 `CANDIDATE-R25C.json`） | **Owner 核准 push 此新分支**；之後 Maker 可 dispatch | 受保護 run 對 `product-r25c` PASS、J1–J4 true；J5 仍獨立 |
 | 65 案＋J5 | docket 65/65、簽署表自檢 12/12；Work advisory 2 PASS 不計 | 獨立裁決者 | 65 列無 FAIL／無 UNRESOLVED；J5 簽署；五維合取 PASS |
 | A08 errata | 根因已定位（原 ZIP 自我索引過期）；CR 候選已備 | 原 CR/ADR 權威 | errata＋readmission；manifest 159/159 |
 | Chat／Work 宿主 | Codex 已證；Chat 四 PACK＋import PASS；Work 6 tests PASS | Owner 安裝同版外掛並實際使用 | 版本／來源讀回；一次非工程啟動／停止／復原 |
