@@ -43,3 +43,15 @@ def test_ok_boolean_maps_to_verdict(tmp_path):
     out = tmp_path / "out.json"
     out.write_text('{"ok": true, "problems": []}', encoding="utf-8")
     assert verify_all.run("qualified", ["python", "-c", "pass"], out, tmp_path)["verdict"] == "PASS"
+
+
+def test_nonzero_exit_cannot_be_pass(tmp_path):
+    out = tmp_path / "out.json"
+    script = tmp_path / "green_but_fail.py"
+    script.write_text(
+        "from pathlib import Path\n"
+        f"Path({str(out)!r}).write_text('{{\"verdict\": \"PASS\"}}', encoding='utf-8')\n"
+        "raise SystemExit(1)\n",
+        encoding="utf-8")
+    result = verify_all.run("x", [sys.executable, str(script)], out, tmp_path)
+    assert result["verdict"] == "FAIL" and result["exit"] == 1

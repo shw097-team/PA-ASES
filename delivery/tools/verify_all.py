@@ -56,6 +56,9 @@ def run(name, cmd, out, tmp):
         verdict = "FAIL"
     if verdict == "MATCH":
         verdict = "PASS"
+    if verdict == "PASS" and proc.returncode != 0:
+        # A contradictory green document from a failed process is not a pass.
+        verdict = "FAIL"
     return {"name": name, "verdict": verdict, "exit": proc.returncode,
             "detail": (proc.stdout or proc.stderr).strip()[:300]}
 
