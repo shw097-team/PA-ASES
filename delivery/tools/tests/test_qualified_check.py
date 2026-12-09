@@ -9,12 +9,61 @@ import qualified_check as qc
 
 SHA = "a" * 40
 MAN = "b" * 64
+GATE = {"subject": SHA, "verdict": "ADMIT", "releasable": True,
+        "kind": "RELEASE_GATE_VERDICT"}
+MANIFEST = {
+    "kind": "QUALIFICATION_RESULT_MANIFEST",
+    "verdict": "PASS",
+    "candidate_sha": SHA,
+    "scope": "product-thin",
+    "run_id": 47958454241,
+    "run_attempt": "1",
+    "product_subject": {"required": True, "ok": True, "required_checks_ok": True,
+                        "case_details": {f"case-{i}": {} for i in range(226)}},
+}
 
 
 def payload(verdict="PASS"):
     return qc.build_payload(subject=SHA, scope="product-thin", run=47958454241,
                             attempt=1, manifest_sha256=MAN, cases=226,
-                            verdict=verdict)
+                            verdict=verdict, gate=GATE, manifest=MANIFEST)
+
+
+def test_success_requires_gate_and_manifest():
+    for gate, manifest in ((None, MANIFEST), (GATE, None), (None, None)):
+        try:
+            qc.build_payload(subject=SHA, scope="product-thin", run=47958454241,
+                             attempt=1, manifest_sha256=MAN, cases=226,
+                             verdict="PASS", gate=gate, manifest=manifest)
+        except ValueError as exc:
+            assert "SUCCESS_REQUIRES_GATE_AND_MANIFEST" in str(exc)
+        else:
+            raise AssertionError("success built without gate/manifest")
+
+
+def test_success_refuses_non_admit_gate():
+    try:
+        qc.build_payload(subject=SHA, scope="product-thin", run=47958454241,
+                         attempt=1, manifest_sha256=MAN, cases=226,
+                         verdict="PASS",
+                         gate={**GATE, "verdict": "REFUSE", "releasable": False},
+                         manifest=MANIFEST)
+    except ValueError as exc:
+        assert "GATE_NOT_ADMIT_FOR_SUBJECT" in str(exc)
+    else:
+        raise AssertionError("refused gate produced success")
+
+
+def test_success_refuses_manifest_subject_mismatch():
+    bad = {**MANIFEST, "candidate_sha": "c" * 40}
+    try:
+        qc.build_payload(subject=SHA, scope="product-thin", run=47958454241,
+                         attempt=1, manifest_sha256=MAN, cases=226,
+                         verdict="PASS", gate=GATE, manifest=bad)
+    except ValueError as exc:
+        assert "MANIFEST_NOT_PASS_FOR_SUBJECT" in str(exc)
+    else:
+        raise AssertionError("mismatched manifest produced success")
 
 
 def check(**over):

@@ -16,7 +16,9 @@ GitHub Actions app id (15368).
          --subject <sha> [--scope product-thin] --out verify.json
 """
 import argparse
+import hashlib
 import json
+import re
 from pathlib import Path
 
 NAME = "pa-ase/qualified"
@@ -27,8 +29,39 @@ def canonical(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+
+
+def _success_bound(*, subject, scope, run, attempt, manifest_sha256, cases,
+                   gate, manifest):
+    """A success payload may only be built from an ADMIT gate + manifest."""
+    if gate is None or manifest is None:
+        raise ValueError("SUCCESS_REQUIRES_GATE_AND_MANIFEST")
+    if (gate.get("verdict") != "ADMIT" or gate.get("releasable") is not True
+            or gate.get("subject") != subject):
+        raise ValueError("GATE_NOT_ADMIT_FOR_SUBJECT")
+    ps = manifest.get("product_subject") or {}
+    if manifest.get("verdict") != "PASS" or manifest.get("candidate_sha") != subject:
+        raise ValueError("MANIFEST_NOT_PASS_FOR_SUBJECT")
+    if not (ps.get("required") is True and ps.get("ok") is True
+            and ps.get("required_checks_ok") is True):
+        raise ValueError("MANIFEST_PRODUCT_SUBJECT_NOT_OK")
+    if str(manifest.get("run_id")) != str(run) or str(manifest.get("run_attempt")) != str(attempt):
+        raise ValueError("MANIFEST_RUN_ATTEMPT_MISMATCH")
+    if manifest.get("scope") != scope:
+        raise ValueError("MANIFEST_SCOPE_MISMATCH")
+    if len(ps.get("case_details") or {}) != int(cases):
+        raise ValueError("MANIFEST_CASE_COUNT_MISMATCH")
+    if not isinstance(manifest_sha256, str) or not HEX64.match(manifest_sha256):
+        raise ValueError("MANIFEST_DIGEST_MALFORMED")
+
+
 def build_payload(*, subject, scope, run, attempt, manifest_sha256, cases,
-                  verdict, repo="shw097-team/PA-ASES"):
+                  verdict, repo="shw097-team/PA-ASES", gate=None, manifest=None):
+    if verdict == "PASS":
+        _success_bound(subject=subject, scope=scope, run=run, attempt=attempt,
+                       manifest_sha256=manifest_sha256, cases=cases,
+                       gate=gate, manifest=manifest)
     ok = verdict == "PASS"
     external = {"repo": repo, "subject": subject, "scope": scope,
                 "run": int(run), "attempt": int(attempt),
@@ -125,9 +158,11 @@ def main():
     b.add_argument("--scope", required=True)
     b.add_argument("--run", required=True)
     b.add_argument("--attempt", required=True)
-    b.add_argument("--manifest-sha256", required=True)
+    b.add_argument("--manifest-sha256", default="")
     b.add_argument("--cases", required=True)
     b.add_argument("--verdict", required=True)
+    b.add_argument("--gate")
+    b.add_argument("--manifest")
     b.add_argument("--out", default="check.json")
     v = sub.add_parser("verify")
     v.add_argument("--check", required=True)
@@ -141,10 +176,23 @@ def main():
     v.add_argument("--out", default="verify.json")
     args = ap.parse_args()
     if args.cmd == "build":
+        gate = json.loads(Path(args.gate).read_text(encoding="utf-8")) if args.gate else None
+        manifest_bytes = Path(args.manifest).read_bytes() if args.manifest else None
+        manifest = json.loads(manifest_bytes) if manifest_bytes is not None else None
+        if args.verdict == "PASS":
+            if gate is None or manifest is None:
+                print("REFUSED SUCCESS_REQUIRES_GATE_AND_MANIFEST")
+                return 2
+            computed = hashlib.sha256(manifest_bytes).hexdigest()
+            if args.manifest_sha256 and args.manifest_sha256 != computed:
+                print("REFUSED MANIFEST_DIGEST_MISMATCH")
+                return 2
+            args.manifest_sha256 = computed
         out = build_payload(subject=args.subject, scope=args.scope, run=args.run,
                             attempt=args.attempt,
                             manifest_sha256=args.manifest_sha256,
-                            cases=args.cases, verdict=args.verdict)
+                            cases=args.cases, verdict=args.verdict,
+                            gate=gate, manifest=manifest)
         Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                                   encoding="utf-8", newline="\n")
         print("built", out["name"], out["conclusion"])
