@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T13:28:54+0800",
+  "created_at": "2026-12-09T13:33:10+0800",
   "files": [
     {
       "path": "evidence/A08-ERRATA-MEMBER-CANDIDATE.json",
@@ -24959,9 +24959,14 @@
       "bytes": 1540
     },
     {
+      "path": "evidence/W3-COMPLIANT-SURFACE-R3.1.2.json",
+      "sha256": "42a83690707d9e7825eb21a503f34d6e4cd44037bb7cf7da2ff9bf1603f45ced",
+      "bytes": 875
+    },
+    {
       "path": "evidence/W3-WORK-NATIVE-BUILD-R3.1.2.json",
-      "sha256": "59987d74a7d95ddf18c4ed12ff4ff620302603d588573fdc9633dc59c2070cda",
-      "bytes": 1459
+      "sha256": "b61ce46c75571ab16bfa9d21f4f9bcb95b256a4f98a680d552de832ff3b22136",
+      "bytes": 1826
     },
     {
       "path": "evidence/w3-work-r312/bmk.py",
@@ -25320,8 +25325,8 @@
     },
     {
       "path": "session/control-r3.1.2/RESUME-current-and-history.md",
-      "sha256": "44c080c57682ba51b47a4dbcdb6932932e8bbf826515ca400bdb75c2f7895f3d",
-      "bytes": 38237
+      "sha256": "71b239199c078a31a7dfb5594d483e4a7318a99686458cdfce3775f835e1208e",
+      "bytes": 38575
     },
     {
       "path": "session/dbg185.py",

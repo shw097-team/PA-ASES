@@ -32,12 +32,18 @@
     "test_bmk.py and README.md were not downloaded; only bmk.py was captured",
     "therefore not a same-artifact bundle->builder closure"
   ],
-  "verdict": "WORK_NATIVE_BUILD_COMPLETE_FILES_NOT_IMPORTED",
+  "verdict": "HISTORICAL_NON_COMPLIANT_WORK_BUILD",
   "downloaded_files": [
     {
       "name": "bmk.py",
       "bytes": 3085,
       "sha256": "4642aa4312beaa40a4f8ba2683d70a0d3949134da6d5aea9be1b0aad2665ff6b"
     }
-  ]
+  ],
+  "owner_constraint": {
+    "issued_taipei": "2026-12-09",
+    "chat": "must create a new browser tab; never use the Owner's original tabs",
+    "work": "must use the local independent GPT APP window with the default DeepSeek model"
+  },
+  "compliance": "NON_COMPLIANT_WITH_OWNER_CONSTRAINT: this run used the web Work mode with GPT-6.2 Sol and an existing browser tab"
 }

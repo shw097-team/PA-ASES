@@ -30,6 +30,7 @@
 - 取消固定 Token、工程預算、活動子代理數與運行時間上限；不新增付費；同根因最多 2 種策略與成品 bounded budget 保留。
 - Maker 憑證僅 `R\PA-ASES Maker (restricted)_API.txt`；管理憑證 `API KEY\GITHUB-REPO_SHW097-4.txt` 只可由真正隔離管理面使用。Maker live 仍 admin=true（隔離未成立），預授權不等技術隔離。
 - Standing Grant 記錄：`R\PA-ASES_AMBP\GRANT-STANDING-R3.1.2.json`（sha256 `14389ed6…`）。
+- **宿主測試約束（Owner 2026-12-09 追加）**：Chat 測試必須由 Agent 另開瀏覽器分頁，嚴禁直接使用 Owner 原有分頁；Work 測試必須在本地獨立 GPT APP 視窗執行，並使用預設 DeepSeek 模型。先前 web Work／GPT-6.2 Sol 的測試不符合此約束，只作歷史，不計正式 W3 退出。
 
 ## 4. 工作面狀態
 

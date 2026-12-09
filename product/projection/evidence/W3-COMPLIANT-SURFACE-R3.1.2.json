@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "W3-COMPLIANT-SURFACE-R3.1.2",
+  "at_taipei": "2026-12-09",
+  "chat_rule": "Agent must create a new browser tab; never use the Owner's original tabs",
+  "work_rule": "Agent must use the local independent GPT APP window with the default DeepSeek model",
+  "observed_work_surface": {
+    "app": "ChatGPT (OpenAI.Codex_2p2nqsd0c76g0!App)",
+    "window_id": 263162,
+    "mode": "Codex / Work with Codex",
+    "model_button": "OpenCode Go · DeepSeek V4.1 Flash High",
+    "permissions": "Approve for me",
+    "state": "available"
+  },
+  "prior_web_work_test": "NON_COMPLIANT (web Work mode, GPT-6.2 Sol, existing browser tab); retained as history only",
+  "next": "run the Work build test in a new chat of this GPT APP window; run Chat tests only in a newly created browser tab",
+  "verdict": "COMPLIANT_SURFACE_IDENTIFIED"
+}
