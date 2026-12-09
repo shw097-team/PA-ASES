@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "PUBLIC_PROJECTION_MANIFEST",
-  "created_at": "2026-12-09T13:09:55+0800",
+  "created_at": "2026-12-09T13:20:29+0800",
   "files": [
     {
       "path": "evidence/A08-ERRATA-MEMBER-CANDIDATE.json",
@@ -24929,6 +24929,11 @@
       "bytes": 1540
     },
     {
+      "path": "evidence/W3-WORK-NATIVE-BUILD-R3.1.2.json",
+      "sha256": "211afe8c1c010f2a21ed0d7412dae0779a1ded10ce7b0a857e1e42eec251dc1d",
+      "bytes": 1289
+    },
+    {
       "path": "evidence/WORK-INDEPENDENT-REVIEW-R25.json",
       "sha256": "93a9b4928aa0778ae71ea07619651b5ceedab8f2e7c1a3caf48a7a9563091aa3",
       "bytes": 2987
@@ -25280,8 +25285,8 @@
     },
     {
       "path": "session/control-r3.1.2/RESUME-current-and-history.md",
-      "sha256": "f450d4d99192e6024ea5f469ebc6500ddeb19681cdb548c0fc2cfa66c4b4d7a9",
-      "bytes": 38385
+      "sha256": "c64eda54f9c17a375c0603df224dc2db104bf8d88863f4c656910850dfb859ea",
+      "bytes": 38304
     },
     {
       "path": "session/dbg185.py",

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "W3-WORK-NATIVE-BUILD-R3.1.2",
+  "at_taipei": "2026-12-09",
+  "surface": "ChatGPT web Work mode (chatgpt.com, composer mode 工作)",
+  "model": "GPT-6.2 Sol 中",
+  "conversation": "https://chatgpt.com/c/6b18e30c-33c8-83ec-a02a-68568d09c7d5",
+  "task": "use PA-ASES FDE Stack fde-execute to build w3-work-r312: bmk.py, test_bmk.py >=6 pytest incl. 8-thread same-URL dedupe, README.md; run pytest",
+  "observed_response": {
+    "state": "COMPLETE",
+    "project_path": "/workspace/scratch/e8ce29c456ea/w3-work-r312",
+    "tests_passed": 8,
+    "dedupe": "8 threads same URL -> one row",
+    "files": [
+      {
+        "name": "bmk.py",
+        "kind": "code"
+      },
+      {
+        "name": "test_bmk.py",
+        "kind": "code"
+      },
+      {
+        "name": "README.md",
+        "kind": "document"
+      }
+    ],
+    "elapsed": "1m52s"
+  },
+  "limitations": [
+    "Work workspace had no imported blueprint and no pa_ases module; it followed fde-execute flow directly rather than consuming a bundle",
+    "file download via Computer Use timed out; no local bytes/digest were captured",
+    "therefore not a same-artifact bundle->builder closure"
+  ],
+  "verdict": "WORK_NATIVE_BUILD_COMPLETE_FILES_NOT_IMPORTED"
+}
