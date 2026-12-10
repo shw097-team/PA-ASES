@@ -81,28 +81,34 @@ def apply(record: dict, client, now: str | None = None,
     if not matching:
         return {"verdict": "REFUSED", "stage": "required_check",
                 "reasons": ["LIVE_REQUIRED_CHECK_MISSING"]}
-    if not any(r.get("status") == "completed" and r.get("conclusion") == "success"
-               for r in matching):
+    # Only the newest run for this name/app/subject may decide the gate.  An
+    # older success must never mask a newer failure, and list order from the
+    # API is not a semantic guarantee.
+    latest = max(matching, key=lambda r: (r.get("id") or 0,
+                                          str(r.get("started_at") or "")))
+    if latest.get("status") != "completed" or latest.get("conclusion") != "success":
         return {"verdict": "REFUSED", "stage": "required_check",
                 "reasons": ["LIVE_REQUIRED_CHECK_NOT_SUCCESS"]}
     full_cases = (policy or {}).get("full_prequal_cases")
-    bound = []
-    for run in matching:
-        if run.get("status") != "completed" or run.get("conclusion") != "success":
-            continue
-        try:
-            ext = json.loads(run.get("external_id") or "")
-        except Exception:
-            continue
-        if (ext.get("subject") == candidate
-                and ext.get("scope") == record.get("approved_scope")
-                and ext.get("verdict") == "PASS"
-                and isinstance(full_cases, int)
-                and int(ext.get("cases") or -1) == full_cases):
-            bound.append(run)
-    if not bound:
+    try:
+        ext = json.loads(latest.get("external_id") or "")
+    except Exception:
+        ext = {}
+    if not (ext.get("subject") == candidate
+            and ext.get("scope") == record.get("approved_scope")
+            and ext.get("verdict") == "PASS"
+            and isinstance(full_cases, int)
+            and int(ext.get("cases") or -1) == full_cases):
         return {"verdict": "REFUSED", "stage": "required_check",
                 "reasons": ["LIVE_REQUIRED_CHECK_NOT_BOUND"]}
+    # The check must belong to the run/attempt the record names, not just to
+    # the same commit: an older green run is stale evidence.
+    if record.get("run_id") is not None and str(ext.get("run")) != str(record.get("run_id")):
+        return {"verdict": "REFUSED", "stage": "required_check",
+                "reasons": ["LIVE_REQUIRED_CHECK_STALE_RUN"]}
+    if record.get("attempt") is not None and str(ext.get("attempt")) != str(record.get("attempt")):
+        return {"verdict": "REFUSED", "stage": "required_check",
+                "reasons": ["LIVE_REQUIRED_CHECK_STALE_ATTEMPT"]}
 
     if not client.is_ancestor(live_main, candidate):
         return {"verdict": "REFUSED", "stage": "ancestry", "reasons": ["NOT_FAST_FORWARD"]}
@@ -125,19 +131,37 @@ def apply(record: dict, client, now: str | None = None,
     try:
         merged_sha = client.merge_pr(pr_number, method="merge", expected_head=candidate)
     except Exception as exc:  # pragma: no cover
-        return {"verdict": "REFUSED", "stage": "merge", "reasons": [f"MERGE_FAILED:{exc}"], "pr": pr_number}
+        # The request may have landed before the response was lost.  This is
+        # not "not applied": the operator must reconcile before any retry.
+        return {"verdict": "UNKNOWN", "stage": "merge", "effect": "UNKNOWN",
+                "reasons": [f"MERGE_RESULT_UNKNOWN:{exc}"], "pr": pr_number}
 
-    new_main = client.get_ref("main")
+    try:
+        new_main = client.get_ref("main")
+    except Exception as exc:  # pragma: no cover
+        return {"verdict": "UNKNOWN", "stage": "readback", "effect": "UNKNOWN",
+                "reasons": [f"READBACK_FAILED:{exc}"], "pr": pr_number,
+                "merge_commit": merged_sha}
     if new_main != merged_sha:
-        return {"verdict": "REFUSED", "stage": "readback", "reasons": ["MAIN_NOT_MERGE_COMMIT"],
+        return {"verdict": "REFUSED", "stage": "readback",
+                "effect": "APPLIED_UNEXPECTED_HEAD",
+                "reasons": ["MAIN_NOT_MERGE_COMMIT"],
                 "expected": merged_sha, "actual": new_main}
-    if client.get_tree(new_main) != expected_tree:
-        return {"verdict": "REFUSED", "stage": "tree", "reasons": ["TREE_MISMATCH"],
-                "expected": expected_tree, "actual": client.get_tree(new_main)}
+    try:
+        actual_tree = client.get_tree(new_main)
+    except Exception as exc:  # pragma: no cover
+        return {"verdict": "UNKNOWN", "stage": "tree", "effect": "APPLIED_UNVERIFIED",
+                "reasons": [f"TREE_READBACK_FAILED:{exc}"],
+                "merge_commit": merged_sha}
+    if actual_tree != expected_tree:
+        return {"verdict": "REFUSED", "stage": "tree",
+                "effect": "APPLIED_TREE_MISMATCH", "reasons": ["TREE_MISMATCH"],
+                "expected": expected_tree, "actual": actual_tree}
     return {
         "schema_version": 1,
         "kind": "PROMOTE_APPLY_RECEIPT",
         "verdict": "APPLIED",
+        "effect": "APPLIED",
         "strategy": "pull_request_merge",
         "pr": pr_number,
         "pr_created": created,

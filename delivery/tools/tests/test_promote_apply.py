@@ -71,13 +71,15 @@ def external(scope=FULL, cases=291, subject=CAND):
 def default_checks():
     return [{"name": "pa-ase/qualified", "head_sha": CAND, "status": "completed",
              "conclusion": "success", "app": {"id": APP_ID},
-             "external_id": external()}]
+             "external_id": external(), "id": 1,
+             "started_at": "2026-12-10T00:00:00Z"}]
 
 
 class Fake:
     def __init__(self, main=MAIN, ruleset=None, ancestor=True, pr_number=42, head=CAND,
                  mergeable=True, merge_sha=MERGE, tree=TREE, candidate_tree=TREE,
-                 checks=None, main_after=None):
+                 checks=None, main_after=None, merge_raises=False,
+                 readback_raises=False):
         self.main = main
         self.ruleset = ruleset or default_ruleset()
         self.ancestor = ancestor
@@ -89,10 +91,14 @@ class Fake:
         self.candidate_tree = candidate_tree
         self.checks = default_checks() if checks is None else checks
         self.main_after = main_after
+        self.merge_raises = merge_raises
+        self.readback_raises = readback_raises
         self.created = False
         self.merged = None
 
     def get_ref(self, name):
+        if self.readback_raises and self.merged is not None:
+            raise RuntimeError("readback unavailable")
         return self.main
 
     def get_ruleset(self, rid):
@@ -117,6 +123,8 @@ class Fake:
 
     def merge_pr(self, number, method, expected_head):
         assert method == "merge"
+        if self.merge_raises:
+            raise RuntimeError("read timed out")
         self.merged = number
         self.main = self.main_after or self.merge_sha
         return self.merge_sha
@@ -234,6 +242,63 @@ def test_refuses_live_check_not_bound_to_full_prequal():
     out = run(client=Fake(checks=thin))
     assert out["stage"] == "required_check"
     assert "LIVE_REQUIRED_CHECK_NOT_BOUND" in out["reasons"]
+
+
+# --- the live check must be the newest, and must be this run (F06) ----------
+
+def test_newer_failure_is_not_masked_by_an_older_success():
+    old_ok = dict(default_checks()[0], id=1, started_at="2026-12-10T00:00:00Z")
+    new_bad = dict(default_checks()[0], id=2, conclusion="failure",
+                   started_at="2026-12-11T00:00:00Z")
+    res = run(client=Fake(checks=[old_ok, new_bad]))
+    assert res["verdict"] == "REFUSED"
+    assert res["stage"] == "required_check"
+    assert "LIVE_REQUIRED_CHECK_NOT_SUCCESS" in res["reasons"]
+
+
+def test_order_of_the_check_list_does_not_change_the_answer():
+    old_ok = dict(default_checks()[0], id=1, started_at="2026-12-10T00:00:00Z")
+    new_bad = dict(default_checks()[0], id=2, conclusion="timed_out",
+                   started_at="2026-12-11T00:00:00Z")
+    for checks in ([old_ok, new_bad], [new_bad, old_ok]):
+        assert run(client=Fake(checks=checks))["verdict"] == "REFUSED"
+
+
+def test_a_green_check_from_an_older_run_is_stale():
+    ext = json.loads(external())
+    ext["run"] = 1
+    check = dict(default_checks()[0], external_id=json.dumps(ext))
+    res = run(client=Fake(checks=[check]))
+    assert res["verdict"] == "REFUSED"
+    assert "LIVE_REQUIRED_CHECK_STALE_RUN" in res["reasons"]
+
+
+def test_a_green_check_from_a_different_attempt_is_stale():
+    ext = json.loads(external())
+    ext["attempt"] = 9
+    check = dict(default_checks()[0], external_id=json.dumps(ext))
+    res = run(client=Fake(checks=[check]))
+    assert res["verdict"] == "REFUSED"
+    assert "LIVE_REQUIRED_CHECK_STALE_ATTEMPT" in res["reasons"]
+
+
+def test_merge_exception_is_unknown_not_a_safe_retry():
+    res = run(client=Fake(merge_raises=True))
+    assert res["verdict"] == "UNKNOWN"
+    assert res["effect"] == "UNKNOWN"
+
+
+def test_readback_failure_is_unknown_not_applied():
+    res = run(client=Fake(readback_raises=True))
+    assert res["verdict"] == "UNKNOWN"
+    assert res["effect"] == "UNKNOWN"
+
+
+def test_tree_mismatch_says_the_merge_already_applied():
+    res = run(client=Fake(tree="b" * 40))
+    assert res["verdict"] == "REFUSED"
+    assert res["stage"] == "tree"
+    assert res["effect"] == "APPLIED_TREE_MISMATCH"
 
 
 def test_refuses_non_fast_forward():
