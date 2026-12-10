@@ -100,6 +100,7 @@ def build_dist(product_root: Path, out_dir: Path, source_commit: str | None = No
 
 
 RELEASE_CLASSES = {"candidate", "scoped", "full"}
+PACKAGE_MANIFEST = "manifest.json"
 DIST_TEXT_EXTRA = {".ps1", ".patch", ".sh", ".bat", ".cmd"}
 DIST_TEXT_NAMES = {"LICENSE", "NOTICE"}
 
@@ -221,3 +222,115 @@ def verify_install(dest: Path) -> dict:
     return {"ok": not bad, "problem": None if not bad else "FILE_DIGEST",
             "version": manifest.get("version"), "bad": bad,
             "file_count": len(manifest.get("files", []))}
+
+
+def _package_members(package_dir: Path, product_root: Path, name: str) -> list:
+    """Resolve a package manifest into (source, destination) pairs."""
+    manifest = read_json(package_dir / PACKAGE_MANIFEST)
+    if manifest.get("schema_version") != 1 or not manifest.get("files"):
+        raise PaAsesError("PACKAGE_MALFORMED", f"{package_dir} 缺少 files")
+    body = {k: v for k, v in manifest.items() if k != "package_digest"}
+    if sha256_bytes(canonical_json(body).encode("utf-8")) != manifest.get("package_digest"):
+        raise PaAsesError("DIGEST_MISMATCH", "package digest 不符，拒絕安裝")
+    pairs = []
+    for item in manifest["files"]:
+        rel = item.get("path")
+        if not isinstance(rel, str) or not rel:
+            raise PaAsesError("PACKAGE_MALFORMED", "成員缺 path")
+        source = product_root / rel
+        if not source.is_file():
+            raise PaAsesError("MISSING_MEMBER", f"package 成員不存在 {rel}")
+        if sha256_file(source) != item.get("sha256"):
+            raise PaAsesError("DIGEST_MISMATCH", f"package 成員不符 {rel}")
+        if rel.startswith("packages/"):
+            tail = Path(rel).name
+        else:
+            tail = rel
+        pairs.append((source, Path(tail), item["sha256"]))
+    pairs.append((package_dir / PACKAGE_MANIFEST, Path(PACKAGE_MANIFEST), None))
+    return pairs
+
+
+def install_package(package_dir: Path, dest_root: Path, product_root: Path) -> dict:
+    """Install one private skill package (SKILL.md + manifest + referenced core).
+
+    This is the host-side install the earlier rounds did by hand.  It verifies
+    the package digest, every member digest, stages a copy, rotates the previous
+    install to ``<name>.lkg`` and reads everything back.
+    """
+    package_dir = Path(package_dir)
+    dest_root = Path(dest_root)
+    product_root = Path(product_root)
+    name = package_dir.name
+    # The host install id keeps the established ``pa-ases-`` prefix, so a
+    # reinstall rotates the previous copy instead of creating a second skill.
+    install_name = f"pa-ases-{name}"
+    pairs = _package_members(package_dir, product_root, name)
+    dest = dest_root / install_name
+    dest_root.mkdir(parents=True, exist_ok=True)
+    staging = dest_root / f".{install_name}.stage"
+    if staging.exists():
+        _rmtree(staging)
+    staging.mkdir(parents=True)
+    written = []
+    for source, rel, want in pairs:
+        target = staging / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(_normalize_member(source, source.read_bytes()))
+        got = sha256_file(target)
+        if want is not None and got != want:
+            raise PaAsesError("STORAGE_FAILED", f"暫存讀回不符 {rel}")
+        written.append({"path": rel.as_posix(), "sha256": got})
+    previous = None
+    if dest.exists():
+        previous = dest_root / f"{install_name}.lkg"
+        if previous.exists():
+            _rmtree(previous)
+        _rename(dest, previous)
+    _rename(staging, dest)
+    readback = [{"path": item["path"],
+                 "ok": sha256_file(dest / item["path"]) == item["sha256"]}
+                for item in written]
+    if not all(r["ok"] for r in readback):
+        raise PaAsesError("STORAGE_FAILED", "安裝讀回失敗")
+    manifest = read_json(dest / PACKAGE_MANIFEST)
+    receipt = {
+        "schema_version": 1,
+        "kind": "PAASES_PACKAGE_INSTALL_RECEIPT",
+        "name": name,
+        "install_name": install_name,
+        "surface": manifest.get("surface"),
+        "skills": manifest.get("skills"),
+        "package_digest": manifest.get("package_digest"),
+        "dest": str(dest),
+        "previous_lkg": str(previous) if previous else None,
+        "installed_at": now_iso(),
+        "file_count": len(readback),
+        "readback": readback,
+        "formal": False,
+        "release_class": "candidate",
+    }
+    write_json(dest / "install-receipt.json", receipt)
+    return receipt
+
+
+def verify_package(dest: Path) -> dict:
+    """Re-read an installed package against its own manifest."""
+    dest = Path(dest)
+    manifest_path = dest / PACKAGE_MANIFEST
+    if not manifest_path.is_file():
+        return {"ok": False, "problem": "MANIFEST_MISSING", "bad": []}
+    manifest = read_json(manifest_path)
+    body = {k: v for k, v in manifest.items() if k != "package_digest"}
+    if sha256_bytes(canonical_json(body).encode("utf-8")) != manifest.get("package_digest"):
+        return {"ok": False, "problem": "MANIFEST_DIGEST", "bad": []}
+    bad = []
+    for item in manifest.get("files") or []:
+        rel = Path(item["path"])
+        tail = rel.name if rel.parts[0] == "packages" else rel
+        target = dest / tail
+        if not target.is_file() or sha256_file(target) != item["sha256"]:
+            bad.append(item["path"])
+    return {"ok": not bad, "problem": None if not bad else "FILE_DIGEST",
+            "bad": bad, "package_digest": manifest.get("package_digest"),
+            "file_count": len(manifest.get("files") or [])}

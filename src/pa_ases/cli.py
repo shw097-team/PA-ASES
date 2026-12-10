@@ -13,7 +13,8 @@ from .bundle import import_bundle, validate_bundle
 from .bundle_info import summary
 from .chain import THIN, run_thin_chain
 from .compiler import compile_bundle, revise
-from .deliver import build_dist, install, rollback, verify_install
+from .deliver import (build_dist, install, install_package, rollback,
+                      verify_install, verify_package)
 from .execution import Budget, Executor, read_dag
 from .pte_helpers import Ctx
 from .tasks import TaskContext, load_registry, registry
@@ -99,7 +100,8 @@ def main(argv=None) -> int:
     p.add_argument("--port", type=int, default=8765)
 
     d = sub.add_parser("deliver", help="私人發行、安裝與回復")
-    d.add_argument("action", choices=["build", "install", "rollback", "verify"])
+    d.add_argument("action", choices=["build", "install", "rollback", "verify",
+                                      "install-package", "verify-package"])
     d.add_argument("--root")
     d.add_argument("--out")
     d.add_argument("--dist")
@@ -108,6 +110,7 @@ def main(argv=None) -> int:
     d.add_argument("--release-class", default="candidate",
                    choices=["candidate", "scoped", "full"])
     d.add_argument("--release-gate", default="")
+    d.add_argument("--package", default="")
 
     ch = sub.add_parser("chain", help="跑最薄 B3 真鏈")
     ch.add_argument("--root", required=True)
@@ -208,6 +211,13 @@ def main(argv=None) -> int:
                                release_class=a.release_class))
             elif a.action == "verify":
                 _print(verify_install(Path(a.dest)))
+            elif a.action == "install-package":
+                if not a.package:
+                    raise PaAsesError("MISSING_MEMBER", "install-package 需要 --package")
+                _print(install_package(Path(a.package), Path(a.dest),
+                                       Path(a.root) if a.root else Path(__file__).resolve().parents[2]))
+            elif a.action == "verify-package":
+                _print(verify_package(Path(a.dest)))
             else:
                 _print(rollback(Path(a.dest)))
         elif a.cmd == "chain":
