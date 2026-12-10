@@ -230,6 +230,28 @@ def test_revise_keeps_base_and_records_affected_cases(tmp_path):
     assert validate_bundle(base)["revision"] == "v1"
 
 
+def test_revise_a_revised_bundle_yields_the_next_generation(tmp_path):
+    """A second REVISE is a normal operation, not a duplicate member.
+
+    The first generation copies a bundle that has no revision.json; every later
+    generation copies one that does.  The copy loop must not carry the old
+    record into the new file list and append a second one.
+    """
+    base = tmp_path / "v1"
+    compile_bundle(write_sources(tmp_path), base)
+    v2 = tmp_path / "v2"
+    revise(base, {"reason": "fix", "affected_cases": ["X"], "revision": "v2"}, v2)
+    v3 = tmp_path / "v3"
+    result = revise(v2, {"reason": "second fix", "affected_cases": ["X"],
+                         "revision": "v3"}, v3)
+    assert result["revision_record"]["base_digest"] == validate_bundle(v2)["bundle_digest"]
+    assert validate_bundle(v3)["revision"] == "v3"
+    paths = [f["path"] for f in validate_bundle(v3)["files"]]
+    assert paths.count("revision.json") == 1
+    assert len(paths) == len(set(paths))
+    assert validate_bundle(v2)["revision"] == "v2"
+
+
 def test_dag_rejects_cycles(tmp_path):
     p = tmp_path / "d.tsv"
     p.write_text("task_id\tdepends_on\nA\tB\nB\tA\n", encoding="utf-8")

@@ -191,6 +191,11 @@ def revise(base_bundle_dir: Path, change: dict, out_dir: Path) -> dict:
     files = []
     for item in base["files"]:
         rel = item["path"]
+        # The new revision record replaces the base one.  Carrying the old
+        # entry and appending the new one lists revision.json twice, which
+        # validate_bundle refuses; a second REVISE is a normal operation.
+        if rel == "revision.json":
+            continue
         data = read_file_bytes(out_dir / rel)
         files.append({"path": rel, "role": item["role"], "sha256": sha256_bytes(data)})
     rev_bytes = read_file_bytes(out_dir / "revision.json")
