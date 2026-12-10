@@ -3,10 +3,20 @@
   "title": "PA-ASES bundle",
   "type": "object",
   "required": ["schema_version", "mission_id", "revision", "base_ref", "target_ref",
-               "acceptance_ref", "scope_ref", "files", "bundle_digest"],
+               "acceptance_ref", "scope_ref", "scope_state", "files", "bundle_digest"],
   "properties": {
     "schema_version": {"const": 1},
     "bundle_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "content_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "scope_state": {"enum": ["OPEN", "HOLD"]},
+    "created_at": {"type": "string"},
+    "source_refs": {"type": "array", "items": {"type": "object"}},
+    "mission_id": {"type": "string", "minLength": 1},
+    "revision": {"type": "string", "minLength": 1},
+    "base_ref": {"type": "string"},
+    "target_ref": {"type": "string"},
+    "acceptance_ref": {"type": "string"},
+    "scope_ref": {"type": "string"},
     "files": {
       "type": "array", "minItems": 5,
       "items": {

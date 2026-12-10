@@ -21,6 +21,7 @@ from .util import (
 )
 
 SCHEMA_VERSION = 1
+SCOPE_STATES = {"OPEN", "HOLD"}
 BUNDLE_FILES = "bundle.json"
 CONTENT_SKIP = {"bundle_digest", "content_digest", "created_at"}
 PACK_ROLES = {
@@ -113,12 +114,19 @@ def validate_bundle(bundle_dir: Path) -> dict:
     for key in ("mission_id", "revision", "base_ref", "target_ref", "acceptance_ref", "scope_ref"):
         if not isinstance(bundle.get(key), str) or not bundle[key]:
             raise PaAsesError("SCHEMA_UNSUPPORTED", f"bundle 缺少 {key}")
+    # The execution gate reads scope_state; a bundle that never declares it
+    # must not silently become OPEN (fail-closed).
+    if bundle.get("scope_state") not in SCOPE_STATES:
+        raise PaAsesError("MISSING_SCOPE_STATE",
+                          f"bundle scope_state 必須是 {sorted(SCOPE_STATES)} 之一")
     declared = bundle.get("files") or []
     if not declared:
         raise PaAsesError("MISSING_MEMBER", "bundle 檔案清冊為空")
     seen = set()
     for item in declared:
         rel = PathGuard.member_name(item.get("path", ""))
+        if not isinstance(item.get("role"), str) or not item["role"]:
+            raise PaAsesError("MISSING_MEMBER_ROLE", f"成員缺少 role {rel}")
         if rel in seen:
             raise PaAsesError("DUPLICATE_MEMBER", f"重複成員 {rel}")
         seen.add(rel)
@@ -247,7 +255,7 @@ def import_bundle(bundle_dir: Path, root: Path, *, approval: dict | None = None,
         "revision": bundle["revision"],
         "mission_id": bundle["mission_id"],
         "formal": bool(formal),
-        "scope_state": bundle.get("scope_state", "OPEN"),
+        "scope_state": bundle["scope_state"],
         "dag_ref": f"imports/{digest[:16]}/dag.tsv",
         "activated_at": now_iso(),
     })
