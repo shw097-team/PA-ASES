@@ -24,8 +24,8 @@
     },
     {
       "path": "core/skills/blueprint-compile/SKILL.md",
-      "sha256": "c2232933f02d3eb27386a112b701e2dc6703d939b4f97f4299d680cd3d551d8b",
-      "bytes": 4349
+      "sha256": "1aa6ed03df881d1284042fdebf61cc7fd9daa8840855e0ec3b3e6ff3b5f5676a",
+      "bytes": 4512
     },
     {
       "path": "packages/blueprint-compiler/SKILL.md",
@@ -34,5 +34,5 @@
     }
   ],
   "file_count": 5,
-  "package_digest": "28e7e666a052b5277b4a2373b4df12aec9ec7348bb755b734f6bfbaba9ee3f2f"
+  "package_digest": "05b6e16c11b6e1d92ca03ac2c1d626e2ccaf0b7191313525ad5361c15ded052e"
 }
