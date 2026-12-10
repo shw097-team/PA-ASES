@@ -1,4 +1,5 @@
 """Tests for the PR-merge promotion executor (fake client, no network)."""
+import json
 import sys
 from pathlib import Path
 
@@ -60,9 +61,17 @@ def default_ruleset():
     }
 
 
+def external(scope=FULL, cases=291, subject=CAND):
+    return json.dumps({"repo": "shw097-team/PA-ASES", "subject": subject,
+                       "scope": scope, "run": 48127261693, "attempt": 1,
+                       "manifest_sha256": "a" * 64, "cases": cases,
+                       "verdict": "PASS"})
+
+
 def default_checks():
     return [{"name": "pa-ase/qualified", "head_sha": CAND, "status": "completed",
-             "conclusion": "success", "app": {"id": APP_ID}}]
+             "conclusion": "success", "app": {"id": APP_ID},
+             "external_id": external()}]
 
 
 class Fake:
@@ -211,6 +220,15 @@ def test_refuses_live_check_not_success():
                 "conclusion": "failure", "app": {"id": APP_ID}}]
     out = run(client=Fake(checks=pending))
     assert "LIVE_REQUIRED_CHECK_NOT_SUCCESS" in out["reasons"]
+
+
+def test_refuses_live_check_not_bound_to_full_prequal():
+    thin = [{"name": "pa-ase/qualified", "head_sha": CAND, "status": "completed",
+             "conclusion": "success", "app": {"id": APP_ID},
+             "external_id": external("product-thin", 226)}]
+    out = run(client=Fake(checks=thin))
+    assert out["stage"] == "required_check"
+    assert "LIVE_REQUIRED_CHECK_NOT_BOUND" in out["reasons"]
 
 
 def test_refuses_non_fast_forward():

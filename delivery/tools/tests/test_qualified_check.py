@@ -249,3 +249,20 @@ def test_required_app_must_be_pinned():
 def test_no_qualified_check():
     out = qc.verify_required(ruleset(), [check(name="other")], subject=SHA, app_id=APP)
     assert "NO_QUALIFIED_CHECK" in out["problems"]
+
+
+def test_latest_failure_supersedes_older_success():
+    older = check(completed_at="2026-01-01T00:00:00Z")
+    newer = check(completed_at="2026-02-01T00:00:00Z", conclusion="failure")
+    out = qc.verify_required(ruleset(), [newer, older], subject=SHA,
+                             scope=FULL, app_id=APP)
+    assert out["ok"] is False
+    assert "LATEST_QUALIFIED_NOT_SUCCESS" in out["problems"]
+
+
+def test_latest_success_passes_even_with_older_failure():
+    older = check(completed_at="2026-01-01T00:00:00Z", conclusion="failure")
+    newer = check(completed_at="2026-02-01T00:00:00Z")
+    out = qc.verify_required(ruleset(), [older, newer], subject=SHA,
+                             scope=FULL, app_id=APP)
+    assert out["ok"] is True, out["problems"]

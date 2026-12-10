@@ -209,16 +209,23 @@ def verify_required(ruleset, checks, *, subject, scope=None,
         problems.append("CONTEXT_NOT_REQUIRED")
     elif match.get("integration_id") != app_id:
         problems.append("REQUIRED_APP_MISMATCH")
-    verified = [verify_check(c, subject=subject, scope=scope,
-                             manifest_sha256=manifest_sha256, repo=repo,
-                             run=run, attempt=attempt, app_id=app_id) for c in checks
-                if c.get("name") == NAME]
-    if not verified:
+    named = [c for c in checks if c.get("name") == NAME]
+    if not named:
         problems.append("NO_QUALIFIED_CHECK")
-    elif not any(v["ok"] for v in verified):
-        problems.extend(sorted({p for v in verified for p in v["problems"]}))
+    else:
+        # A newer failure must supersede an older success.  GitHub returns check
+        # runs newest-first, but do not rely on listing order.
+        ordered = sorted(named, key=lambda c: (
+            str(c.get("completed_at") or ""), int(c.get("id") or 0)), reverse=True)
+        latest = ordered[0]
+        verified = verify_check(latest, subject=subject, scope=scope,
+                                manifest_sha256=manifest_sha256, repo=repo,
+                                run=run, attempt=attempt, app_id=app_id)
+        if not verified["ok"]:
+            problems.extend(verified["problems"])
+            problems.append("LATEST_QUALIFIED_NOT_SUCCESS")
     return {"ok": not problems, "problems": sorted(set(problems)),
-            "required_entry": match, "checked": len(verified)}
+            "required_entry": match, "checked": len(named)}
 
 
 def main():

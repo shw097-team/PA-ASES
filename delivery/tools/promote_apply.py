@@ -78,6 +78,24 @@ def apply(record: dict, client, now: str | None = None,
                for r in matching):
         return {"verdict": "REFUSED", "stage": "required_check",
                 "reasons": ["LIVE_REQUIRED_CHECK_NOT_SUCCESS"]}
+    full_cases = (policy or {}).get("full_prequal_cases")
+    bound = []
+    for run in matching:
+        if run.get("status") != "completed" or run.get("conclusion") != "success":
+            continue
+        try:
+            ext = json.loads(run.get("external_id") or "")
+        except Exception:
+            continue
+        if (ext.get("subject") == candidate
+                and ext.get("scope") == record.get("approved_scope")
+                and ext.get("verdict") == "PASS"
+                and isinstance(full_cases, int)
+                and int(ext.get("cases") or -1) == full_cases):
+            bound.append(run)
+    if not bound:
+        return {"verdict": "REFUSED", "stage": "required_check",
+                "reasons": ["LIVE_REQUIRED_CHECK_NOT_BOUND"]}
 
     if not client.is_ancestor(live_main, candidate):
         return {"verdict": "REFUSED", "stage": "ancestry", "reasons": ["NOT_FAST_FORWARD"]}
