@@ -1,0 +1,51 @@
+"""Shipped deployment artifacts may not contradict the enforced contract.
+
+The retired R23 payloads pinned the required check to the shared Actions app
+(15368) and dropped the live rules.  Applying them would install a gate the
+current consumers refuse, so each artifact must say so explicitly instead of
+looking deployable.
+"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import make_ruleset_proposal as mk  # noqa: E402
+
+DELIVERY = Path(__file__).resolve().parents[2]
+
+LIVE = {"rules": [{"type": "deletion"}, {"type": "non_fast_forward"},
+                  {"type": "pull_request"}]}
+
+
+def test_retired_ruleset_payload_is_not_deployable():
+    doc = json.loads((DELIVERY / "W1-ruleset-main.json").read_text(encoding="utf-8"))
+    assert doc["status"] == "NOT_DEPLOYABLE"
+    assert "rules" not in doc, "a deployable-looking rules array would be applied"
+    assert doc["regenerate"], "must point at the only lawful generator"
+
+
+def test_shared_actions_app_can_never_be_regenerated():
+    try:
+        mk.build(LIVE, mk.ACTIONS_APP_ID)
+    except ValueError as exc:
+        assert "APP_ID_IS_ACTIONS" in str(exc)
+    else:
+        raise AssertionError("the shared Actions app was accepted as publisher")
+
+
+def test_regenerated_proposal_preserves_every_live_rule():
+    doc = mk.build(LIVE, 4242)
+    types = {r["type"] for r in doc["rules"]}
+    assert {"deletion", "non_fast_forward", "pull_request",
+            "required_status_checks"} <= types
+    entry = next(c for c in doc["rules"]
+                 if c["type"] == "required_status_checks")
+    checks = entry["parameters"]["required_status_checks"]
+    assert checks == [{"context": "pa-ase/qualified", "integration_id": 4242}]
+
+
+def test_retired_check_job_says_it_is_not_deployable():
+    text = (DELIVERY / "W1-qualified-check-job.yml").read_text(encoding="utf-8")
+    assert "NOT_DEPLOYABLE" in text

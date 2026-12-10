@@ -1,5 +1,12 @@
 # W1 · 平台 Required Check `pa-ase/qualified`（R23）
 
+> **SUPERSEDED（2026-12-11）**：本文的 `app.id=15368`（GitHub Actions）設計已被
+> 專用 Publisher App 取代。現行 consumer（`qualified_check.py`、`promote_safe.py`、
+> `ruleset_proposal_check.py`）一律拒絕 15368；`W1-qualified-check-job.yml` 與
+> `W1-ruleset-main.json` 標為 **NOT_DEPLOYABLE**，只能當歷史。現行做法見
+> `OWNER-ACTION-PUBLISHER-APP.md` 與 `make_ruleset_proposal.py`。本文其餘段落
+> 保留作 lineage，不可依此部署。
+
 ## 1. 現況（實查）
 
 | 項 | 值 |

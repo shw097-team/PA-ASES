@@ -1,3 +1,10 @@
+# NOT_DEPLOYABLE (2026-12-11).
+#
+# This fragment posts the check with `github.token`, so GitHub attributes it to
+# the shared Actions app (15368).  qualified_check.py refuses 15368 as the
+# publisher; the authorised producer must instead use the dedicated publisher
+# App's installation token.  Kept as history only; see
+# delivery/OWNER-ACTION-PUBLISHER-APP.md for the current contract.
   # 需先讓 evaluate job 增加輸出 sha: ${{ steps.resolve.outputs.sha }}
   publish-qualified-check:
     name: publish pa-ase/qualified
