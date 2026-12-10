@@ -1,10 +1,12 @@
 import json
+import os
 from pathlib import Path
 
 import pytest
 
 from pa_ases.assure import consume, readiness, run_exact_set, tree_digest
-from pa_ases.bundle import import_bundle, validate_bundle
+from pa_ases.bundle import (build_bundle, content_digest, import_bundle,
+                                validate_bundle)
 from pa_ases.chain import run_thin_chain
 from pa_ases.compiler import compile_bundle, discover, revise
 from pa_ases.execution import Budget, Executor, read_dag
@@ -349,3 +351,112 @@ def test_thin_chain_end_to_end(tmp_path):
     steps = [s["step"] for s in chain["steps"]]
     assert steps[:3] == ["compiler", "import", "execute"]
     assert "assure" in steps and "deliver-promote" in steps
+
+
+def _minimal_bundle(path):
+    build_bundle(path, mission_id="M", revision="v1", base_ref="empty",
+                 target_ref="t", acceptance_ref="a", scope_ref="s",
+                 packs={f"pack0{i}": f"# {i}\n" for i in range(1, 5)},
+                 dag_rows=[{"task_id": "S01"}],
+                 source_refs=[{"turn": "T1", "role": "explicit"}])
+    return path
+
+
+def _rewrite(path, mutate, fix_content=True):
+    from pa_ases.util import canonical_json, sha256_bytes
+    doc = json.loads((path / "bundle.json").read_text(encoding="utf-8"))
+    mutate(doc)
+    if fix_content and "content_digest" in doc:
+        doc["content_digest"] = content_digest(doc)
+    doc.pop("bundle_digest", None)
+    doc["bundle_digest"] = sha256_bytes(canonical_json(doc).encode("utf-8"))
+    (path / "bundle.json").write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+
+
+def test_revise_inherits_a_hold_and_cannot_launder_it(tmp_path):
+    data = sources()
+    data["attachments"] = [{"id": "A1", "name": "note.txt"}]  # no bytes/sha
+    base = tmp_path / "v1"
+    compile_bundle(write_sources(tmp_path, data), base)
+    assert validate_bundle(base)["scope_state"] == "HOLD"
+    out = tmp_path / "v2"
+    revise(base, {"reason": "r", "affected_cases": ["X"], "revision": "v2"}, out)
+    assert validate_bundle(out)["scope_state"] == "HOLD"
+
+
+def test_revise_refuses_new_or_escaping_pack_paths(tmp_path):
+    base = tmp_path / "v1"
+    compile_bundle(write_sources(tmp_path), base)
+    with pytest.raises(PaAsesError) as exc:
+        revise(base, {"reason": "r", "affected_cases": ["X"],
+                      "packs": {"packs/05-new.md": "x"}}, tmp_path / "v2")
+    assert "UNEXPECTED_MEMBER" in str(exc.value)
+    with pytest.raises(PaAsesError):
+        revise(base, {"reason": "r", "affected_cases": ["X"],
+                      "packs": {"../escape.md": "x"}}, tmp_path / "v3")
+    assert not (tmp_path / "escape.md").exists()
+
+
+def test_revise_rejected_change_leaves_no_output(tmp_path):
+    base = tmp_path / "v1"
+    compile_bundle(write_sources(tmp_path), base)
+    out = tmp_path / "v2"
+    with pytest.raises(PaAsesError):
+        revise(base, {"revision": "v2"}, out)
+    assert not out.exists()
+    revise(base, {"reason": "r", "affected_cases": ["X"], "revision": "v2"}, out)
+    assert validate_bundle(out)["revision"] == "v2"
+
+
+def test_import_requires_a_dag_member(tmp_path):
+    bundle = _minimal_bundle(tmp_path / "b")
+    (bundle / "dag.tsv").unlink()
+
+    def drop(doc):
+        doc["files"] = [f for f in doc["files"] if f["path"] != "dag.tsv"]
+    _rewrite(bundle, drop)
+    with pytest.raises(PaAsesError) as exc:
+        import_bundle(bundle, tmp_path / "root", formal=False)
+    assert "DAG_MISSING" in str(exc.value)
+
+
+def test_import_refuses_a_false_content_digest(tmp_path):
+    bundle = _minimal_bundle(tmp_path / "b")
+    _rewrite(bundle, lambda doc: doc.__setitem__("content_digest", "0" * 64),
+             fix_content=False)
+    with pytest.raises(PaAsesError) as exc:
+        import_bundle(bundle, tmp_path / "root", formal=False)
+    assert "DIGEST_MISMATCH" in str(exc.value)
+
+
+def test_reimport_is_a_noop_and_keeps_the_live_copy(tmp_path):
+    bundle = _minimal_bundle(tmp_path / "b")
+    root = tmp_path / "root"
+    first = import_bundle(bundle, root, formal=False)
+    live = root / "imports" / first["bundle_digest"][:16]
+    assert live.is_dir()
+    second = import_bundle(bundle, root, formal=False)
+    assert second["bundle_digest"] == first["bundle_digest"]
+    assert live.is_dir() and (root / second["dag_ref"]).is_file()
+
+
+@pytest.mark.skipif(os.name != "nt", reason="case-insensitive filesystem only")
+def test_case_insensitive_duplicate_members_are_refused(tmp_path):
+    bundle = _minimal_bundle(tmp_path / "b")
+
+    def dup(doc):
+        entry = next(f for f in doc["files"] if f["path"].startswith("packs/"))
+        doc["files"].append({"path": entry["path"].upper(), "role": entry["role"],
+                             "sha256": entry["sha256"]})
+    _rewrite(bundle, dup)
+    with pytest.raises(PaAsesError) as exc:
+        validate_bundle(bundle)
+    assert "DUPLICATE_MEMBER" in str(exc.value)
+
+
+def test_non_object_file_entry_is_a_named_refusal(tmp_path):
+    bundle = _minimal_bundle(tmp_path / "b")
+    _rewrite(bundle, lambda doc: doc.__setitem__("files", ["packs/01-intent-outcomes.md"]))
+    with pytest.raises(PaAsesError) as exc:
+        validate_bundle(bundle)
+    assert "SCHEMA_UNSUPPORTED" in str(exc.value)

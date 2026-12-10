@@ -124,12 +124,15 @@ def validate_bundle(bundle_dir: Path) -> dict:
         raise PaAsesError("MISSING_MEMBER", "bundle 檔案清冊為空")
     seen = set()
     for item in declared:
+        if not isinstance(item, dict):
+            raise PaAsesError("SCHEMA_UNSUPPORTED", "files 成員必須是物件")
         rel = PathGuard.member_name(item.get("path", ""))
         if not isinstance(item.get("role"), str) or not item["role"]:
             raise PaAsesError("MISSING_MEMBER_ROLE", f"成員缺少 role {rel}")
-        if rel in seen:
+        key = os.path.normcase(rel)
+        if key in seen:
             raise PaAsesError("DUPLICATE_MEMBER", f"重複成員 {rel}")
-        seen.add(rel)
+        seen.add(key)
         target = PathGuard.resolve_within(bundle_dir, rel)
         if not target.is_file():
             raise PaAsesError("MISSING_MEMBER", f"缺少成員 {rel}")
@@ -138,12 +141,12 @@ def validate_bundle(bundle_dir: Path) -> dict:
             raise PaAsesError("DIGEST_MISMATCH", f"成員 digest 不符 {rel}")
 
     # exact inventory: no undeclared files under packs/ or stray dag.tsv
-    listed = {PathGuard.member_name(p) for p in seen}
+    listed = {os.path.normcase(PathGuard.member_name(p)) for p in seen}
     for extra in bundle_dir.rglob("*"):
         if not extra.is_file():
             continue
         rel = extra.relative_to(bundle_dir).as_posix()
-        if rel == BUNDLE_FILES or rel in listed:
+        if rel == BUNDLE_FILES or os.path.normcase(rel) in listed:
             continue
         raise PaAsesError("UNEXPECTED_MEMBER", f"未宣告成員 {rel}")
 
@@ -174,6 +177,13 @@ def import_bundle(bundle_dir: Path, root: Path, *, approval: dict | None = None,
     frozen trusted harness relies on that path inside its own work dir.
     """
     bundle = validate_bundle(bundle_dir)
+    if not content_matches(bundle):
+        raise PaAsesError("DIGEST_MISMATCH",
+                          "content_digest 與 bundle 內容不符")
+    dag_member = next((f for f in bundle["files"] if f.get("role") == "dag"), None)
+    if dag_member is None:
+        raise PaAsesError("DAG_MISSING", "bundle 沒有 dag 成員，無法提供執行指標")
+    dag_rel = PathGuard.member_name(dag_member["path"])
     explicit = formal is not None
     if formal is None:
         # A snapshot without approval is a stale/illegal claim; the frozen
@@ -220,6 +230,16 @@ def import_bundle(bundle_dir: Path, root: Path, *, approval: dict | None = None,
     digest = bundle["bundle_digest"]
     imports = root / "imports"
     dest = imports / digest[:16]
+    if dest.is_dir():
+        try:
+            existing = read_json(dest / "import.json")
+        except Exception:
+            existing = {}
+        if existing.get("bundle_digest") == digest:
+            # Re-import of identical content is a no-op; the live copy stays.
+            return {"bundle_digest": digest, "path": str(dest),
+                    "files": len(bundle["files"]),
+                    "dag_ref": f"imports/{digest[:16]}/{dag_rel}"}
     staging = imports / f".stage-{digest[:16]}"
     if staging.exists():
         import shutil
@@ -247,8 +267,14 @@ def import_bundle(bundle_dir: Path, root: Path, *, approval: dict | None = None,
             raise PaAsesError("DIGEST_MISMATCH", "匯入讀回不符，未切換 current")
     if dest.exists():
         import shutil
-        shutil.rmtree(native_path(dest))
-    os.replace(native_path(staging), native_path(dest))
+        old = imports / f".old-{digest[:16]}"
+        if old.exists():
+            shutil.rmtree(native_path(old))
+        os.replace(native_path(dest), native_path(old))
+        os.replace(native_path(staging), native_path(dest))
+        shutil.rmtree(native_path(old))
+    else:
+        os.replace(native_path(staging), native_path(dest))
     write_json(root / "current.json", {
         "schema_version": 1,
         "bundle_digest": digest,
@@ -256,8 +282,8 @@ def import_bundle(bundle_dir: Path, root: Path, *, approval: dict | None = None,
         "mission_id": bundle["mission_id"],
         "formal": bool(formal),
         "scope_state": bundle["scope_state"],
-        "dag_ref": f"imports/{digest[:16]}/dag.tsv",
+        "dag_ref": f"imports/{digest[:16]}/{dag_rel}",
         "activated_at": now_iso(),
     })
     return {"bundle_digest": digest, "path": str(dest), "files": len(bundle["files"]),
-            "dag_ref": f"imports/{digest[:16]}/dag.tsv"}
+            "dag_ref": f"imports/{digest[:16]}/{dag_rel}"}
