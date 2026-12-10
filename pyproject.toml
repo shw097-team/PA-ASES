@@ -19,5 +19,5 @@ pa-ases = "pa_ases.cli:main"
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "delivery/tools/tests"]
 addopts = "-q"

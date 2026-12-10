@@ -22,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from qualified_check import ACTIONS_APP_ID, build_payload, verify_check  # noqa: E402
+from qualified_check import build_payload, verify_check  # noqa: E402
 
 
 def sha256_file(path: Path) -> str:
@@ -34,9 +34,11 @@ def sha256_file(path: Path) -> str:
 
 
 def success_payload(*, gate: dict, manifest: dict, manifest_sha256: str,
-                    repo: str) -> dict:
+                    repo: str, policy: dict) -> dict:
     if manifest.get("verdict") != "PASS":
         raise ValueError("MANIFEST_NOT_PASS")
+    if not isinstance(policy, dict) or policy.get("kind") != "PAASES_RELEASE_POLICY":
+        raise ValueError("POLICY_MALFORMED")
     subject = manifest.get("candidate_sha")
     cases = len(((manifest.get("product_subject") or {}).get("case_details") or {}))
     return build_payload(
@@ -50,18 +52,23 @@ def success_payload(*, gate: dict, manifest: dict, manifest_sha256: str,
         repo=repo,
         gate=gate,
         manifest=manifest,
+        policy=policy,
     )
 
 
 def publish(*, gate: dict, manifest: dict, manifest_sha256: str, repo: str,
-            token: str = "", dry_run: bool = True, client=None,
-            app_id: int = ACTIONS_APP_ID) -> dict:
+            policy: dict | None = None, token: str = "", dry_run: bool = True,
+            client=None) -> dict:
     try:
+        if policy is None:
+            raise ValueError("POLICY_MISSING")
         payload = success_payload(gate=gate, manifest=manifest,
-                                  manifest_sha256=manifest_sha256, repo=repo)
+                                  manifest_sha256=manifest_sha256, repo=repo,
+                                  policy=policy)
     except ValueError as exc:
         return {"schema_version": 1, "kind": "CHECK_PUBLISH",
                 "verdict": "REFUSED", "reason": str(exc)}
+    app_id = policy.get("publisher_app_id")
     if dry_run:
         return {"schema_version": 1, "kind": "CHECK_PUBLISH",
                 "verdict": "DRY_RUN", "payload": payload,
@@ -135,21 +142,21 @@ def main(argv=None) -> int:
     p.add_argument("--gate", required=True)
     p.add_argument("--manifest", required=True)
     p.add_argument("--repo", required=True)
+    p.add_argument("--policy", required=True)
     p.add_argument("--dry-run", action="store_true")
-    p.add_argument("--app-id", type=int, default=ACTIONS_APP_ID,
-                   help="pinned producer app id (default: GitHub Actions 15368)")
     p.add_argument("--token-env", default="PAASES_PUBLISHER_TOKEN")
     p.add_argument("--out", default="CHECK-PUBLISH.json")
     args = parser.parse_args(argv)
 
     gate = json.loads(Path(args.gate).read_text(encoding="utf-8"))
+    policy = json.loads(Path(args.policy).read_text(encoding="utf-8"))
     manifest_path = Path(args.manifest)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     digest = sha256_file(manifest_path)
     token = os.environ.get(args.token_env, "") if args.token_env else ""
     result = publish(gate=gate, manifest=manifest, manifest_sha256=digest,
-                     repo=args.repo, token=token, dry_run=args.dry_run,
-                     app_id=args.app_id)
+                     repo=args.repo, policy=policy, token=token,
+                     dry_run=args.dry_run)
     Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8", newline="\n")
     print(result["verdict"], result.get("reason", ""))

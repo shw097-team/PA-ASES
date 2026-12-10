@@ -1,0 +1,15 @@
+# The product ships byte-identical artifacts across hosts.  Force LF in the
+# working tree so a fresh Windows checkout cannot silently turn the
+# normalized payloads back into CRLF (tests/test_plugins.py, core manifests).
+* text=auto eol=lf
+
+# Keep real binary payloads untouched.
+*.zip binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.whl binary
+*.exe binary

@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
 """Build and verify the trusted ``pa-ase/qualified`` check run (W1/T29/G10).
 
-The producer must be the protected workflow on trust-root (GitHub Actions),
-bound to the exact subject SHA, scope, run/attempt and result-manifest digest.
-Maker-created checks must not satisfy the gate, so consumers also require the
-GitHub Actions app id (15368).
+Only a protected Producer may publish a formal success.  Per the frozen
+contract in ``acceptance/README.md`` (checkrun-contract), that producer must
+report an approved **full PREQUAL** for the exact subject, test tree and scope.
+A scoped/product-thin/early run (for example the 226-case ``product-r312-w2``
+scope) must never produce a success payload, and the required check must be
+pinned to a **dedicated publisher App**, not the shared GitHub Actions app
+(15368).
 
   # build the POST /check-runs payload from gate results
-  python qualified_check.py build --subject <sha> --scope product-thin \
+  python qualified_check.py build --subject <sha> --scope <full-scope> \
          --run 47958454241 --attempt 1 --manifest-sha256 <64hex> \
-         --cases 226 --verdict PASS --out check.json
+         --cases 291 --verdict PASS --policy RELEASE-POLICY.json \
+         --gate RELEASE-GATE.json --manifest RESULT-MANIFEST.json --out check.json
 
   # verify a ruleset + check-run listing
   python qualified_check.py verify --check check.json --ruleset ruleset.json \
-         --subject <sha> [--scope product-thin] --out verify.json
+         --subject <sha> --app-id <dedicated-app-id> [--scope <full-scope>] \
+         --out verify.json
 """
 import argparse
 import hashlib
@@ -22,6 +27,8 @@ import re
 from pathlib import Path
 
 NAME = "pa-ase/qualified"
+# GitHub's shared Actions app.  It may never stand in for the dedicated
+# publisher identity required by the frozen checkrun contract.
 ACTIONS_APP_ID = 15368
 
 
@@ -32,14 +39,62 @@ def canonical(obj) -> str:
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 
 
+def policy_digest(policy: dict) -> str:
+    return hashlib.sha256(canonical(policy).encode("utf-8")).hexdigest()
+
+
+def _publisher_app(policy) -> int:
+    if not isinstance(policy, dict) or policy.get("kind") != "PAASES_RELEASE_POLICY":
+        raise ValueError("POLICY_MALFORMED")
+    app = policy.get("publisher_app_id")
+    if not isinstance(app, int) or isinstance(app, bool) or app <= 0:
+        raise ValueError("PUBLISHER_APP_ID_MISSING")
+    if app == ACTIONS_APP_ID:
+        raise ValueError("PUBLISHER_APP_IS_ACTIONS")
+    return app
+
+
+def _require_full_prequal(*, policy, scope, cases, manifest) -> None:
+    """A success may only describe the policy-frozen full PREQUAL."""
+    if not isinstance(policy, dict) or policy.get("kind") != "PAASES_RELEASE_POLICY":
+        raise ValueError("POLICY_MALFORMED")
+    full_scope = policy.get("full_prequal_scope")
+    if not isinstance(full_scope, str) or not full_scope.strip():
+        raise ValueError("FULL_PREQUAL_SCOPE_NOT_FROZEN")
+    if scope != full_scope:
+        raise ValueError("SCOPE_NOT_FULL_PREQUAL")
+    full_cases = policy.get("full_prequal_cases")
+    if not isinstance(full_cases, int) or isinstance(full_cases, bool) or full_cases <= 0:
+        raise ValueError("FULL_PREQUAL_CASES_NOT_FROZEN")
+    if int(cases) != full_cases:
+        raise ValueError("CASE_COUNT_NOT_FULL_PREQUAL")
+    details = ((manifest.get("product_subject") or {}).get("case_details") or {})
+    if len(details) != full_cases:
+        raise ValueError("CASE_SET_NOT_FULL_PREQUAL")
+    exact_digest = policy.get("full_prequal_case_set_sha256")
+    if exact_digest is not None:
+        got = hashlib.sha256(
+            canonical(sorted(details.keys())).encode("utf-8")
+        ).hexdigest()
+        if got != exact_digest:
+            raise ValueError("CASE_SET_NOT_FROZEN")
+
+
 def _success_bound(*, subject, scope, run, attempt, manifest_sha256, cases,
-                   gate, manifest):
+                   gate, manifest, policy):
     """A success payload may only be built from an ADMIT gate + manifest."""
     if gate is None or manifest is None:
         raise ValueError("SUCCESS_REQUIRES_GATE_AND_MANIFEST")
+    if policy is None:
+        raise ValueError("SUCCESS_REQUIRES_TRUSTED_POLICY")
     if (gate.get("verdict") != "ADMIT" or gate.get("releasable") is not True
             or gate.get("subject") != subject):
         raise ValueError("GATE_NOT_ADMIT_FOR_SUBJECT")
+    if gate.get("kind") not in (None, "RELEASE_GATE_VERDICT"):
+        raise ValueError("GATE_KIND_MALFORMED")
+    if gate.get("policy_sha256") != policy_digest(policy):
+        raise ValueError("GATE_POLICY_MISMATCH")
+    _publisher_app(policy)
     ps = manifest.get("product_subject") or {}
     if manifest.get("verdict") != "PASS" or manifest.get("candidate_sha") != subject:
         raise ValueError("MANIFEST_NOT_PASS_FOR_SUBJECT")
@@ -54,19 +109,26 @@ def _success_bound(*, subject, scope, run, attempt, manifest_sha256, cases,
         raise ValueError("MANIFEST_CASE_COUNT_MISMATCH")
     if not isinstance(manifest_sha256, str) or not HEX64.match(manifest_sha256):
         raise ValueError("MANIFEST_DIGEST_MALFORMED")
+    _require_full_prequal(policy=policy, scope=scope, cases=cases, manifest=manifest)
 
 
 def build_payload(*, subject, scope, run, attempt, manifest_sha256, cases,
-                  verdict, repo="shw097-team/PA-ASES", gate=None, manifest=None):
+                  verdict, repo="shw097-team/PA-ASES", gate=None, manifest=None,
+                  policy=None):
     if verdict == "PASS":
         _success_bound(subject=subject, scope=scope, run=run, attempt=attempt,
                        manifest_sha256=manifest_sha256, cases=cases,
-                       gate=gate, manifest=manifest)
+                       gate=gate, manifest=manifest, policy=policy)
     ok = verdict == "PASS"
     external = {"repo": repo, "subject": subject, "scope": scope,
                 "run": int(run), "attempt": int(attempt),
                 "manifest_sha256": manifest_sha256, "cases": int(cases),
                 "verdict": verdict}
+    if isinstance(policy, dict):
+        external["policy_sha256"] = policy_digest(policy)
+        app = policy.get("publisher_app_id")
+        if isinstance(app, int) and not isinstance(app, bool):
+            external["publisher_app_id"] = app
     return {
         "name": NAME,
         "head_sha": subject,
@@ -81,13 +143,17 @@ def build_payload(*, subject, scope, run, attempt, manifest_sha256, cases,
     }
 
 
-def verify_check(check, *, subject, scope=None, app_id=ACTIONS_APP_ID,
+def verify_check(check, *, subject, scope=None, app_id=None,
                  manifest_sha256=None, repo=None, run=None, attempt=None) -> dict:
     problems = []
     if check.get("name") != NAME:
         problems.append("NAME_MISMATCH")
     if check.get("head_sha") != subject:
         problems.append("SUBJECT_MISMATCH")
+    if not isinstance(app_id, int) or isinstance(app_id, bool) or app_id <= 0:
+        problems.append("APP_NOT_PINNED")
+    elif app_id == ACTIONS_APP_ID:
+        problems.append("APP_IS_ACTIONS")
     if (check.get("app") or {}).get("id") != app_id:
         problems.append("APP_NOT_TRUSTED")
     if check.get("status") != "completed":
@@ -121,7 +187,8 @@ def verify_check(check, *, subject, scope=None, app_id=ACTIONS_APP_ID,
 
 
 def verify_required(ruleset, checks, *, subject, scope=None,
-                    manifest_sha256=None, repo=None, run=None, attempt=None) -> dict:
+                    manifest_sha256=None, repo=None, run=None, attempt=None,
+                    app_id=None) -> dict:
     problems = []
     rules = ruleset.get("rules") or []
     required = None
@@ -134,13 +201,17 @@ def verify_required(ruleset, checks, *, subject, scope=None,
     else:
         entries = required.get("required_status_checks") or []
     match = next((e for e in entries if e.get("context") == NAME), None)
+    if not isinstance(app_id, int) or isinstance(app_id, bool) or app_id <= 0:
+        problems.append("REQUIRED_APP_NOT_PINNED")
+    elif app_id == ACTIONS_APP_ID:
+        problems.append("APP_IS_ACTIONS")
     if match is None:
         problems.append("CONTEXT_NOT_REQUIRED")
-    elif match.get("integration_id") != ACTIONS_APP_ID:
-        problems.append("REQUIRED_SOURCE_NOT_ACTIONS")
+    elif match.get("integration_id") != app_id:
+        problems.append("REQUIRED_APP_MISMATCH")
     verified = [verify_check(c, subject=subject, scope=scope,
                              manifest_sha256=manifest_sha256, repo=repo,
-                             run=run, attempt=attempt) for c in checks
+                             run=run, attempt=attempt, app_id=app_id) for c in checks
                 if c.get("name") == NAME]
     if not verified:
         problems.append("NO_QUALIFIED_CHECK")
@@ -163,11 +234,13 @@ def main():
     b.add_argument("--verdict", required=True)
     b.add_argument("--gate")
     b.add_argument("--manifest")
+    b.add_argument("--policy", required=True)
     b.add_argument("--out", default="check.json")
     v = sub.add_parser("verify")
     v.add_argument("--check", required=True)
     v.add_argument("--ruleset", required=True)
     v.add_argument("--subject", required=True)
+    v.add_argument("--app-id", type=int, required=True)
     v.add_argument("--scope", default="")
     v.add_argument("--manifest-sha256", default="")
     v.add_argument("--repo", default="")
@@ -177,6 +250,7 @@ def main():
     args = ap.parse_args()
     if args.cmd == "build":
         gate = json.loads(Path(args.gate).read_text(encoding="utf-8")) if args.gate else None
+        policy = json.loads(Path(args.policy).read_text(encoding="utf-8"))
         manifest_bytes = Path(args.manifest).read_bytes() if args.manifest else None
         manifest = json.loads(manifest_bytes) if manifest_bytes is not None else None
         if args.verdict == "PASS":
@@ -188,11 +262,15 @@ def main():
                 print("REFUSED MANIFEST_DIGEST_MISMATCH")
                 return 2
             args.manifest_sha256 = computed
-        out = build_payload(subject=args.subject, scope=args.scope, run=args.run,
-                            attempt=args.attempt,
-                            manifest_sha256=args.manifest_sha256,
-                            cases=args.cases, verdict=args.verdict,
-                            gate=gate, manifest=manifest)
+        try:
+            out = build_payload(subject=args.subject, scope=args.scope, run=args.run,
+                                attempt=args.attempt,
+                                manifest_sha256=args.manifest_sha256,
+                                cases=args.cases, verdict=args.verdict,
+                                gate=gate, manifest=manifest, policy=policy)
+        except ValueError as exc:
+            print("REFUSED", str(exc))
+            return 2
         Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                                   encoding="utf-8", newline="\n")
         print("built", out["name"], out["conclusion"])
@@ -204,7 +282,8 @@ def main():
                           manifest_sha256=args.manifest_sha256 or None,
                           repo=args.repo or None,
                           run=args.run or None,
-                          attempt=args.attempt or None)
+                          attempt=args.attempt or None,
+                          app_id=args.app_id)
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8", newline="\n")
     print(json.dumps({"ok": out["ok"], "problems": out["problems"]}))

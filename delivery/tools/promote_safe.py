@@ -10,6 +10,7 @@ GO/NO_GO plus a safe plan.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -25,8 +26,15 @@ def _hex(value, length, field, reasons):
         reasons.append(f"BAD_{field.upper()}")
 
 
+def _policy_digest(policy: dict) -> str:
+    return hashlib.sha256(json.dumps(
+        policy, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")).hexdigest()
+
+
 def verify(doc: dict, release_gate: dict | None = None,
-           require_release_gate: bool = True) -> dict:
+           require_release_gate: bool = True,
+           policy: dict | None = None) -> dict:
     """Fail-closed promotion verdict.
 
     ``require_release_gate`` defaults to True: the formal entry always needs an
@@ -41,6 +49,15 @@ def verify(doc: dict, release_gate: dict | None = None,
     run_id = doc.get("run_id")
     attempt = doc.get("attempt")
 
+    admitted_policy = isinstance(policy, dict) and \
+        policy.get("kind") == "PAASES_RELEASE_POLICY"
+    if not admitted_policy:
+        reasons.append("POLICY_MISSING")
+    full_scope = policy.get("full_prequal_scope") if admitted_policy else None
+    full_cases = policy.get("full_prequal_cases") if admitted_policy else None
+    publisher_app = policy.get("publisher_app_id") if admitted_policy else None
+    policy_pin = _policy_digest(policy) if admitted_policy else None
+
     if q.get("verdict") != "PASS":
         reasons.append("QUALIFICATION_NOT_PASS")
     scope = str(q.get("scope") or "")
@@ -49,6 +66,8 @@ def verify(doc: dict, release_gate: dict | None = None,
     # caller-inferred scope may stand in for the approved one (r2 §5.7.2).
     if not isinstance(approved_scope, str) or not EXACT_SCOPE.match(approved_scope):
         reasons.append("SCOPE_NOT_FROZEN")
+    if not isinstance(full_scope, str) or approved_scope != full_scope:
+        reasons.append("SCOPE_NOT_FULL_PREQUAL")
     if scope != approved_scope:
         reasons.append("SCOPE_MISMATCH")
     if ps.get("required") is not True or ps.get("ok") is not True or ps.get("required_checks_ok") is not True:
@@ -58,6 +77,11 @@ def verify(doc: dict, release_gate: dict | None = None,
     if q.get("candidate_sha") != candidate:
         reasons.append("CANDIDATE_MISMATCH")
     _hex(candidate, 40, "candidate_sha", reasons)
+    details = ps.get("case_details") or {}
+    if not isinstance(full_cases, int) or isinstance(full_cases, bool) or full_cases <= 0:
+        reasons.append("FULL_PREQUAL_CASES_NOT_FROZEN")
+    elif len(details) != full_cases:
+        reasons.append("CASE_SET_NOT_FULL_PREQUAL")
 
     for name, value in (doc.get("artifacts") or {}).items():
         _hex(value, 64, f"artifact_{name}", reasons)
@@ -90,6 +114,11 @@ def verify(doc: dict, release_gate: dict | None = None,
         reasons.append("REQUIRED_CHECK_SUBJECT")
     if check.get("source") != "trusted":
         reasons.append("REQUIRED_CHECK_SOURCE")
+    if not isinstance(publisher_app, int) or isinstance(publisher_app, bool) \
+            or publisher_app <= 0:
+        reasons.append("PUBLISHER_APP_NOT_FROZEN")
+    elif check.get("app_id") != publisher_app:
+        reasons.append("REQUIRED_CHECK_APP")
 
     method = doc.get("method")
     if method not in SAFE_METHODS:
@@ -106,6 +135,10 @@ def verify(doc: dict, release_gate: dict | None = None,
             reasons.append("RELEASE_GATE_SUBJECT")
         if release_gate.get("verdict") != "ADMIT" or release_gate.get("releasable") is not True:
             reasons.append("RELEASE_GATE_NOT_ADMIT")
+        if policy_pin is not None and release_gate.get("policy_sha256") != policy_pin:
+            reasons.append("RELEASE_GATE_POLICY")
+        if release_gate.get("scope") not in (None, approved_scope):
+            reasons.append("RELEASE_GATE_SCOPE")
 
     formal = bool(require_release_gate)
     admitted = not reasons
@@ -154,13 +187,17 @@ def main() -> int:
     ap.add_argument("--input", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--release-gate")
+    ap.add_argument("--policy")
     ap.add_argument("--planning", action="store_true",
                     help="non-formal plan check; result is never promotable")
     args = ap.parse_args()
     doc = json.loads(Path(args.input).read_text(encoding="utf-8"))
     gate = (json.loads(Path(args.release_gate).read_text(encoding="utf-8"))
             if args.release_gate else None)
-    verdict = verify(doc, gate, require_release_gate=not args.planning)
+    policy = (json.loads(Path(args.policy).read_text(encoding="utf-8"))
+              if args.policy else None)
+    verdict = verify(doc, gate, require_release_gate=not args.planning,
+                     policy=policy)
     out = {"verdict": verdict, "plan": plan(doc, verdict)}
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8", newline="\n")

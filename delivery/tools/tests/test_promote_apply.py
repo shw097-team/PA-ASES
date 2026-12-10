@@ -5,17 +5,24 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from promote_apply import apply  # noqa: E402
+import promote_safe  # noqa: E402
 
 CAND = "3743fc746123deb536827c1307eb228a85b9d02b"
 MAIN = "4652d8dd7031fcf6ce9c62fa814868107aa91444"
 TREE = "a19c5438bedc54a4191604c4f1f229f6e00e6fb0"
 MERGE = "c" * 40
 APP_ID = 424242
+FULL = "product-r25-mainline"
+POLICY = {
+    "schema_version": 1, "kind": "PAASES_RELEASE_POLICY",
+    "publisher_app_id": APP_ID, "full_prequal_scope": FULL,
+    "full_prequal_cases": 291, "trusted_principals": [],
+}
 
 
 def gate():
     return {"subject": CAND, "verdict": "ADMIT", "releasable": True,
-            "scope": "product-r25-mainline"}
+            "scope": FULL, "policy_sha256": promote_safe._policy_digest(POLICY)}
 
 
 def record():
@@ -26,7 +33,9 @@ def record():
         "qualification": {"verdict": "PASS", "scope": "product-r25-mainline",
                           "run_id": 48127261693, "attempt": 1, "candidate_sha": CAND,
                           "product_subject": {"required": True, "ok": True,
-                                              "required_checks_ok": True}},
+                                              "required_checks_ok": True,
+                                              "case_details": {f"c{i}": "ACCEPTED"
+                                                               for i in range(291)}}},
         "artifacts": {k: "a" * 64 for k in ("candidate-result", "attested-result", "product-subject")},
         "ruleset": {"id": 28904758, "enforcement": "active", "bypass_actors": []},
         "main": {"current_sha": MAIN, "ancestor": True, "default_branch": "main"},
@@ -109,7 +118,7 @@ class Fake:
 
 def run(rec=None, client=None, **kw):
     return apply(rec or record(), client or Fake(), release_gate=gate(),
-                 now="t", **kw)
+                 now="t", policy=POLICY, **kw)
 
 
 def test_pr_merge_success():
@@ -128,16 +137,16 @@ def test_creates_pr_when_absent():
 def test_refuses_when_verify_fails():
     bad = record()
     bad["required_check"]["source"] = "none"
-    assert apply(bad, Fake(), release_gate=gate())["stage"] == "verify"
+    assert apply(bad, Fake(), release_gate=gate(), policy=POLICY)["stage"] == "verify"
 
 
 def test_refuses_scope_not_frozen_or_mismatched():
     bad = record()
     bad["approved_scope"] = "product-r25-mainline-extra"
-    assert apply(bad, Fake(), release_gate=gate())["stage"] == "verify"
+    assert apply(bad, Fake(), release_gate=gate(), policy=POLICY)["stage"] == "verify"
     bad = record()
     bad.pop("approved_scope")
-    out = apply(bad, Fake(), release_gate=gate())
+    out = apply(bad, Fake(), release_gate=gate(), policy=POLICY)
     assert out["stage"] == "verify" and "SCOPE_NOT_FROZEN" in out["reasons"]
 
 
@@ -180,8 +189,8 @@ def test_refuses_missing_live_required_check_rule():
 def test_refuses_unpinned_check_app():
     rec = record()
     rec["required_check"].pop("app_id")
-    out = apply(rec, Fake(), release_gate=gate())
-    assert "REQUIRED_CHECK_APP_NOT_PINNED" in out["reasons"]
+    out = apply(rec, Fake(), release_gate=gate(), policy=POLICY)
+    assert "REQUIRED_CHECK_APP" in out["reasons"]
 
 
 def test_refuses_missing_live_check_run():
@@ -227,7 +236,7 @@ def test_refuses_main_not_merge_commit():
 
 
 def test_require_release_gate_blocks_missing_gate():
-    result = apply(record(), Fake())
+    result = apply(record(), Fake(), policy=POLICY)
     assert result["verdict"] == "REFUSED"
     assert result["stage"] == "verify"
     assert "RELEASE_GATE_MISSING" in result["reasons"]

@@ -6,53 +6,86 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import check_publisher as cp
-from qualified_check import ACTIONS_APP_ID, NAME
+from qualified_check import NAME, policy_digest
 
 SHA = "a" * 40
 MAN = "b" * 64
+APP = 4242
+FULL = "product-r312-full"
+POLICY = {
+    "schema_version": 1,
+    "kind": "PAASES_RELEASE_POLICY",
+    "publisher_app_id": APP,
+    "full_prequal_scope": FULL,
+    "full_prequal_cases": 291,
+    "trusted_principals": [],
+}
 
 
-def gate(verdict="ADMIT"):
+def gate(verdict="ADMIT", policy=POLICY):
     return {"kind": "RELEASE_GATE_VERDICT", "subject": SHA, "verdict": verdict,
-            "releasable": verdict == "ADMIT"}
+            "releasable": verdict == "ADMIT", "scope": FULL,
+            "policy_sha256": policy_digest(policy)}
 
 
-def manifest():
+def manifest(scope=FULL, cases=291):
     return {
         "kind": "QUALIFICATION_RESULT_MANIFEST",
         "verdict": "PASS",
         "candidate_sha": SHA,
-        "scope": "product-thin",
+        "scope": scope,
         "run_id": 123,
         "run_attempt": "1",
         "product_subject": {"required": True, "ok": True, "required_checks_ok": True,
-                            "case_details": {f"c{i}": {} for i in range(226)}},
+                            "case_details": {f"c{i}": "ACCEPTED" for i in range(cases)}},
     }
 
 
 def test_dry_run_builds_bound_payload():
     out = cp.publish(gate=gate(), manifest=manifest(), manifest_sha256=MAN,
-                     repo="owner/repo", dry_run=True)
+                     repo="owner/repo", policy=POLICY, dry_run=True)
     assert out["verdict"] == "DRY_RUN"
     ext = json.loads(out["payload"]["external_id"])
     assert ext["subject"] == SHA and ext["manifest_sha256"] == MAN
+    assert ext["publisher_app_id"] == APP
     assert out["payload"]["conclusion"] == "success"
+
+
+def test_scoped_thin_run_is_refused():
+    out = cp.publish(gate=gate(), manifest=manifest("product-thin", 226),
+                     manifest_sha256=MAN, repo="owner/repo", policy=POLICY,
+                     dry_run=True)
+    assert out["verdict"] == "REFUSED"
+    assert out["reason"] in ("SCOPE_NOT_FULL_PREQUAL", "CASE_COUNT_NOT_FULL_PREQUAL")
 
 
 def test_refuse_gate_does_not_publish():
     out = cp.publish(gate=gate("REFUSE"), manifest=manifest(), manifest_sha256=MAN,
-                     repo="owner/repo", dry_run=True)
+                     repo="owner/repo", policy=POLICY, dry_run=True)
     assert out["verdict"] == "REFUSED" and out["reason"] == "GATE_NOT_ADMIT_FOR_SUBJECT"
+
+
+def test_missing_policy_is_refused():
+    out = cp.publish(gate=gate(), manifest=manifest(), manifest_sha256=MAN,
+                     repo="owner/repo", dry_run=True)
+    assert out["verdict"] == "REFUSED" and out["reason"] == "POLICY_MISSING"
+
+
+def test_actions_app_is_refused():
+    bad = {**POLICY, "publisher_app_id": 15368}
+    out = cp.publish(gate=gate(policy=bad), manifest=manifest(), manifest_sha256=MAN,
+                     repo="owner/repo", policy=bad, dry_run=True)
+    assert out["verdict"] == "REFUSED" and out["reason"] == "PUBLISHER_APP_IS_ACTIONS"
 
 
 def test_live_requires_publisher_token():
     out = cp.publish(gate=gate(), manifest=manifest(), manifest_sha256=MAN,
-                     repo="owner/repo", token="", dry_run=False)
+                     repo="owner/repo", policy=POLICY, token="", dry_run=False)
     assert out["verdict"] == "REFUSED" and out["reason"] == "PUBLISHER_TOKEN_MISSING"
 
 
 class Fake:
-    def __init__(self, app_id=ACTIONS_APP_ID, conclusion="success"):
+    def __init__(self, app_id=APP, conclusion="success"):
         self.payload = None
         self.app_id = app_id
         self.conclusion = conclusion
@@ -71,25 +104,16 @@ class Fake:
 def test_live_publish_reads_back_exact_check():
     fake = Fake()
     out = cp.publish(gate=gate(), manifest=manifest(), manifest_sha256=MAN,
-                     repo="owner/repo", token="t", dry_run=False, client=fake)
+                     repo="owner/repo", policy=POLICY, token="t", dry_run=False,
+                     client=fake)
     assert out["verdict"] == "PUBLISHED"
-    assert out["check_id"] == 7 and out["check"]["app_id"] == ACTIONS_APP_ID
+    assert out["check_id"] == 7 and out["check"]["app_id"] == APP
 
 
 def test_readback_from_wrong_app_is_refused():
     fake = Fake(app_id=999)
     out = cp.publish(gate=gate(), manifest=manifest(), manifest_sha256=MAN,
-                     repo="owner/repo", token="t", dry_run=False, client=fake)
+                     repo="owner/repo", policy=POLICY, token="t", dry_run=False,
+                     client=fake)
     assert out["verdict"] == "REFUSED"
     assert "APP_NOT_TRUSTED" in out["problems"]
-
-
-def test_dedicated_app_id_is_pinned_not_hardcoded():
-    fake = Fake(app_id=4242)
-    out = cp.publish(gate=gate(), manifest=manifest(), manifest_sha256=MAN,
-                     repo="owner/repo", token="t", dry_run=False, client=fake,
-                     app_id=4242)
-    assert out["verdict"] == "PUBLISHED" and out["check"]["app_id"] == 4242
-    default = cp.publish(gate=gate(), manifest=manifest(), manifest_sha256=MAN,
-                         repo="owner/repo", token="t", dry_run=False, client=fake)
-    assert default["verdict"] == "REFUSED"

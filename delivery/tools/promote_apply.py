@@ -21,8 +21,9 @@ from promote_safe import verify  # noqa: E402
 
 
 def apply(record: dict, client, now: str | None = None,
-          release_gate: dict | None = None, require_release_gate: bool = True) -> dict:
-    decision = verify(record, release_gate, require_release_gate)
+          release_gate: dict | None = None, require_release_gate: bool = True,
+          policy: dict | None = None) -> dict:
+    decision = verify(record, release_gate, require_release_gate, policy=policy)
     if decision["verdict"] != "GO":
         return {"verdict": "REFUSED", "stage": "verify", "reasons": decision["reasons"]}
 
@@ -185,6 +186,7 @@ def main() -> int:
     ap.add_argument("--record", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--release-gate")
+    ap.add_argument("--policy", required=True)
     ap.add_argument("--planning", action="store_true",
                     help="non-formal plan check; never applies")
     ap.add_argument("--repo", default="")
@@ -200,6 +202,7 @@ def main() -> int:
         return 1
     gate = (json.loads(Path(args.release_gate).read_text(encoding="utf-8"))
             if args.release_gate else None)
+    policy = json.loads(Path(args.policy).read_text(encoding="utf-8"))
     if args.planning:
         Path(args.out).write_text(json.dumps(
             {"verdict": "REFUSED", "stage": "planning",
@@ -208,7 +211,7 @@ def main() -> int:
         print("REFUSED PLANNING_MODE_NEVER_APPLIES")
         return 1
     result = apply(record, GitHubClient(args.repo, token), release_gate=gate,
-                   require_release_gate=True)
+                   require_release_gate=True, policy=policy)
     Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(result["verdict"], result.get("stage", ""), result.get("reasons", []))
     return 0 if result["verdict"] == "APPLIED" else 1
