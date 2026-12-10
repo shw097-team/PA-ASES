@@ -58,3 +58,14 @@ def test_missing_evidence_is_named(tmp_path):
     out = case_binding.bind(docket, cases, subject=SUBJECT, run="1",
                             manifest=manifest, evidence_root=ev)
     assert out["rows"][0]["verdict"] == "MISSING_EVIDENCE"
+
+
+def test_rebind_overlay_can_attach_current_subject_evidence(tmp_path):
+    cases, ev, docket, manifest = fixture(tmp_path)
+    d1 = hashlib.sha256((ev / "bound.json").read_bytes()).hexdigest()
+    rebind = {"overrides": {"SRC01:T02": {
+        "evidence": [{"ref": "evidence/bound.json", "sha256": d1}]}}}
+    out = case_binding.bind(docket, cases, subject=SUBJECT, run="1",
+                            manifest=manifest, evidence_root=ev, rebind=rebind)
+    verdicts = {r["case_id"]: r["verdict"] for r in out["rows"]}
+    assert verdicts["SRC01:T02"] == "BOUND"

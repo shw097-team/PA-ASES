@@ -85,13 +85,16 @@ def resolve_ref(ref: str, evidence_root: Path, ambp_root: Path | None,
 
 
 def bind(docket, cases, *, subject, run, manifest, evidence_root,
-         ambp_root=None, repo_root=None) -> dict:
+         ambp_root=None, repo_root=None, rebind=None) -> dict:
     expected = expected_map(cases)
     details = ((manifest or {}).get("product_subject") or {}).get("case_details") or {}
     manifest_subject = (manifest or {}).get("candidate_sha")
+    overrides = ((rebind or {}).get("overrides") or {}) if isinstance(rebind, dict) else {}
     rows, counts = [], {}
     for entry in docket.get("entries") or []:
         cid = entry.get("case_id")
+        if cid in overrides and isinstance(overrides[cid], dict):
+            entry = {**entry, **overrides[cid]}
         evidence = entry.get("evidence") or []
         frozen_ok = expected.get(cid) == entry.get("frozen_expected")
         missing = []
@@ -161,6 +164,7 @@ def main(argv=None) -> int:
     ap.add_argument("--subject", required=True)
     ap.add_argument("--run", default="")
     ap.add_argument("--manifest", default="")
+    ap.add_argument("--rebind", default="")
     ap.add_argument("--ambp-root", default="")
     ap.add_argument("--repo-root", default="")
     ap.add_argument("--evidence-root", required=True)
@@ -168,10 +172,12 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     docket = load_json(Path(args.docket))
     manifest = load_json(Path(args.manifest)) if args.manifest else {}
+    rebind = load_json(Path(args.rebind)) if args.rebind else None
     out = bind(docket, Path(args.cases), subject=args.subject, run=args.run,
                manifest=manifest, evidence_root=Path(args.evidence_root),
                ambp_root=Path(args.ambp_root) if args.ambp_root else None,
-               repo_root=Path(args.repo_root) if args.repo_root else None)
+               repo_root=Path(args.repo_root) if args.repo_root else None,
+               rebind=rebind)
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8", newline="\n")
     print(json.dumps(out["counts"], ensure_ascii=False))
