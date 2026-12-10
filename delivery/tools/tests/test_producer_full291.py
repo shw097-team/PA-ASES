@@ -275,3 +275,53 @@ def test_the_scoped_226_result_alone_can_never_publish(obs):
     assert "CASE_MISSING" in codes(out)
     assert "ADJUDICATED_PARTITION_INCOMPLETE" in codes(out)
     assert "CASE_COUNT_NOT_FULL_PREQUAL" in codes(out)
+
+
+def test_real_291_denominator_merges_only_when_all_65_exist(tmp_path):
+    """The producer at the real denominator: 226 harness + 65 adjudications.
+
+    Uses the approved contract and ``acceptance/cases.tsv`` verbatim; the 65
+    observations and signatures are fixtures.  It proves the exact-count path,
+    not that any real case is decided.
+    """
+    expected = adjudication_record.read_expected(ROOT / "acceptance" / "cases.tsv")
+    ct = json.loads((ROOT / "delivery" / "PHASE-CONTRACT-R312.json")
+                    .read_text(encoding="utf-8"))
+    harness_ids = (ct.get("harness") or {}).get("case_ids") or []
+    adj_ids = (ct.get("adjudicated") or {}).get("case_ids") or []
+    assert (len(harness_ids), len(adj_ids)) == (226, 65)
+    root = tmp_path / "obs291"
+    root.mkdir()
+    records_ = []
+    for index, cid in enumerate(adj_ids):
+        path = root / f"{index:03d}.json"
+        path.write_text(json.dumps({"case": cid, "n": index}), encoding="utf-8")
+        records_.append(adjudication_record.build_record(
+            expected=expected, case_id=cid, subject=SHA, tree=TREE,
+            observation=path, procedure="fixture procedure", verdict="PASS",
+            signer="reviewer", signed_at=NOW.isoformat(), observation_root=root))
+    union = (ct.get("union") or {}).get("case_set_sha256")
+    pol = {
+        "schema_version": 1, "kind": "PAASES_RELEASE_POLICY",
+        "maker": "maker-pa-ases", "max_age_hours": 72,
+        "trusted_principals": ["reviewer"], "publisher_app_id": 4242,
+        "full_prequal_scope": "product-r312-full", "full_prequal_cases": 291,
+        "full_prequal_case_set_sha256": union,
+    }
+    out = prod.assemble(
+        expected=expected,
+        harness_manifest=harness_manifest(
+            cases={cid: "ACCEPTED" for cid in harness_ids}),
+        adjudications=records_, policy=pol, phase_contract=ct,
+        subject=SHA, tree=TREE, run=123, attempt=1, scope="product-r312-full",
+        observation_root=root, now=NOW)
+    assert out["verdict"] == "PASS", [p["code"] for p in out["problems"]]
+    assert out["cases"] == 291
+    assert len(out["product_subject"]["case_details"]) == 291
+    gate = {"kind": "RELEASE_GATE_VERDICT", "subject": SHA, "verdict": "ADMIT",
+            "releasable": True, "phase": "PRE_CHECK", "scope": "product-r312-full",
+            "policy_sha256": qc.policy_digest(pol)}
+    payload = qc.build_payload(subject=SHA, scope="product-r312-full", run=123,
+                               attempt=1, manifest_sha256="b" * 64, cases=291,
+                               verdict="PASS", gate=gate, manifest=out, policy=pol)
+    assert payload["conclusion"] == "success"
