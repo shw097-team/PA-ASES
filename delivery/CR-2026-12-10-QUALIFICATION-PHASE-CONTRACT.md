@@ -107,6 +107,15 @@ Derived on 2026-12-10 from `acceptance/cases.tsv` and the `trust-root`
 Artifact: `delivery/PHASE-CONTRACT-R312.json` (`verdict=NOT_APPROVED` because
 no approval record exists yet; the sets and digests are real).
 
+> **2026-12-11 status.** The governance record now exists:
+> `delivery/PHASE-CONTRACT-APPROVAL-R312.json` (`status=APPROVED`,
+> `approval_id=PA-ASES-NATIVE-CONSTRUCTION/PHASE-CONTRACT-2026-12-10`,
+> approved 2026-12-10T21:06:25+08:00). Re-running the command above against
+> that record reproduces the same three digests and now emits
+> `verdict=APPROVED`. Only the derived projection was regenerated; no case,
+> count, partition or scope changed, and the approval record itself was not
+> edited.
+
 Refusals preserved: a missing/foreign/duplicate case, an empty harness or
 adjudicated set, or a CR whose digests do not match the derived sets all
 yield `NOT_APPROVED`. No case is renamed, re-weighted or dropped.

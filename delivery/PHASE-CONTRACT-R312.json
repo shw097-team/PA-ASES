@@ -312,10 +312,8 @@
     "case_set_sha256": "f8847e42896aa183e2ed5673de7884f15bd272579aea3dd1169ae832ebb6bbe5"
   },
   "problems": [],
-  "cr_problems": [
-    "CR_MISSING"
-  ],
-  "approved": false,
-  "verdict": "NOT_APPROVED",
+  "cr_problems": [],
+  "approved": true,
+  "verdict": "APPROVED",
   "note": "The denominator stays 291. Harness and adjudicated sets are both required before promotion; the union digest is what a release policy freezes in full_prequal_case_set_sha256."
 }
