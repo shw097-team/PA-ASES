@@ -26,10 +26,14 @@ def test_complete_chain_exits_zero(monkeypatch, tmp_path):
 
 
 def test_execute_on_an_unimported_root_is_a_named_refusal(tmp_path):
-    """A missing bundle import must be a typed refusal, not a traceback."""
+    """A missing bundle import must be a named failure, not a traceback.
+
+    Exit stays 1: the frozen qualification oracle records 1 for this case
+    (SRC04:T13), and observable behaviour is part of the contract.
+    """
     code = cli.main(["execute", "--root", str(tmp_path / "empty-root"),
                      "--sources", str(tmp_path / "sources.json")])
-    assert code == 2
+    assert code == 1
 
 
 def test_status_on_an_unimported_root_is_a_named_refusal(tmp_path):

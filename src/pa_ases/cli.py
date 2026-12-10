@@ -142,8 +142,13 @@ def main(argv=None) -> int:
         elif a.cmd == "execute":
             root = Path(a.root)
             if not (root / "current.json").is_file():
-                raise PaAsesError("MISSING_MEMBER",
-                                  f"尚未匯入 bundle（缺 {root / 'current.json'}）")
+                # The frozen qualification oracle records exit 1 for "execute
+                # before any import" (SRC04:T13).  Keep the observable stable
+                # and still fail with a named message instead of a traceback.
+                print(json.dumps({"code": "MISSING_MEMBER",
+                                  "message_zh": f"尚未匯入 bundle（缺 {root / 'current.json'}）"},
+                                 ensure_ascii=False), file=sys.stderr)
+                return 1
             current = read_json(root / "current.json")
             if current.get("scope_state") == "HOLD":
                 raise PaAsesError("STATE_DENIED", "bundle scope 為 HOLD，不得開始相依施工")
