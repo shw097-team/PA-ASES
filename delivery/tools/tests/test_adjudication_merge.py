@@ -57,6 +57,14 @@ def test_union_is_complete_and_passes():
     assert out["formal"] is False
 
 
+def test_empty_denominator_is_never_a_pass():
+    out = am.merge(expected={}, harness_manifest={"verdict": "PASS"},
+                   adjudications=[], policy=POLICY, subject=SUBJECT,
+                   tree=TREE, now=NOW)
+    assert out["verdict"] == "FAIL"
+    assert "CASE_SET_EMPTY" in {p["code"] for p in out["problems"]}
+
+
 def test_missing_adjudication_is_a_missing_case_not_a_smaller_denominator():
     out = merge(records=[record(ADJ_IDS[0])])
     assert out["verdict"] == "FAIL"

@@ -82,6 +82,10 @@ def merge(*, expected, harness_manifest, adjudications, policy, subject, tree,
         problems.append({"code": "TREE_MALFORMED", "detail": repr(tree)})
 
     case_set = set(expected)
+    if not case_set:
+        # An empty denominator can never be a complete merge; otherwise
+        # len(details) == len(case_set) == 0 would read as PASS.
+        problems.append({"code": "CASE_SET_EMPTY", "detail": []})
     details: dict = {}
     harness_count = 0
     harness_subject = (harness_manifest or {}).get("candidate_sha")
