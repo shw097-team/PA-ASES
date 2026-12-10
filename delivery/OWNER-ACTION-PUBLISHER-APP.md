@@ -7,6 +7,23 @@ The current `15368` (GitHub Actions) is **not** an acceptable publisher for
 valid path is a dedicated GitHub App installed with Checks: write, used by the
 protected publisher job.
 
+## 0. First approve the phase contract (2026-12-10)
+
+Read `delivery/CR-2026-12-10-QUALIFICATION-PHASE-CONTRACT.md`. Without it the
+gate/check/promotion requirements form a closed loop and no legal sequence can
+produce a check. Approve it by recording a `QUALIFICATION_PHASE_CONTRACT`
+governance record with `status=APPROVED`, `case_count=291` and:
+
+| field | value |
+|---|---|
+| `case_set_sha256` | `f8847e42896aa183e2ed5673de7884f15bd272579aea3dd1169ae832ebb6bbe5` |
+| `harness_case_set_sha256` | `f49d8cb03d93910f10143d6be2d15ab128e00d3d9c37b3309c75a3f4047c014b` |
+| `adjudicated_case_set_sha256` | `51a9f0ddfdbbada553ce7018d23b31100d68c0ef57e70710eeb5ec00d049b67a` |
+
+Then `python delivery/tools/phase_contract.py derive … --cr <record>` must print
+`APPROVED`. Do not edit the digests by hand; regenerate them from
+`acceptance/cases.tsv` and the protected oracle.
+
 ## 1. Create the App
 
 Use the manifest in `delivery/publisher-app-manifest.json` (GitHub App
@@ -34,6 +51,7 @@ and set, through the authorized surface:
 
 - `publisher_app_id`: the numeric App ID
 - `full_prequal_scope`: the approved full PREQUAL scope id
+- `full_prequal_case_set_sha256`: the approved 291-case union digest above
 - `trusted_principals`: the admitted independent signer identities
 
 Leave `full_prequal_cases` at 291 unless an approved scope change says

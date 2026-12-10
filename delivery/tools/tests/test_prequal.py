@@ -11,6 +11,7 @@ POLICY = {
     "schema_version": 1, "kind": "PAASES_RELEASE_POLICY",
     "publisher_app_id": 4242, "full_prequal_scope": FULL,
     "full_prequal_cases": 291, "trusted_principals": ["independent-reviewer"],
+    "trust_root_sha256": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
 }
 GOOD = {
     "QUALIFICATION-V34B-R23.json": {
@@ -45,23 +46,54 @@ def write(root, docs):
 
 def test_go(tmp_path):
     write(tmp_path, GOOD)
-    out = prequal.evaluate(tmp_path, POLICY, CAND)
+    out = prequal.evaluate(tmp_path, POLICY, CAND, allow_legacy=True)
     assert out["verdict"] == "GO_PENDING_OWNER"
     assert out["failed"] == []
+
+
+def test_legacy_route_is_off_by_default(tmp_path):
+    write(tmp_path, GOOD)
+    out = prequal.evaluate(tmp_path, POLICY, CAND)
+    assert out["verdict"] == "NO_GO"
+    assert "legacy_route" in out["failed"]
+
+
+def test_missing_candidate_is_not_bound(tmp_path):
+    write(tmp_path, GOOD)
+    out = prequal.evaluate(tmp_path, POLICY, None, allow_legacy=True)
+    assert out["verdict"] == "NO_GO"
+    assert "candidate_bound" in out["failed"]
+
+
+def test_artifact_from_another_subject_is_refused(tmp_path):
+    docs = json.loads(json.dumps(GOOD))
+    docs["PROMOTION-CANDIDATE-V34B.json"]["candidate"] = "c" * 40
+    write(tmp_path, docs)
+    out = prequal.evaluate(tmp_path, POLICY, CAND, allow_legacy=True)
+    assert out["verdict"] == "NO_GO"
+    assert "subject_binding" in out["failed"]
+
+
+def test_unfrozen_trust_root_is_refused(tmp_path):
+    write(tmp_path, GOOD)
+    policy = {k: v for k, v in POLICY.items() if k != "trust_root_sha256"}
+    out = prequal.evaluate(tmp_path, policy, CAND, allow_legacy=True)
+    assert out["verdict"] == "NO_GO"
+    assert "promotion_dry_run" in out["failed"]
 
 
 def test_missing_file_is_no_go(tmp_path):
     docs = dict(GOOD)
     docs.pop("BX10-EVIDENCE.json")
     write(tmp_path, docs)
-    assert prequal.evaluate(tmp_path, POLICY, CAND)["verdict"] == "NO_GO"
+    assert prequal.evaluate(tmp_path, POLICY, CAND, allow_legacy=True)["verdict"] == "NO_GO"
 
 
 def test_scoped_226_is_no_go(tmp_path):
     docs = json.loads(json.dumps(GOOD))
     docs["QUALIFICATION-V34B-R23.json"]["manifest"]["cases"] = 226
     write(tmp_path, docs)
-    out = prequal.evaluate(tmp_path, POLICY, CAND)
+    out = prequal.evaluate(tmp_path, POLICY, CAND, allow_legacy=True)
     assert out["verdict"] == "NO_GO"
     assert "qualification" in out["failed"]
 
@@ -70,7 +102,7 @@ def test_empty_required_checks_is_no_go(tmp_path):
     docs = json.loads(json.dumps(GOOD))
     docs["QUALIFICATION-V34B-R23.json"]["manifest"]["required_checks"] = {}
     write(tmp_path, docs)
-    assert prequal.evaluate(tmp_path, POLICY, CAND)["verdict"] == "NO_GO"
+    assert prequal.evaluate(tmp_path, POLICY, CAND, allow_legacy=True)["verdict"] == "NO_GO"
 
 
 def test_policy_missing_is_no_go(tmp_path):

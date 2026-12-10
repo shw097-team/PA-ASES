@@ -17,6 +17,15 @@ rule into an exit code:
 
 Exit 0 = ADMIT, 1 = REFUSE, 2 = error.  REFUSE is the default.
 
+Ordering (2026-12-10, CR-QUALIFICATION-PHASE-CONTRACT): the promotion input
+is *phased*, because the required check cannot exist before a gate admits and
+the gate cannot require a check it is used to create.  A ``PREFLIGHT``
+record proves the structural prerequisites only (ruleset, ancestry, frozen
+scope, artifacts, freshness) and may never claim a check success; it makes
+this verdict ``PRE_CHECK``, which is the only phase a check run may be built
+from.  A ``GO`` record is the post-check promotion readiness and makes the
+verdict ``FINAL``.  The two phases are never interchangeable.
+
   python release_gate.py --gates GATES.json --subject <sha1> \
          --adjudication SIGNOFF.json --findings FINDINGS.json --jq JQ.json \
          --promotion PROMOTION.json --policy RELEASE-POLICY.json \
@@ -281,10 +290,45 @@ def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc
         got = jq_doc.get("conjunction") if isinstance(jq_doc, dict) else None
         refuse("JQ_NOT_PASS", f"five-dimension conjunction={got!r}")
 
-    promo_ok = isinstance(promotion_doc, dict) and promotion_doc.get("verdict") == "GO"
-    if not promo_ok:
-        got = promotion_doc.get("verdict") if isinstance(promotion_doc, dict) else None
-        refuse("PROMOTION_NOT_GO", f"promotion readiness verdict={got!r}")
+    gate_phase = None
+    promo = promotion_doc if isinstance(promotion_doc, dict) else {}
+    promo_verdict = promo.get("verdict")
+    promo_phase = promo.get("phase")
+    if promo_verdict == "PREFLIGHT_READY":
+        # Pre-check readiness: structural proof only.  It must never borrow a
+        # check success (the check is what this verdict is used to create).
+        gate_phase = "PRE_CHECK"
+        if promo_phase != "PREFLIGHT":
+            refuse("PROMOTION_PHASE_MISSING",
+                   f"PREFLIGHT_READY requires phase=PREFLIGHT, got {promo_phase!r}")
+        if promo.get("formal") is not False or promo.get("promotable") is not False:
+            refuse("PROMOTION_PREFLIGHT_CLAIMS_FORMAL",
+                   "a preflight record may not be formal or promotable")
+        if promo.get("candidate_sha") != subject:
+            refuse("PROMOTION_PREFLIGHT_SUBJECT",
+                   f"preflight candidate={promo.get('candidate_sha')!r}")
+        if policy_digest is not None and promo.get("policy_sha256") != policy_digest:
+            refuse("PROMOTION_PREFLIGHT_POLICY",
+                   "preflight record is not bound to this trusted policy")
+        if isinstance(policy, dict) and policy.get("full_prequal_scope") is not None \
+                and promo.get("approved_scope") != policy.get("full_prequal_scope"):
+            refuse("PROMOTION_PREFLIGHT_SCOPE",
+                   f"preflight scope={promo.get('approved_scope')!r}")
+        claimed = promo.get("required_check") or {}
+        if claimed.get("conclusion") == "success" or claimed.get("enforced") is True:
+            refuse("PROMOTION_PREFLIGHT_CLAIMS_CHECK",
+                   "a pre-check gate may not be built from a claimed check success")
+    elif promo_verdict == "GO":
+        gate_phase = "FINAL"
+        if promo_phase not in (None, "FINAL"):
+            refuse("PROMOTION_PHASE_MISMATCH",
+                   f"GO readiness cannot carry phase={promo_phase!r}")
+        if promo.get("candidate_sha") not in (None, subject):
+            refuse("PROMOTION_SUBJECT", f"promotion candidate={promo.get('candidate_sha')!r}")
+        if promo.get("formal") is False:
+            refuse("PROMOTION_NOT_FORMAL", "a non-formal planning record is not a GO")
+    else:
+        refuse("PROMOTION_NOT_GO", f"promotion readiness verdict={promo_verdict!r}")
 
     admitted = not reasons
     return {
@@ -292,6 +336,7 @@ def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc
         "kind": "RELEASE_GATE_VERDICT",
         "evaluated_at": now.isoformat(),
         "subject": subject,
+        "phase": gate_phase,
         "policy_sha256": policy_digest,
         "trusted_principals": sorted(principals),
         "maker": maker,
@@ -301,7 +346,8 @@ def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc
                            or r["problems"]],
         "open_findings": sorted(open_ids),
         "jq_conjunction": jq_doc.get("conjunction") if isinstance(jq_doc, dict) else None,
-        "promotion_verdict": promotion_doc.get("verdict") if isinstance(promotion_doc, dict) else None,
+        "promotion_verdict": promo_verdict,
+        "promotion_phase": promo_phase,
         "reasons": reasons,
         "releasable": admitted,
         "verdict": "ADMIT" if admitted else "REFUSE",

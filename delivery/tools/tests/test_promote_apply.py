@@ -22,7 +22,7 @@ POLICY = {
 
 
 def gate():
-    return {"subject": CAND, "verdict": "ADMIT", "releasable": True,
+    return {"subject": CAND, "verdict": "ADMIT", "releasable": True, "phase": "PRE_CHECK",
             "scope": FULL, "policy_sha256": promote_safe._policy_digest(POLICY)}
 
 

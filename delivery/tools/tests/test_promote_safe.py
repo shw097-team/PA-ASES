@@ -42,8 +42,26 @@ GOOD = {
 
 
 def gate(policy=POLICY, **over):
-    doc = {"subject": CAND, "verdict": "ADMIT", "releasable": True,
+    doc = {"subject": CAND, "verdict": "ADMIT", "releasable": True, "phase": "PRE_CHECK",
            "scope": FULL, "policy_sha256": promote_safe._policy_digest(policy)}
+    doc.update(over)
+    return doc
+
+
+def preflight_doc(**over):
+    doc = {
+        "phase": "PREFLIGHT",
+        "candidate_sha": CAND,
+        "approved_scope": FULL,
+        "expected_qualification_verdict": "PASS",
+        "expected_case_details": {f"c{i}": "ACCEPTED" for i in range(291)},
+        "artifacts": {"candidate-result": "b" * 64, "product-subject": "c" * 64,
+                      "attested-result": "d" * 64},
+        "ruleset": {"id": 28904758, "enforcement": "active", "bypass_actors": []},
+        "main": {"current_sha": "e" * 40, "ancestor": True, "default_branch": "main"},
+        "method": "protected-workflow-pr-merge",
+        "fresh_seconds": 3600,
+    }
     doc.update(over)
     return doc
 
@@ -180,6 +198,75 @@ def test_unsafe_method_rejected():
     d["method"] = "disable-ruleset"
     v = promote_safe.verify(d, policy=POLICY)
     assert "UNSAFE_METHOD" in v["reasons"]
+
+
+# --- phase ordering: PREFLIGHT -> gate(PRE_CHECK) -> check -> FINAL --------
+
+def test_preflight_ready_needs_no_gate_and_no_check():
+    v = promote_safe.verify(preflight_doc(), require_release_gate=False, policy=POLICY)
+    assert v["verdict"] == "PREFLIGHT_READY", v["reasons"]
+    assert v["phase"] == "PREFLIGHT"
+    assert v["formal"] is False and v["promotable"] is False
+
+
+def test_preflight_cannot_claim_a_check_success():
+    d = preflight_doc(required_check={"name": "pa-ase/qualified", "enforced": True,
+                                      "conclusion": "success", "subject_sha": CAND,
+                                      "source": "trusted", "app_id": APP})
+    v = promote_safe.verify(d, require_release_gate=False, policy=POLICY)
+    assert v["verdict"] == "NO_GO"
+    assert "PREFLIGHT_CLAIMS_CHECK" in v["reasons"]
+
+
+def test_preflight_cannot_take_a_gate():
+    v = promote_safe.verify(preflight_doc(), gate(), policy=POLICY)
+    assert v["verdict"] == "NO_GO"
+    assert "PREFLIGHT_TAKES_NO_GATE" in v["reasons"]
+
+
+def test_preflight_cannot_be_formal_or_promotable():
+    d = preflight_doc()
+    v = promote_safe.verify(d, policy=POLICY)
+    assert v["verdict"] == "NO_GO"
+    assert "PREFLIGHT_IS_NOT_FORMAL" in v["reasons"]
+
+
+def test_preflight_scope_and_case_set_are_frozen():
+    d = preflight_doc(approved_scope="product-thin")
+    v = promote_safe.verify(d, require_release_gate=False, policy=POLICY)
+    assert "SCOPE_NOT_FULL_PREQUAL" in v["reasons"]
+    d = preflight_doc(expected_case_details={f"c{i}": "ACCEPTED" for i in range(226)})
+    v = promote_safe.verify(d, require_release_gate=False, policy=POLICY)
+    assert "CASE_SET_NOT_FULL_PREQUAL" in v["reasons"]
+
+
+def test_final_gate_must_be_pre_check_phase():
+    v = promote_safe.verify(GOOD, gate(phase="FINAL"), policy=POLICY)
+    assert v["verdict"] == "NO_GO"
+    assert "RELEASE_GATE_PHASE" in v["reasons"]
+    v = promote_safe.verify(GOOD, gate(phase=None), policy=POLICY)
+    assert "RELEASE_GATE_PHASE" in v["reasons"]
+
+
+def test_final_promotion_requires_the_check():
+    d = copy.deepcopy(GOOD)
+    d["required_check"]["conclusion"] = "failure"
+    v = promote_safe.verify(d, gate(), policy=POLICY)
+    assert v["verdict"] == "NO_GO"
+    assert "REQUIRED_CHECK_NOT_SUCCESS" in v["reasons"]
+
+
+def test_chain_terminates_without_mutual_recursion():
+    """PREFLIGHT is provable with no gate and no check; the gate needs only the
+    preflight; the check needs only the gate; FINAL needs only gate+check."""
+    pre = promote_safe.verify(preflight_doc(), require_release_gate=False,
+                              policy=POLICY)
+    assert pre["verdict"] == "PREFLIGHT_READY"
+    gate_doc = {"subject": CAND, "verdict": "ADMIT", "releasable": True,
+                "phase": "PRE_CHECK", "scope": FULL,
+                "policy_sha256": promote_safe._policy_digest(POLICY)}
+    fin = promote_safe.verify(GOOD, gate_doc, policy=POLICY)
+    assert fin["verdict"] == "GO"
 
 
 def test_stale_rejected():

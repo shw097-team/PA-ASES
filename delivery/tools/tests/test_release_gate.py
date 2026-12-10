@@ -237,3 +237,92 @@ def test_cli_exit_codes_and_output(tmp_path):
     assert code == 1
     doc = json.loads(out.read_text(encoding="utf-8"))
     assert doc["verdict"] == "REFUSE"
+
+
+# --- phased promotion input (CR-QUALIFICATION-PHASE-CONTRACT) --------------
+
+FULL_SCOPE = "product-r312-full"
+PHASE_POLICY = {
+    **POLICY,
+    "full_prequal_scope": FULL_SCOPE,
+    "full_prequal_cases": 291,
+}
+
+
+def _digest(policy):
+    import hashlib
+    return hashlib.sha256(json.dumps(
+        policy, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")).hexdigest()
+
+
+def preflight(**over):
+    doc = {
+        "phase": "PREFLIGHT",
+        "verdict": "PREFLIGHT_READY",
+        "formal": False,
+        "promotable": False,
+        "candidate_sha": SUBJECT,
+        "approved_scope": FULL_SCOPE,
+        "policy_sha256": _digest(PHASE_POLICY),
+    }
+    doc.update(over)
+    return doc
+
+
+def test_preflight_input_makes_a_pre_check_gate():
+    res = evaluate(policy=PHASE_POLICY, promotion_doc=preflight())
+    assert res["verdict"] == "ADMIT", res["reasons"]
+    assert res["phase"] == "PRE_CHECK"
+
+
+def test_go_input_makes_a_final_gate():
+    res = evaluate(promotion_doc={"verdict": "GO"})
+    assert res["verdict"] == "ADMIT", res["reasons"]
+    assert res["phase"] == "FINAL"
+
+
+def test_preflight_must_not_claim_a_check():
+    res = evaluate(policy=PHASE_POLICY,
+                   promotion_doc=preflight(required_check={"conclusion": "success",
+                                                           "enforced": True}))
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "PROMOTION_PREFLIGHT_CLAIMS_CHECK" for r in res["reasons"])
+
+
+def test_preflight_must_be_phase_tagged():
+    doc = preflight()
+    doc.pop("phase")
+    res = evaluate(policy=PHASE_POLICY, promotion_doc=doc)
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "PROMOTION_PHASE_MISSING" for r in res["reasons"])
+
+
+def test_preflight_must_bind_subject_and_policy():
+    res = evaluate(policy=PHASE_POLICY,
+                   promotion_doc=preflight(candidate_sha="b" * 40))
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "PROMOTION_PREFLIGHT_SUBJECT" for r in res["reasons"])
+    res = evaluate(policy=PHASE_POLICY,
+                   promotion_doc=preflight(policy_sha256="0" * 64))
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "PROMOTION_PREFLIGHT_POLICY" for r in res["reasons"])
+
+
+def test_preflight_must_use_the_frozen_full_scope():
+    res = evaluate(policy=PHASE_POLICY,
+                   promotion_doc=preflight(approved_scope="product-thin"))
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "PROMOTION_PREFLIGHT_SCOPE" for r in res["reasons"])
+
+
+def test_preflight_cannot_be_marked_formal():
+    res = evaluate(policy=PHASE_POLICY, promotion_doc=preflight(formal=True))
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "PROMOTION_PREFLIGHT_CLAIMS_FORMAL" for r in res["reasons"])
+
+
+def test_planning_go_cannot_stand_in_for_readiness():
+    res = evaluate(promotion_doc={"verdict": "GO", "formal": False})
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "PROMOTION_NOT_FORMAL" for r in res["reasons"])

@@ -9,6 +9,11 @@ scope) must never produce a success payload, and the required check must be
 pinned to a **dedicated publisher App**, not the shared GitHub Actions app
 (15368).
 
+The gate this payload is built from must be a **PRE_CHECK** gate.  A FINAL
+gate (the one that requires the published check) can never be its own
+precondition; that would close the gate/check/promotion loop
+(CR-QUALIFICATION-PHASE-CONTRACT, 2026-12-10).
+
   # build the POST /check-runs payload from gate results
   python qualified_check.py build --subject <sha> --scope <full-scope> \
          --run 47958454241 --attempt 1 --manifest-sha256 <64hex> \
@@ -90,6 +95,8 @@ def _success_bound(*, subject, scope, run, attempt, manifest_sha256, cases,
     if (gate.get("verdict") != "ADMIT" or gate.get("releasable") is not True
             or gate.get("subject") != subject):
         raise ValueError("GATE_NOT_ADMIT_FOR_SUBJECT")
+    if gate.get("phase") != "PRE_CHECK":
+        raise ValueError("GATE_NOT_PRE_CHECK_PHASE")
     if gate.get("kind") not in (None, "RELEASE_GATE_VERDICT"):
         raise ValueError("GATE_KIND_MALFORMED")
     if gate.get("policy_sha256") != policy_digest(policy):

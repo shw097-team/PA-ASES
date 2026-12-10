@@ -24,7 +24,7 @@ POLICY = {
     "full_prequal_cases": 291,
     "trusted_principals": [],
 }
-GATE = {"subject": SHA, "verdict": "ADMIT", "releasable": True,
+GATE = {"subject": SHA, "verdict": "ADMIT", "releasable": True, "phase": "PRE_CHECK",
         "kind": "RELEASE_GATE_VERDICT"}
 MANIFEST = {
     "kind": "QUALIFICATION_RESULT_MANIFEST",
@@ -80,6 +80,26 @@ def test_success_refuses_non_admit_gate():
         assert "GATE_NOT_ADMIT_FOR_SUBJECT" in str(exc)
     else:
         raise AssertionError("refused gate produced success")
+
+
+def test_success_refuses_a_final_phase_gate():
+    """A gate that already required this check cannot be its own precondition."""
+    try:
+        payload(gate={**bound_gate(), "phase": "FINAL"})
+    except ValueError as exc:
+        assert "GATE_NOT_PRE_CHECK_PHASE" in str(exc)
+    else:
+        raise AssertionError("FINAL-phase gate produced a success payload")
+
+
+def test_success_refuses_an_untagged_gate():
+    untagged = {k: v for k, v in bound_gate().items() if k != "phase"}
+    try:
+        payload(gate=untagged)
+    except ValueError as exc:
+        assert "GATE_NOT_PRE_CHECK_PHASE" in str(exc)
+    else:
+        raise AssertionError("untagged gate produced a success payload")
 
 
 def test_success_refuses_manifest_subject_mismatch():

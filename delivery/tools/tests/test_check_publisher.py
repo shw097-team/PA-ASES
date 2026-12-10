@@ -24,6 +24,7 @@ POLICY = {
 
 def gate(verdict="ADMIT", policy=POLICY):
     return {"kind": "RELEASE_GATE_VERDICT", "subject": SHA, "verdict": verdict,
+            "phase": "PRE_CHECK",
             "releasable": verdict == "ADMIT", "scope": FULL,
             "policy_sha256": policy_digest(policy)}
 

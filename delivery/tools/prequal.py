@@ -8,8 +8,16 @@ qualification and it never turns an absent file into PASS.
 """
 import argparse
 import json
+import re
 from pathlib import Path
 
+HEX40 = re.compile(r"^[0-9a-f]{40}$")
+SUBJECT_FIELDS = ("candidate", "candidate_sha", "subject", "subject_sha")
+# This adapter reads the fixed 2026-12-08/09 (R23) artifact names.  Those
+# names belong to one historical route and can say GO for a subject they never
+# measured, so the legacy route is off unless a caller deliberately enables it
+# after checking the files really belong to the same candidate.
+LEGACY_ROUTE_REASON = "LEGACY_R23_ROUTE_DISABLED"
 
 def load(root, name):
     p = Path(root) / name
@@ -49,17 +57,43 @@ def rebuild_ok(r):
         and (r.get("doc_exec") or {}).get("verdict") == "PASS"
 
 
-def evaluate(ev, policy=None, candidate=None):
+def _declared_subjects(doc, found):
+    if isinstance(doc, dict):
+        for key, value in doc.items():
+            if key in SUBJECT_FIELDS and isinstance(value, str) and HEX40.match(value):
+                found.add(value)
+            _declared_subjects(value, found)
+    elif isinstance(doc, list):
+        for item in doc:
+            _declared_subjects(item, found)
+
+
+def evaluate(ev, policy=None, candidate=None, allow_legacy=False):
     r21 = load(ev, "RAW-RECOMPARE-R23.json")
     rv34 = load(ev, "candidate-v34b/RAW-RECOMPARE.json")
     bx10 = load(ev, "BX10-EVIDENCE.json")
+    qualified = load(ev, "QUALIFICATION-V34B-R23.json")
+
+    bound = isinstance(candidate, str) and HEX40.match(candidate)
+    declared = set()
+    for doc in (qualified, r21, rv34, load(ev, "REBUILD-V34B.json"),
+                bx10, load(ev, "PROMOTION-CANDIDATE-V34B.json")):
+        _declared_subjects(doc, declared)
+    foreign = sorted(declared - {candidate}) if bound else sorted(declared)
+
     items = [
+        ("candidate_bound", bound, "an explicit 40-hex candidate is required"),
+        ("subject_binding", bound and not foreign,
+         "every artifact declares this candidate" if not foreign
+         else f"artifacts declare other subjects: {foreign[:3]}"),
+        ("legacy_route", bool(allow_legacy),
+         "R23 fixed-name adapter is used only when explicitly enabled"),
         ("policy", isinstance(policy, dict) and policy.get("kind") == "PAASES_RELEASE_POLICY"
          and isinstance(policy.get("publisher_app_id"), int)
          and policy.get("publisher_app_id") != 15368
          and bool(policy.get("trusted_principals")),
          "trusted policy with dedicated App and independent principals"),
-        ("qualification", qual_ok(load(ev, "QUALIFICATION-V34B-R23.json"), policy, candidate),
+        ("qualification", qual_ok(qualified, policy, candidate),
          "protected run success / policy full PREQUAL / 7 required"),
         ("raw_recompare_vn", bool(r21) and r21.get("verdict") == "MATCH", "vN 226/226"),
         ("raw_recompare_vn1", bool(rv34) and rv34.get("verdict") == "MATCH"
@@ -83,16 +117,19 @@ def evaluate(ev, policy=None, candidate=None):
                   w1.get("verdict") == "WIRING_READY" and rsp.get("verdict") == "PAYLOAD_VALIDATED",
                   "positive+negative calibration and ruleset payload"))
     promo = load(ev, "PROMOTION-CANDIDATE-V34B.json") or {}
+    trust_root = (policy or {}).get("trust_root_sha256")
     items.append(("promotion_dry_run",
                   (promo.get("dry_run") or {}).get("verdict") == "DRY_RUN_OK"
-                  and promo.get("expected_old") == "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
-                  "promote.py --dry-run from trust-root"))
+                  and isinstance(trust_root, str) and HEX40.match(trust_root)
+                  and promo.get("expected_old") == trust_root,
+                  "promote.py --dry-run from the policy-frozen trust root"))
     ok = all(v for _, v, _ in items)
     return {
         "schema_version": 1,
         "kind": "PREQUAL",
-        "candidate": (promo.get("candidate") or "78f34ea75fd05ef6dbeccc5710338e05d7fbbca6"),
+        "candidate": candidate,
         "target": promo.get("target"),
+        "declared_subjects": sorted(declared),
         "items": [{"name": n, "ok": v, "detail": d} for n, v, d in items],
         "failed": [n for n, v, _ in items if not v],
         "blockers": [
@@ -109,10 +146,12 @@ def main():
     ap.add_argument("--evidence", required=True)
     ap.add_argument("--policy", required=True)
     ap.add_argument("--candidate", required=True)
+    ap.add_argument("--allow-legacy-route", action="store_true",
+                    help="enable the fixed-name R23 adapter after manual binding checks")
     ap.add_argument("--out", default="PREQUAL.json")
     a = ap.parse_args()
     policy = json.loads(Path(a.policy).read_text(encoding="utf-8"))
-    out = evaluate(a.evidence, policy, a.candidate)
+    out = evaluate(a.evidence, policy, a.candidate, allow_legacy=a.allow_legacy_route)
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                            encoding="utf-8", newline="\n")
     print(out["verdict"], "failed:", out["failed"])
