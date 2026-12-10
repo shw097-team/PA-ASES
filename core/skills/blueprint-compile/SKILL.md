@@ -40,6 +40,7 @@ python -m pa_ases revise  --base <vN> --change <change.json> --out <vN+1>
 | `target_ref` | 非空字串 | 例 `refs/heads/main` |
 | `acceptance_ref` | 非空字串 | 例 `openspec:build-private-ase-stack` |
 | `scope_ref` | 非空字串 | 例 `cw-fixture/1` |
+| `scope_state` | 字串 | 只能是 `OPEN` 或 `HOLD`；`HOLD` 會被執行閘門擋下；缺這一欄是 `MISSING_SCOPE_STATE` |
 | `files` | 陣列 | 四個 PACK ＋ `dag.tsv`，每項 `{path, sha256}`；sha256 必須是實際 bytes |
 | `bundle_digest` | 64 hex | `sha256(canonical_json(去掉 bundle_digest 的自身))` |
 | `content_digest` | 64 hex（選填） | `sha256(canonical_json(去掉 bundle_digest/content_digest/created_at))` |
@@ -65,7 +66,8 @@ T02	T01
 ## 自我檢查（輸出前）
 1. 重算四個 PACK 與 `dag.tsv` 的 sha256，逐一比對 `files`。
 2. 重算 `bundle_digest`（去掉自身）與 `content_digest`。
-3. 確認 `revision` 是字串、五個 ref 欄位皆非空。
+3. 確認 `revision` 是字串、五個 ref 欄位皆非空、`scope_state` 是 `OPEN` 或 `HOLD`
+   （沒有 Python 時最容易漏掉這一欄，而匯入器一定會拒收）。
 4. 任何一項不成立就修正後再輸出，不要把失敗留給下游。
 
 ## 拒絕
