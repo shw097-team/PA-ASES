@@ -251,3 +251,14 @@ def test_cli_verify_checks_the_observation_root(tmp_path):
                     "--out", str(vout)]) == 1
     assert "OBSERVATION_DIGEST_MISMATCH" in json.loads(
         vout.read_text(encoding="utf-8"))["problems"]
+
+
+def test_under_root_refuses_absolute_refs_even_at_the_root(tmp_path):
+    root = Path(tmp_path.anchor)
+    assert ar._under_root(root, str(tmp_path / "x")) is None
+
+
+def test_under_root_allows_contained_refs_at_the_root(tmp_path):
+    root = Path(tmp_path.anchor)
+    ref = tmp_path.relative_to(root).as_posix()
+    assert ar._under_root(root, ref) == str((tmp_path).resolve())

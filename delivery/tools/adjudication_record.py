@@ -75,11 +75,11 @@ def _under_root(root, ref):
     candidate = os.path.realpath(os.path.join(root_real, ref))
     root_cmp = os.path.normcase(os.path.normpath(root_real))
     cand_cmp = os.path.normcase(os.path.normpath(candidate))
-    if root_cmp == os.sep:
-        return candidate
-    if cand_cmp == root_cmp or cand_cmp.startswith(root_cmp + os.sep):
-        return candidate
-    return None
+    try:
+        common = os.path.commonpath([root_cmp, cand_cmp])
+    except ValueError:
+        return None
+    return candidate if common == root_cmp else None
 
 
 def read_expected(path: Path) -> dict:

@@ -281,8 +281,11 @@ def assemble(*, expected: dict, harness_manifest: dict, adjudications: list,
             "run": str(run),
             "attempt": str(attempt),
             "observation_root_verified": bool(obs_verified),
-            "protected_context": os.environ.get("PAASES_PROTECTED_PRODUCER") == "1",
-            "workflow_ref": os.environ.get("GITHUB_WORKFLOW_REF", ""),
+            # Self-reported environment only; no consumer may treat it as an
+            # attestation.  The publisher/gate still need the App and the gate.
+            "protected_producer_env": os.environ.get("PAASES_PROTECTED_PRODUCER") == "1",
+            "workflow_ref_env": os.environ.get("GITHUB_WORKFLOW_REF", ""),
+            "note": "environment is self-reported and is not evidence of isolation",
         },
     }
     if isinstance(phase_contract, dict):

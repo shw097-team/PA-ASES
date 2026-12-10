@@ -100,6 +100,10 @@ def _check_phase_contract(contract, case_set, problems):
         problems.append({"code": "PHASE_CONTRACT_NOT_APPROVED",
                          "detail": contract.get("problems")})
         return None, None
+    if contract.get("cr_problems"):
+        problems.append({"code": "CR_PROBLEMS_PRESENT",
+                         "detail": contract.get("cr_problems")})
+        return None, None
     harness_ids = set((contract.get("harness") or {}).get("case_ids") or [])
     adj_ids = set((contract.get("adjudicated") or {}).get("case_ids") or [])
     ok = True
