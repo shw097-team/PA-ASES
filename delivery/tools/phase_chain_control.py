@@ -69,6 +69,12 @@ def main(argv=None) -> int:
         "note": "CONTROL FIXTURE — App 4242 is not a real publisher.",
     }
     policy_sha = qualified_check.policy_digest(policy)
+    # The policy freezes the union digest, so the gate needs a matching approved
+    # contract.  The control synthesizes that approval (fixture only); the real
+    # contract stays NOT_APPROVED until the Owner signs it.
+    control_contract = {"kind": "QUALIFICATION_PHASE_CONTRACT", "approved": True,
+                        "verdict": "APPROVED", "union": contract["union"],
+                        "note": "CONTROL FIXTURE — approval synthesized, never authority"}
 
     gates_doc = {"gates": [{"gate": g, "class": "CONTROL"} for g in GATES]}
     signoff = {"gates": {g: {"verdict": "PASS", "signer": PRINCIPAL,
@@ -93,7 +99,8 @@ def main(argv=None) -> int:
         gates_doc=gates_doc, subject=a.subject, signoff=signoff,
         findings_doc={"rows": [], "open": []},
         jq_doc={"conjunction": "PASS"}, promotion_doc=pre,
-        now=now, evidence_root=None, policy=policy)
+        now=now, evidence_root=None, policy=policy,
+        phase_contract=control_contract)
 
     manifest = {
         "verdict": "PASS", "candidate_sha": a.subject, "scope": FULL,
@@ -134,7 +141,15 @@ def main(argv=None) -> int:
         findings_doc={"rows": [], "open": []}, jq_doc={"conjunction": "PASS"},
         promotion_doc={"verdict": "GO", "candidate_sha": a.subject,
                        "required_check": {"conclusion": "success"}},
-        now=now, evidence_root=None, policy=policy)
+        now=now, evidence_root=None, policy=policy,
+        phase_contract=control_contract)
+    # A policy that freezes the case set must not admit without the approved
+    # contract; the same board with no contract is refused.
+    no_contract_gate = release_gate.evaluate(
+        gates_doc=gates_doc, subject=a.subject, signoff=signoff,
+        findings_doc={"rows": [], "open": []}, jq_doc={"conjunction": "PASS"},
+        promotion_doc=pre, now=now, evidence_root=None, policy=policy,
+        phase_contract=None)
     try:
         qualified_check.build_payload(
             subject=a.subject, scope=FULL, run=50000000000, attempt=1,
@@ -170,7 +185,11 @@ def main(argv=None) -> int:
                                 "reasons": final["reasons"]},
         },
         "negative_controls": {"cycle_gate_used_for_check": cycle,
-                              "226_case_run": thin},
+                              "226_case_run": thin,
+                              "frozen_set_without_contract": {
+                                  "verdict": no_contract_gate["verdict"],
+                                  "codes": [r["code"] for r in
+                                            no_contract_gate["reasons"]][:3]}},
     }
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                            encoding="utf-8", newline="\n")
@@ -179,7 +198,8 @@ def main(argv=None) -> int:
     ok = (pre["verdict"] == "PREFLIGHT_READY" and gate["verdict"] == "ADMIT"
           and gate["phase"] == "PRE_CHECK" and check.get("conclusion") == "success"
           and final["verdict"] == "GO" and final["promotable"] is True
-          and "refused" in cycle and "refused" in thin)
+          and "refused" in cycle and "refused" in thin
+          and no_contract_gate["verdict"] == "REFUSE")
     return 0 if ok else 1
 
 

@@ -85,7 +85,7 @@ def _sha256_file(path):
 
 def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc,
              trusted_principals=None, maker="maker-pa-ases", max_age_hours=72.0,
-             now=None, evidence_root=None, policy=None):
+             now=None, evidence_root=None, policy=None, phase_contract=None):
     """Return the release verdict.  Every branch defaults to REFUSE."""
     reasons = []
     per_gate = []
@@ -131,6 +131,31 @@ def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc
             required_gate_ids = set(req)
     if not isinstance(subject, str) or not SHA1.match(subject):
         refuse("SUBJECT_MALFORMED", "candidate subject is not a 40-hex commit")
+
+    # When the trusted policy freezes the exact 291-case set, the only lawful
+    # source of that digest is an approved phase contract.  A hand-set digest
+    # without the contract is refused (CR-QUALIFICATION-PHASE-CONTRACT).
+    frozen_set = (policy or {}).get("full_prequal_case_set_sha256") \
+        if isinstance(policy, dict) else None
+    if frozen_set is not None:
+        contract = phase_contract if isinstance(phase_contract, dict) else None
+        if contract is None:
+            refuse("PHASE_CONTRACT_MISSING",
+                   "policy freezes the case set but no contract was supplied")
+        elif contract.get("kind") != "QUALIFICATION_PHASE_CONTRACT":
+            refuse("PHASE_CONTRACT_MALFORMED", "unexpected contract kind")
+        else:
+            if contract.get("approved") is not True or contract.get("verdict") != "APPROVED":
+                refuse("PHASE_CONTRACT_NOT_APPROVED",
+                       "the 65/226 partition has no approval record")
+            union = contract.get("union") or {}
+            if union.get("case_set_sha256") != frozen_set:
+                refuse("PHASE_CONTRACT_DIGEST_MISMATCH",
+                       "policy digest is not the approved union digest")
+            if union.get("count") != (policy or {}).get("full_prequal_cases"):
+                refuse("PHASE_CONTRACT_COUNT_MISMATCH",
+                       f"union={union.get('count')!r} policy="
+                       f"{(policy or {}).get('full_prequal_cases')!r}")
 
     gates = []
     if isinstance(gates_doc, dict):
@@ -366,6 +391,7 @@ def main(argv=None):
     ap.add_argument("--jq", default="")
     ap.add_argument("--promotion", default="")
     ap.add_argument("--policy", default="")
+    ap.add_argument("--phase-contract", default="")
     ap.add_argument("--evidence-root", default="")
     ap.add_argument("--out", default="RELEASE-GATE.json")
     args = ap.parse_args(argv)
@@ -381,6 +407,7 @@ def main(argv=None):
         now=now,
         evidence_root=args.evidence_root or None,
         policy=_load(args.policy),
+        phase_contract=_load(args.phase_contract),
     )
     Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8", newline="\n")

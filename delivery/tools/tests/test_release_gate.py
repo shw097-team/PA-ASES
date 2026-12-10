@@ -326,3 +326,57 @@ def test_planning_go_cannot_stand_in_for_readiness():
     res = evaluate(promotion_doc={"verdict": "GO", "formal": False})
     assert res["verdict"] == "REFUSE"
     assert any(r["code"] == "PROMOTION_NOT_FORMAL" for r in res["reasons"])
+
+
+# --- the frozen 291-case set must come from an approved contract -----------
+
+UNION_SHA = "f8847e42896aa183e2ed5673de7884f15bd272579aea3dd1169ae832ebb6bbe5"
+SET_POLICY = {**PHASE_POLICY, "full_prequal_case_set_sha256": UNION_SHA}
+
+
+def contract(**over):
+    doc = {"kind": "QUALIFICATION_PHASE_CONTRACT", "approved": True,
+           "verdict": "APPROVED",
+           "union": {"count": 291, "case_set_sha256": UNION_SHA}}
+    doc.update(over)
+    return doc
+
+
+def test_frozen_set_without_contract_is_refused():
+    res = evaluate(policy=SET_POLICY, promotion_doc=preflight(
+        policy_sha256=_digest(SET_POLICY)))
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "PHASE_CONTRACT_MISSING" for r in res["reasons"])
+
+
+def test_unapproved_contract_is_refused():
+    res = evaluate(policy=SET_POLICY,
+                   promotion_doc=preflight(policy_sha256=_digest(SET_POLICY)),
+                   phase_contract=contract(approved=False, verdict="NOT_APPROVED"))
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "PHASE_CONTRACT_NOT_APPROVED" for r in res["reasons"])
+
+
+def test_contract_digest_must_equal_the_policy_digest():
+    res = evaluate(policy=SET_POLICY,
+                   promotion_doc=preflight(policy_sha256=_digest(SET_POLICY)),
+                   phase_contract=contract(union={"count": 291,
+                                                  "case_set_sha256": "0" * 64}))
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "PHASE_CONTRACT_DIGEST_MISMATCH" for r in res["reasons"])
+
+
+def test_contract_count_must_equal_the_policy_denominator():
+    res = evaluate(policy=SET_POLICY,
+                   promotion_doc=preflight(policy_sha256=_digest(SET_POLICY)),
+                   phase_contract=contract(union={"count": 226,
+                                                  "case_set_sha256": UNION_SHA}))
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "PHASE_CONTRACT_COUNT_MISMATCH" for r in res["reasons"])
+
+
+def test_approved_matching_contract_admits():
+    res = evaluate(policy=SET_POLICY,
+                   promotion_doc=preflight(policy_sha256=_digest(SET_POLICY)),
+                   phase_contract=contract())
+    assert res["verdict"] == "ADMIT", res["reasons"]
