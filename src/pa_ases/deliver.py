@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 import time
 import re
@@ -9,8 +10,9 @@ from pathlib import Path
 
 from . import __version__, CORE_VERSION
 from .bundle import validate_bundle
-from .util import (PaAsesError, TEXT_SUFFIXES, canonical_json, normalize_text_bytes,
-                   now_iso, read_json, sha256_bytes, sha256_file, write_json)
+from .util import (PaAsesError, TEXT_SUFFIXES, canonical_json, native_path,
+                   normalize_text_bytes, now_iso, read_json, sha256_bytes,
+                   sha256_file, write_json)
 
 MANIFEST = "dist-manifest.json"
 DIST_CONTENT_SKIP = {"dist_digest", "content_digest", "created_at", "source_commit"}
@@ -26,7 +28,7 @@ def _rename(src: Path, dst: Path, attempts: int = 40) -> None:
     """Rename with bounded retries for transient Windows handle locks."""
     for index in range(attempts):
         try:
-            src.rename(dst)
+            os.replace(native_path(src), native_path(dst))
             return
         except PermissionError:
             if index == attempts - 1:
@@ -37,12 +39,27 @@ def _rename(src: Path, dst: Path, attempts: int = 40) -> None:
 def _rmtree(path: Path, attempts: int = 40) -> None:
     for index in range(attempts):
         try:
-            shutil.rmtree(path)
+            shutil.rmtree(native_path(path))
             return
         except OSError:
             if index == attempts - 1:
                 raise
             time.sleep(0.05)
+
+
+def _copy_tree(src_dir: Path, dst_dir: Path) -> None:
+    """Copy a tree with long-path-safe mkdir/write (Windows MAX_PATH)."""
+    src_dir = Path(src_dir)
+    dst_dir = Path(dst_dir)
+    Path(native_path(dst_dir)).mkdir(parents=True, exist_ok=True)
+    for item in src_dir.rglob("*"):
+        rel = item.relative_to(src_dir)
+        target = dst_dir / rel
+        if item.is_dir():
+            Path(native_path(target)).mkdir(parents=True, exist_ok=True)
+            continue
+        Path(native_path(target.parent)).mkdir(parents=True, exist_ok=True)
+        Path(native_path(target)).write_bytes(item.read_bytes())
 
 
 def build_dist(product_root: Path, out_dir: Path, source_commit: str | None = None) -> dict:
@@ -66,16 +83,16 @@ def build_dist(product_root: Path, out_dir: Path, source_commit: str | None = No
                 continue
             rel = path.relative_to(product_root).as_posix()
             dst = out_dir / rel
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            dst.write_bytes(_normalize_member(path, path.read_bytes()))
+            Path(native_path(dst.parent)).mkdir(parents=True, exist_ok=True)
+            Path(native_path(dst)).write_bytes(_normalize_member(path, path.read_bytes()))
             included.append({"path": rel, "sha256": sha256_file(dst), "bytes": dst.stat().st_size})
     # User-facing launchers referenced by START-HERE.md must exist in the
     # installed distribution, not only in the source checkout.
     for path in sorted((product_root / "scripts").glob("*.ps1")):
         rel = path.relative_to(product_root).as_posix()
         dst = out_dir / rel
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        dst.write_bytes(_normalize_member(path, path.read_bytes()))
+        Path(native_path(dst.parent)).mkdir(parents=True, exist_ok=True)
+        Path(native_path(dst)).write_bytes(_normalize_member(path, path.read_bytes()))
         included.append({"path": rel, "sha256": sha256_file(dst), "bytes": dst.stat().st_size})
     manifest = {
         "schema_version": 1,
@@ -155,7 +172,7 @@ def install(dist_dir: Path, dest: Path, release_gate: dict | None = None,
     staging = dest.parent / f".{dest.name}.stage"
     if staging.exists():
         _rmtree(staging)
-    shutil.copytree(dist_dir, staging)
+    _copy_tree(dist_dir, staging)
     previous = None
     if dest.exists():
         previous = dest.parent / f"{dest.name}.lkg"
@@ -282,7 +299,7 @@ def install_package(package_dir: Path, dest_root: Path, product_root: Path,
     for source, rel, want in pairs:
         target = staging / rel
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(_normalize_member(source, source.read_bytes()))
+        Path(native_path(target)).write_bytes(_normalize_member(source, source.read_bytes()))
         got = sha256_file(target)
         if want is not None and got != want:
             raise PaAsesError("STORAGE_FAILED", f"暫存讀回不符 {rel}")

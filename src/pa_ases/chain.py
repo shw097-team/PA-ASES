@@ -36,7 +36,10 @@ def run_thin_chain(root: Path, sources: dict | Path) -> dict:
     steps.append({"step": "import", **imported})
 
     dag = read_dag(root / "exec" / imported["dag_ref"])
-    tc = TaskContext(root / "exec", sources, root / "bundle")
+    # S10/S12 package the product, not the execution root; the chain must say
+    # which tree is the product or its fail-closed build refuses an empty dist.
+    tc = TaskContext(root / "exec", sources, root / "bundle",
+                     product_root=_product_root())
     run = Executor(root / "exec" / "state", registry(tc), Budget(20, 900)).run(
         dag, imported["bundle_digest"])
     steps.append({"step": "execute", "status": run["status"]})
