@@ -169,3 +169,16 @@ it may never create the first one.
    `pa-ase/qualified` required and pinned to the dedicated App.
 
 Until all three exist, the gate stays `REFUSE` by construction.
+
+> **2026-12-11 producer candidate (still not approved to land).**
+> `delivery/tools/producer_full291.py` assembles the 291-case publication
+> manifest from the attested 226 harness result and the 65 adjudications. It
+> refuses an unapproved contract, an unpinned policy union digest, a missing
+> observation root, a harness run/attempt that does not match, a foreign or
+> duplicate case, a missing adjudication, and a tampered observation; the
+> merged output is the `QUALIFICATION_RESULT_MANIFEST` shape that
+> `qualified_check` and `check_publisher` already consume (that reshape did
+> not exist before). `delivery/W1-full291-producer-job.yml` is the protected
+> job fragment that calls it and re-derives the exact set before upload; it is
+> a candidate file, not part of any workflow. Landing either is item 3 above
+> and needs the separate protected approval.
