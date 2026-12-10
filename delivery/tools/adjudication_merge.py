@@ -134,6 +134,10 @@ def merge(*, expected, harness_manifest, adjudications, policy, subject, tree,
         age = 0
     if not principals:
         problems.append({"code": "NO_TRUSTED_PRINCIPAL", "detail": []})
+    if not isinstance(maker, str) or not maker.strip():
+        # Independence is "signer != maker"; an absent maker would let the
+        # maker's own name pass as an independent principal.
+        problems.append({"code": "POLICY_MAKER_MISSING", "detail": []})
     if not isinstance(subject, str) or not HEX40.match(subject):
         problems.append({"code": "SUBJECT_MALFORMED", "detail": repr(subject)})
     if not isinstance(tree, str) or not HEX40.match(tree):
@@ -167,8 +171,12 @@ def merge(*, expected, harness_manifest, adjudications, policy, subject, tree,
     harness_details = (harness_manifest.get("case_details")
                        or (harness_manifest.get("product_subject") or {}).get("case_details")
                        or {})
-    for cid, verdict in harness_details.items():
-        cid = str(cid).strip()
+    for raw_cid, verdict in harness_details.items():
+        cid = str(raw_cid)
+        if not cid or cid != cid.strip():
+            problems.append({"code": "HARNESS_CASE_ID_NOT_NORMALIZED",
+                             "detail": repr(raw_cid)})
+            continue
         if cid not in case_set:
             problems.append({"code": "FOREIGN_CASE", "detail": cid})
             continue

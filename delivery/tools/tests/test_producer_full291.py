@@ -44,6 +44,24 @@ def contract(harness=None, adjudicated=None, union=None, approved=True, problems
     }
 
 
+def approval(ct=None, counts=None, **over):
+    ct = contract() if ct is None else ct
+    harness_count, adjudicated_count, case_count = counts or (
+        len(HARNESS), len(ADJUDICATED), len(EXPECTED))
+    doc = {
+        "schema_version": 1, "kind": "QUALIFICATION_PHASE_CONTRACT",
+        "status": "APPROVED", "approval_id": "TEST-APPROVAL",
+        "case_count": case_count,
+        "case_set_sha256": (ct.get("union") or {}).get("case_set_sha256"),
+        "harness_case_set_sha256": (ct.get("harness") or {}).get("case_set_sha256"),
+        "adjudicated_case_set_sha256": (ct.get("adjudicated") or {}).get("case_set_sha256"),
+        "harness_count": harness_count,
+        "adjudicated_count": adjudicated_count,
+    }
+    doc.update(over)
+    return doc
+
+
 _UNSET = object()
 
 
@@ -92,10 +110,11 @@ def records(obs, expected=EXPECTED, ids=ADJUDICATED, signer="reviewer", verdict=
 
 
 def run(obs, records_=None, pol=None, ct=None, harness=None, **over):
+    ct_doc = contract() if ct is None else ct
     kw = dict(expected=EXPECTED, harness_manifest=harness or harness_manifest(),
               adjudications=records(obs) if records_ is None else records_,
               policy=policy() if pol is None else pol,
-              phase_contract=contract() if ct is None else ct,
+              phase_contract=ct_doc, contract_approval=approval(ct_doc),
               subject=SHA, tree=TREE, run=123, attempt=1, scope=SCOPE,
               observation_root=obs, now=NOW)
     kw.update(over)
@@ -254,6 +273,8 @@ def test_the_scoped_226_result_alone_can_never_publish(obs):
     expected = adjudication_record.read_expected(ROOT / "acceptance" / "cases.tsv")
     ct = json.loads((ROOT / "delivery" / "PHASE-CONTRACT-R312.json")
                     .read_text(encoding="utf-8"))
+    appr = json.loads((ROOT / "delivery" / "PHASE-CONTRACT-APPROVAL-R312.json")
+                      .read_text(encoding="utf-8"))
     harness_ids = (ct.get("harness") or {}).get("case_ids") or []
     pol = {
         "schema_version": 1, "kind": "PAASES_RELEASE_POLICY",
@@ -287,6 +308,8 @@ def test_real_291_denominator_merges_only_when_all_65_exist(tmp_path):
     expected = adjudication_record.read_expected(ROOT / "acceptance" / "cases.tsv")
     ct = json.loads((ROOT / "delivery" / "PHASE-CONTRACT-R312.json")
                     .read_text(encoding="utf-8"))
+    appr = json.loads((ROOT / "delivery" / "PHASE-CONTRACT-APPROVAL-R312.json")
+                      .read_text(encoding="utf-8"))
     harness_ids = (ct.get("harness") or {}).get("case_ids") or []
     adj_ids = (ct.get("adjudicated") or {}).get("case_ids") or []
     assert (len(harness_ids), len(adj_ids)) == (226, 65)
@@ -313,6 +336,7 @@ def test_real_291_denominator_merges_only_when_all_65_exist(tmp_path):
         harness_manifest=harness_manifest(
             cases={cid: "ACCEPTED" for cid in harness_ids}),
         adjudications=records_, policy=pol, phase_contract=ct,
+        contract_approval=appr,
         subject=SHA, tree=TREE, run=123, attempt=1, scope="product-r312-full",
         observation_root=root, now=NOW)
     assert out["verdict"] == "PASS", [p["code"] for p in out["problems"]]
@@ -325,3 +349,101 @@ def test_real_291_denominator_merges_only_when_all_65_exist(tmp_path):
                                attempt=1, manifest_sha256="b" * 64, cases=291,
                                verdict="PASS", gate=gate, manifest=out, policy=pol)
     assert payload["conclusion"] == "success"
+
+
+def test_contract_must_be_the_recorded_approval(obs):
+    real = json.loads((ROOT / "delivery" / "PHASE-CONTRACT-APPROVAL-R312.json")
+                      .read_text(encoding="utf-8"))
+    out = run(obs, contract_approval=real)
+    assert out["verdict"] == "FAIL"
+    assert "CONTRACT_APPROVAL_MISMATCH" in codes(out)
+
+
+def test_approval_missing_is_refused(obs):
+    out = run(obs, contract_approval=None)
+    assert out["verdict"] == "FAIL"
+    assert "CONTRACT_APPROVAL_MISSING" in codes(out)
+
+
+def test_empty_receipt_is_refused(obs):
+    out = run(obs, harness_receipt={})
+    assert out["verdict"] == "FAIL"
+    assert "RECEIPT_FIELD_MISSING" in codes(out)
+
+
+def test_harness_without_run_or_attempt_is_refused(obs):
+    h = harness_manifest()
+    h.pop("run_id")
+    out = run(obs, harness=h)
+    assert "HARNESS_RUN_MISSING" in codes(out)
+    h = harness_manifest()
+    h.pop("run_attempt")
+    out = run(obs, harness=h)
+    assert "HARNESS_ATTEMPT_MISSING" in codes(out)
+
+
+def test_harness_kind_is_required(obs):
+    h = harness_manifest()
+    h["kind"] = "SOMETHING_ELSE"
+    out = run(obs, harness=h)
+    assert "HARNESS_KIND_MISMATCH" in codes(out)
+
+
+def test_disagreeing_harness_details_are_refused(obs):
+    h = harness_manifest()
+    h["case_details"] = {"A1": "ACCEPTED", "A2": "ACCEPTED", "A3": "ACCEPTED"}
+    h["product_subject"]["case_details"] = {"A1": "REJECTED", "A2": "ACCEPTED",
+                                            "A3": "ACCEPTED"}
+    out = run(obs, harness=h)
+    assert "HARNESS_DETAILS_CONFLICT" in codes(out)
+
+
+def test_whitespace_harness_case_id_is_refused(obs):
+    h = harness_manifest(cases={" A1 ": "ACCEPTED", "A2": "ACCEPTED", "A3": "ACCEPTED"})
+    out = run(obs, harness=h)
+    assert "HARNESS_CASE_ID_NOT_NORMALIZED" in codes(out)
+    assert out["verdict"] == "FAIL"
+
+
+def test_one_observation_blob_may_not_underwrite_two_cases(obs, tmp_path):
+    shared = tmp_path / "shared"
+    shared.mkdir()
+    (shared / "B1.json").write_text("{\"same\": true}", encoding="utf-8")
+    (shared / "B2.json").write_text("{\"same\": true}", encoding="utf-8")
+    recs = []
+    for cid in ADJUDICATED:
+        recs.append(adjudication_record.build_record(
+            expected=EXPECTED, case_id=cid, subject=SHA, tree=TREE,
+            observation=shared / f"{cid}.json", procedure="fixture",
+            verdict="PASS", signer="reviewer", signed_at=NOW.isoformat(),
+            observation_root=shared))
+    out = run(shared, records_=recs)
+    assert out["verdict"] == "FAIL"
+    assert "OBSERVATION_REUSED_ACROSS_CASES" in codes(out)
+
+
+def test_scope_must_be_provided_and_match(obs):
+    out = run(obs, scope="")
+    assert "SCOPE_NOT_PROVIDED" in codes(out)
+    out = run(obs, scope="other-scope")
+    assert "SCOPE_MISMATCH" in codes(out)
+
+
+def test_policy_maker_is_required(obs):
+    pol = policy()
+    pol.pop("maker")
+    out = run(obs, pol=pol)
+    assert "POLICY_MAKER_MISSING" in codes(out)
+
+
+def test_duplicate_rows_in_the_authority_are_refused(tmp_path, obs):
+    cases = tmp_path / "cases.tsv"
+    rows = ["case_id\texpected"] + [f"{c}\t{EXPECTED[c]}" for c in EXPECTED] + \
+           [f"A1\t{EXPECTED['A1']}"]
+    cases.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    expected, row_count, problems = prod.read_cases_strict(cases)
+    assert row_count == 6 and expected["A1"] == EXPECTED["A1"]
+    assert any(p["code"] == "CASE_DUPLICATE_IN_AUTHORITY" for p in problems)
+    out = run(obs, expected_rows=row_count, authority_problems=problems)
+    assert out["verdict"] == "FAIL"
+    assert "CASE_DUPLICATE_IN_AUTHORITY" in codes(out)

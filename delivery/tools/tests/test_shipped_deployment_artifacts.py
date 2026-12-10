@@ -80,6 +80,12 @@ def test_full291_producer_fragment_is_wellformed_and_uses_no_shared_identity():
     assert "inputs.candidate_sha" in rendered
     resolve = next(s for s in steps if s.get("id") == "resolve")
     assert "sha=$SHA" in resolve["run"]
+    assert "candidate_sha is required" in resolve["run"]
+    assemble = next(s for s in steps if "producer_full291.py" in s.get("run", ""))
+    assert "--contract-approval" in assemble["run"]
+    assert "RUNNER_TEMP/RESULT-MANIFEST-291.json" in assemble["run"]
+    bind = [s for s in steps if "manifest digest mismatch" in s.get("run", "")]
+    assert bind and "manifest_sha256" in json.dumps(bind[0]["env"])
     uploads = [s["with"]["name"] for s in steps
                if str(s.get("uses", "")).startswith("actions/upload-artifact")]
     assert uploads == ["result-manifest-291"]

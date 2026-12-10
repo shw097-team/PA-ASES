@@ -35,6 +35,7 @@ downstream can mistake a short set for a qualification.
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -70,10 +71,11 @@ def _policy_digest(policy) -> str:
 
 
 def assemble(*, expected: dict, harness_manifest: dict, adjudications: list,
-             policy: dict, phase_contract: dict, subject: str, tree: str,
-             run, attempt, scope: str, observation_root,
+             policy: dict, phase_contract: dict, contract_approval: dict | None = None,
+             subject: str, tree: str, run, attempt, scope: str, observation_root,
              harness_manifest_sha256: str = "", receipt_sha256: str = "",
-             harness_receipt: dict | None = None, now=None) -> dict:
+             harness_receipt: dict | None = None, expected_rows: int | None = None,
+             authority_problems=(), now=None) -> dict:
     """Return the publication manifest; ``verdict`` is PASS only when exact."""
     problems = []
     case_set = set(expected)
@@ -81,10 +83,14 @@ def assemble(*, expected: dict, harness_manifest: dict, adjudications: list,
     # --- the trusted policy must freeze this denominator and this exact set ---
     if not isinstance(policy, dict) or policy.get("kind") != "PAASES_RELEASE_POLICY":
         problems.append(_problem("POLICY_MALFORMED"))
+    elif not (isinstance(policy.get("maker"), str) and policy["maker"].strip()):
+        problems.append(_problem("POLICY_MAKER_MISSING"))
     full_scope = policy.get("full_prequal_scope") if isinstance(policy, dict) else None
     if not isinstance(full_scope, str) or not full_scope.strip():
         problems.append(_problem("SCOPE_NOT_PINNED"))
-    elif isinstance(scope, str) and scope and scope != full_scope:
+    if not isinstance(scope, str) or not scope.strip():
+        problems.append(_problem("SCOPE_NOT_PROVIDED"))
+    elif isinstance(full_scope, str) and full_scope.strip() and scope != full_scope:
         problems.append(_problem("SCOPE_MISMATCH", scope))
     full_cases = policy.get("full_prequal_cases") if isinstance(policy, dict) else None
     if not isinstance(full_cases, int) or isinstance(full_cases, bool) or full_cases <= 0:
@@ -112,6 +118,41 @@ def assemble(*, expected: dict, harness_manifest: dict, adjudications: list,
         if union.get("count") != len(case_set):
             problems.append(_problem("UNION_COUNT_MISMATCH", union.get("count")))
 
+    # --- the contract must be the one that was actually approved ---
+    if contract_approval is None:
+        problems.append(_problem("CONTRACT_APPROVAL_MISSING"))
+    elif not isinstance(contract_approval, dict):
+        problems.append(_problem("CONTRACT_APPROVAL_MALFORMED"))
+    else:
+        if contract_approval.get("status") != "APPROVED" or not contract_approval.get("approval_id"):
+            problems.append(_problem("CONTRACT_APPROVAL_NOT_APPROVED",
+                                     contract_approval.get("status")))
+        group = phase_contract if isinstance(phase_contract, dict) else {}
+        wanted = {
+            "case_count": (group.get("union") or {}).get("count"),
+            "case_set_sha256": (group.get("union") or {}).get("case_set_sha256"),
+            "harness_case_set_sha256": (group.get("harness") or {}).get("case_set_sha256"),
+            "adjudicated_case_set_sha256": (group.get("adjudicated") or {}).get("case_set_sha256"),
+            "harness_count": (group.get("harness") or {}).get("count"),
+            "adjudicated_count": (group.get("adjudicated") or {}).get("count"),
+        }
+        for key, expected_value in wanted.items():
+            actual = contract_approval.get(key)
+            if actual is None:
+                problems.append(_problem("CONTRACT_APPROVAL_MALFORMED", key))
+            elif actual != expected_value:
+                problems.append(_problem("CONTRACT_APPROVAL_MISMATCH", key))
+        if contract_approval.get("case_count") is not None and \
+                contract_approval.get("case_count") != len(case_set):
+            problems.append(_problem("CONTRACT_APPROVAL_COUNT_MISMATCH",
+                                     contract_approval.get("case_count")))
+
+    # --- the authority file itself must be a clean set of rows ---
+    problems.extend(list(authority_problems or ()))
+    if expected_rows is not None and expected_rows != len(case_set):
+        problems.append(_problem("CASE_DUPLICATE_IN_AUTHORITY",
+                                 f"{expected_rows}!={len(case_set)}"))
+
     # --- observation bytes are mandatory for a publication-grade merge ---
     if not observation_root or not str(observation_root).strip():
         problems.append(_problem("OBSERVATION_ROOT_REQUIRED"))
@@ -120,28 +161,38 @@ def assemble(*, expected: dict, harness_manifest: dict, adjudications: list,
     if not isinstance(harness_manifest, dict):
         problems.append(_problem("HARNESS_MANIFEST_MISSING"))
         harness_manifest = {}
-    elif harness_manifest.get("candidate_sha") != subject:
-        problems.append(_problem("HARNESS_SUBJECT_MISMATCH",
-                                 harness_manifest.get("candidate_sha")))
-    if "run_id" in harness_manifest and str(harness_manifest.get("run_id")) != str(run):
-        problems.append(_problem("HARNESS_RUN_MISMATCH", harness_manifest.get("run_id")))
-    if "run_attempt" in harness_manifest and \
-            str(harness_manifest.get("run_attempt")) != str(attempt):
-        problems.append(_problem("HARNESS_ATTEMPT_MISMATCH",
-                                 harness_manifest.get("run_attempt")))
+    else:
+        if harness_manifest.get("kind") != PUBLICATION_KIND:
+            problems.append(_problem("HARNESS_KIND_MISMATCH",
+                                     harness_manifest.get("kind")))
+        if harness_manifest.get("candidate_sha") != subject:
+            problems.append(_problem("HARNESS_SUBJECT_MISMATCH",
+                                     harness_manifest.get("candidate_sha")))
+        if "run_id" not in harness_manifest:
+            problems.append(_problem("HARNESS_RUN_MISSING"))
+        elif str(harness_manifest.get("run_id")) != str(run):
+            problems.append(_problem("HARNESS_RUN_MISMATCH", harness_manifest.get("run_id")))
+        if "run_attempt" not in harness_manifest:
+            problems.append(_problem("HARNESS_ATTEMPT_MISSING"))
+        elif str(harness_manifest.get("run_attempt")) != str(attempt):
+            problems.append(_problem("HARNESS_ATTEMPT_MISMATCH",
+                                     harness_manifest.get("run_attempt")))
+        top = harness_manifest.get("case_details") or {}
+        nested = (harness_manifest.get("product_subject") or {}).get("case_details") or {}
+        if top and nested and canonical(top) != canonical(nested):
+            problems.append(_problem("HARNESS_DETAILS_CONFLICT"))
     if harness_receipt is not None:
         if not isinstance(harness_receipt, dict):
             problems.append(_problem("RECEIPT_MALFORMED"))
         else:
-            if harness_receipt.get("candidate_sha") not in (None, subject):
-                problems.append(_problem("RECEIPT_SUBJECT_MISMATCH",
-                                         harness_receipt.get("candidate_sha")))
-            if harness_receipt.get("run_id") not in (None, str(run)):
-                problems.append(_problem("RECEIPT_RUN_MISMATCH",
-                                         harness_receipt.get("run_id")))
-            if harness_receipt.get("run_attempt") not in (None, str(attempt)):
-                problems.append(_problem("RECEIPT_ATTEMPT_MISMATCH",
-                                         harness_receipt.get("run_attempt")))
+            for key, expected_value, code in (
+                    ("candidate_sha", subject, "RECEIPT_SUBJECT_MISMATCH"),
+                    ("run_id", str(run), "RECEIPT_RUN_MISMATCH"),
+                    ("run_attempt", str(attempt), "RECEIPT_ATTEMPT_MISMATCH")):
+                if key not in harness_receipt:
+                    problems.append(_problem("RECEIPT_FIELD_MISSING", key))
+                elif str(harness_receipt.get(key)) != str(expected_value):
+                    problems.append(_problem(code, harness_receipt.get(key)))
 
     merge = adjudication_merge.merge(
         expected=expected, harness_manifest=harness_manifest,
@@ -165,16 +216,30 @@ def assemble(*, expected: dict, harness_manifest: dict, adjudications: list,
     if exact_pin and details and adjudication_merge.set_digest(details.keys()) != exact_pin:
         problems.append(_problem("CASE_SET_NOT_FROZEN"))
 
+    # One blob may not underwrite several independent cases.
+    sha_to_cases = {}
+    for record in adjudications or []:
+        if not isinstance(record, dict):
+            continue
+        cid = record.get("case_id")
+        sha = record.get("observation_sha256")
+        if isinstance(cid, str) and isinstance(sha, str) and sha:
+            sha_to_cases.setdefault(sha, set()).add(cid)
+    for sha, cids in sha_to_cases.items():
+        if len(cids) > 1:
+            problems.append(_problem("OBSERVATION_REUSED_ACROSS_CASES",
+                                     sorted(cids)[0]))
+
     by_verdict = {}
     for verdict in details.values():
         by_verdict[verdict] = by_verdict.get(verdict, 0) + 1
     refused = by_verdict.get("FAIL", 0) or by_verdict.get("REJECTED", 0)
-    ok = not problems and not refused
-    verdict = "PASS" if ok else "FAIL"
     obs_verified = (bool(observation_root) and adj_ids
                     and adjudicated == len(adj_ids)
                     and not any(str(p.get("code", "")).startswith("OBSERVATION_")
                                 for p in problems))
+    ok = not problems and not refused and obs_verified
+    verdict = "PASS" if ok else "FAIL"
 
     manifest = {
         "schema_version": 1,
@@ -242,6 +307,26 @@ def load_records(paths) -> list:
     return records
 
 
+def read_cases_strict(path: Path):
+    """Return (expected, row_count, problems) without silently collapsing rows."""
+    pairs = []
+    with Path(path).open(encoding="utf-8-sig", newline="") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            pairs.append((row.get("case_id"), row.get("expected", "")))
+    problems, expected, seen = [], {}, set()
+    for raw, text in pairs:
+        cid = raw if isinstance(raw, str) else ""
+        if not cid or cid != cid.strip():
+            problems.append(_problem("CASE_ID_NOT_NORMALIZED", repr(raw)))
+            continue
+        if cid in seen:
+            problems.append(_problem("CASE_DUPLICATE_IN_AUTHORITY", cid))
+            continue
+        seen.add(cid)
+        expected[cid] = text
+    return expected, len(pairs), problems
+
+
 def sha_file(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -257,12 +342,13 @@ def main(argv=None) -> int:
     # allows but the formal CLI does not.
     a.add_argument("--harness-receipt", required=True)
     a.add_argument("--phase-contract", required=True)
+    a.add_argument("--contract-approval", required=True)
     a.add_argument("--policy", required=True)
     a.add_argument("--adjudications", nargs="+", required=True)
     a.add_argument("--observation-root", required=True)
     a.add_argument("--subject", required=True)
     a.add_argument("--tree", required=True)
-    a.add_argument("--scope", default="")
+    a.add_argument("--scope", required=True)
     a.add_argument("--run", required=True)
     a.add_argument("--attempt", required=True)
     a.add_argument("--out", required=True)
@@ -276,8 +362,11 @@ def main(argv=None) -> int:
         receipt_path = Path(args.harness_receipt)
         receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
         receipt_sha = sha_file(receipt_path)
+    expected, row_count, authority_problems = read_cases_strict(Path(args.cases))
     out = assemble(
-        expected=adjudication_record.read_expected(Path(args.cases)),
+        expected=expected,
+        expected_rows=row_count,
+        authority_problems=authority_problems,
         harness_manifest=harness,
         harness_manifest_sha256=sha_file(manifest_path),
         harness_receipt=receipt,
@@ -285,6 +374,7 @@ def main(argv=None) -> int:
         adjudications=load_records(args.adjudications),
         policy=json.loads(Path(args.policy).read_text(encoding="utf-8")),
         phase_contract=json.loads(Path(args.phase_contract).read_text(encoding="utf-8")),
+        contract_approval=json.loads(Path(args.contract_approval).read_text(encoding="utf-8")),
         subject=args.subject, tree=args.tree, scope=args.scope,
         run=args.run, attempt=args.attempt,
         observation_root=args.observation_root)

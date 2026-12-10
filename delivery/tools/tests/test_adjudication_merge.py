@@ -378,3 +378,20 @@ def test_ref_cannot_escape_the_observation_root(tmp_path):
 def test_without_a_root_the_merge_keeps_the_old_behaviour():
     out = merge()
     assert out["verdict"] == "PASS", out["problems"]
+
+
+def test_missing_maker_cannot_admit_its_own_name():
+    pol = dict(POLICY)
+    pol.pop("maker")
+    pol["trusted_principals"] = ["maker-pa-ases"]
+    out = merge(records=[record(c, signer="maker-pa-ases") for c in ADJ_IDS],
+                policy=pol)
+    assert "POLICY_MAKER_MISSING" in codes(out)
+    assert out["verdict"] == "FAIL"
+
+
+def test_harness_case_id_that_needs_stripping_is_refused():
+    details = {f" {HARNESS_IDS[0]} ": "ACCEPTED"}
+    details.update({c: "ACCEPTED" for c in HARNESS_IDS[1:]})
+    out = merge(h=harness(case_details=details))
+    assert "HARNESS_CASE_ID_NOT_NORMALIZED" in codes(out)
