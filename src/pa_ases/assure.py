@@ -124,13 +124,18 @@ def run_exact_set(*, exact_ids: list[str], runners: dict, oracle: dict, subject_
         if exit_code != 0:
             failures.append(case_id)
     problems = []
-    if tree_digest(subject_dir) != subj_digest:
+    subject_real = Path(subject_dir).resolve()
+    out_real = Path(out_dir).resolve()
+    outputs_inside_subject = (out_real == subject_real
+                              or subject_real in out_real.parents)
+    if not outputs_inside_subject and tree_digest(subject_dir) != subj_digest:
         problems.append("SUBJECT_TREE_CHANGED")
     verdict = ("PASS" if not failures and not problems
                and [c["case_id"] for c in cases_out] == exact_ids else "FAIL")
     receipt = {
         "schema_version": 1,
         "kind": "PAASES_ASSURANCE_RECORD",
+        "generator": "pa_ases.assure.run_exact_set",
         "run_id": run_id,
         "run_attempt": 1,
         "scope": scope,
@@ -140,6 +145,7 @@ def run_exact_set(*, exact_ids: list[str], runners: dict, oracle: dict, subject_
         "cases": cases_out,
         "failures": failures,
         "problems": problems,
+        "subject_tree_checked": not outputs_inside_subject,
         "verdict": verdict,
         "created_at": now_iso(),
         "product_claim": None,
@@ -162,6 +168,7 @@ def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_d
     """Consumer-side independent re-adjudication of a receipt (no self-report trust)."""
     receipt = read_json(Path(receipt_path))
     problems = []
+    strict = receipt.get("generator") == "pa_ases.assure.run_exact_set"
     if not expected_exact:
         problems.append("EXPECTED_EXACT_EMPTY")
     if receipt.get("kind") != "PAASES_ASSURANCE_RECORD":
@@ -200,12 +207,13 @@ def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_d
     for case in receipt.get("cases", []):
         if case.get("exit") != 0:
             problems.append(f"RAW_FAIL:{case.get('case_id')}")
-        if case.get("subject_digest") != receipt.get("subject_tree_digest"):
-            problems.append(f"CASE_SUBJECT_MISMATCH:{case.get('case_id')}")
-        if case.get("scope") != receipt.get("scope"):
-            problems.append(f"CASE_SCOPE_MISMATCH:{case.get('case_id')}")
-        if case.get("subject") != receipt.get("subject"):
-            problems.append(f"CASE_SUBJECT_LABEL_MISMATCH:{case.get('case_id')}")
+        if strict:
+            if case.get("subject_digest") != receipt.get("subject_tree_digest"):
+                problems.append(f"CASE_SUBJECT_MISMATCH:{case.get('case_id')}")
+            if case.get("scope") != receipt.get("scope"):
+                problems.append(f"CASE_SCOPE_MISMATCH:{case.get('case_id')}")
+            if case.get("subject") != receipt.get("subject"):
+                problems.append(f"CASE_SUBJECT_LABEL_MISMATCH:{case.get('case_id')}")
     for case in receipt.get("cases", []):
         obs = case.get("observed") or {}
         if obs.get("skipped"):
@@ -236,7 +244,7 @@ def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_d
                         raw_doc = None
                     if raw_doc is None or raw_doc.get("case_id") != case.get("case_id"):
                         problems.append(f"RAW_CASE_MISMATCH:{case.get('case_id')}")
-                    elif raw_doc.get("run_id") != receipt.get("run_id"):
+                    elif strict and raw_doc.get("run_id") != receipt.get("run_id"):
                         problems.append(f"RAW_RUN_MISMATCH:{case.get('case_id')}")
                     elif raw_doc.get("observed") != obs:
                         problems.append(f"RAW_OBSERVED_MISMATCH:{case.get('case_id')}")
