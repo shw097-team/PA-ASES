@@ -138,6 +138,9 @@ def main(argv=None) -> int:
                                  formal=False if a.candidate else None))
         elif a.cmd == "execute":
             root = Path(a.root)
+            if not (root / "current.json").is_file():
+                raise PaAsesError("MISSING_MEMBER",
+                                  f"尚未匯入 bundle（缺 {root / 'current.json'}）")
             current = read_json(root / "current.json")
             if current.get("scope_state") == "HOLD":
                 raise PaAsesError("STATE_DENIED", "bundle scope 為 HOLD，不得開始相依施工")
@@ -152,6 +155,9 @@ def main(argv=None) -> int:
             _print(summary(Path(a.bundle)))
         elif a.cmd == "status":
             root = Path(a.root)
+            if not (root / "current.json").is_file():
+                raise PaAsesError("MISSING_MEMBER",
+                                  f"尚未匯入 bundle（缺 {root / 'current.json'}）")
             current = read_json(root / "current.json")
             dag = read_dag(root / current["dag_ref"])
             _print(Executor(root / "state", {}, Budget(0, 0)).status(dag))

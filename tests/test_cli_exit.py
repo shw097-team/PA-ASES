@@ -23,3 +23,15 @@ def test_failed_chain_exits_nonzero(monkeypatch, tmp_path):
 
 def test_complete_chain_exits_zero(monkeypatch, tmp_path):
     assert run_chain(monkeypatch, tmp_path, "COMPLETE") == 0
+
+
+def test_execute_on_an_unimported_root_is_a_named_refusal(tmp_path):
+    """A missing bundle import must be a typed refusal, not a traceback."""
+    code = cli.main(["execute", "--root", str(tmp_path / "empty-root"),
+                     "--sources", str(tmp_path / "sources.json")])
+    assert code == 2
+
+
+def test_status_on_an_unimported_root_is_a_named_refusal(tmp_path):
+    code = cli.main(["status", "--root", str(tmp_path / "empty-root")])
+    assert code == 2

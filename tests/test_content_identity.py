@@ -147,3 +147,49 @@ def test_dist_text_is_lf_normalized_across_sources(tmp_path):
     assert (tmp_path / "d1" / "core" / "note.txt").read_bytes() == b"a\nb\n"
     assert (tmp_path / "d1" / "delivery" / "LICENSE").read_bytes() == b"license\n"
     assert (tmp_path / "d1" / "scripts" / "run.ps1").read_bytes() == b"echo hi\n"
+
+
+def test_build_refuses_a_root_without_product_content(tmp_path):
+    empty = tmp_path / "not-a-product"
+    empty.mkdir()
+    with pytest.raises(PaAsesError) as exc:
+        build_dist(empty, tmp_path / "dist")
+    assert exc.value.code == "NO_DISTRIBUTION_CONTENT"
+    assert not (tmp_path / "dist" / "dist-manifest.json").exists()
+
+
+def test_build_refuses_an_empty_member_list(tmp_path):
+    product = tmp_path / "product"
+    for name in ("core", "src", "delivery"):
+        (product / name).mkdir(parents=True)
+    with pytest.raises(PaAsesError) as exc:
+        build_dist(product, tmp_path / "dist")
+    assert exc.value.code == "EMPTY_DISTRIBUTION"
+
+
+def test_verify_refuses_an_empty_installation(tmp_path):
+    dest = tmp_path / "installed"
+    dest.mkdir()
+    body = {"schema_version": 1, "product": "x", "version": "0.1.0",
+            "core_version": "c", "files": [], "file_count": 0,
+            "created_at": "2026-12-10T00:00:00+08:00"}
+    body["content_digest"] = content_dist_digest(body)
+    body["dist_digest"] = sha256_bytes(canonical_json(body).encode("utf-8"))
+    (dest / "dist-manifest.json").write_text(json.dumps(body), encoding="utf-8")
+    out = verify_install(dest)
+    assert out["ok"] is False
+    assert out["problem"] == "EMPTY_DISTRIBUTION"
+
+
+def test_install_refuses_an_empty_distribution(tmp_path):
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    body = {"schema_version": 1, "product": "x", "version": "0.1.0",
+            "core_version": "c", "files": [], "file_count": 0,
+            "created_at": "2026-12-10T00:00:00+08:00"}
+    body["content_digest"] = content_dist_digest(body)
+    body["dist_digest"] = sha256_bytes(canonical_json(body).encode("utf-8"))
+    (dist / "dist-manifest.json").write_text(json.dumps(body), encoding="utf-8")
+    with pytest.raises(PaAsesError) as exc:
+        install(dist, tmp_path / "dest")
+    assert exc.value.code == "EMPTY_DISTRIBUTION"

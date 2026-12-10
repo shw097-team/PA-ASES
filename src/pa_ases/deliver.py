@@ -48,6 +48,9 @@ def _rmtree(path: Path, attempts: int = 40) -> None:
 def build_dist(product_root: Path, out_dir: Path, source_commit: str | None = None) -> dict:
     product_root = Path(product_root)
     out_dir = Path(out_dir)
+    if not any((product_root / name).is_dir() for name in ("core", "src", "delivery")):
+        raise PaAsesError("NO_DISTRIBUTION_CONTENT",
+                          f"{product_root} 沒有 core/src/delivery，拒絕產生空發行包")
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True)
@@ -90,6 +93,8 @@ def build_dist(product_root: Path, out_dir: Path, source_commit: str | None = No
         manifest["source_commit"] = source_commit
     manifest["content_digest"] = content_dist_digest(manifest)
     manifest["dist_digest"] = sha256_bytes(canonical_json(manifest).encode("utf-8"))
+    if not included:
+        raise PaAsesError("EMPTY_DISTRIBUTION", "發行包 0 個成員，拒絕寫出")
     write_json(out_dir / MANIFEST, manifest)
     return manifest
 
@@ -136,6 +141,8 @@ def install(dist_dir: Path, dest: Path, release_gate: dict | None = None,
     body = {k: v for k, v in manifest.items() if k != "dist_digest"}
     if sha256_bytes(canonical_json(body).encode("utf-8")) != manifest.get("dist_digest"):
         raise PaAsesError("DIGEST_MISMATCH", "發行包 digest 不符，拒絕安裝")
+    if not manifest.get("files"):
+        raise PaAsesError("EMPTY_DISTRIBUTION", "發行包沒有成員，拒絕安裝")
     for item in manifest["files"]:
         if sha256_file(dist_dir / item["path"]) != item["sha256"]:
             raise PaAsesError("DIGEST_MISMATCH", f"發行包成員不符 {item['path']}")
@@ -199,6 +206,9 @@ def verify_install(dest: Path) -> dict:
     if not manifest_path.is_file():
         return {"ok": False, "problem": "MANIFEST_MISSING", "version": None, "bad": []}
     manifest = read_json(manifest_path)
+    if not manifest.get("files"):
+        return {"ok": False, "problem": "EMPTY_DISTRIBUTION",
+                "version": manifest.get("version"), "bad": [], "file_count": 0}
     body = {k: v for k, v in manifest.items() if k != "dist_digest"}
     if sha256_bytes(canonical_json(body).encode("utf-8")) != manifest.get("dist_digest"):
         return {"ok": False, "problem": "MANIFEST_DIGEST",
