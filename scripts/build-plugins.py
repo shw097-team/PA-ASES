@@ -11,6 +11,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "plugin-dist"
 
+# A zip carries a per-member timestamp.  If the host clock is used, two builds
+# of identical sources produce different bytes, which breaks the "same version,
+# same bytes" requirement (B6/BX09).  Pin every member to one fixed stamp.
+FIXED_ZIP_TIME = (1980, 1, 1, 0, 0, 0)
+
 PLUGINS = {
     "pa-ases-blueprint-compiler": {
         "displayName": "PA-ASES Blueprint Compiler",
@@ -60,6 +65,22 @@ def frontmatter_ok(path: Path) -> tuple[bool, str]:
         return False, "unterminated frontmatter"
     fm = body[1]
     return ("name:" in fm and "description:" in fm), fm.strip()[:80]
+
+
+def write_zip(archive: Path, root: Path, base: str) -> None:
+    """Deterministic archive: sorted members, fixed stamp, fixed attributes."""
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        members = sorted((p for p in root.rglob("*") if p.is_file()),
+                         key=lambda p: p.relative_to(root).as_posix().lower())
+        for path in members:
+            info = zipfile.ZipInfo(
+                (Path(base) / path.relative_to(root)).as_posix(),
+                date_time=FIXED_ZIP_TIME)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            info.create_system = 0
+            zf.writestr(info, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED,
+                        compresslevel=9)
 
 
 def main() -> int:
@@ -112,10 +133,7 @@ def main() -> int:
             if path.is_file() and path.suffix.lower() in {".md", ".yaml", ".yml", ".json", ".txt"}:
                 write_lf(path, path.read_bytes())
         archive = OUT / f"{name}.zip"
-        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zf:
-            for p in sorted(pdir.rglob("*")):
-                if p.is_file():
-                    zf.write(p, (Path(name) / p.relative_to(pdir)).as_posix())
+        write_zip(archive, pdir, name)
         json.loads((pdir / "plugin.json").read_text(encoding="utf-8"))
         print(f"built {name}: skills={len(spec['skills'])} files="
               f"{sum(1 for _ in pdir.rglob('*') if _.is_file())} zip={archive.stat().st_size}B")
