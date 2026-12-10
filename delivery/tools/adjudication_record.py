@@ -22,6 +22,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -43,6 +44,44 @@ def sha_file(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def observation_ref_for(observation: Path, root=None) -> str:
+    """A relative, forward-slash name for one observation file.
+
+    With an explicit ``root`` the ref is the file's path relative to it, so a
+    later verify can find the same bytes.  Without one the bare file name is
+    the only relative name that exists, and that is what legacy callers get.
+    """
+    path = Path(observation)
+    if root is None or not str(root).strip():
+        return path.name
+    try:
+        return path.resolve().relative_to(Path(root).resolve()).as_posix()
+    except ValueError:
+        raise ValueError(f"OBSERVATION_OUTSIDE_ROOT:{path}") from None
+
+
+def _under_root(root, ref):
+    """Resolve ``ref`` beneath ``root``, or return None if it would escape.
+
+    Containment is decided on real paths, so ``..`` segments, absolute refs
+    and symlinks that point outside all collapse to the same refusal.  The
+    caller only ever opens the returned path, and only when it is inside.
+    """
+    root_real = os.path.realpath(os.fspath(root))
+    if not isinstance(ref, str) or not ref.strip():
+        return None
+    if os.path.isabs(ref) or ref[:1] in ("/", "\\") or re.match(r"^[A-Za-z]:", ref):
+        return None
+    candidate = os.path.realpath(os.path.join(root_real, ref))
+    root_cmp = os.path.normcase(os.path.normpath(root_real))
+    cand_cmp = os.path.normcase(os.path.normpath(candidate))
+    if root_cmp == os.sep:
+        return candidate
+    if cand_cmp == root_cmp or cand_cmp.startswith(root_cmp + os.sep):
+        return candidate
+    return None
+
+
 def read_expected(path: Path) -> dict:
     with Path(path).open(encoding="utf-8-sig", newline="") as fh:
         return {r["case_id"].strip(): r.get("expected", "") for r in
@@ -55,7 +94,7 @@ def _record_digest(doc: dict) -> str:
 
 def build_record(*, expected: dict, case_id, subject, tree, observation: Path,
                  procedure, verdict, signer, signed_at=None,
-                 oracle_ref="", note="") -> dict:
+                 oracle_ref="", note="", observation_root=None) -> dict:
     if case_id not in expected:
         raise ValueError(f"CASE_NOT_IN_AUTHORITY:{case_id}")
     if verdict not in VERDICTS:
@@ -71,6 +110,7 @@ def build_record(*, expected: dict, case_id, subject, tree, observation: Path,
     observation = Path(observation)
     if not observation.is_file():
         raise ValueError(f"OBSERVATION_MISSING:{observation}")
+    ref = observation_ref_for(observation, observation_root)
     doc = {
         "schema_version": 1,
         "kind": KIND,
@@ -82,6 +122,7 @@ def build_record(*, expected: dict, case_id, subject, tree, observation: Path,
         "signer": signer.strip(),
         "signed_at": signed_at or datetime.now(timezone.utc).isoformat(),
         "procedure": procedure,
+        "observation_ref": ref,
         "observation_sha256": sha_file(observation),
         "observation_bytes": observation.stat().st_size,
         "oracle_ref": oracle_ref,
@@ -130,6 +171,20 @@ def verify_record(*, record, expected, policy, now=None, observation_root=None) 
         problems.append("PROCEDURE_MISSING")
     if not record.get("observation_sha256"):
         problems.append("OBSERVATION_MISSING")
+    if observation_root is not None and str(observation_root).strip():
+        ref = record.get("observation_ref")
+        if not isinstance(ref, str) or not ref.strip():
+            problems.append("OBSERVATION_REF_MISSING")
+        else:
+            path = _under_root(observation_root, ref)
+            if path is None:
+                problems.append("OBSERVATION_PATH_ESCAPE")
+            elif not os.path.isfile(path):
+                problems.append("OBSERVATION_NOT_FOUND")
+            elif record.get("observation_bytes") != os.path.getsize(path):
+                problems.append("OBSERVATION_SIZE_MISMATCH")
+            elif sha_file(Path(path)) != record.get("observation_sha256"):
+                problems.append("OBSERVATION_DIGEST_MISMATCH")
     if record.get("record_sha256") != _record_digest(record):
         problems.append("RECORD_DIGEST_MISMATCH")
     return {"ok": not problems, "problems": sorted(set(problems)), "case_id": cid,
@@ -145,6 +200,7 @@ def main(argv=None) -> int:
     m.add_argument("--subject", required=True)
     m.add_argument("--tree", required=True)
     m.add_argument("--observation", required=True)
+    m.add_argument("--observation-root", default="")
     m.add_argument("--procedure", required=True)
     m.add_argument("--verdict", required=True)
     m.add_argument("--signer", required=True)
@@ -156,6 +212,7 @@ def main(argv=None) -> int:
     v.add_argument("--record", required=True)
     v.add_argument("--cases", required=True)
     v.add_argument("--policy", required=True)
+    v.add_argument("--observation-root", default="")
     v.add_argument("--out", default="")
     a = ap.parse_args(argv)
 
@@ -165,7 +222,8 @@ def main(argv=None) -> int:
                 expected=read_expected(Path(a.cases)), case_id=a.case,
                 subject=a.subject, tree=a.tree, observation=Path(a.observation),
                 procedure=a.procedure, verdict=a.verdict, signer=a.signer,
-                signed_at=a.signed_at or None, oracle_ref=a.oracle_ref, note=a.note)
+                signed_at=a.signed_at or None, oracle_ref=a.oracle_ref, note=a.note,
+                observation_root=a.observation_root or None)
         except ValueError as exc:
             print("REFUSED", str(exc))
             return 2
@@ -176,7 +234,8 @@ def main(argv=None) -> int:
         return 0
     rec = json.loads(Path(a.record).read_text(encoding="utf-8"))
     pol = json.loads(Path(a.policy).read_text(encoding="utf-8"))
-    out = verify_record(record=rec, expected=read_expected(Path(a.cases)), policy=pol)
+    out = verify_record(record=rec, expected=read_expected(Path(a.cases)),
+                        policy=pol, observation_root=a.observation_root or None)
     if a.out:
         Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                                encoding="utf-8", newline="\n")

@@ -318,3 +318,63 @@ def test_cli_accepts_the_real_record_file(tmp_path):
     assert rc == 1  # no contract file on disk yet: explicit refusal, not a pass
     assert "PHASE_CONTRACT_UNREADABLE" in {
         p["code"] for p in json.loads(out.read_text(encoding="utf-8"))["problems"]}
+
+
+# --- the observation bytes must be real when a root is supplied (F03) -------
+
+def real_records(tmp_path):
+    obs_dir = tmp_path / "obs"
+    obs_dir.mkdir()
+    records = []
+    for i, cid in enumerate(ADJ_IDS):
+        obs = obs_dir / f"obs-{i}.json"
+        obs.write_text('{"ok": true}', encoding="utf-8")
+        records.append(ar.build_record(
+            expected=CASES, case_id=cid, subject=SUBJECT, tree=TREE,
+            observation=obs, procedure="host-trigger:run", verdict="PASS",
+            signer=REVIEWER, signed_at=(NOW - timedelta(hours=1)).isoformat(),
+            observation_root=obs_dir))
+    return obs_dir, records
+
+
+def test_merge_checks_observation_bytes_when_a_root_is_given(tmp_path):
+    obs_dir, records = real_records(tmp_path)
+    out = merge(records=records, observation_root=obs_dir)
+    assert out["verdict"] == "PASS", out["problems"]
+
+
+def test_changed_observation_bytes_fail_the_merge(tmp_path):
+    obs_dir, records = real_records(tmp_path)
+    # Same length, different content: only a digest check can catch it.
+    (obs_dir / "obs-0.json").write_text('{"ok": fals}', encoding="utf-8")
+    out = merge(records=records, observation_root=obs_dir)
+    assert "OBSERVATION_DIGEST_MISMATCH" in codes(out)
+    assert out["verdict"] == "FAIL"
+
+
+def test_missing_observation_file_fails_the_merge(tmp_path):
+    obs_dir, records = real_records(tmp_path)
+    (obs_dir / "obs-0.json").unlink()
+    out = merge(records=records, observation_root=obs_dir)
+    assert "OBSERVATION_NOT_FOUND" in codes(out)
+
+
+def test_record_without_a_ref_fails_when_a_root_is_given(tmp_path):
+    obs_dir, records = real_records(tmp_path)
+    records[0].pop("observation_ref")
+    records[0]["record_sha256"] = ar._record_digest(records[0])
+    out = merge(records=records, observation_root=obs_dir)
+    assert "OBSERVATION_REF_MISSING" in codes(out)
+
+
+def test_ref_cannot_escape_the_observation_root(tmp_path):
+    obs_dir, records = real_records(tmp_path)
+    records[0]["observation_ref"] = "../outside.json"
+    records[0]["record_sha256"] = ar._record_digest(records[0])
+    out = merge(records=records, observation_root=obs_dir)
+    assert "OBSERVATION_PATH_ESCAPE" in codes(out)
+
+
+def test_without_a_root_the_merge_keeps_the_old_behaviour():
+    out = merge()
+    assert out["verdict"] == "PASS", out["problems"]

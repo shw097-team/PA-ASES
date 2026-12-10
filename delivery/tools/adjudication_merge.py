@@ -35,11 +35,13 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from adjudication_record import KIND as RECORD_KIND, _record_digest
+from adjudication_record import (KIND as RECORD_KIND, _record_digest,
+                                 _under_root, sha_file)
 
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 VERDICTS = {"PASS", "FAIL"}
@@ -119,7 +121,8 @@ def _check_phase_contract(contract, case_set, problems):
 
 
 def merge(*, expected, harness_manifest, adjudications, policy, subject, tree,
-          now=None, max_age_hours=None, phase_contract=None) -> dict:
+          now=None, max_age_hours=None, phase_contract=None,
+          observation_root=None) -> dict:
     now = now or datetime.now(timezone.utc)
     problems = []
     maker = (policy or {}).get("maker")
@@ -199,6 +202,24 @@ def merge(*, expected, harness_manifest, adjudications, policy, subject, tree,
         if record.get("record_sha256") != _record_digest(record):
             problems.append({"code": "RECORD_DIGEST_MISMATCH", "detail": cid})
             continue
+        if observation_root is not None and str(observation_root).strip():
+            ref = record.get("observation_ref")
+            if not isinstance(ref, str) or not ref.strip():
+                problems.append({"code": "OBSERVATION_REF_MISSING", "detail": cid})
+                continue
+            path = _under_root(observation_root, ref)
+            if path is None:
+                problems.append({"code": "OBSERVATION_PATH_ESCAPE", "detail": cid})
+                continue
+            if not os.path.isfile(path):
+                problems.append({"code": "OBSERVATION_NOT_FOUND", "detail": cid})
+                continue
+            if record.get("observation_bytes") != os.path.getsize(path):
+                problems.append({"code": "OBSERVATION_SIZE_MISMATCH", "detail": cid})
+                continue
+            if sha_file(Path(path)) != record.get("observation_sha256"):
+                problems.append({"code": "OBSERVATION_DIGEST_MISMATCH", "detail": cid})
+                continue
         if partition is not None and cid not in partition[1]:
             problems.append({"code": "PARTITION_MISMATCH",
                              "detail": f"adjudicated:{cid}"})
@@ -283,6 +304,7 @@ def main(argv=None) -> int:
     m.add_argument("--adjudications", nargs="*", default=[])
     m.add_argument("--policy", required=True)
     m.add_argument("--phase-contract", default="")
+    m.add_argument("--observation-root", default="")
     m.add_argument("--subject", required=True)
     m.add_argument("--tree", required=True)
     m.add_argument("--out", default="RESULT-MANIFEST.json")
@@ -301,7 +323,8 @@ def main(argv=None) -> int:
     out = merge(expected=read_expected(Path(a.cases)),
                 harness_manifest=load_json(Path(a.harness_manifest)),
                 adjudications=records, policy=load_json(Path(a.policy)),
-                subject=a.subject, tree=a.tree, phase_contract=phase_contract)
+                subject=a.subject, tree=a.tree, phase_contract=phase_contract,
+                observation_root=a.observation_root or None)
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                            encoding="utf-8", newline="\n")
     print(json.dumps({"verdict": out["verdict"], "cases": out["cases"],
