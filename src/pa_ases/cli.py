@@ -149,7 +149,8 @@ def main(argv=None) -> int:
                 raise PaAsesError("STATE_DENIED", "bundle scope 為 HOLD，不得開始相依施工")
             sources = _load_sources(a.sources)
             dag = read_dag(root / current["dag_ref"])
-            tc = TaskContext(root, sources, Path(a.bundle) if a.bundle else None)
+            tc = TaskContext(root, sources, Path(a.bundle) if a.bundle else None,
+                             product_root=Path(__file__).resolve().parents[2])
             task_map = load_registry(Path(a.registry), tc) if a.registry else registry(tc)
             _print(Executor(root / "state", task_map,
                             Budget(a.max_tasks, a.max_seconds)).run(

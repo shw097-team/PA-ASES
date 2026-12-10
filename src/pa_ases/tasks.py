@@ -15,10 +15,14 @@ import sys
 
 
 class TaskContext:
-    def __init__(self, root: Path, sources: dict, bundle_dir: Path | None = None):
+    def __init__(self, root: Path, sources: dict, bundle_dir: Path | None = None,
+                 product_root: Path | None = None):
         self.root = Path(root)
         self.sources = sources
         self.bundle_dir = bundle_dir
+        # S10/S12 package the product, not the execution root: the root only
+        # holds imports, checkpoints and artifacts.
+        self.product_root = Path(product_root) if product_root else self.root
         self.artifacts = self.root / "artifacts"
         self.artifacts.mkdir(parents=True, exist_ok=True)
 
@@ -110,7 +114,7 @@ def registry(tc: TaskContext) -> dict:
 
     def s10(row):
         from .deliver import build_dist, install
-        manifest = build_dist(tc.root, tc.root / "dist")
+        manifest = build_dist(tc.product_root, tc.root / "dist")
         receipt = install(tc.root / "dist", tc.root / "private-install")
         ok = all(r["ok"] for r in receipt["readback"])
         return {"ok": ok, "version": receipt["version"], "dist_digest": manifest["dist_digest"],
@@ -124,7 +128,7 @@ def registry(tc: TaskContext) -> dict:
 
     def s12(row):
         from .deliver import build_dist
-        manifest = build_dist(tc.root, tc.root / "dist-vn1")
+        manifest = build_dist(tc.product_root, tc.root / "dist-vn1")
         return {"rebuilt": True, "dist_digest": manifest["dist_digest"],
                 "note": "vN+1 candidate built from vN sources (B5 exit checked separately)"}
 

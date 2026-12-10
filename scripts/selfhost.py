@@ -53,7 +53,7 @@ def main(product: Path, vn_bundle: Path, out: Path) -> int:
 
     sources = read_json(product / "sources.json")
     dag = read_dag(out / "exec" / imported["dag_ref"])
-    tc = TaskContext(out / "exec", sources, out / "bundle-vn1")
+    tc = TaskContext(out / "exec", sources, out / "bundle-vn1", product_root=product)
     run = Executor(out / "exec" / "state", registry(tc), Budget(20, 900)).run(dag, imported["bundle_digest"])
     steps["execute"] = {"status": run["status"],
                         "applied": sum(1 for v in run["results"].values() if v["status"] == "APPLIED")}
