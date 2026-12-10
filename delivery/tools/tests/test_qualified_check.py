@@ -125,6 +125,16 @@ def test_actions_app_is_never_a_dedicated_publisher():
         raise AssertionError("GitHub Actions app accepted as publisher")
 
 
+def test_template_policy_with_null_app_is_refused():
+    bad = {**POLICY, "publisher_app_id": None}
+    try:
+        payload(policy=bad)
+    except ValueError as exc:
+        assert "PUBLISHER_APP_ID_MISSING" in str(exc)
+    else:
+        raise AssertionError("template policy produced a success payload")
+
+
 def test_gate_must_carry_the_same_policy_digest():
     other = {**POLICY, "full_prequal_scope": "product-other"}
     try:
