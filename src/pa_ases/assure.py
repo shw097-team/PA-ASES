@@ -62,11 +62,30 @@ def run_exact_set(*, exact_ids: list[str], runners: dict, oracle: dict, subject_
     """Execute every required case once; refuse missing, duplicate or foreign IDs."""
     if not exact_ids:
         raise PaAsesError("EXACT_SET_EMPTY", "exact set 不可為空")
+    subject = Path(subject_dir)
+    if not subject.is_dir() or not any(subject.iterdir()):
+        raise PaAsesError("SUBJECT_MISSING_OR_EMPTY",
+                          "subject 目錄不存在或是空的，不能作為受測樹")
     if len(exact_ids) != len(set(exact_ids)):
         raise PaAsesError("EXACT_SET_DUPLICATE", "exact set 有重複 ID")
     missing_runners = [c for c in exact_ids if c not in runners]
     if missing_runners:
         raise PaAsesError("RUNNER_INCOMPLETE", "缺少 runner：" + ",".join(missing_runners))
+    missing_expectations = [c for c in exact_ids
+                            if not isinstance(oracle, dict) or not str(oracle.get(c) or "").strip()]
+    if missing_expectations:
+        raise PaAsesError("ORACLE_INCOMPLETE",
+                          "oracle 缺少預期：" + ",".join(missing_expectations))
+    raw_names = {}
+    for case_id in exact_ids:
+        if (not isinstance(case_id, str) or not case_id
+                or case_id in (".", "..") or "/" in case_id or "\\" in case_id):
+            raise PaAsesError("CASE_ID_UNSAFE", f"case_id 不可作為檔名：{case_id!r}")
+        name = case_id.replace(":", "_")
+        if name in raw_names:
+            raise PaAsesError("EXACT_SET_NAME_COLLISION",
+                              f"{raw_names[name]} 與 {case_id} 映射到同一 raw 檔")
+        raw_names[name] = case_id
     out_dir.mkdir(parents=True, exist_ok=True)
     raw_dir.mkdir(parents=True, exist_ok=True)
     subj_digest = tree_digest(subject_dir)
@@ -77,7 +96,8 @@ def run_exact_set(*, exact_ids: list[str], runners: dict, oracle: dict, subject_
     cases_out, failures = [], []
     for case_id in exact_ids:
         started = now_iso()
-        raw_path = run_raw_dir / f"{case_id.replace(':','_')}.json"
+        raw_name = case_id.replace(":", "_")
+        raw_path = run_raw_dir / f"{raw_name}.json"
         try:
             observed = runners[case_id]()
             exit_code = 0 if observed.get("ok") else 1
@@ -86,6 +106,7 @@ def run_exact_set(*, exact_ids: list[str], runners: dict, oracle: dict, subject_
             exit_code = 2
         record = {
             "case_id": case_id,
+            "run_id": run_id,
             "exit": exit_code,
             "expected": oracle.get(case_id),
             "observed": observed,
@@ -102,7 +123,11 @@ def run_exact_set(*, exact_ids: list[str], runners: dict, oracle: dict, subject_
         cases_out.append(record)
         if exit_code != 0:
             failures.append(case_id)
-    verdict = "PASS" if not failures and [c["case_id"] for c in cases_out] == exact_ids else "FAIL"
+    problems = []
+    if tree_digest(subject_dir) != subj_digest:
+        problems.append("SUBJECT_TREE_CHANGED")
+    verdict = ("PASS" if not failures and not problems
+               and [c["case_id"] for c in cases_out] == exact_ids else "FAIL")
     receipt = {
         "schema_version": 1,
         "kind": "PAASES_ASSURANCE_RECORD",
@@ -114,6 +139,7 @@ def run_exact_set(*, exact_ids: list[str], runners: dict, oracle: dict, subject_
         "exact_set": exact_ids,
         "cases": cases_out,
         "failures": failures,
+        "problems": problems,
         "verdict": verdict,
         "created_at": now_iso(),
         "product_claim": None,
@@ -130,7 +156,9 @@ def run_exact_set(*, exact_ids: list[str], runners: dict, oracle: dict, subject_
 
 def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_digest: str,
             oracle: dict, raw_root: Path | None = None, expected_scope: str | None = None,
-            max_age_seconds: float | None = None) -> dict:
+            max_age_seconds: float | None = None,
+            expected_run_id: str | None = None,
+            expected_attempt: int | str | None = None) -> dict:
     """Consumer-side independent re-adjudication of a receipt (no self-report trust)."""
     receipt = read_json(Path(receipt_path))
     problems = []
@@ -138,6 +166,14 @@ def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_d
         problems.append("EXPECTED_EXACT_EMPTY")
     if receipt.get("kind") != "PAASES_ASSURANCE_RECORD":
         problems.append("FOREIGN_RECEIPT")
+    if receipt.get("verdict") != "PASS" or receipt.get("failures"):
+        problems.append("SUMMARY_NOT_PASS")
+    if receipt.get("problems"):
+        problems.append("RUN_PROBLEMS")
+    if expected_run_id is not None and str(receipt.get("run_id")) != str(expected_run_id):
+        problems.append("RUN_MISMATCH")
+    if expected_attempt is not None and str(receipt.get("run_attempt")) != str(expected_attempt):
+        problems.append("ATTEMPT_MISMATCH")
     if sorted(receipt.get("exact_set") or []) != sorted(expected_exact):
         problems.append("EXACT_SET_MISMATCH")
     if receipt.get("subject_tree_digest") != expected_subject_digest:
@@ -158,9 +194,18 @@ def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_d
         problems.append("DUPLICATE_CASE")
     if sorted(ids) != sorted(expected_exact):
         problems.append("MISSING_OR_EXTRA_CASE")
+    if [c for c in expected_exact
+            if not isinstance(oracle, dict) or not str(oracle.get(c) or "").strip()]:
+        problems.append("ORACLE_INCOMPLETE")
     for case in receipt.get("cases", []):
         if case.get("exit") != 0:
             problems.append(f"RAW_FAIL:{case.get('case_id')}")
+        if case.get("subject_digest") != receipt.get("subject_tree_digest"):
+            problems.append(f"CASE_SUBJECT_MISMATCH:{case.get('case_id')}")
+        if case.get("scope") != receipt.get("scope"):
+            problems.append(f"CASE_SCOPE_MISMATCH:{case.get('case_id')}")
+        if case.get("subject") != receipt.get("subject"):
+            problems.append(f"CASE_SUBJECT_LABEL_MISMATCH:{case.get('case_id')}")
     for case in receipt.get("cases", []):
         obs = case.get("observed") or {}
         if obs.get("skipped"):
@@ -189,7 +234,11 @@ def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_d
                         raw_doc = json.loads(raw_bytes.decode("utf-8"))
                     except Exception:
                         raw_doc = None
-                    if raw_doc is None or raw_doc.get("observed") != obs:
+                    if raw_doc is None or raw_doc.get("case_id") != case.get("case_id"):
+                        problems.append(f"RAW_CASE_MISMATCH:{case.get('case_id')}")
+                    elif raw_doc.get("run_id") != receipt.get("run_id"):
+                        problems.append(f"RAW_RUN_MISMATCH:{case.get('case_id')}")
+                    elif raw_doc.get("observed") != obs:
                         problems.append(f"RAW_OBSERVED_MISMATCH:{case.get('case_id')}")
                     elif (raw_doc.get("subject_digest") != case.get("subject_digest")
                           or raw_doc.get("scope") != case.get("scope")

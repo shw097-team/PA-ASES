@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 
 from . import cases
-from .assure import run_exact_set
+from .assure import consume, run_exact_set, tree_digest
 from .bundle import import_bundle
 from .compiler import compile_bundle
 from .deliver import build_dist, install
@@ -98,7 +98,15 @@ def run_thin_chain(root: Path, sources: dict | Path) -> dict:
                             raw_dir=root / "assurance" / "raw", scope="B3-thin-local")
     steps.append({"step": "assure", "verdict": receipt["verdict"], "failures": receipt["failures"]})
 
+    consumed = None
     if receipt["verdict"] == "PASS":
+        consumed = consume(root / "assurance" / f"receipt-{receipt['run_id']}.json",
+                           expected_exact=THIN,
+                           expected_subject_digest=tree_digest(root / "bundle"),
+                           oracle=oracle, expected_scope="B3-thin-local")
+        steps.append({"step": "assure-consume", "verdict": consumed["verdict"],
+                      "problems": consumed["problems"]})
+    if receipt["verdict"] == "PASS" and consumed and consumed["verdict"] == "ACCEPTED":
         if (root / "private").exists():
             shutil.rmtree(root / "private")
         (root / "private-staging").rename(root / "private")
@@ -107,7 +115,8 @@ def run_thin_chain(root: Path, sources: dict | Path) -> dict:
     manifest = stage_manifest
     inst = stage_install
 
-    status = "COMPLETE" if receipt["verdict"] == "PASS" else "FAILED"
+    status = ("COMPLETE" if receipt["verdict"] == "PASS"
+              and consumed and consumed["verdict"] == "ACCEPTED" else "FAILED")
     summary = {
         "bundle_digest": discovery["bundle"]["bundle_digest"],
         "assurance_verdict": receipt["verdict"],

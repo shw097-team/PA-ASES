@@ -10,7 +10,7 @@ from pa_ases.bundle import (build_bundle, content_digest, import_bundle,
 from pa_ases.chain import run_thin_chain
 from pa_ases.compiler import compile_bundle, discover, revise
 from pa_ases.execution import Budget, Executor, read_dag
-from pa_ases.util import PaAsesError
+from pa_ases.util import PaAsesError, canonical_json, sha256_bytes
 
 
 def sources():
@@ -460,3 +460,130 @@ def test_non_object_file_entry_is_a_named_refusal(tmp_path):
     with pytest.raises(PaAsesError) as exc:
         validate_bundle(bundle)
     assert "SCHEMA_UNSUPPORTED" in str(exc.value)
+
+
+def _resign(path):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    body = {k: v for k, v in data.items() if k != "receipt_digest"}
+    data["receipt_digest"] = sha256_bytes(canonical_json(body).encode("utf-8"))
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    return data
+
+
+def test_oracle_must_cover_every_exact_id(tmp_path):
+    subj = tmp_path / "subj"
+    subj.mkdir()
+    (subj / "f").write_text("x", encoding="utf-8")
+    out = tmp_path / "out"
+    with pytest.raises(PaAsesError) as exc:
+        run_exact_set(exact_ids=["A", "B"],
+                      runners={"A": lambda: {"ok": 1}, "B": lambda: {"ok": 1}},
+                      oracle={"A": "x"}, subject_dir=subj, out_dir=out,
+                      raw_dir=out / "raw", scope="s")
+    assert exc.value.code == "ORACLE_INCOMPLETE"
+
+
+def test_raw_filenames_must_not_collide(tmp_path):
+    subj = tmp_path / "subj"
+    subj.mkdir()
+    (subj / "f").write_text("x", encoding="utf-8")
+    out = tmp_path / "out"
+    with pytest.raises(PaAsesError) as exc:
+        run_exact_set(exact_ids=["A:B", "A_B"],
+                      runners={"A:B": lambda: {"ok": 1}, "A_B": lambda: {"ok": 1}},
+                      oracle={"A:B": "x", "A_B": "x"}, subject_dir=subj,
+                      out_dir=out, raw_dir=out / "raw", scope="s")
+    assert exc.value.code == "EXACT_SET_NAME_COLLISION"
+
+
+def test_consume_rejects_a_failed_summary_even_with_green_cases(tmp_path):
+    subj = tmp_path / "subj"
+    subj.mkdir()
+    (subj / "f").write_text("x", encoding="utf-8")
+    oracle = {"A": "ok"}
+    receipt = run_exact_set(exact_ids=["A"], runners={"A": lambda: {"ok": 1}},
+                            oracle=oracle, subject_dir=subj, out_dir=tmp_path / "out",
+                            raw_dir=tmp_path / "out" / "raw", scope="s")
+    path = tmp_path / "out" / f"receipt-{receipt['run_id']}.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["verdict"] = "FAIL"
+    data["failures"] = ["A"]
+    body = {k: v for k, v in data.items() if k != "receipt_digest"}
+    data["receipt_digest"] = sha256_bytes(canonical_json(body).encode())
+    path.write_text(json.dumps(data), encoding="utf-8")
+    out = consume(path, expected_exact=["A"], expected_subject_digest=tree_digest(subj),
+                  oracle=oracle)
+    assert out["verdict"] == "REJECTED"
+    assert "SUMMARY_NOT_PASS" in out["problems"]
+
+
+def test_consume_binds_each_case_to_the_receipt_header(tmp_path):
+    subj = tmp_path / "subj"
+    subj.mkdir()
+    (subj / "f").write_text("x", encoding="utf-8")
+    oracle = {"A": "ok"}
+    receipt = run_exact_set(exact_ids=["A"], runners={"A": lambda: {"ok": 1}},
+                            oracle=oracle, subject_dir=subj, out_dir=tmp_path / "out",
+                            raw_dir=tmp_path / "out" / "raw", scope="s")
+    path = tmp_path / "out" / f"receipt-{receipt['run_id']}.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["cases"][0]["subject_digest"] = "0" * 64
+    body = {k: v for k, v in data.items() if k != "receipt_digest"}
+    data["receipt_digest"] = sha256_bytes(canonical_json(body).encode())
+    path.write_text(json.dumps(data), encoding="utf-8")
+    out = consume(path, expected_exact=["A"], expected_subject_digest=tree_digest(subj),
+                  oracle=oracle)
+    assert "CASE_SUBJECT_MISMATCH:A" in out["problems"]
+
+
+def test_consume_rejects_a_cross_case_raw_swap(tmp_path):
+    subj = tmp_path / "subj"
+    subj.mkdir()
+    (subj / "f").write_text("x", encoding="utf-8")
+    oracle = {"A": "ok", "B": "ok"}
+    receipt = run_exact_set(
+        exact_ids=["A", "B"],
+        runners={"A": lambda: {"ok": 1, "n": 1}, "B": lambda: {"ok": 1, "n": 2}},
+        oracle=oracle, subject_dir=subj, out_dir=tmp_path / "out",
+        raw_dir=tmp_path / "out" / "raw", scope="s")
+    path = tmp_path / "out" / f"receipt-{receipt['run_id']}.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    a, b = data["cases"]
+    a["raw_ref"], b["raw_ref"] = b["raw_ref"], a["raw_ref"]
+    a["raw_sha256"], b["raw_sha256"] = b["raw_sha256"], a["raw_sha256"]
+    a["observed"], b["observed"] = b["observed"], a["observed"]
+    body = {k: v for k, v in data.items() if k != "receipt_digest"}
+    data["receipt_digest"] = sha256_bytes(canonical_json(body).encode())
+    path.write_text(json.dumps(data), encoding="utf-8")
+    out = consume(path, expected_exact=["A", "B"],
+                  expected_subject_digest=tree_digest(subj), oracle=oracle)
+    assert "RAW_CASE_MISMATCH:A" in out["problems"]
+
+
+def test_consume_checks_run_and_attempt(tmp_path):
+    subj = tmp_path / "subj"
+    subj.mkdir()
+    (subj / "f").write_text("x", encoding="utf-8")
+    oracle = {"A": "ok"}
+    receipt = run_exact_set(exact_ids=["A"], runners={"A": lambda: {"ok": 1}},
+                            oracle=oracle, subject_dir=subj, out_dir=tmp_path / "out",
+                            raw_dir=tmp_path / "out" / "raw", scope="s")
+    path = tmp_path / "out" / f"receipt-{receipt['run_id']}.json"
+    out = consume(path, expected_exact=["A"], expected_subject_digest=tree_digest(subj),
+                  oracle=oracle, expected_run_id="other")
+    assert "RUN_MISMATCH" in out["problems"]
+    out = consume(path, expected_exact=["A"], expected_subject_digest=tree_digest(subj),
+                  oracle=oracle, expected_attempt=2)
+    assert "ATTEMPT_MISMATCH" in out["problems"]
+
+
+def test_subject_must_exist_and_be_non_empty(tmp_path):
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    for subject in (tmp_path / "missing", empty):
+        with pytest.raises(PaAsesError) as exc:
+            run_exact_set(exact_ids=["A"], runners={"A": lambda: {"ok": 1}},
+                          oracle={"A": "x"}, subject_dir=subject,
+                          out_dir=tmp_path / "out", raw_dir=tmp_path / "out" / "raw",
+                          scope="s")
+        assert exc.value.code == "SUBJECT_MISSING_OR_EMPTY"
