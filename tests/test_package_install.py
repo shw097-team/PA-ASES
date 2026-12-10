@@ -56,7 +56,19 @@ def test_second_install_rotates_lkg_and_keeps_previous(tmp_path):
     install_package(pkg, tmp_path / "skills", product)
     receipt = install_package(pkg, tmp_path / "skills", product)
     assert receipt["previous_lkg"]
-    assert (tmp_path / "skills" / "pa-ases-demo.lkg").is_dir()
+    # The backup must live outside the scanned skills root, or the host would
+    # load the old copy as a second skill.
+    assert (tmp_path / "skills-lkg" / "pa-ases-demo").is_dir()
+    assert not list((tmp_path / "skills").glob("*.lkg"))
+
+
+def test_no_backup_is_left_inside_the_skills_root(tmp_path):
+    product = tmp_path / "product"
+    pkg, _ = make_product(product)
+    for _ in range(3):
+        install_package(pkg, tmp_path / "skills", product)
+    entries = [p.name for p in (tmp_path / "skills").iterdir()]
+    assert entries == ["pa-ases-demo"], entries
 
 
 def test_tampered_member_is_refused(tmp_path):

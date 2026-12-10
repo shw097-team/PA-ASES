@@ -251,12 +251,18 @@ def _package_members(package_dir: Path, product_root: Path, name: str) -> list:
     return pairs
 
 
-def install_package(package_dir: Path, dest_root: Path, product_root: Path) -> dict:
+def install_package(package_dir: Path, dest_root: Path, product_root: Path,
+                    lkg_root: Path | None = None) -> dict:
     """Install one private skill package (SKILL.md + manifest + referenced core).
 
     This is the host-side install the earlier rounds did by hand.  It verifies
     the package digest, every member digest, stages a copy, rotates the previous
     install to ``<name>.lkg`` and reads everything back.
+
+    The previous copy goes to ``lkg_root`` (default: a sibling directory
+    ``<dest_root>-lkg``), never inside ``dest_root``: a host that scans
+    ``dest_root`` for skills would otherwise load the backup as a second, older
+    skill.
     """
     package_dir = Path(package_dir)
     dest_root = Path(dest_root)
@@ -283,7 +289,9 @@ def install_package(package_dir: Path, dest_root: Path, product_root: Path) -> d
         written.append({"path": rel.as_posix(), "sha256": got})
     previous = None
     if dest.exists():
-        previous = dest_root / f"{install_name}.lkg"
+        lkg_dir = Path(lkg_root) if lkg_root else dest_root.parent / f"{dest_root.name}-lkg"
+        lkg_dir.mkdir(parents=True, exist_ok=True)
+        previous = lkg_dir / install_name
         if previous.exists():
             _rmtree(previous)
         _rename(dest, previous)
