@@ -203,12 +203,19 @@ def install(dist_dir: Path, dest: Path, release_gate: dict | None = None,
                 _rename(dest, previous)
     _copy_tree(dist_dir, staging)
     if dest.exists():
-        old = dest.parent / f".{dest.name}.old"
-        if old.exists():
+        if same and previous.exists():
+            # Same digest with a recovery point: keep the older LKG.
+            old = dest.parent / f".{dest.name}.old"
+            if old.exists():
+                _rmtree(old)
+            _rename(dest, old)
+            _rename(staging, dest)
             _rmtree(old)
-        _rename(dest, old)
-        _rename(staging, dest)
-        _rmtree(old)
+        else:
+            if previous.exists():
+                _rmtree(previous)
+            _rename(dest, previous)
+            _rename(staging, dest)
     else:
         _rename(staging, dest)
     readback = []
