@@ -59,9 +59,21 @@ otherwise. Empty principals, a null App ID, `15368`, or a 226 scoped result
 must all be refused.
 
 Set `PAASES_POLICY_SHA256` in the protected publisher/promotion environment to
-the SHA-256 of the approved policy file. The live publisher and promotion
-executor refuse to act when this pin is missing or does not match. Do not put
-the pin in the Maker workspace; it is part of the protected environment.
+the **canonical-JSON digest** of the approved policy, not the SHA-256 of the
+file bytes. `check_publisher.py` and `promote_apply.py` both compare the pin to
+`qualified_check.policy_digest(policy)`, which is
+`sha256(json.dumps(policy, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8"))`.
+The two values differ for the shipped template (indentation and `": "` separators
+change the file bytes), so a file hash would be refused `POLICY_PIN_MISMATCH`
+every time. Derive the pin with the runtime function itself:
+
+```powershell
+python -c "import sys,json; sys.path.insert(0,'delivery/tools'); import qualified_check; print(qualified_check.policy_digest(json.load(open('RELEASE-POLICY.json',encoding='utf-8'))))"
+```
+
+The live publisher and promotion executor refuse to act when this pin is missing
+or does not match. Do not put the pin in the Maker workspace; it is part of the
+protected environment.
 
 ## 4. Build and validate the ruleset proposal
 

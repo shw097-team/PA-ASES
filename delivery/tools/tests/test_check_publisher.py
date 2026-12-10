@@ -8,6 +8,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import check_publisher as cp
 from qualified_check import NAME, policy_digest
 
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def test_policy_pin_is_canonical_json_not_the_file_hash():
+    """The documented pin is canonical JSON; the file bytes hash differently.
+
+    ``PAASES_POLICY_SHA256`` is compared to ``policy_digest(policy)`` in both
+    pin consumers.  A human following a "file SHA-256" instruction would be
+    refused every time, so the two must not be treated as interchangeable.
+    """
+    path = ROOT / "delivery" / "RELEASE-POLICY.json"
+    policy = json.loads(path.read_text(encoding="utf-8"))
+    assert cp.policy_digest(policy) != cp.sha256_file(path)
+
+
 SHA = "a" * 40
 MAN = "b" * 64
 APP = 4242
