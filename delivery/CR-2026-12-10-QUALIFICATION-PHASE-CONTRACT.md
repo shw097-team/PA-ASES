@@ -1,9 +1,23 @@
 # CR-2026-12-10 — Qualification phase contract (gate / check / promotion ordering)
 
-Status: **PROPOSED / NOT APPROVED**. This file is a change request, not an
-authority. Until the Owner records approval in a
-`QUALIFICATION_PHASE_CONTRACT` governance record with the digests below, every
-tool stays `NOT_APPROVED` and the product stays `PRODUCT_HOLD`.
+Status: **APPROVED** (2026-12-10T21:06:25+08:00). The Owner approved this CR in
+the mission thread, and the approval is recorded machine-readably in
+`delivery/PHASE-CONTRACT-APPROVAL-R312.json`:
+
+```text
+approval_id  PA-ASES-NATIVE-CONSTRUCTION/PHASE-CONTRACT-2026-12-10
+approved_by  唯一真人 Owner（本 thread）
+case_count   291
+case_set_sha256            f8847e42896aa183e2ed5673de7884f15bd272579aea3dd1169ae832ebb6bbe5
+harness_case_set_sha256    f49d8cb03d93910f10143d6be2d15ab128e00d3d9c37b3309c75a3f4047c014b
+adjudicated_case_set_sha256 51a9f0ddfdbbada553ce7018d23b31100d68c0ef57e70710eeb5ec00d049b67a
+```
+
+`phase_contract.py derive --cr` returns `APPROVED` for these digests.
+
+**What the approval does not cover**: a publisher App id, trusted principal
+identities, any release check, or any promotion. Those still do not exist, so
+the gate keeps refusing and the product stays `PRODUCT_HOLD`.
 
 Affected subjects: `delivery/tools/{release_gate,promote_safe,qualified_check,
 phase_contract}.py`, `delivery/RELEASE-POLICY-TEMPLATE.json`, the protected
@@ -137,7 +151,7 @@ it may never create the first one.
 
 ## 4. Authorization required
 
-1. Owner: approve this CR, recording `case_count=291` and the three digests.
+1. ~~Owner: approve this CR~~ — **done** (see the status block above).
 2. Isolated authority: set `full_prequal_scope`, `full_prequal_cases=291`,
    `full_prequal_case_set_sha256=f8847e42…`, `publisher_app_id`,
    `trusted_principals` in the protected policy.
