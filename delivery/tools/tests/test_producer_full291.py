@@ -189,6 +189,26 @@ def test_missing_adjudication_is_a_missing_case(obs):
     assert out["cases"] == 4
 
 
+def test_rejected_harness_case_makes_the_whole_manifest_fail(obs):
+    harness = harness_manifest(cases={"A1": "REJECTED", "A2": "ACCEPTED",
+                                      "A3": "ACCEPTED"})
+    out = run(obs, harness=harness)
+    assert out["verdict"] == "FAIL"
+    assert out["product_subject"]["ok"] is False
+    pol = policy()
+    gate = {"kind": "RELEASE_GATE_VERDICT", "subject": SHA, "verdict": "ADMIT",
+            "releasable": True, "phase": "PRE_CHECK", "scope": SCOPE,
+            "policy_sha256": qc.policy_digest(pol)}
+    try:
+        qc.build_payload(subject=SHA, scope=SCOPE, run=123, attempt=1,
+                         manifest_sha256="b" * 64, cases=5, verdict="PASS",
+                         gate=gate, manifest=out, policy=pol)
+    except ValueError as exc:
+        assert "MANIFEST_NOT_PASS_FOR_SUBJECT" in str(exc)
+    else:
+        raise AssertionError("a rejected case still produced a success payload")
+
+
 def test_duplicate_record_is_refused(obs):
     recs = records(obs)
     out = run(obs, records_=recs + [recs[0]])

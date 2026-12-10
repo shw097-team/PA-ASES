@@ -165,14 +165,16 @@ def assemble(*, expected: dict, harness_manifest: dict, adjudications: list,
     if exact_pin and details and adjudication_merge.set_digest(details.keys()) != exact_pin:
         problems.append(_problem("CASE_SET_NOT_FROZEN"))
 
-    ok = not problems
     by_verdict = {}
     for verdict in details.values():
         by_verdict[verdict] = by_verdict.get(verdict, 0) + 1
     refused = by_verdict.get("FAIL", 0) or by_verdict.get("REJECTED", 0)
-    verdict = "PASS" if ok and not refused else "FAIL"
-    obs_verified = observation_root and not any(
-        str(p.get("code", "")).startswith("OBSERVATION_") for p in problems)
+    ok = not problems and not refused
+    verdict = "PASS" if ok else "FAIL"
+    obs_verified = (bool(observation_root) and adj_ids
+                    and adjudicated == len(adj_ids)
+                    and not any(str(p.get("code", "")).startswith("OBSERVATION_")
+                                for p in problems))
 
     manifest = {
         "schema_version": 1,
