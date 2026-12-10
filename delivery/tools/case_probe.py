@@ -174,7 +174,11 @@ def probe_t22(w: Path):
                           "--promotion", w / "promo.json", "--policy", w / "policy.json",
                           "--out", w / "bad-out.json"]), 1, "REFUSE",
                      w / "bad-out.json", "GATE_SUBJECT_MISMATCH"))
-    return out, True, []
+    # The refusal itself is fully observed here, but the case also asks for the
+    # real finding history and the authority that closed each finding.  A
+    # synthetic FIXED row is not that, so the case stays partial.
+    return out, False, ["the real finding register history",
+                        "the authority that lawfully closed each finding"]
 
 
 def probe_t17(w: Path):

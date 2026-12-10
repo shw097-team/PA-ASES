@@ -37,8 +37,7 @@ def test_a_probe_records_real_exit_codes(tmp_path, monkeypatch):
     monkeypatch.setattr(cp, "SUBJECT", ["9c54cdf3d8a61fdc2c3117399e3a933308180ff1"])
     monkeypatch.setattr(cp, "TREE", "73e2f9aa1836e52dac2c93d734e43ed61a3c9d3e")
     checks, complete, external = cp.PROBES["SRC04:T22"](tmp_path)
-    assert complete is True
-    assert external == []
+    assert complete is False and external
     assert len(checks) == 3
     assert all(c["exit"] in (0, 1) for c in checks)
     assert all(c["stdout_sha256"] for c in checks)
@@ -56,7 +55,7 @@ def test_authority_probe_hashes_every_listed_file():
 def test_partial_probes_declare_what_they_cannot_observe(tmp_path, monkeypatch):
     monkeypatch.setattr(cp, "SUBJECT", ["9c54cdf3d8a61fdc2c3117399e3a933308180ff1"])
     monkeypatch.setattr(cp, "TREE", "73e2f9aa1836e52dac2c93d734e43ed61a3c9d3e")
-    for cid in ("SRC05:T17", "SRC06:T-PIN"):
+    for cid in ("SRC04:T22", "SRC05:T17", "SRC06:T-PIN"):
         checks, complete, external = cp.PROBES[cid](tmp_path / cid.replace(":", "_"))
         assert complete is False, cid
         assert external, cid
