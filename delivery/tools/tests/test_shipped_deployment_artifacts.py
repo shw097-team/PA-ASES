@@ -9,6 +9,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import make_ruleset_proposal as mk  # noqa: E402
@@ -49,3 +51,19 @@ def test_regenerated_proposal_preserves_every_live_rule():
 def test_retired_check_job_says_it_is_not_deployable():
     text = (DELIVERY / "W1-qualified-check-job.yml").read_text(encoding="utf-8")
     assert "NOT_DEPLOYABLE" in text
+
+
+def test_full291_producer_fragment_is_wellformed_and_uses_no_shared_identity():
+    yaml = pytest.importorskip("yaml")
+    doc = yaml.safe_load(
+        (DELIVERY / "W1-full291-producer-job.yml").read_text(encoding="utf-8"))
+    job = doc["produce-full-291"]
+    assert job["needs"] == ["evaluate", "attest"]
+    rendered = json.dumps(job)
+    assert "github.token" not in rendered and "GH_TOKEN" not in rendered
+    steps = job["steps"]
+    checkout = next(s for s in steps if str(s.get("uses", "")).startswith("actions/checkout"))
+    assert checkout["with"]["ref"] == "trust-root"
+    uploads = [s["with"]["name"] for s in steps
+               if str(s.get("uses", "")).startswith("actions/upload-artifact")]
+    assert uploads == ["result-manifest-291"]
