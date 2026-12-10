@@ -1,6 +1,6 @@
 # 可簽版逐案表（advisory → 待獨立簽署）
 
-subject `15f11e3e007c7a623dd98cf8c1246ac08730afd1` · tree `44217287d73a2582dcda2f98647cfda4403be5c6` · 12 案（DIRECT 3／PARTIAL 9）
+subject `57c2b4525b64ef7f125f79b2c45c5b9f813fcc8a` · tree `c4c606f496c7db941bd53503062d2ace87feceb8` · 15 案（DIRECT 3／PARTIAL 12）
 
 | 案號 | 支持 | 凍結預期（節錄） | 證據 | 尚缺 |
 |---|---|---|---|---|
@@ -16,6 +16,9 @@ subject `15f11e3e007c7a623dd98cf8c1246ac08730afd1` · tree `44217287d73a2582dcda
 | `SRC06:T-SOURCE` | PARTIAL | 無來源主張保持 UNVERIFIED/CR，不進 normative | `GATE-SOURCE-SNAPSHOT-2026-12-10.json` | 缺 release content diff 與「無來源主張須 UNVERIFIED/CR」的逐列核對 |
 | `SRC06:T-WRITER` | PARTIAL | maker／外部 SDD 嘗試修改凍結 spec/oracle 被拒；合法 CR 才變更 | `GATE-WRITER-RAW-2026-12-10.json` | 缺「外部嘗試改動被實際拒絕」的探針 |
 | `CTRL01:PB-G07` | PARTIAL | 一 writer/controller/state，權限與正負探針 | `GATE-WRITER-RAW-2026-12-10.json` | 缺 native config 的拒絕事件與正負探針 |
+| `CTRL01:AC07` | PARTIAL | 原生 E2E 八自與真實執行 | `PRODUCT-E2E-CLI-2026-12-10.json`<br>`B5-SELFHOST-2026-12-10.json` | 缺獨立 verifier 與正式交付 |
+| `SRC06:T-CI` | PARTIAL | PR/update、push、merge_group 若啟用、dispatch；取消／skip／錯 SHA／偽造 check / bypass 均不發布 | `PROTECTED-QUALIFICATION-ATTEMPT-2026-12-10.json`<br>`REMOTE-PUSH-2026-12-10.json` | 缺 PR/update/merge_group 行為與真簽發方 |
+| `SRC06:G-HOST` | PARTIAL | 實際 install/invoke、Receiver/admission、permission probe 正負測、surface parity | `HOST-PACKAGE-INSTALL-2026-12-10.json`<br>`HOST-TRIGGER-CODEX-2026-12-10.json`<br>`HOST-TRIGGER-CHATGPT-2026-12-10.json` | 缺 Receiver trusted identity、permission 正負探針與逐面 parity |
 
 ## 簽署方式
 
