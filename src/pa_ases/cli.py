@@ -216,14 +216,20 @@ def main(argv=None) -> int:
                 _print(install(Path(a.dist), Path(a.dest), release_gate=gate,
                                release_class=a.release_class))
             elif a.action == "verify":
-                _print(verify_install(Path(a.dest)))
+                result = verify_install(Path(a.dest))
+                _print(result)
+                if result.get("ok") is not True:
+                    exit_code = 1
             elif a.action == "install-package":
                 if not a.package:
                     raise PaAsesError("MISSING_MEMBER", "install-package 需要 --package")
                 _print(install_package(Path(a.package), Path(a.dest),
                                        Path(a.root) if a.root else Path(__file__).resolve().parents[2]))
             elif a.action == "verify-package":
-                _print(verify_package(Path(a.dest)))
+                result = verify_package(Path(a.dest))
+                _print(result)
+                if result.get("ok") is not True:
+                    exit_code = 1
             else:
                 _print(rollback(Path(a.dest)))
         elif a.cmd == "chain":
