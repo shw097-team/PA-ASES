@@ -182,6 +182,15 @@ def test_harness_run_or_attempt_must_match(obs):
     assert "HARNESS_ATTEMPT_MISMATCH" in codes(out)
 
 
+def test_receipt_must_match_the_subject_and_run(obs):
+    out = run(obs, harness_receipt={"candidate_sha": "c" * 40,
+                                    "run_id": "123", "run_attempt": "1"})
+    assert "RECEIPT_SUBJECT_MISMATCH" in codes(out)
+    out = run(obs, harness_receipt={"candidate_sha": SHA,
+                                    "run_id": "999", "run_attempt": "1"})
+    assert "RECEIPT_RUN_MISMATCH" in codes(out)
+
+
 def test_missing_adjudication_is_a_missing_case(obs):
     out = run(obs, records_=records(obs, ids=["B1"]))
     assert out["verdict"] == "FAIL"

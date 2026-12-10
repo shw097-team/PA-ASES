@@ -33,6 +33,20 @@ produce-full-291:
       run: |
         set -eu
         git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*'
+    - name: Resolve and validate the candidate SHA
+      # The evaluate job resolves the SHA in a step but does not export it as a
+      # job output, so this job resolves the same input itself.
+      id: resolve
+      env:
+        INPUT_SHA: ${{ inputs.candidate_sha }}
+      run: |
+        set -eu
+        SHA="$INPUT_SHA"
+        if [ -z "$SHA" ]; then SHA=$(git rev-parse refs/remotes/origin/main); fi
+        case "$SHA" in *[!0-9a-f]*) echo "invalid candidate_sha" >&2; exit 1 ;; esac
+        if [ "${#SHA}" -ne 40 ]; then echo "invalid candidate_sha length" >&2; exit 1; fi
+        if ! git cat-file -e "${SHA}^{commit}"; then echo "candidate commit not reachable" >&2; exit 1; fi
+        echo "sha=$SHA" >> "$GITHUB_OUTPUT"
     - name: Download the 226-case harness result
       uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
       with:
@@ -55,7 +69,7 @@ produce-full-291:
         fi
     - name: Assemble the manifest from both attested inputs
       env:
-        SUBJECT: ${{ needs.evaluate.outputs.candidate }}
+        SUBJECT: ${{ steps.resolve.outputs.sha }}
         RUN_ID: ${{ github.run_id }}
         ATTEMPT: ${{ github.run_attempt }}
         PAASES_PROTECTED_PRODUCER: "1"

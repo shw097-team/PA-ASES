@@ -252,7 +252,10 @@ def main(argv=None) -> int:
     a = sub.add_parser("assemble")
     a.add_argument("--cases", required=True)
     a.add_argument("--harness-manifest", required=True)
-    a.add_argument("--harness-receipt", default="")
+    # The protected producer path always has the attested receipt; a merge
+    # without one is a legacy/advisory use, which the library entry still
+    # allows but the formal CLI does not.
+    a.add_argument("--harness-receipt", required=True)
     a.add_argument("--phase-contract", required=True)
     a.add_argument("--policy", required=True)
     a.add_argument("--adjudications", nargs="+", required=True)

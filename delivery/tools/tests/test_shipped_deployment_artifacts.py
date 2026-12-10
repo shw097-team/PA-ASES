@@ -53,6 +53,15 @@ def test_retired_check_job_says_it_is_not_deployable():
     assert "NOT_DEPLOYABLE" in text
 
 
+def test_publisher_app_requests_only_the_checks_permission():
+    """The App creation payload is the least-privilege contract, so lock it."""
+    doc = json.loads((DELIVERY / "publisher-app-manifest.json").read_text(encoding="utf-8"))
+    assert doc["default_permissions"] == {
+        "checks": "write", "contents": "read", "metadata": "read"}
+    assert doc["public"] is False
+    assert doc["default_events"] == []
+
+
 def test_full291_producer_fragment_is_wellformed_and_uses_no_shared_identity():
     yaml = pytest.importorskip("yaml")
     doc = yaml.safe_load(
@@ -64,6 +73,13 @@ def test_full291_producer_fragment_is_wellformed_and_uses_no_shared_identity():
     steps = job["steps"]
     checkout = next(s for s in steps if str(s.get("uses", "")).startswith("actions/checkout"))
     assert checkout["with"]["ref"] == "trust-root"
+    # The evaluate job does not export the resolved SHA, so the fragment must
+    # resolve the same workflow_call input itself instead of referencing a
+    # nonexistent output.
+    assert "needs.evaluate.outputs.candidate" not in rendered
+    assert "inputs.candidate_sha" in rendered
+    resolve = next(s for s in steps if s.get("id") == "resolve")
+    assert "sha=$SHA" in resolve["run"]
     uploads = [s["with"]["name"] for s in steps
                if str(s.get("uses", "")).startswith("actions/upload-artifact")]
     assert uploads == ["result-manifest-291"]
