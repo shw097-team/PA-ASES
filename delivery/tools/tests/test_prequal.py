@@ -5,12 +5,21 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import prequal  # noqa: E402
 
+CAND = "78f34ea75fd05ef6dbeccc5710338e05d7fbbca6"
+FULL = "product-full"
+POLICY = {
+    "schema_version": 1, "kind": "PAASES_RELEASE_POLICY",
+    "publisher_app_id": 4242, "full_prequal_scope": FULL,
+    "full_prequal_cases": 291, "trusted_principals": ["independent-reviewer"],
+}
 GOOD = {
-    "QUALIFICATION-V34B-R23.json": {"run": {"conclusion": "success"},
-        "manifest": {"verdict": "PASS", "cases": 226,
-                     "required_checks": {"a": True, "b": True}}},
+    "QUALIFICATION-V34B-R23.json": {
+        "candidate_sha": CAND, "scope": FULL,
+        "run": {"conclusion": "success"},
+        "manifest": {"verdict": "PASS", "cases": 291,
+                     "required_checks": {name: True for name in prequal.REQUIRED_CHECKS}}},
     "RAW-RECOMPARE-R23.json": {"verdict": "MATCH"},
-    "candidate-v34b/RAW-RECOMPARE.json": {"verdict": "MATCH", "compared": 226},
+    "candidate-v34b/RAW-RECOMPARE.json": {"verdict": "MATCH", "compared": 291},
     "REBUILD-V34B.json": {"rebuild_equal": True, "pytest": {"verdict": "PASS"},
                           "chain": {"status": "COMPLETE"}, "install_verify": {"verdict": "PASS"},
                           "doc_exec": {"verdict": "PASS"}},
@@ -23,7 +32,7 @@ GOOD = {
     "PROMOTION-CANDIDATE-V34B.json": {"dry_run": {"verdict": "DRY_RUN_OK"},
         "expected_old": "fb7c1a6c18c3cd5935067404e375d32cc0eecdbd",
         "target": "82afacac4c0e8a097738fb64b159565d1f9751dc",
-        "candidate": "78f34ea75fd05ef6dbeccc5710338e05d7fbbca6"},
+        "candidate": CAND},
 }
 
 
@@ -36,7 +45,7 @@ def write(root, docs):
 
 def test_go(tmp_path):
     write(tmp_path, GOOD)
-    out = prequal.evaluate(tmp_path)
+    out = prequal.evaluate(tmp_path, POLICY, CAND)
     assert out["verdict"] == "GO_PENDING_OWNER"
     assert out["failed"] == []
 
@@ -45,11 +54,25 @@ def test_missing_file_is_no_go(tmp_path):
     docs = dict(GOOD)
     docs.pop("BX10-EVIDENCE.json")
     write(tmp_path, docs)
-    assert prequal.evaluate(tmp_path)["verdict"] == "NO_GO"
+    assert prequal.evaluate(tmp_path, POLICY, CAND)["verdict"] == "NO_GO"
 
 
-def test_wrong_required_check_is_no_go(tmp_path):
+def test_scoped_226_is_no_go(tmp_path):
     docs = json.loads(json.dumps(GOOD))
-    docs["QUALIFICATION-V34B-R23.json"]["manifest"]["required_checks"]["b"] = False
+    docs["QUALIFICATION-V34B-R23.json"]["manifest"]["cases"] = 226
     write(tmp_path, docs)
-    assert prequal.evaluate(tmp_path)["verdict"] == "NO_GO"
+    out = prequal.evaluate(tmp_path, POLICY, CAND)
+    assert out["verdict"] == "NO_GO"
+    assert "qualification" in out["failed"]
+
+
+def test_empty_required_checks_is_no_go(tmp_path):
+    docs = json.loads(json.dumps(GOOD))
+    docs["QUALIFICATION-V34B-R23.json"]["manifest"]["required_checks"] = {}
+    write(tmp_path, docs)
+    assert prequal.evaluate(tmp_path, POLICY, CAND)["verdict"] == "NO_GO"
+
+
+def test_policy_missing_is_no_go(tmp_path):
+    write(tmp_path, GOOD)
+    assert prequal.evaluate(tmp_path, None, CAND)["verdict"] == "NO_GO"

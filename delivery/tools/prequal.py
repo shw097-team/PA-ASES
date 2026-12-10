@@ -21,11 +21,24 @@ def load(root, name):
         return None
 
 
-def qual_ok(q):
-    return bool(q) and q.get("run", {}).get("conclusion") == "success" \
-        and q.get("manifest", {}).get("verdict") == "PASS" \
-        and q.get("manifest", {}).get("cases") == 226 \
-        and all(q.get("manifest", {}).get("required_checks", {}).values())
+REQUIRED_CHECKS = {
+    "candidate_map", "metamorphic", "trace_integrity", "structural",
+    "behaviour", "extended_calibration", "product_subject",
+}
+
+
+def qual_ok(q, policy, candidate):
+    if not isinstance(policy, dict) or policy.get("kind") != "PAASES_RELEASE_POLICY":
+        return False
+    checks = q.get("manifest", {}).get("required_checks", {}) if q else {}
+    return (bool(q)
+            and q.get("run", {}).get("conclusion") == "success"
+            and q.get("manifest", {}).get("verdict") == "PASS"
+            and q.get("manifest", {}).get("cases") == policy.get("full_prequal_cases")
+            and q.get("scope") == policy.get("full_prequal_scope")
+            and q.get("candidate_sha") == candidate
+            and set(checks) == REQUIRED_CHECKS
+            and all(v is True for v in checks.values()))
 
 
 def rebuild_ok(r):
@@ -36,16 +49,22 @@ def rebuild_ok(r):
         and (r.get("doc_exec") or {}).get("verdict") == "PASS"
 
 
-def evaluate(ev):
+def evaluate(ev, policy=None, candidate=None):
     r21 = load(ev, "RAW-RECOMPARE-R23.json")
     rv34 = load(ev, "candidate-v34b/RAW-RECOMPARE.json")
     bx10 = load(ev, "BX10-EVIDENCE.json")
     items = [
-        ("qualification", qual_ok(load(ev, "QUALIFICATION-V34B-R23.json")),
-         "protected run success / 226 cases / 7 required"),
+        ("policy", isinstance(policy, dict) and policy.get("kind") == "PAASES_RELEASE_POLICY"
+         and isinstance(policy.get("publisher_app_id"), int)
+         and policy.get("publisher_app_id") != 15368
+         and bool(policy.get("trusted_principals")),
+         "trusted policy with dedicated App and independent principals"),
+        ("qualification", qual_ok(load(ev, "QUALIFICATION-V34B-R23.json"), policy, candidate),
+         "protected run success / policy full PREQUAL / 7 required"),
         ("raw_recompare_vn", bool(r21) and r21.get("verdict") == "MATCH", "vN 226/226"),
         ("raw_recompare_vn1", bool(rv34) and rv34.get("verdict") == "MATCH"
-         and rv34.get("compared") == 226, "vN+1 226/226"),
+         and rv34.get("compared") == (policy or {}).get("full_prequal_cases"),
+         "vN+1 full-PREQUAL exact count"),
         ("rebuild", rebuild_ok(load(ev, "REBUILD-V34B.json")),
          "same digest / pytest / chain / install / doc-exec"),
         ("status_consistency", (load(ev, "STATUS-DRIFT-R23-POST.json") or {}).get("verdict") == "CONSISTENT",
@@ -88,9 +107,12 @@ def evaluate(ev):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--evidence", required=True)
+    ap.add_argument("--policy", required=True)
+    ap.add_argument("--candidate", required=True)
     ap.add_argument("--out", default="PREQUAL.json")
     a = ap.parse_args()
-    out = evaluate(a.evidence)
+    policy = json.loads(Path(a.policy).read_text(encoding="utf-8"))
+    out = evaluate(a.evidence, policy, a.candidate)
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                            encoding="utf-8", newline="\n")
     print(out["verdict"], "failed:", out["failed"])
