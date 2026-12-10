@@ -15,6 +15,13 @@ Every refusal below is a *missing case*, never a silently smaller denominator:
   differ from the authority, is MISSING/DRIFT
 * a PASS signed by the maker, an unadmitted principal or an unsigned record is
   refused
+* an adjudication whose own ``record_sha256`` does not recompute is refused
+  (``RECORD_DIGEST_MISMATCH``); this catches an edited record, not a forged
+  signature -- only the protected signer can settle identity
+* a harness manifest with no subject, or a per-case value outside the harness
+  vocabulary ``ACCEPTED``/``REJECTED``, is refused rather than guessed
+* when ``--phase-contract`` is supplied, the approved 226/65 partition is
+  enforced: a case decided in the wrong partition is ``PARTITION_MISMATCH``
 
   python adjudication_merge.py merge \
       --cases acceptance/cases.tsv \
@@ -32,8 +39,13 @@ import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from adjudication_record import KIND as RECORD_KIND, _record_digest
+
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 VERDICTS = {"PASS", "FAIL"}
+# The trusted harness reports per-case observations, not adjudication verdicts.
+HARNESS_VERDICTS = {"ACCEPTED", "REJECTED"}
+PHASE_KIND = "QUALIFICATION_PHASE_CONTRACT"
 
 
 def _parse_time(value):
@@ -63,8 +75,51 @@ def expected_digest(text) -> str:
     return hashlib.sha256(str(text).encode("utf-8")).hexdigest()
 
 
+def set_digest(case_ids) -> str:
+    text = json.dumps(sorted(case_ids), ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _check_phase_contract(contract, case_set, problems):
+    """Return (harness_ids, adjudicated_ids) or (None, None) when unusable."""
+    if isinstance(contract, dict) and contract.get("_unreadable"):
+        problems.append({"code": "PHASE_CONTRACT_UNREADABLE",
+                         "detail": contract.get("_path", "")})
+        return None, None
+    if not isinstance(contract, dict) or contract.get("kind") != PHASE_KIND:
+        problems.append({"code": "PHASE_CONTRACT_MALFORMED", "detail": []})
+        return None, None
+    if contract.get("approved") is not True or contract.get("verdict") != "APPROVED":
+        problems.append({"code": "PHASE_CONTRACT_NOT_APPROVED",
+                         "detail": contract.get("verdict")})
+        return None, None
+    if contract.get("problems"):
+        problems.append({"code": "PHASE_CONTRACT_NOT_APPROVED",
+                         "detail": contract.get("problems")})
+        return None, None
+    harness_ids = set((contract.get("harness") or {}).get("case_ids") or [])
+    adj_ids = set((contract.get("adjudicated") or {}).get("case_ids") or [])
+    ok = True
+    for name, ids in (("harness", harness_ids), ("adjudicated", adj_ids)):
+        block = contract.get(name) or {}
+        if block.get("count") != len(ids) or block.get("case_set_sha256") != set_digest(ids):
+            problems.append({"code": "PHASE_CONTRACT_DIGEST_MISMATCH",
+                             "detail": name})
+            ok = False
+    if harness_ids & adj_ids:
+        problems.append({"code": "PHASE_CONTRACT_DIGEST_MISMATCH",
+                         "detail": "overlap"})
+        ok = False
+    if harness_ids | adj_ids != case_set or contract.get("case_count") != len(case_set):
+        problems.append({"code": "PHASE_CONTRACT_DIGEST_MISMATCH",
+                         "detail": "union"})
+        ok = False
+    return (harness_ids, adj_ids) if ok else (None, None)
+
+
 def merge(*, expected, harness_manifest, adjudications, policy, subject, tree,
-          now=None, max_age_hours=None) -> dict:
+          now=None, max_age_hours=None, phase_contract=None) -> dict:
     now = now or datetime.now(timezone.utc)
     problems = []
     maker = (policy or {}).get("maker")
@@ -86,6 +141,11 @@ def merge(*, expected, harness_manifest, adjudications, policy, subject, tree,
         # An empty denominator can never be a complete merge; otherwise
         # len(details) == len(case_set) == 0 would read as PASS.
         problems.append({"code": "CASE_SET_EMPTY", "detail": []})
+    partition = None
+    if phase_contract is not None:
+        harness_ids, adj_ids = _check_phase_contract(phase_contract, case_set, problems)
+        if harness_ids is not None:
+            partition = (harness_ids, adj_ids)
     details: dict = {}
     harness_count = 0
     harness_subject = (harness_manifest or {}).get("candidate_sha")
@@ -95,7 +155,9 @@ def merge(*, expected, harness_manifest, adjudications, policy, subject, tree,
     elif harness_manifest.get("verdict") != "PASS":
         problems.append({"code": "HARNESS_NOT_PASS",
                          "detail": harness_manifest.get("verdict")})
-    if harness_subject is not None and harness_subject != subject:
+    if not isinstance(harness_subject, str) or not HEX40.match(harness_subject):
+        problems.append({"code": "HARNESS_SUBJECT_MISSING", "detail": []})
+    elif harness_subject != subject:
         problems.append({"code": "HARNESS_SUBJECT_MISMATCH",
                          "detail": harness_subject})
 
@@ -106,6 +168,14 @@ def merge(*, expected, harness_manifest, adjudications, policy, subject, tree,
         cid = str(cid).strip()
         if cid not in case_set:
             problems.append({"code": "FOREIGN_CASE", "detail": cid})
+            continue
+        if verdict not in HARNESS_VERDICTS:
+            problems.append({"code": "HARNESS_VERDICT_UNKNOWN",
+                             "detail": f"{cid}:{verdict!r}"})
+            continue
+        if partition is not None and cid not in partition[0]:
+            problems.append({"code": "PARTITION_MISMATCH",
+                             "detail": f"harness:{cid}"})
             continue
         if cid in details:
             problems.append({"code": "DUPLICATE_CASE", "detail": cid})
@@ -118,9 +188,20 @@ def merge(*, expected, harness_manifest, adjudications, policy, subject, tree,
         if not isinstance(record, dict):
             problems.append({"code": "RECORD_MALFORMED", "detail": []})
             continue
+        if record.get("kind") != RECORD_KIND:
+            problems.append({"code": "RECORD_MALFORMED",
+                             "detail": record.get("case_id")})
+            continue
         cid = record.get("case_id")
         if not isinstance(cid, str) or cid not in case_set:
             problems.append({"code": "FOREIGN_CASE", "detail": cid})
+            continue
+        if record.get("record_sha256") != _record_digest(record):
+            problems.append({"code": "RECORD_DIGEST_MISMATCH", "detail": cid})
+            continue
+        if partition is not None and cid not in partition[1]:
+            problems.append({"code": "PARTITION_MISMATCH",
+                             "detail": f"adjudicated:{cid}"})
             continue
         if cid in details:
             problems.append({"code": "DUPLICATE_CASE", "detail": cid})
@@ -131,7 +212,7 @@ def merge(*, expected, harness_manifest, adjudications, policy, subject, tree,
         if record.get("tree") != tree:
             problems.append({"code": "CASE_TREE_MISMATCH", "detail": cid})
             continue
-        if record.get("expected_digest") != expected_digest(expected[cid]):
+        if record.get("expected_sha256") != expected_digest(expected[cid]):
             problems.append({"code": "FROZEN_EXPECTATION_DRIFT", "detail": cid})
             continue
         verdict = record.get("verdict")
@@ -166,10 +247,11 @@ def merge(*, expected, harness_manifest, adjudications, policy, subject, tree,
     for verdict in details.values():
         by_verdict[verdict] = by_verdict.get(verdict, 0) + 1
     ok = not problems and len(details) == len(case_set)
+    refused = by_verdict.get("FAIL", 0) or by_verdict.get("REJECTED", 0)
     manifest = {
         "schema_version": 1,
         "kind": "RESULT-MANIFEST",
-        "verdict": "PASS" if ok and not by_verdict.get("FAIL") else "FAIL",
+        "verdict": "PASS" if ok and not refused else "FAIL",
         "formal": False,
         "note": ("Merged from the trusted harness plus subject-bound "
                  "adjudications. formal=false: publishing needs the protected "
@@ -182,6 +264,13 @@ def merge(*, expected, harness_manifest, adjudications, policy, subject, tree,
         "case_details": dict(sorted(details.items())),
         "problems": problems,
     }
+    if phase_contract is not None:
+        manifest["phase_contract"] = {
+            "kind": PHASE_KIND,
+            "approved": bool(partition is not None),
+            "harness_case_set_sha256": (phase_contract.get("harness") or {}).get("case_set_sha256"),
+            "adjudicated_case_set_sha256": (phase_contract.get("adjudicated") or {}).get("case_set_sha256"),
+        }
     return manifest
 
 
@@ -193,6 +282,7 @@ def main(argv=None) -> int:
     m.add_argument("--harness-manifest", required=True)
     m.add_argument("--adjudications", nargs="*", default=[])
     m.add_argument("--policy", required=True)
+    m.add_argument("--phase-contract", default="")
     m.add_argument("--subject", required=True)
     m.add_argument("--tree", required=True)
     m.add_argument("--out", default="RESULT-MANIFEST.json")
@@ -202,10 +292,16 @@ def main(argv=None) -> int:
     for path in a.adjudications:
         doc = load_json(Path(path))
         records.extend(doc if isinstance(doc, list) else [doc])
+    phase_contract = None
+    if a.phase_contract:
+        try:
+            phase_contract = load_json(Path(a.phase_contract))
+        except (OSError, ValueError):
+            phase_contract = {"_unreadable": True, "_path": a.phase_contract}
     out = merge(expected=read_expected(Path(a.cases)),
                 harness_manifest=load_json(Path(a.harness_manifest)),
                 adjudications=records, policy=load_json(Path(a.policy)),
-                subject=a.subject, tree=a.tree)
+                subject=a.subject, tree=a.tree, phase_contract=phase_contract)
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                            encoding="utf-8", newline="\n")
     print(json.dumps({"verdict": out["verdict"], "cases": out["cases"],

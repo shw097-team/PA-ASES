@@ -1,4 +1,5 @@
 """Negative-first tests for the harness+adjudication merge (291-case denominator)."""
+import hashlib
 import json
 import sys
 from datetime import datetime, timedelta, timezone
@@ -7,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import adjudication_merge as am  # noqa: E402
+import adjudication_record as ar  # noqa: E402
 
 NOW = datetime(2026, 12, 10, 12, 0, 0, tzinfo=timezone.utc)
 SUBJECT = "9c54cdf3d8a61fdc2c3117399e3a933308180ff1"
@@ -28,11 +30,13 @@ def harness(**over):
 
 def record(cid, **over):
     doc = {"case_id": cid, "subject": SUBJECT, "tree": TREE,
-           "expected_digest": am.expected_digest(CASES[cid]),
+           "kind": ar.KIND,
+           "expected_sha256": ar.sha_text(CASES[cid]),
            "verdict": "PASS", "signer": REVIEWER,
            "signed_at": (NOW - timedelta(hours=1)).isoformat(),
            "procedure": "host-trigger:run", "observation_sha256": "a" * 64}
     doc.update(over)
+    doc["record_sha256"] = ar._record_digest(doc)
     return doc
 
 
@@ -47,6 +51,31 @@ def merge(records=None, h=None, **over):
 
 def codes(out):
     return {p["code"] for p in out["problems"]}
+
+
+def set_digest(ids):
+    text = json.dumps(sorted(ids), ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def contract(harness_ids=None, adjudicated_ids=None, **over):
+    h = sorted(harness_ids if harness_ids is not None else HARNESS_IDS)
+    a = sorted(adjudicated_ids if adjudicated_ids is not None else ADJ_IDS)
+    doc = {
+        "schema_version": 1,
+        "kind": "QUALIFICATION_PHASE_CONTRACT",
+        "case_count": 10,
+        "harness": {"count": len(h), "case_set_sha256": set_digest(h),
+                    "case_ids": h},
+        "adjudicated": {"count": len(a), "case_set_sha256": set_digest(a),
+                        "case_ids": a},
+        "problems": [],
+        "approved": True,
+        "verdict": "APPROVED",
+    }
+    doc.update(over)
+    return doc
 
 
 def test_union_is_complete_and_passes():
@@ -76,6 +105,7 @@ def test_missing_adjudication_is_a_missing_case_not_a_smaller_denominator():
 def test_a_fail_verdict_makes_the_manifest_fail_not_pass():
     records = [record(c) for c in ADJ_IDS]
     records[0]["verdict"] = "FAIL"
+    records[0]["record_sha256"] = ar._record_digest(records[0])
     out = merge(records=records)
     assert out["cases"] == 10
     assert out["verdict"] == "FAIL"
@@ -101,7 +131,7 @@ def test_duplicate_decision_is_refused():
 
 def test_expected_drift_is_refused():
     out = merge(records=[record(c) for c in ADJ_IDS[:-1]]
-                + [record(ADJ_IDS[-1], expected_digest="0" * 64)])
+                + [record(ADJ_IDS[-1], expected_sha256="0" * 64)])
     assert "FROZEN_EXPECTATION_DRIFT" in codes(out)
 
 
@@ -164,3 +194,127 @@ def test_cli_exit_codes(tmp_path):
                     "--adjudications", str(adj), "--policy", str(pol),
                     "--subject", SUBJECT, "--tree", TREE, "--out", str(out)]) in (0, 1)
     assert json.loads(out.read_text(encoding="utf-8"))["cases"] == 10
+
+
+# --- the real producer -> consumer seam (F01) -------------------------------
+
+def test_record_written_by_the_record_tool_is_accepted(tmp_path):
+    """A record must survive the trip from adjudication_record to merge.
+
+    Each tool's own suite is green while they disagree on the digest field
+    name; only a real cross-tool record exposes it.
+    """
+    obs = tmp_path / "obs.json"
+    obs.write_text('{"ok": true}', encoding="utf-8")
+    real = ar.build_record(
+        expected=CASES, case_id=ADJ_IDS[0], subject=SUBJECT, tree=TREE,
+        observation=obs, procedure="host-trigger:run", verdict="PASS",
+        signer=REVIEWER, signed_at=(NOW - timedelta(hours=1)).isoformat())
+    out = merge(records=[real] + [record(c) for c in ADJ_IDS[1:]])
+    assert out["verdict"] == "PASS", out["problems"]
+
+
+def test_missing_expected_digest_field_is_refused():
+    bad = record(ADJ_IDS[-1])
+    del bad["expected_sha256"]
+    bad["record_sha256"] = ar._record_digest(bad)
+    out = merge(records=[record(c) for c in ADJ_IDS[:-1]] + [bad])
+    assert "FROZEN_EXPECTATION_DRIFT" in codes(out)
+
+
+# --- a record that says it is a record, but is not (F02/F03) ----------------
+
+def test_tampered_record_is_refused_by_merge():
+    bad = record(ADJ_IDS[-1])
+    bad["verdict"] = "FAIL"          # digest now stale
+    out = merge(records=[record(c) for c in ADJ_IDS[:-1]] + [bad])
+    assert "RECORD_DIGEST_MISMATCH" in codes(out)
+
+
+def test_record_of_the_wrong_kind_is_refused():
+    bad = record(ADJ_IDS[-1], kind="SOMETHING_ELSE")
+    out = merge(records=[record(c) for c in ADJ_IDS[:-1]] + [bad])
+    assert "RECORD_MALFORMED" in codes(out)
+
+
+# --- harness input is not trusted just because it says PASS (F05) -----------
+
+def test_unknown_harness_verdict_is_refused():
+    h = harness()
+    h["case_details"][HARNESS_IDS[0]] = "MAYBE"
+    out = merge(h=h)
+    assert "HARNESS_VERDICT_UNKNOWN" in codes(out)
+    assert out["verdict"] == "FAIL"
+
+
+def test_harness_subject_is_mandatory():
+    h = harness()
+    del h["candidate_sha"]
+    out = merge(h=h)
+    assert "HARNESS_SUBJECT_MISSING" in codes(out)
+
+
+def test_harness_rejection_makes_the_manifest_fail():
+    h = harness()
+    h["case_details"][HARNESS_IDS[0]] = "REJECTED"
+    out = merge(h=h)
+    assert out["verdict"] == "FAIL"
+    assert not out["problems"]
+
+
+# --- the approved partition is enforced when supplied (F05) -----------------
+
+def test_partition_is_enforced_when_contract_is_given():
+    out = merge(phase_contract=contract())
+    assert out["verdict"] == "PASS", out["problems"]
+
+
+def test_adjudication_of_a_harness_case_is_a_partition_mismatch():
+    # Put a harness-owned case into the adjudication input.
+    moved = HARNESS_IDS[0]
+    h = harness()
+    del h["case_details"][moved]
+    h["case_details"][ADJ_IDS[0]] = "ACCEPTED"
+    out = merge(records=[record(c) for c in ADJ_IDS] + [record(moved)],
+                h=h, phase_contract=contract())
+    assert "PARTITION_MISMATCH" in codes(out)
+
+
+def test_unapproved_phase_contract_is_refused():
+    out = merge(phase_contract=contract(approved=False, verdict="NOT_APPROVED"))
+    assert "PHASE_CONTRACT_NOT_APPROVED" in codes(out)
+
+
+def test_phase_contract_digest_drift_is_refused():
+    c = contract()
+    c["adjudicated"]["case_set_sha256"] = "0" * 64
+    out = merge(phase_contract=c)
+    assert "PHASE_CONTRACT_DIGEST_MISMATCH" in codes(out)
+
+
+def test_cli_accepts_the_real_record_file(tmp_path):
+    cases = tmp_path / "cases.tsv"
+    cases.write_text("case_id\texpected\n" + "".join(
+        f"{c}\t{v}\n" for c, v in CASES.items()), encoding="utf-8")
+    hm = tmp_path / "harness.json"
+    hm.write_text(json.dumps(harness()), encoding="utf-8")
+    pol = tmp_path / "policy.json"
+    pol.write_text(json.dumps(POLICY), encoding="utf-8")
+    obs = tmp_path / "obs.json"
+    obs.write_text('{"ok": true}', encoding="utf-8")
+    rec = ar.build_record(
+        expected=CASES, case_id=ADJ_IDS[0], subject=SUBJECT, tree=TREE,
+        observation=obs, procedure="host-trigger:run", verdict="PASS",
+        signer=REVIEWER, signed_at=(NOW - timedelta(hours=1)).isoformat())
+    adj = tmp_path / "adj.json"
+    adj.write_text(json.dumps([rec] + [record(c) for c in ADJ_IDS[1:]]),
+                   encoding="utf-8")
+    out = tmp_path / "out.json"
+    rc = am.main(["merge", "--cases", str(cases), "--harness-manifest", str(hm),
+                  "--adjudications", str(adj), "--policy", str(pol),
+                  "--subject", SUBJECT, "--tree", TREE,
+                  "--phase-contract", str(tmp_path / "pc.json"),
+                  "--out", str(out)])
+    assert rc == 1  # no contract file on disk yet: explicit refusal, not a pass
+    assert "PHASE_CONTRACT_UNREADABLE" in {
+        p["code"] for p in json.loads(out.read_text(encoding="utf-8"))["problems"]}
