@@ -40,6 +40,11 @@ Leave `full_prequal_cases` at 291 unless an approved scope change says
 otherwise. Empty principals, a null App ID, `15368`, or a 226 scoped result
 must all be refused.
 
+Set `PAASES_POLICY_SHA256` in the protected publisher/promotion environment to
+the SHA-256 of the approved policy file. The live publisher and promotion
+executor refuse to act when this pin is missing or does not match. Do not put
+the pin in the Maker workspace; it is part of the protected environment.
+
 ## 4. Build and validate the ruleset proposal
 
 Read the live ruleset first; do not apply a hand-written proposal:
