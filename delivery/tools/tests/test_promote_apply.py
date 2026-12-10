@@ -1,4 +1,5 @@
 """Tests for the PR-merge promotion executor (fake client, no network)."""
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -14,10 +15,15 @@ TREE = "a19c5438bedc54a4191604c4f1f229f6e00e6fb0"
 MERGE = "c" * 40
 APP_ID = 424242
 FULL = "product-r25-mainline"
+CASE_IDS = sorted(f"c{i}" for i in range(291))
+UNION_SHA = hashlib.sha256(
+    json.dumps(CASE_IDS, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+).hexdigest()
 POLICY = {
     "schema_version": 1, "kind": "PAASES_RELEASE_POLICY",
     "publisher_app_id": APP_ID, "full_prequal_scope": FULL,
-    "full_prequal_cases": 291, "trusted_principals": [],
+    "full_prequal_cases": 291, "full_prequal_case_set_sha256": UNION_SHA,
+    "trusted_principals": [],
 }
 
 

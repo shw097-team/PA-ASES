@@ -1,4 +1,6 @@
 import copy
+import hashlib
+import json
 import sys
 from pathlib import Path
 
@@ -8,12 +10,17 @@ import promote_safe  # noqa: E402
 CAND = "a" * 40
 APP = 4242
 FULL = "product-r312-full"
+CASE_IDS = sorted(f"c{i}" for i in range(291))
+UNION_SHA = hashlib.sha256(
+    json.dumps(CASE_IDS, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+).hexdigest()
 POLICY = {
     "schema_version": 1,
     "kind": "PAASES_RELEASE_POLICY",
     "publisher_app_id": APP,
     "full_prequal_scope": FULL,
     "full_prequal_cases": 291,
+    "full_prequal_case_set_sha256": UNION_SHA,
     "trusted_principals": [],
 }
 GOOD = {
@@ -274,3 +281,33 @@ def test_stale_rejected():
     d["fresh_seconds"] = 8 * 24 * 3600
     v = promote_safe.verify(d, policy=POLICY)
     assert "STALE_OR_UNKNOWN_FRESHNESS" in v["reasons"]
+
+
+# --- the 291-case set itself must be frozen, not merely counted -------------
+
+def test_unpinned_case_set_is_refused():
+    """A trusted policy that never froze the exact set cannot produce a GO."""
+    p = {k: v for k, v in POLICY.items() if k != "full_prequal_case_set_sha256"}
+    v = promote_safe.verify(GOOD, gate(p), policy=p)
+    assert v["verdict"] == "NO_GO"
+    assert "CASE_SET_NOT_PINNED" in v["reasons"]
+
+
+def test_null_or_malformed_case_set_pin_is_refused():
+    for pin in (None, "", "0" * 63, "z" * 64):
+        p = {**POLICY, "full_prequal_case_set_sha256": pin}
+        v = promote_safe.verify(GOOD, gate(p), policy=p)
+        assert "CASE_SET_NOT_PINNED" in v["reasons"], pin
+
+
+def test_wrong_case_set_digest_is_refused():
+    p = {**POLICY, "full_prequal_case_set_sha256": "0" * 64}
+    v = promote_safe.verify(GOOD, gate(p), policy=p)
+    assert "CASE_SET_NOT_FROZEN" in v["reasons"]
+
+
+def test_preflight_must_also_freeze_the_exact_set():
+    p = {k: v for k, v in POLICY.items() if k != "full_prequal_case_set_sha256"}
+    v = promote_safe.verify(preflight_doc(), require_release_gate=False, policy=p)
+    assert v["verdict"] == "NO_GO"
+    assert "CASE_SET_NOT_PINNED" in v["reasons"]

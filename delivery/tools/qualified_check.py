@@ -76,13 +76,18 @@ def _require_full_prequal(*, policy, scope, cases, manifest) -> None:
     details = ((manifest.get("product_subject") or {}).get("case_details") or {})
     if len(details) != full_cases:
         raise ValueError("CASE_SET_NOT_FULL_PREQUAL")
+    # A count is not an identity: without a pinned exact-set digest, any other
+    # 291-case set would satisfy this success payload.  The approved union
+    # digest comes from the phase contract; a null/absent/format-broken pin is a
+    # refusal, not "no opinion" (F08).
     exact_digest = policy.get("full_prequal_case_set_sha256")
-    if exact_digest is not None:
-        got = hashlib.sha256(
-            canonical(sorted(details.keys())).encode("utf-8")
-        ).hexdigest()
-        if got != exact_digest:
-            raise ValueError("CASE_SET_NOT_FROZEN")
+    if not isinstance(exact_digest, str) or not HEX64.match(exact_digest):
+        raise ValueError("CASE_SET_NOT_PINNED")
+    got = hashlib.sha256(
+        canonical(sorted(details.keys())).encode("utf-8")
+    ).hexdigest()
+    if got != exact_digest:
+        raise ValueError("CASE_SET_NOT_FROZEN")
 
 
 def _success_bound(*, subject, scope, run, attempt, manifest_sha256, cases,

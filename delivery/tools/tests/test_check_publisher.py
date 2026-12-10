@@ -1,4 +1,5 @@
 """Tests for the dedicated qualified-check publisher."""
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -27,12 +28,17 @@ SHA = "a" * 40
 MAN = "b" * 64
 APP = 4242
 FULL = "product-r312-full"
+CASE_IDS = sorted(f"c{i}" for i in range(291))
+UNION_SHA = hashlib.sha256(
+    json.dumps(CASE_IDS, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+).hexdigest()
 POLICY = {
     "schema_version": 1,
     "kind": "PAASES_RELEASE_POLICY",
     "publisher_app_id": APP,
     "full_prequal_scope": FULL,
     "full_prequal_cases": 291,
+    "full_prequal_case_set_sha256": UNION_SHA,
     "trusted_principals": [],
 }
 

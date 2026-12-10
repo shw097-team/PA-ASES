@@ -117,11 +117,16 @@ def verify(doc: dict, release_gate: dict | None = None,
     elif not isinstance(details, dict) or len(details) != full_cases:
         reasons.append("CASE_SET_NOT_FULL_PREQUAL")
     exact_digest = policy.get("full_prequal_case_set_sha256") if admitted_policy else None
-    if exact_digest is not None and isinstance(details, dict) and details:
-        got = hashlib.sha256(json.dumps(sorted(details.keys()), ensure_ascii=False,
-                                        separators=(",", ":")).encode("utf-8")).hexdigest()
-        if got != exact_digest:
-            reasons.append("CASE_SET_NOT_FROZEN")
+    if admitted_policy:
+        # Counting 291 cases proves nothing about which 291 they are.  A policy
+        # that has not frozen the approved union digest cannot back a GO (F08).
+        if not isinstance(exact_digest, str) or not HEX64.match(exact_digest):
+            reasons.append("CASE_SET_NOT_PINNED")
+        elif isinstance(details, dict) and details:
+            got = hashlib.sha256(json.dumps(sorted(details.keys()), ensure_ascii=False,
+                                            separators=(",", ":")).encode("utf-8")).hexdigest()
+            if got != exact_digest:
+                reasons.append("CASE_SET_NOT_FROZEN")
 
     for name, value in (doc.get("artifacts") or {}).items():
         _hex(value, 64, f"artifact_{name}", reasons)

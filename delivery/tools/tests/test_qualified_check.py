@@ -4,6 +4,7 @@ The frozen checkrun contract admits only an approved *full* PREQUAL, published
 by a dedicated App for the exact subject.  A scoped 226-case run, an empty
 case set and the shared GitHub Actions app (15368) must all be refused.
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -16,12 +17,15 @@ SHA = "a" * 40
 MAN = "b" * 64
 APP = 4242
 FULL = "product-r312-full"
+CASE_IDS = sorted(f"case-{i}" for i in range(291))
+UNION_SHA = hashlib.sha256(qc.canonical(CASE_IDS).encode("utf-8")).hexdigest()
 POLICY = {
     "schema_version": 1,
     "kind": "PAASES_RELEASE_POLICY",
     "publisher_app_id": APP,
     "full_prequal_scope": FULL,
     "full_prequal_cases": 291,
+    "full_prequal_case_set_sha256": UNION_SHA,
     "trusted_principals": [],
 }
 GATE = {"subject": SHA, "verdict": "ADMIT", "releasable": True, "phase": "PRE_CHECK",
@@ -153,6 +157,38 @@ def test_template_policy_with_null_app_is_refused():
         assert "PUBLISHER_APP_ID_MISSING" in str(exc)
     else:
         raise AssertionError("template policy produced a success payload")
+
+
+def test_unpinned_case_set_is_refused():
+    """A policy that never froze the exact 291-case union cannot sign a success."""
+    bad = {k: v for k, v in POLICY.items() if k != "full_prequal_case_set_sha256"}
+    try:
+        payload(policy=bad)
+    except ValueError as exc:
+        assert "CASE_SET_NOT_PINNED" in str(exc)
+    else:
+        raise AssertionError("unpinned case set produced a formal success")
+
+
+def test_null_or_malformed_case_set_pin_is_refused():
+    for pin in (None, "", "0" * 63, "z" * 64):
+        bad = {**POLICY, "full_prequal_case_set_sha256": pin}
+        try:
+            payload(policy=bad)
+        except ValueError as exc:
+            assert "CASE_SET_NOT_PINNED" in str(exc), pin
+        else:
+            raise AssertionError(f"pin {pin!r} produced a formal success")
+
+
+def test_wrong_case_set_digest_is_refused():
+    bad = {**POLICY, "full_prequal_case_set_sha256": "0" * 64}
+    try:
+        payload(policy=bad)
+    except ValueError as exc:
+        assert "CASE_SET_NOT_FROZEN" in str(exc)
+    else:
+        raise AssertionError("wrong case-set digest produced a formal success")
 
 
 def test_gate_must_carry_the_same_policy_digest():
