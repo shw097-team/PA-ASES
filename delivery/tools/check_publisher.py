@@ -22,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from qualified_check import build_payload, verify_check  # noqa: E402
+from qualified_check import build_payload, policy_digest, verify_check  # noqa: E402
 
 
 def sha256_file(path: Path) -> str:
@@ -58,10 +58,15 @@ def success_payload(*, gate: dict, manifest: dict, manifest_sha256: str,
 
 def publish(*, gate: dict, manifest: dict, manifest_sha256: str, repo: str,
             policy: dict | None = None, token: str = "", dry_run: bool = True,
-            client=None) -> dict:
+            client=None, policy_pin: str = "") -> dict:
     try:
         if policy is None:
             raise ValueError("POLICY_MISSING")
+        if not dry_run:
+            if not policy_pin:
+                raise ValueError("POLICY_PIN_MISSING")
+            if policy_pin != policy_digest(policy):
+                raise ValueError("POLICY_PIN_MISMATCH")
         payload = success_payload(gate=gate, manifest=manifest,
                                   manifest_sha256=manifest_sha256, repo=repo,
                                   policy=policy)
@@ -154,9 +159,10 @@ def main(argv=None) -> int:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     digest = sha256_file(manifest_path)
     token = os.environ.get(args.token_env, "") if args.token_env else ""
+    policy_pin = os.environ.get("PAASES_POLICY_SHA256", "")
     result = publish(gate=gate, manifest=manifest, manifest_sha256=digest,
                      repo=args.repo, policy=policy, token=token,
-                     dry_run=args.dry_run)
+                     dry_run=args.dry_run, policy_pin=policy_pin)
     Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8", newline="\n")
     print(result["verdict"], result.get("reason", ""))

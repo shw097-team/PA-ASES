@@ -127,7 +127,8 @@ class Fake:
 
 def run(rec=None, client=None, **kw):
     return apply(rec or record(), client or Fake(), release_gate=gate(),
-                 now="t", policy=POLICY, **kw)
+                 now="t", policy=POLICY,
+                 policy_pin=promote_safe._policy_digest(POLICY), **kw)
 
 
 def test_pr_merge_success():
@@ -146,16 +147,19 @@ def test_creates_pr_when_absent():
 def test_refuses_when_verify_fails():
     bad = record()
     bad["required_check"]["source"] = "none"
-    assert apply(bad, Fake(), release_gate=gate(), policy=POLICY)["stage"] == "verify"
+    assert apply(bad, Fake(), release_gate=gate(), policy=POLICY,
+                 policy_pin=promote_safe._policy_digest(POLICY))["stage"] == "verify"
 
 
 def test_refuses_scope_not_frozen_or_mismatched():
     bad = record()
     bad["approved_scope"] = "product-r25-mainline-extra"
-    assert apply(bad, Fake(), release_gate=gate(), policy=POLICY)["stage"] == "verify"
+    assert apply(bad, Fake(), release_gate=gate(), policy=POLICY,
+                 policy_pin=promote_safe._policy_digest(POLICY))["stage"] == "verify"
     bad = record()
     bad.pop("approved_scope")
-    out = apply(bad, Fake(), release_gate=gate(), policy=POLICY)
+    out = apply(bad, Fake(), release_gate=gate(), policy=POLICY,
+                policy_pin=promote_safe._policy_digest(POLICY))
     assert out["stage"] == "verify" and "SCOPE_NOT_FROZEN" in out["reasons"]
 
 
@@ -198,7 +202,8 @@ def test_refuses_missing_live_required_check_rule():
 def test_refuses_unpinned_check_app():
     rec = record()
     rec["required_check"].pop("app_id")
-    out = apply(rec, Fake(), release_gate=gate(), policy=POLICY)
+    out = apply(rec, Fake(), release_gate=gate(), policy=POLICY,
+                policy_pin=promote_safe._policy_digest(POLICY))
     assert "REQUIRED_CHECK_APP" in out["reasons"]
 
 
@@ -254,7 +259,18 @@ def test_refuses_main_not_merge_commit():
 
 
 def test_require_release_gate_blocks_missing_gate():
-    result = apply(record(), Fake(), policy=POLICY)
+    result = apply(record(), Fake(), policy=POLICY,
+                   policy_pin=promote_safe._policy_digest(POLICY))
     assert result["verdict"] == "REFUSED"
     assert result["stage"] == "verify"
     assert "RELEASE_GATE_MISSING" in result["reasons"]
+
+
+def test_refuses_missing_or_wrong_policy_pin():
+    missing = apply(record(), Fake(), release_gate=gate(), policy=POLICY)
+    assert missing["verdict"] == "REFUSED"
+    assert "POLICY_PIN_MISSING" in missing["reasons"]
+    wrong = apply(record(), Fake(), release_gate=gate(), policy=POLICY,
+                  policy_pin="0" * 64)
+    assert wrong["verdict"] == "REFUSED"
+    assert "POLICY_PIN_MISMATCH" in wrong["reasons"]

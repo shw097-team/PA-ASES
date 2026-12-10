@@ -80,8 +80,20 @@ def test_actions_app_is_refused():
 
 def test_live_requires_publisher_token():
     out = cp.publish(gate=gate(), manifest=manifest(), manifest_sha256=MAN,
-                     repo="owner/repo", policy=POLICY, token="", dry_run=False)
+                     repo="owner/repo", policy=POLICY, token="", dry_run=False,
+                     policy_pin=policy_digest(POLICY))
     assert out["verdict"] == "REFUSED" and out["reason"] == "PUBLISHER_TOKEN_MISSING"
+
+
+def test_live_requires_policy_pin():
+    out = cp.publish(gate=gate(), manifest=manifest(), manifest_sha256=MAN,
+                     repo="owner/repo", policy=POLICY, token="t", dry_run=False,
+                     client=Fake())
+    assert out["verdict"] == "REFUSED" and out["reason"] == "POLICY_PIN_MISSING"
+    bad = cp.publish(gate=gate(), manifest=manifest(), manifest_sha256=MAN,
+                     repo="owner/repo", policy=POLICY, token="t", dry_run=False,
+                     client=Fake(), policy_pin="0" * 64)
+    assert bad["verdict"] == "REFUSED" and bad["reason"] == "POLICY_PIN_MISMATCH"
 
 
 class Fake:
@@ -105,7 +117,7 @@ def test_live_publish_reads_back_exact_check():
     fake = Fake()
     out = cp.publish(gate=gate(), manifest=manifest(), manifest_sha256=MAN,
                      repo="owner/repo", policy=POLICY, token="t", dry_run=False,
-                     client=fake)
+                     client=fake, policy_pin=policy_digest(POLICY))
     assert out["verdict"] == "PUBLISHED"
     assert out["check_id"] == 7 and out["check"]["app_id"] == APP
 
@@ -114,6 +126,6 @@ def test_readback_from_wrong_app_is_refused():
     fake = Fake(app_id=999)
     out = cp.publish(gate=gate(), manifest=manifest(), manifest_sha256=MAN,
                      repo="owner/repo", policy=POLICY, token="t", dry_run=False,
-                     client=fake)
+                     client=fake, policy_pin=policy_digest(POLICY))
     assert out["verdict"] == "REFUSED"
     assert "APP_NOT_TRUSTED" in out["problems"]

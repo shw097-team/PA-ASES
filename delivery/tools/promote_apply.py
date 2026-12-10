@@ -17,12 +17,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from promote_safe import verify  # noqa: E402
+from promote_safe import _policy_digest, verify  # noqa: E402
 
 
 def apply(record: dict, client, now: str | None = None,
           release_gate: dict | None = None, require_release_gate: bool = True,
-          policy: dict | None = None) -> dict:
+          policy: dict | None = None, policy_pin: str = "") -> dict:
+    if require_release_gate:
+        if not policy_pin:
+            return {"verdict": "REFUSED", "stage": "verify",
+                    "reasons": ["POLICY_PIN_MISSING"]}
+        if not isinstance(policy, dict) or policy_pin != _policy_digest(policy):
+            return {"verdict": "REFUSED", "stage": "verify",
+                    "reasons": ["POLICY_PIN_MISMATCH"]}
     decision = verify(record, release_gate, require_release_gate, policy=policy)
     if decision["verdict"] != "GO":
         return {"verdict": "REFUSED", "stage": "verify", "reasons": decision["reasons"]}
@@ -221,6 +228,7 @@ def main() -> int:
     gate = (json.loads(Path(args.release_gate).read_text(encoding="utf-8"))
             if args.release_gate else None)
     policy = json.loads(Path(args.policy).read_text(encoding="utf-8"))
+    policy_pin = os.environ.get("PAASES_POLICY_SHA256", "")
     if args.planning:
         Path(args.out).write_text(json.dumps(
             {"verdict": "REFUSED", "stage": "planning",
@@ -229,7 +237,7 @@ def main() -> int:
         print("REFUSED PLANNING_MODE_NEVER_APPLIES")
         return 1
     result = apply(record, GitHubClient(args.repo, token), release_gate=gate,
-                   require_release_gate=True, policy=policy)
+                   require_release_gate=True, policy=policy, policy_pin=policy_pin)
     Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(result["verdict"], result.get("stage", ""), result.get("reasons", []))
     return 0 if result["verdict"] == "APPLIED" else 1
