@@ -4,6 +4,7 @@ import json
 import os
 import shutil
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -131,7 +132,8 @@ def test_full_install_requires_a_final_phase_gate(tmp_path):
 
 
 def _gate(commit, dist_digest, *, release_class="full", scope="product-r312-full",
-          phase="FINAL", kind="RELEASE_GATE_VERDICT", prequal=True):
+          phase="FINAL", kind="RELEASE_GATE_VERDICT", prequal=True,
+          evaluated_at=None, max_age_hours=72):
     gate = {
         "schema_version": 1,
         "kind": kind,
@@ -140,6 +142,8 @@ def _gate(commit, dist_digest, *, release_class="full", scope="product-r312-full
         "scope": scope,
         "release_class": release_class,
         "dist_digest": dist_digest,
+        "evaluated_at": evaluated_at or datetime.now(timezone.utc).isoformat(),
+        "max_age_hours": max_age_hours,
         "verdict": "ADMIT",
         "releasable": True,
     }
@@ -193,6 +197,38 @@ def test_install_refuses_a_full_gate_without_the_291_prequal(tmp_path):
     with pytest.raises(PaAsesError) as exc:
         install(dist, tmp_path / "home", release_gate=gate, release_class="full")
     assert exc.value.code == "RELEASE_GATE_FULL_UNPROVEN"
+
+
+def test_install_refuses_a_stale_gate(tmp_path):
+    dist = tmp_path / "d"
+    commit = "2" * 40
+    manifest = build_dist(ROOT, dist, commit)
+    old = (datetime.now(timezone.utc) - timedelta(hours=100)).isoformat()
+    gate = _gate(commit, manifest["dist_digest"], evaluated_at=old)
+    with pytest.raises(PaAsesError) as exc:
+        install(dist, tmp_path / "home", release_gate=gate, release_class="full")
+    assert exc.value.code == "RELEASE_GATE_STALE"
+
+
+def test_install_refuses_a_gate_from_the_future(tmp_path):
+    dist = tmp_path / "d"
+    commit = "3" * 40
+    manifest = build_dist(ROOT, dist, commit)
+    future = (datetime.now(timezone.utc) + timedelta(hours=2)).isoformat()
+    gate = _gate(commit, manifest["dist_digest"], evaluated_at=future)
+    with pytest.raises(PaAsesError) as exc:
+        install(dist, tmp_path / "home", release_gate=gate, release_class="full")
+    assert exc.value.code == "RELEASE_GATE_FROM_THE_FUTURE"
+
+
+def test_install_refuses_a_gate_without_a_freshness_bound(tmp_path):
+    dist = tmp_path / "d"
+    commit = "4" * 40
+    manifest = build_dist(ROOT, dist, commit)
+    gate = _gate(commit, manifest["dist_digest"], max_age_hours=None)
+    with pytest.raises(PaAsesError) as exc:
+        install(dist, tmp_path / "home", release_gate=gate, release_class="full")
+    assert exc.value.code == "RELEASE_GATE_FRESHNESS_UNBOUND"
 
 
 def test_install_refuses_a_gate_edited_after_sealing(tmp_path):

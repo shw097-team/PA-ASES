@@ -6,6 +6,7 @@ import os
 import shutil
 import time
 import re
+from datetime import datetime, timedelta, timezone
 from pathlib import Path, PurePosixPath
 
 from . import __version__, CORE_VERSION
@@ -245,11 +246,43 @@ def _check_release_gate(manifest: dict, gate: dict | None, release_class: str) -
         if not isinstance(pinned, str) or len(pinned) != 64:
             raise PaAsesError("RELEASE_GATE_FULL_UNPROVEN",
                               "full prequal 未綁定案集 digest")
+    # A sealed ADMIT is still only evidence for a bounded window.  Without this
+    # check the same verdict could be replayed forever (or stamped in the
+    # future), which is exactly the freshness binding the EP asks the delivery
+    # PEP to enforce before the effect.
+    evaluated = gate.get("evaluated_at")
+    if not isinstance(evaluated, str) or not evaluated.strip():
+        raise PaAsesError("RELEASE_GATE_UNDATED",
+                          "釋出閘門缺少 evaluated_at，不得作為安裝證據")
+    text = evaluated.strip()
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    try:
+        evaluated_at = datetime.fromisoformat(text)
+    except ValueError:
+        raise PaAsesError("RELEASE_GATE_UNDATED",
+                          f"evaluated_at 無法解析：{evaluated!r}")
+    if evaluated_at.tzinfo is None:
+        raise PaAsesError("RELEASE_GATE_UNDATED",
+                          "evaluated_at 必須帶時區")
+    max_age = gate.get("max_age_hours")
+    if (isinstance(max_age, bool) or not isinstance(max_age, (int, float))
+            or not 0 < float(max_age) <= 168):
+        raise PaAsesError("RELEASE_GATE_FRESHNESS_UNBOUND",
+                          "閘門未宣告有效的 max_age_hours（0<x<=168）")
+    age = datetime.now(timezone.utc) - evaluated_at
+    if age < -timedelta(minutes=5):
+        raise PaAsesError("RELEASE_GATE_FROM_THE_FUTURE",
+                          f"閘門評估時間在未來：{evaluated}")
+    if age > timedelta(hours=float(max_age)):
+        raise PaAsesError("RELEASE_GATE_STALE",
+                          f"閘門已過期（{age.total_seconds() / 3600:.1f}h > {max_age}h）")
     return {"release_class": release_class, "formal": release_class == "full",
             "gate_subject": gate.get("subject"), "gate_checked": True,
             "gate_digest": gate.get("gate_digest"),
             "gate_scope": gate.get("scope"),
-            "gate_dist_digest": bound_digest}
+            "gate_dist_digest": bound_digest,
+            "gate_evaluated_at": evaluated}
 
 
 def install(dist_dir: Path, dest: Path, release_gate: dict | None = None,

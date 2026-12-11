@@ -1,6 +1,7 @@
 """R23: stable content identity alongside the historical digests."""
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -114,6 +115,8 @@ def test_formal_install_admits_matching_gate(tmp_path):
             "verdict": "ADMIT", "releasable": True, "phase": "FINAL",
             "scope": "product-r312-full", "release_class": "full",
             "dist_digest": manifest["dist_digest"],
+            "evaluated_at": datetime.now(timezone.utc).isoformat(),
+            "max_age_hours": 72,
             "full_prequal": {"cases": 291, "case_set_sha256": "f" * 64}}
     body = {k: v for k, v in gate.items() if k != "gate_digest"}
     gate["gate_digest"] = sha256_bytes(canonical_json(body).encode("utf-8"))
