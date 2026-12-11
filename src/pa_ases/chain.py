@@ -13,7 +13,7 @@ from .deliver import build_dist, install
 from .execution import Budget, Executor, read_dag
 from .pte_helpers import Ctx
 from .tasks import TaskContext, registry
-from .util import now_iso, read_json, sha256_bytes, write_json
+from .util import PaAsesError, now_iso, read_json, sha256_bytes, write_json
 
 THIN = ["SRC06:T-E2E", "SRC06:T-NEG", "SRC06:T-RAW",
         "SRC04:P0-01", "SRC04:P0-04", "SRC04:P0-24",
@@ -25,6 +25,14 @@ def run_thin_chain(root: Path, sources: dict | Path) -> dict:
     if isinstance(sources, (str, Path)):
         sources = read_json(Path(sources))
     if root.exists():
+        # ``chain --root <dir>`` used to delete whatever it named, before even
+        # validating the sources.  Only an empty directory or a previous
+        # chain output may be replaced.
+        if any(root.iterdir()) and not (root / "chain.json").is_file():
+            raise PaAsesError("ROOT_NOT_A_CHAIN_ROOT",
+                              f"--root 非空且不是先前的 chain 輸出，拒絕覆寫：{root}")
+        if len(root.resolve().parts) <= 1:
+            raise PaAsesError("TARGET_IS_DRIVE", f"--root 不得是磁碟根：{root}")
         shutil.rmtree(root)
     root.mkdir(parents=True)
     steps = []

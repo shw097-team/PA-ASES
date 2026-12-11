@@ -25,6 +25,17 @@ def test_all_skip_is_not_a_pass():
     assert out["verdict"] == "FAIL"
 
 
+def test_qualified_bindings_are_all_or_nothing():
+    full = {name: "x" for name in verify_all.QUALIFIED_BINDINGS}
+    assert verify_all.qualified_plan(full)["action"] == "run"
+    assert verify_all.qualified_plan({})["action"] == "skip"
+    partial = dict(full)
+    partial.pop("attempt")
+    plan = verify_all.qualified_plan(partial)
+    assert plan["action"] == "fail"
+    assert plan["missing"] == ["attempt"]
+
+
 def test_skip_plus_pass_is_pass():
     out = verify_all.combine([{"name": "a", "verdict": "PASS"},
                               {"name": "b", "verdict": "SKIP"}])

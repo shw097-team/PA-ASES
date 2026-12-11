@@ -89,3 +89,12 @@ def test_metamorphic_names_must_be_listed():
 def test_manifest_sha_must_match_qualification():
     out = jq.evaluate(packet(), qual(), manifest(), manifest_file_sha="9" * 64)
     assert out["checks"]["manifest_file_sha_matches_qualification"] is False
+
+
+def test_a_matching_prefix_is_not_a_matching_digest():
+    """12 shared hex characters used to bind the packet; it is 48 bits."""
+    forged = D[:12] + "9" * 52
+    out = jq.evaluate(packet(**{"RESULT-MANIFEST sha256": f"`{forged}`"}),
+                      qual(), manifest())
+    assert out["checks"]["row:result-manifest sha256"] is False
+    assert out["verdict"] == "FAIL"

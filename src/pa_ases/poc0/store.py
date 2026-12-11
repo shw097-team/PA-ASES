@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import threading
 import unicodedata
 from contextlib import contextmanager
 from pathlib import Path
@@ -65,6 +66,10 @@ class Store:
     def __init__(self, db_path: Path, store_id: str = "poc0"):
         self.db_path = Path(db_path)
         self.store_id = store_id
+        # The idempotency check and the insert are separated by the effect
+        # itself, so they need one lock; SQLite's INSERT OR IGNORE used to
+        # drop the loser's row while its effect had already landed.
+        self._idempotency_lock = threading.Lock()
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as cur:
             cur.executescript(SCHEMA)
@@ -393,21 +398,37 @@ class Store:
     def idempotent(self, scope: str, key: str | None, request_hash: str, fn):
         if not key:
             return fn()
-        with self.connect() as cur:
-            row = cur.execute(
-                "SELECT request_hash,response_json FROM idempotency WHERE scope=? AND key=?", (scope, key)
-            ).fetchone()
-        if row:
-            if row["request_hash"] != request_hash:
-                raise PaAsesError("IDEMPOTENCY_CONFLICT", "同一個請求識別碼但內容不同")
-            return json.loads(row["response_json"])
-        result = fn()
-        with self.connect() as cur:
-            cur.execute(
-                "INSERT OR IGNORE INTO idempotency(scope,key,request_hash,response_json,created_at) VALUES(?,?,?,?,?)",
-                (scope, key, request_hash, json.dumps(result, ensure_ascii=False), now_iso()),
-            )
-        return result
+        with self._idempotency_lock:
+            with self.connect() as cur:
+                row = cur.execute(
+                    "SELECT request_hash,response_json FROM idempotency WHERE scope=? AND key=?",
+                    (scope, key),
+                ).fetchone()
+            if row:
+                if row["request_hash"] != request_hash:
+                    raise PaAsesError("IDEMPOTENCY_CONFLICT", "同一個請求識別碼但內容不同")
+                return json.loads(row["response_json"])
+            result = fn()
+            try:
+                with self.connect() as cur:
+                    cur.execute(
+                        "INSERT INTO idempotency(scope,key,request_hash,response_json,created_at)"
+                        " VALUES(?,?,?,?,?)",
+                        (scope, key, request_hash,
+                         json.dumps(result, ensure_ascii=False), now_iso()),
+                    )
+            except sqlite3.IntegrityError:
+                # Another process won the race: never report success for an
+                # effect whose response is not the one the key now describes.
+                with self.connect() as cur:
+                    row = cur.execute(
+                        "SELECT request_hash,response_json FROM idempotency"
+                        " WHERE scope=? AND key=?", (scope, key)).fetchone()
+                if row and row["request_hash"] == request_hash:
+                    return json.loads(row["response_json"])
+                raise PaAsesError("IDEMPOTENCY_CONFLICT",
+                                  "同一個請求識別碼但內容不同") from None
+            return result
 
     def counts(self) -> dict:
         with self.connect() as cur:

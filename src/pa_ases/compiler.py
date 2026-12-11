@@ -128,6 +128,16 @@ def compile_bundle(sources_path: Path, out_dir: Path) -> dict:
         raise PaAsesError("MISSING_MEMBER", "缺少 DAG 切片")
     if not sources.get("requirements"):
         raise PaAsesError("MISSING_MEMBER", "缺少需求索引，不得產生四 PACK")
+    target_ref = sources.get("target_ref")
+    if not isinstance(target_ref, str) or not target_ref.strip():
+        # ``build_bundle`` refuses an empty target_ref, so a compile that
+        # defaulted it wrote a bundle it could never validate.
+        raise PaAsesError("INVALID_REFERENCE", "sources 缺少 target_ref")
+    out_dir = Path(out_dir)
+    if out_dir.exists() and any(out_dir.iterdir()):
+        # Overwriting a previous output leaves its extras (e.g. revision.json)
+        # in place and produces a tree the validator rejects.
+        raise PaAsesError("OUT_EXISTS", f"輸出路徑已存在且非空 {out_dir}")
     for turn in sources.get("turns") or []:
         if not turn.get("id") or not turn.get("text"):
             raise PaAsesError("INVALID_REFERENCE", "每個來源回合需有 id 與原文")
@@ -147,7 +157,7 @@ def compile_bundle(sources_path: Path, out_dir: Path) -> dict:
         mission_id=mission,
         revision=sources.get("revision", "v1"),
         base_ref=sources.get("base_ref", "empty-greenfield"),
-        target_ref=sources.get("target_ref", ""),
+        target_ref=target_ref,
         acceptance_ref=sources.get("acceptance_ref", "acceptance/cases.tsv"),
         scope_ref=sources.get("scope_ref", "scope:thin"),
         packs=packs,
@@ -157,6 +167,7 @@ def compile_bundle(sources_path: Path, out_dir: Path) -> dict:
                       __import__("json").dumps(discovery, ensure_ascii=False, indent=2) + "\n")],
         scope_state="HOLD" if discovery["missing"] else "OPEN",
     )
+    validate_bundle(out_dir)
     return {"bundle": bundle, "discovery": discovery, "out": str(out_dir)}
 
 
@@ -164,8 +175,19 @@ def revise(base_bundle_dir: Path, change: dict, out_dir: Path) -> dict:
     """Produce vN+1 from vN while keeping the vN bytes and affected cases visible."""
     base_bundle_dir = Path(base_bundle_dir)
     out_dir = Path(out_dir)
+    if not isinstance(change, dict):
+        raise PaAsesError("INVALID_REFERENCE", "REVISE 需要物件")
+    affected = change.get("affected_cases")
+    if (not isinstance(affected, list) or not affected
+            or any(not isinstance(c, str) or not c.strip() for c in affected)):
+        raise PaAsesError("INVALID_REFERENCE", "REVISE 需原因與受影響案例")
+    refs = change.get("source_refs", [])
+    if not isinstance(refs, list) or any(not isinstance(r, str) for r in refs):
+        raise PaAsesError("INVALID_REFERENCE", "REVISE source_refs 必須是字串清單")
     base = validate_bundle(base_bundle_dir)
     revision = change.get("revision") or (base["revision"] + "+rev")
+    if not isinstance(revision, str) or not revision.strip():
+        raise PaAsesError("INVALID_REFERENCE", "REVISE revision 必須是文字")
     from .util import PathGuard, sha256_bytes, write_json as wj, canonical_json
     # A revision may only tighten scope.  A base HOLD survives unless the
     # change explicitly resolves the base's missing items.
@@ -176,8 +198,8 @@ def revise(base_bundle_dir: Path, change: dict, out_dir: Path) -> dict:
         "base_revision": base["revision"],
         "new_revision": revision,
         "reason": change.get("reason", ""),
-        "affected_cases": change.get("affected_cases", []),
-        "source_refs": change.get("source_refs", []),
+        "affected_cases": affected,
+        "source_refs": refs,
         "resolution": change.get("resolution"),
         "missing": change.get("missing", []),
         "scope_state": "HOLD" if hold else change.get(
@@ -186,12 +208,23 @@ def revise(base_bundle_dir: Path, change: dict, out_dir: Path) -> dict:
     if not record["reason"] or not record["affected_cases"]:
         raise PaAsesError("INVALID_REFERENCE", "REVISE 需原因與受影響案例")
     base_paths = {item["path"] for item in base["files"]}
+    packs = change.get("packs") or {}
+    if not isinstance(packs, dict):
+        raise PaAsesError("INVALID_REFERENCE", "REVISE packs 必須是物件")
     replacements = {}
-    for rel, text in (change.get("packs") or {}).items():
+    for rel, text in packs.items():
+        if not isinstance(text, str):
+            raise PaAsesError("INVALID_REFERENCE", f"REVISE 成員必須是文字 {rel}")
         member = PathGuard.member_name(rel)
         if member not in base_paths:
             raise PaAsesError("UNEXPECTED_MEMBER",
                               f"REVISE 只能替換既有成員 {member}")
+        if not member.startswith("packs/"):
+            # The DAG, bundle metadata and the revision record are structural:
+            # replacing dag.tsv with an empty file used to delete every slice
+            # while the revision still validated and imported.
+            raise PaAsesError("REVISE_MEMBER_FORBIDDEN",
+                              f"REVISE 只能替換 packs/ 下的成員 {member}")
         replacements[member] = text
     if out_dir.exists():
         raise PaAsesError("OUT_EXISTS", f"輸出路徑已存在 {out_dir}")
@@ -203,39 +236,46 @@ def revise(base_bundle_dir: Path, change: dict, out_dir: Path) -> dict:
         raise PaAsesError("OUT_EXISTS", f"輸出路徑已存在 {out_dir}") from None
     except OSError as exc:
         raise PaAsesError("COPY_FAILED", str(exc)) from None
-    write_json(out_dir / "revision.json", record)
-    # rewrite bundle metadata (packs unchanged unless supplied)
-    for rel, text in replacements.items():
-        target = out_dir / rel
-        write_file_bytes(target, text.encode("utf-8"))
-    files = []
-    for item in base["files"]:
-        rel = item["path"]
-        # The new revision record replaces the base one.  Carrying the old
-        # entry and appending the new one lists revision.json twice, which
-        # validate_bundle refuses; a second REVISE is a normal operation.
-        if rel == "revision.json":
-            continue
-        data = read_file_bytes(out_dir / rel)
-        files.append({"path": rel, "role": item["role"], "sha256": sha256_bytes(data)})
-    rev_bytes = read_file_bytes(out_dir / "revision.json")
-    files.append({"path": "revision.json", "role": "revision",
-                  "sha256": sha256_bytes(rev_bytes)})
-    bundle = {
-        "schema_version": 1,
-        "mission_id": base["mission_id"],
-        "revision": revision,
-        "base_ref": base["bundle_digest"],
-        "target_ref": change.get("target_ref", base["target_ref"]),
-        "acceptance_ref": change.get("acceptance_ref", base["acceptance_ref"]),
-        "scope_ref": change.get("scope_ref", base["scope_ref"]),
-        "source_refs": base["source_refs"] + [{"turn": r, "role": "revision"} for r in record["source_refs"]],
-        "scope_state": record["scope_state"],
-        "files": files,
-        "created_at": now_iso(),
-    }
-    bundle["content_digest"] = content_digest(bundle)
-    bundle["bundle_digest"] = sha256_bytes(canonical_json(bundle).encode("utf-8"))
-    wj(out_dir / "bundle.json", bundle)
-    validate_bundle(out_dir)
+    try:
+        write_json(out_dir / "revision.json", record)
+        # rewrite bundle metadata (packs unchanged unless supplied)
+        for rel, text in replacements.items():
+            target = out_dir / rel
+            write_file_bytes(target, text.encode("utf-8"))
+        files = []
+        for item in base["files"]:
+            rel = item["path"]
+            # The new revision record replaces the base one.  Carrying the old
+            # entry and appending the new one lists revision.json twice, which
+            # validate_bundle refuses; a second REVISE is a normal operation.
+            if rel == "revision.json":
+                continue
+            data = read_file_bytes(out_dir / rel)
+            files.append({"path": rel, "role": item["role"], "sha256": sha256_bytes(data)})
+        rev_bytes = read_file_bytes(out_dir / "revision.json")
+        files.append({"path": "revision.json", "role": "revision",
+                      "sha256": sha256_bytes(rev_bytes)})
+        bundle = {
+            "schema_version": 1,
+            "mission_id": base["mission_id"],
+            "revision": revision,
+            "base_ref": base["bundle_digest"],
+            "target_ref": change.get("target_ref", base["target_ref"]),
+            "acceptance_ref": change.get("acceptance_ref", base["acceptance_ref"]),
+            "scope_ref": change.get("scope_ref", base["scope_ref"]),
+            "source_refs": base["source_refs"] + [{"turn": r, "role": "revision"} for r in record["source_refs"]],
+            "scope_state": record["scope_state"],
+            "files": files,
+            "created_at": now_iso(),
+        }
+        bundle["content_digest"] = content_digest(bundle)
+        bundle["bundle_digest"] = sha256_bytes(canonical_json(bundle).encode("utf-8"))
+        wj(out_dir / "bundle.json", bundle)
+        validate_bundle(out_dir)
+    except BaseException:
+        # Never leave a half-written directory that advertises the base
+        # revision but describes a new one, and that blocks every retry with
+        # OUT_EXISTS.
+        shutil.rmtree(out_dir, ignore_errors=True)
+        raise
     return {"bundle": bundle, "revision_record": record}

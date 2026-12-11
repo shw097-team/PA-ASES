@@ -91,6 +91,13 @@ def evaluate(proposal: dict, live: dict | None = None,
 
     if live is None:
         problems.append("LIVE_NOT_CHECKED")
+    elif (not isinstance(live, dict) or not isinstance(live.get("rules"), list)
+          or not live.get("rules")
+          or any(not isinstance(r, dict) or not isinstance(r.get("type"), str)
+                 for r in live.get("rules"))):
+        # An empty or truncated live dump makes every "no downgrade" comparison
+        # vacuous; it used to PASS and still report live_checked=true.
+        problems.append("LIVE_UNUSABLE")
     else:
         live_by_type = {str(r.get("type")): r for r in (live.get("rules") or [])
                         if isinstance(r, dict)}

@@ -6,7 +6,12 @@ verdicts.  Optional checks (guide/dist, platform required check) are reported as
 SKIP when their inputs are absent, never as PASS.
 
   python verify_all.py --base C:/Projects/.../PA-ASES-NATIVE-CONSTRUCTION \
-         [--dist <built dist>] [--ruleset r.json --check c.json --subject <sha>]
+         [--dist <built dist>] \
+         [--ruleset r.json --check c.json --subject <sha> --scope <full> \
+          --cases <n> --repo <owner/name> --run <id> --attempt <n>]
+
+The qualified check needs every binding it verifies; supplying only part of
+them is a FAIL, not a SKIP, because the caller clearly meant to check it.
 """
 import argparse
 import hashlib
@@ -34,6 +39,21 @@ def combine(results):
     ok = bool(ran) and not failed
     return {"checks": results, "ran": len(ran), "failed": failed,
             "verdict": "PASS" if ok else "FAIL"}
+
+
+QUALIFIED_BINDINGS = ("ruleset", "check", "subject", "scope", "cases",
+                      "repo", "run", "attempt")
+
+
+def qualified_plan(supplied: dict) -> dict:
+    """Run / skip / fail for the qualified check, never a silent partial pass."""
+    have = [name for name in QUALIFIED_BINDINGS if supplied.get(name)]
+    if not have:
+        return {"action": "skip", "missing": []}
+    if len(have) != len(QUALIFIED_BINDINGS):
+        missing = sorted(set(QUALIFIED_BINDINGS) - set(have))
+        return {"action": "fail", "missing": missing}
+    return {"action": "run", "missing": []}
 
 
 def run(name, cmd, out, tmp):
@@ -72,6 +92,11 @@ def main():
     ap.add_argument("--ruleset", default="")
     ap.add_argument("--check", default="")
     ap.add_argument("--subject", default="")
+    ap.add_argument("--scope", default="")
+    ap.add_argument("--cases", default="")
+    ap.add_argument("--repo", default="")
+    ap.add_argument("--run", default="")
+    ap.add_argument("--attempt", default="")
     ap.add_argument("--manifest", default="")
     ap.add_argument("--manifest-sha256", default="")
     ap.add_argument("--artifact-zip", default="")
@@ -124,7 +149,15 @@ def main():
         if args.dist:
             guide_cmd += ["--dist", args.dist]
         results.append(run("guide", guide_cmd, tmp / "guide.json", tmp))
-        if args.ruleset and args.check and args.subject:
+        plan = qualified_plan({"ruleset": args.ruleset, "check": args.check,
+                               "subject": args.subject, "scope": args.scope,
+                               "cases": args.cases, "repo": args.repo,
+                               "run": args.run, "attempt": args.attempt})
+        if plan["action"] == "fail":
+            results.append({"name": "qualified", "verdict": "FAIL",
+                            "detail": "incomplete qualified bindings: "
+                                      + ", ".join(plan["missing"])})
+        elif plan["action"] == "run":
             manifest_sha = args.manifest_sha256
             if not manifest_sha and args.manifest:
                 manifest_path = Path(args.manifest)
@@ -136,12 +169,17 @@ def main():
                 results.append(run("qualified", [py, str(tools / "qualified_check.py"), "verify",
                                                  "--check", args.check, "--ruleset", args.ruleset,
                                                  "--subject", args.subject,
+                                                 "--scope", args.scope,
+                                                 "--cases", args.cases,
+                                                 "--repo", args.repo,
+                                                 "--run", args.run,
+                                                 "--attempt", args.attempt,
                                                  "--manifest-sha256", manifest_sha,
                                                  "--out", str(tmp / "qual.json")],
                                    tmp / "qual.json", tmp))
         else:
             results.append({"name": "qualified", "verdict": "SKIP",
-                            "detail": "ruleset/check/subject not supplied"})
+                            "detail": "ruleset/check/subject/bindings not supplied"})
         artifact = (Path(args.artifact_zip) if args.artifact_zip
                     else evidence / "promotion-226-r2" / "product-subject-47958454241.zip")
         if args.raw_dir and artifact.is_file():

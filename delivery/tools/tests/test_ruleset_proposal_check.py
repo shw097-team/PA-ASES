@@ -90,6 +90,14 @@ def test_live_readback_is_required():
     assert out["verdict"] == "REFUSE"
 
 
+def test_an_empty_live_dump_cannot_pass():
+    """No live rules means nothing to preserve; that is not a pass."""
+    for live in ({}, {"rules": []}, {"rules": [{}]}, {"rules": ["deletion"]}):
+        out = rc.evaluate(proposal(), live, app_id=APP)
+        assert out["verdict"] == "REFUSE", live
+        assert "LIVE_UNUSABLE" in out["problems"], live
+
+
 def test_missing_required_rule_refused():
     bad = proposal()
     bad["rules"] = [r for r in bad["rules"] if r["type"] != "required_status_checks"]

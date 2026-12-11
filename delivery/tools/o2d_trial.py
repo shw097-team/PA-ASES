@@ -13,6 +13,7 @@ NOT_MEASURED and blocks an OVE verdict.
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 
 METRICS = ["outcome_success_rate", "false_completion_rate", "intent_drift",
@@ -21,6 +22,12 @@ METRICS = ["outcome_success_rate", "false_completion_rate", "intent_drift",
            "wall_clock_duration", "integration_overhead", "evidence_completeness"]
 LANES = ["A", "B-core", "B-qualified"]
 RUNS = 3
+
+
+def _measured_number(value) -> bool:
+    """A metric is a finite real number.  ``bool`` is an ``int``, not a measure."""
+    return (isinstance(value, (int, float)) and not isinstance(value, bool)
+            and math.isfinite(value))
 
 
 def digest(obj):
@@ -58,7 +65,7 @@ def record(registry, result):
     if sorted(metrics) != sorted(METRICS):
         problems.append("METRICS_INCOMPLETE")
     for k, v in metrics.items():
-        if v != "NOT_MEASURED" and not isinstance(v, (int, float)):
+        if v != "NOT_MEASURED" and not _measured_number(v):
             problems.append(f"METRIC_TYPE:{k}")
     if not result.get("raw_refs"):
         problems.append("RAW_REFS_MISSING")
@@ -80,7 +87,7 @@ def report(registry):
         lane_trials = [t for t in trials if t["lane"] == lane]
         complete = [m for m in METRICS
                     if len(lane_trials) == RUNS
-                    and all(isinstance((t["metrics"] or {}).get(m), (int, float))
+                    and all(_measured_number((t["metrics"] or {}).get(m))
                             for t in lane_trials)]
         per_lane[lane] = {
             "runs": len(lane_trials),
@@ -98,7 +105,7 @@ def report(registry):
     measured, not_measured = {}, []
     for metric in METRICS:
         values = [t["metrics"].get(metric) for t in trials]
-        if len(values) < len(LANES) * RUNS or any(v == "NOT_MEASURED" or not isinstance(v, (int, float))
+        if len(values) < len(LANES) * RUNS or any(v == "NOT_MEASURED" or not _measured_number(v)
                                                   for v in values):
             not_measured.append(metric)
         else:

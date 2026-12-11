@@ -84,8 +84,10 @@ def evaluate(text, qualification, manifest, manifest_file_sha=None, receipt=None
         if key in ("exact set", "product_subject checks"):
             checks[f"row:{key}"] = first_num(value) == expected
         elif key.endswith("sha256"):
+            # A 12-hex prefix is 48 bits, not a binding: the packet an
+            # independent signer reads must carry the whole digest.
             checks[f"row:{key}"] = bool(first_sha(value)) and expected is not None \
-                and str(first_sha(value)).startswith(str(expected)[:12])
+                and str(first_sha(value)).lower() == str(expected).lower()
         elif key == "protected run":
             checks[f"row:{key}"] = first_num(value) == int(expected)
         else:

@@ -61,9 +61,12 @@ def evaluate(root: Path, revision: Path) -> dict:
         bool(sources) and not missing and not mismatch,
         {"missing": missing[:5], "mismatch": mismatch[:5], "count": len(sources)})
 
+    ledgers = ("turns.tsv", "requirements.tsv", "unit-sources.tsv",
+               "decisions-and-registries.tsv")
+    missing_ledgers = [name for name in ledgers if not (gov / name).is_file()]
+    add("every_ledger_present", not missing_ledgers, missing_ledgers)
     unknowns = {}
-    for name in ("turns.tsv", "requirements.tsv", "unit-sources.tsv",
-                 "decisions-and-registries.tsv"):
+    for name in ledgers:
         rows = read_tsv(gov / name)
         if not rows:
             continue

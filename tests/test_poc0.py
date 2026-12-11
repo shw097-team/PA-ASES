@@ -380,6 +380,32 @@ def test_p0_49_regression_after_change(store):
     assert len(store.list_documents()) == 1
 
 
+def test_concurrent_conflicting_idempotency_applies_one_effect(tmp_path):
+    """Two threads, same key, different bodies: one effect, one conflict."""
+    store = Store(tmp_path / "s.db")
+    applied, results, errors = [], [], []
+    start = threading.Barrier(2)
+
+    def worker(tag, request_hash):
+        start.wait(timeout=10)
+        try:
+            results.append(store.idempotent(
+                "svc", "K1", request_hash,
+                lambda: (applied.append(tag) or {"by": tag})))
+        except PaAsesError as exc:
+            errors.append(exc.code)
+
+    threads = [threading.Thread(target=worker, args=("A", "hash-a")),
+               threading.Thread(target=worker, args=("B", "hash-b"))]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(timeout=20)
+    assert applied in (["A"], ["B"]), applied
+    assert len(results) == 1
+    assert errors == ["IDEMPOTENCY_CONFLICT"]
+
+
 def test_p0_50_delivery_recoverable(tmp_path):
     db = tmp_path / "s.db"
     Store(db).create_document(content=A, file_name="a.txt", title="臺北")

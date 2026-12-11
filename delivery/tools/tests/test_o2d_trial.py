@@ -80,3 +80,24 @@ def test_report_not_measured_for_one_nm_metric():
     out = o2d.report(reg)
     assert out["verdict"] == "NOT_MEASURED"
     assert "human_interventions" in out["not_measured"]
+
+
+def test_booleans_and_non_finite_numbers_are_not_measurements():
+    reg = o2d.freeze(protocol())
+    with pytest.raises(SystemExit):
+        o2d.record(reg, result(value=True))
+    reg2 = o2d.freeze(protocol())
+    with pytest.raises(SystemExit):
+        o2d.record(reg2, result(value=float("nan")))
+
+
+def test_report_does_not_count_booleans_even_if_recorded_directly():
+    reg = o2d.freeze(protocol())
+    for lane in o2d.LANES:
+        for run in (1, 2, 3):
+            r = result(lane, run)
+            r["metrics"] = {m: True for m in o2d.METRICS}
+            reg["trials"].append(r)
+    out = o2d.report(reg)
+    assert out["verdict"] == "NOT_MEASURED"
+    assert out["measured_metrics"] == []

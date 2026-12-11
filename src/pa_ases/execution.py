@@ -39,6 +39,10 @@ def read_dag(path: Path) -> list[dict]:
             raise PaAsesError("SCHEMA_UNSUPPORTED", f"DAG 任務重複 {row['task_id']}")
         rows.append(row)
     ids = {r["task_id"] for r in rows}
+    if not rows:
+        # A DAG with no tasks is not a completed build; it used to execute as
+        # COMPLETE with zero results.
+        raise PaAsesError("DAG_EMPTY", "DAG 沒有任何任務")
     for row in rows:
         for dep in row["depends_on"]:
             if dep not in ids:

@@ -261,6 +261,69 @@ def test_dag_rejects_cycles(tmp_path):
         read_dag(p)
 
 
+def test_dag_refuses_an_empty_task_set(tmp_path):
+    p = tmp_path / "d.tsv"
+    p.write_text("task_id\tdepends_on\n", encoding="utf-8")
+    with pytest.raises(PaAsesError) as exc:
+        read_dag(p)
+    assert exc.value.code == "DAG_EMPTY"
+
+
+def test_compile_requires_a_target_ref(tmp_path):
+    data = sources()
+    data.pop("target_ref")
+    out = tmp_path / "v"
+    with pytest.raises(PaAsesError) as exc:
+        compile_bundle(write_sources(tmp_path, data), out)
+    assert exc.value.code == "INVALID_REFERENCE"
+    assert not out.exists()
+
+
+def test_compile_refuses_a_non_empty_output(tmp_path):
+    out = tmp_path / "v"
+    out.mkdir()
+    (out / "stale.txt").write_text("keep", encoding="utf-8")
+    with pytest.raises(PaAsesError) as exc:
+        compile_bundle(write_sources(tmp_path), out)
+    assert exc.value.code == "OUT_EXISTS"
+    assert (out / "stale.txt").read_text(encoding="utf-8") == "keep"
+
+
+def test_revise_cannot_replace_the_dag(tmp_path):
+    base = tmp_path / "v1"
+    compile_bundle(write_sources(tmp_path), base)
+    with pytest.raises(PaAsesError) as exc:
+        revise(base, {"reason": "r", "affected_cases": ["SRC04:P0-01"],
+                      "packs": {"dag.tsv": "task_id\tdepends_on\twrite_scope\texpected\n"}},
+               tmp_path / "v2")
+    assert exc.value.code == "REVISE_MEMBER_FORBIDDEN"
+    assert not (tmp_path / "v2").exists()
+
+
+def test_revise_bad_pack_type_is_named_and_leaves_no_directory(tmp_path):
+    base = tmp_path / "v1"
+    compile_bundle(write_sources(tmp_path), base)
+    bundle = json.loads((base / "bundle.json").read_text(encoding="utf-8"))
+    pack = next(f["path"] for f in bundle["files"] if f["path"].startswith("packs/"))
+    out = tmp_path / "v2"
+    with pytest.raises(PaAsesError) as exc:
+        revise(base, {"reason": "r", "affected_cases": ["SRC04:P0-01"],
+                      "packs": {pack: {"not": "text"}}}, out)
+    assert exc.value.code == "INVALID_REFERENCE"
+    assert not out.exists()
+
+
+def test_chain_refuses_a_directory_that_is_not_a_chain_root(tmp_path):
+    root = tmp_path / "root"
+    root.mkdir()
+    note = root / "notes.txt"
+    note.write_text("user data", encoding="utf-8")
+    with pytest.raises(PaAsesError) as exc:
+        run_thin_chain(root, sources())
+    assert exc.value.code == "ROOT_NOT_A_CHAIN_ROOT"
+    assert note.read_text(encoding="utf-8") == "user data"
+
+
 def test_executor_stops_and_resumes_without_redo(tmp_path):
     p = tmp_path / "d.tsv"
     p.write_text("task_id\tdepends_on\nA\t\nB\tA\n", encoding="utf-8")

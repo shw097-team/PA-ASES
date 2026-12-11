@@ -27,6 +27,8 @@ def build(tmp_path, tamper=False, unknown_id=False):
         ("REQ-002\tt\tSRC09:L1\n" if unknown_id else ""), encoding="utf-8")
     (gov / "unit-sources.tsv").write_text(
         "unit\tpack\tsource_designators\n01.1\tblueprint/pack.md\tSRC01\n", encoding="utf-8")
+    (gov / "decisions-and-registries.tsv").write_text(
+        "id\tsource\nD1\tSRC01\n", encoding="utf-8")
     (rev / "blueprint").mkdir()
     (rev / "blueprint" / "pack.md").write_text("# pack\n", encoding="utf-8")
     if tamper:
@@ -61,3 +63,11 @@ def test_missing_pack_is_caught(tmp_path):
     (rev / "blueprint" / "pack.md").unlink()
     out = gss.evaluate(root, rev)
     assert "unit_rows_point_at_existing_packs" in flunk(out)
+
+
+def test_a_missing_ledger_cannot_pass_by_being_skipped(tmp_path):
+    root, rev = build(tmp_path)
+    (rev / "governance" / "turns.tsv").unlink()
+    out = gss.evaluate(root, rev)
+    assert out["verdict"] == "FAIL"
+    assert "every_ledger_present" in flunk(out)

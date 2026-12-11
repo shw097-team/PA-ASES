@@ -103,7 +103,10 @@ def scan_doc(name, text, truth, allowed, strict_runs, strict_counts=True):
         if strict_counts:
             for mm in COUNTS_RE.finditer(line):
                 v = int(mm.group(1))
-                if v not in (int(truth["executed"]), 291):
+                # The denominator is not an acceptable numerator: while 65
+                # cases remain, "291/291 executed" is exactly the drift this
+                # checker exists to catch.
+                if v != int(truth["executed"]):
                     findings.append({"doc": name, "issue": "EXECUTED_COUNT", "value": v,
                                      "expected": truth["executed"],
                                      "line": line.strip()[:90]})
