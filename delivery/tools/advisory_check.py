@@ -24,7 +24,8 @@ def sha(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def check(*, docket, cases_path, contract, evidence_root) -> dict:
+def check(*, docket, cases_path, contract, evidence_root,
+          docket_sha256=None, cases_sha256=None, contract_sha256=None) -> dict:
     problems = []
     with Path(cases_path).open(encoding="utf-8-sig", newline="") as fh:
         authority = {r["case_id"].strip() for r in csv.DictReader(fh, delimiter="\t")}
@@ -67,6 +68,11 @@ def check(*, docket, cases_path, contract, evidence_root) -> dict:
         "cases": len(rows),
         "adjudicated_set": len(adjudicated),
         "problems": problems,
+        "inputs": {
+            "docket_sha256": docket_sha256,
+            "cases_sha256": cases_sha256,
+            "contract_sha256": contract_sha256,
+        },
         "note": "Checks the docket's own claims; it never turns an advisory row into a PASS.",
     }
 
@@ -82,7 +88,10 @@ def main(argv=None) -> int:
     out = check(docket=json.loads(Path(a.docket).read_text(encoding="utf-8")),
                 cases_path=Path(a.cases),
                 contract=json.loads(Path(a.contract).read_text(encoding="utf-8")),
-                evidence_root=Path(a.evidence_root))
+                evidence_root=Path(a.evidence_root),
+                docket_sha256=sha(Path(a.docket)),
+                cases_sha256=sha(Path(a.cases)),
+                contract_sha256=sha(Path(a.contract)))
     if a.out:
         Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                                encoding="utf-8", newline="\n")
