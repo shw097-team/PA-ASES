@@ -57,6 +57,8 @@ def record():
 def default_ruleset():
     return {
         "id": 28904758, "enforcement": "active", "bypass_actors": [],
+        "target": "branch",
+        "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH"], "exclude": []}},
         "rules": [
             {"type": "pull_request"},
             {"type": "non_fast_forward"},
@@ -83,6 +85,7 @@ def default_checks():
 
 class Fake:
     def __init__(self, main=MAIN, ruleset=None, ancestor=True, pr_number=42, head=CAND,
+                 base="main",
                  mergeable=True, merge_sha=MERGE, tree=TREE, candidate_tree=TREE,
                  checks=None, main_after=None, merge_raises=False,
                  readback_raises=False):
@@ -91,6 +94,7 @@ class Fake:
         self.ancestor = ancestor
         self.pr_number = pr_number
         self.head = head
+        self.base = base
         self.mergeable = mergeable
         self.merge_sha = merge_sha
         self.tree = tree
@@ -125,7 +129,8 @@ class Fake:
         return 7
 
     def get_pr(self, number):
-        return {"head_sha": self.head, "mergeable": self.mergeable, "state": "open"}
+        return {"head_sha": self.head, "base": self.base,
+                "mergeable": self.mergeable, "state": "open"}
 
     def merge_pr(self, number, method, expected_head):
         assert method == "merge"
@@ -345,3 +350,20 @@ def test_refuses_missing_or_wrong_policy_pin():
                   policy_pin="0" * 64)
     assert wrong["verdict"] == "REFUSED"
     assert "POLICY_PIN_MISMATCH" in wrong["reasons"]
+
+
+def test_pr_retargeted_away_from_main_is_refused():
+    res = run(client=Fake(base="release"))
+    assert res["verdict"] == "REFUSED"
+    assert res["stage"] == "pr_base"
+    assert "PR_BASE_NOT_MAIN" in res["reasons"]
+
+
+def test_ruleset_that_does_not_cover_main_is_refused():
+    rs = default_ruleset()
+    rs["conditions"] = {"ref_name": {"include": ["refs/heads/candidate-*"],
+                                     "exclude": []}}
+    res = run(client=Fake(ruleset=rs))
+    assert res["verdict"] == "REFUSED"
+    assert res["stage"] == "ruleset"
+    assert "RULESET_NOT_APPLICABLE_TO_MAIN" in res["reasons"]

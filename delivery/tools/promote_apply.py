@@ -54,6 +54,14 @@ def apply(record: dict, client, now: str | None = None,
         return {"verdict": "REFUSED", "stage": "ruleset", "reasons": ["PR_RULE_NOT_FOUND_LIVE"]}
     if ruleset.get("id") != record["ruleset"].get("id"):
         return {"verdict": "REFUSED", "stage": "ruleset", "reasons": ["RULESET_ID_MISMATCH_LIVE"]}
+    conditions = ((ruleset.get("conditions") or {}).get("ref_name") or {})
+    includes = conditions.get("include") or []
+    excludes = conditions.get("exclude") or []
+    applies_to_main = ("refs/heads/main" in includes or "~DEFAULT_BRANCH" in includes) \
+        and "refs/heads/main" not in excludes
+    if ruleset.get("target") not in (None, "branch") or not applies_to_main:
+        return {"verdict": "REFUSED", "stage": "ruleset",
+                "reasons": ["RULESET_NOT_APPLICABLE_TO_MAIN"]}
 
     # The required check must be both enforced by a live required_status_checks
     # rule and actually reported success on the exact candidate by the pinned
@@ -125,6 +133,10 @@ def apply(record: dict, client, now: str | None = None,
     if pr.get("head_sha") != candidate:
         return {"verdict": "REFUSED", "stage": "pr_head", "reasons": ["PR_HEAD_MISMATCH"],
                 "pr": pr_number, "head": pr.get("head_sha")}
+    if pr.get("base") != "main":
+        return {"verdict": "REFUSED", "stage": "pr_base",
+                "reasons": ["PR_BASE_NOT_MAIN"], "pr": pr_number,
+                "base": pr.get("base")}
     if pr.get("mergeable") is False:
         return {"verdict": "REFUSED", "stage": "pr_state", "reasons": ["PR_NOT_MERGEABLE"], "pr": pr_number}
 
@@ -224,7 +236,9 @@ class GitHubClient:
 
     def get_pr(self, number: int) -> dict:
         pr = self._call("GET", f"/repos/{self._repo}/pulls/{number}")
-        return {"head_sha": pr["head"]["sha"], "mergeable": pr.get("mergeable"), "state": pr.get("state")}
+        return {"head_sha": pr["head"]["sha"],
+                "base": (pr.get("base") or {}).get("ref"),
+                "mergeable": pr.get("mergeable"), "state": pr.get("state")}
 
     def merge_pr(self, number: int, method: str, expected_head: str) -> str:
         res = self._call("PUT", f"/repos/{self._repo}/pulls/{number}/merge",
