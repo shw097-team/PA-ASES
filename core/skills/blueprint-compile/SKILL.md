@@ -18,6 +18,12 @@ Owner 在 Chat 描述成果、禁區、可接受程度，或要修改既有藍�
   先選 A 後拒 A 的兩輪都要保留，記 `supersedes`。AI 建議不得升為 Owner 明示。
 - **COMPILE**：輸出四 PACK（意圖、領域、架構、施工驗收）＋ `dag.tsv` ＋ `bundle.json`。
   只投影 OpenSpec `spec.md` / `tasks.md`，不得另創第二份行為規格。
+  **檔名固定如下**（接收端的 `chat_bundle.py` 與匯入器以此為準；換名字會被
+  `missing packs` 拒絕）：
+  - `packs/01-intent-outcomes.md`
+  - `packs/02-domain-requirements.md`
+  - `packs/03-architecture-contracts.md`
+  - `packs/04-implementation-verification.md`
 - **REVISE**：讀舊 bundle digest，記變更理由與受影響案例，產生 vN+1；舊版保留不動。
 
 ## 產出（可跑 Python 的宿主優先）
