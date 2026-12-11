@@ -15,7 +15,9 @@ import argparse
 import csv
 import hashlib
 import json
+import shutil
 import sys
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -77,10 +79,19 @@ def main(argv=None) -> int:
                         "note": "CONTROL FIXTURE — approval synthesized, never authority"}
 
     gates_doc = {"gates": [{"gate": g, "class": "CONTROL"} for g in GATES]}
+    # The gate now verifies every evidence ref, so the control ships real
+    # bytes instead of the fictional name it used to point at.
+    ev_dir = Path(tempfile.mkdtemp(prefix="phase-chain-control-"))
+    (ev_dir / "control.json").write_text(
+        json.dumps({"control": "phase-chain", "subject": a.subject}),
+        encoding="utf-8")
+    control_ref = {"ref": "control.json", "abs": str(ev_dir / "control.json"),
+                   "sha256": hashlib.sha256(
+                       (ev_dir / "control.json").read_bytes()).hexdigest()}
     signoff = {"gates": {g: {"verdict": "PASS", "signer": PRINCIPAL,
                              "subject": a.subject,
                              "signed_at": (now - timedelta(minutes=5)).isoformat(),
-                             "evidence": ["CONTROL:phase-chain"]} for g in GATES}}
+                             "evidence": [control_ref]} for g in GATES}}
     details = {cid: "ACCEPTED" for cid in case_ids}
 
     pre_doc = {
@@ -193,6 +204,7 @@ def main(argv=None) -> int:
     }
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                            encoding="utf-8", newline="\n")
+    shutil.rmtree(ev_dir, ignore_errors=True)
     print(json.dumps({k: v.get("verdict") or v.get("conclusion") or v
                       for k, v in out["stages"].items()}, ensure_ascii=False))
     ok = (pre["verdict"] == "PREFLIGHT_READY" and gate["verdict"] == "ADMIT"

@@ -2,6 +2,7 @@
 import hashlib
 import json
 import sys
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -19,6 +20,16 @@ HARNESS_IDS = list(CASES)[:7]
 ADJ_IDS = list(CASES)[7:]
 POLICY = {"kind": "PAASES_RELEASE_POLICY", "maker": "maker-pa-ases",
           "max_age_hours": 72, "trusted_principals": [REVIEWER]}
+# A PASS merge is a claim about observed bytes, so the default records carry a
+# real observation file under a real root.
+OBS_ROOT = Path(tempfile.mkdtemp(prefix="adj-merge-obs-"))
+
+
+def obs_for(cid):
+    path = OBS_ROOT / f"{cid}.json"
+    if not path.exists():
+        path.write_text(json.dumps({"ok": True, "case": cid}), encoding="utf-8")
+    return path
 
 
 def harness(**over):
@@ -29,12 +40,16 @@ def harness(**over):
 
 
 def record(cid, **over):
+    obs = obs_for(cid)
     doc = {"case_id": cid, "subject": SUBJECT, "tree": TREE,
            "kind": ar.KIND,
            "expected_sha256": ar.sha_text(CASES[cid]),
            "verdict": "PASS", "signer": REVIEWER,
            "signed_at": (NOW - timedelta(hours=1)).isoformat(),
-           "procedure": "host-trigger:run", "observation_sha256": "a" * 64}
+           "procedure": "host-trigger:run",
+           "observation_ref": f"{cid}.json",
+           "observation_sha256": ar.sha_file(obs),
+           "observation_bytes": obs.stat().st_size}
     doc.update(over)
     doc["record_sha256"] = ar._record_digest(doc)
     return doc
@@ -44,7 +59,8 @@ def merge(records=None, h=None, **over):
     args = {"expected": CASES, "harness_manifest": h or harness(),
             "adjudications": records if records is not None
             else [record(c) for c in ADJ_IDS],
-            "policy": POLICY, "subject": SUBJECT, "tree": TREE, "now": NOW}
+            "policy": POLICY, "subject": SUBJECT, "tree": TREE, "now": NOW,
+            "observation_root": OBS_ROOT}
     args.update(over)
     return am.merge(**args)
 
@@ -204,8 +220,10 @@ def test_record_written_by_the_record_tool_is_accepted(tmp_path):
     Each tool's own suite is green while they disagree on the digest field
     name; only a real cross-tool record exposes it.
     """
-    obs = tmp_path / "obs.json"
-    obs.write_text('{"ok": true}', encoding="utf-8")
+    # Built without a root, so the ref is the bare file name: it has to live
+    # under the root the merge verifies against.
+    obs = OBS_ROOT / "record-tool-obs.json"
+    obs.write_text('{"ok": true, "case": "tool"}', encoding="utf-8")
     real = ar.build_record(
         expected=CASES, case_id=ADJ_IDS[0], subject=SUBJECT, tree=TREE,
         observation=obs, procedure="host-trigger:run", verdict="PASS",
@@ -328,7 +346,7 @@ def real_records(tmp_path):
     records = []
     for i, cid in enumerate(ADJ_IDS):
         obs = obs_dir / f"obs-{i}.json"
-        obs.write_text('{"ok": true}', encoding="utf-8")
+        obs.write_text(json.dumps({"ok": True, "case": cid}), encoding="utf-8")
         records.append(ar.build_record(
             expected=CASES, case_id=cid, subject=SUBJECT, tree=TREE,
             observation=obs, procedure="host-trigger:run", verdict="PASS",
@@ -346,7 +364,10 @@ def test_merge_checks_observation_bytes_when_a_root_is_given(tmp_path):
 def test_changed_observation_bytes_fail_the_merge(tmp_path):
     obs_dir, records = real_records(tmp_path)
     # Same length, different content: only a digest check can catch it.
-    (obs_dir / "obs-0.json").write_text('{"ok": fals}', encoding="utf-8")
+    original = (obs_dir / "obs-0.json").read_text(encoding="utf-8")
+    mutated = original.replace(ADJ_IDS[0], ADJ_IDS[1])
+    assert len(mutated) == len(original) and mutated != original
+    (obs_dir / "obs-0.json").write_text(mutated, encoding="utf-8")
     out = merge(records=records, observation_root=obs_dir)
     assert "OBSERVATION_DIGEST_MISMATCH" in codes(out)
     assert out["verdict"] == "FAIL"
@@ -375,9 +396,31 @@ def test_ref_cannot_escape_the_observation_root(tmp_path):
     assert "OBSERVATION_PATH_ESCAPE" in codes(out)
 
 
-def test_without_a_root_the_merge_keeps_the_old_behaviour():
-    out = merge()
-    assert out["verdict"] == "PASS", out["problems"]
+def test_without_a_root_the_merge_refuses_rather_than_guessing():
+    """'No root' used to mean 'no opinion' and still read PASS (F-R35-02)."""
+    out = merge(observation_root=None)
+    assert out["verdict"] == "FAIL"
+    assert "OBSERVATION_ROOT_REQUIRED" in codes(out)
+
+
+def test_one_observation_blob_cannot_underwrite_two_cases():
+    records = [record(c) for c in ADJ_IDS]
+    shared = ar.sha_file(obs_for(ADJ_IDS[0]))
+    records[1]["observation_sha256"] = shared
+    records[1]["record_sha256"] = ar._record_digest(records[1])
+    out = merge(records=records)
+    assert "OBSERVATION_REUSED_ACROSS_CASES" in codes(out)
+    assert out["verdict"] == "FAIL"
+
+
+def test_future_dated_record_is_refused():
+    ahead = (NOW + timedelta(days=30)).isoformat()
+    records = [record(c) for c in ADJ_IDS]
+    records[0]["signed_at"] = ahead
+    records[0]["record_sha256"] = ar._record_digest(records[0])
+    out = merge(records=records)
+    assert "FUTURE_TIMESTAMP" in codes(out)
+    assert out["verdict"] == "FAIL"
 
 
 def test_missing_maker_cannot_admit_its_own_name():

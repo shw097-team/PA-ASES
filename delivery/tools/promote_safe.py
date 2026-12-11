@@ -28,6 +28,10 @@ HEX64 = re.compile(r"^[0-9a-f]{64}$")
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 EXACT_SCOPE = re.compile(r"^product-[a-z0-9][a-z0-9._-]*$")
 SAFE_METHODS = {"protected-workflow-pr-merge", "approved-fast-forward"}
+# CTRL01:G10 binds the promotion to the artifacts of the run it describes.
+# Naming the frozen set means a record cannot omit one of them (or rename it)
+# and still read as ready.
+REQUIRED_ARTIFACTS = ("candidate-result", "product-subject", "attested-result")
 
 
 def _hex(value, length, field, reasons):
@@ -134,10 +138,17 @@ def verify(doc: dict, release_gate: dict | None = None,
             if got != exact_digest:
                 reasons.append("CASE_SET_NOT_FROZEN")
 
-    for name, value in (doc.get("artifacts") or {}).items():
-        _hex(value, 64, f"artifact_{name}", reasons)
-    if not doc.get("artifacts"):
+    artifacts = doc.get("artifacts") or {}
+    if not artifacts:
         reasons.append("ARTIFACTS_MISSING")
+    elif not isinstance(artifacts, dict):
+        reasons.append("ARTIFACTS_MALFORMED")
+    else:
+        for name, value in artifacts.items():
+            _hex(value, 64, f"artifact_{name}", reasons)
+        for name in REQUIRED_ARTIFACTS:
+            if name not in artifacts:
+                reasons.append(f"ARTIFACT_MISSING:{name}")
 
     ruleset = doc.get("ruleset") or {}
     if ruleset.get("enforcement") != "active":

@@ -140,12 +140,17 @@ def probe_t_pin(w: Path):
 def probe_t22(w: Path):
     gates = ["SRC04:T22", "SRC05:G8"]
     policy = {**FIXTURE_POLICY, "required_gates": gates}
+    out = []
+    w.mkdir(parents=True, exist_ok=True)
+    # The gate verifies every evidence ref, so the probe ships real bytes.
+    write(w / "evidence.json", {"probe": "SRC04:T22"})
+    evidence_ref = {"ref": "evidence.json", "abs": str(w / "evidence.json"),
+                    "sha256": hashlib.sha256(
+                        (w / "evidence.json").read_bytes()).hexdigest()}
     signoff = {"gates": {g: {"verdict": "PASS", "signer": "probe-reviewer",
                              "subject": SUBJECT[0],
                              "signed_at": datetime.now(timezone.utc).isoformat(),
-                             "evidence": ["probe:inline"]} for g in gates}}
-    out = []
-    w.mkdir(parents=True, exist_ok=True)
+                             "evidence": [evidence_ref]} for g in gates}}
     write(w / "gates.json", {"gates": [{"gate": g} for g in gates]})
     write(w / "signoff.json", signoff)
     write(w / "policy.json", policy)
@@ -190,6 +195,11 @@ def probe_t17(w: Path):
     external = {"repo": "shw097-team/PA-ASES", "subject": SUBJECT[0],
                 "scope": "product-r312-full", "run": 1, "attempt": 1,
                 "manifest_sha256": "a" * 64, "cases": 291, "verdict": "PASS"}
+    # The verifier now requires every binding, so the probe supplies them and
+    # still expects the app/context checks to be what refuses.
+    verify_bindings = ["--scope", "product-r312-full", "--cases", "291",
+                       "--repo", "shw097-team/PA-ASES", "--run", "1",
+                       "--attempt", "1", "--manifest-sha256", "a" * 64]
     actions_check = {"name": "pa-ase/qualified", "head_sha": SUBJECT[0],
                      "status": "completed", "conclusion": "success",
                      "app": {"id": 15368},
@@ -203,6 +213,7 @@ def probe_t17(w: Path):
                      ["verify", "--check", w / "actions_check.json",
                       "--ruleset", w / "ruleset_actions.json",
                       "--subject", SUBJECT[0], "--app-id", "15368",
+                      *verify_bindings,
                       "--out", w / "verify_actions.json"]), 1, "APP_IS_ACTIONS")]
     forged = {"name": "pa-ases/qualified", "head_sha": SUBJECT[0], "status": "completed",
               "conclusion": "success", "app": {"id": 4242},
@@ -215,6 +226,7 @@ def probe_t17(w: Path):
                          ["verify", "--check", w / "forged.json",
                           "--ruleset", w / "ruleset.json",
                           "--subject", SUBJECT[0], "--app-id", "4242",
+                          *verify_bindings,
                           "--out", w / "verify.json"]), 1, "CONTEXT_NOT_REQUIRED"))
     return out, False, ["protected service receipts", "admin-bypass synthetic denial probe"]
 

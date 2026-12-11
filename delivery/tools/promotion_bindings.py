@@ -92,8 +92,10 @@ def evaluate(manifest_doc, *, exact_size, run, jobs, head, ruleset,
         checks["exact_set_size"] = len(cases) == exact_size
         checks["run_id_bound"] = str(manifest_doc.get("run_id")) == str(run.get("id"))
         att = manifest_doc.get("run_attempt")
+        # An absent attempt is not agreement.  Without this, a manifest
+        # harvested from attempt 1 binds to attempt 2 of the same run id.
         checks["run_attempt_bound"] = (
-            att is None or str(att) == str(run.get("run_attempt")))
+            att is not None and str(att) == str(run.get("run_attempt")))
         checks["subject_ok"] = ps.get("ok") is True
         subj_checks = ps.get("checks") or {}
         checks["subject_checks_true"] = bool(subj_checks) and all(

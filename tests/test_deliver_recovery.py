@@ -17,6 +17,16 @@ from pa_ases.util import PaAsesError, canonical_json  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _manifest(dist: Path) -> dict:
+    """Read a dist manifest as the bytes were written (UTF-8, never the locale).
+
+    On a cp950 host the default text encoding cannot decode the Chinese
+    product name in this file, so the suite used to pass only under
+    PYTHONUTF8=1.  Every read here is explicit.
+    """
+    return json.loads((dist / "dist-manifest.json").read_text(encoding="utf-8"))
+
+
 def _mutate(dist: Path, tag: str) -> Path:
     target = dist / "core" / "manifest.json"
     target.write_bytes(target.read_bytes() + tag.encode("utf-8"))
@@ -44,7 +54,7 @@ def two_dists(tmp_path):
 
 
 def _digest(dist):
-    return json.loads((dist / "dist-manifest.json").read_text(encoding="utf-8"))["dist_digest"]
+    return _manifest(dist)["dist_digest"]
 
 
 def test_reinstall_same_digest_keeps_the_lkg(tmp_path, two_dists):
@@ -56,7 +66,7 @@ def test_reinstall_same_digest_keeps_the_lkg(tmp_path, two_dists):
     assert receipt["same_digest_reinstall"] is True
     lkg = tmp_path / "home.lkg"
     assert lkg.is_dir() and verify_install(lkg)["ok"]
-    assert json.loads((lkg / "dist-manifest.json").read_text())["dist_digest"] == _digest(d1)
+    assert _manifest(lkg)["dist_digest"] == _digest(d1)
     assert rollback(home)["dist_digest"] == _digest(d1)
 
 
@@ -70,7 +80,7 @@ def test_corrupt_dest_does_not_destroy_the_good_lkg(tmp_path, two_dists):
     install(d2, home)
     lkg = tmp_path / "home.lkg"
     assert lkg.is_dir()
-    assert json.loads((lkg / "dist-manifest.json").read_text())["dist_digest"] == _digest(d1)
+    assert _manifest(lkg)["dist_digest"] == _digest(d1)
     assert rollback(home)["dist_digest"] == _digest(d1)
 
 
@@ -85,7 +95,7 @@ def test_rollback_refuses_an_invalid_lkg_and_keeps_the_working_tree(tmp_path, tw
         rollback(home)
     assert "LKG_INVALID" in str(exc.value)
     assert verify_install(home)["ok"]
-    assert json.loads((home / "dist-manifest.json").read_text())["dist_digest"] == _digest(d2)
+    assert _manifest(home)["dist_digest"] == _digest(d2)
 
 
 def test_rollback_recovers_the_interrupted_install_window(tmp_path, two_dists):

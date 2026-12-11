@@ -20,10 +20,12 @@ precondition; that would close the gate/check/promotion loop
          --cases 291 --verdict PASS --policy RELEASE-POLICY.json \
          --gate RELEASE-GATE.json --manifest RESULT-MANIFEST.json --out check.json
 
-  # verify a ruleset + check-run listing
+  # verify a ruleset + check-run listing (every binding is required; a
+  # verification that skips a field would certify a check it never read)
   python qualified_check.py verify --check check.json --ruleset ruleset.json \
-         --subject <sha> --app-id <dedicated-app-id> [--scope <full-scope>] \
-         --out verify.json
+         --subject <sha> --app-id <dedicated-app-id> --scope <full-scope> \
+         --cases <n> --repo <owner/name> --run <id> --attempt <n> \
+         --manifest-sha256 <64hex> --out verify.json
 """
 import argparse
 import hashlib
@@ -160,7 +162,8 @@ def build_payload(*, subject, scope, run, attempt, manifest_sha256, cases,
 
 
 def verify_check(check, *, subject, scope=None, app_id=None,
-                 manifest_sha256=None, repo=None, run=None, attempt=None) -> dict:
+                 manifest_sha256=None, repo=None, run=None, attempt=None,
+                 expected_cases=None) -> dict:
     problems = []
     if check.get("name") != NAME:
         problems.append("NAME_MISMATCH")
@@ -197,6 +200,12 @@ def verify_check(check, *, subject, scope=None, app_id=None,
         problems.append("SCOPE_MISMATCH")
     if manifest_sha256 is not None and ext.get("manifest_sha256") != manifest_sha256:
         problems.append("MANIFEST_MISMATCH")
+    if expected_cases is not None:
+        if not isinstance(expected_cases, int) or isinstance(expected_cases, bool) \
+                or expected_cases <= 0:
+            problems.append("CASE_COUNT_MALFORMED")
+        elif str(ext.get("cases")) != str(expected_cases):
+            problems.append("CASE_COUNT_MISMATCH")
     if ext.get("verdict") != "PASS":
         problems.append("EXTERNAL_VERDICT_NOT_PASS")
     return {"ok": not problems, "problems": problems, "external": ext}
@@ -204,8 +213,20 @@ def verify_check(check, *, subject, scope=None, app_id=None,
 
 def verify_required(ruleset, checks, *, subject, scope=None,
                     manifest_sha256=None, repo=None, run=None, attempt=None,
-                    app_id=None) -> dict:
+                    app_id=None, cases=None) -> dict:
     problems = []
+    # Every field of the payload is part of what "the required check is
+    # satisfied" means.  An omitted comparison is not a pass: before this, a
+    # thin 226-case success from another repo/run verified as ok merely
+    # because the caller left the flags off.
+    if scope is None:
+        problems.append("SCOPE_NOT_CHECKED")
+    if cases is None:
+        problems.append("CASE_COUNT_NOT_CHECKED")
+    for name, value in (("repo", repo), ("run", run), ("attempt", attempt),
+                        ("manifest_sha256", manifest_sha256)):
+        if value is None:
+            problems.append(f"{name.upper()}_NOT_CHECKED")
     rules = ruleset.get("rules") or []
     required = None
     for rule in rules:
@@ -236,7 +257,8 @@ def verify_required(ruleset, checks, *, subject, scope=None,
         latest = ordered[0]
         verified = verify_check(latest, subject=subject, scope=scope,
                                 manifest_sha256=manifest_sha256, repo=repo,
-                                run=run, attempt=attempt, app_id=app_id)
+                                run=run, attempt=attempt, app_id=app_id,
+                                expected_cases=cases)
         if not verified["ok"]:
             problems.extend(verified["problems"])
             problems.append("LATEST_QUALIFIED_NOT_SUCCESS")
@@ -264,11 +286,13 @@ def main():
     v.add_argument("--ruleset", required=True)
     v.add_argument("--subject", required=True)
     v.add_argument("--app-id", type=int, required=True)
-    v.add_argument("--scope", default="")
-    v.add_argument("--manifest-sha256", default="")
-    v.add_argument("--repo", default="")
-    v.add_argument("--run", default="")
-    v.add_argument("--attempt", default="")
+    # All of these are required: a "verification" that skips them is not one.
+    v.add_argument("--scope", required=True)
+    v.add_argument("--cases", type=int, required=True)
+    v.add_argument("--manifest-sha256", required=True)
+    v.add_argument("--repo", required=True)
+    v.add_argument("--run", required=True)
+    v.add_argument("--attempt", required=True)
     v.add_argument("--out", default="verify.json")
     args = ap.parse_args()
     if args.cmd == "build":
@@ -301,12 +325,13 @@ def main():
     check = json.loads(Path(args.check).read_text(encoding="utf-8"))
     ruleset = json.loads(Path(args.ruleset).read_text(encoding="utf-8"))
     out = verify_required(ruleset, [check], subject=args.subject,
-                          scope=args.scope or None,
-                          manifest_sha256=args.manifest_sha256 or None,
-                          repo=args.repo or None,
-                          run=args.run or None,
-                          attempt=args.attempt or None,
-                          app_id=args.app_id)
+                          scope=args.scope,
+                          manifest_sha256=args.manifest_sha256,
+                          repo=args.repo,
+                          run=args.run,
+                          attempt=args.attempt,
+                          app_id=args.app_id,
+                          cases=args.cases)
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8", newline="\n")
     print(json.dumps({"ok": out["ok"], "problems": out["problems"]}))

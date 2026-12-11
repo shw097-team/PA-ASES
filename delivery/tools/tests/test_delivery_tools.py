@@ -237,6 +237,18 @@ def test_bindings_reject_run_attempt_and_name():
     assert out["checks"]["run_name_expected"] is False
 
 
+def test_bindings_treat_a_missing_attempt_as_unbound():
+    """Absence is not agreement: attempt 1 must not bind to attempt 2."""
+    doc = _manifest_doc()
+    doc.pop("run_attempt")
+    out = promotion_bindings.evaluate(
+        doc, exact_size=1, run=_run(run_attempt=2),
+        jobs=[{"conclusion": "success"}], head=A, ruleset=_ruleset(),
+        expect_trust_root=A)
+    assert out["checks"]["run_attempt_bound"] is False
+    assert out["verdict"] == "FAIL"
+
+
 def test_bindings_artifact_digest_must_match_meta():
     meta={"id":1,"digest":"sha256:"+"d"*64}
     good=promotion_bindings.evaluate(

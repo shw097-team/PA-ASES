@@ -1,12 +1,25 @@
 """Negative-first tests for the executable release gate (SRC04:T22 / SRC05:G8)."""
+import atexit
+import hashlib
 import json
+import shutil
 import sys
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import release_gate  # noqa: E402
+
+# Real evidence bytes: an ADMIT is only meaningful once the signed refs have
+# been opened and hashed, so the default record points at a real file (by
+# absolute path, which needs no --evidence-root) instead of a fictional name.
+_EV_DIR = Path(tempfile.mkdtemp(prefix="release-gate-evidence-"))
+(_EV_DIR / "RAW.json").write_text("{}", encoding="utf-8")
+_EV_SHA = hashlib.sha256((_EV_DIR / "RAW.json").read_bytes()).hexdigest()
+atexit.register(shutil.rmtree, _EV_DIR, True)
+EVIDENCE = [{"ref": "RAW.json", "abs": str(_EV_DIR / "RAW.json"), "sha256": _EV_SHA}]
 
 NOW = datetime(2026, 12, 9, 12, 0, 0, tzinfo=timezone.utc)
 SUBJECT = "9cdf10a0ad7705671bf6417bafaf0e89b22a71e2"
@@ -32,7 +45,7 @@ def signoff(entry=None, **kw):
         "signer": REVIEWER,
         "signed_at": (NOW - timedelta(hours=1)).isoformat(),
         "subject": SUBJECT,
-        "evidence": ["evidence/RAW.json"],
+        "evidence": list(EVIDENCE),
     }
     gate_id = kw.pop("gate_id", "SRC04:T22")
     base.update(kw)
@@ -201,9 +214,45 @@ def test_promotion_not_go_refuses():
 
 
 def test_missing_evidence_file_refuses(tmp_path):
-    res = evaluate(evidence_root=tmp_path)
+    entry = signoff()["gates"]["SRC04:T22"]
+    entry["evidence"] = [{"ref": "evidence/RAW.json", "sha256": "0" * 64}]
+    res = evaluate(signoff={"gates": {"SRC04:T22": entry}}, evidence_root=tmp_path)
     assert res["verdict"] == "REFUSE"
     assert any(r["code"] == "GATE_EVIDENCE_MISSING" for r in res["reasons"])
+
+
+def test_relative_evidence_without_a_root_refuses(tmp_path):
+    """Omitting --evidence-root is not "no opinion"; it is unverified evidence."""
+    entry = signoff()["gates"]["SRC04:T22"]
+    entry["evidence"] = [{"ref": "evidence/RAW.json", "sha256": "0" * 64}]
+    res = evaluate(signoff={"gates": {"SRC04:T22": entry}}, evidence_root=None)
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "GATE_EVIDENCE_UNVERIFIED" for r in res["reasons"])
+
+
+def test_evidence_ref_without_a_digest_refuses(tmp_path):
+    (tmp_path / "evidence").mkdir()
+    (tmp_path / "evidence" / "RAW.json").write_text("{}", encoding="utf-8")
+    entry = signoff()["gates"]["SRC04:T22"]
+    entry["evidence"] = ["evidence/RAW.json"]
+    res = evaluate(signoff={"gates": {"SRC04:T22": entry}}, evidence_root=tmp_path)
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "GATE_EVIDENCE_UNDIGESTED" for r in res["reasons"])
+
+
+def test_open_finding_without_a_string_id_still_blocks():
+    for row in ({"id": 7, "status": "OPEN"}, {"status": "OPEN"},
+                {"id": None, "status": "OPEN"}, {"id": ["F-1"], "status": "OPEN"},
+                {"current": {"status": "OPEN"}}):
+        res = evaluate(findings_doc={"rows": [row], "open": []})
+        assert res["verdict"] == "REFUSE", row
+        assert any(r["code"] == "OPEN_FINDING" for r in res["reasons"]), row
+
+
+def test_malformed_findings_row_refuses():
+    res = evaluate(findings_doc={"rows": ["F-1 OPEN"], "open": []})
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "FINDINGS_ROW_MALFORMED" for r in res["reasons"])
 
 
 def test_evidence_digest_mismatch_refuses(tmp_path):
@@ -218,7 +267,7 @@ def test_evidence_digest_mismatch_refuses(tmp_path):
 
 def test_evidence_path_escape_refuses(tmp_path):
     entry = signoff()["gates"]["SRC04:T22"]
-    entry["evidence"] = ["../outside.json"]
+    entry["evidence"] = [{"ref": "../outside.json", "sha256": "0" * 64}]
     res = evaluate(signoff={"gates": {"SRC04:T22": entry}}, evidence_root=tmp_path)
     assert res["verdict"] == "REFUSE"
     assert any(r["code"] == "GATE_EVIDENCE_ESCAPES_ROOT" for r in res["reasons"])

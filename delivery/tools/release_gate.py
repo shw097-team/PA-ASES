@@ -34,6 +34,10 @@ verdict ``FINAL``.  The two phases are never interchangeable.
 ``--policy`` is required: the admitted principals, the exact required gate
 set, the maker identity and the freshness bound come from trusted
 configuration, never from caller flags.
+
+Every evidence ref is opened and hashed.  A ref must carry ``sha256``; a
+relative ref needs ``--evidence-root`` (an omitted root is an unverified
+claim, not "no opinion").  Absolute ``abs`` refs are verified as they are.
 """
 import argparse
 import hashlib
@@ -258,8 +262,12 @@ def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc
         if not isinstance(refs, list) or not refs:
             row["problems"].append("NO_EVIDENCE")
             refuse("GATE_NO_EVIDENCE", gid)
-        elif evidence_root is not None:
-            root = Path(evidence_root)
+        else:
+            # Evidence is verified on every path.  A ref whose bytes were
+            # never checked is not evidence: an omitted --evidence-root or a
+            # ref without a digest used to be "no opinion", which let a
+            # signed sheet point anywhere (or nowhere) and still admit.
+            root = Path(evidence_root).resolve() if evidence_root is not None else None
             for ref in refs:
                 if not isinstance(ref, (str, dict)):
                     row["problems"].append("EVIDENCE_MALFORMED")
@@ -276,10 +284,25 @@ def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc
                     row["problems"].append("EVIDENCE_MALFORMED")
                     refuse("GATE_EVIDENCE_MALFORMED", gid)
                     continue
-                path = Path(rel) if absolute else (root / rel).resolve()
-                if not absolute:
+                if digest is None:
+                    row["problems"].append("EVIDENCE_UNDIGESTED")
+                    refuse("GATE_EVIDENCE_UNDIGESTED", f"{gid} {rel}")
+                    continue
+                if not isinstance(digest, str) or not SHA256.match(digest):
+                    row["problems"].append("EVIDENCE_DIGEST_MALFORMED")
+                    refuse("GATE_EVIDENCE_DIGEST_MALFORMED", f"{gid} {rel}")
+                    continue
+                if absolute:
+                    path = Path(rel)
+                else:
+                    if root is None:
+                        row["problems"].append("EVIDENCE_UNVERIFIED")
+                        refuse("GATE_EVIDENCE_UNVERIFIED",
+                               f"{gid} {rel}: relative evidence needs --evidence-root")
+                        continue
+                    path = (root / rel).resolve()
                     try:
-                        path.relative_to(root.resolve())
+                        path.relative_to(root)
                     except ValueError:
                         row["problems"].append("EVIDENCE_ESCAPES_ROOT")
                         refuse("GATE_EVIDENCE_ESCAPES_ROOT", f"{gid} {rel}")
@@ -288,13 +311,9 @@ def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc
                     row["problems"].append("EVIDENCE_MISSING")
                     refuse("GATE_EVIDENCE_MISSING", f"{gid} {rel}")
                     continue
-                if digest is not None:
-                    if not isinstance(digest, str) or not SHA256.match(digest):
-                        row["problems"].append("EVIDENCE_DIGEST_MALFORMED")
-                        refuse("GATE_EVIDENCE_DIGEST_MALFORMED", f"{gid} {rel}")
-                    elif _sha256_file(path) != digest:
-                        row["problems"].append("EVIDENCE_DIGEST_MISMATCH")
-                        refuse("GATE_EVIDENCE_DIGEST_MISMATCH", f"{gid} {rel}")
+                if _sha256_file(path) != digest:
+                    row["problems"].append("EVIDENCE_DIGEST_MISMATCH")
+                    refuse("GATE_EVIDENCE_DIGEST_MISMATCH", f"{gid} {rel}")
         per_gate.append(row)
 
     # Unresolved findings block regardless of how many gates read PASS.
@@ -305,15 +324,22 @@ def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc
                 and findings_doc.get("complete") is not True:
             refuse("FINDINGS_SCHEMA_UNSUPPORTED",
                    "register has neither a rows list nor an open list")
-        for row in findings_doc.get("rows") or []:
+        for index, row in enumerate(findings_doc.get("rows") or []):
             if not isinstance(row, dict):
+                # A register row that is not an object is not a FIXED finding.
+                refuse("FINDINGS_ROW_MALFORMED", f"row {index}")
                 continue
             status = row.get("status")
             current = row.get("current")
             if isinstance(current, dict) and "status" in current:
                 status = current.get("status")
-            if status != CLOSED_FINDING and isinstance(row.get("id"), str):
-                open_ids.add(row["id"])
+            if status != CLOSED_FINDING:
+                # An unresolved finding must block even when its id column is
+                # missing or malformed; dropping such a row laundered an OPEN
+                # finding into a release.
+                fid = row.get("id")
+                open_ids.add(fid if isinstance(fid, str) and fid.strip()
+                             else f"<unnamed-finding-row-{index}>")
         for item in findings_doc.get("open") or []:
             if isinstance(item, str):
                 open_ids.add(item)

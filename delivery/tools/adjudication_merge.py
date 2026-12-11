@@ -18,6 +18,10 @@ Every refusal below is a *missing case*, never a silently smaller denominator:
 * an adjudication whose own ``record_sha256`` does not recompute is refused
   (``RECORD_DIGEST_MISMATCH``); this catches an edited record, not a forged
   signature -- only the protected signer can settle identity
+* observation bytes are mandatory: a merge without ``--observation-root`` is
+  refused (``OBSERVATION_ROOT_REQUIRED``), one blob may not underwrite several
+  cases (``OBSERVATION_REUSED_ACROSS_CASES``), and a future or stale
+  ``signed_at`` is refused, so freshness is a bound in both directions
 * a harness manifest with no subject, or a per-case value outside the harness
   vocabulary ``ACCEPTED``/``REJECTED``, is refused rather than guessed
 * when ``--phase-contract`` is supplied, the approved 226/65 partition is
@@ -146,6 +150,11 @@ def merge(*, expected, harness_manifest, adjudications, policy, subject, tree,
         problems.append({"code": "SUBJECT_MALFORMED", "detail": repr(subject)})
     if not isinstance(tree, str) or not HEX40.match(tree):
         problems.append({"code": "TREE_MALFORMED", "detail": repr(tree)})
+    # A PASS manifest is a claim about observed bytes.  Without a root there
+    # is nothing to open, so the old "no root, no opinion" behaviour let a
+    # record carry any observation_sha256 it liked and still read as PASS.
+    if not observation_root or not str(observation_root).strip():
+        problems.append({"code": "OBSERVATION_ROOT_REQUIRED", "detail": []})
 
     case_set = set(expected)
     if not case_set:
@@ -214,6 +223,9 @@ def merge(*, expected, harness_manifest, adjudications, policy, subject, tree,
         if record.get("record_sha256") != _record_digest(record):
             problems.append({"code": "RECORD_DIGEST_MISMATCH", "detail": cid})
             continue
+        if not record.get("observation_sha256") or not record.get("procedure"):
+            problems.append({"code": "OBSERVATION_MISSING", "detail": cid})
+            continue
         if observation_root is not None and str(observation_root).strip():
             ref = record.get("observation_ref")
             if not isinstance(ref, str) or not ref.strip():
@@ -263,14 +275,28 @@ def merge(*, expected, harness_manifest, adjudications, policy, subject, tree,
         if signed_at is None:
             problems.append({"code": "RECORD_UNDATED", "detail": cid})
             continue
+        if signed_at - now > timedelta(minutes=5):
+            problems.append({"code": "FUTURE_TIMESTAMP", "detail": cid})
+            continue
         if now - signed_at > timedelta(hours=float(age)):
             problems.append({"code": "RECORD_STALE", "detail": cid})
             continue
-        if not record.get("observation_sha256") or not record.get("procedure"):
-            problems.append({"code": "OBSERVATION_MISSING", "detail": cid})
-            continue
         details[cid] = verdict
         adjudicated += 1
+
+    # One blob may not underwrite several independent cases.
+    sha_to_cases: dict = {}
+    for record in adjudications or []:
+        if not isinstance(record, dict):
+            continue
+        cid = record.get("case_id")
+        digest = record.get("observation_sha256")
+        if isinstance(cid, str) and isinstance(digest, str) and digest:
+            sha_to_cases.setdefault(digest, set()).add(cid)
+    for digest, cids in sha_to_cases.items():
+        if len(cids) > 1:
+            problems.append({"code": "OBSERVATION_REUSED_ACROSS_CASES",
+                             "detail": sorted(cids)[0]})
 
     missing = sorted(case_set - set(details))
     for cid in missing:

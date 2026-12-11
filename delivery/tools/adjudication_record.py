@@ -165,6 +165,8 @@ def verify_record(*, record, expected, policy, now=None, observation_root=None) 
         signed = None
     if signed is None or signed.tzinfo is None:
         problems.append("RECORD_UNDATED")
+    elif signed - now > timedelta(minutes=5):
+        problems.append("FUTURE_TIMESTAMP")
     elif now - signed > timedelta(hours=float(age)):
         problems.append("RECORD_STALE")
     if not record.get("procedure"):

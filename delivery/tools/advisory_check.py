@@ -17,6 +17,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from adjudication_record import _under_root
+
 SUPPORT = {"DIRECT", "PARTIAL"}
 
 
@@ -54,8 +56,19 @@ def check(*, docket, cases_path, contract, evidence_root,
             problems.append({"code": "NO_ARTIFACT", "detail": cid})
         for art in arts:
             rel = art.get("path")
-            target = root / rel if rel else None
-            if target is None or not target.is_file():
+            if not isinstance(rel, str) or not rel.strip():
+                problems.append({"code": "ARTIFACT_PATH_MALFORMED",
+                                 "detail": f"{cid}:{rel!r}"})
+                continue
+            # An advisory row must not borrow evidence from outside the
+            # declared root: ".." segments and absolute paths are refusals,
+            # not a different location for the same file.
+            target = _under_root(root, rel)
+            if target is None:
+                problems.append({"code": "ARTIFACT_PATH_ESCAPE",
+                                 "detail": f"{cid}:{rel}"})
+                continue
+            if not Path(target).is_file():
                 problems.append({"code": "ARTIFACT_MISSING", "detail": f"{cid}:{rel}"})
                 continue
             if art.get("sha256") != sha(target):

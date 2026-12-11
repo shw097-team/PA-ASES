@@ -82,10 +82,15 @@ def run_exact_set(*, exact_ids: list[str], runners: dict, oracle: dict, subject_
                 or case_id in (".", "..") or "/" in case_id or "\\" in case_id):
             raise PaAsesError("CASE_ID_UNSAFE", f"case_id 不可作為檔名：{case_id!r}")
         name = case_id.replace(":", "_")
-        if name in raw_names:
+        # Windows/NTFS is case-insensitive: "SRC04:T22" and "src04:t22" are
+        # two exact-set ids but one raw file, so the second write would
+        # silently overwrite the first and the receipt would still claim both
+        # were observed.  Collision is decided on the folded name.
+        folded = name.lower()
+        if folded in raw_names:
             raise PaAsesError("EXACT_SET_NAME_COLLISION",
-                              f"{raw_names[name]} 與 {case_id} 映射到同一 raw 檔")
-        raw_names[name] = case_id
+                              f"{raw_names[folded]} 與 {case_id} 映射到同一 raw 檔")
+        raw_names[folded] = case_id
     out_dir.mkdir(parents=True, exist_ok=True)
     raw_dir.mkdir(parents=True, exist_ok=True)
     subj_digest = tree_digest(subject_dir)

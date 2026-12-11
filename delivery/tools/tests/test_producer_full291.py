@@ -452,6 +452,7 @@ def test_duplicate_rows_in_the_authority_are_refused(tmp_path, obs):
 def test_gate_emitter_and_payload_consumer_compose(obs):
     """release_gate's real verdict must satisfy qualified_check after hardening."""
     import release_gate
+    import tempfile
     gate_policy = dict(policy(), required_gates=["G1"])
     out = run(obs, pol=gate_policy)
     assert out["verdict"] == "PASS", out["problems"]
@@ -460,11 +461,16 @@ def test_gate_emitter_and_payload_consumer_compose(obs):
     preflight = {"phase": "PREFLIGHT", "verdict": "PREFLIGHT_READY",
                  "formal": False, "promotable": False, "candidate_sha": SHA,
                  "approved_scope": SCOPE, "policy_sha256": pin}
+    ev_dir = Path(tempfile.mkdtemp(prefix="gate-evidence-"))
+    (ev_dir / "probe.json").write_text("{}", encoding="utf-8")
+    evidence_ref = {"ref": "probe.json", "abs": str(ev_dir / "probe.json"),
+                    "sha256": hashlib.sha256(
+                        (ev_dir / "probe.json").read_bytes()).hexdigest()}
     gate = release_gate.evaluate(
         gates_doc={"gates": [{"gate": "G1"}]}, subject=SHA,
         signoff={"gates": {"G1": {"verdict": "PASS", "signer": "reviewer",
                                   "subject": SHA, "signed_at": NOW.isoformat(),
-                                  "evidence": ["probe:inline"]}}},
+                                  "evidence": [evidence_ref]}}},
         findings_doc={"rows": [], "open": []},
         jq_doc={"conjunction": "PASS"}, promotion_doc=preflight,
         policy=gate_policy, phase_contract=contract(), now=NOW)

@@ -67,6 +67,27 @@ def test_empty_docket_is_refused(tmp_path):
     assert "DOCKET_EMPTY" in {p["code"] for p in out["problems"]}
 
 
+def test_artifact_ref_cannot_escape_the_evidence_root(tmp_path):
+    contract = setup(tmp_path)
+    outside = tmp_path / "outside.json"
+    outside.write_text("{}", encoding="utf-8")
+    doc = docket(tmp_path, rows=[{
+        "case_id": "A", "support": "DIRECT",
+        "artifacts": [{"path": "../outside.json", "sha256": ac.sha(outside)}]}])
+    out = run(tmp_path, doc, contract)
+    assert {p["code"] for p in out["problems"]} >= {"ARTIFACT_PATH_ESCAPE"}
+
+
+def test_absolute_artifact_path_is_not_a_root_relative_ref(tmp_path):
+    contract = setup(tmp_path)
+    target = tmp_path / "ev" / "raw.json"
+    doc = docket(tmp_path, rows=[{
+        "case_id": "A", "support": "DIRECT",
+        "artifacts": [{"path": str(target), "sha256": ac.sha(target)}]}])
+    out = run(tmp_path, doc, contract)
+    assert {p["code"] for p in out["problems"]} >= {"ARTIFACT_PATH_ESCAPE"}
+
+
 def test_cli_exit_code(tmp_path):
     contract = setup(tmp_path)
     contracts = tmp_path / "contract.json"

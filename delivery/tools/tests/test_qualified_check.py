@@ -274,8 +274,16 @@ def test_repo_run_attempt_bound():
     assert "ATTEMPT_MISMATCH" in bad["problems"]
 
 
+def bound(**over):
+    args = {"subject": SHA, "scope": FULL, "cases": 291, "app_id": APP,
+            "repo": "shw097-team/PA-ASES", "run": 48351005214, "attempt": 1,
+            "manifest_sha256": MAN}
+    args.update(over)
+    return args
+
+
 def test_required_pass():
-    out = qc.verify_required(ruleset(), [check()], subject=SHA, scope=FULL, app_id=APP)
+    out = qc.verify_required(ruleset(), [check()], **bound())
     assert out["ok"] is True, out["problems"]
 
 
@@ -319,9 +327,30 @@ def test_latest_failure_supersedes_older_success():
 def test_latest_success_passes_even_with_older_failure():
     older = check(completed_at="2026-01-01T00:00:00Z", conclusion="failure")
     newer = check(completed_at="2026-02-01T00:00:00Z")
-    out = qc.verify_required(ruleset(), [older, newer], subject=SHA,
-                             scope=FULL, app_id=APP)
+    out = qc.verify_required(ruleset(), [older, newer], **bound())
     assert out["ok"] is True, out["problems"]
+
+
+def test_required_verification_cannot_skip_a_binding():
+    """A verifier that is told less must say so, not return ok."""
+    out = qc.verify_required(ruleset(), [check()], subject=SHA, app_id=APP)
+    assert out["ok"] is False
+    for code in ("SCOPE_NOT_CHECKED", "CASE_COUNT_NOT_CHECKED", "REPO_NOT_CHECKED",
+                 "RUN_NOT_CHECKED", "ATTEMPT_NOT_CHECKED",
+                 "MANIFEST_SHA256_NOT_CHECKED"):
+        assert code in out["problems"], code
+
+
+def test_a_thin_scope_success_cannot_satisfy_the_full_required_check():
+    ext = json.loads(check()["external_id"])
+    ext.update({"scope": "product-thin", "cases": 226, "run": 999, "attempt": 7,
+                "repo": "evil/fork", "manifest_sha256": "0" * 64})
+    thin = check(external_id=json.dumps(ext))
+    out = qc.verify_required(ruleset(), [thin], **bound())
+    assert out["ok"] is False
+    for code in ("SCOPE_MISMATCH", "CASE_COUNT_MISMATCH", "REPO_MISMATCH",
+                 "RUN_MISMATCH", "ATTEMPT_MISMATCH", "MANIFEST_MISMATCH"):
+        assert code in out["problems"], code
 
 
 def test_rejected_cases_cannot_produce_a_success_payload():

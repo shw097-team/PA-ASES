@@ -297,6 +297,22 @@ def test_exact_set_rejects_missing_and_duplicates(tmp_path):
     assert exc.value.code == "RUNNER_INCOMPLETE"
 
 
+def test_exact_set_refuses_ids_that_collide_only_by_case(tmp_path):
+    """NTFS folds case: two ids must not share (and overwrite) one raw file."""
+    subj = tmp_path / "subj"
+    subj.mkdir()
+    (subj / "f").write_text("x", encoding="utf-8")
+    with pytest.raises(PaAsesError) as exc:
+        run_exact_set(
+            exact_ids=["SRC04:T22", "src04:t22"],
+            runners={"SRC04:T22": lambda: {"ok": 1},
+                     "src04:t22": lambda: {"ok": 1}},
+            oracle={"SRC04:T22": "x", "src04:t22": "x"},
+            subject_dir=subj, out_dir=tmp_path / "out",
+            raw_dir=tmp_path / "out" / "raw", scope="s")
+    assert exc.value.code == "EXACT_SET_NAME_COLLISION"
+
+
 def test_verdict_and_consumer_detects_stale_and_tamper(tmp_path):
     subj = tmp_path / "subj"
     subj.mkdir()

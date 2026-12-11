@@ -80,6 +80,24 @@ def test_positive_go():
     assert v["formal"] is True and v["promotable"] is True
 
 
+def test_missing_named_artifact_refuses_even_with_other_digests():
+    """A record with one arbitrary digest is not bound to the run artifacts."""
+    doc = copy.deepcopy(GOOD)
+    doc["artifacts"] = {"whatever-any-name": "a" * 64}
+    v = promote_safe.verify(doc, gate(), policy=POLICY)
+    assert v["verdict"] == "NO_GO"
+    assert any(r.startswith("ARTIFACT_MISSING:") for r in v["reasons"])
+
+
+def test_each_frozen_artifact_is_required():
+    for name in ("candidate-result", "product-subject", "attested-result"):
+        doc = copy.deepcopy(GOOD)
+        doc["artifacts"].pop(name)
+        v = promote_safe.verify(doc, gate(), policy=POLICY)
+        assert v["verdict"] == "NO_GO", name
+        assert f"ARTIFACT_MISSING:{name}" in v["reasons"]
+
+
 def test_policy_missing_is_refused():
     v = promote_safe.verify(GOOD, gate())
     assert "POLICY_MISSING" in v["reasons"]
