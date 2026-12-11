@@ -10,7 +10,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from pa_ases.deliver import build_dist, install, rollback, verify_install  # noqa: E402
+from pa_ases.deliver import (build_dist, content_dist_digest, install, rollback,  # noqa: E402
+                             verify_install)
 from pa_ases.util import PaAsesError, canonical_json  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +24,8 @@ def _mutate(dist: Path, tag: str) -> Path:
     for item in manifest["files"]:
         if item["path"] == "core/manifest.json":
             item["sha256"] = hashlib.sha256(target.read_bytes()).hexdigest()
+    if "content_digest" in manifest:
+        manifest["content_digest"] = content_dist_digest(manifest)
     body = {k: v for k, v in manifest.items() if k != "dist_digest"}
     manifest["dist_digest"] = hashlib.sha256(
         canonical_json(body).encode("utf-8")).hexdigest()
@@ -104,3 +107,14 @@ def test_install_refuses_an_undeclared_member(tmp_path, two_dists):
     with pytest.raises(PaAsesError) as exc:
         install(d1, tmp_path / "home")
     assert "UNEXPECTED_MEMBER" in str(exc.value)
+
+
+def test_full_install_requires_a_final_phase_gate(tmp_path):
+    dist = tmp_path / "d"
+    commit = "a" * 40
+    build_dist(ROOT, dist, commit)
+    gate = {"verdict": "ADMIT", "releasable": True, "subject": commit,
+            "phase": "PRE_CHECK", "scope": "product-x"}
+    with pytest.raises(PaAsesError) as exc:
+        install(dist, tmp_path / "home", release_gate=gate, release_class="full")
+    assert "RELEASE_GATE_PHASE" in str(exc.value)

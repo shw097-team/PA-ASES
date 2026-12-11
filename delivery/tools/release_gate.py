@@ -182,10 +182,17 @@ def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc
     if isinstance(signoff, dict):
         raw = signoff.get("gates") or signoff.get("entries") or {}
         if isinstance(raw, dict):
-            entries = raw
+            for key, item in raw.items():
+                if isinstance(item, dict) and item.get("gate") not in (None, key):
+                    refuse("ADJUDICATION_KEY_MISMATCH", key)
+                    continue
+                entries[key] = item
         elif isinstance(raw, list):
             for item in raw:
                 if isinstance(item, dict) and isinstance(item.get("gate"), str):
+                    if item["gate"] in entries:
+                        refuse("DUPLICATE_ADJUDICATION", item["gate"])
+                        continue
                     entries[item["gate"]] = item
     if gates and not entries:
         refuse("NO_ADJUDICATION", "no independent adjudication record for any gate")
@@ -348,10 +355,18 @@ def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc
         if promo_phase not in (None, "FINAL"):
             refuse("PROMOTION_PHASE_MISMATCH",
                    f"GO readiness cannot carry phase={promo_phase!r}")
-        if promo.get("candidate_sha") not in (None, subject):
+        if promo.get("candidate_sha") != subject:
             refuse("PROMOTION_SUBJECT", f"promotion candidate={promo.get('candidate_sha')!r}")
-        if promo.get("formal") is False:
+        if promo.get("formal") is not True or promo.get("promotable") is not True:
             refuse("PROMOTION_NOT_FORMAL", "a non-formal planning record is not a GO")
+        if policy_digest is not None and promo.get("policy_sha256") != policy_digest:
+            refuse("PROMOTION_POLICY",
+                   "GO readiness is not bound to this trusted policy")
+        if isinstance(policy, dict) and policy.get("full_prequal_scope") \
+                and promo.get("scope") != policy.get("full_prequal_scope"):
+            refuse("PROMOTION_SCOPE", f"GO scope={promo.get('scope')!r}")
+        if promo.get("run_id") is None or promo.get("attempt") is None:
+            refuse("PROMOTION_RUN_MISSING", "GO readiness lacks run/attempt")
     else:
         refuse("PROMOTION_NOT_GO", f"promotion readiness verdict={promo_verdict!r}")
 
@@ -362,6 +377,7 @@ def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc
         "evaluated_at": now.isoformat(),
         "subject": subject,
         "phase": gate_phase,
+        "scope": (promo.get("approved_scope") if isinstance(promo, dict) else None),
         "policy_sha256": policy_digest,
         "trusted_principals": sorted(principals),
         "maker": maker,

@@ -150,7 +150,11 @@ def probe_t22(w: Path):
     write(w / "signoff.json", signoff)
     write(w / "policy.json", policy)
     write(w / "jq.json", {"conjunction": "PASS"})
-    write(w / "promo.json", {"verdict": "GO", "candidate_sha": SUBJECT[0]})
+    pin = hashlib.sha256(json.dumps(policy, ensure_ascii=False, sort_keys=True,
+                                    separators=(",", ":")).encode("utf-8")).hexdigest()
+    write(w / "promo.json", {"verdict": "GO", "phase": "FINAL", "formal": True,
+                             "promotable": True, "candidate_sha": SUBJECT[0],
+                             "policy_sha256": pin, "run_id": 1, "attempt": 1})
     write(w / "open.json", {"rows": [{"id": "F-PROBE-01", "status": "OPEN"}], "open": []})
     write(w / "fixed.json", {"rows": [{"id": "F-PROBE-01", "status": "FIXED"}], "open": []})
     base = ["--gates", w / "gates.json", "--subject", SUBJECT[0],

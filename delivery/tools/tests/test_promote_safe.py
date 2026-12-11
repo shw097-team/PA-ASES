@@ -311,3 +311,12 @@ def test_preflight_must_also_freeze_the_exact_set():
     v = promote_safe.verify(preflight_doc(), require_release_gate=False, policy=p)
     assert v["verdict"] == "NO_GO"
     assert "CASE_SET_NOT_PINNED" in v["reasons"]
+
+
+def test_rejected_cases_are_not_promotable():
+    d = copy.deepcopy(GOOD)
+    d["qualification"]["product_subject"]["case_details"] = {
+        f"c{i}": "REJECTED" for i in range(291)}
+    v = promote_safe.verify(d, gate(), policy=POLICY)
+    assert v["verdict"] == "NO_GO"
+    assert "CASE_NOT_ACCEPTED" in v["reasons"]

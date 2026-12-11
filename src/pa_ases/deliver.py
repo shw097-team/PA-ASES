@@ -150,6 +150,9 @@ def _check_release_gate(manifest: dict, gate: dict | None, release_class: str) -
         raise PaAsesError("RELEASE_GATE_NOT_ADMIT", "釋出閘門未 ADMIT")
     if gate.get("subject") != source_commit:
         raise PaAsesError("RELEASE_GATE_SUBJECT", "閘門 subject 與發行來源不同件")
+    if gate.get("phase") != "FINAL":
+        raise PaAsesError("RELEASE_GATE_PHASE",
+                          "正式/限域安裝只接受 FINAL 相位閘門")
     if release_class == "scoped" and not gate.get("scope"):
         raise PaAsesError("SCOPED_SCOPE_MISSING", "限域安裝需明示 scope")
     return {"release_class": release_class, "formal": release_class == "full",

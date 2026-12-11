@@ -108,7 +108,8 @@ def test_formal_install_refuses_wrong_subject(tmp_path):
 
 def test_formal_install_admits_matching_gate(tmp_path):
     build_dist(PRODUCT, tmp_path / "d", source_commit=SRC)
-    gate = {"subject": SRC, "verdict": "ADMIT", "releasable": True}
+    gate = {"subject": SRC, "verdict": "ADMIT", "releasable": True,
+            "phase": "FINAL"}
     receipt = install(tmp_path / "d", tmp_path / "home", release_gate=gate,
                       release_class="full")
     assert receipt["formal"] is True and receipt["gate_checked"] is True

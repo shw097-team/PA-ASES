@@ -100,6 +100,10 @@ def verify(doc: dict, release_gate: dict | None = None,
             reasons.append("PRODUCT_SUBJECT_NOT_OK")
         if q.get("run_id") != run_id or q.get("attempt") != attempt:
             reasons.append("RUN_ID_MISMATCH")
+        if not isinstance(run_id, int) or isinstance(run_id, bool):
+            reasons.append("RUN_ID_MISSING")
+        if not isinstance(attempt, int) or isinstance(attempt, bool):
+            reasons.append("ATTEMPT_MISSING")
         if q.get("candidate_sha") != candidate:
             reasons.append("CANDIDATE_MISMATCH")
 
@@ -116,6 +120,8 @@ def verify(doc: dict, release_gate: dict | None = None,
         reasons.append("FULL_PREQUAL_CASES_NOT_FROZEN")
     elif not isinstance(details, dict) or len(details) != full_cases:
         reasons.append("CASE_SET_NOT_FULL_PREQUAL")
+    elif any(value not in ("ACCEPTED", "PASS") for value in details.values()):
+        reasons.append("CASE_NOT_ACCEPTED")
     exact_digest = policy.get("full_prequal_case_set_sha256") if admitted_policy else None
     if admitted_policy:
         # Counting 291 cases proves nothing about which 291 they are.  A policy
@@ -188,7 +194,7 @@ def verify(doc: dict, release_gate: dict | None = None,
                 reasons.append("RELEASE_GATE_PHASE")
             if policy_pin is not None and release_gate.get("policy_sha256") != policy_pin:
                 reasons.append("RELEASE_GATE_POLICY")
-            if release_gate.get("scope") not in (None, approved_scope):
+            if release_gate.get("scope") != approved_scope:
                 reasons.append("RELEASE_GATE_SCOPE")
 
     formal = bool(require_release_gate) and not preflight

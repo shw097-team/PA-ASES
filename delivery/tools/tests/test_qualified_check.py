@@ -322,3 +322,15 @@ def test_latest_success_passes_even_with_older_failure():
     out = qc.verify_required(ruleset(), [older, newer], subject=SHA,
                              scope=FULL, app_id=APP)
     assert out["ok"] is True, out["problems"]
+
+
+def test_rejected_cases_cannot_produce_a_success_payload():
+    bad = {**MANIFEST, "product_subject": {
+        **MANIFEST["product_subject"],
+        "case_details": {f"case-{i}": "REJECTED" for i in range(291)}}}
+    try:
+        payload(manifest=bad)
+    except ValueError as exc:
+        assert "CASE_NOT_ACCEPTED" in str(exc)
+    else:
+        raise AssertionError("all-rejected case set produced a success payload")

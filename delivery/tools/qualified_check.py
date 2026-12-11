@@ -76,6 +76,10 @@ def _require_full_prequal(*, policy, scope, cases, manifest) -> None:
     details = ((manifest.get("product_subject") or {}).get("case_details") or {})
     if len(details) != full_cases:
         raise ValueError("CASE_SET_NOT_FULL_PREQUAL")
+    # A count and an id set are not outcomes: every case must actually be
+    # accepted before a success payload may exist.
+    if any(value not in ("ACCEPTED", "PASS") for value in details.values()):
+        raise ValueError("CASE_NOT_ACCEPTED")
     # A count is not an identity: without a pinned exact-set digest, any other
     # 291-case set would satisfy this success payload.  The approved union
     # digest comes from the phase contract; a null/absent/format-broken pin is a
@@ -228,7 +232,7 @@ def verify_required(ruleset, checks, *, subject, scope=None,
         # A newer failure must supersede an older success.  GitHub returns check
         # runs newest-first, but do not rely on listing order.
         ordered = sorted(named, key=lambda c: (
-            str(c.get("completed_at") or ""), int(c.get("id") or 0)), reverse=True)
+            int(c.get("id") or 0), str(c.get("completed_at") or "")), reverse=True)
         latest = ordered[0]
         verified = verify_check(latest, subject=subject, scope=scope,
                                 manifest_sha256=manifest_sha256, repo=repo,

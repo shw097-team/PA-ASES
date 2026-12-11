@@ -103,10 +103,10 @@ def apply(record: dict, client, now: str | None = None,
                 "reasons": ["LIVE_REQUIRED_CHECK_NOT_BOUND"]}
     # The check must belong to the run/attempt the record names, not just to
     # the same commit: an older green run is stale evidence.
-    if record.get("run_id") is not None and str(ext.get("run")) != str(record.get("run_id")):
+    if record.get("run_id") is None or str(ext.get("run")) != str(record.get("run_id")):
         return {"verdict": "REFUSED", "stage": "required_check",
                 "reasons": ["LIVE_REQUIRED_CHECK_STALE_RUN"]}
-    if record.get("attempt") is not None and str(ext.get("attempt")) != str(record.get("attempt")):
+    if record.get("attempt") is None or str(ext.get("attempt")) != str(record.get("attempt")):
         return {"verdict": "REFUSED", "stage": "required_check",
                 "reasons": ["LIVE_REQUIRED_CHECK_STALE_ATTEMPT"]}
 
@@ -145,17 +145,20 @@ def apply(record: dict, client, now: str | None = None,
     if new_main != merged_sha:
         return {"verdict": "REFUSED", "stage": "readback",
                 "effect": "APPLIED_UNEXPECTED_HEAD",
+                "mutation_landed": True,
                 "reasons": ["MAIN_NOT_MERGE_COMMIT"],
                 "expected": merged_sha, "actual": new_main}
     try:
         actual_tree = client.get_tree(new_main)
     except Exception as exc:  # pragma: no cover
         return {"verdict": "UNKNOWN", "stage": "tree", "effect": "APPLIED_UNVERIFIED",
+                "mutation_landed": True,
                 "reasons": [f"TREE_READBACK_FAILED:{exc}"],
                 "merge_commit": merged_sha}
     if actual_tree != expected_tree:
         return {"verdict": "REFUSED", "stage": "tree",
                 "effect": "APPLIED_TREE_MISMATCH", "reasons": ["TREE_MISMATCH"],
+                "mutation_landed": True,
                 "expected": expected_tree, "actual": actual_tree}
     return {
         "schema_version": 1,
@@ -165,12 +168,14 @@ def apply(record: dict, client, now: str | None = None,
         "strategy": "pull_request_merge",
         "pr": pr_number,
         "pr_created": created,
+        "mutation_landed": True,
         "old_main": live_main,
+        "old_main_source": "pre_merge_read",
         "merge_commit": merged_sha,
         "tree": expected_tree,
-        "run_id": record["run_id"],
-        "attempt": record["attempt"],
-        "scope": record["qualification"]["scope"],
+        "run_id": record.get("run_id"),
+        "attempt": record.get("attempt"),
+        "scope": (record.get("qualification") or {}).get("scope"),
         "applied_at": now or dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).isoformat(timespec="seconds"),
         "no_protection_stop": True,
         "forced": False,

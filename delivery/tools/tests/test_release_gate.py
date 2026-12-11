@@ -39,6 +39,17 @@ def signoff(entry=None, **kw):
     return {"gates": {gate_id: (entry or base)}}
 
 
+def go(**over):
+    import hashlib
+    pin = hashlib.sha256(json.dumps(POLICY, ensure_ascii=False, sort_keys=True,
+                                    separators=(",", ":")).encode("utf-8")).hexdigest()
+    doc = {"phase": "FINAL", "verdict": "GO", "formal": True, "promotable": True,
+           "candidate_sha": SUBJECT, "scope": None, "policy_sha256": pin,
+           "run_id": 1, "attempt": 1}
+    doc.update(over)
+    return doc
+
+
 def evaluate(**over):
     args = {
         "gates_doc": {"gates": [gate()]},
@@ -46,7 +57,7 @@ def evaluate(**over):
         "signoff": signoff(),
         "findings_doc": {"rows": [{"id": "F-1", "status": "FIXED"}], "open": []},
         "jq_doc": {"conjunction": "PASS"},
-        "promotion_doc": {"verdict": "GO"},
+        "promotion_doc": go(),
         "now": NOW,
         "evidence_root": None,
         "policy": POLICY,
@@ -277,9 +288,15 @@ def test_preflight_input_makes_a_pre_check_gate():
 
 
 def test_go_input_makes_a_final_gate():
-    res = evaluate(promotion_doc={"verdict": "GO"})
+    res = evaluate(promotion_doc=go())
     assert res["verdict"] == "ADMIT", res["reasons"]
     assert res["phase"] == "FINAL"
+
+
+def test_bare_go_word_is_not_a_final_gate():
+    res = evaluate(promotion_doc={"verdict": "GO"})
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "PROMOTION_NOT_FORMAL" for r in res["reasons"])
 
 
 def test_preflight_must_not_claim_a_check():
@@ -380,3 +397,18 @@ def test_approved_matching_contract_admits():
                    promotion_doc=preflight(policy_sha256=_digest(SET_POLICY)),
                    phase_contract=contract())
     assert res["verdict"] == "ADMIT", res["reasons"]
+
+
+def test_duplicate_adjudications_are_refused():
+    base = signoff()["gates"]["SRC04:T22"]
+    dup = {"gates": [dict(base, gate="SRC04:T22", verdict="FAIL"),
+                     dict(base, gate="SRC04:T22", verdict="PASS")]}
+    res = evaluate(signoff=dup)
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "DUPLICATE_ADJUDICATION" for r in res["reasons"])
+
+
+def test_final_go_requires_run_and_attempt():
+    res = evaluate(promotion_doc=go(run_id=None, attempt=None))
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "PROMOTION_RUN_MISSING" for r in res["reasons"])
