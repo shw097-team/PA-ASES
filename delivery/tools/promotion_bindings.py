@@ -45,7 +45,8 @@ def sha_bytes(b):
 
 def evaluate(manifest_doc, *, exact_size, run, jobs, head, ruleset,
              expect_trust_root, manifest=None, artifact_meta=None,
-             artifact_bytes_verified=False, artifact_zip_sha256=None):
+             artifact_bytes_verified=False, artifact_zip_sha256=None,
+             target_head=None, target_dirty=None):
     checks, detail = {}, {}
     checks["run_completed"] = run.get("status") == "completed"
     checks["run_success"] = run.get("conclusion") == "success"
@@ -133,6 +134,13 @@ def evaluate(manifest_doc, *, exact_size, run, jobs, head, ruleset,
             text = cr.read_text(encoding="utf-8", errors="replace")
             checks["grant_references_previous"] = bool(manifest.get("expected_old")) and \
                 str(manifest.get("expected_old")) in text
+
+    if target_head is not None:
+        checks["target_head_matches_candidate"] = (
+            manifest_doc is not None
+            and target_head == manifest_doc.get("candidate_sha"))
+    if target_dirty is not None:
+        checks["target_clean"] = target_dirty is False
 
     hard_failures = [k for k, v in checks.items()
                      if not v and k != "artifact_bytes_verified"]
@@ -227,12 +235,22 @@ def main():
             manifest["__tree"] = tree
 
     zip_sha = sha_bytes(Path(args.artifact_zip).read_bytes()) if args.artifact_zip else None
+    target_head = target_dirty = None
+    if args.target_tree and (Path(args.target_tree) / ".git").exists():
+        import subprocess
+        target_head = subprocess.run(
+            ["git", "-C", args.target_tree, "rev-parse", "HEAD"],
+            capture_output=True, text=True).stdout.strip() or None
+        target_dirty = bool(subprocess.run(
+            ["git", "-C", args.target_tree, "status", "--porcelain"],
+            capture_output=True, text=True).stdout.strip())
     result = evaluate(manifest_doc, exact_size=exact_size, run=run, jobs=jobs,
                       head=head, ruleset=ruleset,
                       expect_trust_root=args.trust_root, manifest=manifest,
                       artifact_meta=art, artifact_bytes_verified=artifact_bytes_verified
                       or bool(args.artifact_zip),
-                      artifact_zip_sha256=zip_sha)
+                      artifact_zip_sha256=zip_sha,
+                      target_head=target_head, target_dirty=target_dirty)
     checks, detail = result["checks"], result["detail"]
     if manifest is not None:
         manifest.pop("__tree", None)

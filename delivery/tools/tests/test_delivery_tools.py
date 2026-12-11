@@ -249,3 +249,20 @@ def test_bindings_artifact_digest_must_match_meta():
         head=A, ruleset=_ruleset(), expect_trust_root=A, artifact_meta=meta,
         artifact_bytes_verified=True, artifact_zip_sha256="e"*64)
     assert bad["checks"]["artifact_bytes_match_api_digest"] is False
+
+
+def test_bindings_check_the_target_tree_head_and_cleanliness():
+    doc = _manifest_doc()
+    cand = doc.get("candidate_sha")
+    good = promotion_bindings.evaluate(
+        doc, exact_size=1, run=_run(), jobs=[{"conclusion": "success"}],
+        head=A, ruleset=_ruleset(), expect_trust_root=A,
+        target_head=cand, target_dirty=False)
+    assert good["checks"]["target_head_matches_candidate"] is True
+    assert good["checks"]["target_clean"] is True
+    bad = promotion_bindings.evaluate(
+        doc, exact_size=1, run=_run(), jobs=[{"conclusion": "success"}],
+        head=A, ruleset=_ruleset(), expect_trust_root=A,
+        target_head="b" * 40, target_dirty=True)
+    assert bad["checks"]["target_head_matches_candidate"] is False
+    assert bad["checks"]["target_clean"] is False
