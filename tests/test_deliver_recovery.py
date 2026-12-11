@@ -128,3 +128,109 @@ def test_full_install_requires_a_final_phase_gate(tmp_path):
     with pytest.raises(PaAsesError) as exc:
         install(dist, tmp_path / "home", release_gate=gate, release_class="full")
     assert "RELEASE_GATE_PHASE" in str(exc.value)
+
+
+def test_install_refuses_a_member_that_escapes_the_tree(tmp_path):
+    """A member path may not resolve to a sibling file outside the install."""
+    dist = tmp_path / "dist"
+    build_dist(ROOT, dist)
+    victim = tmp_path / "victim.txt"
+    victim.write_text("outside", encoding="utf-8")
+    manifest = json.loads((dist / "dist-manifest.json").read_text(encoding="utf-8"))
+    manifest["files"].append({
+        "path": "../victim.txt",
+        "sha256": hashlib.sha256(victim.read_bytes()).hexdigest(),
+        "bytes": victim.stat().st_size})
+    body = {k: v for k, v in manifest.items() if k != "dist_digest"}
+    manifest["dist_digest"] = hashlib.sha256(
+        canonical_json(body).encode("utf-8")).hexdigest()
+    (dist / "dist-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(PaAsesError) as exc:
+        install(dist, tmp_path / "home")
+    assert exc.value.code == "UNSAFE_MEMBER_PATH"
+    assert not (tmp_path / "home").exists()
+
+
+def test_verify_install_reports_an_escaping_member_instead_of_ok(tmp_path):
+    """The verifier must not certify a tree by reading a sibling of it."""
+    dest = tmp_path / "home"
+    dest.mkdir()
+    victim = tmp_path / "victim.txt"
+    victim.write_text("outside", encoding="utf-8")
+    manifest = {"schema_version": 1, "product": "x", "version": "0.1.0",
+                "files": [{"path": "../victim.txt",
+                           "sha256": hashlib.sha256(victim.read_bytes()).hexdigest(),
+                           "bytes": victim.stat().st_size}]}
+    manifest["dist_digest"] = hashlib.sha256(
+        canonical_json(manifest).encode("utf-8")).hexdigest()
+    (dest / "dist-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    out = verify_install(dest)
+    assert out["ok"] is False
+    assert out["problem"] == "UNSAFE_MEMBER_PATH"
+
+
+def test_build_refuses_to_replace_an_unrelated_directory(tmp_path):
+    """--out is not a licence to delete whatever it names."""
+    important = tmp_path / "important"
+    important.mkdir()
+    note = important / "notes.txt"
+    note.write_text("user data", encoding="utf-8")
+    with pytest.raises(PaAsesError) as exc:
+        build_dist(ROOT, important)
+    assert exc.value.code == "NOT_A_DISTRIBUTION"
+    assert note.read_text(encoding="utf-8") == "user data"
+
+
+def test_build_allows_replacing_a_previous_distribution(tmp_path):
+    dist = tmp_path / "d"
+    first = build_dist(ROOT, dist)
+    second = build_dist(ROOT, dist)
+    assert first["content_digest"] == second["content_digest"]
+    assert (dist / "dist-manifest.json").is_file()
+
+
+def test_build_refuses_a_protected_target():
+    with pytest.raises(PaAsesError) as exc:
+        build_dist(ROOT, Path.home())
+    assert exc.value.code == "PROTECTED_PATH"
+
+
+def test_install_refuses_a_directory_that_is_not_an_install(tmp_path):
+    dist = tmp_path / "dist"
+    build_dist(ROOT, dist)
+    important = tmp_path / "important"
+    important.mkdir()
+    note = important / "notes.txt"
+    note.write_text("user data", encoding="utf-8")
+    with pytest.raises(PaAsesError) as exc:
+        install(dist, important)
+    assert exc.value.code == "NOT_A_DISTRIBUTION"
+    assert note.read_text(encoding="utf-8") == "user data"
+
+
+def test_same_digest_repair_never_creates_a_fake_lkg(tmp_path):
+    """Re-installing to repair a damaged tree must not bless the damage."""
+    dist = tmp_path / "dist"
+    build_dist(ROOT, dist)
+    home = tmp_path / "home"
+    install(dist, home)
+    member = home / "core" / "manifest.json"
+    member.write_bytes(member.read_bytes() + b"CORRUPT")
+    receipt = install(dist, home)
+    assert receipt["same_digest_reinstall"] is False
+    assert not (tmp_path / "home.lkg").exists()
+    assert verify_install(home)["ok"]
+    assert list(tmp_path.glob("home.corrupt-*"))
+
+
+def test_repair_reinstall_keeps_the_real_lkg(tmp_path, two_dists):
+    d1, d2 = two_dists
+    home = tmp_path / "home"
+    install(d1, home)
+    install(d2, home)
+    member = home / "core" / "manifest.json"
+    member.write_bytes(member.read_bytes() + b"CORRUPT")
+    install(d2, home)
+    assert verify_install(home)["ok"]
+    assert verify_install(tmp_path / "home.lkg")["ok"]
+    assert rollback(home)["dist_digest"] == _digest(d1)

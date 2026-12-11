@@ -20,7 +20,10 @@ import json
 import re
 from pathlib import Path
 
+from adjudication_record import _under_root
+
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
 SUBJECT_KEYS = {"candidate_sha", "subject", "subject_sha", "candidate",
                 "candidate_commit", "product_candidate"}
 RUN_KEYS = {"run_id", "run", "formal_run"}
@@ -58,26 +61,31 @@ def walk_subjects(obj, subjects: set, runs: set) -> None:
 
 def resolve_ref(ref: str, evidence_root: Path, ambp_root: Path | None,
                 repo_root: Path | None = None) -> Path | None:
+    """Resolve a ref inside one of the declared roots, or None if it escapes."""
+    def under(root, rel):
+        found = _under_root(root, rel)
+        return Path(found) if found is not None else None
+
     if ref.startswith("AMBP/"):
         if ambp_root is None:
             return None
-        return ambp_root / ref[len("AMBP/"):]
+        return under(ambp_root, ref[len("AMBP/"):])
     if ref.startswith("evidence/"):
-        base = evidence_root / ref[len("evidence/"):]
+        base = under(evidence_root, ref[len("evidence/"):])
     elif repo_root is not None and ref.startswith(("product/", "openspec/", "delivery/")):
-        candidates = [repo_root / ref]
+        candidates = [under(repo_root, ref)]
         if ref.startswith("product/"):
-            candidates.append(repo_root / ref[len("product/"):])
+            candidates.append(under(repo_root, ref[len("product/"):]))
         for candidate in candidates:
-            if candidate.is_file():
+            if candidate is not None and candidate.is_file():
                 return candidate
         base = candidates[0]
     else:
-        base = evidence_root / ref
-    if base.is_file():
+        base = under(evidence_root, ref)
+    if base is not None and base.is_file():
         return base
     # Historical dockets encoded "<x>.json/<inner>" for a directory.
-    if ".json/" in str(base):
+    if base is not None and ".json/" in str(base):
         alt = Path(str(base).replace(".json/", "/", 1))
         if alt.is_file():
             return alt
@@ -96,8 +104,12 @@ def bind(docket, cases, *, subject, run, manifest, evidence_root,
         if cid in overrides and isinstance(overrides[cid], dict):
             entry = {**entry, **overrides[cid]}
         evidence = entry.get("evidence") or []
-        frozen_ok = expected.get(cid) == entry.get("frozen_expected")
+        # A case that is not in the frozen authority cannot be bound to it.
+        known = cid in expected
+        frozen_ok = (known and entry.get("frozen_expected") is not None
+                     and expected[cid] == entry.get("frozen_expected"))
         missing = []
+        undigested = []
         digests_ok = True
         subjects, runs = set(), set()
         for ref in evidence:
@@ -106,9 +118,13 @@ def bind(docket, cases, *, subject, run, manifest, evidence_root,
             if path is None or not path.is_file():
                 missing.append(rel)
                 continue
-            if isinstance(ref, dict) and ref.get("sha256"):
-                if sha256_file(path) != ref["sha256"]:
-                    digests_ok = False
+            # An evidence ref without a digest asserts nothing that can be
+            # checked; it is not allowed to count as clean evidence.
+            digest = ref.get("sha256") if isinstance(ref, dict) else None
+            if not isinstance(digest, str) or not HEX64.match(digest):
+                undigested.append(rel)
+            elif sha256_file(path) != digest:
+                digests_ok = False
             if path.suffix.lower() == ".json":
                 try:
                     walk_subjects(load_json(path), subjects, runs)
@@ -116,11 +132,18 @@ def bind(docket, cases, *, subject, run, manifest, evidence_root,
                     pass
         manifest_bound = (cid in details and str(details.get(cid)).upper() == "ACCEPTED"
                           and manifest_subject == subject)
-        target_bound = subject in subjects or (run and str(run) in runs and subject in subjects)
-        if not frozen_ok:
+        # With a run pin, the evidence has to name that run; a bare subject in
+        # some other run is not the same binding.
+        target_bound = subject in subjects and (not run or str(run) in runs)
+        if not known:
+            verdict, reason = "FOREIGN", "CASE_NOT_IN_AUTHORITY"
+        elif not frozen_ok:
             verdict, reason = "DRIFT", "FROZEN_EXPECTATION_MISMATCH"
         elif missing:
             verdict, reason = "MISSING_EVIDENCE", "MISSING:" + ",".join(missing[:3])
+        elif undigested:
+            verdict, reason = "UNVERIFIED", "EVIDENCE_DIGEST_MISSING:" + ",".join(
+                str(x) for x in undigested[:3])
         elif not digests_ok:
             verdict, reason = "MISSING_EVIDENCE", "EVIDENCE_DIGEST_MISMATCH"
         elif manifest_bound or target_bound:
@@ -135,6 +158,7 @@ def bind(docket, cases, *, subject, run, manifest, evidence_root,
             "frozen_expected_ok": frozen_ok,
             "evidence_count": len(evidence),
             "evidence_missing": missing,
+            "evidence_undigested": undigested,
             "evidence_digest_ok": digests_ok,
             "evidence_subjects": sorted(subjects),
             "evidence_runs": sorted(runs),

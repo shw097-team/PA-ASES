@@ -6,7 +6,7 @@ import os
 import shutil
 import time
 import re
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from . import __version__, CORE_VERSION
 from .bundle import validate_bundle
@@ -16,6 +16,53 @@ from .util import (PaAsesError, TEXT_SUFFIXES, canonical_json, native_path,
 
 MANIFEST = "dist-manifest.json"
 DIST_CONTENT_SKIP = {"dist_digest", "content_digest", "created_at", "source_commit"}
+PROTECTED_TARGETS = ("Documents", "Desktop", "Downloads", ".codex", ".ssh", ".aws")
+
+
+def _guard_replaceable(target: Path, *, what: str, require_dist: bool) -> Path:
+    """Refuse to replace a directory that is not ours to replace.
+
+    ``build_dist`` used to ``rmtree`` whatever ``--out`` named, so a typo or a
+    variable collision could erase an unrelated directory (the same class of
+    accident as the R25 ``$HOME`` near-miss).  Replacing a previous
+    distribution is allowed; replacing user data is not.
+    """
+    resolved = Path(os.path.abspath(os.path.expanduser(os.fspath(target)))).resolve()
+    home = Path.home().resolve()
+    protected = {home, home.parent,
+                 Path(os.environ.get("SystemRoot", r"C:\Windows")).resolve()}
+    protected.update(home / name for name in PROTECTED_TARGETS)
+    if len(resolved.parts) <= 1:
+        raise PaAsesError("TARGET_IS_DRIVE", f"{what} 不得是磁碟根：{resolved}")
+    if resolved in protected:
+        raise PaAsesError("PROTECTED_PATH", f"{what} 是受保護路徑：{resolved}")
+    if resolved.is_dir() and any(resolved.iterdir()):
+        if require_dist and not (resolved / MANIFEST).is_file():
+            raise PaAsesError(
+                "NOT_A_DISTRIBUTION",
+                f"{what} 非空且沒有 {MANIFEST}，拒絕覆寫：{resolved}")
+    elif resolved.exists() and not resolved.is_dir():
+        raise PaAsesError("TARGET_NOT_DIRECTORY", f"{what} 不是目錄：{resolved}")
+    return resolved
+
+
+def _member_rel(rel) -> str:
+    """A manifest member must name a file *inside* the tree it belongs to.
+
+    ``install`` and ``verify_install`` both resolve members as ``root / rel``;
+    a ``..`` or absolute component therefore pointed them at a sibling or an
+    arbitrary file, so a crafted manifest could be "installed" and then
+    "verified" without the file ever being inside the tree.
+    """
+    if not isinstance(rel, str) or not rel.strip():
+        raise PaAsesError("UNSAFE_MEMBER_PATH", f"成員路徑不合法：{rel!r}")
+    text = rel.replace("\\", "/")
+    if text.startswith("/") or re.match(r"^[A-Za-z]:", text):
+        raise PaAsesError("UNSAFE_MEMBER_PATH", f"成員路徑不得為絕對路徑：{rel!r}")
+    parts = PurePosixPath(text).parts
+    if not parts or any(part in ("..", "") for part in parts):
+        raise PaAsesError("UNSAFE_MEMBER_PATH", f"成員路徑不得跳出根目錄：{rel!r}")
+    return PurePosixPath(*[part for part in parts if part != "."]).as_posix()
 
 
 def content_dist_digest(manifest: dict) -> str:
@@ -68,6 +115,11 @@ def build_dist(product_root: Path, out_dir: Path, source_commit: str | None = No
     if not any((product_root / name).is_dir() for name in ("core", "src", "delivery")):
         raise PaAsesError("NO_DISTRIBUTION_CONTENT",
                           f"{product_root} 沒有 core/src/delivery，拒絕產生空發行包")
+    root_resolved = product_root.resolve()
+    target = _guard_replaceable(out_dir, what="--out", require_dist=True)
+    if target == root_resolved or target in root_resolved.parents:
+        raise PaAsesError("OUT_DIR_CONTAINS_PRODUCT",
+                          f"--out 是產品根或其上層，拒絕覆寫：{target}")
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True)
@@ -166,17 +218,28 @@ def install(dist_dir: Path, dest: Path, release_gate: dict | None = None,
     body = {k: v for k, v in manifest.items() if k != "dist_digest"}
     if sha256_bytes(canonical_json(body).encode("utf-8")) != manifest.get("dist_digest"):
         raise PaAsesError("DIGEST_MISMATCH", "發行包 digest 不符，拒絕安裝")
-    if not manifest.get("files"):
+    raw_files = manifest.get("files")
+    if not isinstance(raw_files, list) or not raw_files:
         raise PaAsesError("EMPTY_DISTRIBUTION", "發行包沒有成員，拒絕安裝")
-    for item in manifest["files"]:
-        if sha256_file(dist_dir / item["path"]) != item["sha256"]:
-            raise PaAsesError("DIGEST_MISMATCH", f"發行包成員不符 {item['path']}")
+    members = []
+    for item in raw_files:
+        if not isinstance(item, dict):
+            raise PaAsesError("UNSAFE_MEMBER_PATH", f"成員格式不合法：{item!r}")
+        rel = _member_rel(item.get("path"))
+        if sha256_file(dist_dir / rel) != item.get("sha256"):
+            raise PaAsesError("DIGEST_MISMATCH", f"發行包成員不符 {rel}")
+        members.append((rel, item.get("sha256")))
     if release_class not in RELEASE_CLASSES:
         raise PaAsesError("BAD_RELEASE_CLASS", f"未知安裝類別 {release_class}")
     release = _check_release_gate(manifest, release_gate, release_class)
     dest = Path(dest)
+    dest = _guard_replaceable(dest, what="--dest", require_dist=True)
+    dist_resolved = dist_dir.resolve()
+    if dest == dist_resolved or dest in dist_resolved.parents:
+        raise PaAsesError("DEST_CONTAINS_SOURCE",
+                          f"--dest 是發行包或其上層，拒絕搬移：{dest}")
     dest.parent.mkdir(parents=True, exist_ok=True)
-    declared = {item["path"] for item in manifest["files"]} | {MANIFEST}
+    declared = {rel for rel, _ in members} | {MANIFEST}
     for path in dist_dir.rglob("*"):
         if path.is_file():
             rel = path.relative_to(dist_dir).as_posix()
@@ -195,7 +258,14 @@ def install(dist_dir: Path, dest: Path, release_gate: dict | None = None,
             current = {}
         if current.get("dist_digest") == manifest["dist_digest"]:
             # Re-installing the same digest must not burn the recovery point.
+            # It must not *create* a fake one either: a repair reinstall of a
+            # damaged tree used to rotate the damaged tree into ``.lkg``, so
+            # ``rollback`` then refused the only "recovery point" it had.
             same = True
+            report = verify_install(dest)
+            if not report.get("ok"):
+                _rename(dest, dest.parent / f"{dest.name}.corrupt-{int(time.time())}")
+                same = False
         else:
             report = verify_install(dest)
             if not report.get("ok"):
@@ -222,10 +292,10 @@ def install(dist_dir: Path, dest: Path, release_gate: dict | None = None,
     else:
         _rename(staging, dest)
     readback = []
-    for item in manifest["files"]:
-        target = dest / item["path"]
-        ok = target.is_file() and sha256_file(target) == item["sha256"]
-        readback.append({"path": item["path"], "ok": ok})
+    for rel, want in members:
+        target = dest / rel
+        ok = target.is_file() and sha256_file(target) == want
+        readback.append({"path": rel, "ok": ok})
     if not all(r["ok"] for r in readback):
         bad = [r["path"] for r in readback if not r["ok"]][:5]
         raise PaAsesError("STORAGE_FAILED", f"安裝讀回失敗：{bad}")
@@ -292,7 +362,8 @@ def verify_install(dest: Path) -> dict:
     except Exception:
         return {"ok": False, "problem": "MANIFEST_UNREADABLE",
                 "version": None, "bad": []}
-    if not manifest.get("files"):
+    raw_files = manifest.get("files")
+    if not isinstance(raw_files, list) or not raw_files:
         return {"ok": False, "problem": "EMPTY_DISTRIBUTION",
                 "version": manifest.get("version"), "bad": [], "file_count": 0}
     body = {k: v for k, v in manifest.items() if k != "dist_digest"}
@@ -300,37 +371,41 @@ def verify_install(dest: Path) -> dict:
         return {"ok": False, "problem": "MANIFEST_DIGEST",
                 "version": manifest.get("version"), "bad": []}
     bad = []
-    for item in manifest.get("files", []):
-        target = dest / item["path"]
-        if not target.is_file() or sha256_file(target) != item["sha256"]:
-            bad.append(item["path"])
+    for item in raw_files:
+        try:
+            rel = _member_rel(item.get("path") if isinstance(item, dict) else None)
+        except PaAsesError:
+            return {"ok": False, "problem": "UNSAFE_MEMBER_PATH",
+                    "version": manifest.get("version"),
+                    "bad": [str((item or {}).get("path") if isinstance(item, dict) else item)],
+                    "file_count": len(raw_files)}
+        target = dest / rel
+        if not target.is_file() or sha256_file(target) != item.get("sha256"):
+            bad.append(rel)
     return {"ok": not bad, "problem": None if not bad else "FILE_DIGEST",
             "version": manifest.get("version"), "bad": bad,
-            "file_count": len(manifest.get("files", []))}
+            "file_count": len(raw_files)}
 
 
 def _package_members(package_dir: Path, product_root: Path, name: str) -> list:
     """Resolve a package manifest into (source, destination) pairs."""
     manifest = read_json(package_dir / PACKAGE_MANIFEST)
-    if manifest.get("schema_version") != 1 or not manifest.get("files"):
+    if (manifest.get("schema_version") != 1
+            or not isinstance(manifest.get("files"), list)
+            or not manifest.get("files")):
         raise PaAsesError("PACKAGE_MALFORMED", f"{package_dir} 缺少 files")
     body = {k: v for k, v in manifest.items() if k != "package_digest"}
     if sha256_bytes(canonical_json(body).encode("utf-8")) != manifest.get("package_digest"):
         raise PaAsesError("DIGEST_MISMATCH", "package digest 不符，拒絕安裝")
     pairs = []
     for item in manifest["files"]:
-        rel = item.get("path")
-        if not isinstance(rel, str) or not rel:
-            raise PaAsesError("PACKAGE_MALFORMED", "成員缺 path")
+        rel = _member_rel(item.get("path") if isinstance(item, dict) else None)
         source = product_root / rel
         if not source.is_file():
             raise PaAsesError("MISSING_MEMBER", f"package 成員不存在 {rel}")
         if sha256_file(source) != item.get("sha256"):
             raise PaAsesError("DIGEST_MISMATCH", f"package 成員不符 {rel}")
-        if rel.startswith("packages/"):
-            tail = Path(rel).name
-        else:
-            tail = rel
+        tail = PurePosixPath(rel).name if rel.startswith("packages/") else rel
         pairs.append((source, Path(tail), item["sha256"]))
     pairs.append((package_dir / PACKAGE_MANIFEST, Path(PACKAGE_MANIFEST), None))
     return pairs
@@ -418,12 +493,20 @@ def verify_package(dest: Path) -> dict:
     if sha256_bytes(canonical_json(body).encode("utf-8")) != manifest.get("package_digest"):
         return {"ok": False, "problem": "MANIFEST_DIGEST", "bad": []}
     bad = []
-    for item in manifest.get("files") or []:
-        rel = Path(item["path"])
+    raw_files = manifest.get("files")
+    if not isinstance(raw_files, list) or not raw_files:
+        return {"ok": False, "problem": "PACKAGE_MALFORMED", "bad": []}
+    for item in raw_files:
+        try:
+            rel_s = _member_rel(item.get("path") if isinstance(item, dict) else None)
+        except PaAsesError:
+            return {"ok": False, "problem": "UNSAFE_MEMBER_PATH",
+                    "bad": [str((item or {}).get("path") if isinstance(item, dict) else item)]}
+        rel = Path(rel_s)
         tail = rel.name if rel.parts[0] == "packages" else rel
         target = dest / tail
         if not target.is_file() or sha256_file(target) != item["sha256"]:
-            bad.append(item["path"])
+            bad.append(rel_s)
     return {"ok": not bad, "problem": None if not bad else "FILE_DIGEST",
             "bad": bad, "package_digest": manifest.get("package_digest"),
-            "file_count": len(manifest.get("files") or [])}
+            "file_count": len(raw_files)}

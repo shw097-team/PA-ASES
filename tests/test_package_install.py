@@ -107,3 +107,41 @@ def test_missing_member_in_source_is_refused(tmp_path):
     with pytest.raises(PaAsesError) as exc:
         install_package(pkg, tmp_path / "skills", product)
     assert exc.value.code == "MISSING_MEMBER"
+
+
+def test_package_member_cannot_escape_the_install_root(tmp_path):
+    product = tmp_path / "product"
+    pkg, manifest = make_product(product)
+    outside = tmp_path / "outside.txt"
+    outside.write_text("outside", encoding="utf-8")
+    manifest["files"].append({
+        "path": "../outside.txt",
+        "sha256": sha256_bytes(outside.read_bytes()),
+        "bytes": outside.stat().st_size})
+    manifest["file_count"] = len(manifest["files"])
+    body = {k: v for k, v in manifest.items() if k != "package_digest"}
+    manifest["package_digest"] = sha256_bytes(canonical_json(body).encode("utf-8"))
+    write_json(pkg / "manifest.json", manifest)
+    with pytest.raises(PaAsesError) as exc:
+        install_package(pkg, tmp_path / "skills", product)
+    assert exc.value.code == "UNSAFE_MEMBER_PATH"
+
+
+def test_verify_package_reports_an_escaping_member(tmp_path):
+    product = tmp_path / "product"
+    pkg, _ = make_product(product)
+    install_package(pkg, tmp_path / "skills", product)
+    dest = tmp_path / "skills" / "pa-ases-demo"
+    outside = tmp_path / "outside.txt"
+    outside.write_text("outside", encoding="utf-8")
+    installed = json.loads((dest / "manifest.json").read_text(encoding="utf-8"))
+    installed["files"].append({
+        "path": "../outside.txt",
+        "sha256": sha256_bytes(outside.read_bytes()),
+        "bytes": outside.stat().st_size})
+    body = {k: v for k, v in installed.items() if k != "package_digest"}
+    installed["package_digest"] = sha256_bytes(canonical_json(body).encode("utf-8"))
+    write_json(dest / "manifest.json", installed)
+    out = verify_package(dest)
+    assert out["ok"] is False
+    assert out["problem"] == "UNSAFE_MEMBER_PATH"

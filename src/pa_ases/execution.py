@@ -167,8 +167,15 @@ class Executor:
                 })
                 try:
                     detail = fn(row)
-                    if isinstance(detail, dict) and detail.get("ok") is False:
-                        raise PaAsesError("TASK_FAILED", f"{tid} 的 postcondition 未成立")
+                    # ``is False`` let a task that returned ``0``, ``""`` or
+                    # ``None`` be recorded APPLIED (and reused by the next
+                    # run).  A declared postcondition must be truthy — this
+                    # keeps the documented JSON 0/1 convention.
+                    if (isinstance(detail, dict) and "ok" in detail
+                            and not detail.get("ok")):
+                        raise PaAsesError(
+                            "TASK_FAILED",
+                            f"{tid} 的 postcondition 未成立（ok={detail.get('ok')!r}）")
                 except Exception as exc:  # preserve failure, do not advance
                     cause = f"{type(exc).__name__}: {exc}"
                     record = {

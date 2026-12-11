@@ -278,6 +278,20 @@ def test_executor_stops_and_resumes_without_redo(tmp_path):
     assert hits == {"A": 2, "B": 2}
 
 
+def test_executor_refuses_a_falsy_postcondition(tmp_path):
+    """``{"ok": 0}`` is not success; it used to be checkpointed APPLIED."""
+    p = tmp_path / "d.tsv"
+    p.write_text("task_id\tdepends_on\nA\t\n", encoding="utf-8")
+    rows = read_dag(p)
+    for value in (0, None, ""):
+        state = tmp_path / f"state-{value!r}".replace("/", "_")
+        out = Executor(state, {"A": lambda r, v=value: {"ok": v}},
+                       Budget(5, 60)).run(rows, f"in-{value!r}")
+        assert out["status"] == "FAILED", (value, out)
+        cp = json.loads((state / "task-A.json").read_text(encoding="utf-8"))
+        assert cp["status"] == "FAILED"
+
+
 def test_exact_set_rejects_missing_and_duplicates(tmp_path):
     subj = tmp_path / "subj"
     subj.mkdir()
@@ -332,6 +346,53 @@ def test_verdict_and_consumer_detects_stale_and_tamper(tmp_path):
     path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     assert consume(path, expected_exact=["A", "B"],
                    expected_subject_digest=tree_digest(subj), oracle=oracle)["verdict"] == "REJECTED"
+
+
+def _resign(receipt_path: Path) -> None:
+    doc = json.loads(receipt_path.read_text(encoding="utf-8"))
+    body = {k: v for k, v in doc.items() if k != "receipt_digest"}
+    doc["receipt_digest"] = sha256_bytes(canonical_json(body).encode("utf-8"))
+    receipt_path.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+
+
+def test_consumer_refuses_a_receipt_from_the_future(tmp_path):
+    """A post-dated created_at must not extend freshness forever."""
+    subj = tmp_path / "subj"
+    subj.mkdir()
+    (subj / "f").write_text("x", encoding="utf-8")
+    oracle = {"A": "ok"}
+    receipt = run_exact_set(exact_ids=["A"], runners={"A": lambda: {"ok": 1}},
+                            oracle=oracle, subject_dir=subj,
+                            out_dir=tmp_path / "out",
+                            raw_dir=tmp_path / "out" / "raw", scope="s")
+    path = tmp_path / "out" / f"receipt-{receipt['run_id']}.json"
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    doc["created_at"] = "2099-01-01T00:00:00+00:00"
+    path.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+    _resign(path)
+    out = consume(path, expected_exact=["A"], expected_subject_digest=tree_digest(subj),
+                  oracle=oracle, max_age_seconds=60)
+    assert out["verdict"] == "REJECTED"
+    assert "RECEIPT_FROM_THE_FUTURE" in out["problems"]
+
+
+def test_consumer_honours_the_raw_root_pin(tmp_path):
+    """A caller-supplied evidence root must be the root that is read."""
+    subj = tmp_path / "subj"
+    subj.mkdir()
+    (subj / "f").write_text("x", encoding="utf-8")
+    oracle = {"A": "ok"}
+    receipt = run_exact_set(exact_ids=["A"], runners={"A": lambda: {"ok": 1}},
+                            oracle=oracle, subject_dir=subj,
+                            out_dir=tmp_path / "out",
+                            raw_dir=tmp_path / "out" / "raw", scope="s")
+    path = tmp_path / "out" / f"receipt-{receipt['run_id']}.json"
+    empty_root = tmp_path / "pinned"
+    empty_root.mkdir()
+    out = consume(path, expected_exact=["A"], expected_subject_digest=tree_digest(subj),
+                  oracle=oracle, raw_root=empty_root)
+    assert out["verdict"] == "REJECTED"
+    assert any(p.startswith("RAW_") for p in out["problems"])
 
 
 def test_readiness_holds_when_oracle_inside_subject(tmp_path):

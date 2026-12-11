@@ -197,7 +197,10 @@ def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_d
             from datetime import datetime
             created = datetime.fromisoformat(str(receipt.get("created_at")))
             age = (datetime.now(created.tzinfo) - created).total_seconds()
-            if age > max_age_seconds:
+            # A future receipt is not fresh evidence; it is a rewritten clock.
+            if age < -300:
+                problems.append("RECEIPT_FROM_THE_FUTURE")
+            elif age > max_age_seconds:
                 problems.append("STALE_RECEIPT")
         except Exception:
             problems.append("FRESHNESS_UNKNOWN")
@@ -231,8 +234,10 @@ def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_d
         if not raw_ref:
             problems.append(f"RAW_REF_MISSING:{case.get('case_id')}")
         else:
+            raw_base = (Path(raw_root) if raw_root is not None and str(raw_root).strip()
+                        else Path(receipt_path).parent)
             try:
-                raw_path = PathGuard.resolve_within(Path(receipt_path).parent, raw_ref)
+                raw_path = PathGuard.resolve_within(raw_base, raw_ref)
             except PaAsesError:
                 problems.append(f"RAW_PATH_DENIED:{case.get('case_id')}")
                 continue

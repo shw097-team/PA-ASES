@@ -47,6 +47,16 @@ def test_closure_digest_mismatch_is_reported(tmp_path):
     assert out["bad"][0]["why"] == "DIGEST"
 
 
+def test_a_closure_file_with_no_digest_claims_proves_nothing(tmp_path):
+    (tmp_path / "real.json").write_text("{}", encoding="utf-8")
+    rec = {"artifacts": [{"path": "real.json"}]}
+    (tmp_path / "claim.json").write_text(json.dumps(rec), encoding="utf-8")
+    out = ge.declared_closure(tmp_path, ["claim.json"])
+    assert out["ok"] is False
+    assert out["refs_checked"] == 0
+    assert out["bad"][0]["why"] == "NO_DIGEST"
+
+
 def test_repo_rooted_ref_is_checkable(tmp_path):
     repo = tmp_path / "repo"
     (repo / "examples").mkdir(parents=True)

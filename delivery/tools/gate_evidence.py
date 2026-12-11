@@ -55,8 +55,17 @@ def package_drift(repo: Path) -> dict:
     return {"ok": not bad, "packages": rows, "failed": bad}
 
 
+CLAIM_KEYS = {"artifacts", "files", "refs", "evidence", "closure"}
+
+
 def declared_closure(evidence_root: Path, files, repo: Path | None = None) -> dict:
-    """For an explicit closure set: every sha256 it claims must match a real file."""
+    """For an explicit closure set: every sha256 it claims must match a real file.
+
+    A claim list may not silently degrade to prose: a ref inside an
+    ``artifacts``/``files``/``refs`` list, or any ref that declares a digest or
+    a root, must carry a full SHA-256.  Before this, a missing or abbreviated
+    digest was skipped, so a closure set could check nothing and still PASS.
+    """
     checked, bad, missing_set = 0, [], []
     for name in files:
         path = Path(evidence_root) / name
@@ -69,32 +78,43 @@ def declared_closure(evidence_root: Path, files, repo: Path | None = None) -> di
             bad.append({"file": name, "why": "UNPARSEABLE"})
             continue
 
-        def walk(node, base):
+        def check_ref(node):
             nonlocal checked
+            rel = node.get("path")
+            if not isinstance(rel, str):
+                return
+            digest = node.get("sha256")
+            if not isinstance(digest, str) or not HEX64.match(digest):
+                bad.append({"file": name, "ref": rel, "why": "NO_DIGEST"})
+                return
+            # A record may name a file of the repository instead of the
+            # evidence store; it must say so, or the ref is not checkable.
+            root_kind = node.get("root", "evidence")
+            if root_kind == "repo" and repo is not None:
+                target = Path(repo) / rel
+            elif root_kind == "evidence":
+                target = Path(evidence_root) / rel
+            else:
+                bad.append({"file": name, "ref": rel, "why": "UNKNOWN_ROOT"})
+                return
+            checked += 1
+            if not target.is_file() or sha(target) != digest:
+                bad.append({"file": name, "ref": rel,
+                            "why": "MISSING" if not target.is_file() else "DIGEST"})
+
+        def walk(node, in_claim=False):
             if isinstance(node, dict):
-                rel, digest = node.get("path"), node.get("sha256")
-                if isinstance(rel, str) and isinstance(digest, str) and HEX64.match(digest):
-                    # A record may name a file of the repository instead of the
-                    # evidence store; it must say so, or the ref is not checkable.
-                    root_kind = node.get("root", "evidence")
-                    if root_kind == "repo" and repo is not None:
-                        target = Path(repo) / rel
-                    elif root_kind == "evidence":
-                        target = Path(evidence_root) / rel
-                    else:
-                        bad.append({"file": name, "ref": rel, "why": "UNKNOWN_ROOT"})
-                        return
-                    checked += 1
-                    if not target.is_file() or sha(target) != digest:
-                        bad.append({"file": name, "ref": rel,
-                                    "why": "MISSING" if not target.is_file() else "DIGEST"})
-                for value in node.values():
-                    walk(value, base)
+                if isinstance(node.get("path"), str) and (
+                        "sha256" in node or "root" in node or in_claim):
+                    check_ref(node)
+                for key, value in node.items():
+                    walk(value, in_claim=(key in CLAIM_KEYS
+                                          and isinstance(value, list)))
             elif isinstance(node, list):
                 for item in node:
-                    walk(item, base)
+                    walk(item, in_claim=in_claim)
 
-        walk(doc, Path(evidence_root))
+        walk(doc)
     return {"ok": not bad and not missing_set, "set": len(files),
             "refs_checked": checked, "missing_from_set": missing_set,
             "bad": bad[:10], "bad_count": len(bad)}
