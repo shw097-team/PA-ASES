@@ -412,3 +412,9 @@ def test_final_go_requires_run_and_attempt():
     res = evaluate(promotion_doc=go(run_id=None, attempt=None))
     assert res["verdict"] == "REFUSE"
     assert any(r["code"] == "PROMOTION_RUN_MISSING" for r in res["reasons"])
+
+
+def test_truncated_empty_findings_register_refuses():
+    res = evaluate(findings_doc={})
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "FINDINGS_SCHEMA_UNSUPPORTED" for r in res["reasons"])

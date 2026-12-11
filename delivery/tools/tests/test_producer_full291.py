@@ -447,3 +447,31 @@ def test_duplicate_rows_in_the_authority_are_refused(tmp_path, obs):
     out = run(obs, expected_rows=row_count, authority_problems=problems)
     assert out["verdict"] == "FAIL"
     assert "CASE_DUPLICATE_IN_AUTHORITY" in codes(out)
+
+
+def test_gate_emitter_and_payload_consumer_compose(obs):
+    """release_gate's real verdict must satisfy qualified_check after hardening."""
+    import release_gate
+    gate_policy = dict(policy(), required_gates=["G1"])
+    out = run(obs, pol=gate_policy)
+    assert out["verdict"] == "PASS", out["problems"]
+    pin = hashlib.sha256(json.dumps(gate_policy, ensure_ascii=False, sort_keys=True,
+                                    separators=(",", ":")).encode("utf-8")).hexdigest()
+    preflight = {"phase": "PREFLIGHT", "verdict": "PREFLIGHT_READY",
+                 "formal": False, "promotable": False, "candidate_sha": SHA,
+                 "approved_scope": SCOPE, "policy_sha256": pin}
+    gate = release_gate.evaluate(
+        gates_doc={"gates": [{"gate": "G1"}]}, subject=SHA,
+        signoff={"gates": {"G1": {"verdict": "PASS", "signer": "reviewer",
+                                  "subject": SHA, "signed_at": NOW.isoformat(),
+                                  "evidence": ["probe:inline"]}}},
+        findings_doc={"rows": [], "open": []},
+        jq_doc={"conjunction": "PASS"}, promotion_doc=preflight,
+        policy=gate_policy, phase_contract=contract(), now=NOW)
+    assert gate["verdict"] == "ADMIT", gate["reasons"]
+    assert gate["phase"] == "PRE_CHECK"
+    assert gate["scope"] == SCOPE
+    payload = qc.build_payload(subject=SHA, scope=SCOPE, run=123, attempt=1,
+                               manifest_sha256="b" * 64, cases=5, verdict="PASS",
+                               gate=gate, manifest=out, policy=gate_policy)
+    assert payload["conclusion"] == "success"

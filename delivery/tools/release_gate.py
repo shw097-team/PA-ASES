@@ -300,6 +300,11 @@ def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc
     # Unresolved findings block regardless of how many gates read PASS.
     open_ids = set()
     if isinstance(findings_doc, dict):
+        if not (isinstance(findings_doc.get("rows"), list)
+                or isinstance(findings_doc.get("open"), list)) \
+                and findings_doc.get("complete") is not True:
+            refuse("FINDINGS_SCHEMA_UNSUPPORTED",
+                   "register has neither a rows list nor an open list")
         for row in findings_doc.get("rows") or []:
             if not isinstance(row, dict):
                 continue
