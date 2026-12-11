@@ -169,16 +169,35 @@ def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_d
             oracle: dict, raw_root: Path | None = None, expected_scope: str | None = None,
             max_age_seconds: float | None = None,
             expected_run_id: str | None = None,
-            expected_attempt: int | str | None = None) -> dict:
-    """Consumer-side independent re-adjudication of a receipt (no self-report trust)."""
+            expected_attempt: int | str | None = None,
+            allow_legacy: bool = False) -> dict:
+    """Consumer-side independent re-adjudication of a receipt (no self-report trust).
+
+    R38: the receipt shape used to decide its own strictness.  Declaring any
+    generator other than ``pa_ases.assure.run_exact_set`` skipped the verdict,
+    failures, oracle and per-case binding checks, so a receipt that said
+    ``FAIL`` was accepted.  A foreign generator is now refused unless the caller
+    explicitly admits legacy evidence, and even then the verdict, failures,
+    oracle and case bindings are enforced.
+    """
     receipt = read_json(Path(receipt_path))
     problems = []
-    strict = receipt.get("generator") == "pa_ases.assure.run_exact_set"
+    generator = receipt.get("generator")
+    strict = generator == "pa_ases.assure.run_exact_set"
+    # The frozen legacy shape omits ``generator`` altogether.  A receipt that
+    # *names* some other generator is claiming a shape the consumer was never
+    # asked to trust; that is refused unless the caller admits legacy evidence.
+    if generator not in (None, "") and not strict and not allow_legacy:
+        problems.append("FOREIGN_GENERATOR")
     if not expected_exact:
         problems.append("EXPECTED_EXACT_EMPTY")
-    if receipt.get("kind") != "PAASES_ASSURANCE_RECORD":
+    genuine = receipt.get("kind") == "PAASES_ASSURANCE_RECORD"
+    if not genuine:
         problems.append("FOREIGN_RECEIPT")
-    if strict and (receipt.get("verdict") != "PASS" or receipt.get("failures")):
+    # A receipt that says it failed may never be consumed as evidence, in any
+    # shape.  (A foreign/tampered record is already rejected above; adding a
+    # second code there would only change its frozen observation.)
+    if genuine and (receipt.get("verdict") != "PASS" or receipt.get("failures")):
         problems.append("SUMMARY_NOT_PASS")
     if receipt.get("problems"):
         problems.append("RUN_PROBLEMS")
@@ -266,7 +285,9 @@ def consume(receipt_path: Path, *, expected_exact: list[str], expected_subject_d
     if receipt.get("receipt_digest") != sha256_bytes(canonical_json(body).encode("utf-8")):
         problems.append("RECEIPT_TAMPER")
     return {"verdict": "ACCEPTED" if not problems else "REJECTED",
-            "problems": sorted(set(problems)), "checked_at": now_iso()}
+            "problems": sorted(set(problems)),
+            "mode": "strict" if strict else "legacy",
+            "checked_at": now_iso()}
 
 
 def gate_run(jobs: dict, required_checks: list) -> dict:

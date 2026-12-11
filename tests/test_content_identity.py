@@ -107,9 +107,16 @@ def test_formal_install_refuses_wrong_subject(tmp_path):
 
 
 def test_formal_install_admits_matching_gate(tmp_path):
-    build_dist(PRODUCT, tmp_path / "d", source_commit=SRC)
-    gate = {"subject": SRC, "verdict": "ADMIT", "releasable": True,
-            "phase": "FINAL"}
+    manifest = build_dist(PRODUCT, tmp_path / "d", source_commit=SRC)
+    # R38: a formal install needs the sealed, class-bound verdict that
+    # release_gate emits for this exact distribution, not a bare JSON claim.
+    gate = {"schema_version": 1, "kind": "RELEASE_GATE_VERDICT", "subject": SRC,
+            "verdict": "ADMIT", "releasable": True, "phase": "FINAL",
+            "scope": "product-r312-full", "release_class": "full",
+            "dist_digest": manifest["dist_digest"],
+            "full_prequal": {"cases": 291, "case_set_sha256": "f" * 64}}
+    body = {k: v for k, v in gate.items() if k != "gate_digest"}
+    gate["gate_digest"] = sha256_bytes(canonical_json(body).encode("utf-8"))
     receipt = install(tmp_path / "d", tmp_path / "home", release_gate=gate,
                       release_class="full")
     assert receipt["formal"] is True and receipt["gate_checked"] is True

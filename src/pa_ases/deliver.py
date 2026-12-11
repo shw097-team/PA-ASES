@@ -188,7 +188,15 @@ def _normalize_member(path: Path, data: bytes) -> bytes:
 
 
 def _check_release_gate(manifest: dict, gate: dict | None, release_class: str) -> dict:
-    """Validate the distribution against a trusted release gate (r2 §5.6.3)."""
+    """Validate the distribution against a trusted release gate (r2 §5.6.3).
+
+    R38: the release class used to be whatever the caller typed.  A hand-written
+    ``{"phase": "FINAL", "verdict": "ADMIT"}`` file minted ``formal: true`` for a
+    full install, and a scoped admission could be replayed as a full one.  The
+    gate now has to be a sealed ``RELEASE_GATE_VERDICT`` whose class matches the
+    install, whose distribution is this exact build, and (for full) whose
+    prequalification denominator is the frozen 291.
+    """
     if release_class == "candidate":
         return {"release_class": release_class, "formal": False,
                 "gate_subject": None, "gate_checked": False}
@@ -205,10 +213,43 @@ def _check_release_gate(manifest: dict, gate: dict | None, release_class: str) -
     if gate.get("phase") != "FINAL":
         raise PaAsesError("RELEASE_GATE_PHASE",
                           "正式/限域安裝只接受 FINAL 相位閘門")
-    if release_class == "scoped" and not gate.get("scope"):
+    if gate.get("kind") != "RELEASE_GATE_VERDICT":
+        raise PaAsesError("RELEASE_GATE_KIND",
+                          "釋出閘門不是 release_gate 產生的 verdict")
+    body = {k: v for k, v in gate.items() if k != "gate_digest"}
+    if gate.get("gate_digest") != sha256_bytes(canonical_json(body).encode("utf-8")):
+        raise PaAsesError("RELEASE_GATE_UNSEALED",
+                          "釋出閘門缺少正確封印（不得手寫或改寫）")
+    claimed_class = gate.get("release_class")
+    if claimed_class not in RELEASE_CLASSES - {"candidate"}:
+        raise PaAsesError("RELEASE_GATE_CLASS_UNBOUND",
+                          "釋出閘門沒有綁定 release class")
+    if claimed_class != release_class:
+        raise PaAsesError("RELEASE_GATE_CLASS_MISMATCH",
+                          f"閘門為 {claimed_class}，不得當作 {release_class} 安裝")
+    if not gate.get("scope"):
         raise PaAsesError("SCOPED_SCOPE_MISSING", "限域安裝需明示 scope")
+    bound_digest = gate.get("dist_digest")
+    if not isinstance(bound_digest, str) or len(bound_digest) != 64:
+        raise PaAsesError("RELEASE_GATE_DIST_UNBOUND",
+                          "釋出閘門未綁定發行包 digest")
+    if bound_digest != manifest.get("dist_digest"):
+        raise PaAsesError("RELEASE_GATE_DIST_MISMATCH",
+                          "閘門綁定的發行包與本次安裝不同件")
+    if release_class == "full":
+        prequal = gate.get("full_prequal")
+        if not isinstance(prequal, dict) or prequal.get("cases") != 291:
+            raise PaAsesError("RELEASE_GATE_FULL_UNPROVEN",
+                              "full 安裝需要 291 案 prequal 證據")
+        pinned = prequal.get("case_set_sha256")
+        if not isinstance(pinned, str) or len(pinned) != 64:
+            raise PaAsesError("RELEASE_GATE_FULL_UNPROVEN",
+                              "full prequal 未綁定案集 digest")
     return {"release_class": release_class, "formal": release_class == "full",
-            "gate_subject": gate.get("subject"), "gate_checked": True}
+            "gate_subject": gate.get("subject"), "gate_checked": True,
+            "gate_digest": gate.get("gate_digest"),
+            "gate_scope": gate.get("scope"),
+            "gate_dist_digest": bound_digest}
 
 
 def install(dist_dir: Path, dest: Path, release_gate: dict | None = None,

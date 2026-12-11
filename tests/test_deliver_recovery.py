@@ -130,6 +130,94 @@ def test_full_install_requires_a_final_phase_gate(tmp_path):
     assert "RELEASE_GATE_PHASE" in str(exc.value)
 
 
+def _gate(commit, dist_digest, *, release_class="full", scope="product-r312-full",
+          phase="FINAL", kind="RELEASE_GATE_VERDICT", prequal=True):
+    gate = {
+        "schema_version": 1,
+        "kind": kind,
+        "subject": commit,
+        "phase": phase,
+        "scope": scope,
+        "release_class": release_class,
+        "dist_digest": dist_digest,
+        "verdict": "ADMIT",
+        "releasable": True,
+    }
+    if prequal:
+        gate["full_prequal"] = {"cases": 291, "case_set_sha256": "f" * 64}
+    body = {k: v for k, v in gate.items() if k != "gate_digest"}
+    gate["gate_digest"] = hashlib.sha256(
+        canonical_json(body).encode("utf-8")).hexdigest()
+    return gate
+
+
+def test_install_refuses_a_hand_written_final_gate(tmp_path):
+    """A JSON file that merely says FINAL/ADMIT must not mint a formal install."""
+    dist = tmp_path / "d"
+    commit = "b" * 40
+    build_dist(ROOT, dist, commit)
+    forged = {"phase": "FINAL", "verdict": "ADMIT", "releasable": True,
+              "subject": commit, "scope": "thin-226"}
+    with pytest.raises(PaAsesError) as exc:
+        install(dist, tmp_path / "home", release_gate=forged, release_class="full")
+    assert exc.value.code == "RELEASE_GATE_KIND"
+    assert not (tmp_path / "home").exists()
+
+
+def test_install_refuses_a_scoped_gate_used_as_full(tmp_path):
+    dist = tmp_path / "d"
+    commit = "c" * 40
+    manifest = build_dist(ROOT, dist, commit)
+    gate = _gate(commit, manifest["dist_digest"], release_class="scoped",
+                 scope="thin-226")
+    with pytest.raises(PaAsesError) as exc:
+        install(dist, tmp_path / "home", release_gate=gate, release_class="full")
+    assert exc.value.code == "RELEASE_GATE_CLASS_MISMATCH"
+
+
+def test_install_binds_the_gate_to_this_distribution(tmp_path):
+    dist = tmp_path / "d"
+    commit = "d" * 40
+    build_dist(ROOT, dist, commit)
+    gate = _gate(commit, "0" * 64)
+    with pytest.raises(PaAsesError) as exc:
+        install(dist, tmp_path / "home", release_gate=gate, release_class="full")
+    assert exc.value.code == "RELEASE_GATE_DIST_MISMATCH"
+
+
+def test_install_refuses_a_full_gate_without_the_291_prequal(tmp_path):
+    dist = tmp_path / "d"
+    commit = "e" * 40
+    manifest = build_dist(ROOT, dist, commit)
+    gate = _gate(commit, manifest["dist_digest"], prequal=False)
+    with pytest.raises(PaAsesError) as exc:
+        install(dist, tmp_path / "home", release_gate=gate, release_class="full")
+    assert exc.value.code == "RELEASE_GATE_FULL_UNPROVEN"
+
+
+def test_install_refuses_a_gate_edited_after_sealing(tmp_path):
+    dist = tmp_path / "d"
+    commit = "f" * 40
+    manifest = build_dist(ROOT, dist, commit)
+    gate = _gate(commit, manifest["dist_digest"])
+    gate["scope"] = "thin-226"
+    with pytest.raises(PaAsesError) as exc:
+        install(dist, tmp_path / "home", release_gate=gate, release_class="full")
+    assert exc.value.code == "RELEASE_GATE_UNSEALED"
+
+
+def test_install_accepts_a_sealed_full_gate_for_this_distribution(tmp_path):
+    dist = tmp_path / "d"
+    commit = "1" * 40
+    manifest = build_dist(ROOT, dist, commit)
+    gate = _gate(commit, manifest["dist_digest"])
+    receipt = install(dist, tmp_path / "home", release_gate=gate, release_class="full")
+    assert receipt["formal"] is True
+    assert receipt["release_class"] == "full"
+    assert receipt["gate_digest"] == gate["gate_digest"]
+    assert receipt["gate_dist_digest"] == manifest["dist_digest"]
+
+
 def test_install_refuses_a_member_that_escapes_the_tree(tmp_path):
     """A member path may not resolve to a sibling file outside the install."""
     dist = tmp_path / "dist"

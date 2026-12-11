@@ -467,3 +467,44 @@ def test_truncated_empty_findings_register_refuses():
     res = evaluate(findings_doc={})
     assert res["verdict"] == "REFUSE"
     assert any(r["code"] == "FINDINGS_SCHEMA_UNSUPPORTED" for r in res["reasons"])
+
+
+# --- the delivered verdict must state its own release class (R38) ----------
+
+def test_full_go_pins_the_full_release_class():
+    res = evaluate(policy=SET_POLICY,
+                   promotion_doc=go(scope=FULL_SCOPE, policy_sha256=_digest(SET_POLICY)),
+                   phase_contract=contract(), dist_digest="a" * 64)
+    assert res["verdict"] == "ADMIT", res["reasons"]
+    assert res["release_class"] == "full"
+    assert res["full_prequal"] == {"cases": 291, "case_set_sha256": UNION_SHA}
+    assert res["dist_digest"] == "a" * 64
+
+
+def test_a_thin_go_is_only_scoped():
+    """No pinned 291 family means the gate may never claim full."""
+    res = evaluate(policy=POLICY, promotion_doc=go(scope="thin-226"))
+    assert res["verdict"] == "ADMIT", res["reasons"]
+    assert res["release_class"] == "scoped"
+    assert res["full_prequal"] is None
+
+
+def test_go_without_any_scope_has_no_class():
+    res = evaluate(promotion_doc=go())
+    assert res["release_class"] is None
+
+
+def test_verdict_is_sealed_and_an_edit_breaks_the_seal():
+    res = evaluate()
+    seal = res["gate_digest"]
+    body = {k: v for k, v in res.items() if k != "gate_digest"}
+    assert seal == _digest(body)
+    res["scope"] = "rewritten"
+    body = {k: v for k, v in res.items() if k != "gate_digest"}
+    assert seal != _digest(body)
+
+
+def test_malformed_dist_digest_refuses():
+    res = evaluate(dist_digest="not-a-digest")
+    assert res["verdict"] == "REFUSE"
+    assert any(r["code"] == "DIST_DIGEST_MALFORMED" for r in res["reasons"])

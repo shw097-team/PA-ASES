@@ -87,9 +87,16 @@ def _sha256_file(path):
     return h.hexdigest()
 
 
+def _canonical_digest(obj):
+    return hashlib.sha256(json.dumps(
+        obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")).hexdigest()
+
+
 def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc,
              trusted_principals=None, maker="maker-pa-ases", max_age_hours=72.0,
-             now=None, evidence_root=None, policy=None, phase_contract=None):
+             now=None, evidence_root=None, policy=None, phase_contract=None,
+             dist_digest=None):
     """Return the release verdict.  Every branch defaults to REFUSE."""
     reasons = []
     per_gate = []
@@ -401,14 +408,43 @@ def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc
     else:
         refuse("PROMOTION_NOT_GO", f"promotion readiness verdict={promo_verdict!r}")
 
+    if dist_digest is not None:
+        if not isinstance(dist_digest, str) or not SHA256.match(dist_digest):
+            refuse("DIST_DIGEST_MALFORMED", "dist digest is not a 64-hex sha256")
+            dist_digest = None
     admitted = not reasons
-    return {
+    # The consumer (``pa_ases.deliver``) must be able to tell a scoped admission
+    # from a full one.  Until R38 the class was whatever the caller typed, so a
+    # thin FINAL gate could mint a ``formal: true`` full install.  The class is
+    # now derived here from the trusted policy and travels with the verdict.
+    full_scope = policy.get("full_prequal_scope") if isinstance(policy, dict) else None
+    pinned_cases = policy.get("full_prequal_cases") if isinstance(policy, dict) else None
+    pinned_set = policy.get("full_prequal_case_set_sha256") \
+        if isinstance(policy, dict) else None
+    promo_scope = promo.get("scope") if isinstance(promo, dict) else None
+    approved_scope = promo.get("approved_scope") if isinstance(promo, dict) else None
+    scope_value = promo_scope or approved_scope
+    release_class = None
+    full_prequal = None
+    if gate_phase == "FINAL" and admitted:
+        if (isinstance(full_scope, str) and full_scope.strip()
+                and promo_scope == full_scope
+                and pinned_cases == 291
+                and isinstance(pinned_set, str) and SHA256.match(pinned_set)):
+            release_class = "full"
+            full_prequal = {"cases": pinned_cases, "case_set_sha256": pinned_set}
+        elif isinstance(scope_value, str) and scope_value.strip():
+            release_class = "scoped"
+    result = {
         "schema_version": 1,
         "kind": "RELEASE_GATE_VERDICT",
         "evaluated_at": now.isoformat(),
         "subject": subject,
         "phase": gate_phase,
-        "scope": (promo.get("approved_scope") if isinstance(promo, dict) else None),
+        "scope": scope_value,
+        "release_class": release_class,
+        "full_prequal": full_prequal,
+        "dist_digest": dist_digest,
         "policy_sha256": policy_digest,
         "trusted_principals": sorted(principals),
         "maker": maker,
@@ -427,6 +463,10 @@ def evaluate(*, gates_doc, subject, signoff, findings_doc, jq_doc, promotion_doc
                 "subject-mismatched adjudication may be masked by a newer PASS",
         "per_gate": per_gate,
     }
+    # A verdict that can be edited by hand is not a verdict.  The seal covers
+    # every substantive field; the consumer recomputes it before trusting any.
+    result["gate_digest"] = _canonical_digest(result)
+    return result
 
 
 def main(argv=None):
@@ -440,6 +480,7 @@ def main(argv=None):
     ap.add_argument("--policy", default="")
     ap.add_argument("--phase-contract", default="")
     ap.add_argument("--evidence-root", default="")
+    ap.add_argument("--dist-digest", default="")
     ap.add_argument("--out", default="RELEASE-GATE.json")
     args = ap.parse_args(argv)
 
@@ -455,6 +496,7 @@ def main(argv=None):
         evidence_root=args.evidence_root or None,
         policy=_load(args.policy),
         phase_contract=_load(args.phase_contract),
+        dist_digest=args.dist_digest or None,
     )
     Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8", newline="\n")

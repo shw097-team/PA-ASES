@@ -665,6 +665,82 @@ def test_consume_rejects_a_failed_summary_even_with_green_cases(tmp_path):
     assert "SUMMARY_NOT_PASS" in out["problems"]
 
 
+def test_consume_refuses_a_foreign_generator(tmp_path):
+    """A receipt shape must not choose its own strictness (R38)."""
+    subj = tmp_path / "subj"
+    subj.mkdir()
+    (subj / "f").write_text("x", encoding="utf-8")
+    oracle = {"A": "ok"}
+    receipt = run_exact_set(exact_ids=["A"], runners={"A": lambda: {"ok": 1}},
+                            oracle=oracle, subject_dir=subj, out_dir=tmp_path / "out",
+                            raw_dir=tmp_path / "out" / "raw", scope="s")
+    path = tmp_path / "out" / f"receipt-{receipt['run_id']}.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["generator"] = "some.other.tool"
+    body = {k: v for k, v in data.items() if k != "receipt_digest"}
+    data["receipt_digest"] = sha256_bytes(canonical_json(body).encode())
+    path.write_text(json.dumps(data), encoding="utf-8")
+    out = consume(path, expected_exact=["A"], expected_subject_digest=tree_digest(subj),
+                  oracle=oracle)
+    assert "FOREIGN_GENERATOR" in out["problems"]
+    admitted = consume(path, expected_exact=["A"], expected_subject_digest=tree_digest(subj),
+                       oracle=oracle, allow_legacy=True)
+    assert admitted["verdict"] == "ACCEPTED"
+
+
+def test_legacy_generator_cannot_launder_a_failed_verdict(tmp_path):
+    """``allow_legacy`` relaxes the generator name, never the verdict."""
+    subj = tmp_path / "subj"
+    subj.mkdir()
+    (subj / "f").write_text("x", encoding="utf-8")
+    oracle = {"A": "ok"}
+    receipt = run_exact_set(exact_ids=["A"], runners={"A": lambda: {"ok": 1}},
+                            oracle=oracle, subject_dir=subj, out_dir=tmp_path / "out",
+                            raw_dir=tmp_path / "out" / "raw", scope="s")
+    path = tmp_path / "out" / f"receipt-{receipt['run_id']}.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["generator"] = "some.other.tool"
+    data["verdict"] = "FAIL"
+    data["failures"] = ["A"]
+    body = {k: v for k, v in data.items() if k != "receipt_digest"}
+    data["receipt_digest"] = sha256_bytes(canonical_json(body).encode())
+    path.write_text(json.dumps(data), encoding="utf-8")
+    out = consume(path, expected_exact=["A"], expected_subject_digest=tree_digest(subj),
+                  oracle=oracle, allow_legacy=True)
+    assert out["verdict"] == "REJECTED"
+    assert "SUMMARY_NOT_PASS" in out["problems"]
+    # An incomplete oracle cannot launder either: every case's expected echo is
+    # re-read against the oracle, so a missing entry is a tamper.
+    out = consume(path, expected_exact=["A"], expected_subject_digest=tree_digest(subj),
+                  oracle={}, allow_legacy=True)
+    assert "EXPECTED_TAMPER:A" in out["problems"]
+
+
+def test_legacy_shape_without_generator_is_accepted_only_when_green(tmp_path):
+    """The frozen pre-R38 shape omits ``generator``; it may pass, never a FAIL."""
+    subj = tmp_path / "subj"
+    subj.mkdir()
+    (subj / "f").write_text("x", encoding="utf-8")
+    oracle = {"A": "ok"}
+    receipt = run_exact_set(exact_ids=["A"], runners={"A": lambda: {"ok": 1}},
+                            oracle=oracle, subject_dir=subj, out_dir=tmp_path / "out",
+                            raw_dir=tmp_path / "out" / "raw", scope="s")
+    path = tmp_path / "out" / f"receipt-{receipt['run_id']}.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data.pop("generator")
+    body = {k: v for k, v in data.items() if k != "receipt_digest"}
+    data["receipt_digest"] = sha256_bytes(canonical_json(body).encode())
+    path.write_text(json.dumps(data), encoding="utf-8")
+    assert consume(path, expected_exact=["A"], expected_subject_digest=tree_digest(subj),
+                   oracle=oracle)["verdict"] == "ACCEPTED"
+    data["verdict"] = "FAIL"
+    body = {k: v for k, v in data.items() if k != "receipt_digest"}
+    data["receipt_digest"] = sha256_bytes(canonical_json(body).encode())
+    path.write_text(json.dumps(data), encoding="utf-8")
+    assert consume(path, expected_exact=["A"], expected_subject_digest=tree_digest(subj),
+                   oracle=oracle)["problems"] == ["SUMMARY_NOT_PASS"]
+
+
 def test_consume_binds_each_case_to_the_receipt_header(tmp_path):
     subj = tmp_path / "subj"
     subj.mkdir()
