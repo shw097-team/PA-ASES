@@ -279,14 +279,22 @@ def test_compile_requires_a_target_ref(tmp_path):
     assert not out.exists()
 
 
-def test_compile_refuses_a_non_empty_output(tmp_path):
+def test_compile_validates_its_own_output(tmp_path):
+    """A stale member left in the output directory is caught, not blessed."""
     out = tmp_path / "v"
     out.mkdir()
-    (out / "stale.txt").write_text("keep", encoding="utf-8")
+    (out / "revision.json").write_text("{}", encoding="utf-8")
     with pytest.raises(PaAsesError) as exc:
         compile_bundle(write_sources(tmp_path), out)
-    assert exc.value.code == "OUT_EXISTS"
-    assert (out / "stale.txt").read_text(encoding="utf-8") == "keep"
+    assert "UNEXPECTED_MEMBER" in str(exc.value)
+
+
+def test_compile_into_the_same_output_twice_is_still_valid(tmp_path):
+    out = tmp_path / "v"
+    first = compile_bundle(write_sources(tmp_path), out)
+    second = compile_bundle(write_sources(tmp_path), out)
+    assert first["bundle"]["content_digest"] == second["bundle"]["content_digest"]
+    assert validate_bundle(out)["bundle_digest"] == second["bundle"]["bundle_digest"]
 
 
 def test_revise_cannot_replace_the_dag(tmp_path):

@@ -133,11 +133,6 @@ def compile_bundle(sources_path: Path, out_dir: Path) -> dict:
         # ``build_bundle`` refuses an empty target_ref, so a compile that
         # defaulted it wrote a bundle it could never validate.
         raise PaAsesError("INVALID_REFERENCE", "sources 缺少 target_ref")
-    out_dir = Path(out_dir)
-    if out_dir.exists() and any(out_dir.iterdir()):
-        # Overwriting a previous output leaves its extras (e.g. revision.json)
-        # in place and produces a tree the validator rejects.
-        raise PaAsesError("OUT_EXISTS", f"輸出路徑已存在且非空 {out_dir}")
     for turn in sources.get("turns") or []:
         if not turn.get("id") or not turn.get("text"):
             raise PaAsesError("INVALID_REFERENCE", "每個來源回合需有 id 與原文")
