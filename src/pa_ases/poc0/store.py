@@ -444,7 +444,11 @@ class Store:
     def snapshot_state(self) -> dict:
         with self.connect() as cur:
             docs = []
-            for row in cur.execute("SELECT * FROM documents ORDER BY id"):
+            # Materialise the outer rows before the per-row tag query: reusing
+            # the same cursor for a nested execute() stopped iteration after
+            # the first document, so state/backup silently saw only one row.
+            rows = cur.execute("SELECT * FROM documents ORDER BY id").fetchall()
+            for row in rows:
                 docs.append({
                     "doc_id": row["id"],
                     "file_name": row["file_name"],
