@@ -3,3 +3,5 @@ protected-receipt.json
 trusted-untrusted-receipt.json
 candidate/
 __pycache__/
+.pytest_cache/
+*.pyc

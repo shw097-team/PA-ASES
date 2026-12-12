@@ -1,15 +1,41 @@
-# Qualification status（2026-12-09）
+# Qualification status（2026-12-12）
 
-- Trust root：`refs/heads/trust-root`（ruleset `28907936`，empty bypass）。
-- Trigger：Maker `repository_dispatch`；實際 workflow 固定於 `trust-root`。
-- 最近受保護 PASS：
-  - `3743fc7`（mainline candidate）— run `48127261693`，226 案、trace 291、`product_subject` required/ok/required_checks_ok 全 true、J1–J4 true。
-  - `9cdf10a`（delivery candidate）— run `48135657381`，同上。
-- 正式產品：**226/291**；剩餘 65 案待 Maker 以外身分逐案裁決。
-- JQ：J1–J4 true，J5 待獨立簽署；五維合取 **NOT_PASS**。
-- OpenSpec tasks：**0/12**（main 曾標示的 9/12 無退出證據，已由交付候選校正）。
-- Main：合併前仍只有資格骨架；交付 PR open，未合併。
-- `pa-ase/qualified`：尚未部署／未列入 required check；Maker token 目前具 admin，隔離未成立。
-- 狀態：`PARTIAL_HOLD`；不宣告 `PRODUCT_QUALIFIED`／`DELIVERED`／`CLOSED`。
+## 受保護 226
 
-本檔是公開狀態摘要；完整證據與裁決材料在交付分支與本機 evidence，不以摘要代替獨立 verdict。
+- Run：`48927996759`（candidate `556982b`、attempt 1）
+- Scope：`product-r312-engineering`
+- Verdict：**PASS**
+- Product subject：**226/226 ACCEPTED**
+- Required checks：7/7 true
+  （candidate_map、metamorphic、trace_integrity、structural、behaviour、
+  extended_calibration、product_subject）
+- Trace integrity：291 案、links/phases resolve、expected matches frozen
+- J1–J4：true
+- **J5：`PENDING_INDEPENDENT_SIGNOFF`**
+- Trust state：`GITHUB_HOSTED_UNPROTECTED`；`protected_context=false`
+
+## 本機
+
+- 產品 `0.1.0`／core `core/2026.12.07-r1`
+- 674 passed／1 skipped
+- 私人安裝 211 檔、verify ok；LKG 與 rollback 實跑
+
+## 正式狀態
+
+- **PRODUCT_HOLD**、`release_allowed=false`
+- 不宣 `PRODUCT_QUALIFIED`／`DELIVERED`／`CLOSED`
+- 不宣 J5 或正式 promotion
+- Chat／Work 未測；不是本次完成前置
+
+## 歷史
+
+- R56 `48731556261` 與 R59 `48927996759` 皆為真實受保護證據。
+- 歷史 FAIL／HOLD 原樣保留，不改判。
+  例如 `70f65cb` 的 226 harness FAIL 與 `48926835983` 的 evaluation FAIL
+  仍可查。
+
+## 備註
+
+226 PASS 是 product-subject 的逐案 raw、frozen expected/observed、
+subject binding 與 harness digest 的真實結果；不是 Chat／Work 驗收，
+也不是 J5 或正式發布授權。

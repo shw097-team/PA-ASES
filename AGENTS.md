@@ -1,11 +1,113 @@
-# PA-ASES 原生工程入口
+# PA-ASES Repo — Agent 工程入口
 
-2026-12-09 已由 Codex 依法採用並讀回；第一階段 A 隔離候選已由第一階段 B 接管，本檔為現行工程入口。
+本檔是此 repository 的正式工程規則。Mission 權威仍在外部
+`PA-ASES_AMBP/ACTIVE-TARGET.json`、active approval、Standing Grant 與
+`_construction/PA-ASES-NATIVE-CONSTRUCTION/RESUME.md`；本檔不取代它們。
 
-- 以同一 `PA-ASES-NATIVE-CONSTRUCTION` Mission 的原生 Goal／Plan 施工。進入或恢復時，從登記的 PA-ASES 工作區讀回 `PA-ASES_AMBP/ACTIVE-TARGET.json` 所指 AMBP、approval 及 effective Standing Grant，核對目前 checkout／HEAD／dirty 狀態、宿主權限、資源與 LKG，依實際權限決定可執行範圍。
-- 正式工作規格與核銷使用目前 checkout 的 `openspec/changes/build-private-ase-stack/`。原生 Plan 投影既有 tasks，唯一持續接管入口是工作區 `_construction/PA-ASES-NATIVE-CONSTRUCTION/RESUME.md`。Codex Main 是正式 OpenSpec、tasks 與 RESUME 的唯一 Writer。Work 只寫既有隔離候選。退役舊路由前，逐責任核對原意、批准、實際消費者及回復路徑。
-- 先看 active AMBP 中的 `toolchain/local-lock.json` 和其原 Seed 參照，按當前宿主實際發現及已准入版本使用工具。需求探明使用 Matt Pocock 的 `grilling`／`domain-modeling`。故障根因、薄切片與完成前驗證分別可用 Superpowers 的 `systematic-debugging`、`test-driven-development`、`verification-before-completion`。Work 有工具缺口時用有效原生能力續行，保留受影響的待核證責任。
-- 只並行相互獨立且寫入範圍互斥的工作，共用契約與受保護效果串行。派工附原任務和驗收、基準、讀寫界線、相依、回復方式。Main 整合實際結果和失敗證據。技術疑問查第一手資料及現場版本。合法可行時，對重複故障或擬全域停工做新上下文研究與反查，按具名 finding 修補並重驗受影響責任，持續其餘合法 READY／PREPARABLE。
-- 保全原任務、凍結驗收、預期結果、保護域、授權及原始證據。以原受保護資格實際裁決。保留原資源餘額及每根因最多兩種策略的歷史。外部結果 UNKNOWN 時先對帳實際 receiver／postcondition 並維持原 effect key。依原案件流程只把真正需本人或授權方處理的事項送出 ACTION-REQUIRED。
+## 1. 身分與宿主
 
-- 角色契約檔 `.codex/agents/*.toml` 在本機版本未由專案級 loader 自動載入；Main 以固定原生 subagent 提示與互斥 write scope 實作同等角色分離，見 `.codex/agents/README.md`。不得宣稱自動 discovery。
+- 唯一 Mission：`PA-ASES-NATIVE-CONSTRUCTION`。
+- 唯一正式施工／驗收宿主：**Native Codex**。
+- Chat／Work 保留產品定位、封裝與可攜相容性，但**不是**本次安裝、驗收、
+  版本一致或完工前置；不得等待或要求 Owner 回測。
+- 唯一正式 Writer：Main。子代理只在互斥 write scope 工作；Reviewer 以新
+  上下文反查，不代獨立裁決。
+- 產品聲明：`PRODUCT_HOLD`、`release_allowed=false`。不得自宣
+  `PRODUCT_QUALIFIED`／`DELIVERED`／`CLOSED`、J5 或 promotion。
+
+## 2. 分支與保護
+
+| Ref | 用途 | 規則 |
+|---|---|---|
+| `main` | 主用、可交付基線 | 受 ruleset `28904758` 保護；只能 PR；不 force-push |
+| `engineering-main` | 工程開發線 | R57–R60 歷史；可 PR 回 main |
+| `trust-root` | 受保護信任根 | 不在此變更、不合併、不 force-push |
+| `research/*` | 研究證據 | 只讀保留 |
+
+- 不合併、不重置、不刪除 `main`／`trust-root` 的歷史，除非 Owner 明示。
+- 分支衛生：已合併的 candidate／session 分支可刪；未合併者先建
+  `archive/2026-12-12/<branch>` tag 再刪。
+- 所有變更走 feature branch → PR → main；PR 需通過本 repo 的 ruleset。
+
+## 3. 版本與身分
+
+- 產品：`0.1.0`；core：`core/2026.12.07-r1`。
+- 這是凍結 226 observed 所要求的身分；不要為綠燈任意改版號或 expected。
+- plugin：`pa-ases-fde-stack 0.1.0`、`pa-ases-blueprint-compiler 0.3.4`。
+- 變更版本／驗收語義必須走 CR + 批准，並保留舊 bytes。
+
+## 4. 開工讀回
+
+1. `PA-ASES_AMBP/ACTIVE-TARGET.json`（應為 r5）
+2. active `governance/approval.json`、`CR-*-ENGINEERING-R5.md`、
+   `scope-baseline.json`
+3. `_construction/PA-ASES-NATIVE-CONSTRUCTION/RESUME.md`
+4. `git status`、`HEAD`、`HEAD^{tree}`、remote refs
+5. `delivery/evidence/R60-2026-12-12/` 與 `delivery/RELEASE-2026-12-12.md`
+6. 私人安裝與 LKG（若存在）
+
+## 5. 建置、測試與驗證
+
+```text
+python -m pip install -e ".[dev]"
+python -m pytest
+python -m pa_ases --version          # 0.1.0
+python -m pa_ases doctor --ambp <AMBP> --repo . --private <install> \
+       --plugin-dist plugin-dist
+python -m pa_ases deliver verify --dest <install>
+```
+
+- 目前基準：674 passed／1 skipped。
+- 受保護 226：run `48927996759` PASS（226/226、7/7、J1–J4、J5 pending）。
+- 不得把本地 `TEST_ENV_ONLY` 或 226 當成 J5／promotion。
+
+## 6. Plugin 掛載
+
+本 repo 有 local marketplace `.agents/plugins/marketplace.json`：
+
+```text
+codex plugin marketplace add .
+codex plugin add pa-ases-fde-stack@pa-ases-local
+codex plugin add pa-ases-blueprint-compiler@pa-ases-local
+codex plugin list
+codex debug prompt-input "PA-ASES skill inventory probe"
+```
+
+- 期望 loader：`plugins/cache/pa-ases-local/...` 的 r5／r6 四個 skills。
+- 不要直接覆寫宿主 cache；用官方 `codex plugin` 指令。
+- 舊 `created-by-me-remote` 是孤立 metadata，不是 loader；不要以它作驗收。
+
+## 7. 交付與證據
+
+- 私人 dist／完整 raw／secrets／holdout 不進 public repo。
+- 可公開：source、封裝、去敏 evidence、digest、可重現步驟。
+- 每次 session 證據放 `delivery/evidence/Rxx-YYYY-MM-DD/`；私人原件放
+  外部 Mission evidence。
+- 保留歷史 FAIL、rollback、LKG；不得改寫或刪除原始失敗。
+- 上推前：`git status`、staged diff、secret scan、資料分類、目標 ref。
+- 完成後讀回 remote commit/tree/blob；未讀回不得稱 push 成功。
+
+## 8. 工程衛生
+
+- 不提交 `__pycache__`、`.pytest_cache`、`.pyc`、暫存 dist、failed install。
+- 大量 raw 以 zip 保存並記錄 SHA-256；不要留下數萬個重複檔案。
+- 舊 dist／候選安裝放 `_attic-*.zip`；不要直接刪除未歸檔的證據。
+- 分支／tag 名稱使用 `archive/YYYY-MM-DD/<name>`。
+- 不刪除 AMBP、approval、oracle、受保護 receipt 或歷史 raw。
+
+## 9. 安全與邊界
+
+- 憑證只經既有隔離 helper 在必要 push 時讀取；不進 argv／URL／log／
+  artifact／模型輸出。
+- 不 force-push、不降 ruleset、不改 trust-root、不自行 promotion。
+- 不繞過平台拒絕、不偽造 check／signer／PASS。
+- UNKNOWN 外部效果先對帳 receiver／postcondition，不盲目重送。
+- 同根因最多兩種策略；局部 HOLD 不停其他合法 READY。
+
+## 10. 目前未完成
+
+- J5 獨立簽署、正式 qualification／promotion。
+- 受保護 workflow 非強隔離（`protected_context=false`）。
+- Chat／Work 未測。
+
+這些是具名 HOLD，不是本次 Codex 私人工程的失敗；不得以文件或摘要替代。
