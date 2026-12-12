@@ -1,0 +1,73 @@
+{
+  "round": "R62",
+  "date": "2026-12-12",
+  "actor": "ES Main (Native Codex), Owner-authorized option A",
+  "surface": "chatgpt.com personal (cloud) plugins, uploaded via in-app browser",
+  "baseline": {
+    "branch": "engineering-main",
+    "head": "8a9493e",
+    "tree": "54b886d",
+    "main_head": "8a9493e",
+    "product_status": "PRODUCT_HOLD",
+    "release_allowed": false,
+    "j5": "pending",
+    "protected_run": "48927996759"
+  },
+  "collision_before": {
+    "observed_messages": [
+      "已有名為「pa-ases-fde-stack」的外掛程式。",
+      "已有名為「pa-ases-blueprint-compiler」的外掛程式。"
+    ],
+    "in_place_update_available": false
+  },
+  "deleted": [
+    {
+      "display_name": "PA-ASES FDE Stack",
+      "plugin_id": "Plugin_650313b688448191aae95f0c809c4919",
+      "version": "0.1.0",
+      "backup_zip": "_attic-plugin-cloud-2026-12-12/pa-ases-fde-stack-cloud-before-2026-12-12.zip",
+      "backup_sha256": "1D2F4CEBBAF3663E23AB98B08298EA54DD0FE55E57108953180CC25444BFBE40"
+    },
+    {
+      "display_name": "PA-ASES Blueprint Compiler",
+      "plugin_id": "Plugin_b3dea8e0a438819199e3f89805784735",
+      "version": "0.3.0",
+      "backup_zip": "_attic-plugin-cloud-2026-12-12/pa-ases-blueprint-compiler-cloud-before-2026-12-12.zip",
+      "backup_sha256": "68BCBE82A6068EC47ED06B4CEF4ACD659571566C5DCDC67A5A8A3BAC7034CE04"
+    }
+  ],
+  "uploaded": [
+    {
+      "package": "pa-ases-fde-stack",
+      "version": "0.1.0",
+      "zip_bytes": 7583,
+      "zip_sha256": "A1DD0146D19027A6DC209954F3545670ACA7A68DA5C786D00F871E19C73DCA9E",
+      "plugin_id": "Plugin_b407b0c74fa08191b2a520c6e5633bae",
+      "installed": true,
+      "skills": ["fde-assure", "fde-deliver", "fde-execute"],
+      "skills_enabled": 3
+    },
+    {
+      "package": "pa-ases-blueprint-compiler",
+      "version": "0.3.4",
+      "zip_bytes": 5480,
+      "zip_sha256": "0935B16BC42D5BBB72822072A318B4694F955655A274CCD5ABEE1A6A72772DB9",
+      "plugin_id": "Plugin_ad8e8507b4e481919dcbece0eaecd799",
+      "installed": true,
+      "skills": ["blueprint-compile"],
+      "skills_enabled": 1
+    }
+  ],
+  "readback": {
+    "method": "chatgpt.com plugin page + settings page UI text, plus composer plugin picker",
+    "personal_group_present": true,
+    "composer_mountable": true,
+    "skill_body_bytes_readback": false,
+    "note": "UI exposes name/description/version/enabled only; body byte equality is guaranteed by pre-upload SHA-256 match against plugin-dist."
+  },
+  "not_done_by_scope": [
+    "Chat/Work host runtime verification (Owner addendum: out of this task)",
+    "PRODUCT_QUALIFIED / DELIVERED / CLOSED claims",
+    "J5 promotion"
+  ]
+}
