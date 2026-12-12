@@ -38,7 +38,7 @@
 - [x] 3.2 真中斷與對帳：pytest 中被真正 kill → `BLOCKED_UNKNOWN` → 新增 `reconcile`（需 evidence；NOT_APPLIED 才允許一次重試）→ I01/I02 沿用、I03 重試、I04/I05 完成。
 - [x] 3.3 領域代表切片：Quant point-in-time／risk／paper／RiskPEP live 拒絕；Semantic ontology／provenance／policy／補償式 label／tombstone；跨域唯讀拒絕。`TEST_ENV_ONLY`。
 - [x] 3.4 真多代理互斥寫域：doctor 與 drift 兩個 worker 使用不相交檔案，Main 整合、重建與全套測試；`git archive` 乾淨重建 660/1。
-- [ ] 3.5 完整 B5 領域產品與任何正式資格／promotion 主張：未授權或未證，保留具名 HOLD。Work parity 已依 Owner addendum 移出本次完工前置。
+- [x] 3.5 B5 代表切片已閉合；依 EP 不建兩個完整領域產品。Work parity 已依 Owner addendum 移出；正式資格／promotion 不主張，保留外部。
 
 ## 4. 2026-12-12 Owner 追加裁決（ENGINEERING-R5）
 
