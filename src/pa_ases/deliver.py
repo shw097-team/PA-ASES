@@ -124,6 +124,33 @@ def _copy_tree(src_dir: Path, dst_dir: Path) -> None:
         Path(native_path(target)).write_bytes(item.read_bytes())
 
 
+def _target_version(product_root: Path) -> str:
+    """Version of the tree being packaged, not of the tool doing the build.
+
+    A self-hosting build runs vN's code against the vN+1 tree; using the
+    executing module's ``__version__`` would label vN+1 as vN.
+    """
+    pyproject = product_root / "pyproject.toml"
+    if _is_file(pyproject):
+        for line in pyproject.read_text(encoding="utf-8", errors="replace").splitlines():
+            match = re.match(r'^\s*version\s*=\s*"([^"]+)"\s*$', line)
+            if match:
+                return match.group(1)
+    return __version__
+
+
+def _target_core_version(product_root: Path) -> str:
+    manifest = product_root / "core" / "manifest.json"
+    if _is_file(manifest):
+        try:
+            value = read_json(manifest).get("core_version")
+        except Exception:
+            value = None
+        if isinstance(value, str) and value.strip():
+            return value
+    return CORE_VERSION
+
+
 def build_dist(product_root: Path, out_dir: Path, source_commit: str | None = None) -> dict:
     product_root = Path(product_root)
     out_dir = Path(out_dir)
@@ -168,8 +195,8 @@ def build_dist(product_root: Path, out_dir: Path, source_commit: str | None = No
     manifest = {
         "schema_version": 1,
         "product": "PA-ASES GPT 首版",
-        "version": __version__,
-        "core_version": CORE_VERSION,
+        "version": _target_version(product_root),
+        "core_version": _target_core_version(product_root),
         "files": included,
         "file_count": len(included),
         "created_at": now_iso(),

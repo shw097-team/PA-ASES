@@ -28,7 +28,18 @@ python -m pa_ases deliver rollback --dest <private_dir>
 1. 逐檔重算 digest，寫 `install-receipt.json`（version、dist_digest、readback）。
 2. 以安裝版真入口啟動一次（含繁中入口），讀回狀態與實際輸出。
 3. 做一次 backup→restore 或版本切換，確認 LKG 可回復。
-4. 版本、限制與未證面照實記錄；Chat／Work 未證不得借 Codex 的 PASS。
+4. 以唯讀健檢確認 handoff 狀態：
+
+```text
+python -m pa_ases doctor --ambp <AMBP> --repo <checkout> --private <install> \
+       --plugin-dist <repo>/plugin-dist [--cache <host plugin cache>]
+```
+
+   `doctor` 只讀不寫；`REPO_DIRTY`、`PLUGIN_CACHE_DRIFT`、`RELEASE_ALLOWED_WITH_HOLD`
+   等問題照實記錄，不自動修改。宿主 cache 落後 plugin-dist 時，用
+   `scripts/check-plugin-drift.py --installed <cache> --source <plugin-dist>`
+   取得逐檔差異，交有權面決定是否刷新。
+5. 版本、限制與未證面照實記錄；Chat／Work 未證不得借 Codex 的 PASS。
 
 ## 拒絕
 - digest 不同、無適用證據、無安裝權限、回復失敗 → `HOLD`，不得用舊收據沿用。

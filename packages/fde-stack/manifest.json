@@ -11,7 +11,7 @@
   "files": [
     {
       "path": "core/manifest.json",
-      "sha256": "39541f85e52b54085166470624ec349629916c00d35265bc6dcd09177ee002a3",
+      "sha256": "591fe208aba5cecd218a19683f58e4b4f11912f4aeb70f6e780edf7ed635951a",
       "bytes": 555
     },
     {
@@ -36,8 +36,8 @@
     },
     {
       "path": "core/skills/fde-deliver/SKILL.md",
-      "sha256": "876d026208328b19fac68fc255fcd829ec94928a6d3c7e9c3f127059c53e2662",
-      "bytes": 1822
+      "sha256": "b4fa101a1cab23dd65178ea2a9a9116e45f7777ff3f96930c31772b09b4f3e21",
+      "bytes": 2344
     },
     {
       "path": "core/skills/fde-execute/SKILL.md",
@@ -51,5 +51,5 @@
     }
   ],
   "file_count": 8,
-  "package_digest": "03b05874acf219bde6fe02f34a46e36472e4d118daf23f2df43a367698bd8eb9"
+  "package_digest": "0c5e53c068807a882a23418a96ffd94e27f1a4a5b4d33d17ff96622e01dbecc8"
 }

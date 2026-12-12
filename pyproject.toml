@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pa-ases"
-version = "0.2.0"
+version = "0.2.1"
 description = "PA-ASES Portable Core, blueprint compiler, FDE builder and PoC0 document store"
 requires-python = ">=3.11"
 dependencies = []

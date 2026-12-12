@@ -15,6 +15,7 @@ from .chain import THIN, run_thin_chain
 from .compiler import compile_bundle, revise
 from .deliver import (build_dist, install, install_package, rollback,
                       verify_install, verify_package)
+from .doctor import run_checks
 from .execution import Budget, Executor, read_dag
 from .pte_helpers import Ctx
 from .tasks import TaskContext, load_registry, registry
@@ -128,6 +129,14 @@ def main(argv=None) -> int:
     ad.add_argument("--host", default="codex")
     ad.add_argument("--product")
     ad.add_argument("--out", required=True)
+
+    dr = sub.add_parser("doctor", help="唯讀檢查 handoff 狀態")
+    dr.add_argument("--ambp")
+    dr.add_argument("--repo")
+    dr.add_argument("--private")
+    dr.add_argument("--plugin-dist")
+    dr.add_argument("--cache")
+    dr.add_argument("--out")
 
     a = ap.parse_args(argv)
     try:
@@ -249,6 +258,24 @@ def main(argv=None) -> int:
             record = write_probe(product, Path(a.out))
             _print({"host": record["host"], "status": record["status"],
                     "checks": {k: v.get("ok") for k, v in record["checks"].items()}})
+        elif a.cmd == "doctor":
+            result = run_checks(
+                ambp=Path(a.ambp) if a.ambp else None,
+                repo=Path(a.repo) if a.repo else None,
+                private=Path(a.private) if a.private else None,
+                plugin_dist=Path(a.plugin_dist) if a.plugin_dist else None,
+                cache=Path(a.cache) if a.cache else None,
+            )
+            _print(result)
+            if a.out:
+                try:
+                    write_json(Path(a.out), result)
+                except OSError as exc:
+                    raise PaAsesError(
+                        "OUT_WRITE_FAILED",
+                        f"無法寫出 --out：{a.out}（{exc}）") from exc
+            if result["ok"] is not True:
+                exit_code = 1
         return exit_code
     except PaAsesError as exc:
         print(json.dumps(exc.as_dict(), ensure_ascii=False), file=sys.stderr)
