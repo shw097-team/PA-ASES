@@ -24,10 +24,11 @@
    對帳後 I01/I02 沿用（attempt 1），I03 重試（attempt 2），I04/I05 完成。
 5. **領域代表切片**：
    - Quant：point-in-time、universe 排除未上市／已下市、RiskPEP 限量、paper
-     ledger＋成本、deterministic digest、live 訂單拒絕、sealed train/valid/
-     holdout。
+     ledger＋成本、deterministic digest、RiskPEP live 拒絕、train/valid/
+     holdout 的視窗次序檢查（只證互斥，不偵測 cross-tuning）。
    - Semantic：ontology 型別／關係、帶 provenance 的 fact、缺來源拒絕、
-     tool/scope 拒絕、version conflict、補償式可逆 label、tombstone、遷移方向。
+     tool/scope 拒絕、version conflict、補償式 label、tombstone（同時隱藏
+     facts／labels／aliases）、遷移方向。
    - 跨域：量化 ledger 只以 `SummaryView` 唯讀投影，語意端寫入被
      `DENIED_READONLY` 拒絕。
 6. **交付**：0.2.2 dist（204 檔、`8ec97648…`）安裝、verify、rollback 回 0.2.1

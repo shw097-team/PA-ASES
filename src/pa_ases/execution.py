@@ -123,7 +123,12 @@ class Executor:
             tid = row["task_id"]
             cp_path = self._checkpoint_path(tid)
             cp = read_json(cp_path) if cp_path.is_file() else None
-            if cp and cp.get("status") == "APPLIED" and cp.get("input_digest") == input_digest:
+            reconciled = (cp or {}).get("detail", {}).get("reconciled") is True
+            if (cp and cp.get("status") == "APPLIED"
+                    and (cp.get("input_digest") == input_digest or reconciled)):
+                # A reconciled APPLIED is a human/agent observation of an
+                # effect that already happened.  It must stay terminal even if
+                # the bundle digest changed, or the same effect could run twice.
                 results[tid] = {"status": "APPLIED", "reused": True, "detail": cp.get("detail")}
                 continue
             if cp and cp.get("status") == "IN_FLIGHT":

@@ -62,11 +62,13 @@ def run(root: Path) -> dict:
     ledger = Ledger()
     ledger.submit(Order(key="q1", instrument="A", qty=1))
     view = SummaryView(ledger)
+    ledger_before = ledger.digest()
     cross_denied = None
     try:
         view.write_ledger({"cash": "0"})
     except PaAsesError as exc:
         cross_denied = exc.code
+    ledger_after = ledger.digest()
     return {
         "schema_version": 1,
         "kind": "SEMANTIC_WORLD_SLICE",
@@ -86,7 +88,8 @@ def run(root: Path) -> dict:
         "migration_forward": semantic.migration_check("onto/1", "onto/2"),
         "migration_backward": semantic.migration_check("onto/2", "onto/1"),
         "cross_domain_denied": cross_denied,
-        "quant_ledger_untouched": view.get("fill_count") == 0,
+        "quant_ledger_untouched": ledger_before == ledger_after,
+        "quant_ledger_digest": ledger_after,
         "limits": ["synthetic entities", "no production ontology", "no live action"],
     }
 

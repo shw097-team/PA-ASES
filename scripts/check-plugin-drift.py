@@ -73,6 +73,9 @@ def compare(installed: Path, source: Path) -> dict:
 
     installed = Path(installed)
     source = Path(source)
+    for label, path in (("installed", installed), ("source", source)):
+        if not path.is_dir():
+            raise ValueError(f"{label} path is missing or not a directory: {path}")
     installed_files = snapshot(installed)
     source_files = snapshot(source)
 

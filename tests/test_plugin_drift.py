@@ -7,6 +7,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "check-plugin-drift.py"
 
@@ -125,3 +127,13 @@ def test_missing_path_exits_one(tmp_path):
 
     proc = run_cli("--installed", str(installed), "--source", str(absent))
     assert proc.returncode == 1, proc.stderr
+
+
+def test_library_compare_refuses_missing_root():
+    path = Path(__file__).resolve().parents[1] / "scripts" / "check-plugin-drift.py"
+    spec = importlib.util.spec_from_file_location("drift_lib", path)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    with pytest.raises(ValueError):
+        module.compare(Path("definitely-absent-a"), Path("definitely-absent-b"))

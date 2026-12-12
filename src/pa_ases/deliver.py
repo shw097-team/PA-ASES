@@ -131,12 +131,25 @@ def _target_version(product_root: Path) -> str:
     executing module's ``__version__`` would label vN+1 as vN.
     """
     pyproject = product_root / "pyproject.toml"
-    if _is_file(pyproject):
-        for line in pyproject.read_text(encoding="utf-8", errors="replace").splitlines():
-            match = re.match(r'^\s*version\s*=\s*"([^"]+)"\s*$', line)
-            if match:
-                return match.group(1)
-    return __version__
+    if not _is_file(pyproject):
+        # A bare fixture tree has no metadata; the executing version is the
+        # only available label.  A tree that *has* pyproject.toml must declare
+        # a valid [project].version, or the build fails loudly.
+        return __version__
+    try:
+        import tomllib
+        data = tomllib.loads(pyproject.read_text(encoding="utf-8", errors="strict"))
+    except Exception as exc:
+        raise PaAsesError("TARGET_PYPROJECT_INVALID",
+                          f"無法解析 {pyproject}：{exc}") from exc
+    project = data.get("project") if isinstance(data, dict) else None
+    version = project.get("version") if isinstance(project, dict) else None
+    if not isinstance(version, str) or not re.fullmatch(
+            r"\d+\.\d+(\.\d+)*([-+][0-9A-Za-z.\-+]+)?", version.strip()):
+        raise PaAsesError(
+            "TARGET_VERSION_UNKNOWN",
+            f"{pyproject} 沒有合法的 [project].version（得到 {version!r}）")
+    return version.strip()
 
 
 def _target_core_version(product_root: Path) -> str:
@@ -144,10 +157,14 @@ def _target_core_version(product_root: Path) -> str:
     if _is_file(manifest):
         try:
             value = read_json(manifest).get("core_version")
-        except Exception:
-            value = None
-        if isinstance(value, str) and value.strip():
-            return value
+        except Exception as exc:
+            raise PaAsesError("TARGET_CORE_MANIFEST_INVALID",
+                              f"無法讀取 {manifest}：{exc}") from exc
+        if not isinstance(value, str) or not value.strip():
+            raise PaAsesError(
+                "TARGET_CORE_VERSION_UNKNOWN",
+                f"{manifest} 缺少 core_version")
+        return value.strip()
     return CORE_VERSION
 
 

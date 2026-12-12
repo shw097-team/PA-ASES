@@ -9,6 +9,6 @@ the assurance verifier and the delivery helper all run on the Python standard
 library.
 """
 
-__version__ = "0.2.2"
-CORE_VERSION = "core/2026.12.12-r4"
+__version__ = "0.2.3"
+CORE_VERSION = "core/2026.12.12-r5"
 

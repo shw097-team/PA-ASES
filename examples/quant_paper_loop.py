@@ -59,6 +59,8 @@ def run(decision_at: str = "2026-01-03T16:00") -> dict:
     refusals.append({"instrument": "A", **pep.check(big, Decimal("100"))})
     session = quant.PaperSession()
     live = session.live_order("A", "10", "100")
+    live_pep = pep.check(quant.Order(key="live-key", instrument="A", qty=Decimal("1")),
+                         Decimal("100"), has_live_key=True)
     value = ledger.cash + sum(qty * last.get(sym, Decimal(0))
                               for sym, qty in ledger.positions.items())
     replay_orders = [
@@ -84,7 +86,9 @@ def run(decision_at: str = "2026-01-03T16:00") -> dict:
         "cash": str(ledger.cash),
         "paper_value": str(value),
         "refusals": refusals,
-        "live_refused": live["code"] == "NO_LIVE_AUTH",
+        "live_refused": (live["code"] == "NO_LIVE_AUTH"
+                         and live_pep["code"] == "NO_LIVE_AUTH"),
+        "live_pep": live_pep,
         "deterministic_digest": first["digest"],
         "digest_reproduced": first["digest"] == second["digest"],
         "windows": windows,

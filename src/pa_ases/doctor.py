@@ -11,6 +11,7 @@ import os
 import subprocess
 from pathlib import Path
 
+from .deliver import verify_install
 from .util import read_json, sha256_file
 
 SCHEMA_VERSION = 1
@@ -213,6 +214,8 @@ def _receipt_readback_ok(receipt: dict) -> tuple[bool, str | None]:
     readback = receipt.get("readback")
     if not isinstance(readback, list):
         return False, "READBACK_INVALID"
+    if not readback:
+        return False, "READBACK_EMPTY"
     for entry in readback:
         if not isinstance(entry, dict) or entry.get("ok") is not True:
             return False, "READBACK_FAILED"
@@ -247,12 +250,22 @@ def _check_private(private: Path, problems: list[str]) -> dict:
     if readback_problem:
         codes.append(readback_problem)
 
+    tree = verify_install(root)
+    if tree.get("ok") is not True:
+        codes.append("PRIVATE_TREE_INVALID")
+
     lkg_info = None
-    lkg_receipt = root.parent / f"{root.name}.lkg" / "install-receipt.json"
+    lkg_root = root.parent / f"{root.name}.lkg"
+    lkg_receipt = lkg_root / "install-receipt.json"
     if lkg_receipt.is_file():
         try:
             lkg = read_json(lkg_receipt)
             lkg_ok, lkg_problem = _receipt_readback_ok(lkg)
+            lkg_tree = verify_install(lkg_root)
+            if lkg_problem:
+                codes.append("LKG_READBACK_FAILED")
+            if lkg_tree.get("ok") is not True:
+                codes.append("LKG_TREE_INVALID")
             lkg_info = {
                 "path": str(lkg_receipt),
                 "version": lkg.get("version") if isinstance(lkg, dict) else None,
@@ -262,8 +275,11 @@ def _check_private(private: Path, problems: list[str]) -> dict:
                                if isinstance(lkg, dict) else None),
                 "readback_ok": lkg_ok,
                 "problem": lkg_problem,
+                "tree_ok": lkg_tree.get("ok"),
+                "tree_problem": lkg_tree.get("problem"),
             }
         except Exception as exc:  # noqa: BLE001
+            codes.append("LKG_RECEIPT_INVALID")
             lkg_info = {"path": str(lkg_receipt),
                         "problem": "LKG_RECEIPT_INVALID",
                         "error": f"{type(exc).__name__}: {exc}"}
@@ -281,6 +297,8 @@ def _check_private(private: Path, problems: list[str]) -> dict:
         readback_ok=readback_ok,
         readback_count=(len(receipt.get("readback"))
                         if isinstance(receipt.get("readback"), list) else None),
+        tree_ok=tree.get("ok"),
+        tree_problem=tree.get("problem"),
         lkg=lkg_info,
     )
 
@@ -319,7 +337,8 @@ def _plugin_records(plugin_dist: Path) -> list[dict]:
     return records
 
 
-def _check_plugin_dist(plugin_dist: Path, problems: list[str]) -> dict:
+def _check_plugin_dist(plugin_dist: Path, problems: list[str],
+                       repo: Path | None = None) -> dict:
     codes: list[str] = []
     if not plugin_dist.exists():
         codes.append("PLUGIN_DIST_MISSING")
@@ -340,10 +359,24 @@ def _check_plugin_dist(plugin_dist: Path, problems: list[str]) -> dict:
     plugins = [{"name": record["name"], "version": record["version"],
                 "path": record["path"], "problem": record["problem"]}
                for record in records]
+    expected = None
+    if repo is not None:
+        pyproject = Path(repo) / "pyproject.toml"
+        if pyproject.is_file():
+            try:
+                import tomllib
+                expected = tomllib.loads(pyproject.read_text(encoding="utf-8")).get(
+                    "project", {}).get("version")
+            except Exception:
+                expected = None
+    if expected:
+        for record in records:
+            if record["version"] and record["version"] != expected:
+                codes.append("PLUGIN_VERSION_MISMATCH")
     ok = bool(records) and not codes
     message = "至少一個 plugin 且 name/version 完整" if ok else "plugin-dist 檢查失敗"
     return _result(ok, message, codes, plugins=plugins,
-                   plugin_count=len(records))
+                   plugin_count=len(records), expected_version=expected)
 
 
 def _resolve_cache_root(cache: Path, dir_name: str, name: str | None,
@@ -498,7 +531,8 @@ def run_checks(ambp: Path | None = None, repo: Path | None = None,
     if plugin_dist is not None:
         checks["plugin_dist"] = _guarded(
             "plugin_dist",
-            lambda: _check_plugin_dist(Path(plugin_dist), problems),
+            lambda: _check_plugin_dist(Path(plugin_dist), problems,
+                                       Path(repo) if repo is not None else None),
             problems)
     if cache is not None:
         dist = Path(plugin_dist) if plugin_dist is not None else None
@@ -506,10 +540,13 @@ def run_checks(ambp: Path | None = None, repo: Path | None = None,
             "cache", lambda: _check_cache(Path(cache), dist, problems),
             problems)
 
+    if not checks:
+        problems.append("NO_CHECKS_REQUESTED")
+
     return {
         "schema_version": SCHEMA_VERSION,
         "kind": "PAASES_DOCTOR",
-        "ok": all(check["ok"] for check in checks.values()),
+        "ok": bool(checks) and all(check["ok"] for check in checks.values()),
         "checks": checks,
         "problems": problems,
         "product": PRODUCT,

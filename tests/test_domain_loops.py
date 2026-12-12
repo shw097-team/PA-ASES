@@ -35,7 +35,14 @@ def test_quant_slice_is_deterministic_and_point_in_time():
     assert any(r["code"] == "LIMIT_QTY" for r in out["refusals"])
     assert out["windows"]["ok"] is True
     assert out["windows"]["disjoint"] is True
-    assert out["orders"]  # at least one real fill
+    assert "mom-A-2026-01-03T16:00" in out["orders"]
+    assert out["live_pep"]["code"] == "NO_LIVE_AUTH"
+    from pa_ases import quant
+    base = quant.replay([], [], seed=7, version="paper-2026-12-12")
+    other_seed = quant.replay([], [], seed=8, version="paper-2026-12-12")
+    other_version = quant.replay([], [], seed=7, version="paper-2026-12-13")
+    assert base["digest"] != other_seed["digest"]
+    assert base["digest"] != other_version["digest"]
 
 
 def test_semantic_slice_policy_provenance_and_reversal(tmp_path):
@@ -43,7 +50,7 @@ def test_semantic_slice_policy_provenance_and_reversal(tmp_path):
     assert out["missing_source_rejected"] == "INVALID_REFERENCE"
     assert out["set_label"] == "APPLIED"
     assert out["restore_label"] == "APPLIED"
-    assert out["duplicate_action"] in ("DUPLICATE", "VERSION_CONFLICT")
+    assert out["duplicate_action"] == "DUPLICATE"
     assert out["denied_tool"] == "DENIED_TOOL"
     assert out["denied_scope"] == "DENIED_SCOPE"
     assert out["stale_version"] == "VERSION_CONFLICT"
@@ -54,6 +61,8 @@ def test_semantic_slice_policy_provenance_and_reversal(tmp_path):
     assert out["migration_backward"]["allowed"] is False
     assert out["cross_domain_denied"] == "DENIED_READONLY"
     assert out["quant_ledger_untouched"] is True
+    assert out["replay"]["visible_labels"] == {}
+    assert out["replay"]["labels"] == {}  # delete removes the label
 
 
 def test_cross_domain_view_cannot_write():

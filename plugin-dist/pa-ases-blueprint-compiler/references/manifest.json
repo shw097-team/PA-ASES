@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "core_version": "core/2026.12.12-r4",
+  "core_version": "core/2026.12.12-r5",
   "mission": "PA-ASES-NATIVE-CONSTRUCTION",
   "baseline": {
     "revision": "2026.12.12-local.8-engineering-r4",

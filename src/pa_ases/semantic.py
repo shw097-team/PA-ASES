@@ -147,6 +147,12 @@ class World:
         if entity_id not in self.state["entities"]:
             raise PaAsesError("NOT_FOUND", "找不到實體")
         self.state["tombstones"].append(entity_id)
+        # A tombstone must hide the entity's labels and aliases too; leaving
+        # them visible made delete_entity look like a partial erasure.
+        self.state["labels"].pop(entity_id, None)
+        for alias in list(self.state["aliases"]):
+            if self.state["aliases"][alias] == entity_id:
+                self.state["aliases"].pop(alias, None)
         self.state["entities"].pop(entity_id, None)
         self._bump()
         self.save()
@@ -155,7 +161,10 @@ class World:
     def replay(self) -> dict:
         """Rebuild visible facts/labels from events, honouring tombstones."""
         visible = [f for f in self.state["facts"] if f["subject"] not in self.state["tombstones"]]
+        labels = {k: v for k, v in self.state["labels"].items()
+                  if k not in self.state["tombstones"]}
         return {"facts": len(visible), "labels": dict(self.state["labels"]),
+                "visible_labels": labels,
                 "tombstones": list(self.state["tombstones"]),
                 "state_version": self.state["version"]}
 

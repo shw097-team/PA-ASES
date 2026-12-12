@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from pa_ases import cli  # noqa: E402
 from pa_ases.doctor import run_checks  # noqa: E402
+from pa_ases.util import canonical_json, sha256_bytes  # noqa: E402
 
 
 def write_json(path: Path, obj) -> None:
@@ -40,6 +41,18 @@ def make_fixture(tmp_path: Path, *, release_allowed: bool = False,
     })
 
     private = tmp_path / "private"
+    private.mkdir(parents=True, exist_ok=True)
+    (private / "a").write_bytes(b"a")
+    (private / "b").write_bytes(b"b")
+    files = [{"path": "a", "bytes": 1, "sha256": hashlib.sha256(b"a").hexdigest()},
+             {"path": "b", "bytes": 1, "sha256": hashlib.sha256(b"b").hexdigest()}]
+    dist_manifest = {
+        "schema_version": 1, "product": "demo", "version": "0.2.0",
+        "core_version": "core/demo", "files": files, "file_count": 2,
+    }
+    dist_manifest["dist_digest"] = sha256_bytes(
+        canonical_json(dist_manifest).encode("utf-8"))
+    write_json(private / "dist-manifest.json", dist_manifest)
     write_json(private / "install-receipt.json", {
         "schema_version": 1,
         "kind": "PAASES_INSTALL_RECEIPT",
@@ -87,6 +100,53 @@ def test_healthy_fixture_is_ok(tmp_path):
     assert result["checks"]["ambp"]["detail"]["revision"] == "test-revision"
     assert result["checks"]["ambp"]["detail"]["spec_sha"] == "a" * 64
     assert result["checks"]["private"]["detail"]["version"] == "0.2.0"
+    assert result["checks"]["private"]["detail"]["tree_ok"] is True
+
+
+def test_no_checks_is_not_green():
+    result = run_checks()
+    assert result["ok"] is False
+    assert "NO_CHECKS_REQUESTED" in result["problems"]
+
+
+def test_private_tree_missing_file_fails(tmp_path):
+    fixture = make_fixture(tmp_path)
+    (fixture["private"] / "b").unlink()
+    result = run_checks(private=fixture["private"])
+    assert result["ok"] is False
+    assert "PRIVATE_TREE_INVALID" in result["problems"]
+
+
+def test_empty_readback_fails(tmp_path):
+    fixture = make_fixture(tmp_path)
+    receipt_path = fixture["private"] / "install-receipt.json"
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    receipt["readback"] = []
+    write_json(receipt_path, receipt)
+    result = run_checks(private=fixture["private"])
+    assert result["ok"] is False
+    assert "READBACK_EMPTY" in result["problems"]
+
+
+def test_lkg_tree_failure_fails(tmp_path):
+    fixture = make_fixture(tmp_path)
+    lkg = tmp_path / "private.lkg"
+    shutil.copytree(fixture["private"], lkg)
+    (lkg / "a").unlink()
+    result = run_checks(private=fixture["private"])
+    assert result["ok"] is False
+    assert "LKG_TREE_INVALID" in result["problems"]
+
+
+def test_plugin_version_mismatch_fails(tmp_path):
+    fixture = make_fixture(tmp_path)
+    repo = tmp_path / "repo"
+    (repo).mkdir()
+    (repo / "pyproject.toml").write_text(
+        '[project]\nname = "x"\nversion = "9.9.9"\n', encoding="utf-8")
+    result = run_checks(plugin_dist=fixture["plugin_dist"], repo=repo)
+    assert result["ok"] is False
+    assert "PLUGIN_VERSION_MISMATCH" in result["problems"]
 
 
 def test_release_allowed_with_hold_fails(tmp_path):
