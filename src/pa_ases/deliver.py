@@ -20,6 +20,20 @@ DIST_CONTENT_SKIP = {"dist_digest", "content_digest", "created_at", "source_comm
 PROTECTED_TARGETS = ("Documents", "Desktop", "Downloads", ".codex", ".ssh", ".aws")
 
 
+def _exists(path: Path) -> bool:
+    """Path.exists()/is_file() return False past MAX_PATH without the prefix.
+
+    Delivery trees legitimately contain deep evidence paths; a false "absent"
+    here either fails a good readback or, worse, skips the LKG rotation.
+    """
+    return os.path.exists(native_path(path))
+
+
+def _is_file(path: Path) -> bool:
+    """File-only counterpart of ``_exists`` (a directory is not a member)."""
+    return os.path.isfile(native_path(path))
+
+
 def _guard_replaceable(target: Path, *, what: str, require_dist: bool) -> Path:
     """Refuse to replace a directory that is not ours to replace.
 
@@ -42,7 +56,7 @@ def _guard_replaceable(target: Path, *, what: str, require_dist: bool) -> Path:
             raise PaAsesError(
                 "NOT_A_DISTRIBUTION",
                 f"{what} 非空且沒有 {MANIFEST}，拒絕覆寫：{resolved}")
-    elif resolved.exists() and not resolved.is_dir():
+    elif _exists(resolved) and not resolved.is_dir():
         raise PaAsesError("TARGET_NOT_DIRECTORY", f"{what} 不是目錄：{resolved}")
     return resolved
 
@@ -121,13 +135,13 @@ def build_dist(product_root: Path, out_dir: Path, source_commit: str | None = No
     if target == root_resolved or target in root_resolved.parents:
         raise PaAsesError("OUT_DIR_CONTAINS_PRODUCT",
                           f"--out 是產品根或其上層，拒絕覆寫：{target}")
-    if out_dir.exists():
+    if _exists(out_dir):
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True)
     included = []
     for rel_root in ("core", "src", "delivery"):
         src = product_root / rel_root
-        if not src.exists():
+        if not _exists(src):
             continue
         for path in sorted(src.rglob("*")):
             if not path.is_file():
@@ -312,20 +326,20 @@ def install(dist_dir: Path, dest: Path, release_gate: dict | None = None,
     if dest == dist_resolved or dest in dist_resolved.parents:
         raise PaAsesError("DEST_CONTAINS_SOURCE",
                           f"--dest 是發行包或其上層，拒絕搬移：{dest}")
-    dest.parent.mkdir(parents=True, exist_ok=True)
+    Path(native_path(dest.parent)).mkdir(parents=True, exist_ok=True)
     declared = {rel for rel, _ in members} | {MANIFEST}
     for path in dist_dir.rglob("*"):
-        if path.is_file():
+        if _is_file(path):
             rel = path.relative_to(dist_dir).as_posix()
             if rel not in declared:
                 raise PaAsesError("UNEXPECTED_MEMBER",
                                   f"發行包含未宣告成員 {rel}")
     staging = dest.parent / f".{dest.name}.stage"
-    if staging.exists():
+    if _exists(staging):
         _rmtree(staging)
     previous = dest.parent / f"{dest.name}.lkg"
     same = False
-    if dest.exists():
+    if _exists(dest):
         try:
             current = read_json(dest / MANIFEST)
         except Exception:
@@ -345,21 +359,21 @@ def install(dist_dir: Path, dest: Path, release_gate: dict | None = None,
             if not report.get("ok"):
                 _rename(dest, dest.parent / f"{dest.name}.corrupt-{int(time.time())}")
             else:
-                if previous.exists():
+                if _exists(previous):
                     _rmtree(previous)
                 _rename(dest, previous)
     _copy_tree(dist_dir, staging)
-    if dest.exists():
-        if same and previous.exists():
+    if _exists(dest):
+        if same and _exists(previous):
             # Same digest with a recovery point: keep the older LKG.
             old = dest.parent / f".{dest.name}.old"
-            if old.exists():
+            if _exists(old):
                 _rmtree(old)
             _rename(dest, old)
             _rename(staging, dest)
             _rmtree(old)
         else:
-            if previous.exists():
+            if _exists(previous):
                 _rmtree(previous)
             _rename(dest, previous)
             _rename(staging, dest)
@@ -368,7 +382,7 @@ def install(dist_dir: Path, dest: Path, release_gate: dict | None = None,
     readback = []
     for rel, want in members:
         target = dest / rel
-        ok = target.is_file() and sha256_file(target) == want
+        ok = _is_file(target) and sha256_file(target) == want
         readback.append({"path": rel, "ok": ok})
     if not all(r["ok"] for r in readback):
         bad = [r["path"] for r in readback if not r["ok"]][:5]
@@ -382,7 +396,7 @@ def install(dist_dir: Path, dest: Path, release_gate: dict | None = None,
         "source_commit": manifest.get("source_commit"),
         "installed_at": now_iso(),
         "dest": str(dest),
-        "previous_lkg": str(previous) if previous.exists() else None,
+        "previous_lkg": str(previous) if _exists(previous) else None,
         "same_digest_reinstall": same,
         "readback": readback,
         "file_count": len(readback),
@@ -395,13 +409,13 @@ def install(dist_dir: Path, dest: Path, release_gate: dict | None = None,
 def rollback(dest: Path) -> dict:
     dest = Path(dest)
     previous = dest.parent / f"{dest.name}.lkg"
-    if not previous.exists():
+    if not _exists(previous):
         raise PaAsesError("NOT_FOUND", "沒有可回復的上一版")
     report = verify_install(previous)
     if not report.get("ok"):
         raise PaAsesError("LKG_INVALID",
                           f"LKG 校驗失敗：{report.get('problem')}")
-    if not dest.exists():
+    if not _exists(dest):
         # Interrupted install window: the LKG is still the last good tree.
         _rename(previous, dest)
         back = verify_install(dest)
@@ -429,7 +443,7 @@ def verify_install(dest: Path) -> dict:
     """Re-adjudicate an installed tree against its own manifest (CTRL01:PB-G06)."""
     dest = Path(dest)
     manifest_path = dest / MANIFEST
-    if not manifest_path.is_file():
+    if not _is_file(manifest_path):
         return {"ok": False, "problem": "MANIFEST_MISSING", "version": None, "bad": []}
     try:
         manifest = read_json(manifest_path)
@@ -454,7 +468,7 @@ def verify_install(dest: Path) -> dict:
                     "bad": [str((item or {}).get("path") if isinstance(item, dict) else item)],
                     "file_count": len(raw_files)}
         target = dest / rel
-        if not target.is_file() or sha256_file(target) != item.get("sha256"):
+        if not _is_file(target) or sha256_file(target) != item.get("sha256"):
             bad.append(rel)
     return {"ok": not bad, "problem": None if not bad else "FILE_DIGEST",
             "version": manifest.get("version"), "bad": bad,
@@ -507,9 +521,9 @@ def install_package(package_dir: Path, dest_root: Path, product_root: Path,
     install_name = f"pa-ases-{name}"
     pairs = _package_members(package_dir, product_root, name)
     dest = dest_root / install_name
-    dest_root.mkdir(parents=True, exist_ok=True)
+    Path(native_path(dest_root)).mkdir(parents=True, exist_ok=True)
     staging = dest_root / f".{install_name}.stage"
-    if staging.exists():
+    if _exists(staging):
         _rmtree(staging)
     staging.mkdir(parents=True)
     written = []
@@ -522,11 +536,11 @@ def install_package(package_dir: Path, dest_root: Path, product_root: Path,
             raise PaAsesError("STORAGE_FAILED", f"暫存讀回不符 {rel}")
         written.append({"path": rel.as_posix(), "sha256": got})
     previous = None
-    if dest.exists():
+    if _exists(dest):
         lkg_dir = Path(lkg_root) if lkg_root else dest_root.parent / f"{dest_root.name}-lkg"
-        lkg_dir.mkdir(parents=True, exist_ok=True)
+        Path(native_path(lkg_dir)).mkdir(parents=True, exist_ok=True)
         previous = lkg_dir / install_name
-        if previous.exists():
+        if _exists(previous):
             _rmtree(previous)
         _rename(dest, previous)
     _rename(staging, dest)
@@ -560,7 +574,7 @@ def verify_package(dest: Path) -> dict:
     """Re-read an installed package against its own manifest."""
     dest = Path(dest)
     manifest_path = dest / PACKAGE_MANIFEST
-    if not manifest_path.is_file():
+    if not _is_file(manifest_path):
         return {"ok": False, "problem": "MANIFEST_MISSING", "bad": []}
     manifest = read_json(manifest_path)
     body = {k: v for k, v in manifest.items() if k != "package_digest"}
@@ -579,7 +593,7 @@ def verify_package(dest: Path) -> dict:
         rel = Path(rel_s)
         tail = rel.name if rel.parts[0] == "packages" else rel
         target = dest / tail
-        if not target.is_file() or sha256_file(target) != item["sha256"]:
+        if not _is_file(target) or sha256_file(target) != item["sha256"]:
             bad.append(rel_s)
     return {"ok": not bad, "problem": None if not bad else "FILE_DIGEST",
             "bad": bad, "package_digest": manifest.get("package_digest"),

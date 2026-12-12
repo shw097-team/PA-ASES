@@ -23,6 +23,10 @@
    （`1 failed, 5 passed`）再同 Oracle GREEN（`6 passed`）；tampered bundle
    與 tampered dist 均 exit 2 `DIGEST_MISMATCH`，且不建立目的目錄；REVISE
    產生 v2 而 v1 bytes 不變；`--stop-after` 後續跑未重做已完成任務。
+6. **私人安裝與 LKG**：0.2.0 dist（199 檔）安裝、逐檔 readback、繁中入口
+   200、3 份文件 backup→restore、rollback 回 0.1.0（177 檔）再安裝 0.2.0。
+   安裝 0.2.0 後 dogfood 發現 `snapshot_state` 只看到第一份文件的真缺陷，
+   先 RED 再修（commit `1336100`），修後 state／backup／restore 均為 3。
 
 ## 如何重跑
 
@@ -61,3 +65,4 @@ python -m pa_ases deliver verify  --dest install
 | `scope/requirements-27.tsv` | 27 requirement（行為不變） |
 | `scope/summary.json` | 計數、來源 digest、invariants |
 | `v1-e2e.json` | compiler／import／execute／dist／install／repair／negatives／resume 的去敏摘要與 digest |
+| `install.json` | 0.2.0 私人建置／安裝／verify／rollback／繁中 serve／backup-restore／plugin package 讀回，以及 R57-F01 真缺陷修補 |

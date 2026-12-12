@@ -114,7 +114,7 @@ def write_json(path: Path, obj) -> None:
 
 def read_json(path: Path):
     # utf-8-sig tolerates a BOM written by Windows tooling without changing bytes
-    with open(path, "r", encoding="utf-8-sig") as fh:
+    with open(native_path(path), "r", encoding="utf-8-sig") as fh:
         return json.load(fh)
 
 

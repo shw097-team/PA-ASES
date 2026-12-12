@@ -24,10 +24,10 @@
 依 ENGINEERING-R4 的作用域再基準施工；原 1.1–1.12 的歷史依賴與 expected 不變，
 本節只投影新作用域的必要工作。勾選仍由正式 Writer 依真退出證據核銷。
 
-- [ ] 2.1 作用域再基準依法採用：AMBP r4、CR／approval／scope-baseline、291／156／35／27 逐列去向，spec 與 cases bytes 不變。退出：G-BASELINE PASS、spec／cases 與 r3 相等。
-- [ ] 2.2 四個 Skills 的產品主路徑切換：三個 FDE skill 改走 Native 施工／成熟驗收／真交付；`blueprint-compile` 契約不變；plugin-dist、packages 與 manifest 同版重建。退出：loader／package readback、路由契約測試、舊版可回復。
-- [ ] 2.3 V1 陌生專案真 E2E：真 bundle 輸入、真實作、真測試、真入口與繁中輸出；不得以 `APPLIED` 或報告代替。退出：新產品檔案、測試 raw、實際執行輸出。
-- [ ] 2.4 0.2.0 私人建置與安裝：dist digest、逐檔 readback、繁中入口、backup／rollback 回 LKG。退出：install-receipt、verify、rollback 實跑。
-- [ ] 2.5 V2 負測與修補回歸：真缺陷 RED→同 Oracle GREEN、拒絕面（錯件／篡改／越權／缺備份）與中斷恢復。退出：同件 raw 與回歸。
+- [x] 2.1 作用域再基準依法採用：AMBP r4、CR／approval／scope-baseline、291／156／35／27 逐列去向，spec 與 cases bytes 不變。退出：G-BASELINE PASS、spec／cases 與 r3 相等。
+- [x] 2.2 四個 Skills 的產品主路徑切換：三個 FDE skill 改走 Native 施工／成熟驗收／真交付；`blueprint-compile` 契約不變；plugin-dist、packages 與 manifest 同版重建。退出：loader／package readback、路由契約測試、舊版可回復。
+- [x] 2.3 V1 陌生專案真 E2E：真 bundle 輸入、真實作、真測試、真入口與繁中輸出；不得以 `APPLIED` 或報告代替。退出：新產品檔案、測試 raw、實際執行輸出。
+- [x] 2.4 0.2.0 私人建置與安裝：dist digest、逐檔 readback、繁中入口、backup／rollback 回 LKG。退出：install-receipt、verify、rollback 實跑。
+- [x] 2.5 V2 負測與修補回歸：真缺陷 RED→同 Oracle GREEN、拒絕面（錯件／篡改／越權／缺備份）與中斷恢復。退出：同件 raw 與回歸。
 - [ ] 2.6 適用 REPO 上推與讀回：去敏實作／證據／交付說明，遠端 commit/tree 與內容 digest 讀回。退出：remote readback。
 - [ ] 2.7 唯一 RESUME 核銷：實證、限制、LKG、下一 READY 或具名 HOLD。
