@@ -1,0 +1,32 @@
+{
+  "name": "pa-ases-local",
+  "interface": {
+    "displayName": "PA-ASES Local"
+  },
+  "plugins": [
+    {
+      "name": "pa-ases-fde-stack",
+      "source": {
+        "source": "local",
+        "path": "./plugin-dist/pa-ases-fde-stack"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "pa-ases-blueprint-compiler",
+      "source": {
+        "source": "local",
+        "path": "./plugin-dist/pa-ases-blueprint-compiler"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

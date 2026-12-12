@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "name": "blueprint-compiler",
+  "surface": "chat",
+  "entry": "SKILL.md",
+  "skills": [
+    "blueprint-compile"
+  ],
+  "files": [
+    {
+      "path": "core/manifest.json",
+      "sha256": "8d6e7c4b1b81f9a31b549edf5ad6e86ac77a71e436fe9a0342b4616980772ee5",
+      "bytes": 555
+    },
+    {
+      "path": "core/policies/authority.md",
+      "sha256": "5e25da4d8b9fd53deba201cba230c8ff4dc575c63184526f0c519fc7a2311420",
+      "bytes": 277
+    },
+    {
+      "path": "core/policies/qualification.md",
+      "sha256": "f40374309c494ff489c4e4d900e67ce1cddce8b763322935f9355e250d706260",
+      "bytes": 729
+    },
+    {
+      "path": "core/skills/blueprint-compile/SKILL.md",
+      "sha256": "78c50119198ef77fa9420a773fc73f773c0c875d5bcba050c7ac5f9ea7c1651f",
+      "bytes": 4802
+    },
+    {
+      "path": "packages/blueprint-compiler/SKILL.md",
+      "sha256": "25d761aae56d91f933a818f7c67917ed441d7ded565f20b42b07a40a05b4ea0d",
+      "bytes": 849
+    }
+  ],
+  "file_count": 5,
+  "package_digest": "d0b0832b733cc28375729158ca652f49e227a88ad16b2e55fc54c7c9c11e547f"
+}
