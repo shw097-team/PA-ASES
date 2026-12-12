@@ -25,7 +25,8 @@
   "rollback": {
     "restored_version": "0.2.2",
     "readback_ok": true,
-    "verify_ok": true
+    "verify_ok": true,
+    "verified_version": "0.2.2"
   },
   "final": {
     "version": "0.2.3",
