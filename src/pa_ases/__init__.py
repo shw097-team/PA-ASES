@@ -10,5 +10,5 @@ library.
 """
 
 __version__ = "0.1.0"
-CORE_VERSION = "core/2026.12.12-r5"
+CORE_VERSION = "core/2026.12.07-r1"
 

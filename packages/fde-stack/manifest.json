@@ -11,7 +11,7 @@
   "files": [
     {
       "path": "core/manifest.json",
-      "sha256": "4237fe4cd52cc801c4db4d7fc405969fba9ab816ea0605356111f4117b8e545e",
+      "sha256": "8d6e7c4b1b81f9a31b549edf5ad6e86ac77a71e436fe9a0342b4616980772ee5",
       "bytes": 555
     },
     {
@@ -51,5 +51,5 @@
     }
   ],
   "file_count": 8,
-  "package_digest": "daf35c51326b44992c8326a09dfcaede7160c517d580429ca928031c6775f5cb"
+  "package_digest": "4730a96d459c71289def99a7fbc14a3e1bed5c6fa8d5c473b8572598a913fe55"
 }
