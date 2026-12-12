@@ -31,3 +31,11 @@
 - [x] 2.5 V2 負測與修補回歸：真缺陷 RED→同 Oracle GREEN、拒絕面（錯件／篡改／越權／缺備份）與中斷恢復。退出：同件 raw 與回歸。
 - [x] 2.6 適用 REPO 上推與讀回：去敏實作／證據／交付說明，遠端 commit/tree 與內容 digest 讀回。退出：remote readback。
 - [x] 2.7 唯一 RESUME 核銷：實證、限制、LKG、下一 READY 或具名 HOLD。
+
+## 3. 2026-12-12 自舉、恢復與領域代表切片（R58）
+
+- [x] 3.1 V3 自舉：安裝版 0.2.0 執行 compile／import／execute／build／install 產出 0.2.1；真缺陷（build 用工具版本標記 target）已修，0.2.1／0.2.2 自建標示正確。
+- [x] 3.2 真中斷與對帳：pytest 中被真正 kill → `BLOCKED_UNKNOWN` → 新增 `reconcile`（需 evidence；NOT_APPLIED 才允許一次重試）→ I01/I02 沿用、I03 重試、I04/I05 完成。
+- [x] 3.3 領域代表切片：Quant point-in-time／risk／paper／live 拒絕；Semantic ontology／provenance／policy／reversal／tombstone；跨域唯讀拒絕。`TEST_ENV_ONLY`。
+- [x] 3.4 真多代理互斥寫域：doctor 與 drift 兩個 worker 使用不相交檔案，Main 整合、重建與全套測試；`git archive` 乾淨重建 660/1。
+- [ ] 3.5 完整 B5 領域產品、Work parity、J5／正式資格與 promotion：未授權或未證，保留具名 HOLD。
