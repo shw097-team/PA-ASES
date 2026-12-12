@@ -18,6 +18,7 @@ from .deliver import (build_dist, install, install_package, rollback,
 from .doctor import run_checks
 from .execution import Budget, Executor, read_dag
 from .pte_helpers import Ctx
+from .recovery import reconcile
 from .tasks import TaskContext, load_registry, registry
 from .util import PaAsesError, read_json, write_json
 
@@ -137,6 +138,13 @@ def main(argv=None) -> int:
     dr.add_argument("--plugin-dist")
     dr.add_argument("--cache")
     dr.add_argument("--out")
+
+    rc = sub.add_parser("reconcile", help="對帳 UNKNOWN 任務並記錄依據")
+    rc.add_argument("--root", required=True)
+    rc.add_argument("--task", required=True)
+    rc.add_argument("--outcome", required=True, choices=["APPLIED", "NOT_APPLIED"])
+    rc.add_argument("--evidence", required=True)
+    rc.add_argument("--note", default="")
 
     a = ap.parse_args(argv)
     try:
@@ -276,6 +284,9 @@ def main(argv=None) -> int:
                         f"無法寫出 --out：{a.out}（{exc}）") from exc
             if result["ok"] is not True:
                 exit_code = 1
+        elif a.cmd == "reconcile":
+            _print(reconcile(Path(a.root) / "state", a.task, a.outcome,
+                             a.evidence, a.note))
         return exit_code
     except PaAsesError as exc:
         print(json.dumps(exc.as_dict(), ensure_ascii=False), file=sys.stderr)

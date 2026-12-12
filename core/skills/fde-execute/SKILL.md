@@ -34,6 +34,14 @@ python -m pa_ases status  --root <root>
 ## 邊界
 - 同時間只有一個 Writer；不得開第二 active change。
 - 寫入前核 effect key；`UNKNOWN` 不重送，先 reconcile。
+- 對帳完成後用支援的命令記錄，不手改 checkpoint：
+
+```text
+python -m pa_ases reconcile --root <root> --task <ID> \
+       --outcome APPLIED|NOT_APPLIED --evidence "<receiver/observation>"
+```
+
+  `NOT_APPLIED` 之後才允許一次真正重試；`APPLIED` 會沿用結果然後續行。
 - 不得修改 expected、Oracle、holdout、受保護 runner 或 receipt。
 - 不得以全 `APPLIED`、報告、截圖或 digest 冒充真生成／真運行。
 - 授權到期或資源用盡：停止新效果、保存 checkpoint 與剩餘額度。

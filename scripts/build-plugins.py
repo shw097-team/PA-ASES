@@ -25,7 +25,7 @@ PLUGINS = {
                             "DISCOVERY / COMPILE / REVISE modes."),
         "category": "Developer Tools",
         "defaultPrompt": "Compile my requirements into a PA-ASES blueprint bundle.",
-        "version": "0.3.2",
+        "version": "0.3.3",
         "skills": [("blueprint-compile", "core/skills/blueprint-compile/SKILL.md")],
         "refs": ["core/policies/authority.md", "core/policies/qualification.md", "core/manifest.json"],
     },
@@ -38,7 +38,7 @@ PLUGINS = {
                             "with LKG rollback."),
         "category": "Developer Tools",
         "defaultPrompt": "Run fde-execute on the imported bundle and report the next READY slice.",
-        "version": "0.2.1",
+        "version": "0.2.2",
         "skills": [
             ("fde-execute", "core/skills/fde-execute/SKILL.md"),
             ("fde-assure", "core/skills/fde-assure/SKILL.md"),
