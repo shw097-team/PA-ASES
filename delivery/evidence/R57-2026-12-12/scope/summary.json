@@ -64,11 +64,12 @@
     "frozen_spec_bytes_unchanged": true
   },
   "outputs": {
-    "cases-291.tsv": "b8551065086695d8ee378f477697477ce6314404015037e612c7563a9a59c74b",
+    "cases-291-dispositions.tsv": "509d9a6a31cabca64b841d3c5f36ce1198a299cd3d63794d3e79a735e26c1ecc",
     "scenarios-156.tsv": "bb8806e146b3128f0493020363b932a84e932504347181068bbac8f3769c69e9",
     "gates-35.tsv": "abc3bfa165679b2ad9e279f7437b316fc81f1139f13ebea751f8253eb6d05249",
     "requirements-27.tsv": "18048d9893a817f250c667bc8afe09ecb4abb0ff5d60f39af7e3bba4677bd1dd"
   },
   "product": "PRODUCT_HOLD",
-  "formal": false
+  "formal": false,
+  "outputs_note": "digests of the delivered de-identified files in this directory; the source AMBP tables (with expected/inherited-evidence columns) are private and have their own digests"
 }

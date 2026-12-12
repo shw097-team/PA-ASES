@@ -19,7 +19,11 @@
     "release_class": "candidate",
     "formal": false,
     "previous_lkg_version": "0.1.0",
-    "previous_lkg_dist": "7f2a394f4f7a104a1151d18677295b5685e87ed31a75d9dd539658ccd9ac5ac2"
+    "previous_lkg_dist": "7f2a394f4f7a104a1151d18677295b5685e87ed31a75d9dd539658ccd9ac5ac2",
+    "previous_lkg_file_count": 177,
+    "first_0_2_0_build_file_count": 199,
+    "final_build_file_count": 200,
+    "file_count_note": "199 was the build before this evidence file existed; adding install.json makes the final build 200"
   },
   "verify": {
     "ok": true,

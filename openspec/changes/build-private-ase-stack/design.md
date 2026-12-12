@@ -209,7 +209,8 @@ Owner 的 2026-12-12 r1 薄 EXECPLAN（§3–§5、§17）要求以現有 ES 為
 `scope-baseline.json` 與逐列 dispositions。
 
 **行為不變**：`spec.md` 的 27 Requirement／156 Scenario 與
-`acceptance/cases.tsv` 的 291 case bytes 均未修改；本節只改「哪些機制是私人
+`acceptance/cases.tsv` 的 291 case bytes 均未修改（指 AMBP 的全欄位 ledger；
+repo 內的 `acceptance/cases.tsv` 是去識別投影）；本節只改「哪些機制是私人
 產品路徑的必要條件」。
 
 **退出必要路徑**（歷史與證據保留，不刪碼）：

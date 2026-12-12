@@ -21,10 +21,12 @@
    輸出、真 dist、真私裝與 readback。`v1-e2e.json` 是去敏摘要。
 5. **V2 負測**：UTF-8 BOM 造成 front matter 失效是**真缺陷**，先 RED
    （`1 failed, 5 passed`）再同 Oracle GREEN（`6 passed`）；tampered bundle
-   與 tampered dist 均 exit 2 `DIGEST_MISMATCH`，且不建立目的目錄；REVISE
-   產生 v2 而 v1 bytes 不變；`--stop-after` 後續跑未重做已完成任務。
-6. **私人安裝與 LKG**：0.2.0 dist（199 檔）安裝、逐檔 readback、繁中入口
-   200、3 份文件 backup→restore、rollback 回 0.1.0（177 檔）再安裝 0.2.0。
+   與 tampered dist 均 exit 2 `DIGEST_MISMATCH`；tampered dist 另確認不建立
+   目的目錄（bundle 匯入沒有安裝目錄的概念）；REVISE 產生 v2 而 v1 bytes
+   不變；`--stop-after` 後續跑未重做已完成任務。
+6. **私人安裝與 LKG**：0.2.0 dist 為 199 檔，加入本 `install.json` 後最終
+   build 為 200 檔；安裝、逐檔 readback、繁中入口 200、3 份文件
+   backup→restore、rollback 回 0.1.0（177 檔）再安裝 0.2.0。
    安裝 0.2.0 後 dogfood 發現 `snapshot_state` 只看到第一份文件的真缺陷，
    先 RED 再修（commit `1336100`），修後 state／backup／restore 均為 3。
 
@@ -32,7 +34,7 @@
 
 ```text
 # 產品自身
-python -m pytest                      # 634 passed, 1 skipped
+python -m pytest                      # 637 passed, 1 skipped (638 collected)
 python scripts/build-packages.py
 python scripts/build-plugins.py       # deterministic zips
 
@@ -66,3 +68,5 @@ python -m pa_ases deliver verify  --dest install
 | `scope/summary.json` | 計數、來源 digest、invariants |
 | `v1-e2e.json` | compiler／import／execute／dist／install／repair／negatives／resume 的去敏摘要與 digest |
 | `install.json` | 0.2.0 私人建置／安裝／verify／rollback／繁中 serve／backup-restore／plugin package 讀回，以及 R57-F01 真缺陷修補 |
+| `clean-rebuild.json` | 由 `git archive` 乾淨樹重建、安裝、verify 與 637 passed／1 skipped |
+| `domain-slice.json` | `qs-suite` Q01–Q12／S01–S12 的 24/24 合成切片與負向行為；`TEST_ENV_ONLY`，不是 B5 領域結案 |

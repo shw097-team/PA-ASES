@@ -24,7 +24,7 @@
 依 ENGINEERING-R4 的作用域再基準施工；原 1.1–1.12 的歷史依賴與 expected 不變，
 本節只投影新作用域的必要工作。勾選仍由正式 Writer 依真退出證據核銷。
 
-- [x] 2.1 作用域再基準依法採用：AMBP r4、CR／approval／scope-baseline、291／156／35／27 逐列去向，spec 與 cases bytes 不變。退出：G-BASELINE PASS、spec／cases 與 r3 相等。
+- [x] 2.1 作用域再基準依法採用：AMBP r4、CR／approval／scope-baseline、291／156／35／27 逐列去向，spec 與 AMBP cases bytes 不變（repo 的 cases.tsv 是去識別投影）。退出：G-BASELINE PASS、spec／cases 與 r3 相等。
 - [x] 2.2 四個 Skills 的產品主路徑切換：三個 FDE skill 改走 Native 施工／成熟驗收／真交付；`blueprint-compile` 契約不變；plugin-dist、packages 與 manifest 同版重建。退出：loader／package readback、路由契約測試、舊版可回復。
 - [x] 2.3 V1 陌生專案真 E2E：真 bundle 輸入、真實作、真測試、真入口與繁中輸出；不得以 `APPLIED` 或報告代替。退出：新產品檔案、測試 raw、實際執行輸出。
 - [x] 2.4 0.2.0 私人建置與安裝：dist digest、逐檔 readback、繁中入口、backup／rollback 回 LKG。退出：install-receipt、verify、rollback 實跑。
