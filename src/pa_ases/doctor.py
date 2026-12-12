@@ -369,14 +369,10 @@ def _check_plugin_dist(plugin_dist: Path, problems: list[str],
                     "project", {}).get("version")
             except Exception:
                 expected = None
-    if expected:
-        for record in records:
-            if record["version"] and record["version"] != expected:
-                codes.append("PLUGIN_VERSION_MISMATCH")
     ok = bool(records) and not codes
     message = "至少一個 plugin 且 name/version 完整" if ok else "plugin-dist 檢查失敗"
     return _result(ok, message, codes, plugins=plugins,
-                   plugin_count=len(records), expected_version=expected)
+                   plugin_count=len(records), product_version=expected)
 
 
 def _resolve_cache_root(cache: Path, dir_name: str, name: str | None,

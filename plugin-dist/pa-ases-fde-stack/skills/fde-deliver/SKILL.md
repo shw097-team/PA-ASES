@@ -35,7 +35,7 @@ python -m pa_ases doctor --ambp <AMBP> --repo <checkout> --private <install> \
        --plugin-dist <repo>/plugin-dist [--cache <host plugin cache>]
 ```
 
-   `doctor` 只讀不寫；`REPO_DIRTY`、`CACHE_DRIFT`、`PLUGIN_VERSION_MISMATCH`、`RELEASE_ALLOWED_WITH_HOLD`
+   `doctor` 只讀不寫；`REPO_DIRTY`、`CACHE_DRIFT`、`RELEASE_ALLOWED_WITH_HOLD`
    等問題照實記錄，不自動修改。宿主 cache 落後 plugin-dist 時，用
    `scripts/check-plugin-drift.py --installed <cache> --source <plugin-dist>`
    取得逐檔差異，交有權面決定是否刷新。

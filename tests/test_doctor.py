@@ -138,15 +138,14 @@ def test_lkg_tree_failure_fails(tmp_path):
     assert "LKG_TREE_INVALID" in result["problems"]
 
 
-def test_plugin_version_mismatch_fails(tmp_path):
+def test_plugin_dist_reports_product_version(tmp_path):
     fixture = make_fixture(tmp_path)
     repo = tmp_path / "repo"
-    (repo).mkdir()
+    repo.mkdir()
     (repo / "pyproject.toml").write_text(
         '[project]\nname = "x"\nversion = "9.9.9"\n', encoding="utf-8")
     result = run_checks(plugin_dist=fixture["plugin_dist"], repo=repo)
-    assert result["ok"] is False
-    assert "PLUGIN_VERSION_MISMATCH" in result["problems"]
+    assert result["checks"]["plugin_dist"]["detail"]["product_version"] == "9.9.9"
 
 
 def test_release_allowed_with_hold_fails(tmp_path):

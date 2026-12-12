@@ -10,8 +10,9 @@
    tree 的 `pyproject.toml`／`core/manifest.json`，之後由安裝版 0.2.1/0.2.2
    自建都正確標示。
 2. **新增唯讀 `doctor`**：檢查 AMBP（revision／PRODUCT_HOLD／release_allowed／
-   manifest sha）、repo（branch／HEAD／tree／dirty）、private install＋LKG、
-   plugin-dist 版本，以及可選的宿主 plugin cache 逐檔 drift。缺路徑或髒狀態
+   manifest sha）、repo（branch／HEAD／tree／dirty）、private install＋LKG
+   的實際 tree 重驗、plugin-dist 的 name/version 可讀，以及可選的宿主 plugin
+   cache 逐檔 drift。缺路徑或髒狀態
    fail-closed，永不寫入。
 3. **新增 plugin cache drift 檢查**：`scripts/check-plugin-drift.py` 以相對路徑
    ＋SHA-256 比較 cache 與 plugin-dist；實測本機 cache 仍是 0.1.0，與 0.2.2
