@@ -75,4 +75,5 @@ CLI；四份安裝 Skill 內的命令字串與實際執行相符。
 | `plugin-list.txt` | `codex plugin list` 的 PA-ASES 摘錄（installed, enabled） |
 | `prompt-skills.txt` | 新 session prompt-input 中的 PA-ASES skill 行（去敏摘錄） |
 | `product-status.txt` | note-index product HEAD 與乾淨狀態 |
+| `hygiene.json` | R57–R60 升格／主用矩陣、壓縮保留清單與衛生結果（去敏） |
 | `use.json` | REVISE／execute／tests／deliver／rollback 的同件摘要與 digests |
