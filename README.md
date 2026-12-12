@@ -109,7 +109,9 @@ python -m pa_ases doctor --ambp <AMBP> --repo . --private <private-dir> \
 - `main`：主用、受保護；只能 PR 合併，不 force-push、不直接 push。
 - `engineering-main`：工程開發線；R57–R60 的完整歷史。
 - `trust-root`：受保護的信任根；不在此變更。
-- 歷史 candidate／session 分支已整理；合併入主線者不再保留為長期分支。
+- 歷史 candidate／session 分支已整理；tips 以 `archive/2026-12-12/*` tag
+  保留，長期分支只留 `main`／`engineering-main`／`trust-root`／`research/*`。
+- 2026-12-12 主用升格與分支清理：`delivery/REPO-HYGIENE-2026-12-12.md`。
 - 不在 repo 放 secrets、私人原話、完整 raw、holdout 或私人 dist。
 
 ## 已知限制
