@@ -29,5 +29,5 @@
 - [x] 2.3 V1 陌生專案真 E2E：真 bundle 輸入、真實作、真測試、真入口與繁中輸出；不得以 `APPLIED` 或報告代替。退出：新產品檔案、測試 raw、實際執行輸出。
 - [x] 2.4 0.2.0 私人建置與安裝：dist digest、逐檔 readback、繁中入口、backup／rollback 回 LKG。退出：install-receipt、verify、rollback 實跑。
 - [x] 2.5 V2 負測與修補回歸：真缺陷 RED→同 Oracle GREEN、拒絕面（錯件／篡改／越權／缺備份）與中斷恢復。退出：同件 raw 與回歸。
-- [ ] 2.6 適用 REPO 上推與讀回：去敏實作／證據／交付說明，遠端 commit/tree 與內容 digest 讀回。退出：remote readback。
-- [ ] 2.7 唯一 RESUME 核銷：實證、限制、LKG、下一 READY 或具名 HOLD。
+- [x] 2.6 適用 REPO 上推與讀回：去敏實作／證據／交付說明，遠端 commit/tree 與內容 digest 讀回。退出：remote readback。
+- [x] 2.7 唯一 RESUME 核銷：實證、限制、LKG、下一 READY 或具名 HOLD。
