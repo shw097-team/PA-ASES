@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pa-ases-fde-stack",
-  "version": "0.1.0",
-  "description": "Runs the PA-ASES builder loop: DAG execution with checkpoints, exact-set assurance that rejects tampered or stale evidence, and private delivery with LKG rollback.",
+  "version": "0.2.0",
+  "description": "Runs the PA-ASES builder loop on the host's native Goal/Plan: real implementation and runs, project-native tests plus fresh review, exact-set evidence when required, and private delivery with LKG rollback.",
   "author": {
     "name": "PA-ASES Owner"
   },
@@ -11,7 +11,7 @@
       "interface": {
         "displayName": "PA-ASES FDE Stack",
         "shortDescription": "Autonomous build and assurance",
-        "longDescription": "Runs the PA-ASES builder loop: DAG execution with checkpoints, exact-set assurance that rejects tampered or stale evidence, and private delivery with LKG rollback.",
+        "longDescription": "Runs the PA-ASES builder loop on the host's native Goal/Plan: real implementation and runs, project-native tests plus fresh review, exact-set evidence when required, and private delivery with LKG rollback.",
         "developerName": "PA-ASES Owner",
         "category": "Developer Tools",
         "capabilities": [],

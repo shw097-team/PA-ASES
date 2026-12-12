@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "core_version": "core/2026.12.07-r1",
+  "core_version": "core/2026.12.12-r2",
   "mission": "PA-ASES-NATIVE-CONSTRUCTION",
   "baseline": {
-    "revision": "2026.12.09-local.6-engineering-r2a",
+    "revision": "2026.12.12-local.8-engineering-r4",
     "spec_sha256": "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c",
     "tasks": "openspec/changes/build-private-ase-stack/tasks.md"
   },

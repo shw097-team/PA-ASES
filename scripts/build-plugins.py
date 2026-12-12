@@ -25,19 +25,20 @@ PLUGINS = {
                             "DISCOVERY / COMPILE / REVISE modes."),
         "category": "Developer Tools",
         "defaultPrompt": "Compile my requirements into a PA-ASES blueprint bundle.",
-        "version": "0.3.0",
+        "version": "0.3.1",
         "skills": [("blueprint-compile", "core/skills/blueprint-compile/SKILL.md")],
         "refs": ["core/policies/authority.md", "core/policies/qualification.md", "core/manifest.json"],
     },
     "pa-ases-fde-stack": {
         "displayName": "PA-ASES FDE Stack",
         "shortDescription": "Autonomous build and assurance",
-        "longDescription": ("Runs the PA-ASES builder loop: DAG execution with checkpoints, "
-                            "exact-set assurance that rejects tampered or stale evidence, and "
-                            "private delivery with LKG rollback."),
+        "longDescription": ("Runs the PA-ASES builder loop on the host's native Goal/Plan: "
+                            "real implementation and runs, project-native tests plus fresh "
+                            "review, exact-set evidence when required, and private delivery "
+                            "with LKG rollback."),
         "category": "Developer Tools",
         "defaultPrompt": "Run fde-execute on the imported bundle and report the next READY slice.",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "skills": [
             ("fde-execute", "core/skills/fde-execute/SKILL.md"),
             ("fde-assure", "core/skills/fde-assure/SKILL.md"),

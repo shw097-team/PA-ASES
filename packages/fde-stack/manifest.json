@@ -11,8 +11,8 @@
   "files": [
     {
       "path": "core/manifest.json",
-      "sha256": "022fbc413df8ac0a2b156728b3964e9f381e63bbf62afbb6854f02efe9fa3279",
-      "bytes": 556
+      "sha256": "39541f85e52b54085166470624ec349629916c00d35265bc6dcd09177ee002a3",
+      "bytes": 555
     },
     {
       "path": "core/policies/authority.md",
@@ -26,30 +26,30 @@
     },
     {
       "path": "core/policies/qualification.md",
-      "sha256": "17b00d1094f81008f05edf941999c22059534726a71e70f21f9e02e2a1b79bed",
-      "bytes": 425
+      "sha256": "f40374309c494ff489c4e4d900e67ce1cddce8b763322935f9355e250d706260",
+      "bytes": 729
     },
     {
       "path": "core/skills/fde-assure/SKILL.md",
-      "sha256": "9f10f038882126353184bc6badc428f01b1b7d34520973ab91cd5ccc8adf7437",
-      "bytes": 1305
+      "sha256": "a08825f1b426c1da7e6dc3664caa1bc316793f305377ce4b35da524694fedc5d",
+      "bytes": 1794
     },
     {
       "path": "core/skills/fde-deliver/SKILL.md",
-      "sha256": "d8ff9accae789a10760bac3304752d7c615d97d8e46564b26dc5d0664209257c",
-      "bytes": 1044
+      "sha256": "876d026208328b19fac68fc255fcd829ec94928a6d3c7e9c3f127059c53e2662",
+      "bytes": 1822
     },
     {
       "path": "core/skills/fde-execute/SKILL.md",
-      "sha256": "64a1c4bf5d470daf8af3017377e434331547d38bf7fde8321a2dead02ffd5ad4",
-      "bytes": 1227
+      "sha256": "b65b7234702fd5a776b059ec305f86b37f5361cf200c91e266ea6e83823f3e13",
+      "bytes": 2183
     },
     {
       "path": "packages/fde-stack/SKILL.md",
-      "sha256": "a4088c93244bd2d91107cee76b0c34064a306d11c483e8625cceba89a9a6d443",
-      "bytes": 713
+      "sha256": "de5fa5627faaad74cdf74f9d98eb4f8f30c3da00040eb08082db29271ac33594",
+      "bytes": 894
     }
   ],
   "file_count": 8,
-  "package_digest": "aea631b84fc720bfe99b7f27beb54beeacbe4fcc7a30d57e8fd283db70bf4faf"
+  "package_digest": "03b05874acf219bde6fe02f34a46e36472e4d118daf23f2df43a367698bd8eb9"
 }

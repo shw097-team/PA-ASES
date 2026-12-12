@@ -13,7 +13,7 @@ def test_plugin_dist_is_two_plugins_with_four_skills():
     zips = sorted((ROOT / "plugin-dist").glob("*.zip"))
     assert len(zips) == 2
     core = json.loads((ROOT / "core/manifest.json").read_text(encoding="utf-8"))
-    assert core["baseline"]["revision"] == "2026.12.09-local.6-engineering-r2a"
+    assert core["baseline"]["revision"] == "2026.12.12-local.8-engineering-r4"
     assert core["baseline"]["spec_sha256"] == (
         "7e6478148e22c85668b54757c127175940950e3c7b4f5121fd4e7a9af42bf15c")
     skills = set()

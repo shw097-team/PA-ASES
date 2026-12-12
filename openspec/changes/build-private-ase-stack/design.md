@@ -199,3 +199,40 @@ P 為 `PA-ASES_總體工程/PA-ASES_總體工程執行方案.md`（v2026.12.05-r
 - 舊 PB 手冊任何「必先 P0/P1/P2」「固定專案數額」「一定本人安裝」應按實際新委派和宿主逐條拆出適用情形；舊開始方式退役要等正式 consumer 讀回，原批准、否決、歷史、本人見證永留。舊控制相容指標與 r3.1.2 W0 摘要均不得當新 live evidence。
 - 既有 phase binding／slice interface 若仍表示原 B4 整體前置，early scope 須等原批准、逐 case 同件資格與無環相依驗證。候選可提議分期，正式 B5/B6、全 291、原合取門檻與 P5a/P5b/P6 仍由現行契約承接。
 - 實際資料無法證明宿主、隔離 principal、Oracle/runner/receipt 寫權或 raw 簽章時，由相關既有 consumer 標 UNVERIFIED/HOLD；保留原凍結 bytes，不自行批准 A08/F2/Determinism 或改 acceptance expected。拒絕、回復與仍可準備範圍按原 Grant、CR 與既有 RESUME 記實。
+
+## 2026-12-12 產品主路徑作用域再基準（ENGINEERING-R4，已採用）
+
+Owner 的 2026-12-12 r1 薄 EXECPLAN（§3–§5、§17）要求以現有 ES 為永久基座，
+把不必要的衍生機制退出產品主路徑，並由有權面以最小差量採用。本節是該差量的
+設計投影；正式採用記錄在 AMBP `2026.12.12-local.8-engineering-r4` 的
+`governance/CR-2026-12-12-ENGINEERING-R4.md`、`approval.json`、
+`scope-baseline.json` 與逐列 dispositions。
+
+**行為不變**：`spec.md` 的 27 Requirement／156 Scenario 與
+`acceptance/cases.tsv` 的 291 case bytes 均未修改；本節只改「哪些機制是私人
+產品路徑的必要條件」。
+
+**退出必要路徑**（歷史與證據保留，不刪碼）：
+- full-291 producer／full prequalification、Publisher App、main promotion、
+  live required check；
+- J5 獨立簽署與五維 JQ 合取；
+- 65 案獨立裁決「程序」作為私人使用前置；
+- 例行 O5 真人技術見證；歷史 `owner_personal_run=false` 保留；
+- 舊 OSAEA pilot 分母（G-PILOTS／T-PILOTS）。
+
+**保留的必要條件**：
+- 真 bundle 輸入、真 Native 施工、真測試與真入口；
+- 拒絕面：越權檔案／網路／secret／publish、未授權效果、tamper／stale／
+  foreign／skip、expected 變更、回復失敗；
+- digest 綁定的 dist、install readback、LKG／rollback、繁中入口；
+- fresh-context 反查與失敗 raw 保留；
+- `PRODUCT_HOLD` 與正式資格仍由原權面裁決。
+
+**技能路由**：`fde-execute` 以宿主 Native Goal/Plan 為主，`pa_ases execute`
+只作 DAG／checkpoint 接縫且不得把 `APPLIED` 當成品；`fde-assure` 以專案原生
+測試＋fresh 反查為主，exact-set 只按適用性使用，本地一律 `TEST_ENV_ONLY`；
+`fde-deliver` 保留 dist/install/verify/rollback 與繁中讀回，`release_class`
+預設 `candidate`。`blueprint-compile` 的四 PACK／bundle／REVISE 契約不變。
+
+**出口**：B1–B3 在實際批准作用域真成立即首版私人交付，不等於完整完工；
+B4–B5 的自主演進與領域切片另按實證推進；未達者具名 HOLD。

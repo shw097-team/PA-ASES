@@ -18,6 +18,12 @@ Owner 在 Chat 描述成果、禁區、可接受程度，或要修改既有藍�
   先選 A 後拒 A 的兩輪都要保留，記 `supersedes`。AI 建議不得升為 Owner 明示。
 - **COMPILE**：輸出四 PACK（意圖、領域、架構、施工驗收）＋ `dag.tsv` ＋ `bundle.json`。
   只投影 OpenSpec `spec.md` / `tasks.md`，不得另創第二份行為規格。
+  **檔名固定如下**（接收端的 `chat_bundle.py` 與匯入器以此為準；換名字會被
+  `missing packs` 拒絕）：
+  - `packs/01-intent-outcomes.md`
+  - `packs/02-domain-requirements.md`
+  - `packs/03-architecture-contracts.md`
+  - `packs/04-implementation-verification.md`
 - **REVISE**：讀舊 bundle digest，記變更理由與受影響案例，產生 vN+1；舊版保留不動。
 
 ## 產出（可跑 Python 的宿主優先）
@@ -40,7 +46,8 @@ python -m pa_ases revise  --base <vN> --change <change.json> --out <vN+1>
 | `target_ref` | 非空字串 | 例 `refs/heads/main` |
 | `acceptance_ref` | 非空字串 | 例 `openspec:build-private-ase-stack` |
 | `scope_ref` | 非空字串 | 例 `cw-fixture/1` |
-| `files` | 陣列 | 四個 PACK ＋ `dag.tsv`，每項 `{path, sha256}`；sha256 必須是實際 bytes |
+| `scope_state` | 字串 | 只能是 `OPEN` 或 `HOLD`；`HOLD` 會被執行閘門擋下；缺這一欄是 `MISSING_SCOPE_STATE` |
+| `files` | 陣列 | 四個 PACK ＋ `dag.tsv`，每項 `{path, role, sha256}`；`role` 非空（建議 `pack01`…`pack04`、`dag`），sha256 必須是實際 bytes；缺 `role` 是 `MISSING_MEMBER_ROLE` |
 | `bundle_digest` | 64 hex | `sha256(canonical_json(去掉 bundle_digest 的自身))` |
 | `content_digest` | 64 hex（選填） | `sha256(canonical_json(去掉 bundle_digest/content_digest/created_at))` |
 
@@ -65,7 +72,9 @@ T02	T01
 ## 自我檢查（輸出前）
 1. 重算四個 PACK 與 `dag.tsv` 的 sha256，逐一比對 `files`。
 2. 重算 `bundle_digest`（去掉自身）與 `content_digest`。
-3. 確認 `revision` 是字串、五個 ref 欄位皆非空。
+3. 確認 `revision` 是字串、五個 ref 欄位皆非空、`scope_state` 是 `OPEN` 或 `HOLD`、
+   且 `files` 每一項都有非空的 `role`（沒有 Python 時最容易漏掉這兩個契約欄位，
+   而匯入器一定會拒收）。
 4. 任何一項不成立就修正後再輸出，不要把失敗留給下游。
 
 ## 拒絕

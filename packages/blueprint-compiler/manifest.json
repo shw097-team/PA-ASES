@@ -9,8 +9,8 @@
   "files": [
     {
       "path": "core/manifest.json",
-      "sha256": "022fbc413df8ac0a2b156728b3964e9f381e63bbf62afbb6854f02efe9fa3279",
-      "bytes": 556
+      "sha256": "39541f85e52b54085166470624ec349629916c00d35265bc6dcd09177ee002a3",
+      "bytes": 555
     },
     {
       "path": "core/policies/authority.md",
@@ -19,8 +19,8 @@
     },
     {
       "path": "core/policies/qualification.md",
-      "sha256": "17b00d1094f81008f05edf941999c22059534726a71e70f21f9e02e2a1b79bed",
-      "bytes": 425
+      "sha256": "f40374309c494ff489c4e4d900e67ce1cddce8b763322935f9355e250d706260",
+      "bytes": 729
     },
     {
       "path": "core/skills/blueprint-compile/SKILL.md",
@@ -34,5 +34,5 @@
     }
   ],
   "file_count": 5,
-  "package_digest": "8e7d931160a0e47007471c59d1a849066c058ae168d8c6935594ad3d7b1e2e10"
+  "package_digest": "e9db8638bfe0ab7e43f7dbf4a06736f8ef27da127357cca56006b13a7d2f495e"
 }
