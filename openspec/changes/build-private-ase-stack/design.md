@@ -237,3 +237,22 @@ repo 內的 `acceptance/cases.tsv` 是去識別投影）；本節只改「哪些
 
 **出口**：B1–B3 在實際批准作用域真成立即首版私人交付，不等於完整完工；
 B4–B5 的自主演進與領域切片另按實證推進；未達者具名 HOLD。
+
+## 2026-12-12 Owner 追加裁決：Native Codex 單一正式宿主（ENGINEERING-R5，已採用）
+
+Owner 的 `2026.12.12-r1-addendum.1` 明示：兩個私人 Plugin、四個 Skills 及必要
+整合組件的安裝、掛載、使用、施工、實跑、檢測、RCA、修補、回歸、驗收與交付，
+以 **Native Codex 為唯一正式施工與驗收宿主**。Chat／Work 保留產品定位、
+封裝與可攜相容性，但取消本次任務的實際安裝、操作、驗收、版本一致性及跨宿主
+遙測責任；不建 Adapter／RPC／Surface Evidence／跨宿主 Runtime。
+
+正式採用記錄在 AMBP `2026.12.12-local.9-engineering-r5` 的
+`governance/CR-2026-12-12-ENGINEERING-R5.md`、
+`governance/addendum-host-scope.json` 與更新後的 `scope-baseline.json`。
+受影響的 Chat／Work 列（AC03、AC04、G03、PB-G04、G-HOST、T-SURFACE、R06、
+R10、P5-13、NEW-E）由「必要」改為 `REUSE Codex`／`DEFER`；歷史表與原
+FAIL/HOLD 不改寫。
+
+**完整完工判準**：Native Codex 作用域內的全部必要原始成果、合法適用責任、
+真實驗收、私人交付及適用 REPO 上推讀回。Chat／Work 的相容性由 Owner 日後
+自行檢測，不屬本次分母、施工相依或完工前置，也不得宣稱未測面已驗收。

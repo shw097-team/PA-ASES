@@ -38,7 +38,7 @@ PLUGINS = {
                             "with LKG rollback."),
         "category": "Developer Tools",
         "defaultPrompt": "Run fde-execute on the imported bundle and report the next READY slice.",
-        "version": "0.2.3",
+        "version": "0.1.0",
         "skills": [
             ("fde-execute", "core/skills/fde-execute/SKILL.md"),
             ("fde-assure", "core/skills/fde-assure/SKILL.md"),
