@@ -19,6 +19,8 @@
 - `codex plugin marketplace add <repo>` → `codex plugin add
   pa-ases-fde-stack@pa-ases-local`、`pa-ases-blueprint-compiler@pa-ases-local`。
 - `codex plugin list` 讀回：兩者 **installed, enabled**（0.1.0／0.3.4）。
+- `check-plugin-drift.py` 對官方 cache 與 `plugin-dist`：FDE 8 檔、Compiler
+  6 檔，0 missing／0 extra／0 changed。
 - 新 session 的 `codex debug prompt-input` 顯示四個 plugin skills：
   `pa-ases-fde-stack:fde-execute/fde-assure/fde-deliver`（r6）與
   `pa-ases-blueprint-compiler:blueprint-compile`（r5），
