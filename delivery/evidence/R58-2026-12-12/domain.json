@@ -8,6 +8,10 @@
     "digest": "32d93fe848a1a2adb680bb4863186e60be91d6b6d3a589a45edd247a301cc926",
     "digest_reproduced": true,
     "live_refused": true,
+    "live_pep": {
+      "code": "NO_LIVE_AUTH",
+      "message_zh": "沒有實盤授權"
+    },
     "orders": 1,
     "refusals": [
       {
@@ -29,11 +33,13 @@
     "facts": 2,
     "set_label": "APPLIED",
     "restore_label": "APPLIED",
+    "duplicate_action": "DUPLICATE",
     "denied_tool": "DENIED_TOOL",
     "denied_scope": "DENIED_SCOPE",
     "stale_version": "VERSION_CONFLICT",
     "cross_domain_denied": "DENIED_READONLY",
     "quant_ledger_untouched": true,
+    "replay_labels": {},
     "migration_forward": true,
     "migration_backward": false,
     "limits": [

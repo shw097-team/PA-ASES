@@ -3,20 +3,20 @@
   "kind": "R58_CLEAN_REBUILD",
   "formal": false,
   "qualification": "TEST_ENV_ONLY",
-  "source": "git archive 01fd8cc into an isolated dir",
+  "source": "git archive e9526fe into an isolated dir",
   "dist": {
-    "version": "0.2.2",
-    "core_version": "core/2026.12.12-r4",
-    "content_digest": "cb76c4b579c5ae9031b3ba1a5da8be84efc2dd0adb8791cffd02cb374136cdf7",
-    "file_count": 204
+    "version": "0.2.3",
+    "core_version": "core/2026.12.12-r5",
+    "content_digest": "e52339032d267dfd031123910a003761d399a178bb76aa102963ae1c689fe313",
+    "file_count": 211
   },
   "install": {
     "readback_all_ok": true,
-    "version": "0.2.2"
+    "version": "0.2.3"
   },
   "verify": {
     "ok": true,
-    "version": "0.2.2"
+    "version": "0.2.3"
   },
-  "tests": "660 passed, 1 skipped"
+  "tests": "674 passed, 1 skipped"
 }

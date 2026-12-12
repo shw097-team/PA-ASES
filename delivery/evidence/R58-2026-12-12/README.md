@@ -1,4 +1,4 @@
-# R58 — 2026-12-12 自舉 0.2.1/0.2.2、真中斷對帳與領域切片
+# R58 — 2026-12-12 自舉 0.2.1–0.2.3、真中斷對帳與領域切片
 
 去敏公開投影；私人 raw 留在 Mission 私域。產品仍是 `PRODUCT_HOLD`。
 
@@ -23,6 +23,8 @@
    **0.2.2 `reconcile --task --outcome --evidence`**：要求證據、清 unknown
    marker、`NOT_APPLIED` 後才允許一次真重試、`APPLIED` 會沿用結果。
    對帳後 I01/I02 沿用（attempt 1），I03 重試（attempt 2），I04/I05 完成。
+   0.2.3 的 fresh review 再收緊：task id 驗證、checkpoint 身分、unreadable
+   marker 保留、reconciled `APPLIED` 跨 digest 仍終止。
 5. **領域代表切片**：
    - Quant：point-in-time、universe 排除未上市／已下市、RiskPEP 限量、paper
      ledger＋成本、deterministic digest、RiskPEP live 拒絕、train/valid/
@@ -32,10 +34,11 @@
      facts／labels／aliases）、遷移方向。
    - 跨域：量化 ledger 只以 `SummaryView` 唯讀投影，語意端寫入被
      `DENIED_READONLY` 拒絕。
-6. **交付**：0.2.2 dist（204 檔、`8ec97648…`）安裝、verify、rollback 回 0.2.1
-   （203 檔）再安裝；`doctor` 四項核心檢查全綠（cache 另計）。
-7. **測試**：660 passed／1 skipped；`git archive 01fd8cc` 乾淨重建同樣
-   660/1，dist install／verify ok。
+6. **交付**：0.2.3 dist（211 檔、`d5f0a048…`）安裝、verify、rollback 回 0.2.2
+   （204 檔）再安裝；`doctor` 四項核心檢查全綠（cache 另計），private
+   install／LKG 是實際重驗 tree，不再只信 receipt。
+7. **測試**：674 passed／1 skipped；`git archive e9526fe` 乾淨重建同樣
+   674/1，dist install／verify ok。
 
 ## 限制與非主張
 

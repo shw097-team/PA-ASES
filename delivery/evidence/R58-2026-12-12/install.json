@@ -3,34 +3,34 @@
   "kind": "R58_PRIVATE_INSTALL",
   "formal": false,
   "build": {
-    "version": "0.2.2",
-    "core_version": "core/2026.12.12-r4",
-    "dist_digest": "8ec976480a8a755c504314442b7af026b2fd382cb6a0cd499b324f38a633f478",
-    "file_count": 204,
-    "source_commit": "01fd8ccfd5f30b23851c7032cb5a23c0c4afd4f3"
+    "version": "0.2.3",
+    "core_version": "core/2026.12.12-r5",
+    "dist_digest": "d5f0a048229e89ee1c4e54c08d09bd0b002b854387578add7aaf023f7d924ff5",
+    "file_count": 211,
+    "source_commit": "e9526feb7d160b11f7fe8a25c41430145cad0a55"
   },
   "install": {
-    "version": "0.2.2",
-    "dist_digest": "8ec976480a8a755c504314442b7af026b2fd382cb6a0cd499b324f38a633f478",
-    "file_count": 204,
+    "version": "0.2.3",
+    "dist_digest": "d5f0a048229e89ee1c4e54c08d09bd0b002b854387578add7aaf023f7d924ff5",
+    "file_count": 211,
     "readback_all_ok": true,
     "release_class": "candidate",
     "formal": false
   },
   "verify": {
     "ok": true,
-    "version": "0.2.2",
-    "file_count": 204
+    "version": "0.2.3",
+    "file_count": 211
   },
   "rollback": {
-    "restored_version": "0.2.1",
+    "restored_version": "0.2.2",
     "readback_ok": true,
     "verify_ok": true
   },
   "final": {
-    "version": "0.2.2",
-    "file_count": 204,
-    "lkg": "0.2.1"
+    "version": "0.2.3",
+    "file_count": 211,
+    "lkg": "0.2.2"
   },
   "doctor": {
     "ok": true,

@@ -10,7 +10,7 @@
         "tests/test_doctor.py",
         "src/pa_ases/cli.py"
       ],
-      "verified": "10 doctor tests; real smoke: ambp/repo/private/plugin-dist ok, only CACHE_DRIFT"
+      "verified": "15 doctor tests after review fixes; real smoke all core checks ok"
     },
     {
       "role": "worker",
@@ -18,7 +18,7 @@
         "scripts/check-plugin-drift.py",
         "tests/test_plugin_drift.py"
       ],
-      "verified": "6 drift tests; real cache comparison exit 2 with 6 changed files"
+      "verified": "7 drift tests; real cache comparison exit 2 with 6 changed files"
     }
   ],
   "disjoint_write_scopes": true,
